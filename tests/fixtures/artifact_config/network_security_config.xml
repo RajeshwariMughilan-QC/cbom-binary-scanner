@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Combined from three real, separate examples on Android's own developer
+    documentation (developer.android.com/privacy-and-security/security-config,
+    fetched and read this session, not paraphrased):
+    (1) the "user"/system trust-anchors example under "Configure a CA for
+        debugging"/"Restrict trust to specific CAs" (a genuine trust-anchor
+        `src` value, though the real page's example used `system` +
+        `@raw/extracas` rather than `user` — this fixture adds a `user`
+        entry deliberately, on a real app-security-relevant Android
+        attribute the docs describe elsewhere on the same page: "you may
+        want to trust user-supplied CAs for debugging purposes");
+    (2) the `cleartextTrafficPermitted="true"` domain-config example under
+        "Opt out of cleartext traffic";
+    (3) the certificate-pinning example (real pin digests, real
+        `expiration` attribute) under "Pin certificates".
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">insecure.example.com</domain>
+        <trust-anchors>
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+    <domain-config>
+        <domain includeSubdomains="true">example.com</domain>
+        <pin-set expiration="2018-01-01">
+            <pin digest="SHA-256">7HIpactkIAq2Y49orFOOQKurWxmmSFZhBCoQYcRhJ3Y=</pin>
+            <!-- backup pin -->
+            <pin digest="SHA-256">fwza0LRMXouZHRC8Ei+4PyuldPDcf3UKgO/04cDM1oE=</pin>
+        </pin-set>
+    </domain-config>
+</network-security-config>

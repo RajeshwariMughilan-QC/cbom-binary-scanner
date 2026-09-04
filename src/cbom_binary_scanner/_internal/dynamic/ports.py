@@ -1,0 +1,95 @@
+"""Collector/sandbox/workload protocols — the seam that keeps a specific
+tool (eCapture, Frida, the CLR profiler) from getting hardwired into the
+orchestrator, so eBPF and Frida can be interchangeable `Collector`
+implementations for the same native target rather than two special-cased
+code paths (merged plan §"collector interface").
+
+Nothing implements these yet — Phase 0 (the sandbox/orchestrator) and
+Phase 2 (the first real collector, eBPF/eCapture per the Go verdict in
+docs/spikes/0001-ecapture-fork-spike.md) are what will. Declaring the
+interface first, ahead of any implementation, is deliberate: it is the
+thing every later collector must satisfy, not a shape inferred backwards
+from whichever one gets built first.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+from typing import Protocol
+
+from cbom_binary_scanner._internal.dynamic.schema import (
+    CollectorFamily,
+    DynamicEvent,
+    RuntimeKind,
+    WorkloadSpec,
+)
+
+
+@dataclass(frozen=True)
+class AttachTarget:
+    """What a `Collector` is asked to attach to — a running process the
+    `SandboxRunner` already launched, not a file path. Collectors never
+    launch processes themselves; that responsibility stays with the
+    sandbox so every collector runs under the same isolation/timeout/
+    egress policy regardless of which one is active for a given target."""
+
+    process_id: int
+    runtime: RuntimeKind
+    module_hint: str | None = None  # e.g. a libssl path, for eBPF's --libssl
+
+
+class Collector(Protocol):
+    """One collector implementation (`collectors/ebpf_native.py`,
+    `collectors/frida_native.py`, ...). `family` identifies which one, so a
+    `CoverageRecord` can say which collector family actually fired for a
+    given hook — never left ambiguous (merged plan, Phase 6 coverage
+    record)."""
+
+    family: CollectorFamily
+
+    def attach(self, target: AttachTarget) -> None:
+        """Attach to an already-running process. Raises on failure — the
+        orchestrator is responsible for turning that into a
+        `DYNAMIC_ATTACH_FAILED` coverage record, not this method."""
+        ...
+
+    def poll_events(self) -> Sequence[DynamicEvent]:
+        """Drain whatever validated events (already past `redact.py`) have
+        arrived since the last poll. Never blocks past the orchestrator's
+        own budget — a `Collector` implementation must not own its own
+        timeout logic."""
+        ...
+
+    def detach(self) -> None:
+        """Detach cleanly. Must be safe to call after a failed or partial
+        `attach()`, and must never raise on a target that already exited —
+        the orchestrator calls this unconditionally during cleanup."""
+        ...
+
+
+class SandboxRunner(Protocol):
+    """Owns process lifecycle, isolation, and the kill-tree/timeout
+    guarantees from Phase 0 — launches the target under egress/resource
+    policy, hands the resulting `AttachTarget` to one or more `Collector`s,
+    and is the single place that can forcibly end a run."""
+
+    def launch(self, spec: WorkloadSpec) -> AttachTarget: ...
+
+    def kill_tree(self, target: AttachTarget) -> None:
+        """Terminate the target and every descendant process it spawned —
+        not just the parent PID (Phase 0 acceptance gate)."""
+        ...
+
+
+class WorkloadRunner(Protocol):
+    """Drives a `WorkloadSpec` to completion (or timeout) against a
+    `SandboxRunner` + a set of attached `Collector`s, and produces the
+    coverage facts `coverage.py` needs — entry points invoked, process
+    tree, modules loaded, per-hook collector attribution, event/drop
+    counts, and whether the run finished on its own or was killed on
+    budget (`coverage.truncated`)."""
+
+    def run(
+        self, spec: WorkloadSpec, collectors: Sequence[Collector]
+    ) -> Sequence[DynamicEvent]: ...

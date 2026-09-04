@@ -1,0 +1,137 @@
+"""`find_artifact_config` content-sniff correctness for every M4 format,
+against the same real fixtures the per-format test modules use, plus the
+negative control and the honest-degrade coverage-flag paths."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from cbom_binary_scanner._internal.artifact_config.scanner import find_artifact_config
+from cbom_binary_scanner._internal.evidence import (
+    CertificateMaterial,
+    CoverageFlag,
+    ProtocolConfig,
+    RelatedCryptoMaterial,
+    SpecificAlgorithm,
+)
+
+_FIXTURES = Path(__file__).parent.parent.parent / "fixtures" / "artifact_config"
+
+
+def test_pem_certificate_is_recognized() -> None:
+    data = (_FIXTURES / "self_signed_cert.pem").read_bytes()
+    result = find_artifact_config(data, "cert.pem")
+    assert len(result.findings) == 1
+    assert isinstance(result.findings[0], CertificateMaterial)
+    assert result.coverage == ()
+
+
+def test_pkcs12_without_password_flags_keystore_password_required() -> None:
+    data = (_FIXTURES / "self_signed.p12").read_bytes()
+    result = find_artifact_config(data, "test.p12")
+    assert result.findings == ()
+    assert CoverageFlag.KEYSTORE_PASSWORD_REQUIRED in result.coverage
+
+
+def test_jks_without_password_flags_keystore_password_required() -> None:
+    data = (_FIXTURES / "self_signed.jks").read_bytes()
+    result = find_artifact_config(data, "test.jks")
+    assert result.findings == ()
+    assert CoverageFlag.KEYSTORE_PASSWORD_REQUIRED in result.coverage
+
+
+def test_java_security_excerpt_is_recognized() -> None:
+    data = (_FIXTURES / "java_security_excerpt.txt").read_bytes()
+    result = find_artifact_config(data, "java.security")
+    assert len(result.findings) == 2
+    assert all(isinstance(f, ProtocolConfig) for f in result.findings)
+
+
+def test_openssl_config_excerpt_is_recognized() -> None:
+    data = (_FIXTURES / "openssl_ssl_sect_excerpt.cnf").read_bytes()
+    result = find_artifact_config(data, "openssl.cnf")
+    assert len(result.findings) == 1
+    assert isinstance(result.findings[0], ProtocolConfig)
+
+
+def test_android_netsec_fixture_is_recognized() -> None:
+    data = (_FIXTURES / "network_security_config.xml").read_bytes()
+    result = find_artifact_config(data, "network_security_config.xml")
+    assert len(result.findings) > 0
+    assert any(isinstance(f, RelatedCryptoMaterial) for f in result.findings)
+
+
+def test_spring_security_bcrypt_fixture_is_recognized() -> None:
+    data = (_FIXTURES / "spring_security_bcrypt.xml").read_bytes()
+    result = find_artifact_config(data, "security.xml")
+    assert len(result.findings) == 1
+    assert isinstance(result.findings[0], SpecificAlgorithm)
+    assert result.findings[0].name == "BCrypt"
+
+
+def test_spring_boot_properties_fixture_is_recognized() -> None:
+    data = (_FIXTURES / "application.properties").read_bytes()
+    result = find_artifact_config(data, "application.properties")
+    assert len(result.findings) == 1
+    assert isinstance(result.findings[0], ProtocolConfig)
+
+
+def test_spring_boot_yaml_fixture_is_recognized() -> None:
+    data = (_FIXTURES / "application.yml").read_bytes()
+    result = find_artifact_config(data, "application.yml")
+    assert len(result.findings) == 1
+    assert isinstance(result.findings[0], ProtocolConfig)
+
+
+def test_negative_control_yields_nothing() -> None:
+    data = (_FIXTURES / "not_a_config_file.txt").read_bytes()
+    result = find_artifact_config(data, "not_a_config_file.txt")
+    assert result.findings == ()
+    assert result.coverage == ()
+
+
+def test_empty_bytes_yield_nothing() -> None:
+    result = find_artifact_config(b"", "empty.bin")
+    assert result.findings == ()
+    assert result.coverage == ()
+
+
+def test_ordinary_binary_data_yields_nothing() -> None:
+    result = find_artifact_config(bytes(range(256)) * 4, "data.bin")
+    assert result.findings == ()
+    assert result.coverage == ()
+
+
+def test_malformed_cert_shaped_bytes_flag_cert_parse_failed() -> None:
+    data = b"-----BEGIN CERTIFICATE-----\nnot a real certificate\n-----END CERTIFICATE-----\n"
+    result = find_artifact_config(data, "broken.pem")
+    assert result.findings == ()
+    assert CoverageFlag.CERT_PARSE_FAILED in result.coverage
+
+
+def test_config_shaped_name_with_no_match_flags_not_recognized() -> None:
+    data = b"some.random.key=value\nanother.key=value2\n"
+    result = find_artifact_config(data, "ssl-something.properties")
+    assert result.findings == ()
+    assert CoverageFlag.ARTIFACT_CONFIG_NOT_RECOGNIZED in result.coverage
+
+
+def test_der_certificate_by_extension_hint_is_recognized() -> None:
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+
+    pem_data = (_FIXTURES / "self_signed_cert.pem").read_bytes()
+    cert = x509.load_pem_x509_certificate(pem_data)
+    der_data = cert.public_bytes(Encoding.DER)
+
+    result = find_artifact_config(der_data, "cert.der")
+    assert len(result.findings) == 1
+    assert isinstance(result.findings[0], CertificateMaterial)
+
+
+def test_jceks_magic_is_recognized_the_same_as_jks() -> None:
+    """JKS/JCEKS share the same content-sniff branch — a JCEKS-magic file
+    with no password still degrades honestly rather than being ignored."""
+    result = find_artifact_config(b"\xce\xce\xce\xce" + b"\x00" * 32, "keystore.jceks")
+    assert result.findings == ()
+    assert CoverageFlag.KEYSTORE_PASSWORD_REQUIRED in result.coverage

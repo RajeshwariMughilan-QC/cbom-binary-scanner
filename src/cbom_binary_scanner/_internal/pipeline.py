@@ -1,0 +1,800 @@
+"""The M0->M1->M3 orchestrator — the first thing in this project that runs
+extract -> route -> (protector-check -> packer-unpack-and-rescan) ->
+N2/N3/N3b/OID -> aggregate on an arbitrary input file. Every module this
+composes (`extract_recursive`, `route`, `detect_protector`, `detect_packer`,
+`unpack_upx`, `analyze_native_metadata`, `scan_constants`,
+`scan_bignum_constants`, `scan_oids`) was built and unit-tested in
+isolation through Phases 0-4 and the earlier gap-closure steps; this module
+is where they're actually run together for the first time.
+
+See docs/pipeline.md for the full per-file decision order and exactly which
+coverage flag fires on every skip/stop/degrade path.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+from cbom_binary_scanner._internal.artifact_config.scanner import (
+    ArtifactConfigResult,
+    find_artifact_config,
+)
+from cbom_binary_scanner._internal.composition.capabilities import capabilities_for
+from cbom_binary_scanner._internal.composition.jvm_manifest import find_bouncycastle_version
+from cbom_binary_scanner._internal.composition.scanner import (
+    LibraryFingerprint,
+    find_library_fingerprints,
+)
+from cbom_binary_scanner._internal.confidence import score
+from cbom_binary_scanner._internal.correlator.correlate import correlate
+from cbom_binary_scanner._internal.dispatch.router import AnalyzerTarget, WorkPlan, route
+from cbom_binary_scanner._internal.evidence import (
+    CertificateMaterial,
+    Confidence,
+    CoverageFlag,
+    CoverageRecord,
+    EvidenceRecord,
+    EvidenceType,
+    Location,
+    MaterialTier,
+    ProtocolConfig,
+    ProvidedBy,
+    RelatedCryptoMaterial,
+    SpecificAlgorithm,
+    SpecificAlgorithmTier,
+    build_algorithm_evidence,
+    build_certificate_evidence,
+    build_protocol_evidence,
+    build_related_material_evidence,
+)
+from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+from cbom_binary_scanner._internal.ingest.dedup import DedupCache
+from cbom_binary_scanner._internal.ingest.extract import (
+    ExtractedFile,
+    ExtractLimits,
+    extract_recursive,
+)
+from cbom_binary_scanner._internal.managed.cilfile import build_cil_methods_by_rid
+from cbom_binary_scanner._internal.managed.classfile import ParsedClass, parse_class
+from cbom_binary_scanner._internal.managed.dex_resolver import (
+    analyze_dex_group,
+    androguard_available,
+)
+from cbom_binary_scanner._internal.managed.dotnet_metadata import (
+    analyze_dotnet_metadata,
+    parse_dotnet_metadata,
+)
+from cbom_binary_scanner._internal.managed.dotnet_resolver import analyze_cil_methods
+from cbom_binary_scanner._internal.managed.native_delegation import find_native_delegations
+from cbom_binary_scanner._internal.managed.reflection import analyze_reflection
+from cbom_binary_scanner._internal.managed.resolver import analyze_managed_classes
+from cbom_binary_scanner._internal.native.bignum_scanner import scan_bignum_constants
+from cbom_binary_scanner._internal.native.constants import scan_constants
+from cbom_binary_scanner._internal.native.metadata import analyze_native_metadata
+from cbom_binary_scanner._internal.native.oid_scanner import scan_oids
+from cbom_binary_scanner._internal.native.packer import detect_packer
+from cbom_binary_scanner._internal.native.protector import detect_protector
+from cbom_binary_scanner._internal.native.unpack import unpack_upx
+from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
+from cbom_binary_scanner._internal.result import ScanResult
+from cbom_binary_scanner._internal.x1.profiles import ALL_PROFILES
+
+_NATIVE_LIBRARY_EXTENSIONS = (".so", ".dll", ".dylib")
+
+_MAX_UNPACK_DEPTH = 4  # bounded, per "no unbounded recursion" — a packed-inside-packed
+# chain deeper than this is a real anomaly, not a case worth chasing indefinitely.
+
+
+def _next_id(counter: list[int]) -> str:
+    counter[0] += 1
+    return f"pipeline-{counter[0]}"
+
+
+@dataclass(frozen=True)
+class CompositionResult:
+    fingerprints: tuple[LibraryFingerprint, ...]
+    coverage: tuple[CoverageFlag, ...]
+
+
+def analyze_composition(
+    data: bytes, artifact_path: str, containment_chain: tuple[str, ...]
+) -> CompositionResult:
+    """M5's per-file hook: native library fingerprinting
+    (`composition/scanner.py`) and BouncyCastle's real JAR-manifest lookup
+    (`composition/jvm_manifest.py`) both run unconditionally over whatever
+    bytes are passed in — a `.class` group's manifest bytes never contain a
+    native library's version banner or symbol names, and a native binary
+    never contains a `Bundle-Version:` manifest line, so running both scans
+    against either input is safe and lets one function serve both call
+    sites (a NATIVE-routed file's raw bytes, or a MANAGED_JVM group's
+    sibling `META-INF/MANIFEST.MF` bytes — see pipeline wiring below)
+    rather than needing a caller-supplied "which kind of input is this"
+    flag. ``artifact_path``/``containment_chain`` are accepted for the same
+    per-file hook shape every other producer in this module uses, even
+    though this producer's own output (`LibraryFingerprint`) carries no
+    location — evidence promotion (which does need them) happens in
+    `_promote_composition_hits`, not here.
+    """
+    fingerprints = list(find_library_fingerprints(data))
+
+    bc_version = find_bouncycastle_version(data)
+    if bc_version is not None:
+        fingerprints.append(
+            LibraryFingerprint(
+                name="BouncyCastle",
+                ecosystem="maven",
+                version=bc_version,
+                confidence=Confidence.HIGH,
+                source="version_string",
+            )
+        )
+
+    coverage: list[CoverageFlag] = []
+    if any(fp.version is not None for fp in fingerprints):
+        coverage.append(CoverageFlag.LIBRARY_FINGERPRINT_RESOLVED)
+    elif fingerprints:
+        coverage.append(CoverageFlag.LIBRARY_PRESENCE_VERSION_UNKNOWN)
+
+    return CompositionResult(fingerprints=tuple(fingerprints), coverage=tuple(coverage))
+
+
+def _composition_coverage_detail(fingerprints: tuple[LibraryFingerprint, ...]) -> str:
+    return ", ".join(f"{fp.name} {fp.version or '(unknown version)'}" for fp in fingerprints)
+
+
+def _promote_composition_hits(
+    fingerprints: tuple[LibraryFingerprint, ...],
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+) -> list[EvidenceRecord]:
+    """Turns a resolved fingerprint's known capability set into real
+    LIBRARY_DECLARED evidence — the same generic, weakest tier
+    `dotnet_metadata.py` already uses for ".NET BCL declares this type", now
+    populating `ProvidedBy.version` with real third-party version data for
+    the first time (grep-confirmed: `dotnet_metadata.py`'s one existing
+    `ProvidedBy(...)` call site leaves `version` at its `""` default)."""
+    records: list[EvidenceRecord] = []
+    for fingerprint in fingerprints:
+        if fingerprint.version is None:
+            continue
+        capabilities = capabilities_for(fingerprint.name, fingerprint.version)
+        if not capabilities.resolved:
+            continue
+        for algorithm_name in sorted(capabilities.algorithms_present):
+            records.append(
+                build_algorithm_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=Location(),
+                    algorithm=SpecificAlgorithm(name=algorithm_name),
+                    evidence_type=EvidenceType.STATIC,
+                    producer_module="M5",
+                    producer_tier=SpecificAlgorithmTier.LIBRARY_DECLARED,
+                    confidence=score(SpecificAlgorithmTier.LIBRARY_DECLARED, 0),
+                    operation="library capability",
+                    detection_method=f"composition:{fingerprint.source}",
+                    provided_by=ProvidedBy(
+                        name=fingerprint.name,
+                        ecosystem=fingerprint.ecosystem,
+                        version=fingerprint.version,
+                    ),
+                )
+            )
+    return records
+
+
+def _promote_constant_hits(
+    data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
+) -> list[EvidenceRecord]:
+    records = []
+    for hit in scan_constants(data):
+        records.append(
+            build_algorithm_evidence(
+                evidence_id=_next_id(id_counter),
+                artifact_path=artifact_path,
+                containment_chain=containment,
+                location=Location(offset=hit.offset),
+                algorithm=SpecificAlgorithm(name=hit.registry_ref),
+                evidence_type=EvidenceType.STATIC,
+                producer_module="M3",
+                producer_tier=SpecificAlgorithmTier.N3_CONSTANTS,
+                confidence=score(SpecificAlgorithmTier.N3_CONSTANTS, 0),
+                operation="fixed-constant match",
+                detection_method=f"yara:{hit.marker_name}",
+            )
+        )
+    return records
+
+
+def _promote_bignum_hits(
+    data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
+) -> list[EvidenceRecord]:
+    records = []
+    for hit in scan_bignum_constants(data, ALL_PROFILES):
+        records.append(
+            build_algorithm_evidence(
+                evidence_id=_next_id(id_counter),
+                artifact_path=artifact_path,
+                containment_chain=containment,
+                location=Location(offset=hit.offset),
+                algorithm=SpecificAlgorithm(name=hit.registry_ref),
+                evidence_type=EvidenceType.STATIC,
+                producer_module="M3",
+                producer_tier=SpecificAlgorithmTier.N3B_BIGNUM,
+                confidence=score(SpecificAlgorithmTier.N3B_BIGNUM, 0),
+                operation="big-integer constant match",
+                detection_method=f"bignum:{hit.constant_name}:{hit.representation.value}",
+            )
+        )
+    return records
+
+
+def _promote_oid_hits(
+    data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
+) -> list[EvidenceRecord]:
+    records = []
+    for hit in scan_oids(data, ALL_PROFILES):
+        records.append(
+            build_algorithm_evidence(
+                evidence_id=_next_id(id_counter),
+                artifact_path=artifact_path,
+                containment_chain=containment,
+                location=Location(offset=hit.offset),
+                algorithm=SpecificAlgorithm(name=hit.registry_ref),
+                evidence_type=EvidenceType.STATIC,
+                producer_module="M2",  # N2-adjacent — see oid_scanner.py's docstring
+                producer_tier=SpecificAlgorithmTier.N2_METADATA,
+                confidence=score(SpecificAlgorithmTier.N2_METADATA, 0),
+                operation="OID match",
+                detection_method=f"oid:{hit.oid}",
+            )
+        )
+    return records
+
+
+def analyze_artifact_config(
+    data: bytes, artifact_path: str, containment_chain: tuple[str, ...]
+) -> ArtifactConfigResult:
+    """M4's per-file hook: content-sniffs `data` for a certificate,
+    keystore, standalone key, or crypto policy/app-config file. Called
+    unconditionally in `_analyze_one_file` — not gated by `AnalyzerTarget`
+    (router.py's own docstring: "every format still gets considered by M4
+    ... in parallel regardless of what this router decides") — since a
+    `.pem`/`.jks`/config file is exactly the class of file the magic-byte
+    router's fallback case (`UNRECOGNIZED_FORMAT`) drops today.
+    `find_artifact_config`'s own content-sniff is what decides cheaply
+    whether there's anything to do for the large majority of files that are
+    neither."""
+    filename = containment_chain[-1] if containment_chain else artifact_path
+    return find_artifact_config(data, filename)
+
+
+def _promote_artifact_config_hits(
+    result: ArtifactConfigResult,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+) -> tuple[list[EvidenceRecord], list[CoverageRecord]]:
+    """Turns M4's raw findings into real `EvidenceRecord`s — every non-
+    algorithm hypothesis (`CertificateMaterial`/`RelatedCryptoMaterial`/
+    `ProtocolConfig`) uses `MaterialTier.M4_MATERIAL` at `Confidence.
+    VERY_HIGH` (a parsed cert's expiry date is a fact, not an inference, per
+    the plan's own reasoning) — a Spring Security encoder finding
+    (`SpecificAlgorithm`) is a genuine declaration-plus-usage claim (the
+    bean's `class` both declares and, once wired, causes use of that
+    encoder), so it reuses `SpecificAlgorithmTier.DECLARATION_USAGE` rather
+    than inventing a second producer tier."""
+    evidence: list[EvidenceRecord] = []
+    location = Location(file=containment[-1] if containment else artifact_path)
+
+    for finding in result.findings:
+        if isinstance(finding, CertificateMaterial):
+            evidence.append(
+                build_certificate_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    certificate=finding,
+                    producer_module="M4",
+                    producer_tier=MaterialTier.M4_MATERIAL,
+                    confidence=Confidence.VERY_HIGH,
+                    detection_method=f"artifact_config:{result.source}",
+                )
+            )
+        elif isinstance(finding, RelatedCryptoMaterial):
+            evidence.append(
+                build_related_material_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    material=finding,
+                    producer_module="M4",
+                    producer_tier=MaterialTier.M4_MATERIAL,
+                    confidence=Confidence.VERY_HIGH,
+                    detection_method=f"artifact_config:{result.source}",
+                )
+            )
+        elif isinstance(finding, ProtocolConfig):
+            evidence.append(
+                build_protocol_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    protocol=finding,
+                    producer_module="M4",
+                    producer_tier=MaterialTier.M4_MATERIAL,
+                    confidence=Confidence.VERY_HIGH,
+                    detection_method=f"artifact_config:{result.source}",
+                )
+            )
+        else:
+            evidence.append(
+                build_algorithm_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    algorithm=finding,
+                    evidence_type=EvidenceType.STATIC,
+                    producer_module="M4",
+                    producer_tier=SpecificAlgorithmTier.DECLARATION_USAGE,
+                    confidence=score(SpecificAlgorithmTier.DECLARATION_USAGE, 0),
+                    detection_method=f"artifact_config:{result.source}",
+                )
+            )
+
+    coverage = [CoverageRecord(flag) for flag in result.coverage]
+    return evidence, coverage
+
+
+def _collect_disabled_algorithm_directives(
+    evidence: tuple[EvidenceRecord, ...],
+) -> tuple[str, ...]:
+    """Flattens the `cipher_suites` of every `java_security`-sourced M4
+    `ProtocolConfig` finding in this scan — the real, explicit
+    "this algorithm/protocol is disabled" facts `correlator/contradict.py`'s
+    rule 3 downgrades a contradicted usage claim against. Deliberately
+    filters on `detection_method == "artifact_config:java_security"`, not
+    every `ProtocolConfig` record generically — an Android netsec/OpenSSL
+    config/Spring Boot `ProtocolConfig` reports a *selected* configuration,
+    not a policy prohibition, and conflating the two would let rule 3 invent
+    contradictions the policy file never actually states."""
+    directives: list[str] = []
+    for record in evidence:
+        if record.detection_method != "artifact_config:java_security":
+            continue
+        if isinstance(record.hypothesis, ProtocolConfig):
+            directives.extend(record.hypothesis.cipher_suites)
+    return tuple(directives)
+
+
+def _analyze_native_bytes(
+    data: bytes,
+    artifact_path: str,
+    containment: ContainmentChain,
+    tmp_dir: Path,
+    logger: Logger,
+    id_counter: list[int],
+    depth: int = 0,
+) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
+    evidence: list[EvidenceRecord] = []
+    coverage: list[CoverageRecord] = []
+    fingerprints: list[LibraryFingerprint] = []
+
+    protector_hit = detect_protector(data)
+    if protector_hit is not None:
+        logger.info("analysis blocked: %s (%s)", protector_hit.kind.value, protector_hit.evidence)
+        coverage.append(
+            CoverageRecord(
+                CoverageFlag.ANALYSIS_BLOCKED,
+                detail=f"{protector_hit.kind.value}: {protector_hit.evidence}",
+            )
+        )
+        return evidence, coverage, fingerprints
+
+    packer_hit = detect_packer(data)
+    if packer_hit is not None:
+        coverage.append(CoverageRecord(CoverageFlag.PACKER, detail=packer_hit.kind.value))
+        if depth >= _MAX_UNPACK_DEPTH:
+            coverage.append(
+                CoverageRecord(CoverageFlag.TRUNCATED, detail="max unpack depth reached")
+            )
+            return evidence, coverage, fingerprints
+
+        packed_path = tmp_dir / f"packed-{_next_id(id_counter)}.bin"
+        packed_path.write_bytes(data)
+        unpack_result = unpack_upx(packed_path, tmp_dir)
+        coverage.extend(unpack_result.coverage)
+        if unpack_result.unpacked_path is not None:
+            nested_containment = containment.descend("upx-unpacked")
+            nested_evidence, nested_coverage, nested_fingerprints = _analyze_native_bytes(
+                unpack_result.unpacked_path.read_bytes(),
+                artifact_path,
+                nested_containment,
+                tmp_dir,
+                logger,
+                id_counter,
+                depth + 1,
+            )
+            evidence.extend(nested_evidence)
+            coverage.extend(nested_coverage)
+            fingerprints.extend(nested_fingerprints)
+        return evidence, coverage, fingerprints
+
+    metadata_result = analyze_native_metadata(data, artifact_path, containment.as_tuple())
+    evidence.extend(metadata_result.evidence)
+    coverage.extend(metadata_result.coverage)
+
+    evidence.extend(_promote_constant_hits(data, artifact_path, containment.as_tuple(), id_counter))
+    evidence.extend(_promote_bignum_hits(data, artifact_path, containment.as_tuple(), id_counter))
+    evidence.extend(_promote_oid_hits(data, artifact_path, containment.as_tuple(), id_counter))
+
+    composition_result = analyze_composition(data, artifact_path, containment.as_tuple())
+    fingerprints.extend(composition_result.fingerprints)
+    evidence.extend(
+        _promote_composition_hits(
+            composition_result.fingerprints, artifact_path, containment.as_tuple(), id_counter
+        )
+    )
+    for flag in composition_result.coverage:
+        coverage.append(
+            CoverageRecord(
+                flag, detail=_composition_coverage_detail(composition_result.fingerprints)
+            )
+        )
+
+    return evidence, coverage, fingerprints
+
+
+def _analyze_one_file(
+    extracted: ExtractedFile,
+    plan: WorkPlan,
+    data: bytes,
+    artifact_path: str,
+    tmp_dir: Path,
+    logger: Logger,
+    id_counter: list[int],
+) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
+    coverage: list[CoverageRecord] = list(plan.coverage)
+    evidence: list[EvidenceRecord] = []
+    fingerprints: list[LibraryFingerprint] = []
+
+    config_result = analyze_artifact_config(data, artifact_path, extracted.containment.as_tuple())
+    config_evidence, config_coverage = _promote_artifact_config_hits(
+        config_result, artifact_path, extracted.containment.as_tuple(), id_counter
+    )
+    evidence.extend(config_evidence)
+    coverage.extend(config_coverage)
+
+    if AnalyzerTarget.NATIVE in plan.targets:
+        native_evidence, native_coverage, native_fingerprints = _analyze_native_bytes(
+            data, artifact_path, extracted.containment, tmp_dir, logger, id_counter
+        )
+        evidence.extend(native_evidence)
+        coverage.extend(native_coverage)
+        fingerprints.extend(native_fingerprints)
+
+    if AnalyzerTarget.MANAGED_DOTNET in plan.targets:
+        containment_chain = extracted.containment.as_tuple()
+        dotnet_result = analyze_dotnet_metadata(data, artifact_path, containment_chain)
+        evidence.extend(dotnet_result.evidence)
+        coverage.extend(dotnet_result.coverage)
+
+        # CIL method-body resolution (name-driven crypto factories the
+        # declaration-only scan above structurally cannot see) — a single
+        # assembly file already contains every method needed for its own
+        # cross-method chain resolution, unlike the JVM side's per-class
+        # files, so no sibling grouping is needed here.
+        metadata = parse_dotnet_metadata(data)
+        if metadata is not None:
+            cil_methods = build_cil_methods_by_rid(data, metadata)
+            cil_result = analyze_cil_methods(cil_methods, artifact_path, containment_chain)
+            evidence.extend(cil_result.evidence)
+            coverage.extend(cil_result.coverage)
+
+    return evidence, coverage, fingerprints
+
+
+def _expected_library_basenames(library_names: tuple[str, ...]) -> set[str]:
+    """Every filename a `System.loadLibrary`/`System.load`-resolved name
+    could plausibly correspond to on disk, across platforms — used only to
+    check whether a *sibling* file in the same containment unit already
+    covers it (that sibling gets scanned normally through the regular NATIVE
+    routing path; this is presence-checking, not a second analysis path).
+    Shared between the JVM (`NativeDelegation`) and DEX (`DexNativeDelegation`)
+    native-delegation shapes — both carry the same `library_names` field."""
+    names: set[str] = set()
+    for lib in library_names:
+        basename = Path(lib).name
+        stem = basename
+        for ext in _NATIVE_LIBRARY_EXTENSIONS:
+            if stem.endswith(ext):
+                stem = stem[: -len(ext)]
+        if stem.startswith("lib"):
+            stem = stem[3:]
+        names.update({basename, stem, f"lib{stem}.so", f"{stem}.dll", f"lib{stem}.dylib"})
+    return names
+
+
+_MANIFEST_MEMBER_NAME = "META-INF/MANIFEST.MF"
+
+
+def _find_manifest_sibling(siblings: list[ExtractedFile]) -> ExtractedFile | None:
+    """A JVM group's own `.class` files never include their jar's own
+    `META-INF/MANIFEST.MF` (only MANAGED_JVM-routed members are grouped —
+    see `scan_artifact`), but `extract_recursive` still extracts the
+    manifest as an ordinary sibling member of the same immediate parent
+    archive (`ingest/extract.py`'s `_extract_zip` writes every non-dir zip
+    member). This is the same "look at siblings by parent containment key"
+    pattern `_expected_library_basenames`/`siblings_by_parent` already use
+    for native-delegation resolution, applied here to find BouncyCastle's
+    real version source."""
+    for sibling in siblings:
+        if sibling.containment.parts and sibling.containment.parts[-1] == _MANIFEST_MEMBER_NAME:
+            return sibling
+    return None
+
+
+def _analyze_managed_jvm_group(
+    group: list[tuple[ExtractedFile, bytes]],
+    siblings: list[ExtractedFile],
+    artifact_path: str,
+    containment_chain: tuple[str, ...],
+    id_counter: list[int],
+) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
+    """Every `.class` file routed as MANAGED_JVM from the *same* immediate
+    containing archive is analyzed together, not one at a time — Step 2's
+    cross-class resolver and Step 4's native-delegation detector both need
+    to see sibling classes to work at all (a chained getter or a
+    `System.loadLibrary` call can live in a different class than the call
+    site that needs it).
+
+    ``id_counter`` is the same scan-wide counter ``scan_artifact`` threads
+    into every native file's analysis — shared here (not a fresh
+    per-group ``[0]``) so this function's own ``pipeline-N``-prefixed
+    composition-evidence IDs (via ``_promote_composition_hits`` ->
+    ``_next_id``) never collide with a native file's, since both draw from
+    the same prefix (unlike the resolver/reflection helpers below, which
+    use their own distinctly-prefixed counters and don't need one)."""
+    evidence: list[EvidenceRecord] = []
+    coverage: list[CoverageRecord] = []
+    fingerprints: list[LibraryFingerprint] = []
+
+    manifest_sibling = _find_manifest_sibling(siblings)
+    if manifest_sibling is not None:
+        manifest_bytes = manifest_sibling.local_path.read_bytes()
+        composition_result = analyze_composition(manifest_bytes, artifact_path, containment_chain)
+        fingerprints.extend(composition_result.fingerprints)
+        evidence.extend(
+            _promote_composition_hits(
+                composition_result.fingerprints, artifact_path, containment_chain, id_counter
+            )
+        )
+        for flag in composition_result.coverage:
+            coverage.append(
+                CoverageRecord(
+                    flag, detail=_composition_coverage_detail(composition_result.fingerprints)
+                )
+            )
+
+    parsed_classes: list[ParsedClass] = []
+
+    for extracted_file, data in group:
+        parsed = parse_class(data)
+        if parsed is None:
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.MANAGED_CLASS_PARSE_FAILED,
+                    detail=extracted_file.containment.render(),
+                )
+            )
+            continue
+        parsed_classes.append(parsed)
+
+    if not parsed_classes:
+        return evidence, coverage, fingerprints
+    classes = tuple(parsed_classes)
+
+    resolver_result = analyze_managed_classes(classes, artifact_path, containment_chain)
+    evidence.extend(resolver_result.evidence)
+    coverage.extend(resolver_result.coverage)
+
+    reflection_result = analyze_reflection(classes, artifact_path, containment_chain)
+    evidence.extend(reflection_result.evidence)
+    coverage.extend(reflection_result.coverage)
+
+    for delegation in find_native_delegations(classes):
+        expected = _expected_library_basenames(delegation.library_names)
+        matched_siblings = [
+            sibling for sibling in siblings if Path(sibling.containment.parts[-1]).name in expected
+        ]
+        if not matched_siblings:
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.NATIVE_DELEGATION_LIBRARY_NOT_FOUND,
+                    detail=(
+                        f"{delegation.class_name} native_methods="
+                        f"{','.join(delegation.native_methods)} "
+                        f"expected_libraries={','.join(delegation.library_names) or '(unresolved)'}"
+                    ),
+                )
+            )
+            continue
+        for matched in matched_siblings:
+            # Format is `<delegating class> -> <matched sibling containment
+            # path>` — parsed back apart by correlator/link.py to tie the
+            # JVM-side finding to the M3 evidence found in that specific
+            # file (rule 4, the managed-to-native bridge). Neither half can
+            # contain " -> " (class internal names use `/`/`$`; containment
+            # paths render with `!/`), so this split is unambiguous.
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.NATIVE_DELEGATION_RESOLVED,
+                    detail=f"{delegation.class_name} -> {matched.containment.render()}",
+                )
+            )
+
+    return evidence, coverage, fingerprints
+
+
+def _analyze_managed_dex_group(
+    group: list[tuple[ExtractedFile, bytes]],
+    siblings: list[ExtractedFile],
+    artifact_path: str,
+    containment_chain: tuple[str, ...],
+) -> tuple[list[EvidenceRecord], list[CoverageRecord]]:
+    """Gap-closure roadmap Phase 1: every `classes.dex`/`classesN.dex` file
+    from the same immediate containing archive (an APK's multidex files,
+    most commonly) is analyzed together in one shared androguard `Analysis`
+    (see `dex_resolver.analyze_dex_group`) — the DEX analogue of
+    `_analyze_managed_jvm_group`'s per-jar class grouping, and the same
+    "match a native-delegation target against a sibling in this containment
+    unit" pattern, reused via `_expected_library_basenames`."""
+    evidence: list[EvidenceRecord] = []
+    coverage: list[CoverageRecord] = []
+
+    if not androguard_available():
+        coverage.append(
+            CoverageRecord(
+                CoverageFlag.ANDROID_LIB_MISSING,
+                detail="androguard not installed — install the 'android' extra to analyze DEX",
+            )
+        )
+        return evidence, coverage
+
+    dex_blobs = [data for _extracted_file, data in group]
+    result = analyze_dex_group(dex_blobs, artifact_path, containment_chain)
+    evidence.extend(result.evidence)
+    coverage.extend(result.coverage)
+
+    for delegation in result.native_delegations:
+        expected = _expected_library_basenames(delegation.library_names)
+        matched_siblings = [
+            sibling for sibling in siblings if Path(sibling.containment.parts[-1]).name in expected
+        ]
+        if not matched_siblings:
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.NATIVE_DELEGATION_LIBRARY_NOT_FOUND,
+                    detail=(
+                        f"{delegation.class_name} native_methods="
+                        f"{','.join(delegation.native_methods)} "
+                        f"expected_libraries={','.join(delegation.library_names) or '(unresolved)'}"
+                    ),
+                )
+            )
+            continue
+        for matched in matched_siblings:
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.NATIVE_DELEGATION_RESOLVED,
+                    detail=f"{delegation.class_name} -> {matched.containment.render()}",
+                )
+            )
+
+    return evidence, coverage
+
+
+def scan_artifact(
+    path: Path,
+    *,
+    logger: Logger,
+    temp_dir_factory: TempDirFactory,
+    limits: ExtractLimits | None = None,
+) -> ScanResult:
+    """Extracts, routes, and analyzes every file reachable from ``path``,
+    returning one aggregated :class:`ScanResult`. The only function this
+    package's public ``scan()`` entry point calls."""
+    resolved_limits = limits or ExtractLimits()
+    evidence: list[EvidenceRecord] = []
+    coverage: list[CoverageRecord] = []
+    fingerprints: list[LibraryFingerprint] = []
+    files_skipped: list[str] = []
+    files_scanned = 0
+    id_counter = [0]
+    dedup = DedupCache()
+
+    with temp_dir_factory() as tmp_dir_str:
+        tmp_dir = Path(tmp_dir_str)
+        extraction = extract_recursive(path, path.name, tmp_dir, resolved_limits)
+        coverage.extend(extraction.coverage)
+
+        # Every MANAGED_JVM-routed `.class` file is deferred into a group
+        # keyed by its immediate containing archive (e.g. one `.jar`) rather
+        # than analyzed in isolation — cross-class resolution needs sibling
+        # classes, which a single extracted file can't provide on its own.
+        jvm_groups: dict[tuple[str, ...], list[tuple[ExtractedFile, bytes]]] = {}
+        # Same deferred-grouping reasoning as jvm_groups, applied to
+        # classes.dex/classesN.dex — a multidex APK's dex files all need to
+        # resolve through one shared androguard Analysis (see
+        # dex_resolver.analyze_dex_group), not one at a time.
+        dex_groups: dict[tuple[str, ...], list[tuple[ExtractedFile, bytes]]] = {}
+        siblings_by_parent: dict[tuple[str, ...], list[ExtractedFile]] = {}
+
+        for extracted_file in extraction.files:
+            parent_key = extracted_file.containment.as_tuple()[:-1]
+            siblings_by_parent.setdefault(parent_key, []).append(extracted_file)
+
+            dedup_result = dedup.register(extracted_file.local_path, extracted_file.containment)
+            if dedup_result.is_duplicate:
+                logger.debug(
+                    "skipping %s: duplicate of %s",
+                    extracted_file.containment.render(),
+                    dedup_result.first_seen.render(),
+                )
+                files_skipped.append(extracted_file.containment.render())
+                continue
+
+            files_scanned += 1
+            plan = route(extracted_file.local_path)
+            data = extracted_file.local_path.read_bytes()
+
+            if AnalyzerTarget.MANAGED_JVM in plan.targets:
+                jvm_groups.setdefault(parent_key, []).append((extracted_file, data))
+                coverage.extend(plan.coverage)
+                continue
+
+            if AnalyzerTarget.MANAGED_DEX in plan.targets:
+                dex_groups.setdefault(parent_key, []).append((extracted_file, data))
+                coverage.extend(plan.coverage)
+                continue
+
+            file_evidence, file_coverage, file_fingerprints = _analyze_one_file(
+                extracted_file, plan, data, str(path), tmp_dir, logger, id_counter
+            )
+            evidence.extend(file_evidence)
+            coverage.extend(file_coverage)
+            fingerprints.extend(file_fingerprints)
+
+        for parent_key, group in jvm_groups.items():
+            group_evidence, group_coverage, group_fingerprints = _analyze_managed_jvm_group(
+                group, siblings_by_parent.get(parent_key, []), str(path), parent_key, id_counter
+            )
+            evidence.extend(group_evidence)
+            coverage.extend(group_coverage)
+            fingerprints.extend(group_fingerprints)
+
+        for parent_key, dex_group in dex_groups.items():
+            dex_evidence, dex_coverage = _analyze_managed_dex_group(
+                dex_group, siblings_by_parent.get(parent_key, []), str(path), parent_key
+            )
+            evidence.extend(dex_evidence)
+            coverage.extend(dex_coverage)
+
+    final_evidence = tuple(evidence)
+    final_coverage = tuple(coverage)
+    disabled_directives = _collect_disabled_algorithm_directives(final_evidence)
+    return ScanResult(
+        artifact_path=str(path),
+        evidence=final_evidence,
+        coverage=final_coverage,
+        files_scanned=files_scanned,
+        files_skipped=tuple(files_skipped),
+        assets=correlate(final_evidence, final_coverage, tuple(fingerprints), disabled_directives),
+    )

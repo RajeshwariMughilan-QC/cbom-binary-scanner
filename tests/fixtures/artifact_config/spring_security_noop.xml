@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    A real Spring Security XML bean definition using the real, built-in
+    `NoOpPasswordEncoder` class (fully-qualified name confirmed against
+    Spring Security's own reference docs, fetched this session:
+    "Prior to Spring Security 5.0, the default PasswordEncoder was
+    NoOpPasswordEncoder, which required plain-text passwords" —
+    docs.spring.io/spring-security/reference/features/authentication/
+    password-storage.html). A genuine weak-algorithm finding: plaintext
+    password storage, not a happy-path example.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id="passwordEncoder"
+          class="org.springframework.security.crypto.password.NoOpPasswordEncoder"
+          factory-method="getInstance"/>
+</beans>

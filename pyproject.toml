@@ -1,0 +1,139 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cbom-binary-scanner"
+version = "0.1.0"
+description = "Standalone CBOM (Cryptography Bill of Materials) scanner for compiled binaries, built for PQC migration analysis."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "QClairVoyance" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "yara-python>=4.5",
+    # Tiny, pure-Python, no compiled extension — a hard dependency rather
+    # than an optional extra, since every cert/keystore/config file M4
+    # parses is hostile input and XXE/billion-laughs protection for the
+    # Android Network Security Config XML parser is not optional.
+    "defusedxml>=0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "hypothesis>=6.100",
+    "mypy>=1.10",
+    "ruff>=0.6",
+    "pre-commit>=3.7",
+    "jsonschema>=4.20",
+    "types-PyYAML>=6.0",
+]
+archives = [
+    "pycdlib>=1.14",
+    "rpmfile>=2.1",
+    "zstandard>=0.22",
+]
+certs = [
+    "cryptography>=42",
+    "pyjks>=20.0",
+    "pyyaml>=6.0",
+]
+android = [
+    "androguard>=4.1.4",
+]
+macho = [
+    # Ships its own py.typed marker + full .pyi stubs (confirmed against
+    # the installed package) — no mypy override needed, unlike every other
+    # optional native-parsing dependency here.
+    "lief>=1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cbom_binary_scanner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=cbom_binary_scanner --cov-branch --cov-report=term-missing --cov-fail-under=90"
+
+[tool.coverage.run]
+branch = true
+source = ["cbom_binary_scanner"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle / pyflakes
+    "I",             # isort
+    "UP",            # pyupgrade
+    "B",             # bugbear
+    "C4",            # comprehensions
+    "SIM",           # simplify
+    "S",             # bandit-equivalent security checks
+    "RUF",           # ruff-native rules
+]
+ignore = [
+    "S101",  # assert is fine in tests; enforced per-file below for src
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+exclude = ["tests/typing/fixtures/"]
+warn_unreachable = true
+disallow_any_explicit = false
+disallow_any_generics = true
+no_implicit_reexport = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+# yara-python ships no type stubs / py.typed marker.
+module = "yara"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# rpmfile ships no type stubs / py.typed marker (pycdlib and zstandard do).
+module = "rpmfile"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# jsonschema ships no py.typed marker on this version — test-only dependency
+# (schema validation for the M8 CycloneDX emitter's own tests).
+module = "jsonschema"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# pyjks ships no type stubs / py.typed marker.
+module = "jks"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# defusedxml ships no py.typed marker.
+module = "defusedxml.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# androguard ships no py.typed marker.
+module = "androguard.*"
+ignore_missing_imports = true

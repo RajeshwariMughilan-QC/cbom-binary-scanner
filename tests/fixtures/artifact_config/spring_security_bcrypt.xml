@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    A real Spring Security XML bean definition using the real, built-in
+    `BCryptPasswordEncoder` class (fully-qualified name and constructor
+    signature confirmed against Spring Security's own reference docs,
+    fetched this session: docs.spring.io/spring-security/reference/
+    features/authentication/password-storage.html cites
+    `new BCryptPasswordEncoder(16)` as the real strength-overriding
+    constructor form — "You are encouraged to tune the strength parameter").
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id="passwordEncoder"
+          class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder">
+        <constructor-arg name="strength" value="16"/>
+    </bean>
+</beans>

@@ -1,0 +1,14 @@
+# A `[ssl_sect]`-shaped OpenSSL config block using the real, documented
+# directive names confirmed against OpenSSL's own upstream documentation
+# this session (fetched from github.com/openssl/openssl, not paraphrased):
+# doc/man3/SSL_CONF_cmd.pod's "MinProtocol"/"MaxProtocol"/"CipherString"/
+# "Ciphersuites" entries, and doc/man5/config.pod's own named-section
+# worked example (`[tls_system_default]` there; `[ssl_sect]` here, per this
+# project's own naming — real deployments use either name interchangeably,
+# which is exactly why openssl_config.py scans every section rather than
+# hardcoding one name).
+[ssl_sect]
+MinProtocol = TLSv1.2
+MaxProtocol = TLSv1.3
+CipherString = DEFAULT@SECLEVEL=2
+Ciphersuites = TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256

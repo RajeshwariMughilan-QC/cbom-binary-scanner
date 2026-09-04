@@ -1,0 +1,16 @@
+# The same real Spring Boot server.ssl.* keys as application.properties,
+# in YAML form (Spring Boot 2.7+'s PEM-based `certificate`/
+# `certificate-private-key` config also cited real by the same reference
+# page, used here instead of key-store-type to prove both real property
+# shapes normalize the same way).
+server:
+  ssl:
+    protocol: TLSv1.3
+    enabled-protocols:
+      - TLSv1.2
+      - TLSv1.3
+    ciphers:
+      - TLS_AES_128_GCM_SHA256
+      - TLS_AES_256_GCM_SHA384
+    certificate: classpath:certs/server.pem
+    certificate-private-key: classpath:certs/server-key.pem

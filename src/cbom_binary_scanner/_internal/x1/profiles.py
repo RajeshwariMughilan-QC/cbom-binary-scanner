@@ -1,0 +1,635 @@
+"""The starter detection profiles (architecture doc §17's "first three
+engineering tasks"; handoff doc §8 priority #1). Originally 10; `SHA_256`
+was added during the gap-closure pass so N3's YARA rules could be generated
+from profile data instead of hardcoded separately (see native/constants.py).
+
+Every big-integer constant below is either a direct algebraic expression
+(``2**255 - 19``) or computed by a short, checked-in derivation function —
+never a hex literal transcribed from memory. Where a constant could not be
+independently verified within this pass (secp384r1's `b` coefficient; the
+ML-KEM/ML-DSA NTT zeta *tables*, as opposed to their scalar parameters),
+it is omitted rather than risk shipping something silently wrong — see
+docs/x1-knowledge-base.md's "verification standard" section and the
+coverage-backlog note at the bottom of this file.
+"""
+
+from __future__ import annotations
+
+from cbom_binary_scanner._internal.x1.derivations import (
+    SHA1_INITIAL_HASH,
+    compute_aes_sbox,
+    compute_sha256_initial_hash,
+    compute_sha384_initial_hash,
+    compute_sha512_initial_hash,
+)
+from cbom_binary_scanner._internal.x1.schema import (
+    BigIntegerConstant,
+    DetectionProfile,
+    FixedByteMarker,
+    QuantumRisk,
+)
+
+# --- Elliptic curves -----------------------------------------------------
+
+CURVE25519_PRIME = 2**255 - 19  # RFC 7748 §4.1
+
+CURVE25519 = DetectionProfile(
+    registry_ref="curve25519",
+    family="montgomery-curve",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("X25519", "crypto_scalarmult_curve25519", "curve25519_donna"),
+    oids=("1.3.101.110",),  # RFC 8410 §3 — id-X25519
+    big_integer_constants=(
+        BigIntegerConstant("p", CURVE25519_PRIME, is_modulus=True),
+        # a24 = (486662 - 2) / 4 (RFC 7748 §4.1) — the Montgomery curve
+        # coefficient constant, small and appears in nearly every
+        # implementation regardless of field-element representation.
+        BigIntegerConstant("a24", (486662 - 2) // 4),
+    ),
+    fixed_byte_markers=(),
+    sources=("RFC 7748 §4.1 (field prime, curve coefficient)",),
+)
+
+ED25519 = DetectionProfile(
+    registry_ref="ed25519",
+    family="twisted-edwards-curve",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("ED25519_sign", "ed25519_sign", "crypto_sign_ed25519"),
+    oids=("1.3.101.112",),  # RFC 8410 §3 — id-Ed25519
+    # Same underlying field prime as Curve25519 (RFC 8032 §5.1) — the two
+    # profiles are kept distinct because they're different algorithm
+    # identities (signature vs. key agreement) despite sharing a field.
+    big_integer_constants=(BigIntegerConstant("p", CURVE25519_PRIME, is_modulus=True),),
+    fixed_byte_markers=(),
+    sources=("RFC 8032 §5.1 (field prime, shared with Curve25519)",),
+)
+
+SECP256R1_PRIME = 2**256 - 2**224 + 2**192 + 2**96 - 1  # FIPS 186-4 D.1.2.3
+# Verified against the FIPS 186-4 published generator point (Gx, Gy) via
+# the curve equation y^2 = x^3 - 3x + b (mod p) rather than trusted as a
+# bare transcription — see tests/_internal/x1/test_profiles.py.
+SECP256R1_B = int("5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b", 16)
+
+SECP256R1 = DetectionProfile(
+    registry_ref="secp256r1",
+    family="weierstrass-curve",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("EC_KEY_new_by_curve_name", "prime256v1"),
+    oids=("1.2.840.10045.3.1.7",),  # SEC 2 / RFC 5480 — prime256v1 / NIST P-256
+    big_integer_constants=(
+        BigIntegerConstant("p", SECP256R1_PRIME, is_modulus=True),
+        BigIntegerConstant("b", SECP256R1_B),
+    ),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 186-4 Appendix D.1.2.3 (field prime)",
+        "FIPS 186-4 D.1.2.3 curve coefficient b, verified against the "
+        "published generator point rather than transcribed alone",
+    ),
+)
+
+SECP384R1_PRIME = 2**384 - 2**128 - 2**96 + 2**32 - 1  # FIPS 186-4 D.1.2.4
+
+SECP384R1 = DetectionProfile(
+    registry_ref="secp384r1",
+    family="weierstrass-curve",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("EC_KEY_new_by_curve_name", "secp384r1"),
+    oids=("1.3.132.0.34",),  # SEC 2 — secp384r1 / NIST P-384
+    big_integer_constants=(BigIntegerConstant("p", SECP384R1_PRIME, is_modulus=True),),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 186-4 Appendix D.1.2.4 (field prime, formula-derived)",
+        "Curve coefficient b intentionally omitted — could not be verified "
+        "independently within this pass; see docs/x1-knowledge-base.md backlog",
+    ),
+)
+
+SECP256K1_PRIME = 2**256 - 2**32 - 977  # SEC 2 §2.4.1
+
+SECP256K1 = DetectionProfile(
+    registry_ref="secp256k1",
+    family="weierstrass-curve",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("EC_KEY_new_by_curve_name", "secp256k1"),
+    oids=("1.3.132.0.10",),  # SEC 2 — secp256k1
+    big_integer_constants=(BigIntegerConstant("p", SECP256K1_PRIME, is_modulus=True),),
+    fixed_byte_markers=(),
+    sources=("SEC 2 §2.4.1 (field prime)",),
+)
+
+SECP521R1_PRIME = 2**521 - 1  # FIPS 186-4 Appendix D.1.2.5 — a Mersenne prime
+
+SECP521R1 = DetectionProfile(
+    registry_ref="secp521r1",
+    family="weierstrass-curve",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("EC_KEY_new_by_curve_name", "secp521r1"),
+    oids=("1.3.132.0.35",),  # RFC 5480 §2.1.1.1 / SEC 2 — secp521r1 / NIST P-521
+    big_integer_constants=(BigIntegerConstant("p", SECP521R1_PRIME, is_modulus=True),),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 186-4 Appendix D.1.2.5 (field prime, formula-derived; a well-known "
+        "Mersenne prime, independently confirmed prime by Miller-Rabin — see "
+        "tests/_internal/x1/test_profiles.py)",
+        "Curve coefficient b intentionally omitted — same unverified-within-this-pass "
+        "limitation as secp384r1's b; see docs/x1-knowledge-base.md backlog",
+    ),
+)
+
+# RFC 7748 §4.2 — the "Goldilocks" prime, shared by both X448 (key agreement)
+# and Ed448 (signatures) below, the same "distinct profiles, shared field"
+# relationship Curve25519/Ed25519 already establish above.
+CURVE448_PRIME = 2**448 - 2**224 - 1
+
+X448_A24 = (156326 - 2) // 4  # RFC 7748 §5 — A=156326 for curve448, a24=(A-2)/4=39081
+
+X448 = DetectionProfile(
+    registry_ref="x448",
+    family="montgomery-curve",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("X448", "crypto_scalarmult_curve448"),
+    oids=("1.3.101.111",),  # RFC 8410 §3 — id-X448
+    big_integer_constants=(
+        BigIntegerConstant("p", CURVE448_PRIME, is_modulus=True),
+        BigIntegerConstant("a24", X448_A24),
+    ),
+    fixed_byte_markers=(),
+    sources=("RFC 7748 §4.2/§5 (field prime, curve coefficient a24=39081)",),
+)
+
+# RFC 8032 §5.2 — Ed448 uses an *untwisted* Edwards curve (a=1), unlike
+# Ed25519's twisted form (a=-1); d = -39081 mod p, the same 39081 magnitude
+# as X448's a24 above by the RFC's own birational-equivalence construction
+# between the Montgomery and Edwards forms of the same underlying curve.
+ED448_D = (CURVE448_PRIME - 39081) % CURVE448_PRIME
+
+ED448 = DetectionProfile(
+    registry_ref="ed448",
+    family="edwards-curve",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("ED448_sign", "ed448_sign", "crypto_sign_ed448"),
+    oids=("1.3.101.113",),  # RFC 8410 §3 — id-Ed448
+    big_integer_constants=(
+        BigIntegerConstant("p", CURVE448_PRIME, is_modulus=True),
+        BigIntegerConstant("d", ED448_D),
+    ),
+    fixed_byte_markers=(),
+    sources=("RFC 8032 §5.2 (field prime shared with X448 per RFC 7748 §4.2; d = -39081 mod p)",),
+)
+
+# --- RSA -------------------------------------------------------------------
+
+RSA = DetectionProfile(
+    registry_ref="rsa",
+    family="rsa",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("RSA_generate_key_ex", "rsa_generate_key"),
+    oids=("1.2.840.113549.1.1.1",),  # RFC 8017 A.1 — rsaEncryption
+    big_integer_constants=(),  # the modulus is per-key, not a fixed constant
+    fixed_byte_markers=(
+        # PKCS#1 v1.5 DigestInfo prefix for SHA-256 (RFC 8017 §9.2, Note 1) —
+        # a fixed ASN.1 DER byte sequence by definition, not a mathematical
+        # value with multiple storage representations, so nothing to
+        # materialize. RSA has no other fixed constant; e=0x10001 alone is
+        # too common a value to use as a marker (handoff doc §7.4).
+        FixedByteMarker(
+            "digestinfo_sha256_prefix",
+            bytes.fromhex("3031300d060960864801650304020105000420"),
+        ),
+    ),
+    sources=("RFC 8017 (rsaEncryption OID, DigestInfo prefix)",),
+)
+
+RSA_PSS = DetectionProfile(
+    registry_ref="rsa-pss",
+    family="rsa",
+    quantum_risk=QuantumRisk.BROKEN,
+    # Real, exported OpenSSL libcrypto symbols (confirmed against the
+    # current openssl/openssl include/openssl/rsa.h) — distinct from plain
+    # RSA's PKCS#1 v1.5 call sites, so a real, separately-attributable
+    # operation identity, not a family collapsed into bare "rsa".
+    symbols=("RSA_padding_add_PKCS1_PSS", "RSA_verify_PKCS1_PSS"),
+    oids=("1.2.840.113549.1.1.10",),  # RFC 8017 Appendix A.2.3 — id-RSASSA-PSS
+    big_integer_constants=(),
+    # No DigestInfo-style fixed byte marker applies — that ASN.1 prefix is
+    # specific to PKCS#1 v1.5 padding (RSA's own profile above); PSS's
+    # padding is randomized (a per-signature salt), so there is no fixed
+    # byte sequence to cite here.
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 8017 Appendix A.2.3 (id-RSASSA-PSS OID); symbols confirmed against "
+        "openssl/openssl's current include/openssl/rsa.h",
+    ),
+)
+
+RSA_OAEP = DetectionProfile(
+    registry_ref="rsa-oaep",
+    family="rsa",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("RSA_padding_add_PKCS1_OAEP", "RSA_padding_check_PKCS1_OAEP"),
+    oids=("1.2.840.113549.1.1.7",),  # RFC 8017 Appendix A.2.1 — id-RSAES-OAEP
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 8017 Appendix A.2.1 (id-RSAES-OAEP OID); symbols confirmed against "
+        "openssl/openssl's current include/openssl/rsa.h",
+    ),
+)
+
+# --- Diffie-Hellman ----------------------------------------------------
+
+DH_MODP_GROUP14_PRIME = int(
+    "FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD1"
+    "29024E088A67CC74020BBEA63B139B22514A08798E3404DD"
+    "EF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245"
+    "E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7ED"
+    "EE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3D"
+    "C2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F"
+    "83655D23DCA3AD961C62F356208552BB9ED529077096966D"
+    "670C354E4ABC9804F1746C08CA18217C32905E462E36CE3B"
+    "E39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9"
+    "DE2BCBF6955817183995497CEA956AE515D2261898FA0510"
+    "15728E5A8AACAA68FFFFFFFFFFFFFFFF",
+    16,
+)  # RFC 3526 §3 — verified prime and (p-1)/2 also prime (safe-prime
+# structure required of a MODP group) via Miller-Rabin — see
+# tests/_internal/x1/test_profiles.py.
+
+DH_MODP_GROUP14 = DetectionProfile(
+    registry_ref="modp-group-14",
+    family="finite-field-diffie-hellman",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("DH_get_2048_256", "EVP_PKEY_CTX_set_dh_nid"),
+    # RFC 8017 A.3 — dhKeyAgreement (generic; RFC 3526 groups have no per-group OID)
+    oids=("1.2.840.113549.1.3.1",),
+    big_integer_constants=(BigIntegerConstant("p", DH_MODP_GROUP14_PRIME, is_modulus=True),),
+    fixed_byte_markers=(),
+    sources=("RFC 3526 §3 (2048-bit MODP Group 14 prime)",),
+)
+
+# RFC 3526 §5 — 4096-bit MODP Group 16. Unlike group 14 above (hand-typed
+# hex, no closed algebraic form given by the RFC), OpenSSL's own source
+# (crypto/bn/bn_dh.c) cites a genuine closed-form construction for this
+# prime: 2^4096 - 2^4032 - 1 + 2^64 * (floor(2^3966 * pi) + 240904). This
+# value was independently computed from that formula (via a from-scratch
+# Chudnovsky-algorithm pi computation, not a library's pi constant) rather
+# than transcribed from any single hex listing, and cross-checked against
+# OpenSSL's own compiled-in limb values at both ends of the number — see
+# tests/_internal/x1/test_profiles.py.
+DH_MODP_GROUP16_PRIME = int(
+    "FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD12"
+    "9024E088A67CC74020BBEA63B139B22514A08798E3404DDEF"
+    "9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E48"
+    "5B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE38"
+    "6BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007"
+    "CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D"
+    "23DCA3AD961C62F356208552BB9ED529077096966D670C354"
+    "E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C"
+    "180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF69"
+    "55817183995497CEA956AE515D2261898FA051015728E5A8A"
+    "AAC42DAD33170D04507A33A85521ABDF1CBA64ECFB850458D"
+    "BEF0A8AEA71575D060C7DB3970F85A6E1E4C7ABF5AE8CDB09"
+    "33D71E8C94E04A25619DCEE3D2261AD2EE6BF12FFA06D98A0"
+    "864D87602733EC86A64521F2B18177B200CBBE117577A615D"
+    "6C770988C0BAD946E208E24FA074E5AB3143DB5BFCE0FD108"
+    "E4B82D120A92108011A723C12A787E6D788719A10BDBA5B26"
+    "99C327186AF4E23C1A946834B6150BDA2583E9CA2AD44CE8D"
+    "BBBC2DB04DE8EF92E8EFC141FBECAA6287C59474E6BC05D99"
+    "B2964FA090C3A2233BA186515BE7ED1F612970CEE2D7AFB81"
+    "BDD762170481CD0069127D5B05AA993B4EA988D8FDDC186FF"
+    "B7DC90A6C08F4DF435C934063199FFFFFFFFFFFFFFFF",
+    16,
+)
+
+DH_MODP_GROUP16 = DetectionProfile(
+    registry_ref="modp-group-16",
+    family="finite-field-diffie-hellman",
+    quantum_risk=QuantumRisk.BROKEN,
+    symbols=("DH_get_4096_256", "EVP_PKEY_CTX_set_dh_nid"),
+    oids=("1.2.840.113549.1.3.1",),  # RFC 8017 A.3 — dhKeyAgreement (generic, as group 14)
+    big_integer_constants=(BigIntegerConstant("p", DH_MODP_GROUP16_PRIME, is_modulus=True),),
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 3526 §5 (4096-bit MODP Group 16); prime computed algebraically from "
+        "OpenSSL's own cited closed-form construction rather than transcribed, "
+        "cross-checked against OpenSSL's compiled-in limb values",
+    ),
+)
+
+# --- AES-256 / SHA-256 (symmetric baseline — proves the schema handles the
+# *easy* case, and is now the actual source N3 generates its YARA rules from
+# — see native/constants.py). Nothing to materialize as a big integer (no
+# field prime); the S-box/initial-hash bytes are exact fixed constants.
+
+AES_256 = DetectionProfile(
+    registry_ref="aes-256-gcm",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.RESISTANT,  # architecture §12: AES-256 -> level 4-5
+    symbols=("AES_set_encrypt_key", "aes_encrypt", "EVP_aes_256_gcm"),
+    oids=("2.16.840.1.101.3.4.1.46",),  # NIST CSOR arc — aes256-GCM
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("sbox", compute_aes_sbox()),),
+    sources=(
+        "NIST CSOR OID arc",
+        "S-box derived algebraically (GF(2^8) multiplicative inverse + FIPS 197 "
+        "affine transform) in x1/derivations.py — never hand-typed hex",
+    ),
+)
+
+SHA_256 = DetectionProfile(
+    registry_ref="sha-256",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # architecture §12: SHA-256 -> level 1-2
+    symbols=("SHA256_Init", "sha256_process"),
+    oids=("2.16.840.1.101.3.4.2.1",),  # NIST CSOR arc — id-sha256
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("initial_hash", compute_sha256_initial_hash()),),
+    sources=(
+        "NIST CSOR OID arc",
+        "Initial hash values derived algebraically per FIPS 180-4 §5.3.3 "
+        "(first 32 bits of the fractional part of sqrt of the first 8 primes) "
+        "in x1/derivations.py — never hand-typed hex",
+    ),
+)
+
+SHA_1 = DetectionProfile(
+    registry_ref="sha-1",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.BROKEN,  # architecture §12: SHA-1 -> already broken classically
+    symbols=("SHA1_Init", "sha1_block_data_order"),
+    oids=("1.3.14.3.2.26",),  # RFC 3279 §2.1.3 — OIW arc, id-sha1 (not NIST CSOR)
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("initial_hash", SHA1_INITIAL_HASH),),
+    sources=(
+        "RFC 3279 §2.1.3 (id-sha1 OID)",
+        "Initial hash values are FIPS 180-4 §5.3.1's five *fixed* words "
+        "(not formula-derived, unlike SHA-2) — cross-checked against "
+        "RFC 3174 §6.1, which defines the identical algorithm independently",
+        "OID confirmed present in real corpus/build/openssl's libcrypto.a via "
+        "N2 OID scanning. The 'initial_hash' constant marker, unlike SHA-256/"
+        "384/512's, did NOT hit in either corpus/build/openssl or "
+        "corpus/build/boringssl's libcrypto.a — a real, honestly-reported "
+        "negative result (SHA-1's 5-word IV is small enough that real "
+        "compilers plausibly emit it as immediate loads rather than a "
+        "static table, unlike the larger SHA-2 IVs), not silently hidden",
+    ),
+)
+
+SHA_384 = DetectionProfile(
+    registry_ref="sha-384",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.RESISTANT_HIGH,  # architecture §12: SHA-384 -> level 4-5
+    symbols=("SHA384_Init", "sha512_block_data_order"),
+    oids=("2.16.840.1.101.3.4.2.2",),  # NIST CSOR arc — id-sha384
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("initial_hash", compute_sha384_initial_hash()),),
+    sources=(
+        "NIST CSOR OID arc",
+        "Initial hash values derived algebraically per FIPS 180-4 §5.3.4 "
+        "(first 64 bits of the fractional part of sqrt of the 9th-16th primes) "
+        "in x1/derivations.py — never hand-typed hex",
+    ),
+)
+
+SHA_512 = DetectionProfile(
+    registry_ref="sha-512",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.RESISTANT_HIGH,  # architecture §12: SHA-512 -> level 4-5
+    symbols=("SHA512_Init", "sha512_block_data_order"),
+    oids=("2.16.840.1.101.3.4.2.3",),  # NIST CSOR arc — id-sha512
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("initial_hash", compute_sha512_initial_hash()),),
+    sources=(
+        "NIST CSOR OID arc",
+        "Initial hash values derived algebraically per FIPS 180-4 §5.3.5 "
+        "(first 64 bits of the fractional part of sqrt of the first 8 primes — "
+        "the *same* primes SHA-256 uses, confirmed by the upper 32 bits of "
+        "each word matching SHA-256's IV exactly) in x1/derivations.py — "
+        "never hand-typed hex",
+    ),
+)
+
+CHACHA20_POLY1305 = DetectionProfile(
+    registry_ref="chacha20-poly1305",
+    family="stream-cipher-aead",
+    quantum_risk=QuantumRisk.RESISTANT_HIGH,  # 256-bit key, same bucket as AES-256
+    symbols=("EVP_chacha20_poly1305", "ChaCha20_ctr32"),
+    # No widely-recognized ASN.1/PKIX OID exists for this AEAD construction
+    # (confirmed: IANA's AEAD-algorithm registry at iana.org/assignments/
+    # aead-parameters uses its own small-integer numbering, not ASN.1 OIDs —
+    # AEAD_CHACHA20_POLY1305 is numeric ID 29 there, not a dotted OID) —
+    # leaving this empty is the honest choice, not an invented value.
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=(
+        # RFC 8439 §2.3 — the four constant words that initialize every
+        # ChaCha20 block, which decode to this exact ASCII string (verified
+        # byte-for-byte, not assumed from the hex alone).
+        FixedByteMarker("constant", b"expand 32-byte k"),
+    ),
+    sources=(
+        "RFC 8439 §2.3 (block-function constant, real ASCII bytes verified "
+        "by decoding the RFC's own four hex words)",
+        "IANA AEAD-parameters registry confirms no ASN.1 OID exists for "
+        "this construction (numeric ID 29 there is a different, non-OID "
+        "numbering scheme) — oids intentionally left empty",
+    ),
+)
+
+# --- Post-quantum ----------------------------------------------------------
+
+# Scalar NTT parameters only — verified algebraically (see
+# tests/_internal/x1/test_profiles.py): q is prime, qinv = q^-1 mod 2^16
+# exactly, R = 2^16 mod q exactly, matching the pqcrystals-kyber reference
+# implementation's QINV/parameters. The full 128-entry bit-reversed zeta
+# table is NOT included — generating it correctly requires matching the
+# reference implementation's exact bit-reversal and Montgomery-domain
+# convention, which needs cross-validation against PQClean/pqcrystals
+# source this pass didn't have time to do rigorously; see the backlog note
+# at the bottom of this file rather than shipping a possibly-wrong table.
+ML_KEM_768_Q = 3329
+ML_KEM_768_QINV = pow(ML_KEM_768_Q, -1, 65536)  # 62209, matches reference QINV
+ML_KEM_768_R = (1 << 16) % ML_KEM_768_Q  # 2285, matches reference MONT constant
+
+ML_KEM_768 = DetectionProfile(
+    registry_ref="ml-kem-768",
+    family="module-lattice-kem",
+    quantum_risk=QuantumRisk.RESISTANT,  # FIPS 203 category 3
+    symbols=("PQCLEAN_MLKEM768_CLEAN_crypto_kem_keypair", "ml_kem_768_keygen"),
+    oids=("2.16.840.1.101.3.4.4.2",),
+    big_integer_constants=(
+        BigIntegerConstant("q", ML_KEM_768_Q),
+        BigIntegerConstant("qinv_mod_2_16", ML_KEM_768_QINV),
+        BigIntegerConstant("r_mod_q", ML_KEM_768_R),
+    ),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 203 (q = 3329)",
+        "qinv/R derived algebraically as q^-1 mod 2^16 and 2^16 mod q respectively, "
+        "confirmed to match the pqcrystals-kyber reference implementation's "
+        "published QINV=62209 and MONT=2285 constants",
+    ),
+)
+
+# FIPS 203 defines a single ring Z_q[X]/(X^256+1) with q=3329 shared by
+# *every* ML-KEM parameter set (512/768/1024) — only the module rank k (and
+# other structural parameters, not the scalars below) differ per set. So
+# ML-KEM-512/1024 reuse ML_KEM_768's already-verified q/qinv/R directly
+# rather than re-deriving the same math a second and third time; only each
+# parameter set's own real, separately-assigned OID differs.
+ML_KEM_512 = DetectionProfile(
+    registry_ref="ml-kem-512",
+    family="module-lattice-kem",
+    quantum_risk=QuantumRisk.RESISTANT,  # FIPS 203 category 1
+    symbols=("PQCLEAN_MLKEM512_CLEAN_crypto_kem_keypair", "ml_kem_512_keygen"),
+    oids=("2.16.840.1.101.3.4.4.1",),  # NIST CSOR kems arc — id-alg-ml-kem-512
+    big_integer_constants=(
+        BigIntegerConstant("q", ML_KEM_768_Q),
+        BigIntegerConstant("qinv_mod_2_16", ML_KEM_768_QINV),
+        BigIntegerConstant("r_mod_q", ML_KEM_768_R),
+    ),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 203 (q = 3329, shared across every ML-KEM parameter set — see "
+        "ML_KEM_768's own sources for how q/qinv/R were verified)",
+        "NIST CSOR kems arc — id-alg-ml-kem-512",
+    ),
+)
+
+ML_KEM_1024 = DetectionProfile(
+    registry_ref="ml-kem-1024",
+    family="module-lattice-kem",
+    quantum_risk=QuantumRisk.RESISTANT,  # FIPS 203 category 5
+    symbols=("PQCLEAN_MLKEM1024_CLEAN_crypto_kem_keypair", "ml_kem_1024_keygen"),
+    oids=("2.16.840.1.101.3.4.4.3",),  # NIST CSOR kems arc — id-alg-ml-kem-1024
+    big_integer_constants=(
+        BigIntegerConstant("q", ML_KEM_768_Q),
+        BigIntegerConstant("qinv_mod_2_16", ML_KEM_768_QINV),
+        BigIntegerConstant("r_mod_q", ML_KEM_768_R),
+    ),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 203 (q = 3329, shared across every ML-KEM parameter set)",
+        "NIST CSOR kems arc — id-alg-ml-kem-1024",
+    ),
+)
+
+ML_DSA_65_Q = 2**23 - 2**13 + 1  # FIPS 204 — 8380417
+ML_DSA_65_ZETA = 1753  # primitive 512th root of unity mod q, verified below
+
+ML_DSA_65 = DetectionProfile(
+    registry_ref="ml-dsa-65",
+    family="module-lattice-signature",
+    quantum_risk=QuantumRisk.RESISTANT,  # FIPS 204 category 3
+    symbols=("PQCLEAN_MLDSA65_CLEAN_crypto_sign_keypair", "ml_dsa_65_keygen"),
+    oids=("2.16.840.1.101.3.4.3.18",),
+    big_integer_constants=(
+        BigIntegerConstant("q", ML_DSA_65_Q),
+        BigIntegerConstant("zeta", ML_DSA_65_ZETA),
+    ),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 204 (q = 2^23 - 2^13 + 1 = 8380417)",
+        "zeta=1753 verified as a primitive 512th root of unity mod q "
+        "(zeta^256 ≡ -1, zeta^512 ≡ 1 mod q) rather than trusted from "
+        "memory alone — see tests/_internal/x1/test_profiles.py",
+    ),
+)
+
+# FIPS 204 defines a single ring Z_q[X]/(X^256+1) with q=8380417 shared by
+# every ML-DSA parameter set (44/65/87) — same reasoning as
+# ML_KEM_512/1024 above, reusing ML_DSA_65's already-verified q/zeta.
+ML_DSA_44 = DetectionProfile(
+    registry_ref="ml-dsa-44",
+    family="module-lattice-signature",
+    quantum_risk=QuantumRisk.RESISTANT,  # FIPS 204 category 2
+    symbols=("PQCLEAN_MLDSA44_CLEAN_crypto_sign_keypair", "ml_dsa_44_keygen"),
+    oids=("2.16.840.1.101.3.4.3.17",),  # NIST CSOR sigAlgs arc — id-ml-dsa-44
+    big_integer_constants=(
+        BigIntegerConstant("q", ML_DSA_65_Q),
+        BigIntegerConstant("zeta", ML_DSA_65_ZETA),
+    ),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 204 (q = 8380417, shared across every ML-DSA parameter set — "
+        "see ML_DSA_65's own sources for how q/zeta were verified)",
+        "NIST CSOR sigAlgs arc — id-ml-dsa-44",
+    ),
+)
+
+ML_DSA_87 = DetectionProfile(
+    registry_ref="ml-dsa-87",
+    family="module-lattice-signature",
+    quantum_risk=QuantumRisk.RESISTANT,  # FIPS 204 category 5
+    symbols=("PQCLEAN_MLDSA87_CLEAN_crypto_sign_keypair", "ml_dsa_87_keygen"),
+    oids=("2.16.840.1.101.3.4.3.19",),  # NIST CSOR sigAlgs arc — id-ml-dsa-87
+    big_integer_constants=(
+        BigIntegerConstant("q", ML_DSA_65_Q),
+        BigIntegerConstant("zeta", ML_DSA_65_ZETA),
+    ),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 204 (q = 8380417, shared across every ML-DSA parameter set)",
+        "NIST CSOR sigAlgs arc — id-ml-dsa-87",
+    ),
+)
+
+# FIPS 205 defines 12 real parameter-set variants (SHA2/SHAKE x 128/192/256
+# x s/f). Only one representative profile is added here — the smallest/most
+# common, SHA2-128s — per the same "don't build for breadth you haven't
+# scoped" reasoning ADR 0004/0005/0007 already apply elsewhere; the other 11
+# are a real, tracked follow-up (docs/x1-knowledge-base.md), not silently
+# dropped. Unlike ML-KEM/ML-DSA, SLH-DSA is a hash-based (Merkle-tree/WOTS+)
+# signature scheme with no field prime to cite — big_integer_constants=()
+# is the correct, precedented shape here (RSA's profile already establishes
+# it), not a gap.
+SLH_DSA_SHA2_128S = DetectionProfile(
+    registry_ref="slh-dsa-sha2-128s",
+    family="hash-based-signature",
+    quantum_risk=QuantumRisk.RESISTANT,  # FIPS 205 category 1
+    symbols=("PQCLEAN_SPHINCSSHA2128SSIMPLE_CLEAN_crypto_sign_keypair",),
+    oids=("2.16.840.1.101.3.4.3.20",),  # NIST CSOR sigAlgs arc — id-slh-dsa-sha2-128s
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "NIST CSOR sigAlgs arc — id-slh-dsa-sha2-128s (sigAlgs 20, immediately "
+        "following ML-DSA-44/65/87's sigAlgs 17/18/19)",
+        "Symbol confirmed against PQClean's real crypto_sign/sphincs-sha2-128s-simple/clean/api.h",
+        "OID confirmed present via real corpus round-trip against a genuinely "
+        "compiled OpenSSL 3.5.8 libcrypto.a (tests/fixtures/native/"
+        "libcrypto_openssl_3_5_8_x86_64.a — built specifically for this, since "
+        "corpus/build/openssl's own 3.3.2 fixture predates OpenSSL's SLH-DSA "
+        "support, added in 3.5.0; see test_oid_scanner.py's module docstring "
+        "for exactly how this fixture was produced)",
+    ),
+)
+
+ALL_PROFILES: tuple[DetectionProfile, ...] = (
+    CURVE25519,
+    ED25519,
+    SECP256R1,
+    SECP384R1,
+    SECP256K1,
+    SECP521R1,
+    X448,
+    ED448,
+    RSA,
+    RSA_PSS,
+    RSA_OAEP,
+    DH_MODP_GROUP14,
+    DH_MODP_GROUP16,
+    AES_256,
+    SHA_256,
+    SHA_1,
+    SHA_384,
+    SHA_512,
+    CHACHA20_POLY1305,
+    ML_KEM_768,
+    ML_KEM_512,
+    ML_KEM_1024,
+    ML_DSA_65,
+    ML_DSA_44,
+    ML_DSA_87,
+    SLH_DSA_SHA2_128S,
+)
