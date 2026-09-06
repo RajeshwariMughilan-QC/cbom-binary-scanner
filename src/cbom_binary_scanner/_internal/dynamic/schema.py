@@ -221,6 +221,7 @@ class WorkloadSpec:
     workload_id: str
     launch: tuple[str, ...]
     timeout_seconds: int
+    runtime: RuntimeKind = RuntimeKind.NATIVE
     environment: tuple[tuple[str, str], ...] = ()
     expected_processes: tuple[str, ...] = ()
     expected_modules: tuple[str, ...] = ()
@@ -233,6 +234,7 @@ class WorkloadSpec:
             "workload_id": self.workload_id,
             "launch": list(self.launch),
             "timeout_seconds": self.timeout_seconds,
+            "runtime": self.runtime.value,
             "environment": dict(self.environment),
             "expected_processes": list(self.expected_processes),
             "expected_modules": list(self.expected_modules),

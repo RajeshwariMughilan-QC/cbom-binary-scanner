@@ -26,6 +26,15 @@ from cbom_binary_scanner._internal.dynamic.schema import (
 )
 
 
+class CollectorAttachError(Exception):
+    """Raised by `Collector.attach` on failure — attach-time permission
+    denial, an unsupported library version with no matching offset table,
+    the target having already exited, etc. One shared type across every
+    collector implementation so the orchestrator can catch it uniformly and
+    turn it into a `DYNAMIC_ATTACH_FAILED` coverage record without needing
+    to know which collector family raised it."""
+
+
 @dataclass(frozen=True)
 class AttachTarget:
     """What a `Collector` is asked to attach to — a running process the

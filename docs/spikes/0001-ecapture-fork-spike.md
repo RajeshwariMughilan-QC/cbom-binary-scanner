@@ -88,3 +88,22 @@ name table":
 the merged M6 plan. Re-run Test 1 against the real Phase 0 sandbox image before relying on it
 there, and give BoringSSL/GoTLS the same live-test treatment (not just source inspection) before
 Phase 2 hook-pack work touches them specifically.
+
+## Addendum (2026-09-04) — `--pid` filtering bug found while building the collector
+
+Building `collectors/ebpf_native.py` (Phase 9's first real collector) surfaced a genuine,
+reproducible bug in eCapture v2.5.2, not anticipated by this spike: **`--pid <target>` reports
+zero events in keylog mode**, even against a live, correct PID, on this same kernel/build.
+Confirmed independently four ways — a wrapper that `exec`s into the target after attach, a
+single curl process making repeated sequential requests, `openssl s_client -reconnect`, and a
+plain single curl — every `--pid`-scoped run produced zero `TLS Version:` lines, while an
+unscoped control run (`--pid` omitted, i.e. all processes) produced 10/10 successful captures
+under otherwise identical conditions.
+
+Does not change the Go verdict — the underlying capability (cipher/algorithm context reachable
+at the probe points) is unaffected, and this is a startup-argument bug, not a probe-point
+limitation. It does change how `EbpfNativeCollector.attach` is built: it runs unscoped and
+relies on the sandbox's own per-run isolation (Phase 0: one disposable sandbox per target) to
+keep "every OpenSSL event on this host" equal to "every OpenSSL event this target produced",
+rather than eCapture's own (currently broken) PID filter. Re-add `--pid` scoping if this is
+fixed upstream, or before running this collector outside single-target sandbox isolation.

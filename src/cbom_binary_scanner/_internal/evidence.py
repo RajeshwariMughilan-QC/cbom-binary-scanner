@@ -833,8 +833,9 @@ def build_protocol_evidence(
     containment_chain: tuple[str, ...],
     location: Location,
     protocol: ProtocolConfig,
+    evidence_type: EvidenceType,
     producer_module: str,
-    producer_tier: MaterialTier,
+    producer_tier: MaterialTier | SpecificAlgorithmTier,
     confidence: Confidence,
     operation: str | None = None,
     parameters: CryptoParameters = _DEFAULT_PARAMETERS,
@@ -852,16 +853,33 @@ def build_protocol_evidence(
     observed_provider: str | None = None,
     provided_by: ProvidedBy | None = None,
 ) -> EvidenceRecord:
-    """M4's construction path for a TLS/protocol-config claim (`java.security`
-    disabled algorithms, OpenSSL config, Android Network Security Config,
-    Spring Boot `server.ssl.*`) — `producer_tier` is typed `MaterialTier`."""
+    """Construction path for a TLS/protocol-config claim, from either of the
+    two producers that can legitimately make one:
+
+    - **M4** (`_internal/artifact_config/`) — a *configured* protocol claim
+      read off an artifact (`java.security` disabled algorithms, OpenSSL
+      config, Android Network Security Config, Spring Boot `server.ssl.*`).
+      `MaterialTier.M4_MATERIAL` + `EvidenceType.STATIC`.
+    - **M6** (`_internal/dynamic/`) — a *negotiated* protocol claim observed
+      at runtime, which per the architecture doc (§10) is the clearest
+      dynamic-exclusive fact there is: the negotiated suite/version does not
+      exist until two systems actually talk.
+      `SpecificAlgorithmTier.RUNTIME_OBSERVED` + `EvidenceType.RUNTIME_OBSERVED`.
+
+    `evidence_type` is therefore an explicit parameter here (matching
+    `build_algorithm_evidence`, which has always had one) rather than
+    hardcoded `STATIC` as it was while M4 was the only producer. The
+    configured-vs-negotiated distinction the merged M6 plan insists on stays
+    visible in the output through exactly this pair of fields, not through
+    two separate hypothesis types.
+    """
     return EvidenceRecord(
         evidence_id=evidence_id,
         artifact_path=artifact_path,
         containment_chain=containment_chain,
         location=location,
         hypothesis=protocol,
-        evidence_type=EvidenceType.STATIC,
+        evidence_type=evidence_type,
         producer_module=producer_module,
         producer_tier=producer_tier,
         confidence=confidence,

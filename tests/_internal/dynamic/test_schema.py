@@ -118,6 +118,12 @@ def test_workload_spec_round_trips_environment_as_dict() -> None:
     assert round_tripped["environment"] == {"CBOM_TEST_MODE": "1"}
 
 
+def test_workload_spec_runtime_defaults_to_native() -> None:
+    spec = WorkloadSpec(workload_id="w1", launch=("bin",), timeout_seconds=10)
+    assert spec.runtime == RuntimeKind.NATIVE
+    assert spec.to_dict()["runtime"] == "native"
+
+
 def test_workload_spec_is_hashable_and_immutable() -> None:
     spec = WorkloadSpec(workload_id="w1", launch=("bin",), timeout_seconds=10)
     hash(spec)  # must not raise — every field is a tuple/str/int, never a list/dict

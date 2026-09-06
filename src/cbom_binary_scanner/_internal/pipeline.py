@@ -327,6 +327,7 @@ def _promote_artifact_config_hits(
                     containment_chain=containment,
                     location=location,
                     protocol=finding,
+                    evidence_type=EvidenceType.STATIC,
                     producer_module="M4",
                     producer_tier=MaterialTier.M4_MATERIAL,
                     confidence=Confidence.VERY_HIGH,
