@@ -17,12 +17,26 @@ from __future__ import annotations
 from pathlib import Path
 
 from cbom_binary_scanner._internal.cbom.emit import CbomOutput, emit_cbom
+from cbom_binary_scanner._internal.dynamic.observe import DynamicObservation, observe
+from cbom_binary_scanner._internal.dynamic.plan import HostCapabilities, ObservationRequest
+from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
 from cbom_binary_scanner._internal.ingest.extract import ExtractLimits
 from cbom_binary_scanner._internal.pipeline import scan_artifact
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 from cbom_binary_scanner._internal.result import ScanResult
 
-__all__ = ["CbomOutput", "ExtractLimits", "ScanResult", "emit_cbom", "scan"]
+__all__ = [
+    "CbomOutput",
+    "DynamicObservation",
+    "DynamicRunSummary",
+    "ExtractLimits",
+    "HostCapabilities",
+    "ObservationRequest",
+    "ScanResult",
+    "emit_cbom",
+    "observe",
+    "scan",
+]
 
 __version__ = "0.1.0"
 
@@ -33,6 +47,7 @@ def scan(
     logger: Logger,
     temp_dir_factory: TempDirFactory,
     limits: ExtractLimits | None = None,
+    dynamic: ObservationRequest | None = None,
 ) -> ScanResult:
     """Scans a single input artifact and returns everything found.
 
@@ -53,5 +68,19 @@ def scan(
         TemporaryDirectory`` (the class itself, not an instance).
     :param limits: extraction bounds (depth, size, file count); defaults
         to :class:`ExtractLimits`'s own defaults if omitted.
+    :param dynamic: opt-in runtime observation (M6). Omitted or ``None``
+        means no process is ever launched and the result is purely static —
+        the default. When supplied, the named workload is run under the
+        sandbox after static analysis, and what it was observed to invoke
+        joins the static findings as ``RUNTIME_OBSERVED`` evidence, with
+        :attr:`ScanResult.dynamic` reporting how that run went. This scanner
+        never invents a command to run: the request carries the caller's own
+        (see :class:`ObservationRequest`).
     """
-    return scan_artifact(path, logger=logger, temp_dir_factory=temp_dir_factory, limits=limits)
+    return scan_artifact(
+        path,
+        logger=logger,
+        temp_dir_factory=temp_dir_factory,
+        limits=limits,
+        dynamic=dynamic,
+    )

@@ -21,6 +21,7 @@ one that exited cleanly on its own.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import os
 import signal
@@ -36,6 +37,11 @@ from cbom_binary_scanner._internal.dynamic.ports import AttachTarget
 from cbom_binary_scanner._internal.dynamic.schema import WorkloadSpec
 
 _T = TypeVar("_T")
+
+# How long `release` waits for an already-killed child to be reaped before
+# giving up — cleanup must be bounded, never a place a run can hang.
+_RELEASE_REAP_TIMEOUT_SECONDS = 5
+_DRAIN_CHUNK_BYTES = 65536
 
 
 class LifecycleEvent(Enum):
@@ -194,6 +200,64 @@ class PosixProcessOrchestrator:
         )
         self._processes[process.pid] = process
         return AttachTarget(process_id=process.pid, runtime=spec.runtime)
+
+    def poll(self, target: AttachTarget) -> int | None:
+        """`ports.SandboxRunner.poll` — the non-blocking counterpart to
+        `run_workload`'s `communicate()`. Drains both pipes without blocking
+        (see `_drain_without_blocking`) and returns the exit code, or `None`
+        while the target still runs. `None` is also the answer for a target
+        this orchestrator no longer holds, which is what makes calling it
+        after `release` safe rather than an error."""
+        process = self._processes.get(target.process_id)
+        if process is None:
+            return None
+        self._drain_without_blocking(process)
+        return process.poll()
+
+    def release(self, target: AttachTarget) -> None:
+        """`ports.SandboxRunner.release` — drop the handle and reap the
+        child. Idempotent: a target that was never launched, or already
+        released, is a no-op rather than a `KeyError`.
+
+        Call it **after** `kill_tree`, never before. Reaping is what this
+        method does and the `Popen` handle is the only thing able to do it,
+        so releasing a still-live target and killing it afterwards leaves a
+        zombie that `os.kill(pid, 0)` reports as alive indefinitely
+        (measured — see `test_release_kills_nothing_by_itself`). On a live
+        target it also blocks for up to `_RELEASE_REAP_TIMEOUT_SECONDS`
+        waiting for an exit that is not coming; after a kill it returns at
+        once. `runner.py`'s cleanup orders detach -> kill -> release for
+        exactly these reasons.
+        """
+        process = self._processes.pop(target.process_id, None)
+        if process is None:
+            return
+        self._drain_without_blocking(process)
+        for stream in (process.stdout, process.stderr):
+            if stream is not None:
+                with contextlib.suppress(OSError, ValueError):
+                    stream.close()
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            process.wait(timeout=_RELEASE_REAP_TIMEOUT_SECONDS)
+
+    @staticmethod
+    def _drain_without_blocking(process: subprocess.Popen[bytes]) -> None:
+        """Read and discard whatever is buffered on stdout/stderr, without
+        blocking. The bytes are dropped on the floor deliberately — they are
+        the workload's own output, which may contain key material or
+        plaintext and is outside the collector path's redaction guarantees;
+        the drain exists to unblock the writer, never to collect. Same
+        reasoning as the `communicate()` drain in `run_workload`."""
+        for stream in (process.stdout, process.stderr):
+            if stream is None:
+                continue
+            with contextlib.suppress(OSError, ValueError):
+                os.set_blocking(stream.fileno(), False)
+                # A non-blocking `read` returns `None` (not `b""`) when no
+                # data is ready, so this loop ends on both "nothing buffered
+                # right now" and a real EOF.
+                while stream.read(_DRAIN_CHUNK_BYTES):
+                    pass
 
     def kill_tree(self, target: AttachTarget) -> None:
         """Kill every process in the target's process group — safe to call

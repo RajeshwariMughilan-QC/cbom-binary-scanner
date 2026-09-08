@@ -13,22 +13,35 @@ import cbom_binary_scanner
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 
 
-def test_public_surface_is_exactly_scan_and_emit_cbom() -> None:
+def test_public_surface_is_exactly_scan_observe_and_emit_cbom() -> None:
     """This is the mechanical check that nothing *else* got exposed by
-    accident. The public surface is deliberately two entry points, not one:
-    `scan()` (raw analysis -> `ScanResult`) and `emit_cbom()` (M8 —
+    accident. The public surface is deliberately three entry points:
+    `scan()` (raw analysis -> `ScanResult`), `emit_cbom()` (M8 —
     `ScanResult` -> an actual CycloneDX/internal CBOM document, the real
-    deliverable everything upstream of M8 was building toward), plus the
-    typed dataclasses each one's signature needs."""
+    deliverable everything upstream of M8 was building toward), and
+    `observe()` (M6 — runtime observation of a caller-named workload,
+    usable on its own as well as through `scan(dynamic=...)`), plus the
+    typed dataclasses each one's signature needs.
+
+    `observe` and its four types were added when M6 became end-to-end. Any
+    further growth of this set should be as deliberate as that was — an
+    entry point a caller genuinely needs, not an internal type that leaked
+    out because it was convenient to import."""
     assert set(cbom_binary_scanner.__all__) == {
         "scan",
         "ScanResult",
         "ExtractLimits",
         "emit_cbom",
         "CbomOutput",
+        "observe",
+        "ObservationRequest",
+        "DynamicObservation",
+        "DynamicRunSummary",
+        "HostCapabilities",
     }
     assert callable(cbom_binary_scanner.scan)
     assert callable(cbom_binary_scanner.emit_cbom)
+    assert callable(cbom_binary_scanner.observe)
 
 
 def test_importing_package_has_no_side_effects() -> None:

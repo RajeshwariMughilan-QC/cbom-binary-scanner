@@ -196,6 +196,91 @@ def test_kill_tree_is_idempotent_on_an_already_exited_target() -> None:
     orchestrator.kill_tree(target)  # a second call must also not raise
 
 
+def test_poll_reports_none_while_running_and_the_exit_code_afterwards() -> None:
+    """The non-blocking counterpart of `run_workload`'s `communicate()` —
+    the shape a collector-driven run needs, since it must interleave
+    `Collector.poll_events` with waiting rather than block until exit."""
+    orchestrator = PosixProcessOrchestrator(_GENEROUS_POLICY)
+    spec = WorkloadSpec(
+        workload_id="poll-exit-code",
+        launch=(sys.executable, "-c", "import sys, time; time.sleep(0.3); sys.exit(7)"),
+        timeout_seconds=10,
+    )
+    target = orchestrator.launch(spec)
+
+    assert orchestrator.poll(target) is None
+    assert _wait_until(lambda: orchestrator.poll(target) is not None)
+    assert orchestrator.poll(target) == 7
+
+    orchestrator.release(target)
+
+
+def test_poll_drains_a_chatty_workload_instead_of_letting_it_block() -> None:
+    """A workload writing past the OS pipe capacity (64 KiB on Linux) blocks
+    forever in `write` if nothing drains it — and would then be reported as
+    a timeout despite being perfectly healthy. `run_workload` avoids that
+    with `communicate`; `poll` has to do it without blocking. 1 MiB is well
+    past the buffer, so this fails outright if the drain is missing."""
+    orchestrator = PosixProcessOrchestrator(_GENEROUS_POLICY)
+    spec = WorkloadSpec(
+        workload_id="chatty",
+        launch=(sys.executable, "-c", "print('x' * 1024 * 1024)"),
+        timeout_seconds=10,
+    )
+    target = orchestrator.launch(spec)
+
+    assert _wait_until(lambda: orchestrator.poll(target) is not None, timeout=5.0)
+    assert orchestrator.poll(target) == 0
+
+    orchestrator.release(target)
+
+
+def test_release_is_idempotent_and_poll_after_it_is_not_an_error() -> None:
+    orchestrator = PosixProcessOrchestrator(_GENEROUS_POLICY)
+    spec = WorkloadSpec(
+        workload_id="release-twice",
+        launch=(sys.executable, "-c", "pass"),
+        timeout_seconds=10,
+    )
+    target = orchestrator.launch(spec)
+    assert _wait_until(lambda: orchestrator.poll(target) is not None)
+
+    orchestrator.release(target)
+    orchestrator.release(target)  # a second call must be a no-op, not a KeyError
+
+    # A released target is no longer held, so there is no exit code to
+    # report — `None` rather than a raise, which is what makes a
+    # `WorkloadRunner`'s cleanup ordering safe.
+    assert orchestrator.poll(target) is None
+
+
+def test_release_kills_nothing_by_itself() -> None:
+    """`release` reaps and drops the handle; killing is `kill_tree`'s job.
+    Keeping them separate is what lets a runner detach collectors, then
+    kill, then release, in that order — and that order is load-bearing, not
+    stylistic. Measured here: releasing *first* drops the only `Popen`
+    handle, so the subsequent `kill_tree` terminates the process but nothing
+    is left to reap it. It becomes a zombie, which `os.kill(pid, 0)` still
+    reports as existing, indefinitely. Hence the explicit `os.waitpid` this
+    test needs and `runner.py`'s cleanup does not.
+    """
+    orchestrator = PosixProcessOrchestrator(_GENEROUS_POLICY)
+    spec = WorkloadSpec(
+        workload_id="release-does-not-kill",
+        launch=(sys.executable, "-c", "import time; time.sleep(5)"),
+        timeout_seconds=10,
+    )
+    target = orchestrator.launch(spec)
+    pid = target.process_id
+
+    orchestrator.release(target)
+    assert _pid_exists(pid)  # released, not killed
+
+    orchestrator.kill_tree(target)
+    os.waitpid(pid, 0)  # reap by hand — the handle that would have is gone
+    assert not _pid_exists(pid)
+
+
 def _pid_exists(pid: int) -> bool:
     try:
         os.kill(pid, 0)

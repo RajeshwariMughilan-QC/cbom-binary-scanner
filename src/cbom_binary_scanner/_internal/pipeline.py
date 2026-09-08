@@ -29,6 +29,10 @@ from cbom_binary_scanner._internal.composition.scanner import (
 from cbom_binary_scanner._internal.confidence import score
 from cbom_binary_scanner._internal.correlator.correlate import correlate
 from cbom_binary_scanner._internal.dispatch.router import AnalyzerTarget, WorkPlan, route
+from cbom_binary_scanner._internal.dynamic.normalize import to_evidence
+from cbom_binary_scanner._internal.dynamic.observe import DynamicObservation, observe
+from cbom_binary_scanner._internal.dynamic.plan import ObservationRequest
+from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
 from cbom_binary_scanner._internal.evidence import (
     CertificateMaterial,
     Confidence,
@@ -702,16 +706,141 @@ def _analyze_managed_dex_group(
     return evidence, coverage
 
 
+def _dynamic_target(
+    request: ObservationRequest, files: tuple[ExtractedFile, ...]
+) -> ExtractedFile | None:
+    """Which extracted file the workload actually runs.
+
+    `request.target` names it by containment render (``"app.tar!/bin/cli"``).
+    With no target named, this is unambiguous only when the scan produced a
+    single file — a bare binary handed straight to `scan()`. For a container
+    it is not: picking "the interesting one" out of an archive would be the
+    scanner choosing what to execute, which is exactly what the
+    caller-supplies-the-command decision rules out. So it returns `None` and
+    the caller records a refusal naming the problem.
+    """
+    if request.target is not None:
+        for extracted in files:
+            if extracted.containment.render() == request.target:
+                return extracted
+        return None
+    if len(files) == 1:
+        return files[0]
+    return None
+
+
+def _dynamic_target_refusal(request: ObservationRequest, file_count: int) -> CoverageRecord:
+    if request.target is not None:
+        detail = f"no extracted file matches target {request.target!r}"
+    else:
+        detail = (
+            f"the artifact expanded to {file_count} files and the request names no target; "
+            "set ObservationRequest.target to the file to run"
+        )
+    return CoverageRecord(flag=CoverageFlag.DYNAMIC_NOT_ATTEMPTED, detail=detail)
+
+
+def _dynamic_evidence(
+    observation: DynamicObservation,
+    *,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+) -> tuple[list[EvidenceRecord], int]:
+    """Maps observed events onto evidence, returning `(records, unmapped)`.
+
+    `to_evidence` returns `None` for an event that resolved neither an
+    algorithm nor any protocol parameter. That is a real observation with no
+    honest hypothesis type to carry it (see `normalize.py`), so it is
+    counted rather than dropped silently — and counted rather than forced
+    into a `CoverageFlag` that means something else.
+    """
+    records: list[EvidenceRecord] = []
+    unmapped = 0
+    for event in observation.events:
+        record = to_evidence(
+            event,
+            evidence_id=_next_id(id_counter),
+            artifact_path=artifact_path,
+            containment_chain=containment,
+        )
+        if record is None:
+            unmapped += 1
+            continue
+        records.append(record)
+    return records, unmapped
+
+
+def _run_dynamic_pass(
+    request: ObservationRequest,
+    *,
+    artifact_path: Path,
+    tmp_dir: Path,
+    files: tuple[ExtractedFile, ...],
+    static_evidence: tuple[EvidenceRecord, ...],
+    id_counter: list[int],
+    logger: Logger,
+) -> tuple[list[EvidenceRecord], list[CoverageRecord], DynamicRunSummary]:
+    """The dynamic pass, run **inside** the extraction lifetime.
+
+    It has to be: `scan_artifact`'s ``with temp_dir_factory()`` block deletes
+    the extraction tree on exit, so a workload planned against a finished
+    `ScanResult` would point at paths that no longer exist.
+
+    `sandbox_root` — the boundary `plan.build_plan` refuses to launch outside
+    of — is the extraction tree for extracted content, and the artifact's own
+    directory for a file handed directly to `scan()` (which `extract.py`
+    reports with its original path, not a copy). The second case is a
+    narrower promise than the first, and deliberately so: the user named that
+    exact file to be scanned and named the command to run it with.
+    """
+    target = _dynamic_target(request, files)
+    if target is None:
+        return [], [_dynamic_target_refusal(request, len(files))], DynamicRunSummary.not_attempted()
+
+    local_path = target.local_path
+    sandbox_root = tmp_dir if local_path.is_relative_to(tmp_dir) else local_path.parent
+    logger.debug("dynamic pass: observing %s", target.containment.render())
+
+    observation = observe(
+        request,
+        artifact_path=local_path,
+        sandbox_root=sandbox_root,
+        evidence=static_evidence,
+    )
+    records, unmapped = _dynamic_evidence(
+        observation,
+        artifact_path=str(artifact_path),
+        containment=target.containment.as_tuple(),
+        id_counter=id_counter,
+    )
+    summary = (
+        DynamicRunSummary.not_attempted()
+        if observation.run is None
+        else DynamicRunSummary.from_coverage(observation.run, unmapped_event_count=unmapped)
+    )
+    return records, list(observation.coverage), summary
+
+
 def scan_artifact(
     path: Path,
     *,
     logger: Logger,
     temp_dir_factory: TempDirFactory,
     limits: ExtractLimits | None = None,
+    dynamic: ObservationRequest | None = None,
 ) -> ScanResult:
     """Extracts, routes, and analyzes every file reachable from ``path``,
     returning one aggregated :class:`ScanResult`. The only function this
-    package's public ``scan()`` entry point calls."""
+    package's public ``scan()`` entry point calls.
+
+    ``dynamic`` is opt-in and off by default: with ``None`` nothing here
+    launches a process and the result is exactly what it has always been.
+    When supplied, the dynamic pass runs after static analysis and before the
+    extraction tree is cleaned up, and its observations join the static
+    records in a single correlation over both — `RUNTIME_OBSERVED` evidence
+    outranks static evidence by its confidence tier alone, so no correlator
+    rule needed to learn about it."""
     resolved_limits = limits or ExtractLimits()
     evidence: list[EvidenceRecord] = []
     coverage: list[CoverageRecord] = []
@@ -788,6 +917,22 @@ def scan_artifact(
             evidence.extend(dex_evidence)
             coverage.extend(dex_coverage)
 
+        # Still inside the extraction lifetime — see `_run_dynamic_pass`.
+        if dynamic is not None:
+            dyn_evidence, dyn_coverage, dynamic_summary = _run_dynamic_pass(
+                dynamic,
+                artifact_path=path,
+                tmp_dir=tmp_dir,
+                files=extraction.files,
+                static_evidence=tuple(evidence),
+                id_counter=id_counter,
+                logger=logger,
+            )
+            evidence.extend(dyn_evidence)
+            coverage.extend(dyn_coverage)
+        else:
+            dynamic_summary = None
+
     final_evidence = tuple(evidence)
     final_coverage = tuple(coverage)
     disabled_directives = _collect_disabled_algorithm_directives(final_evidence)
@@ -798,4 +943,5 @@ def scan_artifact(
         files_scanned=files_scanned,
         files_skipped=tuple(files_skipped),
         assets=correlate(final_evidence, final_coverage, tuple(fingerprints), disabled_directives),
+        dynamic=dynamic_summary,
     )

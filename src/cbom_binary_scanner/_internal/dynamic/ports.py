@@ -85,6 +85,33 @@ class SandboxRunner(Protocol):
 
     def launch(self, spec: WorkloadSpec) -> AttachTarget: ...
 
+    def poll(self, target: AttachTarget) -> int | None:
+        """The target's exit code, or `None` while it is still running.
+
+        Must not block, and must drain whatever the workload has written to
+        its stdout/stderr since the last call — a workload that fills the OS
+        pipe buffer (64 KiB on Linux) blocks forever in `write`, and a
+        healthy-but-chatty target would then be reported as a timeout. The
+        drained bytes are the workload's own output, outside
+        `redact.validate_raw_agent_event`'s guarantees, and must be
+        discarded unread rather than retained, logged, or attached to any
+        record (`orchestrator.run_workload` documents the same rule for the
+        blocking path).
+
+        This is the non-blocking counterpart of that blocking path, and
+        exists because a collector-driven run has to interleave
+        `Collector.poll_events` with waiting — it cannot simply
+        `communicate()` and block until exit.
+        """
+        ...
+
+    def release(self, target: AttachTarget) -> None:
+        """Drop the sandbox's handle on a finished target and reap it. Must
+        be idempotent and must never raise on a target that already exited
+        or was never launched — a `WorkloadRunner` calls this in a `finally`,
+        after `kill_tree`, on every path including a failed launch."""
+        ...
+
     def kill_tree(self, target: AttachTarget) -> None:
         """Terminate the target and every descendant process it spawned —
         not just the parent PID (Phase 0 acceptance gate)."""
