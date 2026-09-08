@@ -31,10 +31,40 @@ from cbom_binary_scanner._internal.dynamic.orchestrator import (
 from cbom_binary_scanner._internal.dynamic.ports import SandboxRunner
 from cbom_binary_scanner._internal.dynamic.schema import WorkloadSpec
 
+
+def _fork_headroom() -> int:
+    """A `max_processes` value that leaves room to actually fork on the host
+    running the tests.
+
+    `RLIMIT_NPROC` is scoped by the kernel to the *real user id*, counting
+    every task that uid already owns system-wide — not to the process tree
+    being launched (`SandboxPolicy`'s own docstring says so). The product
+    relies on the §13 least-privilege worker account to make a small number
+    like 32 meaningful; a test run does not get that luxury — it runs as the
+    developer's or the CI runner's own uid, which typically already owns
+    100+ tasks.
+
+    So a hardcoded 32 here doesn't test a tight sandbox, it tests nothing:
+    the limit is already exceeded at `fork()` time, `sh` dies with "Cannot
+    fork" before running a single command, and the assertions fail on a
+    detail that has nothing to do with the behaviour under test. Measured
+    on a Linux host with ~110 tasks for the uid: 32 fails, 256 passes.
+
+    Derived from the live count rather than a bigger constant, so the tests
+    stay honest on a busy CI runner instead of trading one arbitrary number
+    for a slightly larger arbitrary number.
+    """
+    try:
+        own_tasks = len(list(Path("/proc").glob("[0-9]*/task/[0-9]*")))
+    except OSError:  # pragma: no cover — /proc is present on every POSIX CI host
+        own_tasks = 0
+    return max(own_tasks, 256) + 512
+
+
 _GENEROUS_POLICY = SandboxPolicy(
     cpu_seconds=10,
     memory_bytes=512 * 1024 * 1024,
-    max_processes=32,
+    max_processes=_fork_headroom(),
     wall_clock_timeout_seconds=10.0,
 )
 
@@ -103,7 +133,11 @@ def test_timeout_kills_the_process_and_marks_coverage_truncated() -> None:
         SandboxPolicy(
             cpu_seconds=10,
             memory_bytes=512 * 1024 * 1024,
-            max_processes=32,
+            # Same reasoning as `_fork_headroom` — this particular workload
+            # only execs (never forks), so a hardcoded 32 happens to survive
+            # here, but leaving it would re-plant the same trap for the next
+            # person who edits the launch command.
+            max_processes=_fork_headroom(),
             wall_clock_timeout_seconds=0.3,
         )
     )

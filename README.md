@@ -23,7 +23,7 @@ per-phase design docs as they land, and the two design documents this build foll
 ```bash
 python -m venv .venv
 .venv\Scripts\activate        # Windows
-pip install -e ".[dev]"
+pip install -e ".[dev,all]"   # `all` = archives,certs,android,macho — every gate needs it
 pre-commit install
 
 ruff check .
@@ -34,6 +34,25 @@ pytest
 Every merge is held to: `ruff check` clean, `mypy --strict` clean, and `pytest --cov`
 passing a 90% branch-coverage gate. No exceptions — this is a greenfield project, so there's
 no legacy code to justify a lower bar.
+
+Install the full extras set (`.[dev,all]`, as above) before running any of these: `mypy` and
+the test suite both need it. `mypy --strict` cannot resolve `lief`/`cryptography`/`pycdlib`/
+`zstandard` without it, and the suite asserts against real installations rather than mocks by
+design, so a `.[dev]`-only environment reports 15 type errors and 33 test failures that say
+nothing about the code. The scanner itself degrades honestly without the extras — every
+optional-parser call site is gated on an `*_available()` probe that emits a `*_LIB_MISSING`
+coverage flag — and CI's `minimal-deps` job holds that property.
+
+Coverage is reported as **two** numbers, not one, because the dynamic-analysis sandbox and
+eBPF collector are POSIX/Linux-only and cannot execute on a Windows dev host:
+
+| Metric | Scope | Where it gates |
+|---|---|---|
+| Portable-code coverage | Everything except the two Linux-only dynamic modules | `pytest` anywhere; CI `test` job |
+| Linux dynamic coverage | `dynamic/orchestrator.py`, `dynamic/collectors/ebpf_native.py` (232 statements) | CI `dynamic-coverage` job, `ubuntu-latest` only |
+
+Quoting a single blended percentage would let one hide behind the other; see
+`.coveragerc.dynamic` and `[tool.coverage.run] omit` in `pyproject.toml` for the split.
 
 ## Evaluation corpus
 

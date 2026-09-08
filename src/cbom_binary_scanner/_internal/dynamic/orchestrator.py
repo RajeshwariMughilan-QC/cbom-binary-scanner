@@ -245,13 +245,38 @@ class PosixProcessOrchestrator:
 
         truncated = False
         try:
-            process.wait(timeout=self._policy.wall_clock_timeout_seconds)
+            # `communicate`, not `wait` — `launch` gives the workload
+            # `stdout=PIPE`/`stderr=PIPE`, and a bare `wait` never drains
+            # either. A workload that writes more than the OS pipe capacity
+            # (64 KiB by default on Linux) then blocks forever in `write`,
+            # the wall-clock budget expires, and the run is reported as
+            # `DYNAMIC_TIMEOUT`/`truncated` — a *healthy* workload
+            # misreported as a timed-out one, purely for being chatty.
+            # Measured before the fix: a workload printing 1 MiB that should
+            # finish in 0.04s consumed the full budget and came back
+            # truncated. Real observed applications (a JVM, a TLS client)
+            # exceed 64 KiB of output routinely, so this was not an edge
+            # case. `communicate` drains both pipes on reader threads while
+            # waiting, which is the documented way to avoid it.
+            #
+            # The drained bytes are deliberately dropped on the floor. They
+            # are the workload's own output, entirely outside the collector
+            # path and so outside `redact.validate_raw_agent_event`'s
+            # guarantees — a TLS client's stdout may contain key material,
+            # plaintext, or tokens. Nothing here may retain, log, or attach
+            # it to a record; the drain exists to unblock the writer, not to
+            # collect. Only the return code (below) crosses into evidence,
+            # which carries no payload.
+            process.communicate(timeout=self._policy.wall_clock_timeout_seconds)
             records.append(
                 LifecycleRecord(LifecycleEvent.PROCESS_EXITED, detail=str(process.returncode))
             )
         except subprocess.TimeoutExpired:
             self.kill_tree(target)
-            process.wait()
+            # Second drain, post-kill: the pipes may still hold buffered
+            # output, and without draining them `communicate` here would be
+            # the same trap again on a workload killed mid-write.
+            process.communicate()
             truncated = True
             records.append(
                 LifecycleRecord(

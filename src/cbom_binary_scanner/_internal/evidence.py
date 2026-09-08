@@ -37,15 +37,18 @@ class CoverageFlag(Enum):
     GO_USAGE_NOT_ANALYZED = "goUsageNotAnalyzed"
     GO_BUILDINFO_STRIPPED = "goBuildInfoStripped"
     GO_STDLIB_FINGERPRINTS = "goStdlibFingerprints"
-    # M1 hardening: Android Dalvik bytecode (`classes.dex`, real magic
-    # `dex\n`) is recognized but has no analyzer — a real Dalvik bytecode
-    # lens is a separate, evidence-gated undertaking (see
-    # docs/ingestion.md), comparable in scope to the whole JVM
-    # classfile+resolver effort. This is the "recognized, not yet analyzed"
-    # honesty pattern GO_USAGE_NOT_ANALYZED already established, applied
-    # here instead of the dishonest alternative (routing to NATIVE and
-    # letting the ELF/PE/Mach-O parsers silently fail to parse bytecode
-    # that isn't machine code at all).
+    # DEPRECATED — no producer emits this any more, and nothing should start.
+    # It recorded the M1-era state where `classes.dex` was recognized but had
+    # no analyzer. Gap-closure roadmap Phase 1 built one
+    # (`managed/dex_resolver.py`, on `androguard`), so a DEX file now routes
+    # to `AnalyzerTarget.MANAGED_DEX` and yields real evidence; the honest
+    # gap when the optional `android` extra is missing is
+    # ANDROID_LIB_MISSING, which is a different and narrower claim.
+    #
+    # Retained rather than deleted only so that a stored coverage record
+    # written by an older build still deserializes to a known member.
+    # Emitting it today would assert something false — that DEX analysis was
+    # not attempted — so treat it as read-only history.
     DEX_USAGE_NOT_ANALYZED = "dexUsageNotAnalyzed"
     NATIVE_PRESENCE = "nativePresence"
     NATIVE_USAGE_NOT_ANALYZED = "nativeUsageNotAnalyzed"

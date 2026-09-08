@@ -14,6 +14,11 @@ everything you need to start working is below, plus the repo itself.
   stay clean on the whole package. `ruff check .` must stay clean. `ruff format --check .`
   should be driven to clean too (see Phase 0 below — it isn't, right now).
 - `pytest` (`python -m pytest -q`) must pass at the 90% line+branch coverage gate, aggregate.
+  Install `.[dev,all]`, not `.[dev]` — every gate needs the full optional-dependency set
+  (see pyproject.toml's `all` extra). Coverage is **two** metrics: the portable aggregate,
+  plus a separate Linux-only gate for `dynamic/orchestrator.py` (90%) and
+  `dynamic/collectors/ebpf_native.py` (60%, a root/eBPF-bound ceiling) via
+  `.coveragerc.dynamic` and CI's `dynamic-coverage` job.
 - All input is hostile: no `eval`/`pickle`/`shell=True`; validate archive member paths resolve
   inside the target dir; check declared sizes before decompressing, not after; no unbounded
   allocation from attacker-controlled fields; bound every new scan/parse the same way
@@ -33,9 +38,10 @@ everything you need to start working is below, plus the repo itself.
   the template for how this project already does that (and it's already caught two wrong
   recommendations along the way: `cve-bin-tool` for SCA, rejected for GPL-3.0; `cbomkit-theia`
   for M4, rejected for an architectural mismatch even though its license was clean).
-- **Never `git commit` unless the user explicitly asks.** Nothing in this repo has been
-  committed this entire engagement — `git status` will show everything as untracked/modified.
-  That's intentional, not an oversight to fix.
+- **Never `git commit` unless the user explicitly asks.** This rule still stands. What has
+  changed since it was written: the repo *is* now initialized on `main` with commits, so a
+  clean `git status` is normal rather than a sign someone broke the rule. Ask before
+  committing; don't infer permission from the fact that history exists.
 
 **How this document was produced:** an external gap-analysis document
 (`cbom_scanner_context.md`, referred to below as "the source doc") was fed in and the
@@ -48,16 +54,51 @@ hold up. Also read `cbom-binary-scanner-architecture.md` and `docs/decisions/` (
 
 ## What's actually built today (verified against the repo, not assumed)
 
+> **Status note (updated 2026-09-08).** This section described the repo *before* the
+> phased plan in Part 3 was executed. Phases 0, 1, 2 and 3 have since shipped, so the
+> "not built" list below no longer holds. It is corrected in place rather than left to
+> mislead; the per-phase sections in Part 3 carry their own status markers.
+
 M0 (ingestion/extraction), M1 (format dispatch), M2 (managed-code JVM+.NET resolvers), M3
 (native N2/N3/N3b/OID tiers), M4 (artifact/config scanner — certs, keystores, java.security,
 OpenSSL config, Android Network Security Config, Spring Security/Boot config), M5
 (composition/library fingerprinting — 9 native libraries + BouncyCastle), M7 (evidence
 correlator — rules 2/4/5/6, plus narrow forms of rules 1 and 3), M8 (CBOM emitter — CycloneDX
-1.6/1.7 + PQC classifier). Not built: M6 (dynamic analysis — nothing started), N4 (code
-heuristics), N5 (structural matching — architecture doc itself labels this "planned for v2"),
-N6 (behavioral emulation), Mach-O parsing, WASM semantic analysis, Android DEX analysis.
+1.6/1.7 + PQC classifier).
+
+Also built since this document was written:
+
+- **Android DEX analysis** (Phase 1) — `managed/dex_resolver.py` on `androguard`; routed via
+  `AnalyzerTarget.MANAGED_DEX`. Bounded DEX crypto-factory resolution, not comprehensive
+  Android crypto analysis: it handles `const-string`, `move-result`, return values and
+  selected `invoke` patterns, multidex grouping, reflection recognition, same-class native
+  delegation, and JNI-to-sibling-`.so` linkage by filename. It does **not** model general
+  Dalvik register movement (`move-object`), full CFG/basic blocks, object fields, builders,
+  arrays, or obfuscated strings, and does not yet extract Android Keystore parameter
+  semantics (purposes, key size, curve, block modes, paddings, auth requirements,
+  hardware-backed status).
+- **Mach-O parsing** (Phase 2) — `native/macho.py` on `lief`; linked libraries and imported
+  symbols. Structural only, no call-site semantics.
+- **X1 profile breadth** (Phase 3) — 11 → 26 profiles. Still a curated starter knowledge
+  base, and the profile *compiler* remains unbuilt, so profiles are still wired to
+  consumers by hand rather than generated from one source of truth.
+- **M6 foundation** — the dynamic-analysis substrate (event schema, redaction boundary,
+  ports, coverage model, normalizer, POSIX orchestrator) plus one collector
+  (eCapture/eBPF TLS, Linux-only). **Not** wired into the public `scan()` flow: there is no
+  `observe()` API, plan builder, workload runner, collector lifecycle attachment, or
+  dynamic-to-CBOM provenance path. "M6 platform exists" ≠ "runtime CBOM analysis works".
+
+Still not built: N4 (code heuristics), N5 (structural matching — the architecture doc labels
+this "planned for v2"), N6 (behavioral emulation), native call-graph/reachability, native
+argument recovery, WASM semantic analysis, whiteout-aware container layer merging, and the
+X1 profile compiler.
 
 ## Part 1 — Verifying the source doc's factual claims
+
+> **Historical.** This is the audit as run on the day this document was written. Several rows
+> record conditions that have since been fixed by Phase 0 and Phase 3 — the profile count is
+> now 26, `ruff format --check .` is clean, and both stale-docstring bugs are corrected. Kept
+> as the record of how the verification was done, not as a current defect list.
 
 Re-checked directly against the code before trusting any of it:
 
@@ -104,7 +145,7 @@ established pattern says to gate behind real evidence of need — same reasoning
 
 ## Part 3 — The actual phased plan
 
-### Phase 0 — immediate, no-planning-needed fixes (do these first, in the new session, before anything else)
+### Phase 0 — immediate, no-planning-needed fixes — **DONE**
 1. Fix `scan()`'s docstring in `src/cbom_binary_scanner/__init__.py` (remove the stale
    "not yet analyzed (Phase 5)" claim — M2 is built).
 2. Fix `docs/pipeline.md`'s per-file coverage-flag table (same stale claim).
@@ -115,7 +156,7 @@ established pattern says to gate behind real evidence of need — same reasoning
    reconcile the `master`/`main` branch-naming mismatch with CI's expectations — this is a
    one-time, consequential decision outside an autonomous session's authority.
 
-### Phase 1 — Android DEX analysis (highest real-world value, most implementable)
+### Phase 1 — Android DEX analysis — **DONE** (bounded factory resolution; see the status note above for what it does not cover)
 Per the source doc's own "straightforward engineering" framing, independently confirmed:
 Android is a major binary ecosystem with currently zero code-level crypto visibility
 (`DEX_USAGE_NOT_ANALYZED` fires and stops there). Build on `androguard` (Apache-2.0,
@@ -126,7 +167,7 @@ resolution, Android Keystore API recognition, JNI-to-bundled-`.so` linkage reusi
 existing native-delegation-bridge pattern from `managed/native_delegation.py` and
 correlator rule 4/`link.py`). This is the single highest-value phase on this list.
 
-### Phase 2 — Mach-O support via LIEF (closes a real, total-zero-coverage gap)
+### Phase 2 — Mach-O support via LIEF — **DONE** (imports/libraries only, no call-site semantics)
 Currently zero Mach-O parsing exists — macOS/iOS native binaries are recognized at best,
 never structurally analyzed. `LIEF` (Apache-2.0, in-process, verified above) is a strong,
 low-friction way to add this without hand-writing a third native-format parser from
@@ -134,7 +175,7 @@ scratch, while keeping this project's own `EvidenceRecord`-emission and API-mark
 instruction logic exactly as it is today (LIEF replaces *parsing*, not *crypto semantics*,
 per this project's established "integrate the parser, keep the semantics" split).
 
-### Phase 3 — Profile/library-fingerprint breadth expansion
+### Phase 3 — Profile/library-fingerprint breadth expansion — **PARTIALLY DONE** (11 → 26 X1 profiles; library fingerprint set unchanged, profile compiler not built)
 The source doc's "first expansion set" (RSA-PSS/RSA-OAEP, ECDSA+ECDH as operation-level
 identities, P-384/P-521/X448/Ed448, more DH groups, SHA-1/384/512, ChaCha20-Poly1305,
 ML-KEM-512/1024, ML-DSA-44/87, SLH-DSA) is real, concrete, and directly PQC-migration-
@@ -206,7 +247,7 @@ Net result: merging assets by hypothesis now provably never loses a finding — 
 occurrence's location, symbol, evidence type, and producer module all survive into the final
 emitted CBOM.
 
-### Phase 5 — M6 Dynamic Analysis (feasibility gate first, per the already-discussed plan)
+### Phase 5 — M6 Dynamic Analysis — **FOUNDATION DONE, NOT INTEGRATED** (see ADR 0009 and its addendum)
 As already discussed in this engagement before this document was written: M6.0 (the
 feasibility gate — deciding per-artifact-class whether dynamic analysis is even attemptable,
 per the architecture doc's own table) should be the first, small, scoped deliverable, not the

@@ -1,0 +1,27 @@
+# Second coverage metric: the Linux-only dynamic-analysis modules.
+#
+# `pyproject.toml`'s `[tool.coverage.run] omit` deliberately drops these two
+# modules from the portable aggregate, so that a non-POSIX dev host doesn't
+# fail the 90% gate for files it physically cannot exercise. This config is
+# the other half of that trade: it measures *only* those two modules, and is
+# used by the `dynamic-coverage` job in `.github/workflows/ci.yml`, which runs
+# on `ubuntu-latest` where their tests actually execute.
+#
+# Keep the two configs disjoint — every module here must be in the other's
+# `omit`, and vice versa — otherwise a file is either double-counted or,
+# worse, silently measured by neither.
+
+[run]
+branch = True
+source =
+    cbom_binary_scanner._internal.dynamic.orchestrator
+    cbom_binary_scanner._internal.dynamic.collectors.ebpf_native
+
+[report]
+# Mirrors `[tool.coverage.report] exclude_lines` in pyproject.toml. Duplicated
+# rather than imported because coverage has no config-inheritance mechanism; if
+# you change one, change both.
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:
+    raise NotImplementedError

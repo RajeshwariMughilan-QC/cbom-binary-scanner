@@ -376,6 +376,10 @@ def test_real_dex_inside_an_apk_produces_real_crypto_evidence_end_to_end(
     assert not any(c.flag is CoverageFlag.ANDROID_LIB_MISSING for c in result.coverage)
 
 
+@pytest.mark.skipif(
+    not _CORPUS_LIBSODIUM.exists(),
+    reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
+)
 def test_dex_native_delegation_bridge_links_dex_and_native_evidence_end_to_end(
     tmp_path: Path,
 ) -> None:

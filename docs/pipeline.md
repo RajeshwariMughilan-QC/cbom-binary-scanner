@@ -16,6 +16,9 @@ extract_recursive (M0)  ->  route (M1)  ->  per NATIVE-routed file:
     else             -> N2 metadata + N3 constants + N3b bignum + OID scan, merged
 per MANAGED_JVM/MANAGED_DOTNET-routed file:
     crypto call-site resolution + reflection + native-delegation detection (Phase 5)
+per MANAGED_DEX-routed file (gap-closure Phase 1):
+    androguard-backed Dalvik factory resolution + reflection + native delegation,
+    or ANDROID_LIB_MISSING when the optional `android` extra isn't installed
 ```
 
 Deduplication (`DedupCache`, Phase 2 — built but unwired until this step) runs before

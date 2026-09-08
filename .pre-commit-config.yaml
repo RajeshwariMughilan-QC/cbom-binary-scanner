@@ -6,12 +6,28 @@ repos:
         args: [--fix]
       - id: ruff-format
 
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.11.2
+  # mypy runs from the project's own virtualenv (`language: system`) rather
+  # than mirrors-mypy's isolated env. The mirror installs only what
+  # `additional_dependencies` lists, and that list was empty — so the hook had
+  # no access to `lief`/`cryptography`/`pycdlib`/`zstandard`/`pytest`/
+  # `hypothesis` and could not resolve them under `--strict`, reporting
+  # import-not-found noise unrelated to the commit. The alternative (restating
+  # every dependency and its pin here) duplicates pyproject.toml's dependency
+  # list in a second place that silently drifts — the exact failure mode that
+  # left CI installing `.[dev]` while every gate needed `.[dev,all]`.
+  #
+  # Cost of `language: system`: the hook uses whatever mypy is on PATH, so
+  # `make setup` (or `pip install -e ".[dev,all]"`) must have run first. That
+  # is already true for every contributor, and it makes the hook agree with
+  # `make typecheck` and CI's `typecheck` job by construction.
+  - repo: local
     hooks:
       - id: mypy
-        additional_dependencies: []
+        name: mypy (project venv, --strict)
+        entry: mypy
+        language: system
         pass_filenames: false
+        types: [python]
         args: ["--config-file=pyproject.toml"]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks

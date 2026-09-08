@@ -284,7 +284,11 @@ because that's what `nistQuantumSecurityLevel` wants, while X1's `QuantumRisk` s
 
 **Say this plainly, it's the easiest thing to misrepresent:** nothing here is reachable from
 `scan()`. Grepping `_internal.dynamic` outside the package returns one hit, and it's a comment in
-`evidence.py`. This is in-progress work, built interface-first on purpose.
+`evidence.py`. This is in-progress work, built interface-first on purpose. The platform exists;
+end-to-end runtime CBOM analysis does not. ADR 0009's addendum has the exact built /
+not-built split, the two Linux-only coverage numbers, and the two substrate defects found on
+2026-09-08 (a pre-exceeded `RLIMIT_NPROC` in the tests, and undrained pipes turning chatty
+workloads into false timeouts) — read it before planning on top of this package.
 
 | File | What it does |
 |---|---|
@@ -370,7 +374,24 @@ names no algorithm.
 - **[`demo/cbom_demo.py`](../demo/cbom_demo.py)** — console front-end over the public API only,
   no new deps: `scan`, `risk`, `cbom`, `matrix`, `evidence`, colour-coded by quantum risk.
 - **Merge gate:** `ruff check` clean, `mypy --strict` clean, `pytest --cov` over a 90% branch
-  gate.
+  gate — all three requiring the **full** extras set (`pip install -e ".[dev,all]"`). `mypy`
+  cannot resolve `lief`/`cryptography`/`pycdlib`/`zstandard` without it, and the suite asserts
+  against real installations rather than mocks by design, so a `.[dev]`-only environment
+  reports 15 type errors and 33 test failures that say nothing about the code. CI's
+  `minimal-deps` job separately holds the property that the *scanner* still degrades honestly
+  without the extras (every optional-parser call site is gated on an `*_available()` probe
+  emitting a `*_LIB_MISSING` flag).
+- **Coverage is two numbers, not one.** `dynamic/orchestrator.py` and
+  `dynamic/collectors/ebpf_native.py` are POSIX-only, so they're omitted from the portable
+  aggregate and gated separately by CI's `dynamic-coverage` job on `ubuntu-latest`
+  (`.coveragerc.dynamic`). Measured 2026-09-08: portable 92.13% on Windows / 91.72% on Linux;
+  orchestrator 94% (gate 90%); eBPF collector 60% (gate 60% — a structural ceiling, its
+  remaining paths need root plus a real `ecapture` binary, so treat it as a ratchet). A single
+  blended figure would let either side regress behind the other's slack.
+- **Some tests need `make corpus-smoke` first.** `corpus/build/` is `.gitignored` with nothing
+  tracked, so it is absent on a fresh checkout and in CI; corpus-dependent tests carry
+  `skipif(not _CORPUS_*.exists())` guards and skip rather than fail. On Linux without the
+  corpus the suite is 912 passed / 30 skipped.
 
 ---
 

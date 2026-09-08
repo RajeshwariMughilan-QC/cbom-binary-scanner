@@ -1,4 +1,4 @@
-# Managed code analysis (Phase 5: M2 — JVM + .NET)
+# Managed code analysis (Phase 5: M2 — JVM + .NET; gap-closure Phase 1 — Android DEX)
 
 Source: `src/cbom_binary_scanner/_internal/managed/`. Design grounded in real evidence, not
 assumed — see `docs/decisions/0004-managed-code-resolver-evidence.md` for the real
@@ -159,6 +159,63 @@ There is no .NET analog of the JVM resolver's provider-internal package demotion
 assembly calling `CryptoConfig.CreateFromName` is, by construction, application code — the
 BCL's own crypto implementation lives in a separate assembly, never a `TypeDef` row in the
 file being scanned. Every resolved finding here is `CALL_SITE` tier, unconditionally.
+
+## Android DEX resolver (`dex_resolver.py`)
+
+Gap-closure roadmap Phase 1. Dalvik bytecode, built on **androguard** (Apache-2.0,
+in-process) for parsing and instruction decoding rather than a hand-rolled Dalvik opcode
+engine mirroring `flow.py`. Routed from `dispatch/router.py` as `AnalyzerTarget.MANAGED_DEX`
+on `dex
+` magic.
+
+The androguard split was verified, not assumed: a real fixture (`CryptoUsage.java` — the same
+source `resolver.py`'s own tests use, compiled through `javac` + `d8` into real Dalvik
+bytecode) was analysed with androguard *before* this module was written, to establish which
+shapes it already resolves and which it does not:
+
+| Shape | Who resolves it |
+|---|---|
+| Direct adjacency (`const-string` immediately before a `getInstance`-style `invoke-static`) | androguard's decoded instructions, directly |
+| Static-final-field indirection | Nobody needs to — `d8` constant-folds it into a direct `const-string` at compile time, collapsing it into the row above |
+| Divergent branches into a shared register | **This module** — androguard's decompiler leaves it unresolved |
+| Chained same-class zero-arg getters | **This module** — likewise unresolved by androguard |
+
+**Why a linear accumulator, and no control-flow graph.** `javac`/`d8` compile
+`if (x) { v = "A"; } else { v = "B"; }` as two register-writing instructions that both appear,
+in textual program order, before the single join-point read of `v` — whichever branch actually
+executes. So accumulating every `const-string` write into its target register's candidate list,
+never overwriting, and reading that list at the point of use collects both `"A"` and `"B"` in
+one linear pass. This is exactly the trick `flow.py`'s `slot_candidates` already uses on the JVM
+side, translated to a register machine that has no stack/local-slot distinction to begin with.
+
+Chained getters resolve through a bounded (`_MAX_RESOLUTION_DEPTH`-hop), memoized,
+cycle-guarded chase into the callee's own accumulated return-register candidates — the Dalvik
+analogue of `flow.py`'s `make_chain_resolver`. It uses androguard's
+`Analysis.get_method_analysis_by_name`, and because every `classes.dex` in an APK resolves
+through one shared `Analysis`, **multidex works without being special-cased**.
+
+Reflective loads (`Class.forName`) and native delegation (`System.loadLibrary`/`System.load`)
+reuse the same register accumulator, detected the way `reflection.py` and
+`native_delegation.py` detect their JVM equivalents. The DEX→native bridge therefore feeds
+correlator rule 4 with no correlator changes.
+
+**Optional dependency.** `androguard` (the `android` extra) may be absent. `androguard` is
+never imported at module scope, so importing this module always works; callers must check
+`androguard_available()` and emit `CoverageFlag.ANDROID_LIB_MISSING` instead of calling
+`analyze_dex_group()`. Routing is deliberately unconditional — the router always produces a
+`MANAGED_DEX` target and the degradation is reported where it actually happens, at analysis
+time. Same pattern as `ingest/extract.py`'s `find_spec("rpmfile")` guard.
+
+### Deliberately not covered
+
+This is **bounded DEX crypto-factory resolution, not comprehensive Android crypto analysis** —
+state it that way. Not modelled: general Dalvik register movement (`move-object`),
+`const-string/jumbo`, full CFG/basic-block analysis, object fields, builder chains, arrays,
+obfuscated or decrypted strings, and Kotlin/framework-heavy flows. Android Keystore
+*parameter* semantics — purposes, key size, curve, block modes, paddings, authentication
+requirements, hardware-backed status — are **not** extracted, which is the gap that matters
+most for PQC migration urgency. JNI linkage is filename/sibling-based, not a Java-to-native
+symbol or call graph.
 
 ## Pipeline wiring (`_internal/pipeline.py`, Step 6)
 

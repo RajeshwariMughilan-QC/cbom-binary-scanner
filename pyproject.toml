@@ -54,6 +54,23 @@ macho = [
     # optional native-parsing dependency here.
     "lief>=1.0.0",
 ]
+# Every quality gate needs the *complete* optional-dependency set, not just
+# `dev`. Measured, not assumed — in a `.[dev]`-only environment `mypy` reports
+# 15 `import-not-found` errors (`lief`, `cryptography`, `pycdlib`, `zstandard`
+# have no `ignore_missing_imports` override, deliberately: they ship real
+# types) and `pytest` reports 33 failures, because the suite asserts against
+# real installations rather than mocks by design — see
+# `test_lief_available_reflects_real_installation` /
+# `test_androguard_available_reflects_real_installation`, which exist
+# specifically to prove the `*_available()` probes track a genuine install.
+# The scanner itself still degrades honestly without these (every call site is
+# gated on an `*_available()` check that emits `*_LIB_MISSING`); it is the
+# gates, not the product, that need them.
+#
+# Recursive self-reference so README, Makefile, and CI all install one name and
+# cannot drift out of sync — that drift is exactly what left CI's `typecheck`
+# and `test` jobs red while every local gate reported green.
+all = ["cbom-binary-scanner[archives,certs,android,macho]"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cbom_binary_scanner"]
@@ -66,16 +83,27 @@ addopts = "--cov=cbom_binary_scanner --cov-branch --cov-report=term-missing --co
 branch = true
 source = ["cbom_binary_scanner"]
 # These two modules are POSIX/Linux-only by design (module docstrings) and
-# their tests skip cleanly on any other platform (`pytest.importorskip`/
-# `pytestmark` skipif) rather than running with a stub. Each has its own
-# dedicated, thorough test suite (73 tests total, including a real live run
-# against actual eBPF/root — see docs/spikes/0001-ecapture-fork-spike.md)
-# that gates on Linux CI (`ubuntu-latest`) the normal way; both measured
-# >90% branch coverage there. Omitted here rather than tracked in the
-# aggregate percentage, so a Windows dev machine's local `pytest` run
-# doesn't fail the 90% gate purely because two Linux-only files can't be
-# exercised on that host — the alternative (a platform-conditional coverage
-# config) is more moving parts for the same result.
+# their tests skip cleanly on any other platform rather than running with a
+# stub: `test_orchestrator.py` via a module-level `pytest.importorskip
+# ("resource")` (so its 8 tests are never even *collected* off POSIX — they
+# are absent from the collected total, not counted among the skips) and
+# `test_ebpf_native.py` via `pytestmark` skipif (12 tests, one of which
+# additionally needs root + `ECAPTURE_BINARY` — see
+# docs/spikes/0001-ecapture-fork-spike.md).
+#
+# Omitting them here keeps the *portable-code* gate below meaningful on any
+# host: a Windows dev machine's `pytest` must not fail the 90% gate purely
+# because two Linux-only files cannot be exercised there. The cost is that
+# these 232 statements (4.2% of the 5,468-statement codebase) are not in the
+# aggregate percentage, so they are gated **separately** by the
+# `dynamic-coverage` job in `.github/workflows/ci.yml`, which runs on
+# `ubuntu-latest` with `--cov-config=.coveragerc.dynamic` and measures only
+# these two modules.
+#
+# That separate job is load-bearing: a bare `pytest` reads this same `omit`
+# list, so before it existed these modules were omitted on *every* platform,
+# CI included, and nothing measured them anywhere. Do not delete the job
+# without either removing this `omit` or accepting that gap knowingly.
 omit = [
     "*/_internal/dynamic/orchestrator.py",
     "*/_internal/dynamic/collectors/ebpf_native.py",

@@ -58,6 +58,10 @@ branch coverage (gate 90%).
 
 ## What is explicitly not built yet
 
+> **Superseded in part — see the addendum at the end of this ADR.** The list in this section
+> was accurate on 2026-09-03 and is kept as the dated record it is. Several items have since
+> shipped; do not plan against this paragraph.
+
 No collector (`ebpf_native.py`, `frida_native.py`, `clr_profiler.py`, ...), no orchestrator,
 no sandbox/isolation implementation, no `plan.py` (`DynamicPlanBuilder`), no `normalize.py`
 mapping a `DynamicEvent` into an `EvidenceRecord`, nothing wired into `scan()`. Phase 0
@@ -73,3 +77,83 @@ next piece of shipped code, ahead of any real collector.
   means Phase 0/2 target one stable interface instead of each collector inventing its own
   event shape — the same reasoning ADR 0001 gave for sequencing the (static) evidence schema
   (Phase 1) ahead of the producer modules that fill it.
+
+## Addendum — 2026-09-08
+
+Recorded here rather than by editing the sections above, so the 2026-09-03 decision stays
+readable as what was actually decided then.
+
+**Since shipped**, contradicting "What is explicitly not built yet":
+
+- `orchestrator.py` — `PosixProcessOrchestrator` and `SandboxPolicy`: launch, wall-clock
+  budget, `setsid` + `killpg` kill-tree, CPU/memory/process rlimits, `BoundedEventChannel`,
+  `AuditRecord`. Phase 0's acceptance gate (kill-tree, truncated coverage) is met.
+- `normalize.py` — `DynamicEvent` → `EvidenceRecord`.
+- `collectors/ebpf_native.py` — the first collector: stock `gojue/ecapture` in `-m keylog`
+  mode. Observes the negotiated TLS **version** only; the cipher suite is resolved inside
+  eCapture's Go struct but never logged, so it does not reach us. Keylog files are never
+  read and are deleted.
+
+**Still not built** (the accurate version of that list): no `plan.py`
+(`DynamicPlanBuilder`), no public `observe()` API, no `WorkloadRunner` implementation, no
+collector lifecycle attached to the orchestrator, no dynamic result merged into
+`ScanResult`, no dynamic→static correlation path, no CycloneDX occurrence/provenance
+integration, and no Frida / JVM / CLR / Windows collectors. **M6's platform exists; M6
+end-to-end runtime CBOM analysis does not.**
+
+### Corrections to this ADR's own claims
+
+- It says `evidence.py` "gained six new `CoverageFlag` members" and then lists **seven**.
+  Seven is correct.
+- "`ports.py` — ... Nothing implements these yet" no longer holds:
+  `PosixProcessOrchestrator` implements `SandboxRunner` and `EbpfNativeCollector`
+  implements `Collector`. `WorkloadRunner` still has no implementation.
+- The "Green:" line records 902 passed / 3 skipped / 92.10% as of 2026-09-03. Current
+  measured state, on two platforms, is below. It is reported as **two** coverage numbers
+  because `orchestrator.py` and `collectors/ebpf_native.py` are POSIX-only and are omitted
+  from the portable aggregate (`[tool.coverage.run] omit`):
+
+  | Gate | Windows | Linux (CI-equivalent, no corpus) |
+  |---|---|---|
+  | Full suite | 919 passed, 16 skipped, 92.13% | 912 passed, 30 skipped, 91.72% |
+  | `dynamic/orchestrator.py` | not executable | 94% (gate 90%) |
+  | `dynamic/collectors/ebpf_native.py` | not executable | 60% (gate 60%) |
+
+  The eBPF collector's 60% is a structural ceiling, not slack: the remaining paths need
+  root *and* a real `ecapture` binary. Treat that gate as a ratchet.
+
+### Defects found in this substrate on 2026-09-08
+
+Found by executing the Linux-only code rather than reading it — the portable test run
+cannot reach any of it.
+
+1. **Tests could not fork at all.** `_GENEROUS_POLICY` set `max_processes=32`, and
+   `RLIMIT_NPROC` is scoped by the kernel to the *real uid* across the whole system, not to
+   the launched tree (as `SandboxPolicy`'s docstring already noted). On a host whose uid
+   already owned ~110 tasks the limit was pre-exceeded, so `sh` died with "Cannot fork"
+   before running anything and the kill-tree acceptance test failed on a detail unrelated
+   to its subject. Tests now derive the value from the live task count. The **product**
+   behaviour is unchanged and still correct *provided* the §13 least-privilege worker
+   account is real — nothing in code enforces that precondition, which remains a hardening
+   item ahead of trusting the sandbox.
+2. **Chatty workloads were misreported as timeouts.** `run_workload` called `wait()` while
+   `launch()` had given the workload `stdout=PIPE`/`stderr=PIPE`, and never drained either.
+   A workload exceeding the OS pipe capacity (64 KiB default on Linux) blocked in `write`
+   until the wall-clock budget expired and came back `DYNAMIC_TIMEOUT` / `truncated`.
+   Measured: 1 MiB of output turned a 0.04s run into a 5.01s truncated one. Now uses
+   `communicate(timeout=...)`, which drains on reader threads; verified at 1 KiB, 1 MiB and
+   20 MiB. The drained bytes are discarded deliberately — workload stdout is outside
+   `redact.validate_raw_agent_event`'s boundary and may carry key material, so only the
+   return code crosses into evidence.
+
+### Open acceptance criterion for the integration phase
+
+`coverage_flags_for` deliberately flags only gaps in the run's *mechanics*
+(attach/timeout/crash/drop) and emits nothing for `workload_succeeded=False`, which is
+carried on `DynamicCoverage` as a fact for the correlator to treat as partial coverage
+(architecture doc §10); `test_failed_workload_alone_produces_no_flag_here` asserts this on
+purpose. That separation is fine **only while something downstream actually consumes the
+field.** When the dynamic path is wired into `scan()`, the merge site must treat a failed
+workload as partial coverage explicitly — otherwise a workload that died at `execve`
+yields zero events and zero flags, which reads as "observed, nothing found." Make that an
+acceptance test of the integration, not an assumption.

@@ -2,7 +2,7 @@
 
 setup:
 	python -m venv .venv
-	.venv/Scripts/pip install -e ".[dev]"
+	.venv/Scripts/pip install -e ".[dev,all]"
 	.venv/Scripts/pre-commit install
 
 lint:
