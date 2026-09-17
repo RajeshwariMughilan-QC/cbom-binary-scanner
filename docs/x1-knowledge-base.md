@@ -187,6 +187,45 @@ meaningful (a modulus constant, or a ~255-bit constant on a Curve25519-family pr
 respectively) — not every representation for every constant, to keep the search space
 proportionate.
 
+## Constants deliberately not shipped, with the measurement behind each
+
+Legacy-cipher constants were decided by measurement against the Phase 0 corpus
+(84 artifacts, 9 libraries) on 2026-09-09, not by reasoning about what the standards
+print:
+
+| Constant | Present in real binaries? |
+|---|---|
+| Blowfish π table, little-endian 32-bit words | **yes** — Botan, LibTomCrypt, OpenSSL |
+| Blowfish π table, big-endian words | no |
+| DES raw FIPS 46-3 S-box bytes | **no — 0 of 84 artifacts** |
+| OpenSSL `DES_SPtrans`, little-endian (2,048 bytes) | **yes** — OpenSSL, BoringSSL |
+
+- **DES — shipped, in the only form that works.** The published FIPS 46-3 S-boxes are
+  in nothing, because implementations embed the S-box *composed with the P
+  permutation*. The resolution was not to derive that composition (24 plausible
+  layouts per S-box were tried against real binaries; none matched) but to take it
+  from OpenSSL, which publishes the table as `crypto/des/spr.h` under Apache-2.0. It
+  is vendored, generated into `x1/des_tables_generated.py`, and its 2,048 bytes match
+  verbatim in OpenSSL and BoringSSL builds. The marker lives on a family-level `des`
+  profile, and its claim is deliberately narrow: **an OpenSSL-family DES core**, not
+  "DES". mbedTLS keeps its own `SB1..SB8` and does not match — measured, and stated in
+  the profile — so its DES is found through symbols.
+
+  Corroboration is partial and labelled as such: 3 of the 8 tables reproduce the
+  P-placed S-box outputs under a fixed rotation, computed in the tests from S-boxes
+  independently proven by DES known-answer vectors. The other 5 use OpenSSL's own
+  index and word packing, which has not been reproduced.
+- **Blowfish — worth adding, simply not scheduled yet.** The π-derived P-array and four
+  S-boxes (1,042 32-bit words) are present in three libraries, `x1/derivations.py`
+  already has the π machinery from the MODP-16 cross-check, and the verification
+  pattern is the one MD5 and Keccak use. Note the storage order: the table appears
+  **little-endian only**, so a marker must use LE words rather than the specification's
+  printed big-endian order.
+
+The general rule these illustrate: before deriving a constant, check whether real
+binaries contain it. A perfectly correct constant that no compiler ever emits is a
+false negative that looks like a clean scan.
+
 ## What's not done yet, tracked explicitly
 
 - **The CycloneDX Cryptography Registry and `std-curves` are not vendored.**

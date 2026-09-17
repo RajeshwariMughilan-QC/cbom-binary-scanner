@@ -1,0 +1,310 @@
+{
+	"$schema": "http://json-schema.org/schema#",
+	"definitions": {
+		"Number": {
+			"type": "string",
+			"pattern": "^-?(0x[0-9a-fA-F]+|[0-9]+)?$",
+			"title": "A number.",
+			"description": "A hexadecimal (0x prefix) or decimal number."
+		},
+		"Polynomial": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"power": {"type":  "integer"},
+					"coeff": {"oneOf": [
+						{"$ref":  "#/definitions/Number"},
+						{"$ref":  "#/definitions/Polynomial"}
+					]}
+				},
+				"required": ["power", "coeff"],
+				"title": "A polynomial.",
+				"description": "A polynomial over coefficients. The coefficients are either numbers or polynomials. Zeros are implicit and do not need to be specified."
+			}
+		},
+		"Element": {
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"raw": {"$ref": "#/definitions/Number"}
+					},
+					"required": ["raw"]
+				},
+				{
+					"type": "object",
+					"properties": {
+						"poly": {"$ref": "#/definitions/Polynomial"}
+					},
+					"required": ["poly"]
+				}
+			],
+			"title": "A field element.",
+			"description": "A field element is either a raw number, Vector of Numbers, or a polynomial."
+		},
+		"Weierstrass": {
+			"type": "object",
+			"properties": {
+				"a": {"$ref": "#/definitions/Element"},
+				"b": {"$ref": "#/definitions/Element"}
+			},
+			"required": ["a", "b"],
+			"title": "The short-Weierstrass curve model.",
+			"description": "The short-Weierstrass curve model, requires the a and b coefficients. See https://www.hyperelliptic.org/EFD/g1p/auto-shortw.html."
+		},
+		"Edwards": {
+			"type": "object",
+			"properties": {
+				"c": {"$ref": "#/definitions/Element"},
+				"d": {"$ref": "#/definitions/Element"}
+			},
+			"required": ["c", "d"],
+			"title": "The Edwards curve model.",
+			"description": "The Edwards curve model, requires the c and d coefficients. See https://www.hyperelliptic.org/EFD/g1p/auto-edwards.html."
+		},
+		"TwistedEdwards": {
+			"type": "object",
+			"properties": {
+				"a": {"$ref": "#/definitions/Element"},
+				"d": {"$ref": "#/definitions/Element"}
+			},
+			"required": ["a", "d"],
+			"title": "The twisted-Edwards curve model.",
+			"description": "The twisted-Edwards curve model, requires the a and d coefficients. See https://www.hyperelliptic.org/EFD/g1p/auto-twisted.html."
+		},
+		"Montgomery": {
+			"type": "object",
+			"properties": {
+				"a": {"$ref": "#/definitions/Element"},
+				"b": {"$ref": "#/definitions/Element"}
+			},
+			"required": ["a", "b"],
+			"title": "The Montgomery curve model.",
+			"description": "The Montgomery curve model, requires the a and b coefficients. See https://www.hyperelliptic.org/EFD/g1p/auto-montgom.html."
+		},
+		"PrimeField": {
+			"type": "object",
+			"properties": {
+				"type": {"const": "Prime"},
+				"p": {"$ref": "#/definitions/Number"},
+				"bits": {"type": "integer"}
+			},
+			"required": ["p", "bits"],
+			"title": "A prime field.",
+			"description": "A prime field of large characteristic. The prime `p` should have `bits` bits."
+		},
+		"BinaryField": {
+			"type": "object",
+			"properties": {
+				"type": {"const": "Binary"},
+				"base": {"const": "0x02"},
+				"degree": {"type": "integer"},
+				"poly": {"$ref": "#/definitions/Polynomial"},
+				"bits": {"type": "integer"},
+				"basis": {
+					"anyOf": [
+						{"const": "poly"},
+						{"const": "normal"}
+					]
+				}
+			},
+			"required": ["degree", "poly", "bits", "basis"],
+			"title": "A binary extension field.",
+			"description": "A binary extension field (characteristic 2). The `poly` polynomial should have `degree` degree (which should be equal to `bits`). It can either specify a polynomial basis (`basis` = `poly`) or normal basis (`basis` = `normal`)."
+		},
+		"ExtenstionField": {
+			"type": "object",
+			"properties": {
+				"type": {"const": "Extension"},
+				"base": {"$ref": "#/definitions/Number"},
+				"degree": {"type": "integer"},
+				"poly": {"$ref": "#/definitions/Polynomial"},
+				"bits": {"type": "integer"}
+			},
+			"required": ["base", "degree", "poly", "bits"],
+			"title": "A general extension field.",
+			"description": "A general extension field (of characteristic not equal to 2). The `poly` polynomial should have `degree` degree. The `bits` should specify in how many bits the field representation fits (generally `degree` * number of bits of the base field). The `base` is the characteristic of the field."
+		},
+		"TowerField": {
+			"type": "object",
+			"properties": {
+				"type": {"const": "Tower"},
+				"base": {"oneOf": [
+					{"$ref": "#/definitions/PrimeField"},
+					{"$ref": "#/definitions/TowerField"}
+				]},
+				"degree": {"type": "integer"},
+				"poly": {"$ref": "#/definitions/Polynomial"}
+			},
+			"required": ["base", "degree", "poly"],
+			"title": "A field tower.",
+			"description": "A field tower is a nested sequence of field extensions. Each level extends its base field using an irreducible polynomial whose highest power is equal to the extension degree. The root base of the tower is always a PrimeField. Elements of a field tower are represented as (nested) polynomials whose power values range from 0 to degree-1."
+		},
+		"Point": {
+			"type": "object",
+			"properties": {
+				"x": {"$ref": "#/definitions/Element"},
+				"y": {"$ref": "#/definitions/Element"}
+			},
+			"required": ["x", "y"],
+			"title": "An affine point.",
+			"description": "An affine point with `x` and `y` coordinates."
+		},
+		"Characteristics": {
+			"type": "object",
+			"properties": {
+				"discriminant": {
+					"$ref": "#/definitions/Number",
+					"title": "The discriminant.",
+					"description": "The discriminant of the curve."
+				},
+				"j_invariant": {
+					"$ref": "#/definitions/Number",
+					"title": "The j-invariant.",
+					"description": "The j-invariant of the curve."
+				},
+				"trace_of_frobenius": {
+					"$ref": "#/definitions/Number",
+					"title": "The trace of Frobenius.",
+					"description": "The trace of Frobenius of the curve."
+				},
+				"embedding_degree": {
+					"$ref": "#/definitions/Number",
+					"title": "The embedding degree.",
+					"description": "The embedding degree of the curve with respect to its order."
+				},
+				"anomalous": {
+					"type": "boolean",
+					"title": "Anomalousness.",
+					"description": "Whether the curve is anomalous or not."
+				},
+				"supersingular": {
+					"type": "boolean",
+					"title": "Supersingularity.",
+					"description": "Whether the curve is supersingular or not."
+				},
+				"cm_disc": {
+					"$ref": "#/definitions/Number",
+					"title": "The fundamental discriminant.",
+					"description": "The fundamental discriminant of the curve's CM order."
+				},
+				"conductor": {
+					"$ref": "#/definitions/Number",
+					"title": "The conductor.",
+					"description": "The conductor of the curve's CM order."
+				}
+			},
+			"title": "Curve characteristics.",
+			"description": "Some miscellaneous characteristics of the curve."
+		},
+		"Curve": {
+			"type": "object",
+			"properties": {
+				"name": {"type": "string"},
+				"category": {"type": "string"},
+				"desc": {"type": "string"},
+				"oid": {"type": "string"},
+				"sources": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {"type": "string"},
+							"url": {
+								"type": "string",
+								"format": "uri",
+								"pattern": "^(https?|wss?|ftp)://"
+							}
+						},
+						"required": ["name", "url"],
+						"title": "A source.",
+						"description": "A source of information about the curve."
+					}
+				},
+				"field": {
+					"oneOf": [
+						{"$ref": "#/definitions/PrimeField"},
+						{"$ref": "#/definitions/BinaryField"},
+						{"$ref": "#/definitions/ExtenstionField"},
+						{"$ref": "#/definitions/TowerField"}
+					]
+				},
+				"form": {
+					"type": "string",
+					"enum": ["Weierstrass", "Edwards", "TwistedEdwards", "Montgomery"]
+				},
+				"generator": {"$ref": "#/definitions/Point"},
+				"order": {"$ref": "#/definitions/Number"},
+				"cofactor": {"$ref": "#/definitions/Number"},
+				"aliases": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"characteristics": {"$ref": "#/definitions/Characteristics"}
+			},
+			"allOf": [
+				{
+					"if": {
+						"properties": {"form": {"const": "Weierstrass"}}
+					},
+					"then": {
+						"properties": {
+							"params": {"$ref": "#/definitions/Weierstrass"}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {"form": {"const": "Edwards"}}
+					},
+					"then": {
+						"properties": {
+							"params": {"$ref": "#/definitions/Edwards"}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {"form": {"const": "TwistedEdwards"}}
+					},
+					"then": {
+						"properties": {
+							"params": {"$ref": "#/definitions/TwistedEdwards"}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {"form": {"const": "Montgomery"}}
+					},
+					"then": {
+						"properties": {
+							"params": {"$ref": "#/definitions/Montgomery"}
+						}
+					}
+				}
+			],
+			"required": ["name", "category", "desc", "field", "form", "order", "cofactor"],
+			"title": "An elliptic curve.",
+			"description": "An elliptic curve in one of the four allowed forms, specified over some field."
+		},
+		"Category": {
+			"type": "object",
+			"properties": {
+				"name": {"type": "string"},
+				"desc": {"type": "string"},
+				"curves": {"type": "array", "items": {"$ref": "#/definitions/Curve"}}
+			},
+			"required": ["name", "desc", "curves"],
+			"title": "A category of curves.",
+			"description": "A category containing some curves."
+		}
+	},
+	"oneOf": [
+		{"$ref": "#/definitions/Category"},
+		{"$ref": "#/definitions/Curve"}
+	]
+}

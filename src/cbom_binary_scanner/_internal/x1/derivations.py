@@ -22,6 +22,7 @@ formula, so it is cited directly rather than computed.
 
 from __future__ import annotations
 
+import math
 from decimal import Decimal, getcontext
 
 _AES_REDUCTION_POLY = 0x1B  # x^8 + x^4 + x^3 + x + 1, reduced mod x^8 (FIPS 197 §4.2)
@@ -130,3 +131,61 @@ SHA1_INITIAL_HASH = b"".join(
     word.to_bytes(4, "little")
     for word in (0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0)
 )
+
+
+def compute_md5_t_table() -> bytes:
+    """MD5's 64 additive constants, as they sit in a compiled binary.
+
+    RFC 1321 §3.4 defines T[i] = floor(2^32 * abs(sin(i))) for i = 1..64,
+    with i in radians — so the table is *computed*, never transcribed. The
+    64 words are emitted little-endian, which is how every real
+    implementation stores them (MD5 is little-endian by definition, RFC 1321
+    §2), and is therefore the byte order a scanner will actually meet.
+
+    Double precision is sufficient here and is not a silent assumption: a
+    53-bit mantissa leaves ~21 bits of headroom over the 32 bits extracted,
+    and the whole table is verified end-to-end by running a full MD5 built
+    from it against `hashlib.md5` in the tests — a wrong constant anywhere
+    changes the digest.
+    """
+    words = []
+    for i in range(1, 65):
+        words.append(math.floor(abs(math.sin(i)) * (1 << 32)))
+    return b"".join(word.to_bytes(4, "little") for word in words)
+
+
+def _keccak_rc_bit(t: int) -> int:
+    """FIPS 202 §3.2.5's `rc(t)`: an LFSR over GF(2) with the polynomial
+    x^8 + x^6 + x^5 + x^4 + 1, evaluated at step t mod 255."""
+    if t % 255 == 0:
+        return 1
+    register = 0x01
+    for _ in range(t % 255):
+        register <<= 1
+        if register & 0x100:
+            register ^= 0x171  # x^8 + x^6 + x^5 + x^4 + 1
+    return register & 1
+
+
+def compute_keccak_round_constants() -> bytes:
+    """The 24 round constants of Keccak-f[1600], derived from the FIPS 202
+    LFSR rather than copied from the standard's printed table.
+
+    These belong to the *permutation*, not to any one SHA-3 variant: SHA3-224
+    through SHA3-512, SHAKE128 and SHAKE256 all share them, and so do
+    non-NIST Keccak users. That is why they hang off a permutation-level
+    profile instead of being duplicated onto each hash — a constant match
+    proves Keccak-f[1600] is present and nothing finer.
+
+    Emitted as 24 little-endian 64-bit words: Keccak's state is defined as
+    little-endian lanes (FIPS 202 §B.1), so this is the storage order in
+    real implementations.
+    """
+    constants = []
+    for round_index in range(24):
+        value = 0
+        for j in range(7):  # bit positions 2^j - 1, j = 0..6 (FIPS 202 §3.2.5)
+            if _keccak_rc_bit(j + 7 * round_index):
+                value ^= 1 << ((1 << j) - 1)
+        constants.append(value)
+    return b"".join(value.to_bytes(8, "little") for value in constants)

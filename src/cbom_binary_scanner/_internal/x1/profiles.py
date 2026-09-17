@@ -18,10 +18,13 @@ from __future__ import annotations
 from cbom_binary_scanner._internal.x1.derivations import (
     SHA1_INITIAL_HASH,
     compute_aes_sbox,
+    compute_keccak_round_constants,
+    compute_md5_t_table,
     compute_sha256_initial_hash,
     compute_sha384_initial_hash,
     compute_sha512_initial_hash,
 )
+from cbom_binary_scanner._internal.x1.des_tables_generated import DES_SPTRANS_OPENSSL_LE
 from cbom_binary_scanner._internal.x1.schema import (
     BigIntegerConstant,
     DetectionProfile,
@@ -322,18 +325,71 @@ DH_MODP_GROUP16 = DetectionProfile(
 # — see native/constants.py). Nothing to materialize as a big integer (no
 # field prime); the S-box/initial-hash bytes are exact fixed constants.
 
+# The S-box belongs to AES itself, not to any key size or mode: AES-128,
+# AES-192 and AES-256 share it byte for byte, and so does every mode built on
+# them. It therefore hangs off this family-level profile, and the sized
+# profiles below carry only what genuinely distinguishes them (their own OIDs
+# and API entry points). Attributing an S-box hit to "aes-256-gcm", as this
+# profile did before the legacy-algorithm pass, claimed a key size and an AEAD
+# mode from a constant that proves neither — the same over-specification the
+# family/specific type split exists to prevent.
+AES = DetectionProfile(
+    registry_ref="aes",
+    family="spn-block-cipher",
+    # The weakest standard instantiation, because a bare S-box match cannot
+    # tell us the key size: AES-128 is NIST category 1. Reporting the family at
+    # AES-256's level would overstate what was found.
+    quantum_risk=QuantumRisk.WEAKENED_LOW,
+    symbols=("AES_set_encrypt_key", "aes_encrypt"),
+    oids=(),  # every AES OID names a specific key size and mode — see below
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("sbox", compute_aes_sbox()),),
+    sources=(
+        "S-box derived algebraically (GF(2^8) multiplicative inverse + FIPS 197 "
+        "affine transform) in x1/derivations.py — never hand-typed hex",
+        "FIPS 197 §5.1.1 (the S-box is identical across all three key sizes)",
+    ),
+)
+
 AES_256 = DetectionProfile(
     registry_ref="aes-256-gcm",
     family="spn-block-cipher",
     quantum_risk=QuantumRisk.RESISTANT,  # architecture §12: AES-256 -> level 4-5
-    symbols=("AES_set_encrypt_key", "aes_encrypt", "EVP_aes_256_gcm"),
+    symbols=("EVP_aes_256_gcm",),
     oids=("2.16.840.1.101.3.4.1.46",),  # NIST CSOR arc — aes256-GCM
     big_integer_constants=(),
-    fixed_byte_markers=(FixedByteMarker("sbox", compute_aes_sbox()),),
+    fixed_byte_markers=(),  # the S-box is on the AES family profile above
     sources=(
-        "NIST CSOR OID arc",
-        "S-box derived algebraically (GF(2^8) multiplicative inverse + FIPS 197 "
-        "affine transform) in x1/derivations.py — never hand-typed hex",
+        "NIST CSOR OID arc (id-aes256-GCM), verified against the vendored "
+        "OpenSSL objects.txt snapshot",
+    ),
+)
+
+AES_128 = DetectionProfile(
+    registry_ref="aes-128-gcm",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED_LOW,  # architecture §12: AES-128 -> level 1
+    symbols=("EVP_aes_128_gcm",),
+    oids=("2.16.840.1.101.3.4.1.6",),  # NIST CSOR arc — aes128-GCM
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "NIST CSOR OID arc (id-aes128-GCM), verified against the vendored "
+        "OpenSSL objects.txt snapshot",
+    ),
+)
+
+AES_192 = DetectionProfile(
+    registry_ref="aes-192-gcm",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,  # architecture §12: AES-192 -> level 3
+    symbols=("EVP_aes_192_gcm",),
+    oids=("2.16.840.1.101.3.4.1.26",),  # NIST CSOR arc — aes192-GCM
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "NIST CSOR OID arc (id-aes192-GCM), verified against the vendored "
+        "OpenSSL objects.txt snapshot",
     ),
 )
 
@@ -605,6 +661,228 @@ SLH_DSA_SHA2_128S = DetectionProfile(
     ),
 )
 
+# --- Legacy and weak algorithms (gap-closure: the set a CBOM most needs to
+# flag). `crypto_registry.py` could already *classify* MD5, DES, 3DES, RC4 and
+# Blowfish as broken or classically weak, while no profile existed to *find*
+# any of them — a scanner naming a risk it cannot detect. These close that
+# gap, and each states honestly whether it has a constant to match on or only
+# an OID and API entry points.
+
+MD5 = DetectionProfile(
+    registry_ref="md5",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.BROKEN,  # collision-broken classically since 2004
+    # Every symbol here was confirmed present in a real corpus artifact, not
+    # assumed: `md5_block_data_order` was in this list until a corpus check
+    # showed it appears in nothing (OpenSSL and BoringSSL both name the
+    # assembly entry point `md5_block_asm_data_order`).
+    symbols=(
+        "MD5_Init",
+        "MD5_Update",
+        "md5_block_asm_data_order",
+        "EVP_md5",
+        "mbedtls_md5_update",
+        "wc_Md5Update",
+    ),
+    oids=("1.2.840.113549.2.5",),  # RSADSI digestAlgorithm arc — md5
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("t_table", compute_md5_t_table()),),
+    sources=(
+        "RFC 1321 §3.4 — T[i] = floor(2^32 * abs(sin(i))), computed in "
+        "x1/derivations.py, never transcribed",
+        "Verified end to end: a full MD5 built from this table reproduces "
+        "hashlib.md5 digests (tests/_internal/x1/test_legacy_derivations.py)",
+        "OID resolved from the vendored OpenSSL objects.txt snapshot",
+        "Measured negative, reported rather than hidden: this table matched NO "
+        "artifact in the Phase 0 corpus, though MD5 itself is plainly present "
+        "(MD5_Init and EVP_md5 both appear). OpenSSL emits the T constants as "
+        "immediates inside its round macros — T[1] occurs as an isolated 4-byte "
+        "value while T[1]+T[2] never appear adjacent — so there is no table to "
+        "match. Same phenomenon already documented for SHA-1's IV. Detection of "
+        "MD5 in such builds runs through the API symbols above, not this marker",
+    ),
+)
+
+KECCAK_F1600 = DetectionProfile(
+    registry_ref="keccak-f1600",
+    family="sponge-permutation",
+    # The permutation itself has no security level; this reports the weakest
+    # standard instantiation built on it (SHA3-224/SHAKE128), because a round
+    # constant match cannot say which variant is present.
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("KeccakF1600", "SHA3_absorb", "keccak_f1600"),  # OpenSSL, OpenSSL, mbedTLS
+    oids=(),  # the permutation is not itself a registered algorithm
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("round_constants", compute_keccak_round_constants()),),
+    sources=(
+        "FIPS 202 §3.2.5 — the 24 round constants derived from the LFSR rc(t), "
+        "computed in x1/derivations.py, never transcribed",
+        "Verified end to end: a full Keccak-f[1600] built from these constants "
+        "reproduces hashlib.sha3_256 digests",
+        "Deliberately permutation-level: SHA3-224/256/384/512, SHAKE128 and "
+        "SHAKE256 share these constants byte for byte, so a match proves "
+        "Keccak-f[1600] and nothing finer",
+    ),
+)
+
+SHA3_256 = DetectionProfile(
+    registry_ref="sha3-256",
+    family="sponge-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # Grover halves preimage resistance, as SHA-256
+    symbols=("EVP_sha3_256",),
+    oids=("2.16.840.1.101.3.4.2.8",),  # NIST CSOR arc — sha3-256
+    big_integer_constants=(),
+    fixed_byte_markers=(),  # round constants live on KECCAK_F1600, shared by every variant
+    sources=("NIST CSOR OID arc, verified against the vendored OpenSSL objects.txt",),
+)
+
+SHA3_512 = DetectionProfile(
+    registry_ref="sha3-512",
+    family="sponge-hash",
+    quantum_risk=QuantumRisk.RESISTANT_HIGH,
+    symbols=("EVP_sha3_512",),
+    oids=("2.16.840.1.101.3.4.2.10",),  # NIST CSOR arc — sha3-512
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("NIST CSOR OID arc, verified against the vendored OpenSSL objects.txt",),
+)
+
+SHAKE_128 = DetectionProfile(
+    registry_ref="shake-128",
+    family="extendable-output-function",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_shake128",),
+    oids=("2.16.840.1.101.3.4.2.11",),  # NIST CSOR arc — shake128
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("NIST CSOR OID arc, verified against the vendored OpenSSL objects.txt",),
+)
+
+SHAKE_256 = DetectionProfile(
+    registry_ref="shake-256",
+    family="extendable-output-function",
+    quantum_risk=QuantumRisk.RESISTANT,
+    symbols=("EVP_shake256",),
+    oids=("2.16.840.1.101.3.4.2.12",),  # NIST CSOR arc — shake256
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("NIST CSOR OID arc, verified against the vendored OpenSSL objects.txt",),
+)
+
+RC4 = DetectionProfile(
+    registry_ref="rc4",
+    family="stream-cipher",
+    quantum_risk=QuantumRisk.BROKEN,  # classically broken; prohibited in TLS by RFC 7465
+    symbols=("RC4_set_key", "RC4_options", "EVP_rc4"),
+    oids=("1.2.840.113549.3.4",),  # RSADSI encryptionAlgorithm arc — rc4
+    big_integer_constants=(),
+    # RC4 genuinely has no constants: the KSA initialises its state to the
+    # identity permutation 0..255, and an ascending byte run is far too common
+    # to be a signature. Recorded so an empty marker set reads as a fact about
+    # RC4 rather than an oversight.
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 7465 (prohibiting RC4 in TLS); OID resolved from the vendored "
+        "OpenSSL objects.txt snapshot",
+        "No fixed constants exist to match: the KSA builds S from 0..255",
+    ),
+)
+
+DES = DetectionProfile(
+    registry_ref="des",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.BROKEN,  # 56-bit key — brute-forced in public since 1998
+    symbols=("DES_encrypt1", "DES_encrypt2", "DES_ecb_encrypt"),
+    oids=(),  # DES OIDs name modes (des-cbc, des-ede3-cbc), not the bare core
+    big_integer_constants=(),
+    # An implementation-specific marker, deliberately. DES's published FIPS 46-3
+    # S-boxes appear in 0 of 84 corpus artifacts: implementations embed the
+    # S-box composed with the P permutation instead. OpenSSL publishes exactly
+    # that composed table (`DES_SPtrans`) under Apache-2.0, and its 2,048 bytes
+    # were found verbatim in both OpenSSL and BoringSSL builds. A hit therefore
+    # proves an OpenSSL-family DES core — narrower than "DES", and true.
+    fixed_byte_markers=(FixedByteMarker("sptrans_openssl", DES_SPTRANS_OPENSSL_LE),),
+    sources=(
+        "OpenSSL crypto/des/spr.h (Apache-2.0), vendored and generated into "
+        "x1/des_tables_generated.py — never hand-transcribed",
+        "Measured 2026-09-09: the 2,048-byte table appears verbatim and "
+        "little-endian in OpenSSL and BoringSSL corpus builds; DES's raw "
+        "FIPS 46-3 S-boxes appear in none of the 84 artifacts",
+        "Partially corroborated against FIPS 46-3: 3 of the 8 tables reproduce "
+        "the P-placed S-box outputs under a fixed rotation, computed in the "
+        "tests from S-boxes independently verified by DES known-answer tests. "
+        "The other 5 use OpenSSL's own index/word packing, which this project "
+        "has not reproduced — recorded rather than glossed over",
+        "This marker is OpenSSL-family-specific: mbedTLS keeps its own SB1..SB8 "
+        "tables and does NOT match (measured), so its DES is detected by symbols",
+    ),
+)
+
+TRIPLE_DES = DetectionProfile(
+    registry_ref="des-ede3-cbc",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.BROKEN,  # 112-bit effective; SP 800-131A disallowed since 2023
+    symbols=("DES_ede3_cbc_encrypt", "DES_set_key_unchecked", "EVP_des_ede3_cbc"),
+    oids=("1.2.840.113549.3.7",),  # RSADSI encryptionAlgorithm arc — des-ede3-cbc
+    big_integer_constants=(),
+    # No constant marker, and this is a measured decision rather than a gap:
+    # searching all 84 Phase 0 corpus artifacts for DES's raw FIPS 46-3 S-box
+    # bytes found them in *nothing*. Implementations do not store the published
+    # tables — they store preprocessed forms that fold the S-box lookup together
+    # with the P permutation (OpenSSL's `DES_SPtrans`, an 8x64 table of 32-bit
+    # words; mbedTLS's own `SB1..SB8`). A marker built from FIPS 46-3 would
+    # therefore never fire, which is worse than having none: an empty result
+    # reads as "no DES here".
+    #
+    # Doing this properly means deriving a *per-library* preprocessed table
+    # (S-boxes composed with P, in that library's word order) — a different and
+    # larger job than transcribing a standard constant, and one that commits us
+    # to a specific implementation. Until then 3DES is detected through the API
+    # symbols above, each verified present in real OpenSSL and BoringSSL builds.
+    fixed_byte_markers=(),
+    sources=(
+        "NIST SP 800-131A Rev. 2 (3DES disallowed for encryption after 2023)",
+        "OID resolved from the vendored OpenSSL objects.txt snapshot",
+        "Measured 2026-09-09: DES's raw FIPS 46-3 S-boxes appear in 0 of 84 "
+        "corpus artifacts, so a constant marker built from them could never "
+        "fire; implementations embed preprocessed tables (OpenSSL DES_SPtrans, "
+        "mbedTLS SB1..SB8) instead",
+        "The composed OpenSSL table IS shipped, on the `des` core profile above "
+        "— 3DES is three DES operations, so a core hit plus these EDE3 symbols "
+        "is what identifies it",
+    ),
+)
+
+BLOWFISH = DetectionProfile(
+    registry_ref="blowfish",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED_LOW,  # 64-bit block — Sweet32 (CVE-2016-2183)
+    symbols=("BF_set_key", "BF_cbc_encrypt", "EVP_bf_cbc"),
+    oids=("1.3.6.1.4.1.3029.1.2",),  # bf-cbc, per the vendored objects.txt
+    big_integer_constants=(),
+    # No constant marker *yet*, and unlike 3DES above this is a scheduling
+    # decision, not a technical one — recorded plainly so nobody re-derives the
+    # reasoning. Blowfish's P-array and four S-boxes are pi's fractional hex
+    # digits (1,042 32-bit words), this project already has an independent pi
+    # computation (built for the MODP-16 cross-check), and the KAT pattern is the
+    # one MD5 and Keccak already use. Measured 2026-09-09: the table IS present
+    # in 3 of 9 corpus libraries, so the marker is worth building.
+    #
+    # One thing the measurement settles that would otherwise have been a guess:
+    # the table appears as **little-endian 32-bit words only** — the big-endian
+    # order the specification prints matched nothing. Same trap as MD5's T-table.
+    fixed_byte_markers=(),
+    sources=(
+        "Schneier, 'Description of a New Variable-Length Key, 64-Bit Block "
+        "Cipher (Blowfish)', 1993 — P-array and S-boxes are pi's hex digits",
+        "OID resolved from the vendored OpenSSL objects.txt snapshot",
+        "Measured 2026-09-09: pi table found (little-endian words) in Botan, "
+        "LibTomCrypt and OpenSSL corpus builds; big-endian order absent. The "
+        "constant marker is deferred by scheduling, not by any obstacle",
+    ),
+)
+
+
 ALL_PROFILES: tuple[DetectionProfile, ...] = (
     CURVE25519,
     ED25519,
@@ -632,4 +910,17 @@ ALL_PROFILES: tuple[DetectionProfile, ...] = (
     ML_DSA_44,
     ML_DSA_87,
     SLH_DSA_SHA2_128S,
+    AES,
+    DES,
+    AES_128,
+    AES_192,
+    MD5,
+    KECCAK_F1600,
+    SHA3_256,
+    SHA3_512,
+    SHAKE_128,
+    SHAKE_256,
+    RC4,
+    TRIPLE_DES,
+    BLOWFISH,
 )

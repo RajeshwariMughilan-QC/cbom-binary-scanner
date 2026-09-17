@@ -34,6 +34,38 @@ jobs:
       - run: pip install -e "$INSTALL"
       - run: mypy
 
+  generated:
+    # The knowledge base is compiled from vendored snapshots, and the generated
+    # modules are checked in so a reviewer sees the data change in the diff. This
+    # job fails when the checked-in copy no longer matches a fresh generation --
+    # i.e. someone edited generated code by hand, or changed a generator without
+    # regenerating. It runs offline: generation reads `vendor/`, never the network.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: python scripts/generate_curves.py --check
+      - run: python scripts/generate_identity.py --check
+      - run: python scripts/generate_des_tables.py --check
+
+  snapshot-drift:
+    # Reports when an upstream knowledge-base source has moved since the last
+    # vendored snapshot. Deliberately non-blocking (`continue-on-error`): an
+    # upstream release is news, not a build failure, and re-vendoring is a
+    # reviewed change (see docs/plans/x1-knowledge-base-expansion.md, open
+    # question 1). This is the only job that touches the network on purpose.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/vendor_fetch.py --check
+
   test:
     runs-on: ubuntu-latest
     strategy:

@@ -1,4 +1,4 @@
-.PHONY: setup lint typecheck test check corpus corpus-smoke
+.PHONY: setup lint typecheck test check generated vendor corpus corpus-smoke
 
 setup:
 	python -m venv .venv
@@ -15,7 +15,22 @@ typecheck:
 test:
 	pytest
 
-check: lint typecheck test
+# The knowledge base is generated from vendored snapshots (see
+# docs/plans/x1-knowledge-base-expansion.md). The generated modules are checked
+# in, so this verifies the checked-in copy matches a fresh generation rather
+# than regenerating during a build.
+generated:
+	python scripts/generate_curves.py --check
+	python scripts/generate_identity.py --check
+	python scripts/generate_des_tables.py --check
+
+check: lint typecheck generated test
+
+# Re-fetches upstream knowledge-base snapshots into vendor/<source>/<date>/.
+# Deliberately NOT part of `check`: it is the only thing in this repo that
+# touches the network, and a new snapshot is a reviewed change, not a build step.
+vendor:
+	python scripts/vendor_fetch.py
 
 # MSYS_NO_PATHCONV avoids Git-Bash-on-Windows mangling the -v host:container
 # path (it double-converts /e/... style paths otherwise); harmless elsewhere.

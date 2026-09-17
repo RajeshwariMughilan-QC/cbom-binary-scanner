@@ -150,7 +150,7 @@ python_version = "3.11"
 # missing attributes — a local-only false positive, not a real gate result.
 platform = "linux"
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 exclude = ["tests/typing/fixtures/"]
 warn_unreachable = true
 disallow_any_explicit = false

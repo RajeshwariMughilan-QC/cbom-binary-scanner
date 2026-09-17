@@ -57,9 +57,15 @@ def test_sha256_initial_hash_matches_fips180_4_published_values() -> None:
 
 
 def test_scan_finds_aes_sbox_embedded_in_larger_buffer() -> None:
+    """Attributed to `aes`, not `aes-256-gcm`: AES-128, AES-192 and AES-256
+    share one S-box byte for byte, so the constant proves the cipher and says
+    nothing about key size or mode. It was attributed to `aes-256-gcm` until
+    the legacy-algorithm pass added the sized profiles and made the
+    over-specification obvious."""
     data = b"padding-before" + _AES_SBOX + b"padding-after"
     hits = scan_constants(data)
-    assert any(h.registry_ref == "aes-256-gcm" and h.marker_name == "sbox" for h in hits)
+    assert any(h.registry_ref == "aes" and h.marker_name == "sbox" for h in hits)
+    assert not any(h.registry_ref == "aes-256-gcm" for h in hits)
 
 
 def test_scan_finds_sha256_initial_hash_embedded_in_larger_buffer() -> None:
