@@ -228,6 +228,7 @@ def observe(
         events.extend(result.events)
         lifecycle.extend(result.lifecycle)
         coverage.extend(coverage_flags_for(result.coverage))
+        coverage.extend(_workload_failure_flags(result.coverage))
         last_run = result.coverage
         last_audit = result.audit
 
@@ -238,6 +239,30 @@ def observe(
         run=last_run,
         lifecycle=tuple(lifecycle),
         audit=last_audit,
+    )
+
+
+def _workload_failure_flags(run: DynamicCoverage) -> tuple[CoverageRecord, ...]:
+    """The integration half of `coverage.coverage_flags_for`.
+
+    That function reports only gaps in the run's *mechanics* and leaves
+    `workload_succeeded` as a bare fact for its caller — correct there, and
+    asserted on purpose by its own tests. This is the caller, and the place
+    ADR 0009's open acceptance criterion names: a workload that launched and
+    then failed exercised an unknown fraction of its crypto paths, so its
+    silence is partial coverage, not absence. Left unflagged it would reach a
+    CBOM as "observed, nothing found".
+
+    A truncated run is already explained by `DYNAMIC_TIMEOUT_TRUNCATED`, and
+    is not re-flagged here — one outcome, one flag.
+    """
+    if run.workload_succeeded or run.truncated:
+        return ()
+    return (
+        CoverageRecord(
+            flag=CoverageFlag.DYNAMIC_WORKLOAD_FAILED,
+            detail=f"workload {run.workload_id} did not exit cleanly",
+        ),
     )
 
 

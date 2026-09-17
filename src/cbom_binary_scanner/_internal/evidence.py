@@ -179,6 +179,18 @@ class CoverageFlag(Enum):
     # (cbom-scanner-development-context.md §2.1): a cap without a coverage
     # flag is a silent-failure risk, never repeat that pattern here.
     DYNAMIC_EVENT_DROPPED = "dynamicEventDropped"
+    # The workload itself launched but did not exit cleanly (non-zero exit,
+    # killed by a signal), so whatever it was meant to exercise may never
+    # have been reached. Emitted at the integration seam (`observe()`), not
+    # by `coverage.coverage_flags_for`, which reports only gaps in the run's
+    # *mechanics* and deliberately leaves `workload_succeeded` as a fact for
+    # its caller (ADR 0009, "Open acceptance criterion"). Without this flag a
+    # workload that died at `execve` would yield zero events and zero flags,
+    # which reads as "observed, nothing found" — the exact silent-failure
+    # shape the honesty contract exists to prevent. Not emitted when the run
+    # was truncated on budget: `DYNAMIC_TIMEOUT_TRUNCATED` already states
+    # that cause, and a second flag would double-count one outcome.
+    DYNAMIC_WORKLOAD_FAILED = "dynamicWorkloadFailed"
 
 
 @dataclass(frozen=True)

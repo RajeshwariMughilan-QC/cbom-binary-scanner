@@ -73,8 +73,9 @@ def _event() -> DynamicEvent:
 
 
 class _FakeSandbox:
-    def __init__(self, *, launch_error: OSError | None = None) -> None:
+    def __init__(self, *, launch_error: OSError | None = None, exit_code: int = 0) -> None:
         self._launch_error = launch_error
+        self._exit_code = exit_code
         self.killed: list[int] = []
         self.released: list[int] = []
 
@@ -85,7 +86,7 @@ class _FakeSandbox:
 
     def poll(self, target: AttachTarget) -> int | None:
         del target
-        return 0
+        return self._exit_code
 
     def kill_tree(self, target: AttachTarget) -> None:
         self.killed.append(target.process_id)
@@ -157,6 +158,35 @@ def test_a_clean_run_that_observed_nothing_is_still_an_attempted_run(tmp_path: P
     assert observation.events == ()
     assert observation.attempted is True
     assert observation.run is not None
+
+
+def test_a_failed_workload_is_flagged_as_partial_coverage(tmp_path: Path) -> None:
+    """ADR 0009's open acceptance criterion, closed.
+
+    A workload that launched and then exited non-zero may never have reached
+    the code its crypto lives in. Without a flag, its zero events are
+    indistinguishable from a clean run that genuinely used no cryptography —
+    "observed, nothing found" — which is precisely the claim this scanner is
+    not allowed to make by omission.
+    """
+    observation = _observe(tmp_path, sandbox=_FakeSandbox(exit_code=1))
+
+    assert observation.attempted is True
+    assert observation.events == ()
+    assert observation.run is not None
+    assert observation.run.workload_succeeded is False
+    failures = [c for c in observation.coverage if c.flag is CoverageFlag.DYNAMIC_WORKLOAD_FAILED]
+    assert len(failures) == 1
+    assert failures[0].detail is not None
+    assert failures[0].detail.startswith("workload wl-")
+
+
+def test_a_successful_workload_is_not_flagged_as_failed(tmp_path: Path) -> None:
+    observation = _observe(tmp_path, sandbox=_FakeSandbox(exit_code=0))
+
+    assert observation.run is not None
+    assert observation.run.workload_succeeded is True
+    assert not [c for c in observation.coverage if c.flag is CoverageFlag.DYNAMIC_WORKLOAD_FAILED]
 
 
 def test_a_refused_plan_never_runs_and_always_explains_itself(tmp_path: Path) -> None:

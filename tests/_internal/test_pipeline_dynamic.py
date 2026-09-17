@@ -37,7 +37,11 @@ from cbom_binary_scanner._internal.dynamic.schema import (
     RuntimeLocation,
     WorkloadSpec,
 )
-from cbom_binary_scanner._internal.evidence import EvidenceType, SpecificAlgorithmTier
+from cbom_binary_scanner._internal.evidence import (
+    CoverageFlag,
+    EvidenceType,
+    SpecificAlgorithmTier,
+)
 from cbom_binary_scanner._internal.pipeline import scan_artifact
 
 _CAPABLE_HOST = HostCapabilities(
@@ -101,8 +105,9 @@ def _unmappable_event() -> DynamicEvent:
 
 
 class _FakeSandbox:
-    def __init__(self) -> None:
+    def __init__(self, *, exit_code: int = 0) -> None:
         self.launched: list[WorkloadSpec] = []
+        self._exit_code = exit_code
 
     def launch(self, spec: WorkloadSpec) -> AttachTarget:
         self.launched.append(spec)
@@ -110,7 +115,7 @@ class _FakeSandbox:
 
     def poll(self, target: AttachTarget) -> int | None:
         del target
-        return 0
+        return self._exit_code
 
     def kill_tree(self, target: AttachTarget) -> None:
         del target
@@ -150,6 +155,7 @@ def _patch_observe(
     *,
     events: Sequence[DynamicEvent] = (),
     host: HostCapabilities = _CAPABLE_HOST,
+    exit_code: int = 0,
 ) -> None:
     real_observe = observe_module.observe
 
@@ -161,7 +167,7 @@ def _patch_observe(
             registry=CollectorRegistry(
                 {CollectorFamily.EBPF: lambda _h: _FakeCollector(list(events))}
             ),
-            sandbox=_FakeSandbox(),
+            sandbox=_FakeSandbox(exit_code=exit_code),
             **kwargs,  # type: ignore[arg-type]
         )
 
@@ -340,3 +346,56 @@ def test_the_public_scan_entry_point_accepts_a_dynamic_request(
 
     assert result.dynamic is not None
     assert result.dynamic.attempted is True
+
+
+def test_a_failed_workload_reaches_the_scan_result_as_partial_coverage(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The acceptance test ADR 0009 asked for, at the level it asked for it.
+
+    A workload that launched and then failed produces no events. The danger
+    is not the empty result — it is an empty result that carries no flag,
+    because a `ScanResult` with zero runtime evidence and zero dynamic
+    coverage flags reads as "we looked and there was nothing there". Here the
+    scan must say, on the result itself, that the workload did not exit
+    cleanly.
+    """
+    artifact = _elf(tmp_path / "client")
+    _patch_observe(monkeypatch, exit_code=1)
+
+    result = _scan(artifact, ObservationRequest(launch=(ARTIFACT_PLACEHOLDER,)))
+
+    assert result.dynamic is not None
+    assert result.dynamic.attempted is True
+    assert result.dynamic.event_count == 0
+    assert result.dynamic.workload_succeeded is False
+    assert not [r for r in result.evidence if r.evidence_type is EvidenceType.RUNTIME_OBSERVED]
+    assert [c for c in result.coverage if c.flag is CoverageFlag.DYNAMIC_WORKLOAD_FAILED]
+
+
+def test_a_failed_workload_that_still_observed_events_is_flagged_too(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Events do not cancel the gap: the workload still failed partway, so
+    what it did *not* reach remains unknown and the coverage stays partial."""
+    artifact = _elf(tmp_path / "client")
+    _patch_observe(monkeypatch, events=[_tls_event()], exit_code=1)
+
+    result = _scan(artifact, ObservationRequest(launch=(ARTIFACT_PLACEHOLDER,)))
+
+    assert result.dynamic is not None
+    assert result.dynamic.event_count == 1
+    assert [c for c in result.coverage if c.flag is CoverageFlag.DYNAMIC_WORKLOAD_FAILED]
+
+
+def test_a_clean_workload_carries_no_failure_flag(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    artifact = _elf(tmp_path / "client")
+    _patch_observe(monkeypatch, events=[_tls_event()])
+
+    result = _scan(artifact, ObservationRequest(launch=(ARTIFACT_PLACEHOLDER,)))
+
+    assert result.dynamic is not None
+    assert result.dynamic.workload_succeeded is True
+    assert not [c for c in result.coverage if c.flag is CoverageFlag.DYNAMIC_WORKLOAD_FAILED]

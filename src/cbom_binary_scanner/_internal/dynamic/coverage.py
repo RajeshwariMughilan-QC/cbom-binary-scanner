@@ -65,8 +65,10 @@ def coverage_flags_for(coverage: DynamicCoverage) -> tuple[CoverageRecord, ...]:
     hook that stayed silent supports no conclusion at all and gets no flag
     here; only genuine gaps in the run itself — an attach failure, a
     killed-on-budget truncation, a crashed agent, a dropped event — are
-    flagged, and a failed workload is reported as partial, not absent,
-    coverage.
+    flagged. A failed workload is reported as partial, not absent, coverage —
+    but by `observe._workload_failure_flags`, one level up, which knows the
+    run is being merged into a `ScanResult` and that an unflagged empty
+    result there would read as "observed, nothing found" (ADR 0009).
     """
     flags: list[CoverageRecord] = []
     for failure in coverage.attach_failures:

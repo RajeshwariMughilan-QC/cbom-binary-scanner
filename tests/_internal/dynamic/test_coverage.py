@@ -62,7 +62,9 @@ def test_failed_workload_alone_produces_no_flag_here() -> None:
     # coverage" (architecture doc §10) — this function only flags gaps in
     # the run's own mechanics (attach/timeout/crash/drop), not workload
     # outcome, so a failed-but-otherwise-clean run intentionally yields no
-    # flag from this function alone.
+    # flag from this function alone. The flag itself is emitted one level
+    # up, by `observe._workload_failure_flags` — see
+    # `test_observe.py::test_a_failed_workload_is_flagged_as_partial_coverage`.
     assert coverage_flags_for(_make_coverage(workload_succeeded=False)) == ()
 
 
