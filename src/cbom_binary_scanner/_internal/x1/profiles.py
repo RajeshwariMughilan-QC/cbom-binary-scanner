@@ -1078,7 +1078,231 @@ CAMELLIA = DetectionProfile(
     ),
 )
 
+# ---------------------------------------------------------------------------
+# Profiles added from the X3 evaluation harness's miss list (2026-09-26).
+#
+# The harness derives ground truth from unstripped symbol tables and measures
+# detection against the stripped twin. Its first full run put corpus recall at
+# 48.7% unstripped / 38.8% stripped, and the miss list showed why: nine of the
+# seventeen most-missed algorithms had **no profile at all**. The gap was not a
+# detection-technique problem, it was an empty catalogue, which is exactly the
+# thing a recall number surfaces and a baseline diff cannot.
+#
+# Every symbol below was taken from `scripts/harvest_symbols.py` reading the
+# real corpus -- not written from memory -- and each appears in at least one
+# built artifact. Bare, very short spellings (`X25519`, `MD4`) are omitted even
+# where they are real exports, because `api_markers` matches a symbol as an
+# ASCII substring and a short one matches too much.
+#
+# Every OID was resolved against `vendor/openssl-objects/2026-09-09/objects.txt`
+# by expanding its symbolic prefix chain (`rsadsi` = 1.2.840.113549,
+# `pkcs5` = rsadsi 1 5). Where no OID could be verified, the tuple is empty and
+# says so rather than carrying a plausible guess.
+# ---------------------------------------------------------------------------
+
+HKDF = DetectionProfile(
+    registry_ref="hkdf",
+    family="kdf",
+    # Grover halves the brute-force margin on the underlying PRF; HKDF itself
+    # is not a Shor target.
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "mbedtls_hkdf_expand",
+        "mbedtls_hkdf_extract",
+        "wc_HKDF_Expand",
+        "hkdf_expand",
+        "hkdf_extract",
+        "EVP_PKEY_CTX_set1_hkdf_key",
+        "EVP_PKEY_CTX_set1_hkdf_salt",
+        "crypto_kdf_hkdf_sha256_extract",
+    ),
+    # RFC 5869 defines no algorithm OID of its own; the CMS id-alg-hkdf-*
+    # arcs identify a KDF *with* a hash and are not this profile's identity.
+    oids=(),
+    big_integer_constants=(),
+    # HKDF is HMAC applied twice. It contributes no constant of its own, and
+    # the salt/info are caller-supplied. Recorded so the empty tuples read as
+    # a fact about HKDF rather than an omission.
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 5869; symbols confirmed present in the mbedTLS, wolfSSL, "
+        "libtomcrypt, OpenSSL, BoringSSL and libsodium corpus builds",
+    ),
+)
+
+PBKDF2 = DetectionProfile(
+    registry_ref="pbkdf2",
+    family="kdf",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "PKCS5_PBKDF2_HMAC",
+        "PKCS5_pbkdf2_set",
+        "mbedtls_pkcs5_pbkdf2_hmac",
+        "wc_PBKDF2",
+        "escrypt_PBKDF2_SHA256",
+    ),
+    oids=("1.2.840.113549.1.5.12",),  # pkcs5 12 : PBKDF2
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 8018 (PKCS#5 v2.1); OID resolved from the vendored OpenSSL "
+        "objects.txt snapshot (pkcs5 12)",
+    ),
+)
+
+SCRYPT = DetectionProfile(
+    registry_ref="scrypt",
+    family="kdf",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "EVP_PBE_scrypt",
+        "EVP_PKEY_CTX_set1_scrypt_salt",
+        "botan_scrypt",
+    ),
+    oids=("1.3.6.1.4.1.11591.4.11",),  # id-scrypt
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("RFC 7914; OID resolved from the vendored OpenSSL objects.txt snapshot (id-scrypt)",),
+)
+
+ECDH = DetectionProfile(
+    registry_ref="ecdh",
+    family="elliptic-curve-key-agreement",
+    quantum_risk=QuantumRisk.BROKEN,  # Shor
+    symbols=(
+        "ECDH_compute_key",
+        "mbedtls_ecdh_compute_shared",
+        "mbedtls_ecdh_calc_secret",
+        "botan_privkey_create_ecdh",
+        "EVP_PKEY_CTX_get0_ecdh_kdf_ukm",
+    ),
+    # id-ecPublicKey identifies a key type shared with ECDSA, so it cannot
+    # distinguish agreement from signature and is deliberately not claimed here.
+    oids=(),
+    big_integer_constants=(),
+    # The curve parameters are the constants, and they belong to the curve
+    # profiles (secp256r1, curve25519, ...). Duplicating them here would make
+    # one table hit read as two independent findings.
+    fixed_byte_markers=(),
+    sources=(
+        "SEC 1 / NIST SP 800-56A; symbols confirmed present in the OpenSSL, "
+        "BoringSSL, mbedTLS and Botan corpus builds",
+    ),
+)
+
+ECDSA = DetectionProfile(
+    registry_ref="ecdsa",
+    family="elliptic-curve-signature",
+    quantum_risk=QuantumRisk.BROKEN,  # Shor
+    symbols=(
+        "ECDSA_SIG_get0_r",
+        "ECDSA_do_sign",
+        "ECDSA_do_verify",
+        "mbedtls_ecdsa_der_to_raw",
+        "mbedtls_ecdsa_can_do",
+        "botan_privkey_create_ecdsa",
+    ),
+    oids=(),  # see ECDH: id-ecPublicKey is shared between the two
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 186-5 / SEC 1; symbols confirmed present in the OpenSSL, "
+        "BoringSSL, mbedTLS and Botan corpus builds",
+    ),
+)
+
+X25519 = DetectionProfile(
+    registry_ref="x25519",
+    family="montgomery-curve",
+    quantum_risk=QuantumRisk.BROKEN,  # Shor
+    symbols=(
+        "EVP_pkey_x25519",
+        "ossl_der_oid_id_X25519",
+        "botan_privkey_load_x25519",
+        "EVP_hpke_x25519_hkdf_sha256",
+    ),
+    oids=("1.3.101.110",),  # X25519
+    big_integer_constants=(),
+    # The field prime and a24 live on the `curve25519` profile; X25519 is the
+    # key-agreement function over that curve, and repeating its constants
+    # would double-count one table.
+    fixed_byte_markers=(),
+    sources=("RFC 7748; OID resolved from the vendored OpenSSL objects.txt snapshot (X25519)",),
+)
+
+MD4 = DetectionProfile(
+    registry_ref="md4",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.BROKEN,  # collision-broken classically since 2004
+    symbols=(
+        "MD4_Final",
+        "MD4_Update",
+        "EVP_md4",
+        "md4_done",
+        "md4_init",
+    ),
+    oids=("1.2.840.113549.2.4",),  # rsadsi 2 4 : MD4
+    big_integer_constants=(),
+    # MD4 shares MD5's initialisation vector, so an IV marker would be
+    # ambiguous between the two. Left out deliberately; the symbols carry it.
+    fixed_byte_markers=(),
+    sources=("RFC 1320; OID resolved from the vendored OpenSSL objects.txt snapshot (rsadsi 2 4)",),
+)
+
+RC2 = DetectionProfile(
+    registry_ref="rc2",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.BROKEN,  # 40- and 64-bit export key sizes
+    symbols=(
+        "EVP_rc2_cbc",
+        "EVP_rc2_40_cbc",
+        "EVP_rc2_64_cbc",
+        "rc2_ecb_decrypt",
+        "rc2_desc",
+    ),
+    oids=("1.2.840.113549.3.2",),  # rsadsi 3 2 : RC2-CBC
+    big_integer_constants=(),
+    # RC2's PITABLE is a 256-byte permutation and would be a good marker, but
+    # it was not independently verified in this pass, so it is omitted rather
+    # than shipped on faith -- the standard the rest of this module is held to.
+    fixed_byte_markers=(),
+    sources=("RFC 2268; OID resolved from the vendored OpenSSL objects.txt snapshot (rsadsi 3 2)",),
+)
+
+WHIRLPOOL = DetectionProfile(
+    registry_ref="whirlpool",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # 512-bit digest; Grover only
+    symbols=(
+        "EVP_whirlpool",
+        "WHIRLPOOL_BitUpdate",
+        "WHIRLPOOL_Final",
+        "whirlpool_done",
+        "whirlpool_desc",
+    ),
+    oids=("1.0.10118.3.0.55",),  # iso 0 10118 3 0 55 : whirlpool
+    big_integer_constants=(),
+    # Whirlpool's S-box is derived from a pair of 4-bit mini-boxes rather than
+    # tabulated in the standard, and deriving it correctly was not done in this
+    # pass. Omitted rather than hand-typed.
+    fixed_byte_markers=(),
+    sources=(
+        "ISO/IEC 10118-3; OID resolved from the vendored OpenSSL objects.txt "
+        "snapshot (iso 0 10118 3 0 55)",
+    ),
+)
+
+
 ALL_PROFILES: tuple[DetectionProfile, ...] = (
+    HKDF,
+    PBKDF2,
+    SCRYPT,
+    ECDH,
+    ECDSA,
+    X25519,
+    MD4,
+    RC2,
+    WHIRLPOOL,
     CURVE25519,
     ED25519,
     SECP256R1,

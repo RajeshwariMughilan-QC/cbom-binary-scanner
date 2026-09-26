@@ -25,9 +25,7 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
         oid="1.0.9797.3.4", registry_ref="gmac", source="objects.txt:ISO/IEC 9797 — MAC algorithms"
     ),
     b"(\xcf\x06\x03\x007": OidAttribution(
-        oid="1.0.10118.3.0.55",
-        registry_ref="whirlpool",
-        source="objects.txt:ISO/IEC 10118 — hash functions",
+        oid="1.0.10118.3.0.55", registry_ref="whirlpool", source="profile"
     ),
     b"*\x81\x1c\xcfU\x01h\x01": OidAttribution(
         oid="1.2.156.10197.1.104.1",
@@ -574,23 +572,22 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
         registry_ref="pbe-sha1-rc2-64",
         source="objects.txt:RFC 8018 / PKCS#5 — password-based KDFs",
     ),
+    b"*\x86H\x86\xf7\r\x01\x05\x0c": OidAttribution(
+        oid="1.2.840.113549.1.5.12", registry_ref="pbkdf2", source="profile"
+    ),
     b"*\x86H\x86\xf7\r\x02\x02": OidAttribution(
         oid="1.2.840.113549.2.2",
         registry_ref="md2",
         source="objects.txt:PKCS — digestAlgorithm (MD2/MD4/MD5, HMAC-SHA*)",
     ),
     b"*\x86H\x86\xf7\r\x02\x04": OidAttribution(
-        oid="1.2.840.113549.2.4",
-        registry_ref="md4",
-        source="objects.txt:PKCS — digestAlgorithm (MD2/MD4/MD5, HMAC-SHA*)",
+        oid="1.2.840.113549.2.4", registry_ref="md4", source="profile"
     ),
     b"*\x86H\x86\xf7\r\x02\x05": OidAttribution(
         oid="1.2.840.113549.2.5", registry_ref="md5", source="profile"
     ),
     b"*\x86H\x86\xf7\r\x03\x02": OidAttribution(
-        oid="1.2.840.113549.3.2",
-        registry_ref="rc2-cbc",
-        source="objects.txt:PKCS — encryptionAlgorithm (RC2/RC4/DES/3DES)",
+        oid="1.2.840.113549.3.2", registry_ref="rc2", source="profile"
     ),
     b"*\x86H\x86\xf7\r\x03\x04": OidAttribution(
         oid="1.2.840.113549.3.4", registry_ref="rc4", source="profile"
@@ -773,6 +770,9 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
     b"+\x06\x01\x04\x01\x97U\x01\x02": OidAttribution(
         oid="1.3.6.1.4.1.3029.1.2", registry_ref="blowfish", source="profile"
     ),
+    b"+\x06\x01\x04\x01\xdaG\x04\x0b": OidAttribution(
+        oid="1.3.6.1.4.1.11591.4.11", registry_ref="scrypt", source="profile"
+    ),
     b"+\x06\x01\x05\x05\x08\x01\x01": OidAttribution(
         oid="1.3.6.1.5.5.8.1.1",
         registry_ref="hmac-md5",
@@ -908,7 +908,9 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
         registry_ref="sxnetid",
         source="objects.txt:IETF thawte arc — Ed25519/Ed448/X25519/X448",
     ),
-    b"+en": OidAttribution(oid="1.3.101.110", registry_ref="curve25519", source="profile"),
+    b"+en": OidAttribution(
+        oid="1.3.101.110", registry_ref="montgomery-curve", source="collision:curve25519+x25519"
+    ),
     b"+eo": OidAttribution(oid="1.3.101.111", registry_ref="x448", source="profile"),
     b"+ep": OidAttribution(oid="1.3.101.112", registry_ref="ed25519", source="profile"),
     b"+eq": OidAttribution(oid="1.3.101.113", registry_ref="ed448", source="profile"),
@@ -2178,8 +2180,17 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "DES_set_key_unchecked": "des-ede3-cbc",
     "DH_get_2048_256": "modp-group-14",
     "DH_get_4096_256": "modp-group-16",
+    "ECDH_compute_key": "ecdh",
+    "ECDSA_SIG_get0_r": "ecdsa",
+    "ECDSA_do_sign": "ecdsa",
+    "ECDSA_do_verify": "ecdsa",
     "ED25519_sign": "ed25519",
     "ED448_sign": "ed448",
+    "EVP_PBE_scrypt": "scrypt",
+    "EVP_PKEY_CTX_get0_ecdh_kdf_ukm": "ecdh",
+    "EVP_PKEY_CTX_set1_hkdf_key": "hkdf",
+    "EVP_PKEY_CTX_set1_hkdf_salt": "hkdf",
+    "EVP_PKEY_CTX_set1_scrypt_salt": "scrypt",
     "EVP_aes_128_cbc": "aes",
     "EVP_aes_128_gcm": "aes-128-gcm",
     "EVP_aes_192_gcm": "aes-192-gcm",
@@ -2190,7 +2201,13 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "EVP_chacha20_poly1305": "chacha20-poly1305",
     "EVP_des_cbc": "des",
     "EVP_des_ede3_cbc": "des-ede3-cbc",
+    "EVP_hpke_x25519_hkdf_sha256": "x25519",
+    "EVP_md4": "md4",
     "EVP_md5": "md5",
+    "EVP_pkey_x25519": "x25519",
+    "EVP_rc2_40_cbc": "rc2",
+    "EVP_rc2_64_cbc": "rc2",
+    "EVP_rc2_cbc": "rc2",
     "EVP_rc4": "rc4",
     "EVP_sha1": "sha-1",
     "EVP_sha256": "sha-256",
@@ -2199,9 +2216,14 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "EVP_sha512": "sha-512",
     "EVP_shake128": "shake-128",
     "EVP_shake256": "shake-256",
+    "EVP_whirlpool": "whirlpool",
     "KeccakF1600": "keccak-f1600",
+    "MD4_Final": "md4",
+    "MD4_Update": "md4",
     "MD5_Init": "md5",
     "MD5_Update": "md5",
+    "PKCS5_PBKDF2_HMAC": "pbkdf2",
+    "PKCS5_pbkdf2_set": "pbkdf2",
     "PQCLEAN_MLDSA44_CLEAN_crypto_sign_keypair": "ml-dsa-44",
     "PQCLEAN_MLDSA65_CLEAN_crypto_sign_keypair": "ml-dsa-65",
     "PQCLEAN_MLDSA87_CLEAN_crypto_sign_keypair": "ml-dsa-87",
@@ -2221,12 +2243,19 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "SHA384_Init": "sha-384",
     "SHA3_absorb": "keccak-f1600",
     "SHA512_Init": "sha-512",
+    "WHIRLPOOL_BitUpdate": "whirlpool",
+    "WHIRLPOOL_Final": "whirlpool",
     "X25519": "curve25519",
     "X448": "x448",
     "aes_encrypt": "aes",
+    "botan_privkey_create_ecdh": "ecdh",
+    "botan_privkey_create_ecdsa": "ecdsa",
+    "botan_privkey_load_x25519": "x25519",
+    "botan_scrypt": "scrypt",
     "crypto_aead_chacha20poly1305_encrypt": "chacha20-poly1305",
     "crypto_hash_sha256": "sha-256",
     "crypto_hash_sha512": "sha-512",
+    "crypto_kdf_hkdf_sha256_extract": "hkdf",
     "crypto_scalarmult_curve25519": "curve25519",
     "crypto_scalarmult_curve448": "x448",
     "crypto_sign_ed25519": "ed25519",
@@ -2234,16 +2263,28 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "curve25519_donna": "curve25519",
     "ed25519_sign": "ed25519",
     "ed448_sign": "ed448",
+    "escrypt_PBKDF2_SHA256": "pbkdf2",
+    "hkdf_expand": "hkdf",
+    "hkdf_extract": "hkdf",
     "keccak_f1600": "keccak-f1600",
     "mbedtls_aes_setkey_enc": "aes",
     "mbedtls_camellia_crypt_cbc": "camellia",
     "mbedtls_camellia_setkey_enc": "camellia",
     "mbedtls_chacha20_crypt": "chacha20-poly1305",
     "mbedtls_des_crypt_cbc": "des",
+    "mbedtls_ecdh_calc_secret": "ecdh",
+    "mbedtls_ecdh_compute_shared": "ecdh",
+    "mbedtls_ecdsa_can_do": "ecdsa",
+    "mbedtls_ecdsa_der_to_raw": "ecdsa",
+    "mbedtls_hkdf_expand": "hkdf",
+    "mbedtls_hkdf_extract": "hkdf",
     "mbedtls_md5_update": "md5",
+    "mbedtls_pkcs5_pbkdf2_hmac": "pbkdf2",
     "mbedtls_sha1": "sha-1",
     "mbedtls_sha256": "sha-256",
     "mbedtls_sha512": "sha-512",
+    "md4_done": "md4",
+    "md4_init": "md4",
     "md5_block_asm_data_order": "md5",
     "ml_dsa_44_keygen": "ml-dsa-44",
     "ml_dsa_65_keygen": "ml-dsa-65",
@@ -2251,7 +2292,10 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "ml_kem_1024_keygen": "ml-kem-1024",
     "ml_kem_512_keygen": "ml-kem-512",
     "ml_kem_768_keygen": "ml-kem-768",
+    "ossl_der_oid_id_X25519": "x25519",
     "prime256v1": "secp256r1",
+    "rc2_desc": "rc2",
+    "rc2_ecb_decrypt": "rc2",
     "rsa_generate_key": "rsa",
     "secp256k1": "secp256k1",
     "secp384r1": "secp384r1",
@@ -2260,10 +2304,14 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "sha256_process": "sha-256",
     "wc_AesSetKey": "aes",
     "wc_ChaCha20Poly1305_Encrypt": "chacha20-poly1305",
+    "wc_HKDF_Expand": "hkdf",
     "wc_InitMd5": "md5",
     "wc_InitSha256": "sha-256",
     "wc_InitSha512": "sha-512",
     "wc_Md5Update": "md5",
+    "wc_PBKDF2": "pbkdf2",
+    "whirlpool_desc": "whirlpool",
+    "whirlpool_done": "whirlpool",
 }
 
 # Claimed by two or more profiles: a generic entry point, reported as a
