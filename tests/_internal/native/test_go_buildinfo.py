@@ -17,6 +17,7 @@ import pytest
 
 from cbom_binary_scanner._internal.native.go_buildinfo import (
     GoBuildInfoEncoding,
+    GoDebugFinding,
     GoDebugSurface,
     read_build_info,
 )
@@ -123,7 +124,7 @@ def test_a_replaced_module_reports_what_is_actually_linked() -> None:
     ]
 
 
-def _godebug(settings: str) -> tuple[object, ...]:
+def _godebug(settings: str) -> tuple[GoDebugFinding, ...]:
     info = read_build_info(_build(module_lines=(f"build\tDefaultGODEBUG={settings}",)))
     assert info is not None
     return info.godebug
@@ -157,12 +158,12 @@ def test_polarity_is_per_setting_not_per_digit(
     weak = _godebug(f"{setting}={weak_value}")
     secure = _godebug(f"{setting}={secure_value}")
 
-    assert [f.setting for f in weak] == [setting]  # type: ignore[attr-defined]
+    assert [f.setting for f in weak] == [setting]
     assert secure == ()  # the secure value is not a finding
 
 
 def test_a_setting_that_enables_a_weak_algorithm_names_that_algorithm() -> None:
-    findings = {f.setting: f for f in _godebug("tls3des=1,tlsrsakex=1")}  # type: ignore[attr-defined]
+    findings = {f.setting: f for f in _godebug("tls3des=1,tlsrsakex=1")}
 
     assert findings["tls3des"].surface is GoDebugSurface.WEAK_ALGORITHM
     assert findings["tls3des"].algorithm == "3des"
@@ -174,7 +175,7 @@ def test_a_setting_that_disables_a_strong_algorithm_is_an_absence_claim() -> Non
     WEAK_ALGORITHM would mint an `ml-kem` asset and report the exact opposite
     of what the binary does, so it gets its own surface and travels through
     `ProtocolConfig.disabled_features`."""
-    findings = {f.setting: f for f in _godebug("tlsmlkem=0,tlskyber=0")}  # type: ignore[attr-defined]
+    findings = {f.setting: f for f in _godebug("tlsmlkem=0,tlskyber=0")}
 
     for setting in ("tlsmlkem", "tlskyber"):
         assert findings[setting].surface is GoDebugSurface.DISABLED_ALGORITHM
@@ -185,7 +186,7 @@ def test_a_setting_that_disables_a_strong_algorithm_is_an_absence_claim() -> Non
 def test_the_removal_release_is_carried_as_a_migration_deadline() -> None:
     """Four of these escape hatches disappear in Go 1.27, so those builds stop
     behaving the same way on upgrade — a deadline, not just a weakness."""
-    findings = {f.setting: f for f in _godebug("tls3des=1,tlsrsakex=1,tlsmlkem=0")}  # type: ignore[attr-defined]
+    findings = {f.setting: f for f in _godebug("tls3des=1,tlsrsakex=1,tlsmlkem=0")}
 
     assert findings["tls3des"].removed_in == "go1.27"
     assert findings["tlsrsakex"].removed_in == "go1.27"

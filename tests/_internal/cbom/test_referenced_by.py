@@ -8,14 +8,17 @@ schema, so it travels as a `cbom:` property under the convention ADR 0006 set.
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 import pytest
 
 from cbom_binary_scanner._internal.cbom.compiler import build_cbom_ir
 from cbom_binary_scanner._internal.cbom.cyclonedx_16 import to_cyclonedx_1_6
 from cbom_binary_scanner._internal.cbom.cyclonedx_17 import to_cyclonedx_1_7
-from cbom_binary_scanner._internal.confidence import Confidence
 from cbom_binary_scanner._internal.correlator.collapse import collapse_occurrences
 from cbom_binary_scanner._internal.evidence import (
+    Confidence,
+    EvidenceRecord,
     EvidenceType,
     Location,
     SpecificAlgorithm,
@@ -30,7 +33,7 @@ _SERIAL = "00000000-0000-0000-0000-000000000000"
 _TIMESTAMP = "2026-09-26T00:00:00Z"
 
 
-def _record(evidence_id: str, users: tuple[str, ...]):
+def _record(evidence_id: str, users: tuple[str, ...]) -> EvidenceRecord:
     return build_algorithm_evidence(
         evidence_id=evidence_id,
         artifact_path="libcrypto.a",
@@ -51,14 +54,14 @@ def _record(evidence_id: str, users: tuple[str, ...]):
     )
 
 
-def _document(records, version: str) -> dict[str, object]:
+def _document(records: tuple[EvidenceRecord, ...], version: str) -> dict[str, object]:
     result = ScanResult(
         artifact_path="libcrypto.a",
         evidence=records,
         assets=collapse_occurrences(records),
         coverage=(),
         files_scanned=1,
-        files_skipped=0,
+        files_skipped=(),
         dynamic=None,
     )
     emit = to_cyclonedx_1_6 if version == "1.6" else to_cyclonedx_1_7
@@ -66,8 +69,8 @@ def _document(records, version: str) -> dict[str, object]:
 
 
 def _properties(document: dict[str, object]) -> dict[str, str]:
-    component = document["components"][0]  # type: ignore[index]
-    return {p["name"]: p["value"] for p in component.get("properties", [])}
+    components = cast(list[dict[str, Any]], document["components"])
+    return {p["name"]: p["value"] for p in components[0].get("properties", [])}
 
 
 @pytest.mark.parametrize("version", ["1.6", "1.7"])

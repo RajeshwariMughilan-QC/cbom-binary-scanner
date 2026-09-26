@@ -17,14 +17,17 @@ reaches CycloneDX in the one schema-legal place that exists for it.
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 import pytest
 
 from cbom_binary_scanner._internal.cbom.compiler import build_cbom_ir
 from cbom_binary_scanner._internal.cbom.cyclonedx_16 import to_cyclonedx_1_6
 from cbom_binary_scanner._internal.cbom.cyclonedx_17 import to_cyclonedx_1_7
-from cbom_binary_scanner._internal.confidence import Confidence
 from cbom_binary_scanner._internal.correlator.collapse import collapse_occurrences
 from cbom_binary_scanner._internal.evidence import (
+    Confidence,
+    EvidenceRecord,
     EvidenceType,
     Location,
     MaterialTier,
@@ -40,7 +43,7 @@ _SERIAL = "00000000-0000-0000-0000-000000000000"
 _TIMESTAMP = "2026-09-26T00:00:00Z"
 
 
-def _protocol_record(evidence_id: str, protocol: ProtocolConfig):
+def _protocol_record(evidence_id: str, protocol: ProtocolConfig) -> EvidenceRecord:
     return build_protocol_evidence(
         evidence_id=evidence_id,
         artifact_path="app",
@@ -63,7 +66,7 @@ def test_a_disabled_algorithm_is_not_reported_as_a_present_one() -> None:
     assert protocol.disabled_features == ("ml-kem",)
     assert protocol.to_dict()["disabled_features"] == ["ml-kem"]
     # `ml-kem` must not read as something the artifact supports.
-    assert "ml-kem" not in protocol.to_dict()["cipher_suites"]  # type: ignore[operator]
+    assert "ml-kem" not in cast(list[str], protocol.to_dict()["cipher_suites"])
 
 
 def test_distinct_protocol_configurations_do_not_collapse_into_one_asset() -> None:
@@ -120,17 +123,16 @@ def test_the_disabled_feature_survives_into_both_cyclonedx_versions() -> None:
         ),
         coverage=(),
         files_scanned=1,
-        files_skipped=0,
+        files_skipped=(),
         dynamic=None,
     )
 
     ir = build_cbom_ir(result)
     for emit in (to_cyclonedx_1_6, to_cyclonedx_1_7):
         document = emit(ir, serial_number=_SERIAL, timestamp=_TIMESTAMP)
+        components = cast(list[dict[str, Any]], document["components"])
         component = next(
-            c
-            for c in document["components"]
-            if c.get("cryptoProperties", {}).get("assetType") == "protocol"
+            c for c in components if c.get("cryptoProperties", {}).get("assetType") == "protocol"
         )
         properties = {p["name"]: p["value"] for p in component["properties"]}
         assert properties["cbom:protocol_disabled_features"] == "ml-kem"
@@ -160,7 +162,7 @@ def test_the_emitted_document_still_validates_against_the_real_schema(version: s
         ),
         coverage=(),
         files_scanned=1,
-        files_skipped=0,
+        files_skipped=(),
         dynamic=None,
     )
     ir = build_cbom_ir(result)

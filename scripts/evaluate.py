@@ -55,6 +55,7 @@ import sys
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any, cast
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -131,7 +132,8 @@ def _detected(path: Path) -> set[str]:
     result = scanner.scan(path, logger=logger, temp_dir_factory=tempfile.TemporaryDirectory)
     found = set()
     for asset in result.assets:
-        name = asset.to_dict()["hypothesis"].get("name")
+        hypothesis = cast(dict[str, Any], asset.to_dict()["hypothesis"])
+        name = hypothesis.get("name")
         if name:
             found.add(str(name))
     return found

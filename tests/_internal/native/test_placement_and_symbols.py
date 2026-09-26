@@ -91,6 +91,7 @@ def test_archive_offsets_resolve_to_a_member_and_a_section() -> None:
     assert len(useful) > 100
     for placement in useful:
         assert placement.member and placement.member.endswith(".o")
+        assert placement.section is not None
         assert placement.section.startswith(".")
         assert placement.section_offset is not None
         # Relocatable objects are unplaced in the address space, and saying
