@@ -61,20 +61,29 @@ def test_real_corpus_libsodium_contains_the_curve25519_prime() -> None:
     reason="Phase 0 corpus not built locally (needs the full `make corpus` run)",
 )
 def test_real_corpus_openssl_contains_phase3_profile_bignum_constants() -> None:
-    """Gap-closure roadmap Phase 3: confirms real corpus round-trip hits for
-    the new profiles' big-integer constants — directly checked before
-    writing this test, not assumed. The ML-KEM-512/1024 and ML-DSA-44/87
-    hits are expected here precisely because they reuse the same already
-    corpus-confirmed q/qinv/R and q/zeta scalars as ML-KEM-768/ML-DSA-65."""
+    """Real corpus round-trip for the long constants — and, since the width
+    floor, the absence of the short ones.
+
+    **This test previously asserted the opposite and was wrong.** It required
+    `ml-kem-512/1024`, `ml-dsa-44/87` and `x448` to hit in this build, on the
+    stated grounds that they "reuse the same already corpus-confirmed
+    q/qinv/R and q/zeta scalars". That reasoning confuses *these bytes occur*
+    with *this algorithm is present*: OpenSSL 3.3.2 contains **no** ML-KEM or
+    ML-DSA at all — they arrived in 3.5, and a symbol scan of this very
+    archive finds zero `mlkem`/`kyber` names among 8,075. The scalars are only
+    two and three bytes wide, so they matched ~430 times each by chance, once
+    inside `sha1_multi_block_avx2`. See `_MIN_FINGERPRINT_BYTES` and D14.
+
+    `x448` is the same story: its 56-byte prime `p` is genuinely absent, and
+    the only thing that ever matched was the two-byte `a24`.
+    """
     data = _CORPUS_OPENSSL.read_bytes()
     hits = scan_bignum_constants(data, ALL_PROFILES)
     refs = {h.registry_ref for h in hits}
-    assert {
-        "secp521r1",
-        "x448",
-        "modp-group-16",
-        "ml-kem-512",
-        "ml-kem-1024",
-        "ml-dsa-44",
-        "ml-dsa-87",
-    } <= refs
+
+    # Long, distinctive constants: still found, and these are the real ones.
+    assert {"secp521r1", "modp-group-16"} <= refs
+
+    # Post-quantum in a library that has none is the defect, not a feature.
+    assert not {r for r in refs if r.startswith(("ml-kem", "ml-dsa"))}
+    assert "x448" not in refs

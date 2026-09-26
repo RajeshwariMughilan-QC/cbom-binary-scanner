@@ -1,7 +1,7 @@
 # X1 knowledge base — phased expansion plan
 
-**Status:** in progress — Phases 0-3 done, Phases 4-7 open. **Written:** 2026-09-09.
-**Last updated:** 2026-09-17. The per-phase record, including what each phase
+**Status:** in progress — Phases 0-4 and 7 done, Phases 5-6 open. **Written:** 2026-09-09.
+**Last updated:** 2026-09-24. The per-phase record, including what each phase
 measured and what it overturned, is in "Progress log" below; this line only says
 where the plan stands so nobody plans from a stale header.
 **Task:** roadmap gap #3 — "The signature base is intentionally small" — and the
@@ -502,10 +502,74 @@ else's judgment to ours, and it is worth the most once our own baseline is measu
       — the same trap MD5's T-table had.
     - RC4 has no constants at all — its KSA builds state from 0..255 — stated so the
       empty marker set reads as a fact rather than an omission.
-- [ ] Phase 4 — the X1 compiler
+- [x] **Phase 4 — the X1 compiler** (done 2026-09-24)
+  - `scripts/compile_x1.py` -> `x1/compiled.py`, joined to `make generated` and the CI
+    `generated` job (last in the sequence, so a stale input fails as itself).
+  - **This is the phase that made Phases 0-3 do anything.** A grep for importers of
+    `identity_generated` and `curves_generated` across `src/` returned only their own
+    generator scripts: 11,656 lines of vendored, mathematically verified data that no
+    scanner could see. The catalog was populated and disconnected, which looks exactly
+    like a thin catalog from the outside and is why the scorecard (Phase 7) is no
+    longer optional.
+  - **The OID tiering this plan called for turned out to be unnecessary.** The plan
+    assumed catalog growth costs scan time linearly (1,348 OIDs x 1.06 ms/10 MiB
+    ~ 1.4 s/file) and proposed tiering as the mitigation. But a DER OID is
+    self-describing: tag `0x06`, a length octet, then exactly that many content
+    octets. `native/oid_scanner.py` now scans the buffer **once** for the tag/length
+    pair and looks each candidate's content up in a dict, so cost is linear in the
+    *data* and flat in the *catalog*. Measured on 10 MiB: **79 ms for 334 entries and
+    79 ms for 34** — identical, where the old approach would have charged ~354 ms for
+    334. Adding an OID is now free at scan time.
+  - **Three admission rules keep the 1,348-entry identity table from becoming noise**
+    (see the compiler's docstring): a cited crypto arc, leaf-only (an arc node's DER is
+    a prefix of every child's), and a minimum length. The first draft of the third rule
+    reasoned about content octets and silently dropped **X25519, Ed25519, X448 and
+    Ed448** — the whole `1.3.101` arc encodes to three content octets. The corpus test
+    caught it; the threshold is stated in TLV terms now and pinned by its own test.
+  - **A real over-specification bug fell out of compiling the tables.** `modp-group-14`
+    and `modp-group-16` both carry `1.2.840.113549.1.3.1` (PKCS#3 `dhKeyAgreement`),
+    which names the scheme and not the group — so a binary embedding it was reported as
+    specifically MODP-14 *and* specifically MODP-16. The compiler resolves a
+    multiply-claimed OID to the family the claimants share, extending the symbol-level
+    refuse-to-over-specify guard to OIDs.
+  - **N3b got faster while getting bigger.** Patterns are now deduplicated (422 claims
+    collapse to 292 distinct byte strings, exactly the `LE64_LIMBS`/`LE32_LIMBS`/flat
+    equivalence this module already documented) and built once per profile set instead
+    of once per file. Profile-only N3b: **238 ms -> 110 ms** on 10 MiB. With the 20
+    PRIMARY curves added it is 398 ms — 3.4x the constants for 1.7x the original cost.
+  - **Gaps closed as side effects, not as separate work:** `secp384r1`'s and
+    `secp521r1`'s `b` coefficients (std-curves supplies them; the compiled values are
+    re-verified in-test against each curve's own equation), and **all 12 FIPS 205
+    SLH-DSA parameter sets** plus their 12 pre-hash variants — the CSOR OIDs were
+    already in the identity table, so they needed admitting, not authoring. A leading
+    ASN.1 `id-` is normalised off so these do not arrive under a second naming scheme.
+  - **Measured delta over all 81 corpus artifacts: 38 -> 126 distinct identities,
+    nothing lost anywhere.** OpenSSL 38 -> 126, mbedTLS 18 -> 25, BoringSSL 32 -> 35;
+    libsodium and wolfSSL unchanged (neither carries an ASN.1 object table). 0 hits in
+    10 MiB of random data.
+- [x] **Phase 7 — scorecard** (done 2026-09-24, as required from Phase 2 onward)
+  - `scripts/scorecard.py` + a checked-in `docs/scorecard/baseline.json`.
+  - **Deliberately not a recall percentage.** There is no citable ground truth for
+    "algorithms this library should be detected as having" — documentation describes an
+    API surface, not which constants survive `-O2` into a stripped archive — so a
+    denominator would be a statement about our own guesses. The unit is a **baseline
+    diff**: gained detections are listed by name, and a lost one exits non-zero. Weaker
+    than a percentage and considerably harder to game, since widening the catalog
+    cannot improve it.
+  - Current: 81 artifacts, 11.0 MiB/s across all four tiers.
+- [x] **Phase 3 follow-up — ML-KEM/ML-DSA NTT zeta tables** (done 2026-09-25)
+  - The long-deferred tables, closed by measurement: ML-KEM stores *plain* residues
+    (u16 LE) and ML-DSA *Montgomery* ones (unsigned u32 LE), 17 corpus hits each, while
+    the signed forms both reference implementations declare hit nothing. The two schemes
+    genuinely differ; one convention for both would have matched neither.
+  - Verified behaviourally — each table drives a complete NTT written in the test and
+    must round-trip and satisfy the convolution identity against an independent
+    schoolbook negacyclic multiply.
+  - Attached to new **family-level** `ml-kem`/`ml-dsa` profiles: FIPS 203/204 each define
+    one ring per scheme, so the table cannot name a parameter set.
+  - Delta: +2 identities across 16 artifacts, nothing lost, ~2 ms scan cost.
 - [ ] Phase 5 — corpus symbol harvest
 - [ ] Phase 6 — external rule-base import
-- [ ] Phase 7 — scorecard (runs alongside from Phase 2)
 
 ## Sources
 

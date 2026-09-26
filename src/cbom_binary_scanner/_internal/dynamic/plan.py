@@ -25,12 +25,14 @@ applied to the lifecycle.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 from cbom_binary_scanner._internal.dispatch.router import AnalyzerTarget, route
+from cbom_binary_scanner._internal.dynamic.devices import DeviceRequest
 from cbom_binary_scanner._internal.dynamic.orchestrator import SandboxPolicy
 from cbom_binary_scanner._internal.dynamic.schema import (
     CollectorFamily,
@@ -108,6 +110,24 @@ class HostCapabilities:
     privileged: bool
     ecapture_binary: str | None
     platform: str
+    # All default so the existing construction sites stay valid — a host
+    # stated without them describes exactly what it did before.
+    frida_available: bool = False
+    ptrace_scope: int | None = None
+    windows_sandbox: bool = False
+    # Path to a compiled `frida-java-bridge` bundle. An operator-supplied
+    # component, exactly like `$ECAPTURE_BINARY`: frida 17 removed the Java
+    # bridge from its core runtime, so `Java` is simply undefined in an agent
+    # unless one is compiled in. Measured on both platforms.
+    frida_java_bridge: str | None = None
+
+    @property
+    def has_sandbox(self) -> bool:
+        """Whether *any* `ports.SandboxRunner` implementation can launch a
+        target here. Two exist: `PosixProcessOrchestrator` and
+        `WindowsProcessOrchestrator`. A host with neither cannot run dynamic
+        analysis at all, whatever else it has."""
+        return self.posix_sandbox or self.windows_sandbox
 
     @classmethod
     def detect(cls) -> HostCapabilities:
@@ -130,7 +150,44 @@ class HostCapabilities:
             privileged=(geteuid() == 0 if geteuid is not None else False),
             ecapture_binary=os.environ.get("ECAPTURE_BINARY"),
             platform=sys.platform,
+            frida_available=_frida_available(),
+            ptrace_scope=_ptrace_scope(),
+            windows_sandbox=(sys.platform == "win32"),
+            frida_java_bridge=os.environ.get("FRIDA_JAVA_BRIDGE"),
         )
+
+
+def _frida_available() -> bool:
+    """Whether the optional `frida` package is importable.
+
+    `importlib.util.find_spec` rather than an import: this runs during plan
+    evaluation, which must stay free of side effects — importing frida spins
+    up its own machinery, and a *plan* should be evaluable without loading an
+    instrumentation toolkit into the scanner's own process.
+    """
+    return importlib.util.find_spec("frida") is not None
+
+
+def _ptrace_scope() -> int | None:
+    """Linux's Yama `ptrace_scope`, or `None` where the knob does not exist
+    (every non-Linux host, and Linux built without Yama).
+
+    Why this matters, and why it is not simply "needs root": at the default
+    `ptrace_scope=1` a process may still attach to its own *descendants*, and
+    the sandbox always launches the target as a child of the scanner. So
+    Frida collection works unprivileged in the normal case — the value only
+    becomes blocking at 2 (admin-only) or 3 (nobody), which
+    `_check_host` turns into an explicit refusal rather than an attach that
+    fails thirty seconds later.
+    """
+    try:
+        raw = Path("/proc/sys/kernel/yama/ptrace_scope").read_text(encoding="utf-8")
+    except OSError:
+        return None
+    try:
+        return int(raw.strip())
+    except ValueError:
+        return None
 
 
 @dataclass(frozen=True)
@@ -155,6 +212,17 @@ class ObservationRequest:
     collectors: tuple[CollectorFamily, ...] = (CollectorFamily.EBPF,)
     policy: SandboxPolicy | None = None
     launched_by: str = "unknown"
+    # Opt-in spawn-gating, and an Android target's only route. `None` keeps
+    # the OS process orchestrator, which is the safer default: it imposes
+    # CPU/memory/process limits that a frida device cannot, and those limits
+    # are what make running someone else's binary defensible. Setting this
+    # trades them for completeness of observation — measured on Windows as
+    # 27.8% of CNG operations nameable without gating against 97.3% with it,
+    # plus whole operations that happen before any attach could land. On
+    # Windows the trade is avoidable (see `JobConstrainedDeviceRunner`); on
+    # POSIX it is not, and `observe()` records the loss rather than making
+    # it silently.
+    device: DeviceRequest | None = None
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -166,6 +234,7 @@ class ObservationRequest:
             "peer": self.peer,
             "collectors": [c.value for c in self.collectors],
             "launched_by": self.launched_by,
+            "device": None if self.device is None else self.device.to_dict(),
         }
 
 
@@ -244,17 +313,31 @@ def _check_host(
     touching the filesystem: a Windows caller should get an immediate,
     explicit answer, not an attach failure thirty seconds into a run."""
     blocking = False
-    if not host.posix_sandbox:
+    if not host.has_sandbox:
         refusals.append(
             CoverageRecord(
                 flag=CoverageFlag.DYNAMIC_NOT_ATTEMPTED,
                 detail=(
-                    f"dynamic analysis needs a POSIX sandbox host; this host is {host.platform}"
+                    f"dynamic analysis needs a sandbox host implementation; "
+                    f"this host is {host.platform}"
                 ),
             )
         )
         blocking = True
     if CollectorFamily.EBPF in request.collectors:
+        if not host.posix_sandbox:
+            # Separate from the sandbox check above: since the Windows
+            # sandbox landed, "this host can run a workload" and "this host
+            # can run *eBPF*" are different questions, and answering the
+            # second with the first would refuse a perfectly good Frida run
+            # on Windows.
+            refusals.append(
+                CoverageRecord(
+                    flag=CoverageFlag.DYNAMIC_NOT_ATTEMPTED,
+                    detail=(f"eBPF collection requires a Linux host; this host is {host.platform}"),
+                )
+            )
+            blocking = True
         if not host.privileged:
             refusals.append(
                 CoverageRecord(
@@ -271,6 +354,86 @@ def _check_host(
                 )
             )
             blocking = True
+    if CollectorFamily.FRIDA in request.collectors:
+        blocking = _check_frida_host(host, refusals) or blocking
+    if request.device is not None:
+        blocking = _check_device(request, host, refusals) or blocking
+    return blocking
+
+
+def _check_device(
+    request: ObservationRequest,
+    host: HostCapabilities,
+    refusals: list[CoverageRecord],
+) -> bool:
+    """A device run needs frida, and only Frida can collect on one.
+
+    eBPF is refused rather than ignored: eCapture attaches to the host
+    kernel, so pointing it at a process on a phone would observe the host
+    and report it as the target — the worst kind of wrong answer, because it
+    looks like data.
+    """
+    blocking = False
+    if not host.frida_available:
+        refusals.append(
+            CoverageRecord(
+                flag=CoverageFlag.DYNAMIC_NOT_ATTEMPTED,
+                detail=(
+                    f"a {request.device.kind.value if request.device else 'device'} run requires "
+                    "the optional 'frida' package"
+                ),
+            )
+        )
+        blocking = True
+    if CollectorFamily.EBPF in request.collectors:
+        refusals.append(
+            CoverageRecord(
+                flag=CoverageFlag.DYNAMIC_NOT_ATTEMPTED,
+                detail=(
+                    "eBPF cannot collect from a device target: it observes the host kernel, "
+                    "not the device"
+                ),
+            )
+        )
+        blocking = True
+    return blocking
+
+
+def _check_frida_host(host: HostCapabilities, refusals: list[CoverageRecord]) -> bool:
+    """Frida's host requirements, which are deliberately *not* eBPF's.
+
+    No privilege check: the sandbox launches the target as a child of this
+    process, and Yama permits attaching to a descendant at the default
+    `ptrace_scope=1`. Requiring root here would refuse the exact case this
+    collector exists to serve — an unprivileged host that the eBPF path
+    already turns away.
+    """
+    blocking = False
+    if not host.frida_available:
+        refusals.append(
+            CoverageRecord(
+                flag=CoverageFlag.DYNAMIC_NOT_ATTEMPTED,
+                detail=(
+                    "Frida collection requires the optional 'frida' package "
+                    "(pip install cbom-binary-scanner[dynamic])"
+                ),
+            )
+        )
+        blocking = True
+    # 2 = admin-only, 3 = no attaching at all. Both make a descendant attach
+    # impossible, so they are refused up front rather than discovered as an
+    # attach failure. 0 and 1 both work for a process we launched ourselves.
+    if host.ptrace_scope is not None and host.ptrace_scope >= 2 and not host.privileged:
+        refusals.append(
+            CoverageRecord(
+                flag=CoverageFlag.DYNAMIC_BLOCKED_BY_HOST_PRIVILEGE,
+                detail=(
+                    f"Frida cannot attach: kernel.yama.ptrace_scope is {host.ptrace_scope} "
+                    "and this host is unprivileged"
+                ),
+            )
+        )
+        blocking = True
     return blocking
 
 

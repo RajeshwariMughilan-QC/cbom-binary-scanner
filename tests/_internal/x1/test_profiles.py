@@ -142,10 +142,29 @@ def test_all_profiles_cite_at_least_one_source() -> None:
         assert len(profile.sources) >= 1, f"{profile.registry_ref} has no cited source"
 
 
-def test_all_profiles_have_at_least_one_oid_or_symbol() -> None:
+def test_every_profile_carries_at_least_one_thing_to_detect_it_by() -> None:
+    """A profile no scanner can ever fire on is dead weight that still reads
+    as coverage.
+
+    Originally written as "an OID or a symbol", which was the whole set of
+    detectable signals at the time. It is not any more: the `ml-kem` and
+    `ml-dsa` family profiles carry an NTT zeta table and nothing else, on
+    purpose — every real symbol and OID in those schemes names a specific
+    parameter set, while the table is shared by all three and so may not
+    claim one. Widened to the actual question rather than relaxed: a marker
+    or a big-integer constant is a detection route too, and N3/N3b are the
+    tiers that use them.
+    """
     for profile in ALL_PROFILES:
-        assert profile.oids or profile.symbols, (
-            f"{profile.registry_ref} has no OID and no symbol — nothing to detect it by"
+        detectable = (
+            profile.oids
+            or profile.symbols
+            or profile.fixed_byte_markers
+            or profile.big_integer_constants
+        )
+        assert detectable, (
+            f"{profile.registry_ref} has no OID, symbol, byte marker or constant — "
+            "nothing to detect it by"
         )
 
 

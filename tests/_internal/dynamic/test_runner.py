@@ -77,6 +77,7 @@ class _FakeSandbox:
     reached without waiting on a real clock."""
 
     def __init__(self, *, exit_after_polls: int | None = 1, return_code: int = 0) -> None:
+        self.resumed: list[int] = []
         self._exit_after_polls = exit_after_polls
         self._return_code = return_code
         self.poll_count = 0
@@ -97,6 +98,12 @@ class _FakeSandbox:
 
     def kill_tree(self, target: AttachTarget) -> None:
         self.killed.append(target.process_id)
+
+    def resume(self, target: AttachTarget) -> None:
+        """Recorded, not ignored: the ordering of resume relative to
+        attach is the spawn-gating guarantee, and a fake that silently
+        accepted it could not prove the runner gets it right."""
+        self.resumed.append(target.process_id)
 
     def release(self, target: AttachTarget) -> None:
         self.released.append(target.process_id)
@@ -313,8 +320,58 @@ def test_lifecycle_sequence_of_a_normal_run() -> None:
         "DYNAMIC_STARTED",
         "PROCESS_LAUNCHED",
         "COLLECTOR_ATTACHED",
+        "PROCESS_RESUMED",
         "PROCESS_EXITED",
     ]
+
+
+def test_the_target_is_resumed_only_after_every_collector_has_attached() -> None:
+    """The spawn-gating guarantee, asserted on ordering rather than on the
+    call happening at all.
+
+    With a gated sandbox the window between launch and resume is the only
+    time the target cannot run unobserved, so resuming even one collector
+    early reopens exactly the race the gate exists to close — measured on
+    Windows in phase F2, where a CNG provider opened in that window left
+    every later operation permanently unnameable.
+    """
+    sandbox = _FakeSandbox()
+    order: list[str] = []
+
+    class _OrderRecordingCollector(_FakeCollector):
+        def attach(self, target: AttachTarget) -> None:
+            order.append("attach")
+            super().attach(target)
+
+    original_resume = sandbox.resume
+
+    def _record_resume(target: AttachTarget) -> None:
+        order.append("resume")
+        original_resume(target)
+
+    sandbox.resume = _record_resume  # type: ignore[method-assign]
+
+    _runner(sandbox).run_workload(_spec(), [_OrderRecordingCollector(), _OrderRecordingCollector()])
+
+    assert order == ["attach", "attach", "resume"]
+
+
+def test_a_gated_target_is_resumed_even_when_every_collector_failed_to_attach() -> None:
+    """Otherwise an attach failure becomes a timeout: the target stays held
+    at its entry point until the wall-clock budget kills it, and the run
+    reports truncation instead of the attach failure that actually
+    happened."""
+    sandbox = _FakeSandbox()
+
+    class _RefusingCollector(_FakeCollector):
+        def attach(self, target: AttachTarget) -> None:
+            msg = "no"
+            raise CollectorAttachError(msg)
+
+    result = _runner(sandbox).run_workload(_spec(), [_RefusingCollector()])
+
+    assert sandbox.resumed
+    assert result.coverage.attach_failures
 
 
 def test_state_does_not_leak_between_runs_of_one_runner() -> None:

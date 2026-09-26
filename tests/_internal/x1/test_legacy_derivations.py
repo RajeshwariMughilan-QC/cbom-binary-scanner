@@ -21,6 +21,7 @@ import hashlib
 import pytest
 
 from cbom_binary_scanner._internal.x1.derivations import (
+    compute_aes_sbox,
     compute_keccak_round_constants,
     compute_md5_t_table,
 )
@@ -207,9 +208,12 @@ def test_the_aes_sbox_is_attached_to_the_family_not_to_a_key_size() -> None:
     """Same principle, applied to a constant that was previously
     over-attributed: AES-128, AES-192 and AES-256 share one S-box, so a match
     proves AES and nothing about the key size or mode."""
-    owners = [
-        p.registry_ref for p in ALL_PROFILES for m in p.fixed_byte_markers if m.name == "sbox"
-    ]
+    # Matched on the S-box *bytes*, not on the marker name: "sbox" is a
+    # perfectly good name for any substitution table, and Camellia's profile
+    # now uses it too. Keying the check on the name made this test assert
+    # something about naming conventions rather than about attribution.
+    sbox = compute_aes_sbox()
+    owners = [p.registry_ref for p in ALL_PROFILES for m in p.fixed_byte_markers if m.value == sbox]
 
     assert owners == ["aes"]
     for ref in ("aes-128-gcm", "aes-192-gcm", "aes-256-gcm"):
@@ -228,14 +232,20 @@ def test_every_new_profile_states_its_sources(registry_ref: str) -> None:
     assert all(source.strip() for source in profile.sources)
 
 
-@pytest.mark.parametrize("registry_ref", ["rc4", "des-ede3-cbc", "blowfish"])
+@pytest.mark.parametrize("registry_ref", ["rc4", "des-ede3-cbc"])
 def test_profiles_without_constants_say_why_in_their_sources(registry_ref: str) -> None:
     """An empty marker set must read as a decision, not an oversight.
 
-    The three reasons differ, and each is stated in the profile: RC4 has no
-    constants to match at all; 3DES's published tables were *measured absent*
-    from every corpus artifact, so a marker built from them could never fire;
-    Blowfish's table is present and the marker is merely unscheduled.
+    The two reasons differ, and each is stated in the profile: RC4 has no
+    constants to match at all, and 3DES's published tables were *measured
+    absent* from every corpus artifact, so a marker built from them could
+    never fire.
+
+    Blowfish was the third case here — "present, merely unscheduled" — until
+    Phase D imported the table from capa and confirmed it in the corpus. It
+    is deliberately not replaced with another profile: the point of this test
+    is the explanations, and inventing a new gap to keep the count would
+    invert it.
 
     A measurement is the strongest form this explanation can take, which is
     why `measured` counts here — the assertion is that the absence is

@@ -35,6 +35,14 @@ dev = [
     "jsonschema>=4.20",
     "types-PyYAML>=6.0",
 ]
+# Dynamic analysis (M6). Optional because a scan never needs it: with
+# `dynamic=None` the static path is byte-identical and this package is
+# never imported. Frida is wxWindows-licensed (an LGPL-style licence with an
+# explicit linking exception permitting proprietary use) — see
+# docs/roadmap-v2-gap-closure.md's tool licence review.
+dynamic = [
+    "frida>=16.0",
+]
 archives = [
     "pycdlib>=1.14",
     "rpmfile>=2.1",
@@ -104,8 +112,19 @@ source = ["cbom_binary_scanner"]
 # list, so before it existed these modules were omitted on *every* platform,
 # CI included, and nothing measured them anywhere. Do not delete the job
 # without either removing this `omit` or accepting that gap knowingly.
+#
+# `orchestrator_windows.py` is the mirror image of the same problem, added
+# with phase F2: its launch path cannot execute on POSIX at all
+# (`subprocess.Popen(creationflags=...)` raises there, and Job Objects do not
+# exist), so measuring it in this aggregate penalises CI's `ubuntu-latest`
+# `test` job for a file that host cannot run — it cost 1.1 points when
+# measured. It is gated instead by the `windows-coverage` job with
+# `.coveragerc.windows`. Note what is *not* omitted: the collectors and
+# `runner.py` are portable by construction (an injected seam in front of the
+# platform-specific part), and belong in the aggregate.
 omit = [
     "*/_internal/dynamic/orchestrator.py",
+    "*/_internal/dynamic/orchestrator_windows.py",
     "*/_internal/dynamic/collectors/ebpf_native.py",
 ]
 
@@ -187,4 +206,14 @@ ignore_missing_imports = true
 [[tool.mypy.overrides]]
 # androguard ships no py.typed marker.
 module = "androguard.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# frida is an optional dependency and is deliberately absent from the
+# default dev environment — the Frida collector is written against an
+# injected session factory precisely so its lifecycle is testable without
+# it. `ignore_missing_imports` keeps `mypy --strict` honest on a host that
+# has not installed the `dynamic` extra, rather than making the extra
+# mandatory for a typecheck.
+module = "frida"
 ignore_missing_imports = true

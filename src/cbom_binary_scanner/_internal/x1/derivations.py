@@ -189,3 +189,68 @@ def compute_keccak_round_constants() -> bytes:
                 value ^= 1 << ((1 << j) - 1)
         constants.append(value)
     return b"".join(value.to_bytes(8, "little") for value in constants)
+
+
+# --- Module-lattice NTT tables (FIPS 203 / FIPS 204) -------------------------
+#
+# ML-KEM and ML-DSA both multiply polynomials with a number-theoretic
+# transform, and both precompute a table of powers of a root of unity — the
+# "zetas" table — in bit-reversed order. The table is large (256 and 1,024
+# bytes), fully determined by the standard, and therefore an exceptionally
+# strong marker: nothing else produces those exact bytes.
+#
+# **The storage conventions were established by measurement, not by reading
+# reference source, and the two schemes disagree.** Searched across the
+# corpus plus the OpenSSL 3.5.8 fixture:
+#
+#   ML-KEM   plain powers, bit-reversed 7, unsigned 16-bit LE   -> 17 hits
+#   ML-KEM   Montgomery form, signed 16-bit LE (what pqcrystals
+#            reference source literally declares)               ->  0 hits
+#   ML-DSA   Montgomery form, bit-reversed 8, UNSIGNED 32-bit LE -> 17 hits
+#   ML-DSA   Montgomery form, SIGNED 32-bit LE                  ->  0 hits
+#   ML-DSA   plain powers, either signedness                    ->  0 hits
+#
+# So ML-KEM stores plain residues and ML-DSA stores Montgomery residues, and
+# the signed C declaration (`int16_t`/`int32_t`) is not how the bytes land
+# for the values that actually occur. A single convention applied to both —
+# the obvious assumption — would have matched nothing in either case. This
+# is exactly the "check whether real binaries contain it before shipping a
+# constant" rule that `docs/x1-knowledge-base.md` records for DES and MD5.
+
+
+def _bit_reverse(value: int, bits: int) -> int:
+    return int(format(value, f"0{bits}b")[::-1], 2)
+
+
+ML_KEM_Q = 3329  # FIPS 203 §2.3 — one ring modulus for every parameter set
+ML_KEM_ZETA = 17  # primitive 256th root of unity mod q
+ML_DSA_Q = 8380417  # FIPS 204 §2.3 — likewise shared across 44/65/87
+ML_DSA_ZETA = 1753  # primitive 512th root of unity mod q
+
+
+def compute_ml_kem_ntt_zetas() -> bytes:
+    """FIPS 203's NTT table: zeta^brv7(i) mod q, i in [0,128), u16 LE.
+
+    Plain residues, *not* Montgomery form — measured, see the module note
+    above. Shared by ML-KEM-512/768/1024, which is why the marker hangs off
+    a family-level profile and may not claim a parameter set.
+    """
+    return b"".join(
+        pow(ML_KEM_ZETA, _bit_reverse(i, 7), ML_KEM_Q).to_bytes(2, "little") for i in range(128)
+    )
+
+
+def compute_ml_dsa_ntt_zetas() -> bytes:
+    """FIPS 204's NTT table: zeta^brv8(i) * 2^32 mod q, i in [0,256), u32 LE.
+
+    Montgomery form here, unlike ML-KEM — the two schemes genuinely differ,
+    and the difference was measured rather than assumed. Shared by
+    ML-DSA-44/65/87.
+    """
+    montgomery = (1 << 32) % ML_DSA_Q
+    return b"".join(
+        (pow(ML_DSA_ZETA, _bit_reverse(i, 8), ML_DSA_Q) * montgomery % ML_DSA_Q).to_bytes(
+            4, "little"
+        )
+        for i in range(256)
+    )

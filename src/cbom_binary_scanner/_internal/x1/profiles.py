@@ -15,11 +15,29 @@ coverage-backlog note at the bottom of this file.
 
 from __future__ import annotations
 
+from cbom_binary_scanner._internal.x1.capa_constants_generated import (
+    ENCRYPT_DATA_USING_BLOWFISH_KS0_SBOX1,
+    ENCRYPT_DATA_USING_BLOWFISH_KS1_SBOX2,
+    ENCRYPT_DATA_USING_BLOWFISH_KS2_SBOX3,
+    ENCRYPT_DATA_USING_BLOWFISH_KS3_SBOX4,
+    ENCRYPT_DATA_USING_BLOWFISH_PS,
+    ENCRYPT_DATA_USING_CAMELLIA_CALCCRYPTO_SBOX,
+    ENCRYPT_DATA_USING_DES_SP1,
+    ENCRYPT_DATA_USING_DES_SP2,
+    ENCRYPT_DATA_USING_DES_SP3,
+    ENCRYPT_DATA_USING_DES_SP4,
+    ENCRYPT_DATA_USING_DES_SP5,
+    ENCRYPT_DATA_USING_DES_SP6,
+    ENCRYPT_DATA_USING_DES_SP7,
+    ENCRYPT_DATA_USING_DES_SP8,
+)
 from cbom_binary_scanner._internal.x1.derivations import (
     SHA1_INITIAL_HASH,
     compute_aes_sbox,
     compute_keccak_round_constants,
     compute_md5_t_table,
+    compute_ml_dsa_ntt_zetas,
+    compute_ml_kem_ntt_zetas,
     compute_sha256_initial_hash,
     compute_sha384_initial_hash,
     compute_sha512_initial_hash,
@@ -187,7 +205,14 @@ RSA = DetectionProfile(
     registry_ref="rsa",
     family="rsa",
     quantum_risk=QuantumRisk.BROKEN,
-    symbols=("RSA_generate_key_ex", "rsa_generate_key"),
+    symbols=(
+        "RSA_generate_key_ex",
+        "rsa_generate_key",
+        "botan_privkey_create_rsa",
+        "botan_privkey_load_rsa",
+        "rsa_encrypt_key_ex",
+        "rsa_decrypt_key_ex",
+    ),
     oids=("1.2.840.113549.1.1.1",),  # RFC 8017 A.1 — rsaEncryption
     big_integer_constants=(),  # the modulus is per-key, not a fixed constant
     fixed_byte_markers=(
@@ -340,11 +365,25 @@ AES = DetectionProfile(
     # tell us the key size: AES-128 is NIST category 1. Reporting the family at
     # AES-256's level would overstate what was found.
     quantum_risk=QuantumRisk.WEAKENED_LOW,
-    symbols=("AES_set_encrypt_key", "aes_encrypt"),
+    symbols=(
+        "AES_set_encrypt_key",
+        "aes_encrypt",
+        "mbedtls_aes_setkey_enc",
+        "wc_AesSetKey",
+        "EVP_aes_128_cbc",
+        "AES_cbc_encrypt",
+        "aes_desc",
+        "aes_enc_desc",
+    ),
     oids=(),  # every AES OID names a specific key size and mode — see below
     big_integer_constants=(),
     fixed_byte_markers=(FixedByteMarker("sbox", compute_aes_sbox()),),
+    # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
+        "Symbols extended by the Phase C corpus harvest "
+        "(scripts/harvest_symbols.py): every added name was observed in a "
+        "real built artifact before being claimed, and its source-agreement "
+        "label is recorded in that harvest's output",
         "S-box derived algebraically (GF(2^8) multiplicative inverse + FIPS 197 "
         "affine transform) in x1/derivations.py — never hand-typed hex",
         "FIPS 197 §5.1.1 (the S-box is identical across all three key sizes)",
@@ -397,11 +436,23 @@ SHA_256 = DetectionProfile(
     registry_ref="sha-256",
     family="merkle-damgard-hash",
     quantum_risk=QuantumRisk.WEAKENED,  # architecture §12: SHA-256 -> level 1-2
-    symbols=("SHA256_Init", "sha256_process"),
+    symbols=(
+        "SHA256_Init",
+        "sha256_process",
+        "EVP_sha256",
+        "crypto_hash_sha256",
+        "mbedtls_sha256",
+        "wc_InitSha256",
+    ),
     oids=("2.16.840.1.101.3.4.2.1",),  # NIST CSOR arc — id-sha256
     big_integer_constants=(),
     fixed_byte_markers=(FixedByteMarker("initial_hash", compute_sha256_initial_hash()),),
+    # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
+        "Symbols extended by the Phase C corpus harvest "
+        "(scripts/harvest_symbols.py): every added name was observed in a "
+        "real built artifact before being claimed, and its source-agreement "
+        "label is recorded in that harvest's output",
         "NIST CSOR OID arc",
         "Initial hash values derived algebraically per FIPS 180-4 §5.3.3 "
         "(first 32 bits of the fractional part of sqrt of the first 8 primes) "
@@ -413,11 +464,24 @@ SHA_1 = DetectionProfile(
     registry_ref="sha-1",
     family="merkle-damgard-hash",
     quantum_risk=QuantumRisk.BROKEN,  # architecture §12: SHA-1 -> already broken classically
-    symbols=("SHA1_Init", "sha1_block_data_order"),
+    symbols=(
+        "SHA1_Init",
+        "sha1_block_data_order",
+        "EVP_sha1",
+        "mbedtls_sha1",
+        "sha1_desc",
+        "mbedtls_sha1_clone",
+        "mbedtls_internal_sha1_process",
+    ),
     oids=("1.3.14.3.2.26",),  # RFC 3279 §2.1.3 — OIW arc, id-sha1 (not NIST CSOR)
     big_integer_constants=(),
     fixed_byte_markers=(FixedByteMarker("initial_hash", SHA1_INITIAL_HASH),),
+    # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
+        "Symbols extended by the Phase C corpus harvest "
+        "(scripts/harvest_symbols.py): every added name was observed in a "
+        "real built artifact before being claimed, and its source-agreement "
+        "label is recorded in that harvest's output",
         "RFC 3279 §2.1.3 (id-sha1 OID)",
         "Initial hash values are FIPS 180-4 §5.3.1's five *fixed* words "
         "(not formula-derived, unlike SHA-2) — cross-checked against "
@@ -436,7 +500,13 @@ SHA_384 = DetectionProfile(
     registry_ref="sha-384",
     family="merkle-damgard-hash",
     quantum_risk=QuantumRisk.RESISTANT_HIGH,  # architecture §12: SHA-384 -> level 4-5
-    symbols=("SHA384_Init", "sha512_block_data_order"),
+    symbols=(
+        "SHA384_Init",
+        "sha512_block_data_order",
+        "EVP_sha384",
+        "sha384_desc",
+        "sha384_done",
+    ),
     oids=("2.16.840.1.101.3.4.2.2",),  # NIST CSOR arc — id-sha384
     big_integer_constants=(),
     fixed_byte_markers=(FixedByteMarker("initial_hash", compute_sha384_initial_hash()),),
@@ -452,11 +522,23 @@ SHA_512 = DetectionProfile(
     registry_ref="sha-512",
     family="merkle-damgard-hash",
     quantum_risk=QuantumRisk.RESISTANT_HIGH,  # architecture §12: SHA-512 -> level 4-5
-    symbols=("SHA512_Init", "sha512_block_data_order"),
+    symbols=(
+        "SHA512_Init",
+        "sha512_block_data_order",
+        "EVP_sha512",
+        "crypto_hash_sha512",
+        "mbedtls_sha512",
+        "wc_InitSha512",
+    ),
     oids=("2.16.840.1.101.3.4.2.3",),  # NIST CSOR arc — id-sha512
     big_integer_constants=(),
     fixed_byte_markers=(FixedByteMarker("initial_hash", compute_sha512_initial_hash()),),
+    # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
+        "Symbols extended by the Phase C corpus harvest "
+        "(scripts/harvest_symbols.py): every added name was observed in a "
+        "real built artifact before being claimed, and its source-agreement "
+        "label is recorded in that harvest's output",
         "NIST CSOR OID arc",
         "Initial hash values derived algebraically per FIPS 180-4 §5.3.5 "
         "(first 64 bits of the fractional part of sqrt of the first 8 primes — "
@@ -470,7 +552,14 @@ CHACHA20_POLY1305 = DetectionProfile(
     registry_ref="chacha20-poly1305",
     family="stream-cipher-aead",
     quantum_risk=QuantumRisk.RESISTANT_HIGH,  # 256-bit key, same bucket as AES-256
-    symbols=("EVP_chacha20_poly1305", "ChaCha20_ctr32"),
+    symbols=(
+        "EVP_chacha20_poly1305",
+        "ChaCha20_ctr32",
+        "EVP_chacha20",
+        "mbedtls_chacha20_crypt",
+        "crypto_aead_chacha20poly1305_encrypt",
+        "wc_ChaCha20Poly1305_Encrypt",
+    ),
     # No widely-recognized ASN.1/PKIX OID exists for this AEAD construction
     # (confirmed: IANA's AEAD-algorithm registry at iana.org/assignments/
     # aead-parameters uses its own small-integer numbering, not ASN.1 OIDs —
@@ -484,7 +573,12 @@ CHACHA20_POLY1305 = DetectionProfile(
         # byte-for-byte, not assumed from the hex alone).
         FixedByteMarker("constant", b"expand 32-byte k"),
     ),
+    # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
+        "Symbols extended by the Phase C corpus harvest "
+        "(scripts/harvest_symbols.py): every added name was observed in a "
+        "real built artifact before being claimed, and its source-agreement "
+        "label is recorded in that harvest's output",
         "RFC 8439 §2.3 (block-function constant, real ASCII bytes verified "
         "by decoding the RFC's own four hex words)",
         "IANA AEAD-parameters registry confirms no ASN.1 OID exists for "
@@ -683,11 +777,20 @@ MD5 = DetectionProfile(
         "EVP_md5",
         "mbedtls_md5_update",
         "wc_Md5Update",
+        "wc_InitMd5",
+        "MD5_Final",
+        "md5_desc",
+        "mbedtls_md5",
     ),
     oids=("1.2.840.113549.2.5",),  # RSADSI digestAlgorithm arc — md5
     big_integer_constants=(),
     fixed_byte_markers=(FixedByteMarker("t_table", compute_md5_t_table()),),
+    # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
+        "Symbols extended by the Phase C corpus harvest "
+        "(scripts/harvest_symbols.py): every added name was observed in a "
+        "real built artifact before being claimed, and its source-agreement "
+        "label is recorded in that harvest's output",
         "RFC 1321 §3.4 — T[i] = floor(2^32 * abs(sin(i))), computed in "
         "x1/derivations.py, never transcribed",
         "Verified end to end: a full MD5 built from this table reproduces "
@@ -729,7 +832,11 @@ SHA3_256 = DetectionProfile(
     registry_ref="sha3-256",
     family="sponge-hash",
     quantum_risk=QuantumRisk.WEAKENED,  # Grover halves preimage resistance, as SHA-256
-    symbols=("EVP_sha3_256",),
+    symbols=(
+        "EVP_sha3_256",
+        "sha3_256_desc",
+        "sha3_256_init",
+    ),
     oids=("2.16.840.1.101.3.4.2.8",),  # NIST CSOR arc — sha3-256
     big_integer_constants=(),
     fixed_byte_markers=(),  # round constants live on KECCAK_F1600, shared by every variant
@@ -740,7 +847,11 @@ SHA3_512 = DetectionProfile(
     registry_ref="sha3-512",
     family="sponge-hash",
     quantum_risk=QuantumRisk.RESISTANT_HIGH,
-    symbols=("EVP_sha3_512",),
+    symbols=(
+        "EVP_sha3_512",
+        "sha3_512_desc",
+        "sha3_512_init",
+    ),
     oids=("2.16.840.1.101.3.4.2.10",),  # NIST CSOR arc — sha3-512
     big_integer_constants=(),
     fixed_byte_markers=(),
@@ -751,7 +862,10 @@ SHAKE_128 = DetectionProfile(
     registry_ref="shake-128",
     family="extendable-output-function",
     quantum_risk=QuantumRisk.WEAKENED,
-    symbols=("EVP_shake128",),
+    symbols=(
+        "EVP_shake128",
+        "ossl_der_oid_id_shake128",
+    ),
     oids=("2.16.840.1.101.3.4.2.11",),  # NIST CSOR arc — shake128
     big_integer_constants=(),
     fixed_byte_markers=(),
@@ -762,7 +876,10 @@ SHAKE_256 = DetectionProfile(
     registry_ref="shake-256",
     family="extendable-output-function",
     quantum_risk=QuantumRisk.RESISTANT,
-    symbols=("EVP_shake256",),
+    symbols=(
+        "EVP_shake256",
+        "ossl_der_oid_id_shake256",
+    ),
     oids=("2.16.840.1.101.3.4.2.12",),  # NIST CSOR arc — shake256
     big_integer_constants=(),
     fixed_byte_markers=(),
@@ -773,7 +890,13 @@ RC4 = DetectionProfile(
     registry_ref="rc4",
     family="stream-cipher",
     quantum_risk=QuantumRisk.BROKEN,  # classically broken; prohibited in TLS by RFC 7465
-    symbols=("RC4_set_key", "RC4_options", "EVP_rc4"),
+    symbols=(
+        "RC4_set_key",
+        "RC4_options",
+        "EVP_rc4",
+        "rc4_desc",
+        "EVP_rc4_40",
+    ),
     oids=("1.2.840.113549.3.4",),  # RSADSI encryptionAlgorithm arc — rc4
     big_integer_constants=(),
     # RC4 genuinely has no constants: the KSA initialises its state to the
@@ -792,7 +915,13 @@ DES = DetectionProfile(
     registry_ref="des",
     family="feistel-block-cipher",
     quantum_risk=QuantumRisk.BROKEN,  # 56-bit key — brute-forced in public since 1998
-    symbols=("DES_encrypt1", "DES_encrypt2", "DES_ecb_encrypt"),
+    symbols=(
+        "DES_encrypt1",
+        "DES_encrypt2",
+        "DES_ecb_encrypt",
+        "EVP_des_cbc",
+        "mbedtls_des_crypt_cbc",
+    ),
     oids=(),  # DES OIDs name modes (des-cbc, des-ede3-cbc), not the bare core
     big_integer_constants=(),
     # An implementation-specific marker, deliberately. DES's published FIPS 46-3
@@ -801,8 +930,30 @@ DES = DetectionProfile(
     # that composed table (`DES_SPtrans`) under Apache-2.0, and its 2,048 bytes
     # were found verbatim in both OpenSSL and BoringSSL builds. A hit therefore
     # proves an OpenSSL-family DES core — narrower than "DES", and true.
-    fixed_byte_markers=(FixedByteMarker("sptrans_openssl", DES_SPTRANS_OPENSSL_LE),),
+    # Two implementation families, named separately on purpose: a hit says
+    # *whose* DES core is present, which is a stronger and more useful claim
+    # than a bare "DES". The mbedTLS tables close a negative this profile
+    # previously had to state — mbedTLS keeps its own SB1..SB8, does not
+    # match OpenSSL's table, and so was reachable only through symbols.
+    # Imported from capa (Apache-2.0) rather than re-derived, and confirmed
+    # in the corpus's own mbedTLS builds before being added.
+    fixed_byte_markers=(
+        FixedByteMarker("sptrans_openssl", DES_SPTRANS_OPENSSL_LE),
+        FixedByteMarker("sp1_mbedtls", ENCRYPT_DATA_USING_DES_SP1),
+        FixedByteMarker("sp2_mbedtls", ENCRYPT_DATA_USING_DES_SP2),
+        FixedByteMarker("sp3_mbedtls", ENCRYPT_DATA_USING_DES_SP3),
+        FixedByteMarker("sp4_mbedtls", ENCRYPT_DATA_USING_DES_SP4),
+        FixedByteMarker("sp5_mbedtls", ENCRYPT_DATA_USING_DES_SP5),
+        FixedByteMarker("sp6_mbedtls", ENCRYPT_DATA_USING_DES_SP6),
+        FixedByteMarker("sp7_mbedtls", ENCRYPT_DATA_USING_DES_SP7),
+        FixedByteMarker("sp8_mbedtls", ENCRYPT_DATA_USING_DES_SP8),
+    ),
+    # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
+        "Symbols extended by the Phase C corpus harvest "
+        "(scripts/harvest_symbols.py): every added name was observed in a "
+        "real built artifact before being claimed, and its source-agreement "
+        "label is recorded in that harvest's output",
         "OpenSSL crypto/des/spr.h (Apache-2.0), vendored and generated into "
         "x1/des_tables_generated.py — never hand-transcribed",
         "Measured 2026-09-09: the 2,048-byte table appears verbatim and "
@@ -860,18 +1011,19 @@ BLOWFISH = DetectionProfile(
     symbols=("BF_set_key", "BF_cbc_encrypt", "EVP_bf_cbc"),
     oids=("1.3.6.1.4.1.3029.1.2",),  # bf-cbc, per the vendored objects.txt
     big_integer_constants=(),
-    # No constant marker *yet*, and unlike 3DES above this is a scheduling
-    # decision, not a technical one — recorded plainly so nobody re-derives the
-    # reasoning. Blowfish's P-array and four S-boxes are pi's fractional hex
-    # digits (1,042 32-bit words), this project already has an independent pi
-    # computation (built for the MODP-16 cross-check), and the KAT pattern is the
-    # one MD5 and Keccak already use. Measured 2026-09-09: the table IS present
-    # in 3 of 9 corpus libraries, so the marker is worth building.
-    #
-    # One thing the measurement settles that would otherwise have been a guess:
-    # the table appears as **little-endian 32-bit words only** — the big-endian
-    # order the specification prints matched nothing. Same trap as MD5's T-table.
-    fixed_byte_markers=(),
+    # The marker this profile spent several phases recording as "worth
+    # building, simply not scheduled". Closed by import rather than by
+    # derivation: capa publishes the P-array and the four S-boxes under
+    # Apache-2.0, and they were confirmed present in the corpus's OpenSSL
+    # builds before being added here. The earlier measurement that the table
+    # appears little-endian only still stands and is what these bytes are.
+    fixed_byte_markers=(
+        FixedByteMarker("p_array", ENCRYPT_DATA_USING_BLOWFISH_PS),
+        FixedByteMarker("sbox1", ENCRYPT_DATA_USING_BLOWFISH_KS0_SBOX1),
+        FixedByteMarker("sbox2", ENCRYPT_DATA_USING_BLOWFISH_KS1_SBOX2),
+        FixedByteMarker("sbox3", ENCRYPT_DATA_USING_BLOWFISH_KS2_SBOX3),
+        FixedByteMarker("sbox4", ENCRYPT_DATA_USING_BLOWFISH_KS3_SBOX4),
+    ),
     sources=(
         "Schneier, 'Description of a New Variable-Length Key, 64-Bit Block "
         "Cipher (Blowfish)', 1993 — P-array and S-boxes are pi's hex digits",
@@ -883,7 +1035,524 @@ BLOWFISH = DetectionProfile(
 )
 
 
+# --- Module-lattice family profiles -----------------------------------------
+#
+# FIPS 203 and FIPS 204 each define **one** ring, shared by every parameter
+# set in the scheme: ML-KEM-512/768/1024 all use q=3329, and ML-DSA-44/65/87
+# all use q=8380417. The NTT zetas table is therefore byte-identical across
+# an entire scheme, and a match cannot say which parameter set is present.
+#
+# So the marker hangs off a family-level profile, exactly as the AES S-box
+# does after that constant was found mis-attributed to `aes-256-gcm` — a
+# table shared by three parameter sets claiming one of them is the same
+# over-specification in a different costume. The sized profiles keep their
+# own OIDs and symbols, which *can* distinguish a parameter set.
+
+ML_KEM = DetectionProfile(
+    registry_ref="ml-kem",
+    family="module-lattice-kem",
+    # The weakest standard instantiation: ML-KEM-512 is FIPS 203 category 1.
+    # Reporting the family at ML-KEM-1024's level would overstate a match
+    # that cannot tell the three apart — same rule as the AES family profile.
+    quantum_risk=QuantumRisk.RESISTANT,
+    symbols=(),  # every real ML-KEM symbol names its parameter set
+    oids=(),  # likewise: each parameter set has its own CSOR registration
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("ntt_zetas", compute_ml_kem_ntt_zetas()),),
+    sources=(
+        "FIPS 203 §2.3 — q=3329 and zeta=17 shared by every ML-KEM parameter set",
+        "table derived in x1/derivations.py as zeta^brv7(i) mod q, never transcribed",
+        "storage convention (plain residues, u16 LE) established by corpus "
+        "measurement: 17 artifacts hit, while the Montgomery/signed form the "
+        "pqcrystals reference source declares hits none",
+    ),
+)
+
+ML_DSA = DetectionProfile(
+    registry_ref="ml-dsa",
+    family="module-lattice-signature",
+    quantum_risk=QuantumRisk.RESISTANT,  # ML-DSA-44 is FIPS 204 category 2
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("ntt_zetas", compute_ml_dsa_ntt_zetas()),),
+    sources=(
+        "FIPS 204 §2.3 — q=8380417 and zeta=1753 shared by every ML-DSA parameter set",
+        "table derived in x1/derivations.py as zeta^brv8(i) * 2^32 mod q",
+        "storage convention (Montgomery residues, *unsigned* u32 LE) established by "
+        "corpus measurement, and deliberately different from ML-KEM's: 17 artifacts "
+        "hit, while the signed form hits none",
+    ),
+)
+
+CAMELLIA = DetectionProfile(
+    registry_ref="camellia",
+    family="feistel-block-cipher",
+    # RFC 3713's Camellia matches AES's key sizes and security claims and is
+    # not broken; 128-bit is the weakest standard instantiation, so the same
+    # rule the AES family profile follows applies — report the floor, because
+    # an S-box match cannot tell the three key sizes apart.
+    quantum_risk=QuantumRisk.WEAKENED_LOW,
+    # Confirmed present in the corpus before being claimed: the OpenSSL pair in
+    # openssl builds, the mbedTLS pair in mbedtls builds. A fifth candidate
+    # (`camellia_setup128`) was dropped because it appears in nothing here —
+    # plausible-looking symbols are guesses until measured.
+    symbols=(
+        "EVP_camellia_128_cbc",
+        "Camellia_EncryptBlock",
+        "mbedtls_camellia_setkey_enc",
+        "mbedtls_camellia_crypt_cbc",
+        "camellia_desc",
+        "Camellia_DecryptBlock",
+        "mbedtls_camellia_crypt_ctr",
+    ),
+    oids=("1.2.392.200011.61.1.1.1.2",),  # NTT arc, camellia128-cbc
+    big_integer_constants=(),
+    # Imported from capa (Apache-2.0) and confirmed in the corpus's mbedTLS
+    # builds. Camellia had no profile at all before this, so the whole
+    # algorithm was undetectable despite being in two corpus libraries.
+    fixed_byte_markers=(FixedByteMarker("sbox", ENCRYPT_DATA_USING_CAMELLIA_CALCCRYPTO_SBOX),),
+    sources=(
+        "RFC 3713 (Camellia specification); OID resolved from the vendored "
+        "OpenSSL objects.txt snapshot, never typed from memory",
+        "S-box imported from capa rule 'encrypt data using Camellia' "
+        "(mandiant/capa-rules, Apache-2.0), vendored and generated into "
+        "x1/capa_constants_generated.py",
+        "Measured 2026-09-26: the 256-byte S-box appears in mbedTLS corpus "
+        "builds; all four symbols confirmed in openssl/mbedtls artifacts",
+    ),
+)
+
+# ---------------------------------------------------------------------------
+# Profiles added from the X3 evaluation harness's miss list (2026-09-26).
+#
+# The harness derives ground truth from unstripped symbol tables and measures
+# detection against the stripped twin. Its first full run put corpus recall at
+# 48.7% unstripped / 38.8% stripped, and the miss list showed why: nine of the
+# seventeen most-missed algorithms had **no profile at all**. The gap was not a
+# detection-technique problem, it was an empty catalogue, which is exactly the
+# thing a recall number surfaces and a baseline diff cannot.
+#
+# Every symbol below was taken from `scripts/harvest_symbols.py` reading the
+# real corpus -- not written from memory -- and each appears in at least one
+# built artifact. Bare, very short spellings (`X25519`, `MD4`) are omitted even
+# where they are real exports, because `api_markers` matches a symbol as an
+# ASCII substring and a short one matches too much.
+#
+# Every OID was resolved against `vendor/openssl-objects/2026-09-09/objects.txt`
+# by expanding its symbolic prefix chain (`rsadsi` = 1.2.840.113549,
+# `pkcs5` = rsadsi 1 5). Where no OID could be verified, the tuple is empty and
+# says so rather than carrying a plausible guess.
+# ---------------------------------------------------------------------------
+
+HKDF = DetectionProfile(
+    registry_ref="hkdf",
+    family="kdf",
+    # Grover halves the brute-force margin on the underlying PRF; HKDF itself
+    # is not a Shor target.
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "mbedtls_hkdf_expand",
+        "mbedtls_hkdf_extract",
+        "wc_HKDF_Expand",
+        "hkdf_expand",
+        "hkdf_extract",
+        "EVP_PKEY_CTX_set1_hkdf_key",
+        "EVP_PKEY_CTX_set1_hkdf_salt",
+        "crypto_kdf_hkdf_sha256_extract",
+    ),
+    # RFC 5869 defines no algorithm OID of its own; the CMS id-alg-hkdf-*
+    # arcs identify a KDF *with* a hash and are not this profile's identity.
+    oids=(),
+    big_integer_constants=(),
+    # HKDF is HMAC applied twice. It contributes no constant of its own, and
+    # the salt/info are caller-supplied. Recorded so the empty tuples read as
+    # a fact about HKDF rather than an omission.
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 5869; symbols confirmed present in the mbedTLS, wolfSSL, "
+        "libtomcrypt, OpenSSL, BoringSSL and libsodium corpus builds",
+    ),
+)
+
+PBKDF2 = DetectionProfile(
+    registry_ref="pbkdf2",
+    family="kdf",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "PKCS5_PBKDF2_HMAC",
+        "PKCS5_pbkdf2_set",
+        "mbedtls_pkcs5_pbkdf2_hmac",
+        "wc_PBKDF2",
+        "escrypt_PBKDF2_SHA256",
+    ),
+    oids=("1.2.840.113549.1.5.12",),  # pkcs5 12 : PBKDF2
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 8018 (PKCS#5 v2.1); OID resolved from the vendored OpenSSL "
+        "objects.txt snapshot (pkcs5 12)",
+    ),
+)
+
+SCRYPT = DetectionProfile(
+    registry_ref="scrypt",
+    family="kdf",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "EVP_PBE_scrypt",
+        "EVP_PKEY_CTX_set1_scrypt_salt",
+        "botan_scrypt",
+    ),
+    oids=("1.3.6.1.4.1.11591.4.11",),  # id-scrypt
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("RFC 7914; OID resolved from the vendored OpenSSL objects.txt snapshot (id-scrypt)",),
+)
+
+ECDH = DetectionProfile(
+    registry_ref="ecdh",
+    family="elliptic-curve-key-agreement",
+    quantum_risk=QuantumRisk.BROKEN,  # Shor
+    symbols=(
+        "ECDH_compute_key",
+        "mbedtls_ecdh_compute_shared",
+        "mbedtls_ecdh_calc_secret",
+        "botan_privkey_create_ecdh",
+        "EVP_PKEY_CTX_get0_ecdh_kdf_ukm",
+    ),
+    # id-ecPublicKey identifies a key type shared with ECDSA, so it cannot
+    # distinguish agreement from signature and is deliberately not claimed here.
+    oids=(),
+    big_integer_constants=(),
+    # The curve parameters are the constants, and they belong to the curve
+    # profiles (secp256r1, curve25519, ...). Duplicating them here would make
+    # one table hit read as two independent findings.
+    fixed_byte_markers=(),
+    sources=(
+        "SEC 1 / NIST SP 800-56A; symbols confirmed present in the OpenSSL, "
+        "BoringSSL, mbedTLS and Botan corpus builds",
+    ),
+)
+
+ECDSA = DetectionProfile(
+    registry_ref="ecdsa",
+    family="elliptic-curve-signature",
+    quantum_risk=QuantumRisk.BROKEN,  # Shor
+    symbols=(
+        "ECDSA_SIG_get0_r",
+        "ECDSA_do_sign",
+        "ECDSA_do_verify",
+        "mbedtls_ecdsa_der_to_raw",
+        "mbedtls_ecdsa_can_do",
+        "botan_privkey_create_ecdsa",
+    ),
+    oids=(),  # see ECDH: id-ecPublicKey is shared between the two
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "FIPS 186-5 / SEC 1; symbols confirmed present in the OpenSSL, "
+        "BoringSSL, mbedTLS and Botan corpus builds",
+    ),
+)
+
+X25519 = DetectionProfile(
+    registry_ref="x25519",
+    family="montgomery-curve",
+    quantum_risk=QuantumRisk.BROKEN,  # Shor
+    symbols=(
+        "EVP_pkey_x25519",
+        "ossl_der_oid_id_X25519",
+        "botan_privkey_load_x25519",
+        "EVP_hpke_x25519_hkdf_sha256",
+    ),
+    oids=("1.3.101.110",),  # X25519
+    big_integer_constants=(),
+    # The field prime and a24 live on the `curve25519` profile; X25519 is the
+    # key-agreement function over that curve, and repeating its constants
+    # would double-count one table.
+    fixed_byte_markers=(),
+    sources=("RFC 7748; OID resolved from the vendored OpenSSL objects.txt snapshot (X25519)",),
+)
+
+MD4 = DetectionProfile(
+    registry_ref="md4",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.BROKEN,  # collision-broken classically since 2004
+    symbols=(
+        "MD4_Final",
+        "MD4_Update",
+        "EVP_md4",
+        "md4_done",
+        "md4_init",
+    ),
+    oids=("1.2.840.113549.2.4",),  # rsadsi 2 4 : MD4
+    big_integer_constants=(),
+    # MD4 shares MD5's initialisation vector, so an IV marker would be
+    # ambiguous between the two. Left out deliberately; the symbols carry it.
+    fixed_byte_markers=(),
+    sources=("RFC 1320; OID resolved from the vendored OpenSSL objects.txt snapshot (rsadsi 2 4)",),
+)
+
+RC2 = DetectionProfile(
+    registry_ref="rc2",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.BROKEN,  # 40- and 64-bit export key sizes
+    symbols=(
+        "EVP_rc2_cbc",
+        "EVP_rc2_40_cbc",
+        "EVP_rc2_64_cbc",
+        "rc2_ecb_decrypt",
+        "rc2_desc",
+    ),
+    oids=("1.2.840.113549.3.2",),  # rsadsi 3 2 : RC2-CBC
+    big_integer_constants=(),
+    # RC2's PITABLE is a 256-byte permutation and would be a good marker, but
+    # it was not independently verified in this pass, so it is omitted rather
+    # than shipped on faith -- the standard the rest of this module is held to.
+    fixed_byte_markers=(),
+    sources=("RFC 2268; OID resolved from the vendored OpenSSL objects.txt snapshot (rsadsi 3 2)",),
+)
+
+WHIRLPOOL = DetectionProfile(
+    registry_ref="whirlpool",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # 512-bit digest; Grover only
+    symbols=(
+        "EVP_whirlpool",
+        "WHIRLPOOL_BitUpdate",
+        "WHIRLPOOL_Final",
+        "whirlpool_done",
+        "whirlpool_desc",
+    ),
+    oids=("1.0.10118.3.0.55",),  # iso 0 10118 3 0 55 : whirlpool
+    big_integer_constants=(),
+    # Whirlpool's S-box is derived from a pair of 4-bit mini-boxes rather than
+    # tabulated in the standard, and deriving it correctly was not done in this
+    # pass. Omitted rather than hand-typed.
+    fixed_byte_markers=(),
+    sources=(
+        "ISO/IEC 10118-3; OID resolved from the vendored OpenSSL objects.txt "
+        "snapshot (iso 0 10118 3 0 55)",
+    ),
+)
+
+
+# ---------------------------------------------------------------------------
+# Second batch from the X3 miss list. Same standard: symbols read out of the
+# real corpus by `scripts/harvest_symbols.py`, OIDs resolved by expanding the
+# symbolic prefix chains in `vendor/openssl-objects/2026-09-09/objects.txt`
+# (iso 1 / member-body 1.2 / ISO-US 1.2.840 / X9-57 1.2.840.10040 /
+# X9cm 1.2.840.10040.4 / kisa 1.2.410.200004).
+# ---------------------------------------------------------------------------
+
+DSA = DetectionProfile(
+    registry_ref="dsa",
+    family="finite-field-signature",
+    quantum_risk=QuantumRisk.BROKEN,  # Shor
+    # wolfSSL's `DecodeECC_DSA_Sig` and the `BEGIN_DSA_PRIV` PEM banner both
+    # contain "DSA" and neither is classical DSA -- the first is ECDSA
+    # signature decoding, the second a file header. Excluded deliberately.
+    symbols=(
+        "DSA_SIG_get0",
+        "DSA_SIG_marshal",
+        "DSA_do_sign",
+        "botan_privkey_create_dsa",
+        "dsa_encrypt_key",
+        "dsa_decrypt_key",
+    ),
+    oids=("1.2.840.10040.4.1",),  # X9cm 1 : DSA : dsaEncryption
+    big_integer_constants=(),
+    # DSA's parameters (p, q, g) are per-key, not fixed by the standard, so
+    # there is no constant to carry. Recorded as a fact about DSA.
+    fixed_byte_markers=(),
+    sources=("FIPS 186-4; OID resolved from the vendored OpenSSL objects.txt snapshot (X9cm 1)",),
+)
+
+CAST5 = DetectionProfile(
+    registry_ref="cast5",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,  # 64-bit block; no practical key break
+    symbols=(
+        "CAST_S_table0",
+        "CAST_S_table1",
+        "cast5_ecb_encrypt",
+        "cast5_desc",
+    ),
+    oids=("1.2.840.113533.7.66.10",),  # ISO-US 113533 7 66 10 : CAST5-CBC
+    big_integer_constants=(),
+    # CAST5's eight 256-entry S-boxes would be strong markers, but they are
+    # published as tables rather than derivable, and transcribing 8 KiB of hex
+    # was not independently verified in this pass. OpenSSL exports them as
+    # `CAST_S_table0..3`, which the symbols above already reach.
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 2144; OID resolved from the vendored OpenSSL objects.txt "
+        "snapshot (ISO-US 113533 7 66 10)",
+    ),
+)
+
+ARIA = DetectionProfile(
+    registry_ref="aria",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "mbedtls_aria_crypt_cbc",
+        "mbedtls_aria_crypt_ctr",
+        "mbedtls_aria_setkey_enc",
+        "EVP_aria_128_cbc",
+        "EVP_aria_256_gcm",
+    ),
+    # The `aria` arc is not a named entry in the vendored objects.txt snapshot,
+    # so no OID could be resolved by the same chain-expansion the other
+    # profiles use. Left empty rather than carrying an unverified value.
+    oids=(),
+    big_integer_constants=(),
+    # ARIA's S-boxes S1/S2/X1/X2 are real and OpenSSL emits them as file-local
+    # tables -- Phase L3 resolves `ossl_aria_encrypt` as their user. Adding
+    # them as markers needs the derivation verified first.
+    fixed_byte_markers=(),
+    sources=("RFC 5794; symbols confirmed present in the mbedTLS and OpenSSL corpus builds",),
+)
+
+RIPEMD160 = DetectionProfile(
+    registry_ref="ripemd-160",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # 160-bit digest; no practical break
+    symbols=(
+        "EVP_ripemd160",
+        "RIPEMD160_Final",
+        "RIPEMD160_Init",
+        "mbedtls_ripemd160_finish",
+        "mbedtls_ripemd160_clone",
+    ),
+    oids=("1.3.36.3.2.1",),  # literal in objects.txt : RIPEMD160
+    big_integer_constants=(),
+    # RIPEMD-160 shares MD4's five-word initialisation vector, so an IV marker
+    # would not distinguish them. Left out; the symbols carry the identity.
+    fixed_byte_markers=(),
+    sources=("ISO/IEC 10118-3; OID read directly from the vendored OpenSSL objects.txt snapshot",),
+)
+
+ARGON2 = DetectionProfile(
+    registry_ref="argon2",
+    family="kdf",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "argon2_fill_memory_blocks",
+        "argon2_encode_string",
+        "argon2_decode_string",
+        "argon2_ctx",
+    ),
+    # Not present in the vendored objects.txt snapshot.
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("RFC 9106; symbols confirmed present in the libsodium corpus builds",),
+)
+
+SEED = DetectionProfile(
+    registry_ref="seed",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,
+    # The X3 harness is what established this profile is needed *and* that the
+    # algorithm is real here: `seed` is an ordinary English word, and an
+    # earlier attribution rule read `mbedtls_ctr_drbg_seed` as this cipher.
+    # Requiring a cipher mode adjacent to the token left exactly these, which
+    # are the genuine SEED cipher in OpenSSL.
+    symbols=(
+        "EVP_seed_cbc",
+        "EVP_seed_ecb",
+        "EVP_seed_cfb128",
+        "EVP_seed_ofb",
+    ),
+    oids=("1.2.410.200004.1.4",),  # kisa 1 4 : SEED-CBC
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("RFC 4269; OID resolved from the vendored OpenSSL objects.txt snapshot (kisa 1 4)",),
+)
+
+
+# ---------------------------------------------------------------------------
+# Third batch from the X3 miss list. `nist_hashalgs` resolves to
+# 2.16.840.1.101.3.4.2, cross-checked against the existing shake-256 profile
+# (objects.txt gives `shake256 : nist_hashalgs 12`, and that profile already
+# carries 2.16.840.1.101.3.4.2.12). SM4's chain is
+# member-body 156 -> ISO-CN -> oscca 10197 -> sm-scheme 1 -> 104 2.
+# ---------------------------------------------------------------------------
+
+SHA3_224 = DetectionProfile(
+    registry_ref="sha3-224",
+    family="sponge-hash",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_sha3_224", "sha3_224_desc", "sha3_224_init"),
+    oids=("2.16.840.1.101.3.4.2.7",),  # nist_hashalgs 7
+    big_integer_constants=(),
+    # The Keccak-f[1600] round constants are shared by every SHA-3 and SHAKE
+    # variant, so they identify the permutation and not this digest size --
+    # they belong to the `keccak-f1600` profile, which already carries them.
+    fixed_byte_markers=(),
+    sources=("FIPS 202; OID from the vendored objects.txt (nist_hashalgs 7)",),
+)
+
+SHA3_384 = DetectionProfile(
+    registry_ref="sha3-384",
+    family="sponge-hash",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_sha3_384", "sha3_384_desc", "sha3_384_init"),
+    oids=("2.16.840.1.101.3.4.2.9",),  # nist_hashalgs 9
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("FIPS 202; OID from the vendored objects.txt (nist_hashalgs 9)",),
+)
+
+SM4 = DetectionProfile(
+    registry_ref="sm4",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_sm4_cbc", "EVP_sm4_cfb128", "EVP_sm4_ecb"),
+    oids=("1.2.156.10197.1.104.2",),  # sm-scheme 104 2 : SM4-CBC
+    big_integer_constants=(),
+    # SM4's S-box is a published 256-byte table and would be a strong marker,
+    # but it was not independently derived in this pass, so it is omitted
+    # rather than transcribed -- the standard this module holds itself to.
+    fixed_byte_markers=(),
+    sources=("GB/T 32907-2016 / RFC 8998; OID from the vendored objects.txt",),
+)
+
+IDEA = DetectionProfile(
+    registry_ref="idea",
+    family="feistel-block-cipher",  # Lai-Massey, closest of the families in use
+    quantum_risk=QuantumRisk.WEAKENED,  # 64-bit block; patent-era, now rare
+    symbols=("EVP_idea_cbc", "EVP_idea_cfb", "EVP_idea_ecb"),
+    oids=("1.3.6.1.4.1.188.7.1.1.2",),  # literal in objects.txt : IDEA-CBC
+    big_integer_constants=(),
+    # IDEA derives its subkeys by rotation and has no fixed table at all.
+    fixed_byte_markers=(),
+    sources=("Lai-Massey / RFC 3058; OID read directly from objects.txt",),
+)
+
+
 ALL_PROFILES: tuple[DetectionProfile, ...] = (
+    SHA3_224,
+    SHA3_384,
+    SM4,
+    IDEA,
+    DSA,
+    CAST5,
+    ARIA,
+    RIPEMD160,
+    ARGON2,
+    SEED,
+    HKDF,
+    PBKDF2,
+    SCRYPT,
+    ECDH,
+    ECDSA,
+    X25519,
+    MD4,
+    RC2,
+    WHIRLPOOL,
     CURVE25519,
     ED25519,
     SECP256R1,
@@ -910,6 +1579,8 @@ ALL_PROFILES: tuple[DetectionProfile, ...] = (
     ML_DSA_44,
     ML_DSA_87,
     SLH_DSA_SHA2_128S,
+    ML_KEM,
+    ML_DSA,
     AES,
     DES,
     AES_128,
@@ -923,4 +1594,5 @@ ALL_PROFILES: tuple[DetectionProfile, ...] = (
     RC4,
     TRIPLE_DES,
     BLOWFISH,
+    CAMELLIA,
 )

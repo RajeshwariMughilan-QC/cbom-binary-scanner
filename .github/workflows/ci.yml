@@ -50,6 +50,12 @@ jobs:
       - run: python scripts/generate_curves.py --check
       - run: python scripts/generate_identity.py --check
       - run: python scripts/generate_des_tables.py --check
+      - run: python scripts/generate_hooks.py --check
+      # Last: the compiler reads every table above, so a stale input
+      # surfaces as its own failure before this one is reached.
+      - run: python scripts/generate_ciphersuites.py --check
+      - run: python scripts/generate_capa_constants.py --check
+      - run: python scripts/compile_x1.py --check
 
   snapshot-drift:
     # Reports when an upstream knowledge-base source has moved since the last
@@ -145,6 +151,43 @@ jobs:
           # not merely that *something* passed.
           pytest tests/_internal/dynamic/test_orchestrator.py \
             -o addopts= --collect-only -q | grep -qE '8 tests collected'
+
+  windows-coverage:
+    # The mirror of `dynamic-coverage`, and load-bearing for the same reason:
+    # `orchestrator_windows.py` is in pyproject.toml's `omit`, which a bare
+    # `pytest` honours on every platform, so without this job that module is
+    # measured by nothing, anywhere.
+    #
+    # Runs on Windows because its launch path cannot execute anywhere else —
+    # `subprocess.Popen(creationflags=...)` raises on POSIX and Job Objects do
+    # not exist there. The lifecycle above the Win32 seam is portable and is
+    # covered by the `test` job on every platform; this measures the rest.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e "$env:INSTALL"
+      - name: Measure the Windows-only sandbox host
+        run: |
+          pytest tests/_internal/dynamic -o addopts= --cov --cov-config=.coveragerc.windows --cov-branch --cov-report=
+      # 85%, below the project standard and structurally so: the remainder is
+      # `Win32JobApi`'s error handling, which needs a Win32 call to actually
+      # fail (a job that cannot be created, a process that vanishes between
+      # `CreateProcess` and `OpenProcess`) and cannot be provoked from a test
+      # without faking the very API under measurement. Measured, not
+      # estimated. Treat it as a ratchet: it rises when those paths become
+      # reachable, never by widening the gate.
+      - name: Gate — dynamic/orchestrator_windows.py at 85%
+        run: |
+          coverage report --rcfile=.coveragerc.windows --include='*/dynamic/orchestrator_windows.py' --fail-under=85 -m
+      - name: Confirm the Windows-only tests actually ran
+        # Same guard as the Linux job: if these ever silently skip on a
+        # Windows runner, the gate above would pass on absent data.
+        run: |
+          pytest tests/_internal/dynamic/test_orchestrator_windows.py -o addopts= --no-header -q --collect-only | Select-String -Pattern '13 tests collected' -Quiet | Tee-Object -Variable found
+          if (-not $found) { Write-Error "Windows-only orchestrator tests were not collected"; exit 1 }
 
   minimal-deps:
     # Proves the honest-degradation property the product actually claims: with

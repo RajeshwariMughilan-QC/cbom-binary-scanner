@@ -30,7 +30,18 @@ VENDOR_ROOT = Path(__file__).resolve().parent.parent / "vendor"
 # project ships under a proprietary licence, so a GPL/DRL-licensed rule set
 # would contaminate it — the exclusion is enforced at review, and this list
 # is what a reviewer checks against.
-_PERMITTED_LICENCE_MARKERS = ("Apache-2.0", "MIT", "public domain", "CC0")
+# APSL-2.0 is here for the `apple-commoncrypto` snapshot, and it is the one
+# entry that is not a plain permissive licence: it carries a *file-level*
+# copyleft, obliging publication of modifications to the APSL-covered files
+# themselves. The snapshot is vendored verbatim and never edited (the hash
+# check above is what enforces that), and nothing APSL-covered is compiled
+# into the product — the headers are read at generation time to verify that
+# symbol names exist and to extract the library's own algorithm
+# enumerations. Without them the macOS hooks cannot name an algorithm at
+# all, because CommonCrypto passes it as a bare integer. A reviewer should
+# confirm that reading still holds before a second APSL source is added,
+# rather than treating this entry as APSL being generally fine here.
+_PERMITTED_LICENCE_MARKERS = ("Apache-2.0", "MIT", "public domain", "CC0", "APSL-2.0")
 
 
 def _manifests() -> list[Path]:

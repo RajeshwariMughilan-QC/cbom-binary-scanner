@@ -23,6 +23,10 @@ generated:
 	python scripts/generate_curves.py --check
 	python scripts/generate_identity.py --check
 	python scripts/generate_des_tables.py --check
+	python scripts/generate_hooks.py --check
+	python scripts/generate_ciphersuites.py --check
+	python scripts/generate_capa_constants.py --check
+	python scripts/compile_x1.py --check
 
 check: lint typecheck generated test
 

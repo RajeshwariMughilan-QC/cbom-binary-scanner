@@ -26,13 +26,26 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from cbom_binary_scanner._internal.dynamic.collectors.ebpf_native import EbpfNativeCollector
+from cbom_binary_scanner._internal.dynamic.collectors.frida_native import FridaNativeCollector
 from cbom_binary_scanner._internal.dynamic.coverage import DynamicCoverage, coverage_flags_for
+from cbom_binary_scanner._internal.dynamic.devices import (
+    ConstrainedDeviceRunner,
+    DeviceKind,
+    DeviceUnavailable,
+    FridaDeviceRunner,
+    constraints_for,
+    open_device,
+)
+from cbom_binary_scanner._internal.dynamic.hooks import libraries_for_platform
 from cbom_binary_scanner._internal.dynamic.orchestrator import (
     AuditRecord,
     LifecycleRecord,
     PosixProcessOrchestrator,
     SandboxPolicy,
     hash_file,
+)
+from cbom_binary_scanner._internal.dynamic.orchestrator_windows import (
+    WindowsProcessOrchestrator,
 )
 from cbom_binary_scanner._internal.dynamic.plan import (
     DEFAULT_POLICY,
@@ -74,11 +87,19 @@ class CollectorRegistry:
 
     @classmethod
     def default(cls) -> CollectorRegistry:
-        """Only eBPF today — the one collector that exists. A family absent
-        here is refused by name at `build`, never silently substituted with
-        another implementation that would observe different things and
-        report them under the same coverage record."""
-        return cls({CollectorFamily.EBPF: _build_ebpf_collector})
+        """eBPF and Frida. A family absent here is refused by name at
+        `build`, never silently substituted with another implementation that
+        would observe different things and report them under the same
+        coverage record — which is also why registering Frida does not make
+        it a fallback for a failed eBPF attach. A caller asks for the
+        collectors it wants; `plan.py` says whether this host can honestly
+        run them."""
+        return cls(
+            {
+                CollectorFamily.EBPF: _build_ebpf_collector,
+                CollectorFamily.FRIDA: _build_frida_collector,
+            }
+        )
 
     def build(
         self, families: tuple[CollectorFamily, ...], host: HostCapabilities
@@ -116,6 +137,96 @@ def _build_ebpf_collector(host: HostCapabilities) -> Collector:
         msg = "$ECAPTURE_BINARY is not set"
         raise ValueError(msg)
     return EbpfNativeCollector(host.ecapture_binary)
+
+
+def _sandbox_for(host: HostCapabilities, request: ObservationRequest) -> SandboxRunner:
+    """The sandbox implementation this host can actually provide.
+
+    Built only after `build_plan` has found the run runnable, which is what
+    guarantees one of these applies — a host with neither sandbox was
+    refused before reaching here, by `plan._check_host`.
+    """
+    policy = _policy_for(request)
+    if host.posix_sandbox:
+        return PosixProcessOrchestrator(policy)
+    return WindowsProcessOrchestrator(policy)
+
+
+def _device_sandbox_for(
+    host: HostCapabilities, request: ObservationRequest
+) -> tuple[SandboxRunner | None, tuple[CoverageRecord, ...]]:
+    """A spawn-gating runner, plus whatever that choice costs.
+
+    Returns `(None, refusals)` when the device cannot be opened — a phone
+    that is not plugged in, a missing frida-server — so a device run that
+    cannot happen is a coverage record rather than an exception.
+
+    A **local** device is this host, so its processes can be constrained
+    after the fact — a job object on Windows, `prlimit(2)` on POSIX — and
+    gating costs nothing. A process on a phone cannot be constrained from
+    here, and that is the one remaining case where it does; the record says
+    which limits are absent rather than leaving it to be inferred.
+    """
+    assert request.device is not None
+    try:
+        device = open_device(request.device)
+    except DeviceUnavailable as exc:
+        return None, (CoverageRecord(flag=CoverageFlag.DYNAMIC_NOT_ATTEMPTED, detail=str(exc)),)
+
+    constraints = (
+        constraints_for(host.platform) if request.device.kind is DeviceKind.LOCAL else None
+    )
+    if constraints is not None:
+        return (
+            ConstrainedDeviceRunner(device, constraints=constraints, policy=_policy_for(request)),
+            (),
+        )
+
+    return FridaDeviceRunner(device), (
+        CoverageRecord(
+            flag=CoverageFlag.DYNAMIC_SANDBOX_LIMITS_UNAVAILABLE,
+            detail=(
+                f"spawn-gated run on a {request.device.kind.value} device: its processes "
+                "cannot be constrained from this host, so no CPU, memory or process limit "
+                "applies and kill_tree reaches the target but not its descendants"
+            ),
+        ),
+    )
+
+
+def _build_frida_collector(host: HostCapabilities) -> Collector:
+    """Needs nothing from the host but the package itself — no binary path,
+    no privilege. `plan._check_frida_host` has already refused the run if
+    frida is missing; this repeats the check because a caller can inject a
+    registry and bypass the plan, and a factory that trusted its caller
+    would produce a collector that fails at attach instead of a refusal
+    naming the cause."""
+    if not host.frida_available:
+        msg = "the optional 'frida' package is not installed"
+        raise ValueError(msg)
+    # The host decides which libraries are worth instrumenting: CNG exists
+    # only on Windows, and hooks that can never resolve would fill a coverage
+    # record with "missing" entries that say nothing about the target.
+    return FridaNativeCollector(
+        libraries=libraries_for_platform(host.platform),
+        java_bridge_source=_read_java_bridge(host),
+    )
+
+
+def _read_java_bridge(host: HostCapabilities) -> str | None:
+    """The operator's compiled `frida-java-bridge` bundle, if they named one.
+
+    Unreadable is treated as absent rather than fatal: the agent already
+    reports a missing bridge as `DYNAMIC_JAVA_BRIDGE_UNAVAILABLE`, and
+    failing the whole run over it would lose the native observations that do
+    not need it.
+    """
+    if host.frida_java_bridge is None:
+        return None
+    try:
+        return Path(host.frida_java_bridge).read_text(encoding="utf-8")
+    except OSError:
+        return None
 
 
 @dataclass(frozen=True)
@@ -196,12 +307,24 @@ def observe(
         return DynamicObservation(events=(), coverage=_refusals_of(plan), plan=plan)
 
     resolved_registry = registry if registry is not None else CollectorRegistry.default()
-    resolved_sandbox = (
-        sandbox if sandbox is not None else PosixProcessOrchestrator(_policy_for(request))
-    )
-
     events: list[DynamicEvent] = []
     coverage: list[CoverageRecord] = list(plan.refusals)
+
+    resolved_sandbox: SandboxRunner
+    if sandbox is not None:
+        resolved_sandbox = sandbox
+    elif request.device is not None:
+        device_sandbox, device_refusals = _device_sandbox_for(resolved_host, request)
+        coverage.extend(device_refusals)
+        if device_sandbox is None:
+            # A device that could not be opened is a run that never
+            # happened, and says so — never an empty result that reads as
+            # "observed nothing".
+            return DynamicObservation(events=(), coverage=tuple(coverage), plan=plan)
+        resolved_sandbox = device_sandbox
+    else:
+        resolved_sandbox = _sandbox_for(resolved_host, request)
+
     lifecycle: list[LifecycleRecord] = []
     last_run: DynamicCoverage | None = None
     last_audit: AuditRecord | None = None
@@ -223,6 +346,7 @@ def observe(
             continue
 
         result = _run_one(spec, collectors, resolved_sandbox, plan, request, sha256, coverage)
+        coverage.extend(_java_bridge_flags(collectors))
         if result is None:
             continue
         events.extend(result.events)
@@ -240,6 +364,30 @@ def observe(
         lifecycle=tuple(lifecycle),
         audit=last_audit,
     )
+
+
+def _java_bridge_flags(collectors: tuple[Collector, ...]) -> tuple[CoverageRecord, ...]:
+    """Turn "the agent found no reachable Java VM" into a coverage record.
+
+    Read by attribute rather than through `ports.Collector`, deliberately:
+    this is a fact only a collector with a Java bridge can have, and widening
+    the protocol so every implementation must answer a question only one of
+    them can would be worse than the `getattr` — the CLR profiler and the
+    eBPF collector have no honest answer to give.
+    """
+    records: list[CoverageRecord] = []
+    for collector in collectors:
+        if getattr(collector, "java_unavailable", False):
+            records.append(
+                CoverageRecord(
+                    flag=CoverageFlag.DYNAMIC_JAVA_BRIDGE_UNAVAILABLE,
+                    detail=(
+                        f"collector {collector.family.value} found no reachable Java VM; "
+                        "managed-runtime crypto was not observed"
+                    ),
+                )
+            )
+    return tuple(records)
 
 
 def _workload_failure_flags(run: DynamicCoverage) -> tuple[CoverageRecord, ...]:

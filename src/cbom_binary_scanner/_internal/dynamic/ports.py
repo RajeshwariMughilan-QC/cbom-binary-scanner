@@ -46,6 +46,12 @@ class AttachTarget:
     process_id: int
     runtime: RuntimeKind
     module_hint: str | None = None  # e.g. a libssl path, for eBPF's --libssl
+    # Which device the pid belongs to. `None` means the host the scanner is
+    # running on, which is every case except a `FridaDeviceRunner` pointed at
+    # a phone or an emulator — there, a pid is only meaningful together with
+    # the device that issued it, and a collector that attached to the local
+    # process of the same number would observe something entirely unrelated.
+    device_id: str | None = None
 
 
 class Collector(Protocol):
@@ -102,6 +108,28 @@ class SandboxRunner(Protocol):
         exists because a collector-driven run has to interleave
         `Collector.poll_events` with waiting — it cannot simply
         `communicate()` and block until exit.
+        """
+        ...
+
+    def resume(self, target: AttachTarget) -> None:
+        """Release a target that `launch` deliberately left held at its entry
+        point, after collectors have attached.
+
+        **A no-op for a runner whose `launch` returns a running process**, and
+        both process orchestrators implement it that way. It exists for the
+        opposite kind: `FridaDeviceRunner.launch` spawns the target *gated* —
+        created, but not yet executing a single instruction — so that hooks
+        are installed before any crypto can happen.
+
+        That ordering is not a refinement. Measured on Windows during phase
+        F2: .NET caches CNG algorithm providers, so a provider opened in the
+        milliseconds before a collector attached left every later operation
+        permanently unnameable. Attach-then-resume is the only way a
+        short-lived or eagerly-initialising target is observed completely.
+
+        Must be idempotent and must never raise on a target that already
+        exited — `WorkloadRunner` calls it on every path where attach was
+        reached, including one where every collector failed to attach.
         """
         ...
 
