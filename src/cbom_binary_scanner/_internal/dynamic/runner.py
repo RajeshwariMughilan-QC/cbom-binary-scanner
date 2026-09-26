@@ -204,6 +204,16 @@ class DefaultWorkloadRunner:
         truncated = False
         try:
             self._attach_all(collectors, target, spec, state)
+            # Between attach and poll, never before attach: a spawn-gating
+            # sandbox holds the target at its entry point precisely so the
+            # hooks are in place first. Called even when every collector
+            # failed to attach — a gated target left unresumed would hang
+            # until the wall-clock budget killed it, turning an attach
+            # failure into a timeout and hiding the real cause.
+            self._sandbox.resume(target)
+            state.records.append(
+                LifecycleRecord(LifecycleEvent.PROCESS_RESUMED, detail=str(target.process_id))
+            )
             return_code, truncated = self._poll_until_done(target, spec, state, started_at)
             # One last drain after the target is gone: a collector that
             # buffers (eCapture's line-oriented stdout does) can still be

@@ -51,6 +51,10 @@ class LifecycleEvent(Enum):
 
     DYNAMIC_STARTED = "DYNAMIC_STARTED"
     PROCESS_LAUNCHED = "PROCESS_LAUNCHED"
+    # Distinct from PROCESS_LAUNCHED because with a spawn-gating sandbox the
+    # two are separated by the entire attach phase, and the gap between them
+    # is exactly the window in which a target cannot run unobserved.
+    PROCESS_RESUMED = "PROCESS_RESUMED"
     COLLECTOR_ATTACHED = "COLLECTOR_ATTACHED"
     HOOK_LOADED = "HOOK_LOADED"
     PROCESS_EXITED = "PROCESS_EXITED"
@@ -213,6 +217,15 @@ class PosixProcessOrchestrator:
             return None
         self._drain_without_blocking(process)
         return process.poll()
+
+    def resume(self, target: AttachTarget) -> None:
+        """`ports.SandboxRunner.resume` — deliberately a no-op.
+
+        This orchestrator's `launch` returns a process that is already
+        running, so there is nothing held back to release. Implemented
+        explicitly rather than omitted so the protocol is satisfied by
+        intent rather than by a caller remembering to check.
+        """
 
     def release(self, target: AttachTarget) -> None:
         """`ports.SandboxRunner.release` — drop the handle and reap the

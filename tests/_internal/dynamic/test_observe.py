@@ -46,9 +46,18 @@ _CAPABLE_HOST = HostCapabilities(
     privileged=True,
     ecapture_binary="/opt/ecapture/ecapture",
     platform="linux",
+    # A host capable of *both* collectors, which is what "capable" has meant
+    # here since the Frida collector landed. `ptrace_scope=1` is the stock
+    # Ubuntu default and is deliberately not 0: it is the value that permits
+    # attaching to a descendant, which is the only case the sandbox produces.
+    frida_available=True,
+    ptrace_scope=1,
 )
-_WINDOWS_HOST = HostCapabilities(
-    posix_sandbox=False, privileged=False, ecapture_binary=None, platform="win32"
+# A host with neither sandbox implementation. Synthetic since the Windows
+# orchestrator landed — a real win32 host now has `windows_sandbox=True` —
+# and named for what it models rather than for a platform.
+_SANDBOXLESS_HOST = HostCapabilities(
+    posix_sandbox=False, privileged=False, ecapture_binary=None, platform="haiku"
 )
 
 
@@ -90,6 +99,10 @@ class _FakeSandbox:
 
     def kill_tree(self, target: AttachTarget) -> None:
         self.killed.append(target.process_id)
+
+    def resume(self, target: AttachTarget) -> None:
+        """A no-op here, as it is for both real process orchestrators:
+        this fake's `launch` returns a target that is already running."""
 
     def release(self, target: AttachTarget) -> None:
         self.released.append(target.process_id)
@@ -190,13 +203,13 @@ def test_a_successful_workload_is_not_flagged_as_failed(tmp_path: Path) -> None:
 
 
 def test_a_refused_plan_never_runs_and_always_explains_itself(tmp_path: Path) -> None:
-    observation = _observe(tmp_path, host=_WINDOWS_HOST)
+    observation = _observe(tmp_path, host=_SANDBOXLESS_HOST)
 
     assert observation.attempted is False
     assert observation.run is None
     assert observation.events == ()
     assert observation.coverage != ()
-    assert any("POSIX sandbox host" in c.detail for c in observation.coverage if c.detail)
+    assert any("sandbox host implementation" in c.detail for c in observation.coverage if c.detail)
 
 
 def test_an_unregistered_collector_family_is_refused_by_name(tmp_path: Path) -> None:
@@ -296,7 +309,12 @@ def test_planner_refusals_survive_alongside_run_coverage(tmp_path: Path) -> None
         artifact_sha256=_SHA,
         evidence=(),
         host=HostCapabilities(
-            posix_sandbox=True, privileged=False, ecapture_binary=None, platform="linux"
+            posix_sandbox=True,
+            privileged=False,
+            ecapture_binary=None,
+            platform="linux",
+            frida_available=True,
+            ptrace_scope=1,
         ),
         registry=CollectorRegistry({CollectorFamily.FRIDA: lambda _host: _FakeCollector()}),
         sandbox=_FakeSandbox(),
@@ -350,7 +368,7 @@ def test_observation_round_trips_to_a_dict(tmp_path: Path) -> None:
 
 
 def test_a_refused_observation_renders_without_a_run(tmp_path: Path) -> None:
-    rendered = _observe(tmp_path, host=_WINDOWS_HOST).to_dict()
+    rendered = _observe(tmp_path, host=_SANDBOXLESS_HOST).to_dict()
 
     assert rendered["attempted"] is False
     assert rendered["run"] is None

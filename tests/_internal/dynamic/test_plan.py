@@ -41,6 +41,12 @@ _CAPABLE_HOST = HostCapabilities(
     privileged=True,
     ecapture_binary="/opt/ecapture/ecapture",
     platform="linux",
+    # A host capable of *both* collectors, which is what "capable" has meant
+    # here since the Frida collector landed. `ptrace_scope=1` is the stock
+    # Ubuntu default and is deliberately not 0: it is the value that permits
+    # attaching to a descendant, which is the only case the sandbox produces.
+    frida_available=True,
+    ptrace_scope=1,
 )
 
 
@@ -129,20 +135,59 @@ def test_workload_id_changes_with_the_command(tmp_path: Path) -> None:
     assert _id(ARTIFACT_PLACEHOLDER) != _id(ARTIFACT_PLACEHOLDER, "--tls1.3")
 
 
-def test_a_non_posix_host_refuses_before_anything_is_resolved(tmp_path: Path) -> None:
+def test_a_host_with_no_sandbox_refuses_before_anything_is_resolved(tmp_path: Path) -> None:
+    """Neither sandbox implementation available. Synthetic since the Windows
+    orchestrator landed — every platform the scanner runs on now has one —
+    but the check is what stands between a future platform and a run that
+    cannot possibly work."""
     plan = build_plan(
         _request(),
         artifact_path=_elf(tmp_path / "client"),
         sandbox_root=tmp_path,
         artifact_sha256=_SHA,
         host=HostCapabilities(
-            posix_sandbox=False, privileged=False, ecapture_binary=None, platform="win32"
+            posix_sandbox=False, privileged=False, ecapture_binary=None, platform="haiku"
         ),
     )
 
     assert plan.runnable is False
     assert CoverageFlag.DYNAMIC_NOT_ATTEMPTED in _flags(plan)
-    assert any("win32" in r.detail for r in plan.refusals if r.detail)
+    assert any("haiku" in r.detail for r in plan.refusals if r.detail)
+
+
+def test_a_windows_host_can_run_frida_but_not_ebpf(tmp_path: Path) -> None:
+    """The F2 change, stated as the two halves it actually has: Windows now
+    has a sandbox, so a Frida request is runnable — and eBPF is refused for
+    *being eBPF on Windows*, not for the host lacking a sandbox."""
+    windows = HostCapabilities(
+        posix_sandbox=False,
+        privileged=False,
+        ecapture_binary=None,
+        platform="win32",
+        frida_available=True,
+        windows_sandbox=True,
+    )
+
+    frida_plan = build_plan(
+        _request(collectors=(CollectorFamily.FRIDA,)),
+        artifact_path=_elf(tmp_path / "client"),
+        sandbox_root=tmp_path,
+        artifact_sha256=_SHA,
+        host=windows,
+    )
+    assert frida_plan.runnable is True
+
+    ebpf_plan = build_plan(
+        _request(collectors=(CollectorFamily.EBPF,)),
+        artifact_path=_elf(tmp_path / "client"),
+        sandbox_root=tmp_path,
+        artifact_sha256=_SHA,
+        host=windows,
+    )
+    assert ebpf_plan.runnable is False
+    details = " | ".join(r.detail or "" for r in ebpf_plan.refusals)
+    assert "eBPF collection requires a Linux host" in details
+    assert "sandbox host implementation" not in details
 
 
 def test_ebpf_without_privilege_is_blocked_by_host_privilege(tmp_path: Path) -> None:
@@ -392,8 +437,16 @@ def test_a_shared_openssl_in_the_tree_becomes_the_module_hint(tmp_path: Path) ->
 
 def test_static_linking_is_flagged_only_when_ebpf_is_unavailable(tmp_path: Path) -> None:
     target = _elf(tmp_path / "client")
+    # Unprivileged, no eCapture, but Frida present — precisely the host the
+    # Frida collector exists to serve, and the one where the static-linking
+    # note is worth making.
     unprivileged = HostCapabilities(
-        posix_sandbox=True, privileged=False, ecapture_binary=None, platform="linux"
+        posix_sandbox=True,
+        privileged=False,
+        ecapture_binary=None,
+        platform="linux",
+        frida_available=True,
+        ptrace_scope=1,
     )
 
     flagged = build_plan(
@@ -443,12 +496,12 @@ def test_every_refusal_is_reported_not_just_the_first(tmp_path: Path) -> None:
         sandbox_root=tmp_path,
         artifact_sha256=_SHA,
         host=HostCapabilities(
-            posix_sandbox=False, privileged=False, ecapture_binary=None, platform="win32"
+            posix_sandbox=False, privileged=False, ecapture_binary=None, platform="haiku"
         ),
     )
 
     details = " | ".join(r.detail or "" for r in plan.refusals)
-    assert "POSIX sandbox host" in details
+    assert "sandbox host implementation" in details
     assert "could not be resolved" in details
     assert "unrecognized peer" in details
 
