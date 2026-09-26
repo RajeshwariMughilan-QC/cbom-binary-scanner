@@ -437,6 +437,98 @@ _PQC_UNSTANDARDIZED: dict[str, RegistryEntry] = {
     )
 }
 
+# --- Algorithms the X3 harness added detection for, 2026-09-26 -------------
+#
+# A profile that detects an algorithm the registry does not know emits into
+# the CBOM with a null `primitive` and a null `algorithmFamily`: the finding
+# is there, and a consumer cannot classify it. Adding fifteen profiles without
+# these entries would have shipped exactly that, and the gap was invisible
+# until the new refs were checked against `lookup`.
+#
+# `primitive` values are from the CycloneDX 1.7 `algorithmProperties.primitive`
+# enum; `algorithm_family` values from the schema's own `algorithmFamiliesEnum`
+# (93 entries, vendored in `cyclonedx_registry_data.py`) -- both checked
+# against the schema rather than typed from memory. `sha3-224`/`sha3-384` and
+# `shake-*` were already missing before this batch; fixed here too.
+_X3_ADDITIONS: dict[str, RegistryEntry] = {
+    name: RegistryEntry(
+        primitive=primitive,
+        algorithm_family=family,
+        classical_security_level=bits,
+        nist_quantum_security_level=quantum,
+        migration_replacement=replacement,
+        harvest_now_decrypt_later=harvest,
+        source=source,
+    )
+    for name, primitive, family, bits, quantum, replacement, harvest, source in (
+        # Key derivation. Grover halves the margin on the underlying PRF; none
+        # of these is a Shor target, and none carries a meaningful "classical
+        # security level" of its own because that is the PRF's property.
+        ("HKDF", "kdf", "HKDF", None, None, None, False, "RFC 5869"),
+        ("PBKDF2", "kdf", "PBKDF2", None, None, None, False, "RFC 8018"),
+        ("SCRYPT", "kdf", "scrypt", None, None, None, False, "RFC 7914"),
+        ("ARGON2", "kdf", "Argon2", None, None, None, False, "RFC 9106"),
+        # Hashes. Digest size is the classical level for collision resistance
+        # halved, which the architecture doc records elsewhere; left None
+        # rather than restated inconsistently here.
+        (
+            "MD4",
+            "hash",
+            "MD4",
+            None,
+            0,
+            "SHA-256",
+            False,
+            "RFC 1320; collision-broken since 1995 -- practical, not theoretical",
+        ),
+        (
+            "WHIRLPOOL",
+            "hash",
+            "Whirlpool",
+            None,
+            None,
+            None,
+            False,
+            "ISO/IEC 10118-3",
+        ),
+        ("RIPEMD160", "hash", "RIPEMD", None, None, None, False, "ISO/IEC 10118-3"),
+        ("SHA3224", "hash", "SHA-3", None, None, None, False, "FIPS 202"),
+        ("SHA3256", "hash", "SHA-3", None, None, None, False, "FIPS 202"),
+        ("SHA3384", "hash", "SHA-3", None, None, None, False, "FIPS 202"),
+        ("SHA3512", "hash", "SHA-3", None, None, None, False, "FIPS 202"),
+        # SHAKE is an extensible-output function, which CycloneDX models as
+        # its own primitive rather than as a hash.
+        ("SHAKE128", "xof", "SHA-3", None, None, None, False, "FIPS 202"),
+        ("SHAKE256", "xof", "SHA-3", None, None, None, False, "FIPS 202"),
+        # Block ciphers. 64-bit block sizes are the classical weakness (Sweet32)
+        # rather than the key length, so they carry a replacement without being
+        # marked quantum-broken.
+        (
+            "CAST5",
+            "block-cipher",
+            "CAST5",
+            128,
+            None,
+            "AES-256",
+            True,
+            "RFC 2144; 64-bit block -- Sweet32 applies to long-lived sessions",
+        ),
+        (
+            "IDEA",
+            "block-cipher",
+            "IDEA",
+            128,
+            None,
+            "AES-256",
+            True,
+            "RFC 3058; 64-bit block -- Sweet32 applies to long-lived sessions",
+        ),
+        ("SEED", "block-cipher", "SEED", 128, None, None, True, "RFC 4269"),
+        ("ARIA", "block-cipher", "ARIA", None, None, None, True, "RFC 5794"),
+        ("SM4", "block-cipher", "SM4", 128, None, None, True, "RFC 8998"),
+    )
+}
+
 _REGISTRY: dict[str, RegistryEntry] = {
     **_ASYMMETRIC_BROKEN,
     **_CLASSICALLY_WEAK,
@@ -445,6 +537,7 @@ _REGISTRY: dict[str, RegistryEntry] = {
     **_X1_ASYMMETRIC,
     **_PQC_STANDARDIZED,
     **_PQC_UNSTANDARDIZED,
+    **_X3_ADDITIONS,
 }
 
 # Backfill OIDs from x1's already-verified DetectionProfiles, matched by name
