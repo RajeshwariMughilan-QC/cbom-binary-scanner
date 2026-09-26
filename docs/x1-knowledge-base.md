@@ -83,9 +83,13 @@ at that honest negative result, a purpose-built real fixture
 (`tests/fixtures/native/libcrypto_openssl_3_5_8_x86_64.a`, built by cloning tag
 `openssl-3.5.8` and running the exact `Configure`/`make build_libs` invocation
 `corpus/recipes.py`'s own `openssl` recipe uses, as a one-off rather than a corpus-wide
-recipe change) confirms the OID for real — see `test_oid_scanner.py`. The other 11 FIPS 205
-parameter-set variants (SHA2/SHAKE × 128/192/256 × s/f) remain a real, tracked follow-up,
-not silently closed out by adding just one.
+recipe change) confirms the OID for real — see `test_oid_scanner.py`. **The other 11 FIPS
+205 parameter-set variants (SHA2/SHAKE × 128/192/256 × s/f) were closed in Phase 4**, and
+not by authoring eleven more profiles: OpenSSL's `objects.txt` already carries every CSOR
+registration, so the compiler admits all twelve — plus the twelve pre-hash variants — as
+scannable OIDs once the NIST arc is admitted. Only `slh-dsa-sha2-128s` has a profile with
+a symbol behind it; the rest are OID-only identities, which is a weaker claim than the
+128s profile makes and is labelled as such by its `source`.
 
 **Explicitly deferred, not silently dropped**: the roadmap's "ECDSA+ECDH as operation-level
 identities" item (underspecified — the schema has no operation-level-identity concept today;
@@ -226,21 +230,179 @@ The general rule these illustrate: before deriving a constant, check whether rea
 binaries contain it. A perfectly correct constant that no compiler ever emits is a
 false negative that looks like a clean scan.
 
+## Phase 4 — the compiler, and what it turned out to be
+
+The deferred signature *compiler* is built: `scripts/compile_x1.py` -> `x1/compiled.py`,
+in `make generated` and CI. It matters more than a plumbing change, because a stock-take
+found the knowledge base was **populated and disconnected**: nothing under `src/`
+imported `identity_generated.py` (1,348 OIDs, 98 families) or `curves_generated.py`
+(194 curves). Phases 1 and 2 had vendored and mathematically verified 11,656 lines of
+data that no scanner could see, which from the outside is indistinguishable from not
+having the data at all.
+
+The compiler joins three tiers with a stated precedence — a profile always wins, then
+std-curves parameters, then `objects.txt` OIDs — and admits tier-3 entries only from a
+**cited cryptographic arc**, only when they are a **leaf** (an arc node's DER bytes are a
+prefix of every child's), and only above a **minimum length**. The over-specification
+guard that already applied to symbols now applies to OIDs too, which immediately caught
+a real bug: `modp-group-14` and `modp-group-16` both carry PKCS#3 `dhKeyAgreement`
+(`1.2.840.113549.1.3.1`), a scheme identifier rather than a group one, so a binary
+embedding it used to be reported as specifically *both* groups. It now resolves to the
+family they share.
+
+**The planned OID tiering turned out to be unnecessary.** The cost model behind it —
+1,348 patterns x 1.06 ms per 10 MiB ~ 1.4 s per file — assumed pattern-at-a-time
+searching. A DER OID is self-describing, so `native/oid_scanner.py` scans the buffer once
+for the `0x06`/length pair and looks each candidate's content up in a dict. Measured on
+10 MiB: **79 ms for 334 catalog entries, 79 ms for 34.** Catalog size no longer costs
+scan time at all, so the honest constraint on the OID catalog is attribution quality,
+not throughput.
+
+N3b was made faster in the same pass, by deduplicating patterns (422 claims collapse to
+292 distinct byte strings — the `LE64_LIMBS`/`LE32_LIMBS`/flat equivalence documented
+above, finally exploited) and by building the table once per profile set instead of once
+per scanned file: **238 ms -> 110 ms** on 10 MiB, before the curves are added.
+
+**Measured against the corpus, which is the only claim worth making:** 38 -> 126 distinct
+identities across all 81 artifacts, nothing lost anywhere. OpenSSL 38 -> 126 (DSA, the
+ECDSA-with-SHA* and RSA signature schemes, SHA-3, SM2, RIPEMD, AES key wrap, the X9.62
+characteristic-2 curves), mbedTLS 18 -> 25, BoringSSL 32 -> 35. libsodium and wolfSSL are
+unchanged, consistent with neither carrying an ASN.1 object table. 0 hits in 10 MiB of
+random data. `scripts/scorecard.py` and `docs/scorecard/baseline.json` keep this
+measured rather than asserted from here on.
+
+## Over-allocated limb scanning — measured, and deliberately not shipped
+
+Listed below for several phases as an open gap; now closed as a decision rather than
+left open. Padding every constant to one and two extra limbs at 32- and 64-bit widths
+produces 237 additional patterns, and **60 of them genuinely occur**: mbedTLS stores the
+brainpool and P-192/P-224 parameters over-allocated, BoringSSL and libsodium store
+Curve25519's order that way, OpenSSL does it for P-224's prime. The representation is
+real and correctly implemented.
+
+It nonetheless yields **zero new algorithm identities across all 81 artifacts**, because
+every over-allocated copy shares a binary with a tightly-packed one for the same curve —
+it is an extra occurrence of a finding already made. The price would be a ~60% N3b
+regression for no change in what is detected, so it stays off the default path. Of 114
+padded matches, 113 were `LE64_LIMBS` and one big-endian, so only LE64 was ever a
+candidate. Worth revisiting only for an artifact class that stores constants
+*exclusively* over-allocated; none in the corpus does.
+
 ## What's not done yet, tracked explicitly
 
-- **The CycloneDX Cryptography Registry and `std-curves` are not vendored.**
+- **`registry_ref` is still a plain string, not a resolved registry ID.** Both
+  CycloneDX's `cryptography-defs.json` and `std-curves` *are* now vendored and compiled
+  in (Phases 0-2, 4); what remains is that a ref is a name rather than an upstream
+  identifier. Original note, kept for the decision it records:
   `registry_ref` fields are plain strings (`"curve25519"`, `"secp256r1"`) rather than IDs
   resolved against the actual upstream registry — the decision to consume rather than
   rebuild that registry (handoff doc §5) still holds; this pass simply didn't reach the
   vendoring step. A future pass fetches a dated snapshot with source URL and fetch date
   recorded (per `docs/decisions/0001-phase-plan.md`'s original plan), or falls back to
   hand-authoring just the ~10 entries these profiles need, flagged as a stopgap.
-- **secp384r1's `b` coefficient**, as above.
-- **Full ML-KEM/ML-DSA zeta tables**, as above.
-- **Over-allocated limb-count scanning** in `bignum_scanner.py`, as above.
-- **A signature *compiler*** that generates YARA rules / structural signatures / a
-  library-to-algorithm mapping table from profiles automatically (architecture doc §13's
-  "one authoring action produces seven consistent artifacts") isn't built — Phase 4 wires
-  profiles directly into one consumer (`bignum_scanner.py`); generalizing to the other six
-  downstream artifact types is future work once more of those consumers (N5, M5, M8) exist
-  to receive them.
+- ~~**secp384r1's `b` coefficient**~~ — closed in Phase 4 from std-curves, along with
+  secp521r1's; both are re-verified in-test against their own curve equations.
+- ~~**Over-allocated limb-count scanning**~~ — measured and closed as a decision; see
+  the section above.
+- ~~**A signature *compiler***~~ — built in Phase 4; see above. Accounting against the
+  seven artifacts the architecture doc names, corrected after Phase E measured each
+  one rather than estimating:
+  - **Compiled today (2 of 7, plus one the list did not anticipate):** the OID ->
+    algorithm table, the N2 symbol -> `registry_ref` map with its collision-exclusion
+    set, and — not on the original list — the PRIMARY-tier curve scan profiles.
+  - **`profiles.py` itself is still hand-authored.** The compiler consumes it as tier 1
+    rather than emitting it. Open question 2 in the expansion plan (replace outright, or
+    keep hand-authored profiles alongside generated ones) is therefore still open.
+  - **N3 YARA rules** are generated from profile byte markers, but by `constants.py` at
+    import time rather than under the compiler. Functionally the pattern the doc asks
+    for; not yet in one place.
+  - **CBOM normalization keys — measured as not generatable, and that is the finding.**
+    Of the 43 entries carrying a family, CycloneDX's published variant patterns resolve
+    26 and are silent on 17, because those are aliases the registry carries on purpose
+    (`KYBER`/`CRYSTALSKYBER`, JCA's `DESEDE`/`HMACSHA256`) and a canonical-names-only
+    source has no reason to publish. Generating the table would delete exactly the alias
+    coverage that makes it work on real recovered names. It is cross-validated instead —
+    see the section below, which is where two real defects surfaced.
+  - **Library capability table — blocked, with a measured cause.** The vendored
+    `openssl-symbols` snapshot was harvested from `master`, where every one of the 5,717
+    entries carries a renumbered `4_0_0` version tag. That is the exact caveat the
+    expansion plan records ("harvest from tags, not master"), confirmed here against the
+    bytes. Until Phase 5 re-vendors per release tag, the version floors cannot be read
+    from data and the three hand-cited cutovers stand.
+  - **N5 structural signatures — blocked** on N5 existing at all; see
+    `docs/plans/native-tiers-n1-n4-n5-n6.md`.
+- **Symbol density** — 82 symbols across 39 profiles, ~2.1 each, still
+  OpenSSL/PQClean-centric. Phase 5's three-source harvest is the fix and is not
+  started.
+- ~~**Full ML-KEM/ML-DSA zeta tables**~~ — closed; see the section below.
+
+
+## ML-KEM / ML-DSA NTT zeta tables — closed, and the conventions were a surprise
+
+Deferred for several phases on the grounds that generating one correctly "requires
+matching the reference implementation's exact convention", which nobody had
+cross-validated. Settled the way this project settles constant questions: by measuring
+real binaries rather than by reading reference source — which turned out to matter,
+because **the source and the binaries disagree, and the two schemes disagree with each
+other.**
+
+| Table | Convention searched | Corpus hits |
+|---|---|--:|
+| ML-KEM | plain residues, brv7, `u16` LE | **17** |
+| ML-KEM | Montgomery, signed `int16` — what pqcrystals declares | 0 |
+| ML-DSA | Montgomery, brv8, **unsigned** `u32` LE | **17** |
+| ML-DSA | Montgomery, signed `int32` — what the reference declares | 0 |
+| ML-DSA | plain residues, either signedness | 0 |
+
+So ML-KEM stores plain residues and ML-DSA stores Montgomery ones, and in neither case
+does the signed C declaration describe how the bytes land. A single convention applied
+to both — the obvious assumption, and the one a hand-written table would almost
+certainly have encoded — would have matched nothing at all, in either scheme. Same
+lesson as DES's `DES_SPtrans` and MD5's absent T-table, arrived at the same way.
+
+**Verified behaviourally, not just rederived.** `tests/_internal/x1/test_pqc_ntt_tables.py`
+feeds each table into a complete NTT written in the test and requires it to round-trip
+*and* to satisfy `NTT(a*b) == NTT(a) x NTT(b)` against an independently written
+schoolbook negacyclic multiply. ML-KEM's transform is incomplete (it halts at degree-1
+pairs, so the pointwise step works modulo `X^2 -/+ zeta^brv7(64+i)`) and ML-DSA's is
+complete — a mis-ordered table breaks both identities, which is the point.
+
+**Family-level only.** FIPS 203 and FIPS 204 each define one ring per *scheme*: ML-KEM
+512/768/1024 all use q=3329, ML-DSA 44/65/87 all use q=8380417. The table is therefore
+byte-identical across a whole scheme and cannot name a parameter set, so it hangs off new
+`ml-kem` and `ml-dsa` family profiles rather than the sized ones — the same correction
+already applied once when the AES S-box was found claiming `aes-256-gcm`. The sized
+profiles keep their own OIDs and symbols, which genuinely can tell the parameter sets
+apart.
+
+**Detection delta:** +`ml-kem` and +`ml-dsa` across all 16 BoringSSL build configurations
+(every compiler and optimisation level, stripped included) and the purpose-built OpenSSL
+3.5.8 fixture. Scan cost: ~2 ms on a 28 MiB archive, measured — a long literal is close
+to free for YARA.
+
+
+## The registry family cross-check, and the two defects it found
+
+Phase E's intended deliverable was to *generate* the CBOM normalization keys from the
+vendored identity layer. Measurement said no (see above), so the table is checked
+against CycloneDX instead — `tests/_internal/cbom/test_registry_family_agreement.py`
+compiles the registry's published variant patterns into matchers and requires our
+hand-authored `algorithm_family` to agree wherever CycloneDX has an opinion.
+
+It found two real defects on its first run, both invisible without a second source:
+
+1. **`RSAOAEP` and `RSAPSS` both claimed family `"RSA"`.** CycloneDX has dedicated
+   `RSAES-OAEP` and `RSASSA-PSS` values; the padding scheme is precisely what a CBOM
+   reader needs, and it was being discarded.
+2. **`"RSA"` is not a member of the families enum at all.** CycloneDX splits RSA by
+   scheme — `RSAES-OAEP`, `RSAES-PKCS1`, `RSASSA-PKCS1`, `RSASSA-PSS` — and publishes no
+   bare entry. `cyclonedx_17.py` writes `algorithmFamily` only for a valid member, so
+   all three RSA entries were setting a field that was then **silently dropped on the
+   way out**: correct-looking in the registry, absent from every emitted CBOM. Nothing
+   validated it, because a non-member is not an error anywhere — it is just a key that
+   never gets written.
+
+Fixed: the two schemes now carry their real family values, and bare `RSA` carries
+`None`. A name that says neither direction nor padding identifies none of the four
+schemes, so `None` is the honest answer — the same rule this registry already applies to
+a bare `AES` key size.
