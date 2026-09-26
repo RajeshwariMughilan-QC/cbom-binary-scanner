@@ -124,6 +124,9 @@ _ALGORITHM_TOKENS = (
 
 _NOISE = re.compile(r"^(_|\.|\$)")
 
+# One split rule, shared, so tokenizing and ordering cannot drift apart.
+_SPLIT = r"[^A-Za-z0-9]+|(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=[0-9])"
+
 # Block-cipher modes. Used to disambiguate algorithm names that are also
 # ordinary English words: the SEED cipher spells itself `EVP_seed_cbc`, so a
 # mode next to it is what distinguishes it from a random seed.
@@ -201,7 +204,7 @@ def _tokenize(symbol: str) -> set[str]:
     boundaries and camelCase humps drops every one of them while keeping
     `EVP_des_ede3_cbc` and `mbedtls_des_setkey_enc`.
     """
-    parts = re.split(r"[^A-Za-z0-9]+|(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=[0-9])", symbol)
+    parts = re.split(_SPLIT, symbol)
     tokens = {part.lower() for part in parts if part}
     # Multi-part algorithm names (`ml_kem`, `slh_dsa`) survive the split as
     # adjacent tokens, so rejoin neighbours to recover them.
@@ -210,6 +213,21 @@ def _tokenize(symbol: str) -> set[str]:
     tokens.update(f"{a}_{b}" for a, b in pairs)
     tokens.update(f"{a}{b}" for a, b in pairs)
     return tokens
+
+
+def _ordered_parts(symbol: str) -> list[str]:
+    return [part.lower() for part in re.split(_SPLIT, symbol) if part]
+
+
+def _has_adjacent_mode(parts: list[str], token: str) -> bool:
+    """A cipher-mode token immediately beside ``token`` in the symbol name."""
+    for index, part in enumerate(parts):
+        if part != token:
+            continue
+        neighbours = parts[max(0, index - 1) : index] + parts[index + 1 : index + 2]
+        if any(n in _CIPHER_MODES for n in neighbours):
+            return True
+    return False
 
 
 def matched_algorithms(symbol: str) -> tuple[str, ...]:
@@ -235,8 +253,13 @@ def matched_algorithms(symbol: str) -> tuple[str, ...]:
     if not matched:
         return ()
 
-    has_mode = bool(tokens & _CIPHER_MODES)
-    matched = [t for t in matched if t not in _NEEDS_MODE or has_mode]
+    # Adjacency, not mere presence. `EVP_seed_cbc` names the SEED cipher in a
+    # mode; `mbedtls_ctr_drbg_seed` is a CTR-DRBG being seeded, and a rule that
+    # only asked "is any mode token somewhere in this symbol" accepted it --
+    # found by the X3 harness, which had it as ground truth for a SEED cipher
+    # mbedTLS does not implement.
+    parts = _ordered_parts(symbol)
+    matched = [t for t in matched if t not in _NEEDS_MODE or _has_adjacent_mode(parts, t)]
     # `dsa` loses to `ml_dsa`; `sha256` does not lose to `sha3`, since neither
     # contains the other.
     matched = [t for t in matched if not any(t != other and t in other for other in matched)]
