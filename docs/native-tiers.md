@@ -114,6 +114,122 @@ this is stated plainly, not glossed over.
 entirely — a control-flow guarantee tested directly, independent of whether the detection
 signatures themselves would catch a real sample.
 
+## Go `pclntab` symbol recovery (N2-adjacent)
+
+`native/go_pclntab.py`. Go statically links everything and is routinely shipped with
+`-ldflags="-s -w"`, so the import/export scanning the rest of N2 does finds nothing: a Go
+binary has no dynamic crypto library to name and no symbol table to read. It does,
+however, always embed `pclntab` — the PC→function-name table the runtime needs for stack
+traces — and **that survives stripping**.
+
+Measured on a real shipped `docker.exe` (43.6 MB): 40,020 function names recovered,
+**21 crypto packages**, of which 14 named an algorithm the rest of the scanner reported
+nothing for — ECDSA, ECDH, Ed25519, `crypto/elliptic`, and shipped DES, RC4 and MD5 among
+them. Whole-artifact asset count went from 22 to 37, and `ml-kem` and `aes` escalated from
+`medium` to `very_high` because the Go evidence corroborated the existing N3 constant hits.
+Full research and measurements: `docs/research/0002-go-pclntab-symbol-recovery.md`.
+
+Three design points worth knowing before touching this:
+
+- **One evidence record per package, not per function.** `crypto/tls` contributes 548
+  names in `docker.exe`; 548 records would swamp the evidence list to say a single thing.
+  The count rides along in `detection_method` and `Location.function` carries a real
+  recovered symbol.
+- **Reachability is `REACHABLE` at `LOW` confidence, and `invoked` stays `UNKNOWN`.** Go's
+  linker drops unreferenced functions, so a surviving name means *something referenced it*
+  — genuinely stronger than a constant sitting in an unreferenced vendored table. But
+  `reflect` and `//go:linkname` retain otherwise-dead code, so the honest claim is
+  "linked, not proven invoked". Only M6 observes invocation.
+- **The header is validated, not trusted.** The magic is four bytes and the modern header
+  carries a reserved slot where `textStart` used to live. Reading the header without
+  accounting for that slot yields a `funcnameOffset` that is really a virtual address —
+  and on a large enough binary it still lands inside the name table and produces
+  convincing output. That misparse *passes* on `kubectl.exe` and fails on `docker.exe`,
+  which is why `_plausible_name_table` exists and why
+  `test_rejects_header_read_without_the_reserved_slot` is in the suite.
+
+### Address recovery, and the version matrix
+
+`build_function_index` reads `functab` to recover every function's address and name, so a
+hit can carry `Location.address` as well as `Location.function`, and so *other* producers
+holding a code address can resolve it to a symbol via `function_at()` — `Location.function`
+is `None` on all 20,256 evidence records today, and on a stripped Go binary nothing else in
+the scanner can name an address. `functab`'s shape changed at go1.18 (pointer-sized
+absolute entries became `uint32` offsets from `textStart`, and `_func.nameOff` moved with
+them), which is an off-by-one-word error that still produces a plausible-looking index — so
+both branches are verified against real binaries.
+
+**Careful with `textStart`.** Go's runtime source says it is "no longer stored as it
+requires a relocation". Measured, that is not yet true of anything shipped: every 1.18,
+1.19, 1.21 and 1.23 build carries a real base in that slot, and 1.16/1.17 store absolute
+addresses directly. The implementation uses it where populated, treats zero as absent, and
+degrades to text-relative addresses rather than inventing a base —
+`GoFunctionIndex.addresses_are_absolute` says which, because comparing a relative offset
+against a virtual address from elsewhere yields a confidently *wrong* symbol rather than
+none. A hit whose address would be relative reports no address at all.
+
+`corpus/scripts/fetch_go_fixtures.py` supplies the ground truth: the Go distribution's own
+`go` and `gofmt` binaries from seven releases (1.15 through 1.23), each compiled by the
+release that ships it and checksum-verified against `go.dev/dl` — real multi-version
+fixtures with no Go toolchain, no Docker and no build step. Two per format branch, never
+one, because the `textStart` misparse passed on a single binary. `go` links most of the
+standard crypto library and is the positive fixture; `gofmt` links none and is the negative
+control. Output is gitignored under `corpus/build/go/`, so
+`tests/_internal/native/test_go_pclntab_corpus.py` skips on a clean checkout.
+
+Go ≤ 1.15 uses the go1.2 header, a different shape this parser does not read. That is a
+*reported* gap, not a silent one: `find_pclntab` refuses while `is_go_binary` still returns
+`True`, so the pipeline emits `GO_BUILDINFO_STRIPPED`. Same for `garble`-obfuscated
+binaries, which scramble `pclntab`. A Go artifact reading as "no crypto here" would be a
+false negative dressed as a clean scan, and there is a corpus test for exactly that.
+
+Still out of scope, tracked rather than silently missing: `moduledata` and type recovery,
+and the go1.2 header format.
+
+## Go `buildinfo` — exact versions, and the crypto policy a build shipped with
+
+`native/go_buildinfo.py`. The same blob neighbourhood as `pclntab`, a different kind of
+evidence. Every Go binary embeds the output of `go version -m`.
+
+**Exact dependency versions.** `kubectl.exe`: 83 modules with their versions, stated by the
+artifact. M5's fingerprinting has to *infer* a version from banner strings — which is why
+`LIBRARY_PRESENCE_VERSION_UNKNOWN` exists — so where both fire they corroborate, and where
+M5 could only say "present" this names the version. Emitted as `LibraryFingerprint` with
+`ecosystem="go"`, `source="go_buildinfo"`.
+
+**The crypto defaults the build disabled.** `DefaultGODEBUG` records the compatibility
+settings compiled in. `docker.exe` (go1.24.7) ships with **ten** non-default crypto
+settings, among them post-quantum key exchange **off** (`tlsmlkem=0`), 3DES and RSA key
+exchange restored, TLS 1.0 accepted as a server, and sub-1024-bit RSA keys allowed. These
+are facts read off the artifact, so they carry `MaterialTier.M4_MATERIAL` at `VERY_HIGH` —
+the same treatment M4 gives a parsed certificate field, for the same reason.
+
+Three things to know before touching this:
+
+- **Polarity is per-setting, never per-digit.** `tls3des=1` weakens; `x509rsacrt=0` also
+  weakens. Half the table's secure default is `1` and half is `0`, so reading the digit
+  inverts the meaning of half of it — and would look correct on any test using only the
+  other half. Every entry cites the Go release that changed its default.
+- **Direction decides the shape.** A setting that *enables a weak algorithm* is an
+  algorithm-presence claim and mints an asset. One that *disables a strong algorithm*
+  (`tlsmlkem=0`) is an absence claim: emitting `SpecificAlgorithm("ml-kem")` for it would
+  report the opposite of what the binary does. The schema has no absence hypothesis, and
+  `correlator/collapse.py` groups every `ProtocolConfig` under its `protocol_type`, so
+  those records do not survive as distinct assets — the coverage detail therefore lists
+  every non-default setting. See dossier 0003 for why that gap is left open rather than
+  worked around from a producer.
+- **Pre-1.18 uses a pointer encoding** — the header holds virtual addresses of the version
+  and module strings, and following them needs ELF/PE section parsing. Out of scope, and
+  reported as `GO_BUILDINFO_STRIPPED` rather than as a build with nothing in it. Zero
+  dependencies from a *vendored* build is a different claim again, and the two are kept
+  apart by `dependencies_recorded`.
+
+Unrecognised `GODEBUG` keys are ignored, not guessed at: the namespace is large and mostly
+unrelated (`asynctimerchan`, `httpmuxgo121`, `winsymlink`). Build settings other than
+`DefaultGODEBUG` are deliberately not emitted — `-ldflags` and `CGO_ENABLED` are
+interesting but are not algorithm claims, and harvesting them turns a crypto scanner into
+a build-metadata dumper.
+
 ## What's out of scope for Phase 3, and why
 
 - ~~Mach-O (N2 for macOS binaries)~~ — closed in gap-closure Phase 2. This environment still
@@ -125,11 +241,16 @@ signatures themselves would catch a real sample.
   honest limitation (no real system-framework `LC_LOAD_DYLIB` entry, since nothing links
   against `libSystem` without the SDK). Parsing itself is `native/macho.py`, built on `LIEF`
   (Apache-2.0, in-process, ships real type stubs) rather than a hand-rolled Mach-O parser.
-- **N4 (heuristics), N5 (structural matching), N6 (behavioural emulation).** Explicitly
-  gated on the Phase 8 spikes (`cwe_checker`, Ghidra throughput) per the phase plan —
-  building production code around `cwe_checker` before validating it can actually be driven
-  to produce crypto I/O features would repeat exactly the risk
-  `docs/decisions/0001-phase-plan.md` calls out.
+- **N4 (heuristics), N5 (structural matching), N6 (behavioural emulation).** Still unbuilt,
+  and the reasoning has moved on: `docs/research/0001-native-tier-crypto-identification.md`
+  found that the range-tracking technique N6 was planned around is **BinCrypto**, not
+  `cwe_checker` (that attribution was simply wrong), and that BinCrypto's code is
+  CC-BY-NC-SA-4.0 — non-commercial, so unusable here. It also found that structural
+  matching's entire published capability is on *symmetric* primitives, which are not what
+  drives PQC migration. See `docs/plans/native-tiers-n1-n4-n5-n6.md` for the amended plan.
+  The original concern stands and generalises: building production code around an external
+  framework before validating it can be driven to produce crypto features would repeat
+  exactly the risk `docs/decisions/0001-phase-plan.md` calls out.
 - **The remaining ~46 algorithms** a mature N3 constant-scanning corpus would eventually
   cover (RC4, Blowfish, Twofish, ChaCha20's constants, SM4, ARIA, ...). Tracked as the
   "coverage backlog" the handoff doc describes (§7.5): each addition is a new YARA rule

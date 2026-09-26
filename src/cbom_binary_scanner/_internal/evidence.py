@@ -191,6 +191,23 @@ class CoverageFlag(Enum):
     # was truncated on budget: `DYNAMIC_TIMEOUT_TRUNCATED` already states
     # that cause, and a second flag would double-count one outcome.
     DYNAMIC_WORKLOAD_FAILED = "dynamicWorkloadFailed"
+    # The run was spawn-gated (so the agent was in place before the target's
+    # first instruction) but the CPU/memory/process limits the OS
+    # orchestrators impose were unavailable: frida spawned the process, and
+    # `setrlimit` cannot be attached to one that already exists. A trade the
+    # caller made by asking for a device run on a non-Windows host — on
+    # Windows a job object is applied while the target is still gated, so
+    # nothing is given up and this is not emitted. Recorded because "ran
+    # under limits" and "ran without them" must never look the same.
+    DYNAMIC_SANDBOX_LIMITS_UNAVAILABLE = "dynamicSandboxLimitsUnavailable"
+    # JCA hooks were requested for a JVM or Android target, but the agent
+    # found no Java VM it could reach — `Java.available` false, or the
+    # bridge could not enter the runtime. The managed half of the
+    # observation did not happen, so a target reporting this observed only
+    # whatever its *native* libraries did. Distinct from silence: an app
+    # that ran no managed crypto and an app whose runtime was never entered
+    # are different findings.
+    DYNAMIC_JAVA_BRIDGE_UNAVAILABLE = "dynamicJavaBridgeUnavailable"
 
 
 @dataclass(frozen=True)
@@ -344,6 +361,21 @@ class Location:
     offset: int | None = None
     function: str | None = None
     address: int | None = None
+    referenced_by: tuple[str, ...] = ()
+    """Functions that reference this datum, from relocations (Phase L3).
+
+    A constant table is not *in* a function, so `function` names the table and
+    this names its users: `DES_SPtrans` referenced by `DES_encrypt1`. That
+    pairing is the migration answer for the whole constant-scanning tier, which
+    is the great majority of findings. Empty when nothing references it, which
+    for a static archive is itself informative — a table no code points at is a
+    candidate for dead data."""
+
+    section: str | None = None
+    """Container section the offset falls in (`.text`, `.rodata`). Phase L1.
+    Distinguishes a constant sitting in read-only data from one in a writable
+    section, which is a different security statement, and is the frame an
+    archive member's own symbols and relocations are expressed in."""
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -352,6 +384,8 @@ class Location:
             "offset": self.offset,
             "function": self.function,
             "address": self.address,
+            "section": self.section,
+            "referenced_by": list(self.referenced_by),
         }
 
 
@@ -499,12 +533,34 @@ class ProtocolConfig:
     version: str | None = None  # e.g. "1.0", "1.2", "1.3"
     cipher_suites: tuple[str, ...] = ()
 
+    disabled_features: tuple[str, ...] = ()
+    """Algorithms or protocol features this configuration **turns off**.
+
+    Every other `Hypothesis` variant asserts that something is *present*. Some
+    of the most decision-relevant facts about an artifact are the opposite:
+    a Go binary built with `tlsmlkem=0` states that post-quantum key exchange
+    is disabled, which is precisely the question a migration programme is
+    asking. Naming it as a present `SpecificAlgorithm("ml-kem")` would report
+    the exact inverse of the truth, and dropping it loses the finding — so
+    absence gets its own field rather than being forced into a presence shape.
+
+    CycloneDX has no native representation for this, checked against the
+    vendored 1.7 schema rather than assumed: `protocolProperties` is
+    `additionalProperties: false` and offers only `type`, `version`,
+    `cipherSuites`, `ikev2TransformTypes`, `cryptoRefArray` and
+    `relatedCryptographicAssets` — all of which describe what a protocol
+    *has*. So enabled suites map to `cipherSuites` and these map to a
+    `cbom:`-prefixed `component.properties` entry, the documented extension
+    point ADR 0006 already established for facts the spec has no field for.
+    """
+
     def to_dict(self) -> dict[str, object]:
         return {
             "kind": "protocol",
             "protocol_type": self.protocol_type,
             "version": self.version,
             "cipher_suites": list(self.cipher_suites),
+            "disabled_features": list(self.disabled_features),
         }
 
 
@@ -530,7 +586,20 @@ def hypothesis_name(hypothesis: Hypothesis) -> str:
     if isinstance(hypothesis, RelatedCryptoMaterial):
         return hypothesis.material_type
     if isinstance(hypothesis, ProtocolConfig):
-        return hypothesis.protocol_type
+        # Not just `protocol_type`. That collapsed every TLS finding in a scan
+        # into one asset, because `correlator/collapse.py` keys assets on
+        # (type, name): a build that re-enables 3DES and one that disables
+        # post-quantum key exchange both reduced to "tls", and only the first
+        # record's hypothesis survived. Distinct configurations are distinct
+        # assets, so the identity has to carry what makes them distinct.
+        parts = [hypothesis.protocol_type]
+        if hypothesis.version:
+            parts.append(hypothesis.version)
+        if hypothesis.cipher_suites:
+            parts.append("+" + ",".join(sorted(hypothesis.cipher_suites)))
+        if hypothesis.disabled_features:
+            parts.append("-" + ",".join(sorted(hypothesis.disabled_features)))
+        return " ".join(parts)
     return hypothesis.name
 
 

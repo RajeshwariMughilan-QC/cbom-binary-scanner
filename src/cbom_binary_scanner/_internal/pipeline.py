@@ -44,6 +44,8 @@ from cbom_binary_scanner._internal.evidence import (
     MaterialTier,
     ProtocolConfig,
     ProvidedBy,
+    Reachability,
+    ReachabilityStatus,
     RelatedCryptoMaterial,
     SpecificAlgorithm,
     SpecificAlgorithmTier,
@@ -75,13 +77,29 @@ from cbom_binary_scanner._internal.managed.reflection import analyze_reflection
 from cbom_binary_scanner._internal.managed.resolver import analyze_managed_classes
 from cbom_binary_scanner._internal.native.bignum_scanner import scan_bignum_constants
 from cbom_binary_scanner._internal.native.constants import scan_constants
+from cbom_binary_scanner._internal.native.go_buildinfo import (
+    GoBuildInfo,
+    GoBuildInfoEncoding,
+    GoDebugSurface,
+    read_build_info,
+)
+from cbom_binary_scanner._internal.native.go_pclntab import (
+    GoCryptoKind,
+    is_go_binary,
+    scan_go_symbols,
+)
 from cbom_binary_scanner._internal.native.metadata import analyze_native_metadata
 from cbom_binary_scanner._internal.native.oid_scanner import scan_oids
 from cbom_binary_scanner._internal.native.packer import detect_packer
+from cbom_binary_scanner._internal.native.placement import resolve as resolve_placement
 from cbom_binary_scanner._internal.native.protector import detect_protector
+from cbom_binary_scanner._internal.native.symbols import SymbolIndex, build_symbol_index
 from cbom_binary_scanner._internal.native.unpack import unpack_upx
+from cbom_binary_scanner._internal.native.xrefs import XrefIndex, deferred_xref_index
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 from cbom_binary_scanner._internal.result import ScanResult
+from cbom_binary_scanner._internal.x1.ciphersuites import decompose
+from cbom_binary_scanner._internal.x1.compiled import CURVE_SCAN_PROFILES
 from cbom_binary_scanner._internal.x1.profiles import ALL_PROFILES
 
 _NATIVE_LIBRARY_EXTENSIONS = (".so", ".dll", ".dylib")
@@ -190,8 +208,52 @@ def _promote_composition_hits(
     return records
 
 
+def _locate(
+    data: bytes,
+    offset: int,
+    symbols: SymbolIndex | None = None,
+    xrefs: XrefIndex | None = None,
+) -> Location:
+    """A byte offset, placed (Phase L1).
+
+    Every constant-scanning tier reported a bare file offset, which on an 8 MB
+    static archive means "somewhere in here". `placement.resolve` turns that
+    into a section and, where the format defines one, a virtual address; for an
+    archive it also names the member, which is the unit a reader actually
+    navigates to. Falls back to the offset alone when the container is not one
+    we parse — an unplaced finding is still a finding.
+    """
+    placement = resolve_placement(data, offset)
+    if placement is None:
+        return Location(offset=offset)
+    # Phase L2: the symbol table names the function, where there is one. Only
+    # genuine containment counts — see `symbols.py` on why nearest-preceding is
+    # refused. A constant in an anonymous pool stays unnamed here and waits for
+    # L3's relocation cross-reference rather than borrowing its neighbour's name.
+    symbol = symbols.at(offset) if symbols is not None else None
+    # Phase L3: a constant table is not inside a function, so `function` names
+    # the table and `referenced_by` names the code that uses it — which is the
+    # question a migration reader actually has about a constant.
+    users: tuple[str, ...] = ()
+    if symbol is not None and xrefs is not None and not symbol.is_function:
+        users = xrefs.users_of(offset, symbol.name)
+    return Location(
+        offset=offset,
+        address=placement.virtual_address,
+        section=placement.section,
+        file=placement.member,
+        function=symbol.name if symbol is not None else None,
+        referenced_by=users,
+    )
+
+
 def _promote_constant_hits(
-    data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
+    data: bytes,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+    symbols: SymbolIndex | None = None,
+    xrefs: XrefIndex | None = None,
 ) -> list[EvidenceRecord]:
     records = []
     for hit in scan_constants(data):
@@ -200,7 +262,7 @@ def _promote_constant_hits(
                 evidence_id=_next_id(id_counter),
                 artifact_path=artifact_path,
                 containment_chain=containment,
-                location=Location(offset=hit.offset),
+                location=_locate(data, hit.offset, symbols, xrefs),
                 algorithm=SpecificAlgorithm(name=hit.registry_ref),
                 evidence_type=EvidenceType.STATIC,
                 producer_module="M3",
@@ -214,16 +276,21 @@ def _promote_constant_hits(
 
 
 def _promote_bignum_hits(
-    data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
+    data: bytes,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+    symbols: SymbolIndex | None = None,
+    xrefs: XrefIndex | None = None,
 ) -> list[EvidenceRecord]:
     records = []
-    for hit in scan_bignum_constants(data, ALL_PROFILES):
+    for hit in scan_bignum_constants(data, ALL_PROFILES + CURVE_SCAN_PROFILES):
         records.append(
             build_algorithm_evidence(
                 evidence_id=_next_id(id_counter),
                 artifact_path=artifact_path,
                 containment_chain=containment,
-                location=Location(offset=hit.offset),
+                location=_locate(data, hit.offset, symbols, xrefs),
                 algorithm=SpecificAlgorithm(name=hit.registry_ref),
                 evidence_type=EvidenceType.STATIC,
                 producer_module="M3",
@@ -236,17 +303,237 @@ def _promote_bignum_hits(
     return records
 
 
-def _promote_oid_hits(
+# Go's linker drops unreferenced functions, so a name surviving into
+# `pclntab` means something referenced it. That is a real reachability signal
+# — stronger than a constant sitting in an unreferenced vendored table — but
+# not proof, since `reflect` and `//go:linkname` retain otherwise-dead code.
+# Hence REACHABLE at LOW, and `invoked` left UNKNOWN: only M6 observes.
+_GO_LINKED = Reachability(status=ReachabilityStatus.REACHABLE, confidence=Confidence.LOW)
+
+
+def _promote_go_symbol_hits(
     data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
-) -> list[EvidenceRecord]:
-    records = []
-    for hit in scan_oids(data, ALL_PROFILES):
+) -> tuple[list[EvidenceRecord], list[CoverageRecord]]:
+    """Go `pclntab` function names -> evidence (dossier 0002).
+
+    Reports one record per crypto package rather than per function: 548
+    `crypto/tls` records would swamp the evidence list to say a single thing.
+    `function_count` carries the weight that would otherwise be lost, and
+    `Location.function` names a real recovered symbol.
+    """
+    records: list[EvidenceRecord] = []
+    coverage: list[CoverageRecord] = []
+
+    hits = scan_go_symbols(data)
+    if not hits:
+        # "Go binary we could not read" and "not a Go binary" are different
+        # claims, and only the first is a coverage gap.
+        if is_go_binary(data):
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.GO_BUILDINFO_STRIPPED,
+                    detail="Go build metadata present but pclntab not parseable "
+                    "(stripped, obfuscated, or an unsupported format version)",
+                )
+            )
+        return records, coverage
+
+    for hit in hits:
         records.append(
             build_algorithm_evidence(
                 evidence_id=_next_id(id_counter),
                 artifact_path=artifact_path,
                 containment_chain=containment,
-                location=Location(offset=hit.offset),
+                location=Location(offset=hit.offset, function=hit.function, address=hit.address),
+                algorithm=SpecificAlgorithm(name=hit.registry_ref),
+                evidence_type=EvidenceType.STATIC,
+                producer_module="M3",
+                producer_tier=SpecificAlgorithmTier.N2_METADATA,
+                confidence=score(SpecificAlgorithmTier.N2_METADATA, 0),
+                operation=hit.operation,
+                reachability=_GO_LINKED,
+                detection_method=(f"go-pclntab:{hit.package}:{hit.function_count}-functions"),
+                library=hit.package,
+            )
+        )
+
+    coverage.append(
+        CoverageRecord(
+            CoverageFlag.GO_STDLIB_FINGERPRINTS,
+            detail=(
+                f"{len(hits)} crypto packages recovered from pclntab; "
+                f"{sum(1 for h in hits if h.kind is GoCryptoKind.ASYMMETRIC)} asymmetric, "
+                f"{sum(1 for h in hits if h.kind is GoCryptoKind.POST_QUANTUM)} post-quantum"
+            ),
+        )
+    )
+    return records, coverage
+
+
+def _promote_go_build_info(
+    data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
+) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
+    """Go `buildinfo` -> exact dependency versions and build crypto policy
+    (dossier 0003).
+
+    Two distinct kinds of evidence out of one blob:
+
+    - **`DefaultGODEBUG`** records the compatibility defaults compiled in. A
+      non-default crypto setting is a *fact read off the artifact*, so it gets
+      `MaterialTier.M4_MATERIAL` at `VERY_HIGH` — the same treatment M4 gives a
+      parsed certificate field, and for the same reason. How each setting
+      surfaces is declared in the table, never inferred from the name:
+      `tls3des=1` says an algorithm is reachable, `tlsmlkem=0` says one is
+      *not*, and emitting an `ml-kem` asset for the latter would invert it.
+    - **`dep` lines** give module + exact version, which is what M5's
+      fingerprinting has to guess at. Emitted as `LibraryFingerprint` so the
+      two corroborate where they overlap.
+    """
+    evidence: list[EvidenceRecord] = []
+    coverage: list[CoverageRecord] = []
+    fingerprints: list[LibraryFingerprint] = []
+
+    info = read_build_info(data)
+    if info is None:
+        return evidence, coverage, fingerprints
+
+    location = Location(offset=info.offset)
+
+    if info.encoding is GoBuildInfoEncoding.POINTER:
+        # Pre-1.18 stores virtual addresses of the strings; following them
+        # needs ELF/PE section parsing, which is out of scope. Say so rather
+        # than let an unreadable build look like one with nothing in it.
+        coverage.append(
+            CoverageRecord(
+                CoverageFlag.GO_BUILDINFO_STRIPPED,
+                detail=(
+                    "Go buildinfo uses the pre-1.18 pointer encoding; "
+                    "toolchain version, dependencies and build settings not recovered"
+                ),
+            )
+        )
+        return evidence, coverage, fingerprints
+
+    for finding in info.godebug:
+        if finding.surface is GoDebugSurface.DISABLED_ALGORITHM:
+            # The finding is that the algorithm is NOT available. Emitting it
+            # as present would invert it; emitting nothing would lose the most
+            # migration-relevant fact the build metadata carries.
+            evidence.append(
+                build_protocol_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    protocol=ProtocolConfig(
+                        protocol_type="tls",
+                        disabled_features=(finding.algorithm,) if finding.algorithm else (),
+                    ),
+                    evidence_type=EvidenceType.STATIC,
+                    producer_module="M3",
+                    producer_tier=MaterialTier.M4_MATERIAL,
+                    confidence=Confidence.VERY_HIGH,
+                    operation=finding.meaning,
+                    detection_method=f"go-godebug:{finding.setting}={finding.value}",
+                )
+            )
+        elif finding.surface is GoDebugSurface.TLS_CONFIG:
+            evidence.append(
+                build_protocol_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    protocol=ProtocolConfig(
+                        protocol_type="tls",
+                        version=finding.tls_version,
+                        cipher_suites=(finding.algorithm,) if finding.algorithm else (),
+                    ),
+                    evidence_type=EvidenceType.STATIC,
+                    producer_module="M3",
+                    producer_tier=MaterialTier.M4_MATERIAL,
+                    confidence=Confidence.VERY_HIGH,
+                    operation=finding.meaning,
+                    detection_method=f"go-godebug:{finding.setting}={finding.value}",
+                )
+            )
+        elif finding.surface is GoDebugSurface.WEAK_ALGORITHM and finding.algorithm:
+            evidence.append(
+                build_algorithm_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    algorithm=SpecificAlgorithm(name=finding.algorithm),
+                    evidence_type=EvidenceType.STATIC,
+                    producer_module="M3",
+                    producer_tier=SpecificAlgorithmTier.N2_METADATA,
+                    confidence=Confidence.VERY_HIGH,
+                    operation=finding.meaning,
+                    detection_method=f"go-godebug:{finding.setting}={finding.value}",
+                )
+            )
+
+    for module in info.dependencies:
+        fingerprints.append(
+            LibraryFingerprint(
+                name=module.path,
+                ecosystem="go",
+                version=module.version,
+                # The artifact states the version outright; unlike a banner
+                # match there is nothing to be wrong about.
+                confidence=Confidence.VERY_HIGH,
+                source="go_buildinfo",
+            )
+        )
+
+    coverage.append(
+        CoverageRecord(
+            CoverageFlag.GO_STDLIB_FINGERPRINTS,
+            detail=_go_build_detail(info),
+        )
+    )
+    return evidence, coverage, fingerprints
+
+
+def _go_build_detail(info: GoBuildInfo) -> str:
+    """The build summary, including the settings that are real but do not fit
+    a hypothesis shape — certificate-parsing strictness and RNG seeding. They
+    belong in the record even though they are not algorithm claims."""
+    parts = [f"toolchain {info.toolchain}"] if info.toolchain else []
+    if info.main_module is not None:
+        parts.append(f"main module {info.main_module.path}")
+    parts.append(f"{len(info.dependencies)} dependencies with exact versions")
+    if info.fips_mode is not None:
+        parts.append(f"FIPS 140-3 mode {info.fips_mode}")
+    # Every non-default setting, not only the NOTE_ONLY ones. The correlator
+    # collapses all ProtocolConfig records onto `protocol_type`, so a TLS
+    # setting does not survive as its own asset — `tlsmlkem=0`, an *absence*
+    # claim the schema has no hypothesis shape for, would otherwise be visible
+    # only deep in the evidence list. Listing them all here keeps the summary
+    # complete regardless of which ones minted an asset.
+    notes = [f"{f.setting}={f.value} ({f.meaning})" for f in info.godebug]
+    if notes:
+        parts.append("non-default crypto settings: " + "; ".join(notes))
+    return "; ".join(parts)
+
+
+def _promote_oid_hits(
+    data: bytes,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+    symbols: SymbolIndex | None = None,
+    xrefs: XrefIndex | None = None,
+) -> list[EvidenceRecord]:
+    records = []
+    for hit in scan_oids(data):
+        records.append(
+            build_algorithm_evidence(
+                evidence_id=_next_id(id_counter),
+                artifact_path=artifact_path,
+                containment_chain=containment,
+                location=_locate(data, hit.offset, symbols, xrefs),
                 algorithm=SpecificAlgorithm(name=hit.registry_ref),
                 evidence_type=EvidenceType.STATIC,
                 producer_module="M2",  # N2-adjacent — see oid_scanner.py's docstring
@@ -338,6 +625,16 @@ def _promote_artifact_config_hits(
                     detection_method=f"artifact_config:{result.source}",
                 )
             )
+            evidence.extend(
+                _decompose_configured_suites(
+                    finding,
+                    artifact_path=artifact_path,
+                    containment=containment,
+                    location=location,
+                    source=result.source,
+                    id_counter=id_counter,
+                )
+            )
         else:
             evidence.append(
                 build_algorithm_evidence(
@@ -356,6 +653,55 @@ def _promote_artifact_config_hits(
 
     coverage = [CoverageRecord(flag) for flag in result.coverage]
     return evidence, coverage
+
+
+def _decompose_configured_suites(
+    finding: ProtocolConfig,
+    *,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    location: Location,
+    source: str | None,
+    id_counter: list[int],
+) -> list[EvidenceRecord]:
+    """The algorithms a configured cipher suite names, as their own evidence.
+
+    A `ProtocolConfig` records the suite string verbatim, which is the right
+    thing to record but not a thing a CBOM reader can act on: the question is
+    which algorithms the configuration selects, and the suite name is a
+    compound answer to it. `x1/ciphersuites.py` resolves the string against a
+    vendored decomposition table under any of its three spellings.
+
+    Deliberately emitted at `DECLARATION_USAGE`, the same tier as every other
+    M4 config finding and one step below a call site: a configured suite says
+    the software is willing to negotiate these algorithms, not that it did.
+
+    A string the table does not know yields nothing rather than a parse
+    attempt. That is load-bearing here beyond the usual reason — a
+    `java.security` `ProtocolConfig` carries *disabled-algorithm directives*
+    (`SSLv3, RC4, DES`), not suite names, and a parser willing to guess would
+    turn a policy prohibition into evidence that the algorithm is in use,
+    which is precisely backwards.
+    """
+    records: list[EvidenceRecord] = []
+    for suite_name in finding.cipher_suites:
+        for algorithm in decompose(suite_name):
+            records.append(
+                build_algorithm_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    algorithm=SpecificAlgorithm(name=algorithm.name),
+                    evidence_type=EvidenceType.STATIC,
+                    producer_module="M4",
+                    producer_tier=SpecificAlgorithmTier.DECLARATION_USAGE,
+                    confidence=score(SpecificAlgorithmTier.DECLARATION_USAGE, 0),
+                    operation=f"tls {algorithm.role}",
+                    detection_method=f"ciphersuite:{source or 'unknown'}:{suite_name}",
+                )
+            )
+    return records
 
 
 def _collect_disabled_algorithm_directives(
@@ -436,9 +782,37 @@ def _analyze_native_bytes(
     evidence.extend(metadata_result.evidence)
     coverage.extend(metadata_result.coverage)
 
-    evidence.extend(_promote_constant_hits(data, artifact_path, containment.as_tuple(), id_counter))
-    evidence.extend(_promote_bignum_hits(data, artifact_path, containment.as_tuple(), id_counter))
-    evidence.extend(_promote_oid_hits(data, artifact_path, containment.as_tuple(), id_counter))
+    # Built once per artifact: `libcrypto.a` has ~1,400 members and yields
+    # 2,187 findings, so resolving each one independently would re-walk the
+    # symbol tables thousands of times.
+    symbols = build_symbol_index(data)
+    xrefs = deferred_xref_index(data)
+    evidence.extend(
+        _promote_constant_hits(
+            data, artifact_path, containment.as_tuple(), id_counter, symbols, xrefs
+        )
+    )
+    evidence.extend(
+        _promote_bignum_hits(
+            data, artifact_path, containment.as_tuple(), id_counter, symbols, xrefs
+        )
+    )
+    evidence.extend(
+        _promote_oid_hits(data, artifact_path, containment.as_tuple(), id_counter, symbols, xrefs)
+    )
+
+    go_evidence, go_coverage = _promote_go_symbol_hits(
+        data, artifact_path, containment.as_tuple(), id_counter
+    )
+    evidence.extend(go_evidence)
+    coverage.extend(go_coverage)
+
+    build_evidence, build_coverage, build_fingerprints = _promote_go_build_info(
+        data, artifact_path, containment.as_tuple(), id_counter
+    )
+    evidence.extend(build_evidence)
+    coverage.extend(build_coverage)
+    fingerprints.extend(build_fingerprints)
 
     composition_result = analyze_composition(data, artifact_path, containment.as_tuple())
     fingerprints.extend(composition_result.fingerprints)
