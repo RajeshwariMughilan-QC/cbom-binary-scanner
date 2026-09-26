@@ -50,8 +50,9 @@ _CAPABLE_HOST = HostCapabilities(
     ecapture_binary="/opt/ecapture/ecapture",
     platform="linux",
 )
-_WINDOWS_HOST = HostCapabilities(
-    posix_sandbox=False, privileged=False, ecapture_binary=None, platform="win32"
+# A host with neither sandbox implementation — see test_observe.py.
+_SANDBOXLESS_HOST = HostCapabilities(
+    posix_sandbox=False, privileged=False, ecapture_binary=None, platform="haiku"
 )
 
 
@@ -119,6 +120,10 @@ class _FakeSandbox:
 
     def kill_tree(self, target: AttachTarget) -> None:
         del target
+
+    def resume(self, target: AttachTarget) -> None:
+        """A no-op here, as it is for both real process orchestrators:
+        this fake's `launch` returns a target that is already running."""
 
     def release(self, target: AttachTarget) -> None:
         del target
@@ -249,13 +254,13 @@ def test_a_host_that_cannot_run_dynamic_analysis_still_returns_a_full_static_sca
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     artifact = _elf(tmp_path / "client")
-    _patch_observe(monkeypatch, host=_WINDOWS_HOST)
+    _patch_observe(monkeypatch, host=_SANDBOXLESS_HOST)
 
     result = _scan(artifact, ObservationRequest(launch=(ARTIFACT_PLACEHOLDER,)))
 
     assert result.dynamic is not None
     assert result.dynamic.attempted is False
-    assert any("POSIX sandbox host" in c.detail for c in result.coverage if c.detail)
+    assert any("sandbox host implementation" in c.detail for c in result.coverage if c.detail)
     # The static half is untouched by the dynamic half's refusal.
     assert result.files_scanned == 1
 

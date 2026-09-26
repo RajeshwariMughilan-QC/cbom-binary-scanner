@@ -106,6 +106,16 @@ class CbomComponent:
     protocol_type: str | None = None
     protocol_version: str | None = None
     protocol_cipher_suites: tuple[str, ...] = ()
+    # Algorithms the configuration disables. No CycloneDX field describes a
+    # protocol's *absent* capabilities, so the adapters emit these as a
+    # `cbom:` property (see ProtocolConfig.disabled_features).
+    protocol_disabled_features: tuple[str, ...] = ()
+    # Phase L3: functions that reference this asset's constants, unioned over
+    # its occurrences. CycloneDX's `occurrences[].symbol` holds one name and
+    # means "the symbol this was found in"; a constant table is found *in*
+    # itself and *used by* something else, and there is no field for the
+    # second relationship — so it travels as a `cbom:` property.
+    referenced_by: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -142,6 +152,8 @@ class CbomComponent:
             "protocol_type": self.protocol_type,
             "protocol_version": self.protocol_version,
             "protocol_cipher_suites": list(self.protocol_cipher_suites),
+            "protocol_disabled_features": list(self.protocol_disabled_features),
+            "referenced_by": list(self.referenced_by),
         }
 
 

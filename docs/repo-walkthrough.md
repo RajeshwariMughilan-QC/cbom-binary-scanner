@@ -280,15 +280,16 @@ category integers (1≈AES-128 search, 2≈SHA-256 collision, 3≈AES-192, 4≈S
 because that's what `nistQuantumSecurityLevel` wants, while X1's `QuantumRisk` stays a coarse
 5-bucket ordinal for internal "worse than" comparisons.
 
-## M6 — Dynamic ([`_internal/dynamic/`](../src/cbom_binary_scanner/_internal/dynamic/)) — built, not wired
+## M6 — Dynamic ([`_internal/dynamic/`](../src/cbom_binary_scanner/_internal/dynamic/)) — wired, two collectors
 
-**Say this plainly, it's the easiest thing to misrepresent:** nothing here is reachable from
-`scan()`. Grepping `_internal.dynamic` outside the package returns one hit, and it's a comment in
-`evidence.py`. This is in-progress work, built interface-first on purpose. The platform exists;
-end-to-end runtime CBOM analysis does not. ADR 0009's addendum has the exact built /
-not-built split, the two Linux-only coverage numbers, and the two substrate defects found on
-2026-09-08 (a pre-exceeded `RLIMIT_NPROC` in the tests, and undrained pipes turning chatty
-workloads into false timeouts) — read it before planning on top of this package.
+**Say this plainly, because it's the easiest thing to misrepresent in either direction:** this is
+reachable from `scan()` (the `dynamic=` parameter, off by default), and an observed call reaches
+CycloneDX 1.6/1.7 as a `runtime-observed` occurrence at `cbom:confidence: very_high`. What it is
+*not* is cross-platform. Two collectors exist — eCapture (Linux, root, no cipher suite) and Frida
+(OpenSSL, unprivileged, with the cipher suite) — and a Windows **target** still cannot be launched
+at all, because `PosixProcessOrchestrator` is the only `SandboxRunner` there is. ADR 0009's
+addenda have the dated built / not-built splits and the substrate defects each phase's first real
+run exposed — read them before planning on top of this package.
 
 | File | What it does |
 |---|---|

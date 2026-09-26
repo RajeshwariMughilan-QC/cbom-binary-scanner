@@ -1,0 +1,53 @@
+# Research dossiers
+
+A **research dossier** is the gate a module passes before its plan is finalised and before
+any implementation starts. It exists because the failure mode this project is most exposed
+to is not bad code — it is building a defensible-looking tier on an invented threshold, an
+unverified licence, or a technique the literature already measured and found wanting.
+
+A dossier is not a spike. `docs/spikes/` answers *"does this work on our machine"* by
+running something. A dossier answers *"has someone already done this, what did they
+measure, and what did they say went wrong"* by reading the field. A module usually needs
+both, dossier first — the dossier decides what the spike should try.
+
+## What a dossier must contain
+
+1. **Prior art, named and dated.** Papers, tools, and their venues. Not "it is known
+   that"; a citation with a URL.
+2. **Their numbers, not ours.** Published thresholds, accuracy, runtime, corpus size.
+   Where a number is going to end up in our code as a constant, the dossier says where it
+   came from and under what measurement conditions it was obtained.
+3. **Their stated failure modes.** Verbatim where it matters. Authors are usually the
+   harshest and most specific critics of their own technique, and of the technique we were
+   about to copy.
+4. **Licence verification against the actual `LICENSE` file**, not against general
+   knowledge or a search summary. Commercial-use compatibility stated explicitly.
+5. **What we adopt, what we reject, and why.** Including the case where the honest answer
+   is that the module should not be built.
+6. **Amendments to the plan.** The dossier is allowed — expected — to contradict the plan
+   that prompted it.
+
+## Numbering
+
+Sequential, never renumbered. A dossier may be superseded by a later one, which links back.
+
+- [0001 — Native-tier crypto identification](0001-native-tier-crypto-identification.md) —
+  prior art for N1/N4/N5/N6. Establishes the 55%-bitwise threshold's real provenance (and
+  why it does not transfer to our static design), kills `cwe_checker`/BinCrypto as
+  integration targets on licence grounds, confirms the family-only restriction against
+  published evidence, and surfaces NTT-constant fingerprinting for PQC as a cheaper,
+  higher-yield alternative to the whole deep stack.
+- [0002 — Go `pclntab` symbol recovery](0002-go-pclntab-symbol-recovery.md) — verdict:
+  build it. Measured 14 of 21 crypto packages in a real `docker.exe` naming algorithms the
+  scanner reports nothing for today, including ECDSA/ECDH/Ed25519 and shipped DES/RC4/MD5.
+  Records the header-layout trap that passes on one binary and fails on the next.
+- [0003 — Go `buildinfo` and GODEBUG](0003-go-buildinfo-and-godebug.md) — verdict: build
+  it. Exact versions for all 83 of `kubectl.exe`'s dependencies, and ten non-default crypto
+  settings in `docker.exe` including post-quantum key exchange switched off. Records why
+  polarity must be per-setting rather than per-digit, and the schema gap that leaves an
+  absence claim with nowhere to go.
+- [0004 — Validating the symbol-attribution rules](0004-attribution-rule-validation.md) —
+  the Phase C gate, run as far as the corpus allows. Leave-one-library-out generalisation
+  is 91.8–100%, better than feared; four real defects found, the worst being ML-DSA
+  reported as classical DSA. The literal held-out gate is blocked on four unbuilt corpus
+  libraries.

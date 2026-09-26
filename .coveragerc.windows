@@ -1,0 +1,28 @@
+# Third coverage metric: the Windows-only dynamic-analysis module.
+#
+# The mirror image of `.coveragerc.dynamic`. `dynamic/orchestrator_windows.py`
+# is in `pyproject.toml`'s `[tool.coverage.run] omit` for the same reason the
+# two Linux-only modules are: CI's `test` job runs on a host where its launch
+# path physically cannot execute — `subprocess.Popen(creationflags=...)` raises
+# outright on POSIX, and Job Objects do not exist there — so measuring it in
+# the portable aggregate penalises Linux for a file it cannot run, exactly as
+# measuring the eBPF collector there would penalise Windows.
+#
+# Used by the `windows-coverage` job in `.github/workflows/ci.yml`, which runs
+# on `windows-latest` where its tests actually execute.
+#
+# Keep all three configs disjoint — every module here must be in the portable
+# config's `omit` and absent from `.coveragerc.dynamic`, and vice versa —
+# otherwise a file is either double-counted or, worse, measured by none of
+# them.
+
+[run]
+branch = True
+source =
+    cbom_binary_scanner._internal.dynamic.orchestrator_windows
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:
+    raise NotImplementedError

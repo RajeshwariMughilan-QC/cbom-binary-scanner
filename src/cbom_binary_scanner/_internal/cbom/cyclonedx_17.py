@@ -122,6 +122,25 @@ def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
         properties.append(
             {"name": "cbom:composite_with", "value": ",".join(component.composite_with_refs)}
         )
+    if component.referenced_by:
+        # Phase L3. `occurrences[].symbol` says where a constant *is*; this
+        # says which functions *use* it, which is the actionable half for a
+        # table. CycloneDX has no field for that relationship.
+        properties.append(
+            {"name": "cbom:referenced_by", "value": ",".join(component.referenced_by)}
+        )
+    if component.protocol_disabled_features:
+        # Verified against the vendored schema, not assumed: `protocolProperties`
+        # is `additionalProperties: false` and every field it has describes what
+        # a protocol *supports*. There is no way to say an algorithm is switched
+        # off, so it goes here — and it must be said, because "post-quantum key
+        # exchange disabled" is the finding, not an absence of findings.
+        properties.append(
+            {
+                "name": "cbom:protocol_disabled_features",
+                "value": ",".join(component.protocol_disabled_features),
+            }
+        )
     if component.certificate_signature_algorithm is not None:
         properties.append(
             {

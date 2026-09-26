@@ -48,6 +48,13 @@ def _to_occurrence(record: EvidenceRecord) -> CbomOccurrence:
     location = chain[0] if chain else record.artifact_path
     for part in chain[1:]:
         location += f"!/{part}"
+    # Phase L1's member/section deliberately do NOT go into this string.
+    # `location.file` is already used by the managed-code producers for the
+    # declaring class, which the containment chain also carries in a slightly
+    # different spelling, so appending it duplicated the path. The placement
+    # stays on the evidence record (and the internal document); the CycloneDX
+    # field that actually wants a code location is `symbol`, which Phase L2
+    # fills from the recovered function name.
     return CbomOccurrence(
         location=location,
         line=record.location.line,
@@ -83,6 +90,9 @@ def _build_algorithm_component(
     source_records: list[EvidenceRecord],
 ) -> CbomComponent:
     classification = classify(hypothesis_name(hypothesis))
+    # Unioned across occurrences: one S-box collapsed from several hits is one
+    # component, and every function that reaches it is part of the answer.
+    referenced_by = sorted({name for r in source_records for name in r.location.referenced_by})
     return CbomComponent(
         bom_ref=_bom_ref(asset.asset_id),
         name=hypothesis_name(hypothesis),
@@ -102,6 +112,7 @@ def _build_algorithm_component(
         migration_replacement=classification.migration_replacement,
         harvest_now_decrypt_later=classification.harvest_now_decrypt_later,
         composite_with_refs=tuple(_bom_ref(cw) for cw in asset.composite_with),
+        referenced_by=tuple(referenced_by),
     )
 
 
@@ -178,6 +189,8 @@ def _build_protocol_component(
 ) -> CbomComponent:
     return CbomComponent(
         bom_ref=_bom_ref(asset.asset_id),
+        # The component keeps the bare protocol name; `hypothesis_name`'s
+        # richer form exists to separate assets, not to rename them in output.
         name=hypothesis.protocol_type,
         asset_type="protocol",
         primitive=None,
@@ -198,6 +211,7 @@ def _build_protocol_component(
         protocol_type=hypothesis.protocol_type,
         protocol_version=hypothesis.version,
         protocol_cipher_suites=hypothesis.cipher_suites,
+        protocol_disabled_features=hypothesis.disabled_features,
     )
 
 

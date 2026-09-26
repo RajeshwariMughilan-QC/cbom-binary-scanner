@@ -75,15 +75,22 @@ _ASYMMETRIC_BROKEN: dict[str, RegistryEntry] = {
         "(Shor's algorithm)",
     )
     for name, primitive, family, replacement, harvest in (
+        # CycloneDX has no bare `RSA` family: the enum splits RSA by *scheme*
+        # into RSAES-OAEP / RSAES-PKCS1 / RSASSA-PKCS1 / RSASSA-PSS. A bare
+        # "RSA" recovered from a binary says neither direction nor padding, so
+        # it names none of the four — `None`, by the same rule this module
+        # already applies to a bare "AES" key size. It previously said "RSA",
+        # which is not a member and which `cyclonedx_17.py` therefore dropped
+        # on the way out: the field looked set here and reached no CBOM.
         (
             "RSA",
             "pke",
-            "RSA",
+            None,
             "ML-KEM (FIPS 203) for key exchange / ML-DSA (FIPS 204) for signatures",
             True,
         ),
-        ("RSAPSS", "signature", "RSA", "ML-DSA (FIPS 204)", False),
-        ("RSAOAEP", "pke", "RSA", "ML-KEM (FIPS 203)", True),
+        ("RSAPSS", "signature", "RSASSA-PSS", "ML-DSA (FIPS 204)", False),
+        ("RSAOAEP", "pke", "RSAES-OAEP", "ML-KEM (FIPS 203)", True),
         ("DSA", "signature", "DSA", "ML-DSA (FIPS 204)", False),
         ("ECDSA", "signature", "ECDSA", "ML-DSA (FIPS 204)", False),
         ("ECDH", "key-agree", "ECDH", "ML-KEM (FIPS 203)", True),

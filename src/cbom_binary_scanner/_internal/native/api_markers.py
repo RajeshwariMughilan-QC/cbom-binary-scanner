@@ -26,7 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
-from cbom_binary_scanner._internal.x1.profiles import ALL_PROFILES
+from cbom_binary_scanner._internal.x1.compiled import SYMBOL_ATTRIBUTION
 from cbom_binary_scanner._internal.x1.schema import DetectionProfile
 
 
@@ -86,7 +86,16 @@ _GENERIC_MARKERS: dict[ApiFamily, tuple[str, ...]] = {
 def _build_profile_symbol_map(profiles: tuple[DetectionProfile, ...]) -> dict[str, str]:
     """symbol -> registry_ref, but only for symbols exactly one profile
     claims — a symbol two or more profiles list (e.g. a generic curve API
-    entry point) can't honestly be resolved to a single algorithm."""
+    entry point) can't honestly be resolved to a single algorithm.
+
+    The shipped map is compiled (`x1/compiled.py`) rather than computed
+    here at import time, so that the *excluded* set is visible in a diff:
+    adding a profile that silently makes an existing symbol ambiguous is a
+    real regression in attribution, and it should show up in review rather
+    than only as a detection that quietly stopped naming its algorithm.
+    This function stays as the definition of the rule, and a test asserts
+    the compiled table matches what it computes over `ALL_PROFILES`.
+    """
     claims: dict[str, list[str]] = {}
     for profile in profiles:
         for symbol in profile.symbols:
@@ -94,7 +103,7 @@ def _build_profile_symbol_map(profiles: tuple[DetectionProfile, ...]) -> dict[st
     return {symbol: refs[0] for symbol, refs in claims.items() if len(refs) == 1}
 
 
-_PROFILE_SYMBOLS = _build_profile_symbol_map(ALL_PROFILES)
+_PROFILE_SYMBOLS = SYMBOL_ATTRIBUTION
 
 
 @dataclass(frozen=True)
