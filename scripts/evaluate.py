@@ -87,6 +87,17 @@ def _canonical(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
+# Compound profiles whose registry_ref does not contain the truth token as a
+# prefix. `chacha20-poly1305` detects Poly1305, but neither canonical form is a
+# prefix of the other, so the harness scored it a miss in all 48 builds and the
+# recall number was understated by that much. An explicit table beats a cleverer
+# rule: a substring rule would have credited `ml-dsa-44` with detecting `dsa`,
+# which is the D1 defect in a different costume.
+_ALIASES: dict[str, frozenset[str]] = {
+    "poly1305": frozenset({"chacha20-poly1305"}),
+}
+
+
 def _matches(truth_token: str, found_ref: str) -> bool:
     """Whether a detection satisfies a ground-truth token.
 
@@ -95,6 +106,8 @@ def _matches(truth_token: str, found_ref: str) -> bool:
     equality rule reports spelling and parameter-set differences as misses,
     which buries the real ones under noise.
     """
+    if found_ref in _ALIASES.get(truth_token, frozenset()):
+        return True
     truth, found = _canonical(truth_token), _canonical(found_ref)
     if not truth or not found:
         return False

@@ -125,7 +125,7 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
         oid="1.2.410.200004.1.3", registry_ref="seed-ecb", source="objects.txt:KISA — SEED/HAS-160"
     ),
     b"*\x83\x1a\x8c\x9aD\x01\x04": OidAttribution(
-        oid="1.2.410.200004.1.4", registry_ref="seed-cbc", source="objects.txt:KISA — SEED/HAS-160"
+        oid="1.2.410.200004.1.4", registry_ref="seed", source="profile"
     ),
     b"*\x83\x1a\x8c\x9aD\x01\x05": OidAttribution(
         oid="1.2.410.200004.1.5", registry_ref="seed-cfb", source="objects.txt:KISA — SEED/HAS-160"
@@ -463,6 +463,9 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
         registry_ref="tc26-gost-28147-param-z",
         source="objects.txt:GOST R 34.10-2012 / TC26",
     ),
+    b"*\x86H\x86\xf6}\x07B\n": OidAttribution(
+        oid="1.2.840.113533.7.66.10", registry_ref="cast5", source="profile"
+    ),
     b"*\x86H\x86\xf7\r\x01\x01\x01": OidAttribution(
         oid="1.2.840.113549.1.1.1", registry_ref="rsa", source="profile"
     ),
@@ -621,7 +624,7 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
         source="objects.txt:ANSI X9.57 — DSA",
     ),
     b"*\x86H\xce8\x04\x01": OidAttribution(
-        oid="1.2.840.10040.4.1", registry_ref="dsa", source="objects.txt:ANSI X9.57 — DSA"
+        oid="1.2.840.10040.4.1", registry_ref="dsa", source="profile"
     ),
     b"*\x86H\xce8\x04\x03": OidAttribution(
         oid="1.2.840.10040.4.3", registry_ref="dsa-sha1", source="objects.txt:ANSI X9.57 — DSA"
@@ -852,9 +855,7 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
         source="objects.txt:OIW secsig — DES modes, SHA-1, DSA-with-SHA",
     ),
     b"+$\x03\x02\x01": OidAttribution(
-        oid="1.3.36.3.2.1",
-        registry_ref="ripemd160",
-        source="objects.txt:TeleTrusT — RIPEMD and brainpool curves",
+        oid="1.3.36.3.2.1", registry_ref="ripemd-160", source="profile"
     ),
     b"+$\x03\x03\x01\x02": OidAttribution(
         oid="1.3.36.3.3.1.2",
@@ -2171,6 +2172,8 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "AES_set_encrypt_key": "aes",
     "BF_cbc_encrypt": "blowfish",
     "BF_set_key": "blowfish",
+    "CAST_S_table0": "cast5",
+    "CAST_S_table1": "cast5",
     "Camellia_EncryptBlock": "camellia",
     "ChaCha20_ctr32": "chacha20-poly1305",
     "DES_ecb_encrypt": "des",
@@ -2180,6 +2183,9 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "DES_set_key_unchecked": "des-ede3-cbc",
     "DH_get_2048_256": "modp-group-14",
     "DH_get_4096_256": "modp-group-16",
+    "DSA_SIG_get0": "dsa",
+    "DSA_SIG_marshal": "dsa",
+    "DSA_do_sign": "dsa",
     "ECDH_compute_key": "ecdh",
     "ECDSA_SIG_get0_r": "ecdsa",
     "ECDSA_do_sign": "ecdsa",
@@ -2195,6 +2201,8 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "EVP_aes_128_gcm": "aes-128-gcm",
     "EVP_aes_192_gcm": "aes-192-gcm",
     "EVP_aes_256_gcm": "aes-256-gcm",
+    "EVP_aria_128_cbc": "aria",
+    "EVP_aria_256_gcm": "aria",
     "EVP_bf_cbc": "blowfish",
     "EVP_camellia_128_cbc": "camellia",
     "EVP_chacha20": "chacha20-poly1305",
@@ -2209,6 +2217,11 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "EVP_rc2_64_cbc": "rc2",
     "EVP_rc2_cbc": "rc2",
     "EVP_rc4": "rc4",
+    "EVP_ripemd160": "ripemd-160",
+    "EVP_seed_cbc": "seed",
+    "EVP_seed_cfb128": "seed",
+    "EVP_seed_ecb": "seed",
+    "EVP_seed_ofb": "seed",
     "EVP_sha1": "sha-1",
     "EVP_sha256": "sha-256",
     "EVP_sha3_256": "sha3-256",
@@ -2233,6 +2246,8 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "PQCLEAN_SPHINCSSHA2128SSIMPLE_CLEAN_crypto_sign_keypair": "slh-dsa-sha2-128s",
     "RC4_options": "rc4",
     "RC4_set_key": "rc4",
+    "RIPEMD160_Final": "ripemd-160",
+    "RIPEMD160_Init": "ripemd-160",
     "RSA_generate_key_ex": "rsa",
     "RSA_padding_add_PKCS1_OAEP": "rsa-oaep",
     "RSA_padding_add_PKCS1_PSS": "rsa-pss",
@@ -2248,10 +2263,17 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "X25519": "curve25519",
     "X448": "x448",
     "aes_encrypt": "aes",
+    "argon2_ctx": "argon2",
+    "argon2_decode_string": "argon2",
+    "argon2_encode_string": "argon2",
+    "argon2_fill_memory_blocks": "argon2",
+    "botan_privkey_create_dsa": "dsa",
     "botan_privkey_create_ecdh": "ecdh",
     "botan_privkey_create_ecdsa": "ecdsa",
     "botan_privkey_load_x25519": "x25519",
     "botan_scrypt": "scrypt",
+    "cast5_desc": "cast5",
+    "cast5_ecb_encrypt": "cast5",
     "crypto_aead_chacha20poly1305_encrypt": "chacha20-poly1305",
     "crypto_hash_sha256": "sha-256",
     "crypto_hash_sha512": "sha-512",
@@ -2261,6 +2283,8 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "crypto_sign_ed25519": "ed25519",
     "crypto_sign_ed448": "ed448",
     "curve25519_donna": "curve25519",
+    "dsa_decrypt_key": "dsa",
+    "dsa_encrypt_key": "dsa",
     "ed25519_sign": "ed25519",
     "ed448_sign": "ed448",
     "escrypt_PBKDF2_SHA256": "pbkdf2",
@@ -2268,6 +2292,9 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "hkdf_extract": "hkdf",
     "keccak_f1600": "keccak-f1600",
     "mbedtls_aes_setkey_enc": "aes",
+    "mbedtls_aria_crypt_cbc": "aria",
+    "mbedtls_aria_crypt_ctr": "aria",
+    "mbedtls_aria_setkey_enc": "aria",
     "mbedtls_camellia_crypt_cbc": "camellia",
     "mbedtls_camellia_setkey_enc": "camellia",
     "mbedtls_chacha20_crypt": "chacha20-poly1305",
@@ -2280,6 +2307,8 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "mbedtls_hkdf_extract": "hkdf",
     "mbedtls_md5_update": "md5",
     "mbedtls_pkcs5_pbkdf2_hmac": "pbkdf2",
+    "mbedtls_ripemd160_clone": "ripemd-160",
+    "mbedtls_ripemd160_finish": "ripemd-160",
     "mbedtls_sha1": "sha-1",
     "mbedtls_sha256": "sha-256",
     "mbedtls_sha512": "sha-512",

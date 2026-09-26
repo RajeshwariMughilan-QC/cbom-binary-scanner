@@ -1293,7 +1293,148 @@ WHIRLPOOL = DetectionProfile(
 )
 
 
+# ---------------------------------------------------------------------------
+# Second batch from the X3 miss list. Same standard: symbols read out of the
+# real corpus by `scripts/harvest_symbols.py`, OIDs resolved by expanding the
+# symbolic prefix chains in `vendor/openssl-objects/2026-09-09/objects.txt`
+# (iso 1 / member-body 1.2 / ISO-US 1.2.840 / X9-57 1.2.840.10040 /
+# X9cm 1.2.840.10040.4 / kisa 1.2.410.200004).
+# ---------------------------------------------------------------------------
+
+DSA = DetectionProfile(
+    registry_ref="dsa",
+    family="finite-field-signature",
+    quantum_risk=QuantumRisk.BROKEN,  # Shor
+    # wolfSSL's `DecodeECC_DSA_Sig` and the `BEGIN_DSA_PRIV` PEM banner both
+    # contain "DSA" and neither is classical DSA -- the first is ECDSA
+    # signature decoding, the second a file header. Excluded deliberately.
+    symbols=(
+        "DSA_SIG_get0",
+        "DSA_SIG_marshal",
+        "DSA_do_sign",
+        "botan_privkey_create_dsa",
+        "dsa_encrypt_key",
+        "dsa_decrypt_key",
+    ),
+    oids=("1.2.840.10040.4.1",),  # X9cm 1 : DSA : dsaEncryption
+    big_integer_constants=(),
+    # DSA's parameters (p, q, g) are per-key, not fixed by the standard, so
+    # there is no constant to carry. Recorded as a fact about DSA.
+    fixed_byte_markers=(),
+    sources=("FIPS 186-4; OID resolved from the vendored OpenSSL objects.txt snapshot (X9cm 1)",),
+)
+
+CAST5 = DetectionProfile(
+    registry_ref="cast5",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,  # 64-bit block; no practical key break
+    symbols=(
+        "CAST_S_table0",
+        "CAST_S_table1",
+        "cast5_ecb_encrypt",
+        "cast5_desc",
+    ),
+    oids=("1.2.840.113533.7.66.10",),  # ISO-US 113533 7 66 10 : CAST5-CBC
+    big_integer_constants=(),
+    # CAST5's eight 256-entry S-boxes would be strong markers, but they are
+    # published as tables rather than derivable, and transcribing 8 KiB of hex
+    # was not independently verified in this pass. OpenSSL exports them as
+    # `CAST_S_table0..3`, which the symbols above already reach.
+    fixed_byte_markers=(),
+    sources=(
+        "RFC 2144; OID resolved from the vendored OpenSSL objects.txt "
+        "snapshot (ISO-US 113533 7 66 10)",
+    ),
+)
+
+ARIA = DetectionProfile(
+    registry_ref="aria",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "mbedtls_aria_crypt_cbc",
+        "mbedtls_aria_crypt_ctr",
+        "mbedtls_aria_setkey_enc",
+        "EVP_aria_128_cbc",
+        "EVP_aria_256_gcm",
+    ),
+    # The `aria` arc is not a named entry in the vendored objects.txt snapshot,
+    # so no OID could be resolved by the same chain-expansion the other
+    # profiles use. Left empty rather than carrying an unverified value.
+    oids=(),
+    big_integer_constants=(),
+    # ARIA's S-boxes S1/S2/X1/X2 are real and OpenSSL emits them as file-local
+    # tables -- Phase L3 resolves `ossl_aria_encrypt` as their user. Adding
+    # them as markers needs the derivation verified first.
+    fixed_byte_markers=(),
+    sources=("RFC 5794; symbols confirmed present in the mbedTLS and OpenSSL corpus builds",),
+)
+
+RIPEMD160 = DetectionProfile(
+    registry_ref="ripemd-160",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # 160-bit digest; no practical break
+    symbols=(
+        "EVP_ripemd160",
+        "RIPEMD160_Final",
+        "RIPEMD160_Init",
+        "mbedtls_ripemd160_finish",
+        "mbedtls_ripemd160_clone",
+    ),
+    oids=("1.3.36.3.2.1",),  # literal in objects.txt : RIPEMD160
+    big_integer_constants=(),
+    # RIPEMD-160 shares MD4's five-word initialisation vector, so an IV marker
+    # would not distinguish them. Left out; the symbols carry the identity.
+    fixed_byte_markers=(),
+    sources=("ISO/IEC 10118-3; OID read directly from the vendored OpenSSL objects.txt snapshot",),
+)
+
+ARGON2 = DetectionProfile(
+    registry_ref="argon2",
+    family="kdf",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(
+        "argon2_fill_memory_blocks",
+        "argon2_encode_string",
+        "argon2_decode_string",
+        "argon2_ctx",
+    ),
+    # Not present in the vendored objects.txt snapshot.
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("RFC 9106; symbols confirmed present in the libsodium corpus builds",),
+)
+
+SEED = DetectionProfile(
+    registry_ref="seed",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,
+    # The X3 harness is what established this profile is needed *and* that the
+    # algorithm is real here: `seed` is an ordinary English word, and an
+    # earlier attribution rule read `mbedtls_ctr_drbg_seed` as this cipher.
+    # Requiring a cipher mode adjacent to the token left exactly these, which
+    # are the genuine SEED cipher in OpenSSL.
+    symbols=(
+        "EVP_seed_cbc",
+        "EVP_seed_ecb",
+        "EVP_seed_cfb128",
+        "EVP_seed_ofb",
+    ),
+    oids=("1.2.410.200004.1.4",),  # kisa 1 4 : SEED-CBC
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("RFC 4269; OID resolved from the vendored OpenSSL objects.txt snapshot (kisa 1 4)",),
+)
+
+
 ALL_PROFILES: tuple[DetectionProfile, ...] = (
+    DSA,
+    CAST5,
+    ARIA,
+    RIPEMD160,
+    ARGON2,
+    SEED,
     HKDF,
     PBKDF2,
     SCRYPT,
