@@ -83,3 +83,21 @@ artifact and a `.stripped` copy. `corpus/build/manifest.json` records every buil
 skipped) combination with its SHA-256, so tests can pin against a specific artifact by
 hash rather than a mutable path. `corpus/build/` is git-ignored — it's a build output, not
 a committed binary blob.
+
+## Go fixtures (`scripts/fetch_go_fixtures.py`)
+
+Separate from the recipe matrix, for the same reason the Kotlin fixtures are: the recipe
+model is compiler x optimisation-level over C libraries built from pinned source, and what
+`native/go_pclntab.py` needs is a **Go toolchain version** axis — the `pclntab` header
+layout changed at Go 1.2, 1.16, 1.18 and 1.20.
+
+Rather than build a Go program seven times (seven toolchains, seven containers), this
+downloads the official Go release tarballs and keeps their own `go` and `gofmt` binaries:
+each is compiled by the release that ships it, so it is ground truth for that version's
+format with no build step and no Go toolchain on the host. Every tarball is verified
+against the SHA-256 published by `go.dev/dl`; a mismatch aborts.
+
+    python3 corpus/scripts/fetch_go_fixtures.py corpus/build/go
+
+~816 MB downloaded, ~40 MB retained, into gitignored `corpus/build/go/` plus a manifest.
+Tests that consume it skip when it is absent.
