@@ -205,7 +205,14 @@ RSA = DetectionProfile(
     registry_ref="rsa",
     family="rsa",
     quantum_risk=QuantumRisk.BROKEN,
-    symbols=("RSA_generate_key_ex", "rsa_generate_key"),
+    symbols=(
+        "RSA_generate_key_ex",
+        "rsa_generate_key",
+        "botan_privkey_create_rsa",
+        "botan_privkey_load_rsa",
+        "rsa_encrypt_key_ex",
+        "rsa_decrypt_key_ex",
+    ),
     oids=("1.2.840.113549.1.1.1",),  # RFC 8017 A.1 — rsaEncryption
     big_integer_constants=(),  # the modulus is per-key, not a fixed constant
     fixed_byte_markers=(
@@ -364,6 +371,9 @@ AES = DetectionProfile(
         "mbedtls_aes_setkey_enc",
         "wc_AesSetKey",
         "EVP_aes_128_cbc",
+        "AES_cbc_encrypt",
+        "aes_desc",
+        "aes_enc_desc",
     ),
     oids=(),  # every AES OID names a specific key size and mode — see below
     big_integer_constants=(),
@@ -459,6 +469,9 @@ SHA_1 = DetectionProfile(
         "sha1_block_data_order",
         "EVP_sha1",
         "mbedtls_sha1",
+        "sha1_desc",
+        "mbedtls_sha1_clone",
+        "mbedtls_internal_sha1_process",
     ),
     oids=("1.3.14.3.2.26",),  # RFC 3279 §2.1.3 — OIW arc, id-sha1 (not NIST CSOR)
     big_integer_constants=(),
@@ -487,7 +500,13 @@ SHA_384 = DetectionProfile(
     registry_ref="sha-384",
     family="merkle-damgard-hash",
     quantum_risk=QuantumRisk.RESISTANT_HIGH,  # architecture §12: SHA-384 -> level 4-5
-    symbols=("SHA384_Init", "sha512_block_data_order"),
+    symbols=(
+        "SHA384_Init",
+        "sha512_block_data_order",
+        "EVP_sha384",
+        "sha384_desc",
+        "sha384_done",
+    ),
     oids=("2.16.840.1.101.3.4.2.2",),  # NIST CSOR arc — id-sha384
     big_integer_constants=(),
     fixed_byte_markers=(FixedByteMarker("initial_hash", compute_sha384_initial_hash()),),
@@ -759,6 +778,9 @@ MD5 = DetectionProfile(
         "mbedtls_md5_update",
         "wc_Md5Update",
         "wc_InitMd5",
+        "MD5_Final",
+        "md5_desc",
+        "mbedtls_md5",
     ),
     oids=("1.2.840.113549.2.5",),  # RSADSI digestAlgorithm arc — md5
     big_integer_constants=(),
@@ -810,7 +832,11 @@ SHA3_256 = DetectionProfile(
     registry_ref="sha3-256",
     family="sponge-hash",
     quantum_risk=QuantumRisk.WEAKENED,  # Grover halves preimage resistance, as SHA-256
-    symbols=("EVP_sha3_256",),
+    symbols=(
+        "EVP_sha3_256",
+        "sha3_256_desc",
+        "sha3_256_init",
+    ),
     oids=("2.16.840.1.101.3.4.2.8",),  # NIST CSOR arc — sha3-256
     big_integer_constants=(),
     fixed_byte_markers=(),  # round constants live on KECCAK_F1600, shared by every variant
@@ -821,7 +847,11 @@ SHA3_512 = DetectionProfile(
     registry_ref="sha3-512",
     family="sponge-hash",
     quantum_risk=QuantumRisk.RESISTANT_HIGH,
-    symbols=("EVP_sha3_512",),
+    symbols=(
+        "EVP_sha3_512",
+        "sha3_512_desc",
+        "sha3_512_init",
+    ),
     oids=("2.16.840.1.101.3.4.2.10",),  # NIST CSOR arc — sha3-512
     big_integer_constants=(),
     fixed_byte_markers=(),
@@ -832,7 +862,10 @@ SHAKE_128 = DetectionProfile(
     registry_ref="shake-128",
     family="extendable-output-function",
     quantum_risk=QuantumRisk.WEAKENED,
-    symbols=("EVP_shake128",),
+    symbols=(
+        "EVP_shake128",
+        "ossl_der_oid_id_shake128",
+    ),
     oids=("2.16.840.1.101.3.4.2.11",),  # NIST CSOR arc — shake128
     big_integer_constants=(),
     fixed_byte_markers=(),
@@ -843,7 +876,10 @@ SHAKE_256 = DetectionProfile(
     registry_ref="shake-256",
     family="extendable-output-function",
     quantum_risk=QuantumRisk.RESISTANT,
-    symbols=("EVP_shake256",),
+    symbols=(
+        "EVP_shake256",
+        "ossl_der_oid_id_shake256",
+    ),
     oids=("2.16.840.1.101.3.4.2.12",),  # NIST CSOR arc — shake256
     big_integer_constants=(),
     fixed_byte_markers=(),
@@ -854,7 +890,13 @@ RC4 = DetectionProfile(
     registry_ref="rc4",
     family="stream-cipher",
     quantum_risk=QuantumRisk.BROKEN,  # classically broken; prohibited in TLS by RFC 7465
-    symbols=("RC4_set_key", "RC4_options", "EVP_rc4"),
+    symbols=(
+        "RC4_set_key",
+        "RC4_options",
+        "EVP_rc4",
+        "rc4_desc",
+        "EVP_rc4_40",
+    ),
     oids=("1.2.840.113549.3.4",),  # RSADSI encryptionAlgorithm arc — rc4
     big_integer_constants=(),
     # RC4 genuinely has no constants: the KSA initialises its state to the
@@ -1060,6 +1102,9 @@ CAMELLIA = DetectionProfile(
         "Camellia_EncryptBlock",
         "mbedtls_camellia_setkey_enc",
         "mbedtls_camellia_crypt_cbc",
+        "camellia_desc",
+        "Camellia_DecryptBlock",
+        "mbedtls_camellia_crypt_ctr",
     ),
     oids=("1.2.392.200011.61.1.1.1.2",),  # NTT arc, camellia128-cbc
     big_integer_constants=(),
@@ -1428,7 +1473,71 @@ SEED = DetectionProfile(
 )
 
 
+# ---------------------------------------------------------------------------
+# Third batch from the X3 miss list. `nist_hashalgs` resolves to
+# 2.16.840.1.101.3.4.2, cross-checked against the existing shake-256 profile
+# (objects.txt gives `shake256 : nist_hashalgs 12`, and that profile already
+# carries 2.16.840.1.101.3.4.2.12). SM4's chain is
+# member-body 156 -> ISO-CN -> oscca 10197 -> sm-scheme 1 -> 104 2.
+# ---------------------------------------------------------------------------
+
+SHA3_224 = DetectionProfile(
+    registry_ref="sha3-224",
+    family="sponge-hash",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_sha3_224", "sha3_224_desc", "sha3_224_init"),
+    oids=("2.16.840.1.101.3.4.2.7",),  # nist_hashalgs 7
+    big_integer_constants=(),
+    # The Keccak-f[1600] round constants are shared by every SHA-3 and SHAKE
+    # variant, so they identify the permutation and not this digest size --
+    # they belong to the `keccak-f1600` profile, which already carries them.
+    fixed_byte_markers=(),
+    sources=("FIPS 202; OID from the vendored objects.txt (nist_hashalgs 7)",),
+)
+
+SHA3_384 = DetectionProfile(
+    registry_ref="sha3-384",
+    family="sponge-hash",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_sha3_384", "sha3_384_desc", "sha3_384_init"),
+    oids=("2.16.840.1.101.3.4.2.9",),  # nist_hashalgs 9
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=("FIPS 202; OID from the vendored objects.txt (nist_hashalgs 9)",),
+)
+
+SM4 = DetectionProfile(
+    registry_ref="sm4",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_sm4_cbc", "EVP_sm4_cfb128", "EVP_sm4_ecb"),
+    oids=("1.2.156.10197.1.104.2",),  # sm-scheme 104 2 : SM4-CBC
+    big_integer_constants=(),
+    # SM4's S-box is a published 256-byte table and would be a strong marker,
+    # but it was not independently derived in this pass, so it is omitted
+    # rather than transcribed -- the standard this module holds itself to.
+    fixed_byte_markers=(),
+    sources=("GB/T 32907-2016 / RFC 8998; OID from the vendored objects.txt",),
+)
+
+IDEA = DetectionProfile(
+    registry_ref="idea",
+    family="feistel-block-cipher",  # Lai-Massey, closest of the families in use
+    quantum_risk=QuantumRisk.WEAKENED,  # 64-bit block; patent-era, now rare
+    symbols=("EVP_idea_cbc", "EVP_idea_cfb", "EVP_idea_ecb"),
+    oids=("1.3.6.1.4.1.188.7.1.1.2",),  # literal in objects.txt : IDEA-CBC
+    big_integer_constants=(),
+    # IDEA derives its subkeys by rotation and has no fixed table at all.
+    fixed_byte_markers=(),
+    sources=("Lai-Massey / RFC 3058; OID read directly from objects.txt",),
+)
+
+
 ALL_PROFILES: tuple[DetectionProfile, ...] = (
+    SHA3_224,
+    SHA3_384,
+    SM4,
+    IDEA,
     DSA,
     CAST5,
     ARIA,
