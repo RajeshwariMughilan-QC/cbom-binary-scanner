@@ -318,11 +318,115 @@ def _index_member(data: bytes, base: int, name: str | None) -> _Member | None:
     )
 
 
+# --- Mach-O ---------------------------------------------------------------
+#
+# A different format problem, and the difference matters. An ELF symbol
+# carries `st_size`, so containment is exact. Mach-O's `nlist` has **no size
+# field at all**, so the ELF approach cannot be ported: bounding a symbol by
+# the next one is nearest-preceding under another name, and this module
+# refuses that everywhere else.
+#
+# `LC_FUNCTION_STARTS` resolves it for code. The linker emits the exact start
+# address of every function precisely so a debugger can recover boundaries
+# without guessing, so a function's extent really is [start, next_start) --
+# derived from the file, not inferred from layout.
+#
+# Data symbols have no equivalent. There is no `LC_DATA_STARTS`, so a Mach-O
+# data symbol matches its own address and nothing more. That is a narrower
+# claim than the ELF path makes, and it is the honest one.
+
+
+def _macho_member(data: bytes) -> _Member | None:
+    """Index the Mach-O at ``data``, or ``None`` if LIEF is unavailable.
+
+    LIEF is the `macho` extra and may not be installed; this never imports it
+    at module scope, matching `macho.py`, so importing this module never fails
+    on a minimal install.
+    """
+    try:
+        import lief
+    except ImportError:  # pragma: no cover - exercised by the minimal-deps job
+        return None
+
+    lief.logging.disable()  # LIEF logs per failed parse attempt by default
+    try:
+        fat = lief.MachO.parse(data)
+    except Exception:
+        return None
+    if fat is None:
+        return None
+    binary = fat.at(0) if fat.size else None
+    if binary is None:
+        return None
+
+    sections: list[tuple[int, int, int | None]] = []
+    section_of_address: list[tuple[int, int, int]] = []  # (start, end, index)
+    for index, section in enumerate(binary.sections):
+        start = int(section.virtual_address)
+        size = int(section.size)
+        sections.append((int(section.offset), size, start))
+        section_of_address.append((start, start + size, index))
+
+    starts = sorted(int(x) for x in getattr(binary.function_starts, "functions", ()) or ())
+
+    by_section: dict[int, list[Symbol]] = {}
+    for symbol in binary.symbols:
+        if str(getattr(symbol, "type", "")).rsplit(".", 1)[-1] != "SECTION":
+            continue  # undefined/imported: names a dependency, not a location here
+        address = int(symbol.value)
+        holder = next((i for start, end, i in section_of_address if start <= address < end), None)
+        if holder is None:
+            continue
+        # A symbol sitting on a function start gets that function's extent.
+        # Everything else gets zero, which `_containing` reads as "this exact
+        # address only".
+        size = 0
+        if address in starts:
+            position = starts.index(address)
+            following = starts[position + 1] if position + 1 < len(starts) else None
+            section_end = section_of_address[holder][1]
+            size = (min(following, section_end) if following else section_end) - address
+        by_section.setdefault(holder, []).append(
+            Symbol(
+                name=str(symbol.name),
+                section_index=holder,
+                value=address,
+                size=max(size, 0),
+                is_function=address in starts,
+            )
+        )
+    for group in by_section.values():
+        group.sort(key=lambda item: item.value)
+    if not by_section:
+        return None
+
+    return _Member(
+        start=0,
+        name=None,
+        relocatable=False,  # a dylib is linked; values are addresses
+        sections=tuple(sections),
+        by_section=by_section,
+    )
+
+
+def is_macho(data: bytes) -> bool:
+    """Thin or fat Mach-O, either endianness."""
+    return len(data) >= 4 and data[:4] in (
+        b"\xcf\xfa\xed\xfe",
+        b"\xce\xfa\xed\xfe",
+        b"\xfe\xed\xfa\xcf",
+        b"\xfe\xed\xfa\xce",
+        b"\xca\xfe\xba\xbe",
+        b"\xbe\xba\xfe\xca",
+    )
+
+
 def build_symbol_index(data: bytes) -> SymbolIndex:
     """Index an artifact once, for repeated lookups.
 
-    Empty (and harmless) for formats with no ELF symbol table — PE exports and
-    Mach-O are not read here, so a PE artifact simply gets no names from L2 and
+    ELF (bare or inside an `ar` archive) is read natively; Mach-O goes through
+    LIEF, which is the optional `macho` extra and simply yields no names when
+    absent. PE is not read here yet, so a PE artifact gets no names from L2 and
     waits for another route.
     """
     members: list[_Member] = []
@@ -344,4 +448,8 @@ def build_symbol_index(data: bytes) -> SymbolIndex:
         member = _index_member(data, 0, None)
         if member is not None:
             members.append(member)
+    elif is_macho(data):
+        macho = _macho_member(data)
+        if macho is not None:
+            members.append(macho)
     return SymbolIndex(members)
