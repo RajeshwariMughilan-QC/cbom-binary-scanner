@@ -271,6 +271,38 @@ unchanged, consistent with neither carrying an ASN.1 object table. 0 hits in 10 
 random data. `scripts/scorecard.py` and `docs/scorecard/baseline.json` keep this
 measured rather than asserted from here on.
 
+## HKDF and PBKDF2 are undetectable by constants — measured, and now a stated ceiling
+
+The X3 harness puts these at the top of the *stripped* miss list: HKDF missed
+in 40 builds, PBKDF2 in 32. They had stayed there across three rounds of
+profile work, which is the signature of a work item that is not work but a
+limit nobody had written down.
+
+Both were added as symbol-bearing profiles, so they are found in an unstripped
+build. Neither has a constant of its own, and the nearest candidates were
+measured rather than assumed:
+
+| Candidate | Bytes | Libraries containing it |
+|---|--:|---|
+| HKDF expand counter `01..08` | 8 | **all 7** |
+| PBKDF2 `INT(1)` big-endian | 4 | **all 7** |
+| HMAC ipad `0x36` x16 | 16 | 5 |
+| HMAC opad `0x5c` x16 | 16 | 4 |
+| HMAC ipad `0x36` x64 | 64 | **none** |
+| HMAC opad `0x5c` x64 | 64 | **none** |
+
+The two that would actually be specific — the full-block HMAC pads — appear in
+no artifact at all, because implementations XOR them in rather than storing
+them. Everything short enough to be present is present *everywhere*, which is
+the D14 failure mode exactly: a pattern that matches all seven libraries
+identifies none of them.
+
+So **HKDF and PBKDF2 cannot be detected by constant scanning in a stripped
+binary**, and no amount of catalogue work changes that. They are reachable
+three other ways — an unstripped symbol table, an OID in a parsed structure,
+or M6 observing the call — and that is the honest ceiling. Recorded here so
+the harness's miss list is read as a limit rather than a backlog item.
+
 ## Over-allocated limb scanning — measured, and deliberately not shipped
 
 Listed below for several phases as an open gap; now closed as a decision rather than

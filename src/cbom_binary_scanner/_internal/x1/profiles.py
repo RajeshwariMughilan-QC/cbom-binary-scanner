@@ -31,6 +31,14 @@ from cbom_binary_scanner._internal.x1.capa_constants_generated import (
     ENCRYPT_DATA_USING_DES_SP7,
     ENCRYPT_DATA_USING_DES_SP8,
 )
+from cbom_binary_scanner._internal.x1.cipher_tables_generated import (
+    ARIA_SB2,
+    CAST5_S_TABLE0,
+    CAST5_S_TABLE1,
+    CAST5_S_TABLE2,
+    CAST5_S_TABLE3,
+    SM4_SBOX,
+)
 from cbom_binary_scanner._internal.x1.derivations import (
     SHA1_INITIAL_HASH,
     compute_aes_sbox,
@@ -1385,7 +1393,12 @@ CAST5 = DetectionProfile(
     # published as tables rather than derivable, and transcribing 8 KiB of hex
     # was not independently verified in this pass. OpenSSL exports them as
     # `CAST_S_table0..3`, which the symbols above already reach.
-    fixed_byte_markers=(),
+    fixed_byte_markers=(
+        FixedByteMarker("s_table0", CAST5_S_TABLE0),
+        FixedByteMarker("s_table1", CAST5_S_TABLE1),
+        FixedByteMarker("s_table2", CAST5_S_TABLE2),
+        FixedByteMarker("s_table3", CAST5_S_TABLE3),
+    ),
     sources=(
         "RFC 2144; OID resolved from the vendored OpenSSL objects.txt "
         "snapshot (ISO-US 113533 7 66 10)",
@@ -1411,7 +1424,7 @@ ARIA = DetectionProfile(
     # ARIA's S-boxes S1/S2/X1/X2 are real and OpenSSL emits them as file-local
     # tables -- Phase L3 resolves `ossl_aria_encrypt` as their user. Adding
     # them as markers needs the derivation verified first.
-    fixed_byte_markers=(),
+    fixed_byte_markers=(FixedByteMarker("s2", ARIA_SB2),),
     sources=("RFC 5794; symbols confirmed present in the mbedTLS and OpenSSL corpus builds",),
 )
 
@@ -1516,7 +1529,7 @@ SM4 = DetectionProfile(
     # SM4's S-box is a published 256-byte table and would be a strong marker,
     # but it was not independently derived in this pass, so it is omitted
     # rather than transcribed -- the standard this module holds itself to.
-    fixed_byte_markers=(),
+    fixed_byte_markers=(FixedByteMarker("sbox", SM4_SBOX),),
     sources=("GB/T 32907-2016 / RFC 8998; OID from the vendored objects.txt",),
 )
 
