@@ -24,6 +24,10 @@ dependencies = [
     "defusedxml>=0.7",
 ]
 
+[project.scripts]
+# The package was importable but not runnable until this existed.
+cbom-scan = "cbom_binary_scanner._internal.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
