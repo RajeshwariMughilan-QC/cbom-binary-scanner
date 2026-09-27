@@ -48,18 +48,29 @@ def _to_occurrence(record: EvidenceRecord) -> CbomOccurrence:
     location = chain[0] if chain else record.artifact_path
     for part in chain[1:]:
         location += f"!/{part}"
-    # Phase L1's member/section deliberately do NOT go into this string.
-    # `location.file` is already used by the managed-code producers for the
-    # declaring class, which the containment chain also carries in a slightly
-    # different spelling, so appending it duplicated the path. The placement
-    # stays on the evidence record (and the internal document); the CycloneDX
-    # field that actually wants a code location is `symbol`, which Phase L2
-    # fills from the recovered function name.
+    # Phase L1's placement, rendered into `location` because CycloneDX has no
+    # field for an archive member or a section.
+    #
+    # The member is appended only when it adds something. `location.file` is
+    # also used by the managed-code producers for the declaring class, which
+    # the containment chain already carries in a slightly different spelling
+    # (`com/example/Foo` against `com/example/Foo.class`), so appending it
+    # unconditionally duplicated the path -- a regression the first attempt
+    # shipped and a test caught. A chain tail that already starts with the
+    # file name means the chain has said it.
+    tail = chain[-1] if chain else ""
+    member = record.location.file
+    if member and not tail.startswith(member):
+        location += f"!/{member}"
+    if record.location.section:
+        location += f"!{record.location.section}"
     return CbomOccurrence(
         location=location,
         line=record.location.line,
         offset=record.location.offset,
         symbol=record.location.function,
+        section=record.location.section,
+        member=record.location.file,
         evidence_type=record.evidence_type.value,
         producer_module=record.producer_module,
     )

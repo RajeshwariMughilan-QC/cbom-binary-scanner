@@ -259,3 +259,43 @@ def test_a_truncated_blob_yields_nothing_rather_than_partial_data() -> None:
     truncated = _build(module_lines=("dep\tx\tv1",))[:-40]
 
     assert read_build_info(truncated) is None
+
+
+def test_only_crypto_modules_are_flagged_as_crypto_dependencies() -> None:
+    """A Go build lists every dependency and most are not crypto. Emitting
+    all 83 of a real kubectl's as crypto assets would turn a CBOM into an
+    SBOM and bury the findings that matter."""
+    info = read_build_info(
+        _build(
+            module_lines=(
+                "dep\tgolang.org/x/crypto\tv0.17.0",
+                "dep\tgithub.com/go-jose/go-jose/v4\tv4.0.1",
+                "dep\tgithub.com/Azure/go-ansiterm\tv0.0.0-20230124172434",
+                "dep\tgithub.com/cespare/xxhash/v2\tv2.3.0",
+            )
+        )
+    )
+
+    assert info is not None
+    crypto = {d.path: d.version for d in info.dependencies if d.is_crypto}
+
+    assert crypto == {
+        "golang.org/x/crypto": "v0.17.0",
+        "github.com/go-jose/go-jose/v4": "v4.0.1",
+    }
+
+
+def test_a_crypto_sounding_name_is_not_enough() -> None:
+    """An allow-list, not a keyword match: a random-number helper and a
+    config loader both contain the word and neither is a crypto library."""
+    info = read_build_info(
+        _build(
+            module_lines=(
+                "dep\tgithub.com/someone/cryptorand\tv1.0.0",
+                "dep\tgithub.com/someone/encrypted-config\tv1.0.0",
+            )
+        )
+    )
+
+    assert info is not None
+    assert [d for d in info.dependencies if d.is_crypto] == []

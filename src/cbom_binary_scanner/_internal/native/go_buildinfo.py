@@ -246,6 +246,28 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
 _FIPS_SETTING = "fips140"
 
 
+# Module paths whose presence is a cryptographic fact. A Go build lists every
+# dependency, and most are not crypto -- emitting all 83 of `kubectl.exe`'s as
+# crypto assets would turn a CBOM into an SBOM and bury the findings that
+# matter. Matched as a path prefix, so `golang.org/x/crypto/ssh` is covered by
+# its module `golang.org/x/crypto`.
+_CRYPTO_MODULE_PREFIXES: tuple[str, ...] = (
+    "golang.org/x/crypto",
+    "github.com/go-jose/go-jose",
+    "gopkg.in/square/go-jose",
+    "github.com/golang-jwt/jwt",
+    "github.com/dgrijalva/jwt-go",
+    "github.com/cloudflare/circl",
+    "github.com/google/tink/go",
+    "github.com/hashicorp/vault/sdk",
+    "github.com/theupdateframework/notary",
+    "github.com/sigstore/sigstore",
+    "software.sslmate.com/src/go-pkcs12",
+    "filippo.io/edwards25519",
+    "filippo.io/age",
+)
+
+
 @dataclass(frozen=True)
 class GoModule:
     """One module from the build's dependency list, or the main module."""
@@ -253,6 +275,17 @@ class GoModule:
     path: str
     version: str
     is_main: bool = False
+
+    @property
+    def is_crypto(self) -> bool:
+        """Whether this module is a cryptographic dependency.
+
+        A allow-list rather than a keyword match: `github.com/…/cryptorand`
+        is a random-number helper and `…/encrypted-config` is configuration
+        handling, and neither is a crypto library. Guessing from the name
+        would put both in the CBOM.
+        """
+        return any(self.path.startswith(prefix) for prefix in _CRYPTO_MODULE_PREFIXES)
 
 
 @dataclass(frozen=True)

@@ -475,6 +475,30 @@ def _promote_go_build_info(
             )
 
     for module in info.dependencies:
+        if module.is_crypto:
+            # An exact version on a crypto dependency is the most actionable
+            # row a CBOM carries, and a fingerprint alone never reaches the
+            # document -- it only feeds the correlator's version-constraint
+            # rule. Promote it, or the version is computed and dropped.
+            evidence.append(
+                build_algorithm_evidence(
+                    evidence_id=_next_id(id_counter),
+                    artifact_path=artifact_path,
+                    containment_chain=containment,
+                    location=location,
+                    algorithm=SpecificAlgorithm(name=module.path.rsplit("/", 1)[-1]),
+                    evidence_type=EvidenceType.STATIC,
+                    producer_module="M5",
+                    producer_tier=SpecificAlgorithmTier.LIBRARY_DECLARED,
+                    confidence=score(SpecificAlgorithmTier.LIBRARY_DECLARED, 0),
+                    operation="Go module dependency",
+                    detection_method=f"go-buildinfo:dep:{module.path}",
+                    library=module.path,
+                    provided_by=ProvidedBy(
+                        name=module.path, ecosystem="go", version=module.version
+                    ),
+                )
+            )
         fingerprints.append(
             LibraryFingerprint(
                 name=module.path,

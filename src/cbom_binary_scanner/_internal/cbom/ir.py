@@ -38,6 +38,12 @@ class CbomOccurrence:
     line: int | None = None
     offset: int | None = None
     symbol: str | None = None
+    # Phase L1. CycloneDX's occurrences[] has no field for either, so they
+    # are folded into `location` by the adapters and carried whole here --
+    # the internal document exists to hold evidence the published shapes
+    # cannot express.
+    section: str | None = None
+    member: str | None = None
     evidence_type: str | None = None
     producer_module: str | None = None
 
@@ -47,6 +53,8 @@ class CbomOccurrence:
             "line": self.line,
             "offset": self.offset,
             "symbol": self.symbol,
+            "section": self.section,
+            "member": self.member,
             "evidence_type": self.evidence_type,
             "producer_module": self.producer_module,
         }
