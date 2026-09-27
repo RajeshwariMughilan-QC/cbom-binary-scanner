@@ -245,51 +245,6 @@ def _raw_symbols(data: bytes, base: int) -> list[_RawSymbol | None]:
     return []
 
 
-def _symbol_table(data: bytes, base: int) -> list[Symbol | None]:
-    """Symbols indexed by symbol-table position, so a relocation's index can be
-    resolved. `symbols_of` filters to defined OBJECT/FUNC, which loses the
-    positional correspondence relocations depend on — hence the separate walk
-    that keeps holes as ``None``."""
-    header = _elf_header(data, base)
-    if header is None:
-        return []
-    is64, endian, _e_type, shoff, shentsize, shnum = header
-    from cbom_binary_scanner._internal.native.symbols import (
-        _SHT_SYMTAB,
-        _SYM32_SIZE,
-        _SYM64_SIZE,
-        _read_symbol,
-    )
-
-    for index in range(shnum):
-        entry = base + shoff + index * shentsize
-        try:
-            if struct.unpack_from(f"{endian}I", data, entry + 4)[0] != _SHT_SYMTAB:
-                continue
-            if is64:
-                sh_offset, sh_size = struct.unpack_from(f"{endian}QQ", data, entry + 24)
-                sh_link = struct.unpack_from(f"{endian}I", data, entry + 40)[0]
-            else:
-                sh_offset, sh_size = struct.unpack_from(f"{endian}II", data, entry + 16)
-                sh_link = struct.unpack_from(f"{endian}I", data, entry + 24)[0]
-            link = base + shoff + sh_link * shentsize
-            if is64:
-                str_off, str_size = struct.unpack_from(f"{endian}QQ", data, link + 24)
-            else:
-                str_off, str_size = struct.unpack_from(f"{endian}II", data, link + 16)
-        except struct.error:
-            continue
-        strings = data[base + str_off : base + str_off + str_size]
-        size = _SYM64_SIZE if is64 else _SYM32_SIZE
-        return [
-            _read_symbol(data, position, strings, is64=is64, endian=endian)
-            for position in range(
-                base + sh_offset, min(base + sh_offset + sh_size, len(data)), size
-            )
-        ]
-    return []
-
-
 def _index_member(data: bytes, base: int, name: str | None) -> _MemberXrefs | None:
     relocations = _relocations(data, base)
     if not relocations:
