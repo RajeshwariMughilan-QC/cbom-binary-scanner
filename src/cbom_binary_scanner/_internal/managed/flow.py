@@ -72,6 +72,18 @@ StackEntry = tuple[str, ...]
 _OPAQUE: StackEntry = ()
 
 
+def _concat_candidates(rec: StackEntry, arg: StackEntry) -> StackEntry:
+    if not rec or not arg:
+        return _OPAQUE
+    res: list[str] = []
+    for r in rec:
+        for a in arg:
+            combined = r + a
+            if combined and combined not in res:
+                res.append(combined)
+    return tuple(res)
+
+
 def descriptor_params(descriptor: str) -> list[str]:
     """Parse a JVM method descriptor's parameter list into field descriptors
     (e.g. `"(Ljava/lang/String;I)V"` -> `["Ljava/lang/String;", "I"]`)."""
@@ -218,7 +230,10 @@ def simulate(
             stack.append((insn.text,))
             continue
         if insn.kind is InsnKind.NEW:
-            stack.append(_OPAQUE)
+            if insn.text in ("java/lang/StringBuilder", "java/lang/StringBuffer"):
+                stack.append(("",))
+            else:
+                stack.append(_OPAQUE)
             continue
         if insn.kind is InsnKind.GETSTATIC:
             stack.append(_OPAQUE)  # field-constant resolution not yet implemented
@@ -231,6 +246,49 @@ def simulate(
             pops = arg_count + (1 if has_receiver else 0)
             if len(stack) < pops:
                 return  # stack underflow — simulation has desynced, stop honestly
+
+            owner = insn.member.owner_internal_name
+            name = insn.member.member_name
+
+            if owner in ("java/lang/StringBuilder", "java/lang/StringBuffer"):
+                if name == "<init>":
+                    arg_candidates = stack[-pops + 1] if arg_count >= 1 else ("",)
+                    del stack[-pops:]
+                    if stack and (stack[-1] == _OPAQUE or stack[-1] == ("",)):
+                        stack[-1] = arg_candidates
+                    continue
+                if name == "append":
+                    rec = stack[-pops]
+                    arg = stack[-pops + 1] if arg_count >= 1 else _OPAQUE
+                    concatenated = _concat_candidates(rec, arg)
+                    del stack[-pops:]
+                    stack.append(concatenated)
+                    continue
+                if name == "toString":
+                    rec = stack[-pops]
+                    del stack[-pops:]
+                    stack.append(rec)
+                    continue
+            elif owner == "java/lang/String":
+                if name == "concat" and arg_count == 1:
+                    rec = stack[-pops]
+                    arg = stack[-pops + 1]
+                    concatenated = _concat_candidates(rec, arg)
+                    del stack[-pops:]
+                    stack.append(concatenated)
+                    continue
+                # Static, so its one argument is the top of the stack — not
+                # `stack[-pops + 1]`, which for a static call is `stack[0]`.
+                # Only the Object overload passes a string through unchanged.
+                if (
+                    name == "valueOf"
+                    and insn.member.descriptor == "(Ljava/lang/Object;)Ljava/lang/String;"
+                ):
+                    arg = stack[-1]
+                    del stack[-pops:]
+                    stack.append(arg)
+                    continue
+
             if pops:
                 del stack[-pops:]
             if not descriptor_returns_void(insn.member.descriptor):

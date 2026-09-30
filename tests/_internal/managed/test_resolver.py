@@ -356,3 +356,109 @@ def test_self_referential_cycle_does_not_hang_or_crash() -> None:
     )
     result = analyze_managed_classes((cycle_class,), "artifact.jar", ())
     assert [e for e in result.evidence if e.location.function == "useIt"] == []
+
+
+def test_stringbuilder_concat_resolves_crypto_transformation() -> None:
+    sb_init = MemberRef("java/lang/StringBuilder", "<init>", "(Ljava/lang/String;)V")
+    sb_append = MemberRef(
+        "java/lang/StringBuilder",
+        "append",
+        "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+    )
+    sb_tostring = MemberRef("java/lang/StringBuilder", "toString", "()Ljava/lang/String;")
+    cipher_getinstance = MemberRef("javax/crypto/Cipher", "getInstance", "(Ljava/lang/String;)V")
+
+    method = ParsedMethod(
+        name="concatCipher",
+        descriptor="()V",
+        is_native=False,
+        instructions=(
+            _insn(InsnKind.NEW, text="java/lang/StringBuilder", opcode=op.NEW),
+            _insn(InsnKind.OTHER, opcode=op.DUP),
+            _insn(InsnKind.LDC_STRING, text="AES"),
+            _insn(InsnKind.INVOKE, member=sb_init, opcode=op.INVOKESPECIAL),
+            _insn(InsnKind.LDC_STRING, text="/GCM/NoPadding"),
+            _insn(InsnKind.INVOKE, member=sb_append, opcode=op.INVOKEVIRTUAL),
+            _insn(InsnKind.INVOKE, member=sb_tostring, opcode=op.INVOKEVIRTUAL),
+            _insn(InsnKind.INVOKE, member=cipher_getinstance, opcode=op.INVOKESTATIC),
+        ),
+    )
+    cls = ParsedClass(
+        this_class="pkg/ConcatDemo",
+        super_class="java/lang/Object",
+        fields=(),
+        methods=(method,),
+    )
+    result = analyze_managed_classes((cls,), "artifact.jar", ())
+    matched = [e for e in result.evidence if e.location.function == "concatCipher"]
+    assert len(matched) == 1
+    assert hypothesis_name(matched[0].hypothesis) == "AES"
+    assert matched[0].parameters.mode == "GCM"
+    assert matched[0].parameters.padding == "NoPadding"
+
+
+def test_string_concat_resolves_crypto_transformation() -> None:
+    string_concat = MemberRef(
+        "java/lang/String", "concat", "(Ljava/lang/String;)Ljava/lang/String;"
+    )
+    cipher_getinstance = MemberRef("javax/crypto/Cipher", "getInstance", "(Ljava/lang/String;)V")
+
+    method = ParsedMethod(
+        name="stringConcatCipher",
+        descriptor="()V",
+        is_native=False,
+        instructions=(
+            _insn(InsnKind.LDC_STRING, text="AES"),
+            _insn(InsnKind.LDC_STRING, text="/CBC/PKCS5Padding"),
+            _insn(InsnKind.INVOKE, member=string_concat, opcode=op.INVOKEVIRTUAL),
+            _insn(InsnKind.INVOKE, member=cipher_getinstance, opcode=op.INVOKESTATIC),
+        ),
+    )
+    cls = ParsedClass(
+        this_class="pkg/StringConcatDemo",
+        super_class="java/lang/Object",
+        fields=(),
+        methods=(method,),
+    )
+    result = analyze_managed_classes((cls,), "artifact.jar", ())
+    matched = [e for e in result.evidence if e.location.function == "stringConcatCipher"]
+    assert len(matched) == 1
+    assert hypothesis_name(matched[0].hypothesis) == "AES"
+    assert matched[0].parameters.mode == "CBC"
+    assert matched[0].parameters.padding == "PKCS5Padding"
+
+
+def test_static_value_of_reads_the_top_of_the_stack_not_the_bottom() -> None:
+    # javac's shape for `"AES".concat(String.valueOf(o))`: the receiver "AES"
+    # sits *below* valueOf's argument. Reading stack[0] for the static call
+    # once resolved this to "AESAES".
+    value_of = MemberRef("java/lang/String", "valueOf", "(Ljava/lang/Object;)Ljava/lang/String;")
+    string_concat = MemberRef(
+        "java/lang/String", "concat", "(Ljava/lang/String;)Ljava/lang/String;"
+    )
+    cipher_getinstance = MemberRef("javax/crypto/Cipher", "getInstance", "(Ljava/lang/String;)V")
+
+    method = ParsedMethod(
+        name="valueOfUnderReceiver",
+        descriptor="()V",
+        is_native=False,
+        instructions=(
+            _insn(InsnKind.LDC_STRING, text="AES"),
+            _insn(InsnKind.LDC_STRING, text="/GCM/NoPadding"),
+            _insn(InsnKind.INVOKE, member=value_of, opcode=op.INVOKESTATIC),
+            _insn(InsnKind.INVOKE, member=string_concat, opcode=op.INVOKEVIRTUAL),
+            _insn(InsnKind.INVOKE, member=cipher_getinstance, opcode=op.INVOKESTATIC),
+        ),
+    )
+    cls = ParsedClass(
+        this_class="pkg/ValueOfDemo",
+        super_class="java/lang/Object",
+        fields=(),
+        methods=(method,),
+    )
+    result = analyze_managed_classes((cls,), "artifact.jar", ())
+    matched = [e for e in result.evidence if e.location.function == "valueOfUnderReceiver"]
+    assert len(matched) == 1
+    assert hypothesis_name(matched[0].hypothesis) == "AES"
+    assert matched[0].parameters.mode == "GCM"
+    assert matched[0].parameters.padding == "NoPadding"
