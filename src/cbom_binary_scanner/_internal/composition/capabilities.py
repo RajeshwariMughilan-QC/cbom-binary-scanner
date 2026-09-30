@@ -6,8 +6,10 @@ docs/decisions/0007-composition-fingerprinting-scope.md)."""
 
 from __future__ import annotations
 
+import importlib.util
 import re
 from dataclasses import dataclass
+from typing import Any
 
 from cbom_binary_scanner._internal.composition.library_profiles import (
     ALL_LIBRARY_PROFILES,
@@ -74,3 +76,63 @@ def capabilities_for(name: str, version: str | None) -> LibraryCapabilities:
             algorithms.update(cutover.algorithms_added)
 
     return LibraryCapabilities(algorithms_present=frozenset(algorithms), resolved=True)
+
+
+@dataclass(frozen=True)
+class EngineCapability:
+    name: str
+    available: bool
+    extra_name: str
+    description: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "available": self.available,
+            "extra_name": self.extra_name,
+            "description": self.description,
+        }
+
+
+@dataclass(frozen=True)
+class HostCapabilitiesManifest:
+    engines: tuple[EngineCapability, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "engines": [engine.to_dict() for engine in self.engines],
+            "all_extras_available": all(engine.available for engine in self.engines),
+        }
+
+
+_ENGINE_SPECS = (
+    ("lief", "macho", "Mach-O binary format parsing and native symbol extraction"),
+    ("androguard", "android", "Android DEX bytecode and Keystore factory resolution"),
+    ("frida", "dynamic", "Frida runtime API instrumentation and dynamic hooking"),
+    ("cryptography", "certs", "X.509 certificate and PKCS12 keystore parsing"),
+    # The pyjks distribution installs its module as `jks`, not `pyjks`.
+    ("jks", "certs", "Java KeyStore (JKS) binary parsing"),
+    ("yaml", "certs", "Spring Security YAML configuration parsing"),
+    ("rpmfile", "archives", "RPM package extraction"),
+    ("pycdlib", "archives", "ISO 9660 disk image extraction"),
+    ("zstandard", "archives", "Zstandard streaming decompression"),
+    ("defusedxml", "core", "XML security parser (XXE protection)"),
+    ("yara", "core", "YARA signature scanning"),
+)
+
+
+def get_host_capabilities_manifest() -> HostCapabilitiesManifest:
+    """Probes the host Python environment for optional dependency engines and
+    returns a diagnostic capabilities manifest."""
+    capabilities: list[EngineCapability] = []
+    for mod_name, extra_name, description in _ENGINE_SPECS:
+        available = importlib.util.find_spec(mod_name) is not None
+        capabilities.append(
+            EngineCapability(
+                name=mod_name,
+                available=available,
+                extra_name=extra_name,
+                description=description,
+            )
+        )
+    return HostCapabilitiesManifest(engines=tuple(capabilities))

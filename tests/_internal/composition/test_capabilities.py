@@ -5,7 +5,10 @@ hand-citable cutover (OpenSSL 3.5.0, wolfSSL 5.7.4/5.8.0), plus the honest
 
 from __future__ import annotations
 
-from cbom_binary_scanner._internal.composition.capabilities import capabilities_for
+from cbom_binary_scanner._internal.composition.capabilities import (
+    capabilities_for,
+    get_host_capabilities_manifest,
+)
 
 
 def test_openssl_below_cutover_has_no_pqc_algorithms() -> None:
@@ -83,3 +86,16 @@ def test_version_with_trailing_qualifier_still_resolves() -> None:
     caps = capabilities_for("OpenSSL", "3.5.0-beta1")
     assert caps.resolved is True
     assert caps.algorithms_present == frozenset({"ML-KEM", "ML-DSA", "SLH-DSA"})
+
+
+def test_get_host_capabilities_manifest_returns_engines() -> None:
+    manifest = get_host_capabilities_manifest()
+    as_dict = manifest.to_dict()
+
+    assert "engines" in as_dict
+    assert isinstance(as_dict["engines"], list)
+    assert len(as_dict["engines"]) > 0
+    engine_names = {engine["name"] for engine in as_dict["engines"]}
+    assert "defusedxml" in engine_names
+    assert "lief" in engine_names
+    assert "androguard" in engine_names

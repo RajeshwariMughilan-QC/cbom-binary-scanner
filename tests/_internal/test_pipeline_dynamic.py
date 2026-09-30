@@ -353,6 +353,23 @@ def test_the_public_scan_entry_point_accepts_a_dynamic_request(
     assert result.dynamic.attempted is True
 
 
+def test_the_public_scan_entry_point_accepts_boolean_dynamic_flag(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    artifact = _elf(tmp_path / "client")
+    _patch_observe(monkeypatch, events=[_tls_event()])
+
+    result = cbom_binary_scanner.scan(
+        artifact,
+        logger=logging.getLogger("test"),
+        temp_dir_factory=tempfile.TemporaryDirectory,
+        dynamic=True,
+    )
+
+    assert result.dynamic is not None
+    assert result.dynamic.attempted is True
+
+
 def test_a_failed_workload_reaches_the_scan_result_as_partial_coverage(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

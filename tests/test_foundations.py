@@ -38,10 +38,14 @@ def test_public_surface_is_exactly_scan_observe_and_emit_cbom() -> None:
         "DynamicObservation",
         "DynamicRunSummary",
         "HostCapabilities",
+        "EngineCapability",
+        "HostCapabilitiesManifest",
+        "get_host_capabilities_manifest",
     }
     assert callable(cbom_binary_scanner.scan)
     assert callable(cbom_binary_scanner.emit_cbom)
     assert callable(cbom_binary_scanner.observe)
+    assert callable(cbom_binary_scanner.get_host_capabilities_manifest)
 
 
 def test_importing_package_has_no_side_effects() -> None:

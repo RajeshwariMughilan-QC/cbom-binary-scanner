@@ -31,7 +31,10 @@ from cbom_binary_scanner._internal.correlator.correlate import correlate
 from cbom_binary_scanner._internal.dispatch.router import AnalyzerTarget, WorkPlan, route
 from cbom_binary_scanner._internal.dynamic.normalize import to_evidence
 from cbom_binary_scanner._internal.dynamic.observe import DynamicObservation, observe
-from cbom_binary_scanner._internal.dynamic.plan import ObservationRequest
+from cbom_binary_scanner._internal.dynamic.plan import (
+    ARTIFACT_PLACEHOLDER,
+    ObservationRequest,
+)
 from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
 from cbom_binary_scanner._internal.evidence import (
     CertificateMaterial,
@@ -1226,20 +1229,22 @@ def scan_artifact(
     logger: Logger,
     temp_dir_factory: TempDirFactory,
     limits: ExtractLimits | None = None,
-    dynamic: ObservationRequest | None = None,
+    dynamic: ObservationRequest | bool | None = None,
 ) -> ScanResult:
     """Extracts, routes, and analyzes every file reachable from ``path``,
     returning one aggregated :class:`ScanResult`. The only function this
     package's public ``scan()`` entry point calls.
 
-    ``dynamic`` is opt-in and off by default: with ``None`` nothing here
-    launches a process and the result is exactly what it has always been.
-    When supplied, the dynamic pass runs after static analysis and before the
-    extraction tree is cleaned up, and its observations join the static
-    records in a single correlation over both — `RUNTIME_OBSERVED` evidence
-    outranks static evidence by its confidence tier alone, so no correlator
-    rule needed to learn about it."""
+    ``dynamic`` is opt-in and off by default: with ``None`` or ``False`` nothing here
+    launches a process and the result is static. When ``True`` or an
+    :class:`ObservationRequest` is supplied, the dynamic pass runs after
+    static analysis and before the extraction tree is cleaned up."""
     resolved_limits = limits or ExtractLimits()
+    resolved_dynamic = (
+        ObservationRequest(launch=(ARTIFACT_PLACEHOLDER,))
+        if dynamic is True
+        else (None if dynamic is False else dynamic)
+    )
     evidence: list[EvidenceRecord] = []
     coverage: list[CoverageRecord] = []
     fingerprints: list[LibraryFingerprint] = []
@@ -1316,9 +1321,9 @@ def scan_artifact(
             coverage.extend(dex_coverage)
 
         # Still inside the extraction lifetime — see `_run_dynamic_pass`.
-        if dynamic is not None:
+        if resolved_dynamic is not None:
             dyn_evidence, dyn_coverage, dynamic_summary = _run_dynamic_pass(
-                dynamic,
+                resolved_dynamic,
                 artifact_path=path,
                 tmp_dir=tmp_dir,
                 files=extraction.files,

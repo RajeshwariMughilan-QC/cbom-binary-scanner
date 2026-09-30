@@ -151,3 +151,15 @@ def test_max_depth_is_accepted(tmp_path: Path, capsys: pytest.CaptureFixture[str
 
     assert code == 0
     capsys.readouterr()
+
+
+def test_preflight_option_prints_capabilities_manifest_and_exits_zero(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    code = main(["--preflight"])
+
+    assert code == 0
+    output = json.loads(capsys.readouterr().out)
+    assert "engines" in output
+    assert "all_extras_available" in output
+    assert any(engine["name"] == "defusedxml" for engine in output["engines"])

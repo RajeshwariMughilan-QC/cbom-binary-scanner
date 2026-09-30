@@ -17,6 +17,11 @@ from __future__ import annotations
 from pathlib import Path
 
 from cbom_binary_scanner._internal.cbom.emit import CbomOutput, emit_cbom
+from cbom_binary_scanner._internal.composition.capabilities import (
+    EngineCapability,
+    HostCapabilitiesManifest,
+    get_host_capabilities_manifest,
+)
 from cbom_binary_scanner._internal.dynamic.observe import DynamicObservation, observe
 from cbom_binary_scanner._internal.dynamic.plan import HostCapabilities, ObservationRequest
 from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
@@ -29,11 +34,14 @@ __all__ = [
     "CbomOutput",
     "DynamicObservation",
     "DynamicRunSummary",
+    "EngineCapability",
     "ExtractLimits",
     "HostCapabilities",
+    "HostCapabilitiesManifest",
     "ObservationRequest",
     "ScanResult",
     "emit_cbom",
+    "get_host_capabilities_manifest",
     "observe",
     "scan",
 ]
@@ -47,7 +55,7 @@ def scan(
     logger: Logger,
     temp_dir_factory: TempDirFactory,
     limits: ExtractLimits | None = None,
-    dynamic: ObservationRequest | None = None,
+    dynamic: ObservationRequest | bool | None = None,
 ) -> ScanResult:
     """Scans a single input artifact and returns everything found.
 

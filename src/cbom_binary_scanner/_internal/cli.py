@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from cbom_binary_scanner._internal.cbom.emit import emit_cbom
+from cbom_binary_scanner._internal.composition.capabilities import get_host_capabilities_manifest
 from cbom_binary_scanner._internal.evidence import hypothesis_name
 from cbom_binary_scanner._internal.ingest.extract import ExtractLimits
 from cbom_binary_scanner._internal.pipeline import scan_artifact
@@ -49,7 +50,12 @@ def _build_parser() -> argparse.ArgumentParser:
             "2 if the artifact could not be read."
         ),
     )
-    parser.add_argument("artifact", type=Path, help="file to scan")
+    parser.add_argument("artifact", type=Path, nargs="?", default=None, help="file to scan")
+    parser.add_argument(
+        "--preflight",
+        action="store_true",
+        help="print host system capability manifest (available optional engines) and exit",
+    )
     parser.add_argument(
         "--format",
         choices=_FORMATS,
@@ -126,7 +132,16 @@ def _summary(result: Any) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = _build_parser().parse_args(argv)
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+
+    if args.preflight:
+        manifest = get_host_capabilities_manifest()
+        print(json.dumps(manifest.to_dict(), indent=2, sort_keys=True))
+        return 0
+
+    if args.artifact is None:
+        parser.error("the following arguments are required: artifact")
 
     logging.basicConfig(
         level=logging.ERROR if args.quiet else logging.INFO,
