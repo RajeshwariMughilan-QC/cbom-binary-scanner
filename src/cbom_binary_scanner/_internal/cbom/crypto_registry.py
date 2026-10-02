@@ -314,6 +314,31 @@ _HASHES: dict[str, RegistryEntry] = {
     )
 }
 
+# Names N3c (instruction-operand constants) can now emit that had no entry.
+# Primitive and family only: each family is a value of the vendored CycloneDX
+# 1.7 algorithmFamiliesEnum. Security levels are left None rather than
+# inferred — NIST's PQC categories are defined against AES and SHA-256/384
+# specifically, and nothing here cites a category for these.
+_HASH_AND_MAC_FAMILY_ONLY: dict[str, RegistryEntry] = {
+    name: RegistryEntry(
+        primitive=primitive,
+        algorithm_family=family,
+        classical_security_level=None,
+        nist_quantum_security_level=None,
+        migration_replacement=None,
+        harvest_now_decrypt_later=False,
+        source="CycloneDX 1.7 algorithmFamiliesEnum (vendored); primitive per FIPS 180-4 / "
+        "RFC 8439 / SipHash paper",
+    )
+    for name, primitive, family in (
+        ("SHA224", "hash", "SHA-2"),
+        ("SHA512224", "hash", "SHA-2"),
+        ("SHA512256", "hash", "SHA-2"),
+        ("SIPHASH", "mac", "SipHash"),
+        ("POLY1305", "mac", "Poly1305"),
+    )
+}
+
 # --- x1's other N3b bignum-scanner registry_ref names (broken by Shor's
 # algorithm — curves and finite-field DH groups, same as the JVM/.NET-named
 # asymmetric entries above, just under x1's own naming convention). ---
@@ -566,6 +591,7 @@ _REGISTRY: dict[str, RegistryEntry] = {
     **_CLASSICALLY_WEAK,
     **_SYMMETRIC,
     **_HASHES,
+    **_HASH_AND_MAC_FAMILY_ONLY,
     **_X1_ASYMMETRIC,
     **_PQC_STANDARDIZED,
     **_PQC_UNSTANDARDIZED,

@@ -151,6 +151,11 @@ class CoverageFlag(Enum):
     # its linked-library/imported-symbol extraction (native/macho.py)
     # cannot run without it. Same degrade pattern as ANDROID_LIB_MISSING.
     MACHO_LIB_MISSING = "machoLibMissing"
+    # The optional `capstone` dependency (the `disasm` extra) isn't installed,
+    # so N3c — constants carried as instruction operands, which is how a
+    # compiler emits MD5/SHA-1/SHA-2 initial values and round constants — did
+    # not run on native code. Contiguous-table constants (N3) still did.
+    DISASM_LIB_MISSING = "disasmLibMissing"
     # Phase 9 (M6 dynamic analysis, docs/decisions/0009-m6-dynamic-analysis-kickoff.md).
     # The feasibility gate (M6.0) skipped this target outright — e.g. a bare
     # `.so`/`.dll` with nothing to call it, or firmware needing unknown
@@ -256,6 +261,7 @@ COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.ARTIFACT_CONFIG_NOT_RECOGNIZED,
         CoverageFlag.ANDROID_LIB_MISSING,
         CoverageFlag.MACHO_LIB_MISSING,
+        CoverageFlag.DISASM_LIB_MISSING,
         CoverageFlag.DYNAMIC_NOT_ATTEMPTED,
         CoverageFlag.DYNAMIC_BLOCKED_BY_HOST_PRIVILEGE,
         CoverageFlag.DYNAMIC_STATIC_LINK_REQUIRES_EBPF,
@@ -353,6 +359,7 @@ class SpecificAlgorithmTier(Enum):
     N2_METADATA = "n2_metadata"
     N3_CONSTANTS = "n3_constants"
     N3B_BIGNUM = "n3b_bignum"
+    N3C_INSTRUCTION_CONSTANTS = "n3c_instruction_constants"
     N4_HEURISTIC = "n4_heuristic"
     N6_BEHAVIORAL = "n6_behavioral"
     # Dynamic (M6, deferred — see docs/decisions/0001-phase-plan.md).

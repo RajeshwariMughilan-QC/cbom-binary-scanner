@@ -91,6 +91,10 @@ from cbom_binary_scanner._internal.native.go_pclntab import (
     is_go_binary,
     scan_go_symbols,
 )
+from cbom_binary_scanner._internal.native.instruction_constants import (
+    capstone_available,
+    scan_instruction_constants,
+)
 from cbom_binary_scanner._internal.native.metadata import analyze_native_metadata
 from cbom_binary_scanner._internal.native.oid_scanner import scan_oids
 from cbom_binary_scanner._internal.native.packer import detect_packer
@@ -301,6 +305,34 @@ def _promote_bignum_hits(
                 confidence=score(SpecificAlgorithmTier.N3B_BIGNUM, 0),
                 operation="big-integer constant match",
                 detection_method=f"bignum:{hit.constant_name}:{hit.representation.value}",
+            )
+        )
+    return records
+
+
+def _promote_instruction_constant_hits(
+    data: bytes,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+    symbols: SymbolIndex | None = None,
+    xrefs: XrefIndex | None = None,
+) -> list[EvidenceRecord]:
+    records = []
+    for hit in scan_instruction_constants(data):
+        records.append(
+            build_algorithm_evidence(
+                evidence_id=_next_id(id_counter),
+                artifact_path=artifact_path,
+                containment_chain=containment,
+                location=_locate(data, hit.offset, symbols, xrefs),
+                algorithm=SpecificAlgorithm(name=hit.registry_ref),
+                evidence_type=EvidenceType.STATIC,
+                producer_module="M3",
+                producer_tier=SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS,
+                confidence=score(SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS, 0),
+                operation="instruction-operand constants",
+                detection_method=f"insn-constants:{hit.rule}:{hit.matched}/{hit.total}",
             )
         )
     return records
@@ -827,6 +859,19 @@ def _analyze_native_bytes(
     evidence.extend(
         _promote_oid_hits(data, artifact_path, containment.as_tuple(), id_counter, symbols, xrefs)
     )
+    if capstone_available():
+        evidence.extend(
+            _promote_instruction_constant_hits(
+                data, artifact_path, containment.as_tuple(), id_counter, symbols, xrefs
+            )
+        )
+    else:
+        coverage.append(
+            CoverageRecord(
+                CoverageFlag.DISASM_LIB_MISSING,
+                detail="capstone not installed — install the 'disasm' extra for N3c",
+            )
+        )
 
     go_evidence, go_coverage = _promote_go_symbol_hits(
         data, artifact_path, containment.as_tuple(), id_counter

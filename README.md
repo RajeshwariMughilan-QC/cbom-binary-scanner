@@ -23,7 +23,7 @@ per-phase design docs as they land, and the two design documents this build foll
 ```bash
 python -m venv .venv
 .venv\Scripts\activate        # Windows
-pip install -e ".[dev,all]"   # `all` = archives,certs,android,macho — every gate needs it
+pip install -e ".[dev,all]"   # `all` = archives,certs,android,macho,disasm — every gate needs it
 pre-commit install
 
 ruff check .

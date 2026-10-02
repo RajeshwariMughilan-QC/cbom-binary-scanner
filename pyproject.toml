@@ -66,6 +66,11 @@ macho = [
     # optional native-parsing dependency here.
     "lief>=1.0.0",
 ]
+# N3c (instruction-operand constants, docs/research/0006). Capstone is BSD,
+# verified in docs/research/0001; wheels for every platform this targets.
+disasm = [
+    "capstone>=5.0.6,<6",
+]
 # Every quality gate needs the *complete* optional-dependency set, not just
 # `dev`. Measured, not assumed — in a `.[dev]`-only environment `mypy` reports
 # 15 `import-not-found` errors (`lief`, `cryptography`, `pycdlib`, `zstandard`
@@ -82,7 +87,7 @@ macho = [
 # Recursive self-reference so README, Makefile, and CI all install one name and
 # cannot drift out of sync — that drift is exactly what left CI's `typecheck`
 # and `test` jobs red while every local gate reported green.
-all = ["cbom-binary-scanner[archives,certs,android,macho]"]
+all = ["cbom-binary-scanner[archives,certs,android,macho,disasm]"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cbom_binary_scanner"]
@@ -184,6 +189,11 @@ show_error_codes = true
 [[tool.mypy.overrides]]
 # yara-python ships no type stubs / py.typed marker.
 module = "yara"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# capstone ships no type stubs / py.typed marker.
+module = ["capstone", "capstone.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

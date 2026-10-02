@@ -79,6 +79,11 @@ _TABLE: dict[tuple[ProducerTier, int], Confidence] = {
     (SpecificAlgorithmTier.N3_CONSTANTS, 0): Confidence.MEDIUM,
     (SpecificAlgorithmTier.N3_CONSTANTS, 1): Confidence.HIGH,
     (SpecificAlgorithmTier.N3_CONSTANTS, 2): Confidence.HIGH,
+    # Same standing as N3: constants naming an algorithm, found as instruction
+    # operands inside one function instead of as a contiguous table.
+    (SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS, 0): Confidence.MEDIUM,
+    (SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS, 1): Confidence.HIGH,
+    (SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS, 2): Confidence.HIGH,
     (SpecificAlgorithmTier.N3B_BIGNUM, 0): Confidence.MEDIUM,
     (SpecificAlgorithmTier.N3B_BIGNUM, 1): Confidence.HIGH,
     (SpecificAlgorithmTier.N3B_BIGNUM, 2): Confidence.HIGH,
