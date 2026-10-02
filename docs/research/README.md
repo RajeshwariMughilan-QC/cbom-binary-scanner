@@ -56,3 +56,12 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   Adopts scan-time rules over structured symbol tables only, with a vocabulary compiled from
   CycloneDX, OpenSSL, BouncyCastle, Conscrypt and liboqs; adds Nettle, libgcrypt, Crypto++,
   LibreSSL and AWS-LC, several versions each, and Debian `symbols` files as version data.
+- [0006 — Identifying algorithms from constants carried in instructions](0006-instruction-constant-identification.md)
+  — the N3c tier: compilers emit hash IVs and round constants as instruction operands, one
+  word per instruction, so contiguous-table matching misses them. Capstone-based operand
+  matching scoped per function, width-exact, distinguishing words only.
+- [0007 — Constant tables for the remaining primitives](0007-primitive-constant-tables.md) —
+  RC2, SEED, ARIA, Camellia, Whirlpool, SM3, GOST, Streebog/Kuznyechik and BLAKE2 tables parsed
+  from vendored RFC text rather than typed, required to occur in a real build, and gated by
+  known-answer tests; stripped OpenSSL recall 21/27 -> 27/27. Records what was not done
+  (Salsa20, IDEA, RIPEMD-160 immediates).

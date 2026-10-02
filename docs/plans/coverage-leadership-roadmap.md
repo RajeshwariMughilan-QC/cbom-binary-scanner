@@ -340,3 +340,13 @@ precision loss on non-crypto binaries and the suite green. Two levers remain, in
 Stripped builds (75.8%) are a constants problem, not a symbols problem: they are W5's job
 (BLAKE2 σ, RC2, SEED, SM3, Whirlpool, FFDHE groups), and the misses listed by
 `scripts/reference_recall.py --misses` are its worklist.
+
+### W5 progress (2026-10-02)
+
+First slice landed: `scripts/generate_primitive_tables.py` parses RC2, SEED, ARIA, Camellia,
+GOST R 34.11-94 / 34.12 / 34.11-2012, BLAKE2 and SM3 constants out of vendored RFC text
+(`vendor/ietf-cipher-specs/`), derives Whirlpool, requires every emitted layout to occur in a
+corpus build, and gates behaviour with KATs (`tests/_internal/x1/test_primitive_tables.py`).
+Stripped reference recall 88/99 -> 95/99, unstripped 483/497 -> 487/497, 0 scorecard
+identities lost. A lone BLAKE2-style IV no longer reports SHA-2. See dossier
+[0007](../research/0007-primitive-constant-tables.md) for what was not done.

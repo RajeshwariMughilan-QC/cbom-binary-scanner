@@ -457,6 +457,37 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="ietf-cipher-specs",
+        license_note=(
+            "IETF Trust (RFC 5794 onward and the draft: Trust Legal Provisions) or "
+            "Internet Society (RFC 2268/3713/4269/4357: Full Copyright Statement permits "
+            "unmodified copies) -- RFC text reproduced unmodified, read at generation "
+            "time only"
+        ),
+        why=(
+            "W5 normative sources for constant tables that cannot be derived "
+            "arithmetically (RC2 PITABLE, SEED, ARIA, Camellia, GOST 28147-89 and "
+            "Streebog/Kuznyechik S-boxes, SM3 IV). `scripts/generate_primitive_tables.py` "
+            "parses the tables out of the specification text and refuses to emit one that "
+            "disagrees with the same table lifted from a compiled build."
+        ),
+        files=(
+            ("rfc2268.txt", "https://www.rfc-editor.org/rfc/rfc2268.txt"),
+            ("rfc3713.txt", "https://www.rfc-editor.org/rfc/rfc3713.txt"),
+            ("rfc4269.txt", "https://www.rfc-editor.org/rfc/rfc4269.txt"),
+            ("rfc4357.txt", "https://www.rfc-editor.org/rfc/rfc4357.txt"),
+            ("rfc5794.txt", "https://www.rfc-editor.org/rfc/rfc5794.txt"),
+            ("rfc6986.txt", "https://www.rfc-editor.org/rfc/rfc6986.txt"),
+            ("rfc7693.txt", "https://www.rfc-editor.org/rfc/rfc7693.txt"),
+            ("rfc7801.txt", "https://www.rfc-editor.org/rfc/rfc7801.txt"),
+            ("rfc8891.txt", "https://www.rfc-editor.org/rfc/rfc8891.txt"),
+            (
+                "draft-sca-cfrg-sm3-02.txt",
+                "https://www.ietf.org/archive/id/draft-sca-cfrg-sm3-02.txt",
+            ),
+        ),
+    ),
+    Source(
         name="liboqs",
         license_note="MIT (open-quantum-safe/liboqs LICENSE.txt)",
         why=(

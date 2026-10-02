@@ -38,6 +38,9 @@ dev = [
     "pre-commit>=3.7",
     "jsonschema>=4.20",
     "types-PyYAML>=6.0",
+    # Independent RC2 implementation for the constant-table known-answer tests
+    # (tests/_internal/x1/test_primitive_tables.py); the test skips without it.
+    "pycryptodomex>=3.20",
 ]
 # Dynamic analysis (M6). Optional because a scan never needs it: with
 # `dynamic=None` the static path is byte-identical and this package is

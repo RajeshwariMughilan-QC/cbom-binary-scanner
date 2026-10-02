@@ -67,6 +67,7 @@ _ALIASES = {
     "aesgcm": "gcm",
     "ecdhe": "ecdh",
     "ripemd": "ripemd160",
+    "gost28147": "gost2814789",  # GOST 28147-89, registry spelling
     "sha256compression": "sha256",
     "sha512compression": "sha512",
     "chacha20poly1305": "chacha20poly1305",

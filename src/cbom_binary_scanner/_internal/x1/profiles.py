@@ -53,6 +53,33 @@ from cbom_binary_scanner._internal.x1.derivations import (
     compute_sha512_round_constants,
 )
 from cbom_binary_scanner._internal.x1.des_tables_generated import DES_SPTRANS_OPENSSL_LE
+from cbom_binary_scanner._internal.x1.primitive_tables_generated import (
+    ARIA_KEY_CONSTANTS_BE,
+    ARIA_KEY_CONSTANTS_WORDS_LE,
+    ARIA_S1_WORDS,
+    ARIA_S2_WORDS,
+    ARIA_X1_WORDS,
+    ARIA_X2,
+    ARIA_X2_WORDS,
+    BLAKE2_SIGMA,
+    CAMELLIA_SIGMA_BE,
+    CAMELLIA_SIGMA_LE,
+    GOST_PI,
+    GOST_PI_INVERSE,
+    GOSTR3411_CRYPTOPRO_SBOX,
+    GOSTR3411_TEST_NIBBLES,
+    GOSTR3411_TEST_SBOX,
+    RC2_PITABLE,
+    SEED_S0,
+    SEED_S1,
+    SEED_SS0_LE,
+    SEED_SS1_LE,
+    SEED_SS2_LE,
+    SEED_SS3_LE,
+    SM3_IV_LE,
+    WHIRLPOOL_C0_LE,
+    WHIRLPOOL_C0_ROWS_X2,
+)
 from cbom_binary_scanner._internal.x1.schema import (
     BigIntegerConstant,
     DetectionProfile,
@@ -1231,7 +1258,16 @@ CAMELLIA = DetectionProfile(
     # Imported from capa (Apache-2.0) and confirmed in the corpus's mbedTLS
     # builds. Camellia had no profile at all before this, so the whole
     # algorithm was undetectable despite being in two corpus libraries.
-    fixed_byte_markers=(FixedByteMarker("sbox", ENCRYPT_DATA_USING_CAMELLIA_CALCCRYPTO_SBOX),),
+    # The S-box is the capa import. Sigma1..Sigma6 are the key-schedule
+    # constants of RFC 3713, equal to the square-root derivation the RFC
+    # states and verified by a Camellia built on them (dossier 0007); OpenSSL
+    # and libgcrypt store them little-endian, mbedTLS big-endian. OpenSSL keeps
+    # its S-box as 32-bit words, so Sigma is what reaches its stripped builds.
+    fixed_byte_markers=(
+        FixedByteMarker("sbox", ENCRYPT_DATA_USING_CAMELLIA_CALCCRYPTO_SBOX),
+        FixedByteMarker("sigma_le", CAMELLIA_SIGMA_LE),
+        FixedByteMarker("sigma_be", CAMELLIA_SIGMA_BE),
+    ),
     sources=(
         "RFC 3713 (Camellia specification); OID resolved from the vendored "
         "OpenSSL objects.txt snapshot, never typed from memory",
@@ -1427,11 +1463,14 @@ RC2 = DetectionProfile(
     ),
     oids=("1.2.840.113549.3.2",),  # rsadsi 3 2 : RC2-CBC
     big_integer_constants=(),
-    # RC2's PITABLE is a 256-byte permutation and would be a good marker, but
-    # it was not independently verified in this pass, so it is omitted rather
-    # than shipped on faith -- the standard the rest of this module is held to.
-    fixed_byte_markers=(),
-    sources=("RFC 2268; OID resolved from the vendored OpenSSL objects.txt snapshot (rsadsi 3 2)",),
+    # PITABLE parsed from RFC 2268 and verified by running an RC2 built on it
+    # against pycryptodomex (dossier 0007); present in OpenSSL, BoringSSL,
+    # libgcrypt, nettle, LibreSSL, aws-lc, Crypto++ and LibTomCrypt builds.
+    fixed_byte_markers=(FixedByteMarker("pitable", RC2_PITABLE),),
+    sources=(
+        "RFC 2268; OID resolved from the vendored OpenSSL objects.txt snapshot (rsadsi 3 2)",
+        "PITABLE parsed from the vendored RFC 2268, behavioural KAT in test_primitive_tables.py",
+    ),
 )
 
 WHIRLPOOL = DetectionProfile(
@@ -1447,13 +1486,19 @@ WHIRLPOOL = DetectionProfile(
     ),
     oids=("1.0.10118.3.0.55",),  # iso 0 10118 3 0 55 : whirlpool
     big_integer_constants=(),
-    # Whirlpool's S-box is derived from a pair of 4-bit mini-boxes rather than
-    # tabulated in the standard, and deriving it correctly was not done in this
-    # pass. Omitted rather than hand-typed.
-    fixed_byte_markers=(),
+    # The round table C0, built from ISO/IEC 10118-3's mini-boxes by
+    # scripts/generate_primitive_tables.py and checked against digests from an
+    # independent implementation (dossier 0007). Two layouts: Botan,
+    # LibTomCrypt, libgcrypt and Crypto++ store one little-endian word per
+    # entry; OpenSSL stores each 8-byte row twice.
+    fixed_byte_markers=(
+        FixedByteMarker("c0_le", WHIRLPOOL_C0_LE),
+        FixedByteMarker("c0_rows_x2", WHIRLPOOL_C0_ROWS_X2),
+    ),
     sources=(
         "ISO/IEC 10118-3; OID resolved from the vendored OpenSSL objects.txt "
         "snapshot (iso 0 10118 3 0 55)",
+        "C0 derived from the standard's mini-boxes; behavioural KAT against OpenSSL digests",
     ),
 )
 
@@ -1536,7 +1581,20 @@ ARIA = DetectionProfile(
     # ARIA's S-boxes S1/S2/X1/X2 are real and OpenSSL emits them as file-local
     # tables -- Phase L3 resolves `ossl_aria_encrypt` as their user. Adding
     # them as markers needs the derivation verified first.
-    fixed_byte_markers=(FixedByteMarker("s2", ARIA_SB2),),
+    # S2 (bytes) and X2 are not AES tables; S1/X1 as bytes are AES's S-box and
+    # its inverse and are deliberately absent (generate_primitive_tables.py).
+    # OpenSSL, Botan, libgcrypt and Crypto++ index four 1 KiB tables of 32-bit
+    # words; the key constants C1..C3 are the first 384 fractional bits of 1/pi.
+    fixed_byte_markers=(
+        FixedByteMarker("s2", ARIA_SB2),
+        FixedByteMarker("x2", ARIA_X2),
+        FixedByteMarker("s1_words", ARIA_S1_WORDS),
+        FixedByteMarker("s2_words", ARIA_S2_WORDS),
+        FixedByteMarker("x1_words", ARIA_X1_WORDS),
+        FixedByteMarker("x2_words", ARIA_X2_WORDS),
+        FixedByteMarker("key_constants_be", ARIA_KEY_CONSTANTS_BE),
+        FixedByteMarker("key_constants_words_le", ARIA_KEY_CONSTANTS_WORDS_LE),
+    ),
     sources=("RFC 5794; symbols confirmed present in the mbedTLS and OpenSSL corpus builds",),
 )
 
@@ -1593,8 +1651,21 @@ SEED = DetectionProfile(
     ),
     oids=("1.2.410.200004.1.4",),  # kisa 1 4 : SEED-CBC
     big_integer_constants=(),
-    fixed_byte_markers=(),
-    sources=("RFC 4269; OID resolved from the vendored OpenSSL objects.txt snapshot (kisa 1 4)",),
+    # S0/S1 parsed from RFC 4269 (Botan, Crypto++) and the four SS-boxes
+    # derived from them (OpenSSL, LibTomCrypt, libgcrypt, Botan); a SEED built on the SS-boxes
+    # reproduces `cryptography`'s SEED (dossier 0007).
+    fixed_byte_markers=(
+        FixedByteMarker("s0", SEED_S0),
+        FixedByteMarker("s1", SEED_S1),
+        FixedByteMarker("ss0_le", SEED_SS0_LE),
+        FixedByteMarker("ss1_le", SEED_SS1_LE),
+        FixedByteMarker("ss2_le", SEED_SS2_LE),
+        FixedByteMarker("ss3_le", SEED_SS3_LE),
+    ),
+    sources=(
+        "RFC 4269; OID resolved from the vendored OpenSSL objects.txt snapshot (kisa 1 4)",
+        "S0/S1 parsed from the vendored RFC 4269, SS-boxes derived per its section 2.2",
+    ),
 )
 
 
@@ -1649,7 +1720,16 @@ IDEA = DetectionProfile(
     registry_ref="idea",
     family="feistel-block-cipher",  # Lai-Massey, closest of the families in use
     quantum_risk=QuantumRisk.WEAKENED,  # 64-bit block; patent-era, now rare
-    symbols=("EVP_idea_cbc", "EVP_idea_cfb", "EVP_idea_ecb"),
+    # IDEA_* are OpenSSL's own exports; `Botan::IDEA` is the qualified class name
+    # api_markers reads out of Botan's Itanium-mangled symbols (`_ZN5Botan4IDEA...`).
+    symbols=(
+        "EVP_idea_cbc",
+        "EVP_idea_cfb",
+        "EVP_idea_ecb",
+        "IDEA_set_encrypt_key",
+        "IDEA_encrypt",
+        "Botan::IDEA",
+    ),
     oids=("1.3.6.1.4.1.188.7.1.1.2",),  # literal in objects.txt : IDEA-CBC
     big_integer_constants=(),
     # IDEA derives its subkeys by rotation and has no fixed table at all.
@@ -1658,7 +1738,105 @@ IDEA = DetectionProfile(
 )
 
 
+# ---------------------------------------------------------------------------
+# W5 (dossier 0007): primitives whose identity is a constant table. Every table
+# below is parsed from a vendored specification by
+# scripts/generate_primitive_tables.py and required to occur in a corpus build.
+# ---------------------------------------------------------------------------
+
+SM3 = DetectionProfile(
+    registry_ref="sm3",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # 256-bit digest; Grover only
+    # EVP_sm3 and the ossl_sm3_* functions are OpenSSL's, read from its archive.
+    symbols=("EVP_sm3", "ossl_sm3_init", "ossl_sm3_update", "ossl_sm3_final"),
+    oids=("1.2.156.10197.1.401",),  # sm-scheme 401 : SM3
+    big_integer_constants=(),
+    # The initial value is parsed from draft-sca-cfrg-sm3-02; an SM3 built on
+    # it reproduces hashlib's sm3. Stored as little-endian words in OpenSSL,
+    # Botan, libgcrypt, Crypto++ and nettle builds.
+    fixed_byte_markers=(FixedByteMarker("iv_le", SM3_IV_LE),),
+    sources=(
+        "GB/T 32905-2016 / draft-sca-cfrg-sm3-02 section 4.1; OID from the vendored objects.txt",
+        "IV parsed from the vendored draft, behavioural KAT against hashlib.sm3",
+    ),
+)
+
+GOST28147 = DetectionProfile(
+    registry_ref="gost28147",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,  # 64-bit block, 256-bit key
+    symbols=("Botan::GOST_28147_89",),  # qualified class name in libbotan symbols
+    oids=(),
+    big_integer_constants=(),
+    # RFC 4357's GostR3411-94 parameter sets are the S-boxes of the 28147-89
+    # block cipher the R 34.11-94 hash is built from, so any binary carrying
+    # one carries the cipher. Packed (Botan) and nibble-per-byte (Crypto++)
+    # layouts; the 28147-89 CryptoPro-A..D sets occur in no corpus build and
+    # are not emitted.
+    fixed_byte_markers=(
+        FixedByteMarker("r3411_cryptopro_sbox", GOSTR3411_CRYPTOPRO_SBOX),
+        FixedByteMarker("r3411_test_sbox", GOSTR3411_TEST_SBOX),
+        FixedByteMarker("r3411_test_nibbles", GOSTR3411_TEST_NIBBLES),
+    ),
+    sources=("RFC 4357 section 11.2, parsed and checked against the RFC's own K matrix",),
+)
+
+KUZNYECHIK = DetectionProfile(
+    registry_ref="kuznyechik",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,  # 128-bit block, 256-bit key
+    symbols=("Botan::Kuznyechik",),  # qualified class name in libbotan symbols
+    oids=(),
+    big_integer_constants=(),
+    # The inverse of pi' is used only by decryption, so unlike pi' it separates
+    # Kuznyechik from Streebog (which has no inverse substitution).
+    fixed_byte_markers=(FixedByteMarker("pi_inverse", GOST_PI_INVERSE),),
+    sources=("RFC 7801 (GOST R 34.12-2015), pi' parsed and inverted; present in Botan and GnuTLS",),
+)
+
+GOST_SUBSTITUTION = DetectionProfile(
+    registry_ref="gost-pi",
+    family="substitution-box",
+    # Shared by Streebog and Kuznyechik, as with KECCAK_F1600: the weaker is
+    # reported because a match cannot say which of the two it is.
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("pi", GOST_PI),),
+    sources=(
+        "RFC 7801 and RFC 6986 print the same 256-byte pi'; shared at primitive level, "
+        "so a match proves the GOST R 34.12/34.11-2012 substitution and nothing finer",
+    ),
+)
+
+BLAKE2_COMPRESSION = DetectionProfile(
+    registry_ref="blake2-compression",
+    family="arx-compression",
+    # Weakest standard instantiation, as SHA256_COMPRESSION does: the SIGMA
+    # schedule is shared by BLAKE2b and BLAKE2s and says which neither is.
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    # BLAKE2b's IV is SHA-512's and BLAKE2s's is SHA-256's (RFC 7693 2.6), so
+    # only SIGMA identifies BLAKE2; native/constants.py uses it to stop a lone
+    # IV match reporting SHA-2.
+    fixed_byte_markers=(FixedByteMarker("sigma", BLAKE2_SIGMA),),
+    sources=(
+        "RFC 7693 section 2.7, parsed; BLAKE2b/2s built on it reproduce hashlib",
+        "Present in libsodium, BoringSSL, aws-lc, Botan and LibTomCrypt builds",
+    ),
+)
+
+
 ALL_PROFILES: tuple[DetectionProfile, ...] = (
+    SM3,
+    GOST28147,
+    KUZNYECHIK,
+    GOST_SUBSTITUTION,
+    BLAKE2_COMPRESSION,
     SHA3_224,
     SHA3_384,
     SM4,
