@@ -63,3 +63,32 @@ fallback for constant-free primitives. N3c is that first stage; N5 remains the f
 5. **A byte prefilter where it is exact.** On x86 every operand value is present as
    little-endian bytes, so a scope that does not contain enough candidate words as bytes
    cannot match and is not disassembled. Arm is always decoded.
+
+## Addendum: function boundaries from unwind tables (2026-10-02)
+
+Added after the fact to close a gap this dossier's own rule exposes: the commit that introduced
+`native/functions.py` (163a8bd) shipped with tests but no dossier.
+
+**The problem.** Matching one immediate such as `0x5A827999` is weak evidence; requiring several
+inside one function is what makes it meaningful (the way capa scopes its rules, which section
+"Prior art, verified" above records from the vendored rules). A stripped binary has no symbol
+table to say where functions are.
+
+**Prior art and licences.** No code was imported. The sources are formats, read from their
+specifications: the Linux Standard Base / DWARF `.eh_frame` call frame information (the
+`DW_EH_PE_*` pointer encodings are in the DWARF standard), and Microsoft's PE/COFF x64 exception
+directory (`RUNTIME_FUNCTION`). Both are published specifications, not licensed code.
+
+**What was adopted and rejected.** Adopted: read the unwind metadata the runtime needs, because it
+survives `strip` and costs a table walk; fall back to one scope per executable section so that code is
+never reported as having no scopes. Rejected: recursive-descent disassembly (architecture-specific,
+heuristic, large). Stated limits, from the module docstring: hand-written assembly may lack CFI, x64
+Windows leaf functions may lack a `RUNTIME_FUNCTION`, and a relocatable object's FDE `pc_begin` is a
+relocation target.
+
+**Coverage.** `tests/_internal/native/test_functions.py` (synthetic layouts and held-out corpus
+binaries) and `test_native_gap_fill.py` (every container's architecture detection and the DWARF
+encodings the reader must refuse rather than guess). Statement coverage of the two N3c modules is
+about 85% (`functions.py`) and 82% (`instruction_constants.py`) before the gap-fill tests; the
+remaining uncovered branches are the Arm64 `MOVK`/literal paths, which have no corpus binary and
+no hand-built encoder here.

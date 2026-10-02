@@ -256,3 +256,24 @@ a build-metadata dumper.
   "coverage backlog" the handoff doc describes (§7.5): each addition is a new YARA rule
   plus a derivation function, following the same algebraic-derivation pattern as the two
   rules here, not hand-typed bytes.
+
+## N3b-N3c — Constant tables, and constants carried in instructions
+
+Dossiers: [0006](research/0006-instruction-constant-identification.md) (instructions) and
+[0007](research/0007-primitive-constant-tables.md) (tables parsed from specifications).
+
+N3 matches a constant as one contiguous byte table (`constants.py`, YARA rules generated from the X1
+profiles' `FixedByteMarker`s). Compilers also emit hash initial values and round constants as
+instruction operands, one word per instruction, so `instruction_constants.py` (N3c) decodes each
+function with Capstone and matches immediates, memory displacements and literal-pool loads against
+rules built from the same profiles. Scope is the **function**, matches are width-exact, and a rule
+uses only constants one algorithm alone owns (SHA-512's IV, which BLAKE2b shares, names nothing).
+
+**Function boundaries in a stripped binary** (`functions.py`) come from the unwind tables the
+runtime needs and `strip` leaves alone: ELF `.eh_frame` FDEs (`pc_begin`, `pc_range`, DW_EH_PE
+encodings) and PE32+ `.pdata` `RUNTIME_FUNCTION` entries. Where neither exists (a relocatable object in
+an archive, PE32, a build without unwind tables) each executable section is one scope, which is what
+matching did before. The reader is bounds-checked and capped: malformed input yields fewer scopes,
+never an exception. Tests build `.eh_frame` and `.pdata` by hand from the LSB and PE/COFF layouts (no
+toolchain needed), then check the parser against real corpus binaries and the symbol table those
+binaries had before they were stripped.
