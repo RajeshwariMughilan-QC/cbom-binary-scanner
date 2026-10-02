@@ -30,11 +30,13 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import lzma
 import re
 import shutil
 import subprocess
 import tarfile
 import zipfile
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import IO
@@ -190,6 +192,34 @@ def _write_member(
     return target
 
 
+# What the stdlib raises for *bad input* past the point where an archive has
+# opened cleanly — none of them is a `BadZipFile`/`TarError`: an encrypted zip
+# member (`RuntimeError`), an unsupported compression method
+# (`NotImplementedError`), a corrupt deflate/xz block, a truncated .gz/.xz
+# (`EOFError`), a CRC mismatch on read (`BadZipFile`, raised per member).
+_DECODE_ERRORS: tuple[type[BaseException], ...] = (
+    RuntimeError,
+    NotImplementedError,
+    EOFError,
+    zlib.error,
+    lzma.LZMAError,
+    zipfile.BadZipFile,
+)
+
+
+def _is_decode_error(exc: BaseException) -> bool:
+    """Whether `exc` is an archive's content being unreadable, as opposed to a
+    bug or an environment failure. `RecursionError` is a `RuntimeError` but a
+    bug; an `OSError` carrying an errno (disk full, permission denied) is the
+    environment. bz2/gzip report a corrupt stream as an `OSError` with no
+    errno, and that one is input."""
+    if isinstance(exc, RecursionError):
+        return False
+    if isinstance(exc, OSError):
+        return exc.errno is None
+    return isinstance(exc, _DECODE_ERRORS)
+
+
 def _tag_zip_contents(member_names: list[str], depth: int, budget: _Budget) -> None:
     if depth != 1:
         return  # package-type identification is a top-level-artifact classification
@@ -235,8 +265,22 @@ def _extract_zip(
                     )
                     continue
                 member_chain = chain.descend(info.filename)
-                with zf.open(info) as stream:
-                    written = _write_member(stream, budget, out_dir, info.file_size)
+                try:
+                    with zf.open(info) as stream:
+                        written = _write_member(stream, budget, out_dir, info.file_size)
+                except Exception as exc:
+                    if not _is_decode_error(exc):
+                        raise
+                    # Zip members are independent: one unreadable member is a
+                    # gap in *that* member, not a reason to drop its siblings.
+                    budget.coverage.append(
+                        CoverageRecord(
+                            CoverageFlag.EXTRACT_ERROR,
+                            detail=f"unreadable zip member ({type(exc).__name__}): "
+                            f"{member_chain.render()}",
+                        )
+                    )
+                    continue
                 results.append(ExtractedFile(member_chain, written, info.file_size))
                 results.extend(_maybe_recurse(written, member_chain, budget, out_dir, depth + 1))
     except zipfile.BadZipFile:
@@ -282,6 +326,19 @@ def _extract_tar(
                 results.extend(_maybe_recurse(written, member_chain, budget, out_dir, depth + 1))
     except tarfile.TarError:
         budget.coverage.append(CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="bad tar archive"))
+        return results
+    except Exception as exc:
+        if not _is_decode_error(exc):
+            raise
+        # A tar is one sequential stream: past a corrupt or truncated block
+        # nothing further is readable, so what was extracted is kept and the
+        # rest is reported as a gap rather than abandoning the whole scan.
+        budget.coverage.append(
+            CoverageRecord(
+                CoverageFlag.EXTRACT_ERROR,
+                detail=f"corrupt or truncated tar stream ({type(exc).__name__}): {chain.render()}",
+            )
+        )
         return results
     if results:
         _tag_tar_contents(member_names, depth, budget)

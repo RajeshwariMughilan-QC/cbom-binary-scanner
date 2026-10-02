@@ -49,6 +49,7 @@ from cbom_binary_scanner._internal.native.macho import (
     parse_macho,
 )
 from cbom_binary_scanner._internal.native.pe_imports import parse_pe_imports
+from cbom_binary_scanner._internal.native.placement import executable_bytes
 from cbom_binary_scanner._internal.native.symbol_rules import attribute_symbol_table
 from cbom_binary_scanner._internal.native.symbol_table import symbol_table
 
@@ -65,6 +66,11 @@ _CRYPTO_LIBRARY_NAME_MARKERS = (
 )
 
 _AMBIGUOUS_ASYMMETRIC_NAME = "asymmetric (unspecified — modexp API only)"
+
+# Below this many matching instructions a family is not reported. Measured:
+# one VEX match was enough for 18/20 random 4 MiB buffers to "contain AES-NI",
+# and for msiexec.exe's .rsrc to. A real AES-128 issues ten round instructions.
+_MIN_HARDWARE_INSTRUCTION_HITS = 4
 
 
 @dataclass(frozen=True)
@@ -150,12 +156,20 @@ def analyze_native_metadata(
             CoverageRecord(CoverageFlag.LINKED_CRYPTO_LIBRARIES, detail=",".join(crypto_libraries))
         )
 
-    hw = detect_hardware_crypto(data)
+    # Instructions live in executable sections; the same bytes in .rsrc, an
+    # Authenticode blob or appended data are coincidence. Formats whose
+    # sections can't be read fall back to the whole file, still thresholded.
+    code = executable_bytes(data)
+    hw = detect_hardware_crypto(
+        data if code is None else code, min_x86_hits=_MIN_HARDWARE_INSTRUCTION_HITS
+    )
     if hw.aes_ni:
         emit("AES", "hardware-accelerated block cipher", "hardware-instruction:aes-ni")
     if hw.sha_extensions:
         emit("SHA-256", "hardware-accelerated hash", "hardware-instruction:sha-ext")
-    if hw.pclmulqdq:
+    # PCLMULQDQ is GHASH's instruction and equally CRC32/CRC64 folding's
+    # (zlib, coreutils `cksum`). Only alongside AES-NI is GCM the likely reading.
+    if hw.pclmulqdq and hw.aes_ni:
         emit(
             "GHASH",
             "hardware-accelerated GCM-mode authentication",

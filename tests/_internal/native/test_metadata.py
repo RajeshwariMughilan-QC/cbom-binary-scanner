@@ -77,10 +77,52 @@ def test_windows_cng_marker_contributes_coverage_not_a_guessed_algorithm() -> No
     assert any(c.flag is CoverageFlag.LINKED_CRYPTO_LIBRARIES for c in result.coverage)
 
 
-def test_hardware_aes_ni_produces_aes_evidence() -> None:
-    data = b"\xc4\xe2\x71\xdc\xc1"  # VAESENC, from test_hardware.py
+_VAESENC = b"\xc4\xe2\x71\xdc\xc1"  # from test_hardware.py
+_VPCLMULQDQ = b"\xc4\xe3\x71\x44\xc1\x00"
+
+
+def _names(data: bytes) -> set[str]:
     result = analyze_native_metadata(data, "app", ("app",))
-    assert any(hypothesis_name(e.hypothesis) == "AES" for e in result.evidence)
+    return {hypothesis_name(e.hypothesis) for e in result.evidence}
+
+
+def test_hardware_aes_ni_round_sequence_produces_aes_evidence() -> None:
+    # AES-128 is ten rounds, so real code is a run of these, never one.
+    assert "AES" in _names(_VAESENC * 10)
+
+
+def test_a_single_coincidental_aes_ni_pattern_is_not_reported() -> None:
+    """One 4-byte match is what random data produces once per few MiB —
+    measured: 18 of 20 random 4 MiB buffers "contained AES-NI" this way."""
+    assert "AES" not in _names(b"\x90" * 64 + _VAESENC + b"\x90" * 64)
+
+
+def test_pclmulqdq_without_aes_ni_is_crc_folding_not_ghash() -> None:
+    # coreutils `cksum` is exactly this: PCLMULQDQ for CRC32, no AES anywhere.
+    assert "GHASH" not in _names(_VPCLMULQDQ * 10)
+    assert {"AES", "GHASH"} <= _names(_VAESENC * 10 + _VPCLMULQDQ * 10)
+
+
+def test_instructions_outside_executable_sections_are_ignored() -> None:
+    """The same bytes in .rodata (or .rsrc, or appended after the image) are
+    data. A real ELF whose .text is clean and whose .rodata holds a run of
+    AES-NI encodings must not be reported as using AES-NI."""
+    from ._elf_builder import ElfObject, ar_archive
+
+    in_data = ElfObject()
+    in_data.text(b"\x90" * 64)
+    in_data.rodata(_VAESENC * 10)
+    in_code = ElfObject()
+    in_code.text(_VAESENC * 10)
+    in_code.rodata(b"\x00" * 64)
+
+    assert "AES" not in _names(in_data.build())
+    assert "AES" not in _names(in_data.build() + _VAESENC * 10)  # appended overlay
+    assert "AES" in _names(in_code.build())
+    # A static archive is walked member by member, each with its own sections.
+    archive = ar_archive([("clean.o", in_data.build()), ("aes.o", in_code.build())])
+    assert "AES" in _names(archive)
+    assert "AES" not in _names(ar_archive([("clean.o", in_data.build())]))
 
 
 def test_real_macho_dylib_produces_linked_crypto_library_coverage() -> None:
