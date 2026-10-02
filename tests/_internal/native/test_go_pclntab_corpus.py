@@ -146,19 +146,22 @@ def test_the_negative_control_parses_cleanly_and_finds_no_crypto(
 
 
 @pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
-def test_the_unsupported_format_is_a_reported_gap_not_a_silent_miss() -> None:
-    """Go <= 1.15 uses the go1.2 header, which this parser does not read. The
-    contract is that it says so: no symbols, but still identified as Go, which
-    is what makes the pipeline emit GO_BUILDINFO_STRIPPED instead of nothing."""
-    legacy = [e for e in _ENTRIES if not e["expected_pclntab_format"]]
-    assert legacy, "the go1.2-format fixture is what this test is about"
+def test_the_go12_format_is_read_with_function_level_facts() -> None:
+    """Go <= 1.15 uses the go1.2 header (no name-table offset; `_func` offsets
+    relative to the table start). Read since W1 P4 — before that this binary
+    yielded 8 of the 28 algorithms a manual inventory found in it. The
+    function-level table and the optional vendor prefix are what name the
+    RSA schemes, SHA-2 truncations, TLS PRF and the vendored x/crypto AEAD."""
+    legacy = [e for e in _ENTRIES if e["expected_pclntab_format"] == "go1.2-1.15"]
+    assert legacy, "the go1.2-format fixtures are what this test is about"
+    go_tool = next(e for e in legacy if e["binary"] == "go")
+    data = (_GO_CORPUS / str(go_tool["path"])).read_bytes()
 
-    for entry in legacy:
-        data = (_GO_CORPUS / str(entry["path"])).read_bytes()
+    refs = {hit.registry_ref for hit in scan_go_symbols(data)}
 
-        assert scan_go_symbols(data) == ()
-        assert find_pclntab(data) is None
-        assert is_go_binary(data) is True
+    for expected in ("rsa-oaep", "rsa-pss", "sha-224", "sha-512/256", "tls-prf", "hkdf"):
+        assert expected in refs, expected
+    assert {"chacha20-poly1305", "poly1305", "3des"} <= refs
 
 
 @pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
@@ -272,8 +275,8 @@ def test_the_reserved_text_start_slot_is_populated_in_every_shipped_release(
     header = find_pclntab(data)
     assert header is not None
 
-    if header.go_version == "go1.16-1.17":
-        assert header.text_start is None  # no slot in this format
+    if header.go_version in ("go1.2-1.15", "go1.16-1.17"):
+        assert header.text_start is None  # no slot in these formats; addresses absolute
     else:
         assert header.text_start is not None
 

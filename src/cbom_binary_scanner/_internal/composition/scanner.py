@@ -27,6 +27,14 @@ from cbom_binary_scanner._internal.evidence import Confidence
 # OPENSSL_IS_BORINGSSL macro originally proposed). A dict, not a single
 # constant, so a second pairing is a data addition, not a redesign.
 _DISCRIMINATES_AGAINST: dict[str, str] = {"BoringSSL": "OpenSSL"}
+# OpenSSL-API-compatible forks that suppress the redundant OpenSSL attribution
+# only when they named themselves in their own version banner: a symbol-only
+# match is weaker (libretls, for one, exports libtls's `tls_init` on top of
+# real OpenSSL), and suppressing on it would hide a genuine OpenSSL.
+_DISCRIMINATES_AGAINST_WHEN_BANNERED: dict[str, str] = {
+    "LibreSSL": "OpenSSL",
+    "AWS-LC": "OpenSSL",
+}
 
 # NSS's own real version macro is two-component ("3.125", no patch digit —
 # see library_profiles.py's NSS_PROFILE comment); every other library here
@@ -173,13 +181,36 @@ def _find_standalone_matches(pattern: re.Pattern[bytes], window: bytes) -> list[
     ]
 
 
+_SYMBOL_BYTES = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")
+# Decorations a toolchain puts in front of a C name: PE import thunks
+# (`__imp_`, `__imp__` on 32-bit) and the Mach-O / 32-bit-PE leading `_`.
+_SYMBOL_DECORATIONS = (b"__imp__", b"__imp_", b"_")
+
+
+def _is_whole_symbol(window: bytes, start: int, needle: bytes) -> bool:
+    """A symbol match must be the whole name. As a raw substring, LibreSSL's
+    `tls_init` matched inside GnuTLS's `gnutls_init` and BoringSSL's
+    `aead_tls_init`, attributing LibreSSL to both. Itanium-mangled needles
+    (`_ZN8CryptoPP`) are length-prefixed and so self-delimiting on the right."""
+    end = start + len(needle)
+    if not needle.startswith(b"_Z") and end < len(window) and window[end] in _SYMBOL_BYTES:
+        return False
+    left = start
+    for decoration in _SYMBOL_DECORATIONS:
+        if window[max(0, left - len(decoration)) : left] == decoration:
+            left -= len(decoration)
+            break
+    return left == 0 or window[left - 1] not in _SYMBOL_BYTES
+
+
 def _symbol_offsets(symbols: tuple[str, ...], window: bytes) -> list[int]:
     offsets = []
     for symbol in symbols:
         needle = symbol.encode("ascii")
         start = 0
         while (idx := window.find(needle, start)) != -1:
-            offsets.append(idx)
+            if _is_whole_symbol(window, idx, needle):
+                offsets.append(idx)
             start = idx + 1
     return offsets
 
@@ -205,7 +236,7 @@ def _extract_semver(text: bytes) -> str | None:
 
 
 def _has_any_symbol(symbols: tuple[str, ...], window: bytes) -> bool:
-    return any(symbol.encode("ascii") in window for symbol in symbols)
+    return bool(_symbol_offsets(symbols, window))
 
 
 def _fingerprint_profile(profile: LibraryProfile, window: bytes) -> LibraryFingerprint | None:
@@ -265,5 +296,8 @@ def find_library_fingerprints(data: bytes) -> tuple[LibraryFingerprint, ...]:
         discriminates = _DISCRIMINATES_AGAINST.get(profile.name)
         if discriminates is not None:
             suppressed.add(discriminates)
+        bannered = _DISCRIMINATES_AGAINST_WHEN_BANNERED.get(profile.name)
+        if bannered is not None and fingerprint.source == "version_string":
+            suppressed.add(bannered)
 
     return tuple(fingerprints)

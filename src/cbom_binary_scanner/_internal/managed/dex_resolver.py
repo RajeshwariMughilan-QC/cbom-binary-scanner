@@ -63,10 +63,12 @@ never fails just because the extra isn't installed.
 from __future__ import annotations
 
 import importlib.util
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from cbom_binary_scanner._internal.cbom.crypto_registry import lookup
 from cbom_binary_scanner._internal.confidence import score
 from cbom_binary_scanner._internal.evidence import (
     AlgorithmFamily,
@@ -99,6 +101,7 @@ _CRYPTO_FACTORY_METHODS: dict[tuple[str, str], str] = {
     ("Ljava/security/MessageDigest;", "getInstance"): "message_digest",
     ("Ljava/security/Signature;", "getInstance"): "signature",
     ("Ljava/security/KeyPairGenerator;", "getInstance"): "keypair_generation",
+    ("Ljavax/crypto/KeyAgreement;", "getInstance"): "key_agreement",
     ("Ljava/security/KeyFactory;", "getInstance"): "key_factory",
     ("Ljava/security/AlgorithmParameters;", "getInstance"): "algorithm_parameters",
     ("Ljava/security/cert/CertificateFactory;", "getInstance"): "certificate_factory",
@@ -150,6 +153,57 @@ def _accumulate(bucket: dict[int, list[str]], register: int, values: tuple[str, 
             slot.append(value)
 
 
+def _concat_candidates(
+    rec: tuple[str, ...] | list[str], arg: tuple[str, ...] | list[str]
+) -> tuple[str, ...]:
+    if not rec or not arg:
+        return ()
+    res: list[str] = []
+    for r in rec:
+        for a in arg:
+            combined = r + a
+            if combined and combined not in res:
+                res.append(combined)
+    return tuple(res)
+
+
+# JDK "Java Security Standard Algorithm Names" (Java SE 17), sections
+# "Cipher Algorithm Modes" and "Cipher Algorithm Paddings".
+_JDK_CIPHER_MODE_RE = re.compile(r"^(NONE|CBC|CCM|CFB\d*|CTR|CTS|ECB|GCM|KW|KWP|OFB\d*|PCBC)$")
+_JDK_CIPHER_PADDING_RE = re.compile(
+    r"^(NoPadding|ISO10126Padding|OAEPPadding|OAEPWith[\w-]+AndMGF1Padding"
+    r"|PKCS1Padding|PKCS5Padding|SSL3Padding)$"
+)
+_JCA_COMPOSITE_RE = re.compile(r"^(\w+?)with(\w+)$")
+
+
+def _is_recognized_jca_value(value: str) -> bool:
+    """Whether a string *assembled by concatenation* names real cryptography.
+
+    The walker's registers accumulate every value ever written to them (see
+    the module docstring), so concatenating two registers yields their
+    cartesian product — on real d8 output that produced "AESAES", "DESAES"
+    and "RSARSA" next to the genuine "AES/CBC/PKCS5Padding". A literal
+    const-string is reported as-is; only synthesized values must pass this
+    check, and one that fails leaves the call site unresolved, never guessed.
+    """
+    parts = value.split("/")
+    if len(parts) > 3 or not all(parts):
+        return False
+    algorithm = parts[0]
+    composite = _JCA_COMPOSITE_RE.match(algorithm)
+    known = lookup(algorithm) is not None or (
+        composite is not None
+        and lookup(composite.group(1)) is not None
+        and lookup(composite.group(2)) is not None
+    )
+    if not known:
+        return False
+    if len(parts) > 1 and not _JDK_CIPHER_MODE_RE.match(parts[1]):
+        return False
+    return len(parts) < 3 or _JDK_CIPHER_PADDING_RE.match(parts[2]) is not None
+
+
 @dataclass(frozen=True)
 class _CryptoCallSite:
     class_name: str
@@ -199,6 +253,7 @@ def _walk_method(
 
     register_candidates: dict[int, list[str]] = {}
     pending_result: tuple[str, ...] = ()
+    synthesized: set[str] = set()  # values produced by concatenation, not read from the dex
 
     for ins in code.get_bc().get_instructions():
         name = ins.get_name()
@@ -232,7 +287,11 @@ def _walk_method(
             arg_registers = [operand[1] for operand in arg_operands]
 
             if key in _CRYPTO_FACTORY_METHODS and arg_registers:
-                candidates = tuple(register_candidates.get(arg_registers[0], []))
+                candidates = tuple(
+                    c
+                    for c in register_candidates.get(arg_registers[0], [])
+                    if c not in synthesized or _is_recognized_jca_value(c)
+                )
                 result.crypto_hits.append(
                     _CryptoCallSite(
                         class_name=class_name,
@@ -261,6 +320,47 @@ def _walk_method(
                 result.load_library_calls.append(candidates[0] if len(candidates) == 1 else None)
                 pending_result = ()
                 continue
+
+            if owner in ("Ljava/lang/StringBuilder;", "Ljava/lang/StringBuffer;") and arg_registers:
+                vA = arg_registers[0]
+                if member_name == "<init>":
+                    if len(arg_registers) > 1:
+                        arg_cands = register_candidates.get(arg_registers[1], [])
+                        _accumulate(register_candidates, vA, tuple(arg_cands))
+                    else:
+                        _accumulate(register_candidates, vA, ("",))
+                    pending_result = ()
+                    continue
+                if member_name == "append":
+                    rec_cands = register_candidates.get(vA, [])
+                    arg_cands = (
+                        register_candidates.get(arg_registers[1], [])
+                        if len(arg_registers) > 1
+                        else []
+                    )
+                    concat = _concat_candidates(rec_cands, arg_cands)
+                    synthesized.update(concat)
+                    register_candidates[vA] = list(concat)
+                    pending_result = concat
+                    continue
+                if member_name == "toString":
+                    rec_cands = register_candidates.get(vA, [])
+                    pending_result = tuple(rec_cands)
+                    continue
+
+            if owner == "Ljava/lang/String;" and arg_registers:
+                if member_name == "concat" and len(arg_registers) > 1:
+                    vA = arg_registers[0]
+                    vB = arg_registers[1]
+                    rec_cands = register_candidates.get(vA, [])
+                    arg_cands = register_candidates.get(vB, [])
+                    pending_result = _concat_candidates(rec_cands, arg_cands)
+                    synthesized.update(pending_result)
+                    continue
+                if member_name == "valueOf":
+                    arg_cands = register_candidates.get(arg_registers[0], [])
+                    pending_result = tuple(arg_cands)
+                    continue
 
             # Same-class/same-dex-group zero-argument getter chase — the
             # Dalvik analogue of flow.py's make_chain_resolver. Owner need

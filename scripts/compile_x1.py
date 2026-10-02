@@ -76,6 +76,7 @@ from cbom_binary_scanner._internal.x1.schema import (  # noqa: E402
     QuantumRisk,
     StandardCurve,
 )
+from cbom_binary_scanner._internal.x1.symbols_generated import HARVESTED_SYMBOLS  # noqa: E402
 
 # Every curve in the PRIMARY set is a discrete-log construction, so Shor's
 # algorithm breaks all of them. Not a per-curve judgement call.
@@ -277,7 +278,20 @@ def build_symbol_index() -> tuple[dict[str, str], frozenset[str], dict[str, int]
             owners[symbol].add(profile.registry_ref)
     attributed = {s: next(iter(r)) for s, r in sorted(owners.items()) if len(r) == 1}
     ambiguous = frozenset(s for s, r in owners.items() if len(r) > 1)
-    return attributed, ambiguous, {"attributed": len(attributed), "ambiguous": len(ambiguous)}
+    # W1: corpus-harvested attributions fill in beneath the profiles. A
+    # profile's own claim always wins, and a symbol the profiles found
+    # ambiguous stays excluded — the harvest never overrides a curated rule.
+    harvested = 0
+    for marker, registry_ref, _libraries, _label in HARVESTED_SYMBOLS:
+        if marker not in owners:
+            attributed[marker] = registry_ref
+            harvested += 1
+    attributed = dict(sorted(attributed.items()))
+    return (
+        attributed,
+        ambiguous,
+        {"attributed": len(attributed), "ambiguous": len(ambiguous), "harvested": harvested},
+    )
 
 
 def _render_constant(constant: BigIntegerConstant) -> str:
@@ -408,7 +422,8 @@ def main(argv: list[str]) -> int:
         f"{curve_stats['curves']} curves adding {curve_stats['constants']} constants "
         f"({curve_stats['reused_refs']} onto existing profiles, "
         f"{curve_stats['new_refs']} new); "
-        f"{symbol_stats['attributed']} attributed symbols, "
+        f"{symbol_stats['attributed']} attributed symbols "
+        f"({symbol_stats['harvested']} corpus-harvested), "
         f"{symbol_stats['ambiguous']} ambiguous"
     )
     return 0

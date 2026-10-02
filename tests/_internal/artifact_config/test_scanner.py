@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from cbom_binary_scanner._internal.artifact_config.scanner import find_artifact_config
 from cbom_binary_scanner._internal.evidence import (
     CertificateMaterial,
@@ -135,3 +137,28 @@ def test_jceks_magic_is_recognized_the_same_as_jks() -> None:
     result = find_artifact_config(b"\xce\xce\xce\xce" + b"\x00" * 32, "keystore.jceks")
     assert result.findings == ()
     assert CoverageFlag.KEYSTORE_PASSWORD_REQUIRED in result.coverage
+
+
+# Built for these tests (2026-09-30):
+# - default_password.p12: `openssl req -x509 -key <rsa1024> -sha1` then
+#   `openssl pkcs12 -export ... -passout pass:changeit` (OpenSSL 3, PBES2/AES-256)
+# - default_password.jks: `keytool -genkeypair -keyalg RSA -keysize 2048
+#   -storetype JKS -storepass changeit`
+# - empty_password.p12: `openssl pkcs12 -export ... -passout pass:` (P-256 key)
+@pytest.mark.parametrize(
+    ("fixture", "key_algorithm", "key_size"),
+    [
+        ("default_password.p12", "RSA", 1024),
+        ("default_password.jks", "RSA", 2048),
+        ("empty_password.p12", "EC", 256),
+    ],
+)
+def test_keystore_opened_by_a_documented_default_is_read_and_flagged(
+    fixture: str, key_algorithm: str, key_size: int
+) -> None:
+    data = (_FIXTURES / fixture).read_bytes()
+    result = find_artifact_config(data, fixture)
+    assert CoverageFlag.KEYSTORE_DEFAULT_PASSWORD in result.coverage
+    assert CoverageFlag.KEYSTORE_PASSWORD_REQUIRED not in result.coverage
+    certs = [f for f in result.findings if isinstance(f, CertificateMaterial)]
+    assert [(c.key_algorithm, c.key_size_bits) for c in certs] == [(key_algorithm, key_size)]

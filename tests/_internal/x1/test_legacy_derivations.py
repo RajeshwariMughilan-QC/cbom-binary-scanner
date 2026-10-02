@@ -197,7 +197,9 @@ def test_the_keccak_constants_are_attached_to_the_permutation_not_a_variant() ->
         if m.name == "round_constants"
     ]
 
-    assert owners == ["keccak-f1600"]
+    # Every round-constant table lives on a shared primitive, never a variant:
+    # the SHA-2 tables likewise sit on their compression functions.
+    assert sorted(owners) == ["keccak-f1600", "sha256-compression", "sha512-compression"]
     for ref in ("sha3-256", "sha3-512", "shake-128", "shake-256"):
         profile = next(p for p in ALL_PROFILES if p.registry_ref == ref)
         assert profile.fixed_byte_markers == ()

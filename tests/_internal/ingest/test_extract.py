@@ -7,6 +7,8 @@ standard way to unit-test a bound without paying its cost."""
 from __future__ import annotations
 
 import importlib.util
+import io
+import json
 import tarfile
 import zipfile
 from importlib.machinery import ModuleSpec
@@ -562,3 +564,512 @@ def test_corrupt_zstd_stream_flags_extract_error_not_a_crash(tmp_path: Path) -> 
     result = extract_recursive(archive, "corrupt.tar.zst", out_dir)
 
     assert any(c.flag is CoverageFlag.EXTRACT_ERROR for c in result.coverage)
+
+
+def _tar_bytes(members: dict[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tf:
+        for name, data in members.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+    return buf.getvalue()
+
+
+def _docker_save(path: Path, layers: list[tuple[str, dict[str, bytes]]]) -> None:
+    """A `docker save` archive: one `<id>/layer.tar` per layer plus the
+    manifest whose "Layers" list is the only source of layer order."""
+    members = {
+        "manifest.json": json.dumps(
+            [{"Config": "config.json", "Layers": [name for name, _ in layers]}]
+        ).encode(),
+        "config.json": b"{}",
+    }
+    # Written top layer first, so tar member order disagrees with layer order.
+    for name, files in reversed(layers):
+        members[name] = _tar_bytes(files)
+    path.write_bytes(_tar_bytes(members))
+
+
+def _rendered_files(archive: Path, out_dir: Path) -> tuple[set[str], list[str]]:
+    out_dir.mkdir()
+    result = extract_recursive(archive, archive.name, out_dir)
+    suppressed = [
+        c.detail or "" for c in result.coverage if c.flag is CoverageFlag.LAYER_CONTENT_SUPPRESSED
+    ]
+    return {f.containment.render() for f in result.files}, suppressed
+
+
+def test_container_whiteout_deletes_a_file_from_a_lower_layer(tmp_path: Path) -> None:
+    image = tmp_path / "img.tar"
+    _docker_save(
+        image,
+        [
+            ("aaa/layer.tar", {"etc/ssl/old.key": b"K", "usr/bin/app": b"A"}),
+            ("bbb/layer.tar", {"etc/ssl/.wh.old.key": b"", "etc/ssl/new.key": b"N"}),
+        ],
+    )
+
+    rendered, suppressed = _rendered_files(image, tmp_path / "out")
+
+    assert "img.tar!/aaa/layer.tar!/usr/bin/app" in rendered
+    assert "img.tar!/bbb/layer.tar!/etc/ssl/new.key" in rendered
+    assert "img.tar!/aaa/layer.tar!/etc/ssl/old.key" not in rendered
+    assert not any(".wh." in r for r in rendered)
+    assert len(suppressed) == 1 and "old.key" in suppressed[0]
+
+
+def test_container_whiteout_matches_the_full_path_not_a_suffix(tmp_path: Path) -> None:
+    # The regression: whiting out /usr/lib/libnss3.so once also removed
+    # /opt/lib/libnss3.so, silently dropping a crypto library from the scan.
+    image = tmp_path / "img.tar"
+    _docker_save(
+        image,
+        [
+            ("aaa/layer.tar", {"opt/lib/libnss3.so": b"S"}),
+            ("bbb/layer.tar", {"usr/lib/.wh.libnss3.so": b""}),
+        ],
+    )
+
+    rendered, suppressed = _rendered_files(image, tmp_path / "out")
+
+    assert "img.tar!/aaa/layer.tar!/opt/lib/libnss3.so" in rendered
+    assert suppressed == []
+
+
+def test_container_whiteout_never_reaches_its_own_or_a_higher_layer(tmp_path: Path) -> None:
+    image = tmp_path / "img.tar"
+    _docker_save(
+        image,
+        [
+            ("aaa/layer.tar", {"etc/.wh.app.conf": b""}),
+            ("bbb/layer.tar", {"etc/app.conf": b"restored", "etc/.wh.keep": b"", "etc/keep": b"k"}),
+        ],
+    )
+
+    rendered, _ = _rendered_files(image, tmp_path / "out")
+
+    assert "img.tar!/bbb/layer.tar!/etc/app.conf" in rendered
+    assert "img.tar!/bbb/layer.tar!/etc/keep" in rendered
+
+
+def test_container_whiteout_deletes_everything_inside_a_deleted_file(tmp_path: Path) -> None:
+    # A deleted jar takes its extracted classes with it.
+    inner_jar = io.BytesIO()
+    with zipfile.ZipFile(inner_jar, "w") as zf:
+        zf.writestr("Crypto.class", b"\xca\xfe\xba\xbe")
+    image = tmp_path / "img.tar"
+    _docker_save(
+        image,
+        [
+            ("aaa/layer.tar", {"opt/app.jar": inner_jar.getvalue()}),
+            ("bbb/layer.tar", {"opt/.wh.app.jar": b""}),
+        ],
+    )
+
+    rendered, _ = _rendered_files(image, tmp_path / "out")
+
+    assert not any("app.jar" in r for r in rendered)
+
+
+def test_container_higher_layer_file_replaces_the_lower_copy(tmp_path: Path) -> None:
+    image = tmp_path / "img.tar"
+    _docker_save(
+        image,
+        [
+            ("aaa/layer.tar", {"etc/app.conf": b"v1"}),
+            ("bbb/layer.tar", {"etc/app.conf": b"v2"}),
+        ],
+    )
+
+    rendered, suppressed = _rendered_files(image, tmp_path / "out")
+
+    assert "img.tar!/bbb/layer.tar!/etc/app.conf" in rendered
+    assert "img.tar!/aaa/layer.tar!/etc/app.conf" not in rendered
+    assert len(suppressed) == 1
+
+
+def test_container_opaque_whiteout_hides_only_lower_layer_directory_contents(
+    tmp_path: Path,
+) -> None:
+    image = tmp_path / "img.tar"
+    _docker_save(
+        image,
+        [
+            (
+                "aaa/layer.tar",
+                {"etc/certs/root.pem": b"1", "etc/certs/sub/x.pem": b"2", "var/app.log": b"l"},
+            ),
+            ("bbb/layer.tar", {"etc/certs/.wh..wh..opq": b"", "etc/certs/fresh.pem": b"f"}),
+        ],
+    )
+
+    rendered, _ = _rendered_files(image, tmp_path / "out")
+
+    assert "img.tar!/aaa/layer.tar!/var/app.log" in rendered
+    assert "img.tar!/bbb/layer.tar!/etc/certs/fresh.pem" in rendered
+    assert "img.tar!/aaa/layer.tar!/etc/certs/root.pem" not in rendered
+    assert "img.tar!/aaa/layer.tar!/etc/certs/sub/x.pem" not in rendered
+
+
+def test_oci_layout_layer_order_comes_from_index_and_manifest(tmp_path: Path) -> None:
+    lower = _tar_bytes({"etc/old.key": b"K"})
+    upper = _tar_bytes({"etc/.wh.old.key": b""})
+    lower_hex, upper_hex, manifest_hex = "a" * 64, "b" * 64, "c" * 64
+    manifest = json.dumps(
+        {"layers": [{"digest": f"sha256:{lower_hex}"}, {"digest": f"sha256:{upper_hex}"}]}
+    ).encode()
+    image = tmp_path / "oci.tar"
+    image.write_bytes(
+        _tar_bytes(
+            {
+                "oci-layout": b'{"imageLayoutVersion": "1.0.0"}',
+                "index.json": json.dumps(
+                    {"manifests": [{"digest": f"sha256:{manifest_hex}"}]}
+                ).encode(),
+                f"blobs/sha256/{upper_hex}": upper,
+                f"blobs/sha256/{manifest_hex}": manifest,
+                f"blobs/sha256/{lower_hex}": lower,
+            }
+        )
+    )
+
+    rendered, suppressed = _rendered_files(image, tmp_path / "out")
+
+    assert not any("old.key" in r for r in rendered)
+    assert len(suppressed) == 1
+
+
+def test_archive_with_several_images_is_not_merged(tmp_path: Path) -> None:
+    layer = _tar_bytes({"etc/.wh.x": b"", "etc/y": b"y"})
+    archive = tmp_path / "two.tar"
+    archive.write_bytes(
+        _tar_bytes(
+            {
+                "manifest.json": json.dumps(
+                    [{"Layers": ["l/layer.tar"]}, {"Layers": ["l/layer.tar"]}]
+                ).encode(),
+                "l/layer.tar": layer,
+            }
+        )
+    )
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+
+    result = extract_recursive(archive, "two.tar", out_dir)
+
+    rendered = {f.containment.render() for f in result.files}
+    assert "two.tar!/l/layer.tar!/etc/.wh.x" in rendered  # untouched, not guessed at
+    assert any("not merged" in (c.detail or "") for c in result.coverage)
+
+
+def test_plain_tar_containing_whiteout_names_is_left_untouched(tmp_path: Path) -> None:
+    archive = tmp_path / "plain.tar"
+    _make_tar(archive, {"layer1/etc/crypto.key": b"k", "layer2/etc/.wh.crypto.key": b""})
+
+    rendered, suppressed = _rendered_files(archive, tmp_path / "out")
+
+    assert "plain.tar!/layer1/etc/crypto.key" in rendered
+    assert suppressed == []
+
+
+def test_unblob_available_reports_boolean() -> None:
+    from cbom_binary_scanner._internal.ingest.extract import unblob_available
+
+    assert isinstance(unblob_available(), bool)
+
+
+def test_unblob_missing_emits_coverage_flag(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import shutil
+
+    from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+    from cbom_binary_scanner._internal.ingest.extract import (
+        ExtractLimits,
+        _Budget,
+        _extract_unblob,
+    )
+
+    monkeypatch.setattr(shutil, "which", lambda cmd: None)
+    _hide_module(monkeypatch, "unblob")
+
+    archive = tmp_path / "firmware.bin"
+    archive.write_bytes(b"\x00\x01\x02\x03blobdata")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    budget = _Budget(ExtractLimits())
+    chain = ContainmentChain.root("firmware.bin")
+
+    res = _extract_unblob(archive, chain, budget, out_dir, depth=1)
+    assert res == []
+    assert any(c.flag is CoverageFlag.UNBLOB_LIB_MISSING for c in budget.coverage)
+
+
+def test_unblob_subprocess_success_extracts_files(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import shutil
+    import subprocess
+
+    from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+    from cbom_binary_scanner._internal.ingest.extract import (
+        ExtractLimits,
+        _Budget,
+        _extract_unblob,
+    )
+
+    monkeypatch.setattr(shutil, "which", lambda cmd: "/usr/bin/unblob")
+
+    def mock_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        archive_path = Path(cmd[3])
+        if archive_path.suffix == ".squashfs":
+            extract_dir = Path(cmd[2])
+            extract_dir.mkdir(parents=True, exist_ok=True)
+            (extract_dir / "squashfs-root").mkdir(parents=True, exist_ok=True)
+            (extract_dir / "squashfs-root" / "kernel.bin").write_bytes(b"kernel-data")
+        return subprocess.CompletedProcess(cmd, 0, stdout=b"", stderr=b"")
+
+    monkeypatch.setattr(subprocess, "run", mock_run)
+
+    archive = tmp_path / "firmware.squashfs"
+    archive.write_bytes(b"sqsh_dummy")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    budget = _Budget(ExtractLimits())
+    chain = ContainmentChain.root("firmware.squashfs")
+
+    res = _extract_unblob(archive, chain, budget, out_dir, depth=1)
+    # The carrier itself is kept at the root: carving a fragment out of an
+    # input must not stop the input from being analysed.
+    assert [f.containment.render() for f in res] == [
+        "firmware.squashfs",
+        "firmware.squashfs!/squashfs-root/kernel.bin",
+    ]
+    assert any(c.flag is CoverageFlag.UNBLOB_EXTRACTION for c in budget.coverage)
+
+
+def test_unblob_timeout_emits_truncated_flag(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import shutil
+    import subprocess
+
+    from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+    from cbom_binary_scanner._internal.ingest.extract import (
+        ExtractLimits,
+        _Budget,
+        _extract_unblob,
+    )
+
+    monkeypatch.setattr(shutil, "which", lambda cmd: "/usr/bin/unblob")
+
+    def mock_run_timeout(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        raise subprocess.TimeoutExpired(cmd, 30.0)
+
+    monkeypatch.setattr(subprocess, "run", mock_run_timeout)
+
+    archive = tmp_path / "hang.squashfs"
+    archive.write_bytes(b"sqsh_dummy")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    budget = _Budget(ExtractLimits())
+    chain = ContainmentChain.root("hang.squashfs")
+
+    res = _extract_unblob(archive, chain, budget, out_dir, depth=1)
+    assert res == []
+    assert any(c.flag is CoverageFlag.TRUNCATED for c in budget.coverage)
+
+
+def test_unblob_process_error_emits_extract_error(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import shutil
+    import subprocess
+
+    from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+    from cbom_binary_scanner._internal.ingest.extract import (
+        ExtractLimits,
+        _Budget,
+        _extract_unblob,
+    )
+
+    monkeypatch.setattr(shutil, "which", lambda cmd: "/usr/bin/unblob")
+
+    def mock_run_error(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        raise OSError("Process failed to spawn")
+
+    monkeypatch.setattr(subprocess, "run", mock_run_error)
+
+    archive = tmp_path / "bad.squashfs"
+    archive.write_bytes(b"sqsh_dummy")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    budget = _Budget(ExtractLimits())
+    chain = ContainmentChain.root("bad.squashfs")
+
+    res = _extract_unblob(archive, chain, budget, out_dir, depth=1)
+    assert res == []
+    assert any(c.flag is CoverageFlag.EXTRACT_ERROR for c in budget.coverage)
+
+
+def test_unblob_extract_recursive_fallback_when_unrecognized(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import shutil
+    import subprocess
+
+    monkeypatch.setattr(shutil, "which", lambda cmd: "/usr/bin/unblob")
+
+    def mock_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        archive_path = Path(cmd[3])
+        if archive_path.name == "raw.img":
+            extract_dir = Path(cmd[2])
+            extract_dir.mkdir(parents=True, exist_ok=True)
+            (extract_dir / "etc").mkdir(parents=True, exist_ok=True)
+            (extract_dir / "etc" / "secret.key").write_bytes(b"secret-data")
+        return subprocess.CompletedProcess(cmd, 0, stdout=b"", stderr=b"")
+
+    monkeypatch.setattr(subprocess, "run", mock_run)
+
+    raw_img = tmp_path / "raw.img"
+    raw_img.write_bytes(b"\x00\x01\x02unrecognized_custom_filesystem_image_bytes")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+
+    result = extract_recursive(raw_img, "raw.img", out_dir)
+
+    rendered = {f.containment.render() for f in result.files}
+    assert "raw.img!/etc/secret.key" in rendered
+    assert "raw.img" in rendered
+    assert any(c.flag is CoverageFlag.UNBLOB_EXTRACTION for c in result.coverage)
+
+
+@pytest.mark.parametrize(
+    "head",
+    [
+        b"\x7fELF\x02\x01\x01\x00" + b"\x00" * 32,  # already analysed natively
+        b"\xca\xfe\xba\xbe\x00\x00\x00\x34" + b"\x00" * 32,  # JVM class / fat Mach-O
+        b"-----BEGIN CERTIFICATE-----\nMIIB\n",  # text: nothing for unblob to carve
+    ],
+)
+def test_unblob_is_not_run_on_formats_analysed_directly_or_on_text(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, head: bytes
+) -> None:
+    import shutil
+    import subprocess
+
+    monkeypatch.setattr(shutil, "which", lambda cmd: "/usr/bin/unblob")
+    calls: list[list[str]] = []
+
+    def mock_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, stdout=b"", stderr=b"")
+
+    monkeypatch.setattr(subprocess, "run", mock_run)
+    target = tmp_path / "input.bin"
+    target.write_bytes(head)
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+
+    result = extract_recursive(target, "input.bin", out_dir)
+
+    assert calls == []
+    assert [f.containment.render() for f in result.files] == ["input.bin"]
+
+
+def test_unblob_availability_is_probed_once_per_extraction(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import shutil
+
+    probes: list[str] = []
+
+    def counting_which(cmd: str) -> None:
+        probes.append(cmd)
+        return None
+
+    monkeypatch.setattr(shutil, "which", counting_which)
+    _hide_module(monkeypatch, "unblob")
+    archive = tmp_path / "many.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        for i in range(20):
+            zf.writestr(f"blob{i}.bin", b"\x00\x01\x02 binary payload")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+
+    extract_recursive(archive, "many.zip", out_dir)
+
+    assert probes == ["unblob"]
+
+
+def test_unblob_entry_exceeds_max_entry_bytes(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import shutil
+    import subprocess
+
+    from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+    from cbom_binary_scanner._internal.ingest.extract import (
+        ExtractLimits,
+        _Budget,
+        _extract_unblob,
+    )
+
+    monkeypatch.setattr(shutil, "which", lambda cmd: "/usr/bin/unblob")
+
+    def mock_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        extract_dir = Path(cmd[2])
+        extract_dir.mkdir(parents=True, exist_ok=True)
+        (extract_dir / "big.bin").write_bytes(b"x" * 200)
+        return subprocess.CompletedProcess(cmd, 0, stdout=b"", stderr=b"")
+
+    monkeypatch.setattr(subprocess, "run", mock_run)
+
+    archive = tmp_path / "firmware.bin"
+    archive.write_bytes(b"blob")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    limits = ExtractLimits(max_entry_bytes=10)
+    budget = _Budget(limits)
+    chain = ContainmentChain.root("firmware.bin")
+
+    res = _extract_unblob(archive, chain, budget, out_dir, depth=1)
+    assert res == []
+    assert any(c.flag is CoverageFlag.TRUNCATED for c in budget.coverage)
+
+
+def test_unblob_budget_total_bytes_exceeded(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import shutil
+    import subprocess
+
+    from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+    from cbom_binary_scanner._internal.ingest.extract import (
+        ExtractLimits,
+        _Budget,
+        _extract_unblob,
+    )
+
+    monkeypatch.setattr(shutil, "which", lambda cmd: "/usr/bin/unblob")
+
+    def mock_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        extract_dir = Path(cmd[2])
+        extract_dir.mkdir(parents=True, exist_ok=True)
+        (extract_dir / "file.bin").write_bytes(b"x" * 200)
+        return subprocess.CompletedProcess(cmd, 0, stdout=b"", stderr=b"")
+
+    monkeypatch.setattr(subprocess, "run", mock_run)
+
+    archive = tmp_path / "firmware.bin"
+    archive.write_bytes(b"blob")
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    limits = ExtractLimits(max_total_bytes=10)
+    budget = _Budget(limits)
+    chain = ContainmentChain.root("firmware.bin")
+
+    res = _extract_unblob(archive, chain, budget, out_dir, depth=1)
+    assert res == []
+    assert any(c.flag is CoverageFlag.TRUNCATED for c in budget.coverage)

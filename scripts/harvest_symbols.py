@@ -40,8 +40,7 @@ person reads before adding anything to a profile.
 from __future__ import annotations
 
 import argparse
-import itertools
-import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -49,8 +48,18 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from cbom_binary_scanner._internal.native import symbol_rules  # noqa: E402
 from cbom_binary_scanner._internal.native.ar_archive import read_symbols  # noqa: E402
 from cbom_binary_scanner._internal.x1.profiles import ALL_PROFILES  # noqa: E402
+
+# The rules live in the package since W1b P2; bound here because
+# scripts/evaluate.py and validate_attribution.py read them through this module.
+_ALGORITHM_TOKENS = symbol_rules._ALGORITHM_TOKENS
+_NOISE = symbol_rules._NOISE
+_is_bare_name = symbol_rules._is_bare_name
+algorithm_of = symbol_rules.algorithm_of
+matched_algorithms = symbol_rules.matched_algorithms
+registry_ref_of = symbol_rules.registry_ref_of
 
 CORPUS_ROOT = REPO_ROOT / "corpus" / "build"
 MANIFEST_ROOT = REPO_ROOT / "vendor" / "openssl-symbols"
@@ -67,79 +76,6 @@ _LIBRARY_PREFIXES: tuple[tuple[str, str], ...] = (
     ("libsodium", "crypto_"),
     ("nss", "PK11_"),
 )
-
-# Algorithm tokens worth looking for inside a symbol name. Deliberately the
-# vocabulary the profiles already use, so the report answers "which existing
-# profile could this strengthen" rather than inventing new identities.
-_ALGORITHM_TOKENS = (
-    "aes",
-    "des",
-    "rc4",
-    "rc2",
-    "blowfish",
-    "camellia",
-    "aria",
-    "seed",
-    "sm4",
-    "chacha",
-    "poly1305",
-    "md5",
-    "md4",
-    "sha1",
-    "sha256",
-    "sha384",
-    "sha512",
-    "sha3",
-    "shake",
-    "keccak",
-    "blake2",
-    "ripemd",
-    "rsa",
-    "dsa",
-    "dh",
-    "ecdsa",
-    "ecdh",
-    "ed25519",
-    "ed448",
-    "x25519",
-    "x448",
-    "curve25519",
-    "hmac",
-    "pbkdf2",
-    "hkdf",
-    "scrypt",
-    "argon2",
-    "ml_kem",
-    "ml_dsa",
-    "mlkem",
-    "mldsa",
-    "slh_dsa",
-    "kyber",
-    "dilithium",
-    "gost",
-    "idea",
-    "cast",
-    "whirlpool",
-)
-
-_NOISE = re.compile(r"^(_|\.|\$)")
-
-# One split rule, shared, so tokenizing and ordering cannot drift apart.
-_SPLIT = r"[^A-Za-z0-9]+|(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=[0-9])"
-
-# Block-cipher modes. Used to disambiguate algorithm names that are also
-# ordinary English words: the SEED cipher spells itself `EVP_seed_cbc`, so a
-# mode next to it is what distinguishes it from a random seed.
-_CIPHER_MODES = frozenset(
-    {"cbc", "ecb", "cfb", "cfb1", "cfb8", "cfb64", "ofb", "ctr", "gcm", "ccm", "xts", "wrap"}
-)
-
-# Algorithm tokens that are also ordinary words, and so may only be attributed
-# with corroboration. Measured on the corpus: `seed` produced 29 attributions
-# and **all 29 were random seeds** (`EVP_PKEY_get_private_seed`,
-# `crypto_box_seed_keypair`, `MLDSA44_private_key_from_seed`) — not one was the
-# SEED block cipher. See docs/research/0004-attribution-rule-validation.md.
-_NEEDS_MODE = frozenset({"seed", "idea"})
 
 
 def corpus_symbols() -> dict[str, set[str]]:
@@ -195,98 +131,6 @@ def label(symbol: str, library: str, observed: bool, documented: bool) -> str:
     return "absent"
 
 
-def _tokenize(symbol: str) -> set[str]:
-    """Split a symbol into its name parts.
-
-    Substring matching is not good enough and the corpus says so loudly:
-    `EVP_CIPHER_get0_description` contains "des", and a substring rule
-    attributed 59 such symbols to DES. Splitting on underscores, digit
-    boundaries and camelCase humps drops every one of them while keeping
-    `EVP_des_ede3_cbc` and `mbedtls_des_setkey_enc`.
-    """
-    parts = re.split(_SPLIT, symbol)
-    tokens = {part.lower() for part in parts if part}
-    # Multi-part algorithm names (`ml_kem`, `slh_dsa`) survive the split as
-    # adjacent tokens, so rejoin neighbours to recover them.
-    ordered = [part.lower() for part in parts if part]
-    pairs = list(itertools.pairwise(ordered))
-    tokens.update(f"{a}_{b}" for a, b in pairs)
-    tokens.update(f"{a}{b}" for a, b in pairs)
-    return tokens
-
-
-def _ordered_parts(symbol: str) -> list[str]:
-    return [part.lower() for part in re.split(_SPLIT, symbol) if part]
-
-
-def _has_adjacent_mode(parts: list[str], token: str) -> bool:
-    """A cipher-mode token immediately beside ``token`` in the symbol name."""
-    for index, part in enumerate(parts):
-        if part != token:
-            continue
-        neighbours = parts[max(0, index - 1) : index] + parts[index + 1 : index + 2]
-        if any(n in _CIPHER_MODES for n in neighbours):
-            return True
-    return False
-
-
-def matched_algorithms(symbol: str) -> tuple[str, ...]:
-    """Every algorithm this symbol names, most-significant first.
-
-    Returning the set rather than one token is the point: `EVP_hpke_hkdf_sha256`
-    names two algorithms and reporting only one loses real information. Three
-    rules, each of which fixes a measured defect (dossier 0004):
-
-    - **A token that is a proper substring of another match is dropped.** `dsa`
-      is a substring of `ml_dsa`, and the old first-match-wins rule reported
-      every `EVP_pkey_ml_dsa_44` as classical DSA — a post-quantum signature
-      attributed to the quantum-vulnerable algorithm it exists to replace.
-    - **Common words need corroboration.** See `_NEEDS_MODE`.
-    - **Order is by position in the symbol, not by position in a hand-written
-      list.** These APIs name the primary algorithm first and its parameters
-      after (`crypto_kdf_hkdf_sha256_extract`, `EVP_aead_aes_128_ctr_hmac_sha256`),
-      so the earliest match is the subject. The old list order attributed all
-      24 HKDF symbols in the corpus to their hash.
-    """
-    tokens = _tokenize(symbol)
-    matched = [token for token in _ALGORITHM_TOKENS if token in tokens]
-    if not matched:
-        return ()
-
-    # Adjacency, not mere presence. `EVP_seed_cbc` names the SEED cipher in a
-    # mode; `mbedtls_ctr_drbg_seed` is a CTR-DRBG being seeded, and a rule that
-    # only asked "is any mode token somewhere in this symbol" accepted it --
-    # found by the X3 harness, which had it as ground truth for a SEED cipher
-    # mbedTLS does not implement.
-    parts = _ordered_parts(symbol)
-    matched = [t for t in matched if t not in _NEEDS_MODE or _has_adjacent_mode(parts, t)]
-    # `dsa` loses to `ml_dsa`; `sha256` does not lose to `sha3`, since neither
-    # contains the other.
-    matched = [t for t in matched if not any(t != other and t in other for other in matched)]
-    if not matched:
-        return ()
-
-    compact = symbol.lower().replace("_", "")
-
-    def position(token: str) -> tuple[int, int]:
-        found = compact.find(token.replace("_", ""))
-        # Ties (`ml_dsa` and `mldsa` start at the same place) go to the longer,
-        # more specific spelling.
-        return (found if found >= 0 else len(compact), -len(token))
-
-    return tuple(sorted(matched, key=position))
-
-
-def algorithm_of(symbol: str) -> str | None:
-    """The single most significant algorithm a symbol names, or ``None``.
-
-    Kept for callers that want one answer; `matched_algorithms` is the honest
-    one when a symbol names a construction and its parameters both.
-    """
-    matched = matched_algorithms(symbol)
-    return matched[0] if matched else None
-
-
 def in_public_prefix(symbol: str, library: str) -> bool:
     """Whether a symbol sits under the library's main public-API prefix.
 
@@ -310,8 +154,131 @@ def is_crypto_shaped(symbol: str, library: str) -> bool:
     return bool(matched_algorithms(symbol))
 
 
+# --- W1: from proposals to a generated attribution table --------------------
+#
+# docs/plans/coverage-leadership-roadmap.md, W1 P3-P4. Everything above
+# proposes; `--write` turns the same rules into
+# `x1/symbols_generated.py`, which `scripts/compile_x1.py` merges into
+# `SYMBOL_ATTRIBUTION`. Each emitted marker keeps the libraries it was seen in
+# and its source-agreement label, so a wrong attribution traces to its rule.
+
+GENERATED = REPO_ROOT / "src" / "cbom_binary_scanner" / "_internal" / "x1" / "symbols_generated.py"
+
+
+def shared_object_exports() -> dict[str, set[str]]:
+    """library -> names its shared objects export (`.dynsym`: a stripped `.so`
+    keeps exactly these, and they are what a consumer binary imports)."""
+    import lief
+
+    lief.logging.disable()
+    found: dict[str, set[str]] = defaultdict(set)
+    for path in sorted(CORPUS_ROOT.rglob("*.so*")):
+        if not path.is_file():
+            continue
+        binary = lief.parse(str(path))
+        if not isinstance(binary, lief.ELF.Binary):
+            continue  # the corpus's shared objects are all ELF
+        library = path.parent.parent.name
+        found[library].update(str(s.name) for s in binary.exported_symbols if s.name)
+    return found
+
+
+def _candidate_markers(symbol: str) -> list[str]:
+    """What the scanner can match for this symbol: the name itself, or for
+    an Itanium-mangled C++ name, its source-name components."""
+    if symbol.startswith("_Z"):
+        from cbom_binary_scanner._internal.native.api_markers import itanium_markers
+
+        return sorted(m.decode("ascii", "replace") for m in itanium_markers(symbol.encode()))
+    return [symbol]
+
+
+def harvest_table(exclude: str | None = None) -> list[tuple[str, str, str, str]]:
+    """(marker, registry_ref, libraries, label) for every attributable marker
+    observed in the corpus or documented by OpenSSL. A marker attributed to
+    two different algorithms anywhere is dropped (refuse to over-specify)."""
+    observed = corpus_symbols()
+    for library, names in shared_object_exports().items():
+        observed.setdefault(library, set()).update(names)
+    documented = manifest_symbols()
+    if exclude is not None:
+        # Leave-one-library-out (scripts/validate_harvest.py): the held-out
+        # library contributes nothing, its upstream manifest included.
+        observed.pop(exclude, None)
+        if exclude == "openssl":
+            documented = set()
+    refs: dict[str, set[str]] = defaultdict(set)
+    libraries: dict[str, set[str]] = defaultdict(set)
+    for library, names in observed.items():
+        for symbol in names:
+            for marker in _candidate_markers(symbol):
+                ref = registry_ref_of(marker, library)
+                if ref is not None and not _is_bare_name(marker, ref):
+                    refs[marker].add(ref)
+                    libraries[marker].add(library)
+    for symbol in documented:
+        ref = registry_ref_of(symbol)
+        if ref is not None and symbol not in refs and not _is_bare_name(symbol, ref):
+            refs[symbol].add(ref)
+    rows = []
+    for marker, marker_refs in sorted(refs.items()):
+        if len(marker_refs) != 1:
+            continue
+        libs = libraries.get(marker, set())
+        state = label(marker, "", bool(libs), marker in documented)
+        rows.append((marker, next(iter(marker_refs)), "+".join(sorted(libs)) or "openssl", state))
+    return rows
+
+
+def render_generated(rows: list[tuple[str, str, str, str]]) -> str:
+    lines = [
+        '"""Corpus-harvested symbol attributions — generated by',
+        "`scripts/harvest_symbols.py --write`; do not edit by hand.",
+        "",
+        "Each row: (marker, registry_ref, libraries it was observed in, source",
+        "agreement). `scripts/compile_x1.py` merges these into",
+        "`compiled.SYMBOL_ATTRIBUTION` beneath every profile-declared symbol.",
+        '"""',
+        "",
+        "from __future__ import annotations",
+        "",
+        "HARVESTED_SYMBOLS: tuple[tuple[str, str, str, str], ...] = (",
+        *(f"    {row!r}," for row in rows),
+        ")",
+        "",
+    ]
+    source = "\n".join(lines)
+    # Bytes, not text=True: text mode would encode with the Windows code page.
+    formatted = subprocess.run(  # noqa: S603 — fixed argv, no shell, developer tool
+        [sys.executable, "-m", "ruff", "format", "--stdin-filename", str(GENERATED), "-"],
+        input=source.encode("utf-8"),
+        capture_output=True,
+        check=True,
+    )
+    return formatted.stdout.decode("utf-8")
+
+
+def write_or_check(check: bool) -> int:
+    if not CORPUS_ROOT.is_dir():
+        print(f"no corpus at {CORPUS_ROOT} — {GENERATED.name} not regenerated (skipped)")
+        return 0
+    rendered = render_generated(harvest_table())
+    if check:
+        current = GENERATED.read_text(encoding="utf-8") if GENERATED.exists() else ""
+        if current != rendered:
+            print(f"{GENERATED} is stale — run scripts/harvest_symbols.py --write")
+            return 1
+        print(f"{GENERATED} is up to date")
+        return 0
+    GENERATED.write_bytes(rendered.encode("utf-8"))
+    print(f"wrote {GENERATED}: {rendered.count(chr(10) + '    (')} attributed markers")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="regenerate symbols_generated.py")
+    parser.add_argument("--check", action="store_true", help="verify symbols_generated.py")
     parser.add_argument("--profile", help="propose symbols for one registry_ref")
     parser.add_argument(
         "--unattributed",
@@ -320,6 +287,8 @@ def main(argv: list[str]) -> int:
     )
     parser.add_argument("--limit", type=int, default=25)
     args = parser.parse_args(argv)
+    if args.write or args.check:
+        return write_or_check(check=args.check)
 
     observed = corpus_symbols()
     documented = manifest_symbols()

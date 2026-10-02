@@ -8,11 +8,11 @@ hood), tar/tar.gz/tgz, `.deb` (a Unix `ar` archive holding
 optional `pycdlib` dependency). RPM/ISO degrade to a named `CoverageFlag`
 (`RPM_LIB_MISSING`/`ISO_LIB_MISSING`) when their optional dependency isn't
 installed — never a crash, the same pattern `native/unpack.py` uses for a
-missing `upx` binary. OCI/Docker container-image *layer merging*
-(whiteout-aware single-filesystem view) stays out of scope — see
-docs/ingestion.md; the generic tar extractor already reaches into every
-layer since it recurses into every member it writes, so a container image's
-files are all still reached, just not presented as one merged view.
+missing `upx` binary. A container image (`docker save` or OCI layout) is
+presented as the filesystem it runs with: layer order is read from the
+image's own metadata, whiteouts remove lower-layer paths, and whatever was
+deleted or replaced is counted in `LAYER_CONTENT_SUPPRESSED` rather than
+dropped silently (see `_apply_image_layers`).
 
 Every limit is a named constant, passed explicitly, never hidden inside the
 function. Hitting one is a :class:`CoverageFlag.TRUNCATED` on the result,
@@ -29,6 +29,10 @@ since nothing ever builds a path from attacker-controlled member-name text
 from __future__ import annotations
 
 import importlib.util
+import json
+import re
+import shutil
+import subprocess
 import tarfile
 import zipfile
 from dataclasses import dataclass, field
@@ -54,6 +58,7 @@ _NUSPEC_SUFFIX = ".nuspec"
 _APPX_MANIFEST = "AppxManifest.xml"
 _DOCKER_MANIFEST = "manifest.json"
 _OCI_LAYOUT_MARKER = "oci-layout"
+_UNBLOB_SNIFF_BYTES = 512  # enough to tell text from binary; every magic check needs <= 8
 
 
 @dataclass(frozen=True)
@@ -94,6 +99,14 @@ class _Budget:
     file_count: int = 0
     next_id: int = 0
     coverage: list[CoverageRecord] = field(default_factory=list)
+    unblob_probe: bool | None = None  # probed once per extraction, not once per file
+
+    def unblob_enabled(self) -> bool:
+        # `shutil.which` walks all of PATH; probing it for every leaf file
+        # doubled the scan time of a 2,926-class jar.
+        if self.unblob_probe is None:
+            self.unblob_probe = unblob_available()
+        return self.unblob_probe
 
     def allocate_name(self, out_dir: Path) -> Path:
         self.next_id += 1
@@ -273,6 +286,195 @@ def _extract_tar(
     if results:
         _tag_tar_contents(member_names, depth, budget)
     return results
+
+
+# --- Container image layer merging --------------------------------------
+#
+# A layer's whiteouts delete paths from the layers *below* it, so they can
+# only be applied once every layer of an image is extracted and the layer
+# order is known. That order comes from the image's own metadata — Docker's
+# `manifest.json` "Layers" list, or the OCI index -> manifest -> "layers"
+# chain — never from tar member order or directory names.
+_WHITEOUT_PREFIX = ".wh."
+_OPAQUE_WHITEOUT = ".wh..wh..opq"
+_OCI_INDEX = "index.json"
+_MAX_IMAGE_METADATA_BYTES = 4 * 1024**2  # real manifests/indexes are a few KiB
+_BLOB_DIGEST_RE = re.compile(r"^([a-z0-9]+):([a-f0-9]+)$")
+_SUPPRESSED_EXAMPLES_SHOWN = 5
+
+
+def _layer_path(member: str) -> str:
+    """A tar member name as the path it occupies: forward slashes, no
+    leading `./` or `/`."""
+    path = member.replace("\\", "/")
+    while path.startswith("./"):
+        path = path[2:]
+    return path.lstrip("/")
+
+
+def _read_json(path: Path) -> object:
+    try:
+        if path.stat().st_size > _MAX_IMAGE_METADATA_BYTES:
+            return None
+        return json.loads(path.read_bytes())
+    except (OSError, ValueError):
+        return None
+
+
+def _blob_member(digest: object) -> str | None:
+    if not isinstance(digest, str):
+        return None
+    match = _BLOB_DIGEST_RE.match(digest)
+    return None if match is None else f"blobs/{match.group(1)}/{match.group(2)}"
+
+
+def _image_layer_order(
+    members: dict[str, ExtractedFile], budget: _Budget, image: str
+) -> list[str] | None:
+    """Layer member paths bottom-to-top, or None when this is not an image
+    whose layer order can be established."""
+    manifest = members.get(_DOCKER_MANIFEST)
+    if manifest is not None:
+        doc = _read_json(manifest.local_path)
+        if not (isinstance(doc, list) and doc and all(isinstance(e, dict) for e in doc)):
+            return None  # some other file that happens to be called manifest.json
+        if len(doc) != 1:
+            # Several images sharing layers: a path deleted in one may be
+            # live in another, so there is no single filesystem to report.
+            budget.coverage.append(
+                CoverageRecord(
+                    CoverageFlag.CONTAINER_IMAGE,
+                    detail=f"{image}: {len(doc)} images in one archive; layers not merged",
+                )
+            )
+            return None
+        layers = doc[0].get("Layers")
+        if isinstance(layers, list) and layers and all(isinstance(x, str) for x in layers):
+            return [_layer_path(x) for x in layers]
+        return None
+
+    index = members.get(_OCI_INDEX)
+    if index is None:
+        return None
+    index_doc = _read_json(index.local_path)
+    manifests = index_doc.get("manifests") if isinstance(index_doc, dict) else None
+    if not (isinstance(manifests, list) and len(manifests) == 1):
+        return None  # multi-platform index or not an OCI index: no single filesystem
+    entry = manifests[0]
+    manifest_member = _blob_member(entry.get("digest") if isinstance(entry, dict) else None)
+    manifest_file = members.get(manifest_member) if manifest_member else None
+    if manifest_file is None:
+        return None
+    image_doc = _read_json(manifest_file.local_path)
+    layer_entries = image_doc.get("layers") if isinstance(image_doc, dict) else None
+    if not isinstance(layer_entries, list) or not layer_entries:
+        return None
+    order = [_blob_member(e.get("digest") if isinstance(e, dict) else None) for e in layer_entries]
+    if any(member is None for member in order):
+        return None
+    return [member for member in order if member is not None]
+
+
+def _merge_image_layers(
+    files: list[ExtractedFile], prefix: tuple[str, ...], budget: _Budget
+) -> list[ExtractedFile]:
+    depth = len(prefix)
+
+    def in_image(ef: ExtractedFile) -> bool:
+        return ef.containment.parts[:depth] == prefix
+
+    members = {
+        _layer_path(ef.containment.parts[depth]): ef
+        for ef in files
+        if len(ef.containment.parts) == depth + 1 and in_image(ef)
+    }
+    image = ContainmentChain(prefix).render()
+    order = _image_layer_order(members, budget, image)
+    if order is None:
+        return files
+    rank = {member: i for i, member in enumerate(order)}
+
+    # (index into files, layer rank, path in the image filesystem)
+    placed: list[tuple[int, int, str]] = []
+    whiteout_markers: set[int] = set()
+    deleted: list[tuple[int, str]] = []  # (rank of the deleting layer, path)
+    opaque: list[tuple[int, str]] = []  # (rank of the layer, directory)
+    for i, ef in enumerate(files):
+        parts = ef.containment.parts
+        if len(parts) < depth + 2 or not in_image(ef):
+            continue
+        layer = rank.get(_layer_path(parts[depth]))
+        if layer is None:
+            continue
+        fs_path = _layer_path(parts[depth + 1])
+        parent, _, name = fs_path.rpartition("/")
+        if name.startswith(_WHITEOUT_PREFIX):
+            whiteout_markers.add(i)
+            if len(parts) == depth + 2:
+                if name == _OPAQUE_WHITEOUT:
+                    opaque.append((layer, parent))
+                else:
+                    target = name[len(_WHITEOUT_PREFIX) :]
+                    deleted.append((layer, f"{parent}/{target}" if parent else target))
+            continue
+        placed.append((i, layer, fs_path))
+
+    if not placed:
+        return files
+    top_layer_of: dict[str, int] = {}
+    for _, layer, fs_path in placed:
+        top_layer_of[fs_path] = max(layer, top_layer_of.get(fs_path, layer))
+
+    def is_under(path: str, directory: str) -> bool:
+        return not directory or path.startswith(directory + "/")
+
+    suppressed: set[int] = set()
+    for i, layer, fs_path in placed:
+        # Whiteouts only ever reach *lower* layers (OCI image spec, "Whiteouts").
+        replaced = top_layer_of[fs_path] > layer
+        removed = any(
+            wl > layer and (fs_path == target or is_under(fs_path, target))
+            for wl, target in deleted
+        )
+        hidden = any(ol > layer and is_under(fs_path, directory) for ol, directory in opaque)
+        if replaced or removed or hidden:
+            suppressed.add(i)
+
+    if not suppressed and not whiteout_markers:
+        return files
+    shown = sorted(
+        files[i].containment.render()
+        for i in suppressed
+        if len(files[i].containment.parts) == depth + 2
+    )
+    if suppressed:
+        examples = ", ".join(shown[:_SUPPRESSED_EXAMPLES_SHOWN])
+        hidden_count = len(shown) - _SUPPRESSED_EXAMPLES_SHOWN
+        more = f" (+{hidden_count} more)" if hidden_count > 0 else ""
+        budget.coverage.append(
+            CoverageRecord(
+                CoverageFlag.LAYER_CONTENT_SUPPRESSED,
+                detail=f"{len(shown)} file(s) deleted or replaced by a higher layer: "
+                f"{examples}{more}",
+            )
+        )
+    dropped = suppressed | whiteout_markers
+    return [ef for i, ef in enumerate(files) if i not in dropped]
+
+
+def _apply_image_layers(files: list[ExtractedFile], budget: _Budget) -> list[ExtractedFile]:
+    """Presents every container image found anywhere in the extraction as the
+    filesystem it runs with. An archive that merely contains `.wh.*` files but
+    carries no image metadata is left untouched."""
+    candidates = {
+        ef.containment.parts[:-1]
+        for ef in files
+        if len(ef.containment.parts) >= 2
+        and _layer_path(ef.containment.parts[-1]) in (_DOCKER_MANIFEST, _OCI_INDEX)
+    }
+    for prefix in sorted(candidates, key=len):
+        files = _merge_image_layers(files, prefix, budget)
+    return files
 
 
 def _extract_ar(
@@ -487,8 +689,133 @@ def _extract_iso(
     return results
 
 
+def unblob_available() -> bool:
+    return shutil.which("unblob") is not None or importlib.util.find_spec("unblob") is not None
+
+
+# Formats the pipeline analyses directly (ELF, PE, Mach-O thin and fat, JVM
+# class, DEX, static-library `ar`). Handing these to unblob only carves
+# fragments out of a file that is already understood.
+_DIRECTLY_ANALYSED_MAGICS = (
+    b"\x7fELF",
+    b"MZ",
+    b"\xfe\xed\xfa\xce",
+    b"\xfe\xed\xfa\xcf",
+    b"\xce\xfa\xed\xfe",
+    b"\xcf\xfa\xed\xfe",
+    b"\xca\xfe\xba\xbe",
+    b"dex\n",
+    _AR_MAGIC,
+)
+_TEXT_CONTROL_BYTES_ALLOWED = frozenset(b"\t\n\r\f")
+
+
+def _is_unblob_candidate(head: bytes) -> bool:
+    """unblob's handlers target binary containers (filesystems, firmware,
+    compressed streams). Text (configs, PEM, manifests) and formats analysed
+    directly are not candidates."""
+    if not head or head.startswith(_DIRECTLY_ANALYSED_MAGICS):
+        return False
+    return any(b < 0x20 and b not in _TEXT_CONTROL_BYTES_ALLOWED for b in head)
+
+
+def _extract_unblob(
+    archive_path: Path,
+    chain: ContainmentChain,
+    budget: _Budget,
+    out_dir: Path,
+    depth: int,
+) -> list[ExtractedFile]:
+    if not unblob_available():
+        budget.coverage.append(
+            CoverageRecord(
+                CoverageFlag.UNBLOB_LIB_MISSING,
+                detail="unblob binary not installed — install unblob for deep firmware extraction",
+            )
+        )
+        return []
+
+    results: list[ExtractedFile] = []
+    unblob_out = out_dir / f"unblob_{budget.next_id}"
+    budget.next_id += 1
+    unblob_out.mkdir(parents=True, exist_ok=True)
+
+    cmd = ["unblob", "--extract-dir", str(unblob_out), str(archive_path)]
+    try:
+        subprocess.run(  # noqa: S603
+            cmd,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        budget.coverage.append(
+            CoverageRecord(CoverageFlag.TRUNCATED, detail="unblob extraction timed out after 30s")
+        )
+        return results
+    except Exception:
+        budget.coverage.append(
+            CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="unblob process execution failed")
+        )
+        return results
+
+    if not unblob_out.exists():
+        return results
+
+    try:
+        for p in sorted(unblob_out.rglob("*")):
+            if not p.is_file():
+                continue
+            size = p.stat().st_size
+            if not budget.charge(size):
+                return results
+            if size > budget.limits.max_entry_bytes:
+                budget.coverage.append(
+                    CoverageRecord(
+                        CoverageFlag.TRUNCATED,
+                        detail=f"entry exceeds max_entry_bytes: {p.name}",
+                    )
+                )
+                continue
+            rel_path = p.relative_to(unblob_out).as_posix()
+            member_chain = chain.descend(rel_path)
+            with p.open("rb") as stream:
+                written = _write_member(stream, budget, out_dir, size)
+            results.append(ExtractedFile(member_chain, written, size))
+            # unblob already extracts recursively; running it again over its
+            # own output would re-carve the same bytes.
+            results.extend(
+                _maybe_recurse(
+                    written, member_chain, budget, out_dir, depth + 1, allow_unblob=False
+                )
+            )
+    except Exception:
+        budget.coverage.append(
+            CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="error reading unblob output")
+        )
+        return results
+    finally:
+        shutil.rmtree(unblob_out, ignore_errors=True)  # copied into budget-named files above
+
+    if results:
+        budget.coverage.append(CoverageRecord(CoverageFlag.UNBLOB_EXTRACTION))
+        if depth == 1:
+            # Carving something out of the input does not make the input a
+            # mere container: `extract_recursive` only analyses the root when
+            # nothing was extracted, so without this a firmware image that
+            # yielded one carved file would never be scanned itself.
+            results.insert(0, ExtractedFile(chain, archive_path, archive_path.stat().st_size))
+    return results
+
+
 def _maybe_recurse(
-    path: Path, chain: ContainmentChain, budget: _Budget, out_dir: Path, depth: int
+    path: Path,
+    chain: ContainmentChain,
+    budget: _Budget,
+    out_dir: Path,
+    depth: int,
+    *,
+    allow_unblob: bool = True,
 ) -> list[ExtractedFile]:
     if depth > budget.limits.max_depth:
         budget.coverage.append(
@@ -496,7 +823,7 @@ def _maybe_recurse(
         )
         return []
     with path.open("rb") as f:
-        head = f.read(8)
+        head = f.read(_UNBLOB_SNIFF_BYTES)
     # Specific, reliable magic-byte checks first; `tarfile.is_tarfile`
     # last — it's the least reliable check here (verified against a real
     # ISO 9660 fixture: `tarfile.is_tarfile` returns a false positive on it,
@@ -517,6 +844,8 @@ def _maybe_recurse(
         return _extract_iso(path, chain, budget, out_dir, depth)
     if tarfile.is_tarfile(path):
         return _extract_tar(path, chain, budget, out_dir, depth)
+    if allow_unblob and _is_unblob_candidate(head) and budget.unblob_enabled():
+        return _extract_unblob(path, chain, budget, out_dir, depth)
     return []
 
 
@@ -535,7 +864,9 @@ def extract_recursive(
     budget = _Budget(limits or ExtractLimits())
     chain = ContainmentChain.root(root_name)
     files = _maybe_recurse(root_path, chain, budget, out_dir, depth=1)
-    if not files:
+    if files:
+        files = _apply_image_layers(files, budget)
+    else:
         # Not an archive at all (or an archive nothing survived extracting
         # from) — the root file itself is the one thing to analyse.
         size = root_path.stat().st_size

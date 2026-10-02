@@ -171,8 +171,16 @@ def test_every_curve_profile_is_marked_quantum_broken() -> None:
 
 def test_compiled_symbol_map_matches_the_rule_it_was_compiled_from() -> None:
     """Moving the map into generated data must not have changed the rule —
-    only made its output reviewable in a diff."""
-    assert _build_profile_symbol_map(ALL_PROFILES) == SYMBOL_ATTRIBUTION
+    only made its output reviewable in a diff. Since W1 the corpus harvest
+    fills in beneath it: every profile claim survives verbatim, and every
+    other entry is exactly a harvested row for a symbol no profile lists."""
+    from cbom_binary_scanner._internal.x1.symbols_generated import HARVESTED_SYMBOLS
+
+    profile_map = _build_profile_symbol_map(ALL_PROFILES)
+    assert {s: SYMBOL_ATTRIBUTION[s] for s in profile_map} == profile_map
+    profile_symbols = {s for p in ALL_PROFILES for s in p.symbols}
+    harvested = {m: ref for m, ref, _, _ in HARVESTED_SYMBOLS if m not in profile_symbols}
+    assert {s: r for s, r in SYMBOL_ATTRIBUTION.items() if s not in profile_map} == harvested
 
 
 def test_ambiguous_symbols_are_excluded_from_attribution() -> None:

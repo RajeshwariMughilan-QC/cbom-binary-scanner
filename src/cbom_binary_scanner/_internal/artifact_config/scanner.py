@@ -25,6 +25,7 @@ from cbom_binary_scanner._internal.artifact_config.java_security import (
     parse_java_security_policy,
 )
 from cbom_binary_scanner._internal.artifact_config.keystores import (
+    open_with_documented_default,
     parse_jks,
     parse_pkcs12,
     pyjks_available,
@@ -170,9 +171,13 @@ def find_artifact_config(data: bytes, filename: str) -> ArtifactConfigResult:
     if data.startswith(_JKS_MAGIC) or data.startswith(_JCEKS_MAGIC):
         if not pyjks_available():
             return ArtifactConfigResult(findings=(), coverage=(CoverageFlag.CRYPTO_LIB_MISSING,))
-        results = parse_jks(data, password=None)
+        results = open_with_documented_default(parse_jks, data)
         if results:
-            return ArtifactConfigResult(findings=results, coverage=(), source="jks")
+            return ArtifactConfigResult(
+                findings=results,
+                coverage=(CoverageFlag.KEYSTORE_DEFAULT_PASSWORD,),
+                source="jks",
+            )
         return ArtifactConfigResult(
             findings=(), coverage=(CoverageFlag.KEYSTORE_PASSWORD_REQUIRED,)
         )
@@ -180,9 +185,13 @@ def find_artifact_config(data: bytes, filename: str) -> ArtifactConfigResult:
     if _der_pkcs12_like(data):
         if not cryptography_available():
             return ArtifactConfigResult(findings=(), coverage=(CoverageFlag.CRYPTO_LIB_MISSING,))
-        results = parse_pkcs12(data, password=None)
+        results = open_with_documented_default(parse_pkcs12, data)
         if results:
-            return ArtifactConfigResult(findings=results, coverage=(), source="pkcs12")
+            return ArtifactConfigResult(
+                findings=results,
+                coverage=(CoverageFlag.KEYSTORE_DEFAULT_PASSWORD,),
+                source="pkcs12",
+            )
         return ArtifactConfigResult(
             findings=(), coverage=(CoverageFlag.KEYSTORE_PASSWORD_REQUIRED,)
         )

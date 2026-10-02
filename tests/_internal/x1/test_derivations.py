@@ -93,3 +93,27 @@ def test_sha512_shares_sha256s_primes_visible_in_the_upper_32_bits() -> None:
     sha512_words = _words_be(compute_sha512_initial_hash(), 8)
     for w256, w512 in zip(sha256_words, sha512_words, strict=True):
         assert (w512 >> 32) == w256
+
+
+def test_sha2_round_constants_match_fips_180_4_published_values() -> None:
+    # Known answers transcribed from FIPS 180-4 §4.2.2 and §4.2.3 (first and
+    # last words of each table); the tables themselves are derived.
+    from cbom_binary_scanner._internal.x1.derivations import (
+        compute_sha256_round_constants,
+        compute_sha512_round_constants,
+    )
+
+    k256 = compute_sha256_round_constants()
+    k512 = compute_sha512_round_constants()
+
+    def word(table: bytes, i: int, n: int) -> int:
+        return int.from_bytes(table[i * n : (i + 1) * n], "little")
+
+    assert (len(k256), word(k256, 0, 4), word(k256, 63, 4)) == (256, 0x428A2F98, 0xC67178F2)
+    assert (len(k512), word(k512, 0, 8), word(k512, 79, 8)) == (
+        640,
+        0x428A2F98D728AE22,
+        0x6C44198C4A475817,
+    )
+    # SHA-512's K words extend SHA-256's: same primes, 64 bits of fraction.
+    assert all(word(k512, i, 8) >> 32 == word(k256, i, 4) for i in range(64))

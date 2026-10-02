@@ -22,11 +22,13 @@ from cbom_binary_scanner._internal.composition.library_profiles import (
 
 
 def test_all_library_profiles_contains_every_named_profile() -> None:
-    assert len(ALL_LIBRARY_PROFILES) == 10
+    assert len(ALL_LIBRARY_PROFILES) == 15
     names = {p.name for p in ALL_LIBRARY_PROFILES}
     assert names == {
         "OpenSSL",
         "BoringSSL",
+        "LibreSSL",
+        "AWS-LC",
         "wolfSSL",
         "libsodium",
         "mbedTLS",
@@ -34,6 +36,9 @@ def test_all_library_profiles_contains_every_named_profile() -> None:
         "LibTomCrypt",
         "GnuTLS",
         "NSS",
+        "libgcrypt",
+        "Crypto++",
+        "Nettle",
         "BouncyCastle",
     }
 

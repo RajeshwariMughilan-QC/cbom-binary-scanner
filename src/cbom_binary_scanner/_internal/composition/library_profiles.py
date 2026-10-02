@@ -311,13 +311,94 @@ BOUNCYCASTLE_PROFILE = LibraryProfile(
     ),
 )
 
+# --- LibreSSL -----------------------------------------------------------
+# Symbols are libtls's (LibreSSL's own TLS API). `EVP_AEAD_CTX_init` was
+# dropped: BoringSSL and AWS-LC export it too, so it named every BoringSSL
+# build LibreSSL.
+
+LIBRESSL_PROFILE = LibraryProfile(
+    name="LibreSSL",
+    ecosystem="native",
+    version_patterns=(re.compile(rb"LibreSSL \d+\.\d+\.\d+"),),
+    symbols=("tls_init", "tls_config_new"),
+    discriminator_symbol="LibreSSL",
+    bare_version=False,
+    capability_cutovers=(),
+    sources=("LibreSSL's LIBRESSL_VERSION_TEXT banner format (e.g. 'LibreSSL 3.8.2')",),
+)
+
+# --- AWS-LC -------------------------------------------------------------
+# Banner only. The bare `AWS-LC` pattern (a HIGH attribution for any binary
+# merely mentioning the name) and the unverified `AWS_LC_version` symbol were
+# removed; `EVP_AEAD_CTX_seal` is BoringSSL's. No AWS-LC corpus build exists
+# yet to confirm the banner's exact form, so this may under-report — never
+# over-report.
+
+AWS_LC_PROFILE = LibraryProfile(
+    name="AWS-LC",
+    ecosystem="native",
+    version_patterns=(re.compile(rb"AWS-LC \d+\.\d+\.\d+"),),
+    symbols=(),
+    discriminator_symbol="AWS-LC",
+    bare_version=False,
+    capability_cutovers=(),
+    sources=("AWS-LC version banner (form unverified against a corpus build)",),
+)
+
+# --- libgcrypt ----------------------------------------------------------
+# Presence only. A bare X.Y.Z nearest a `gcry_*` import is, in a binary that
+# merely links libgcrypt, the application's own version or its
+# `gcry_check_version("1.8.0")` minimum — reported at HIGH as libgcrypt's.
+
+LIBGCRYPT_PROFILE = LibraryProfile(
+    name="libgcrypt",
+    ecosystem="native",
+    version_patterns=(),
+    symbols=("gcry_check_version", "gcry_cipher_open", "gcry_pk_encrypt"),
+    discriminator_symbol=None,
+    bare_version=False,
+    capability_cutovers=(),
+    sources=("libgcrypt public API symbols (gcrypt.h)",),
+)
+
+# --- Crypto++ -----------------------------------------------------------
+# Presence only, from its mangled namespace. Crypto++ keeps its version as an
+# integer macro (CRYPTOPP_VERSION); no banner string is known to exist.
+
+CRYPTOPP_PROFILE = LibraryProfile(
+    name="Crypto++",
+    ecosystem="native",
+    version_patterns=(),
+    symbols=("_ZN8CryptoPP",),
+    discriminator_symbol=None,
+    bare_version=False,
+    capability_cutovers=(),
+    sources=("Itanium-mangled CryptoPP:: namespace prefix",),
+)
+
+# --- Nettle -------------------------------------------------------------
+# Presence only. Nettle compiles no version string (NETTLE_VERSION_MAJOR/MINOR
+# are integers); the former bare `\d+\.\d+` picked "1.3" out of an OID in
+# GnuTLS's code and reported it as Nettle's version at HIGH.
+
+NETTLE_PROFILE = LibraryProfile(
+    name="Nettle",
+    ecosystem="native",
+    version_patterns=(),
+    symbols=("nettle_aes128_set_encrypt_key", "nettle_rsa_encrypt", "nettle_sha256_init"),
+    discriminator_symbol=None,
+    bare_version=False,
+    capability_cutovers=(),
+    sources=("Nettle/hogweed public API symbols",),
+)
+
 ALL_LIBRARY_PROFILES: tuple[LibraryProfile, ...] = (
-    # BoringSSL before OpenSSL: BoringSSL's version-banner literal and
-    # symbol surface are (deliberately, by BoringSSL's own API-compat
-    # design) a subset of OpenSSL's — checking it first lets scanner.py's
-    # discriminator suppress a redundant OpenSSL attribution for the same
-    # binary (see scanner.py).
+    # BoringSSL, LibreSSL and AWS-LC before OpenSSL: each is evaluated first
+    # so scanner.py can suppress the redundant OpenSSL attribution (BoringSSL
+    # always; LibreSSL/AWS-LC only when their version banner matched).
     BORINGSSL_PROFILE,
+    LIBRESSL_PROFILE,
+    AWS_LC_PROFILE,
     OPENSSL_PROFILE,
     WOLFSSL_PROFILE,
     LIBSODIUM_PROFILE,
@@ -326,5 +407,8 @@ ALL_LIBRARY_PROFILES: tuple[LibraryProfile, ...] = (
     LIBTOMCRYPT_PROFILE,
     GNUTLS_PROFILE,
     NSS_PROFILE,
+    LIBGCRYPT_PROFILE,
+    CRYPTOPP_PROFILE,
+    NETTLE_PROFILE,
     BOUNCYCASTLE_PROFILE,
 )

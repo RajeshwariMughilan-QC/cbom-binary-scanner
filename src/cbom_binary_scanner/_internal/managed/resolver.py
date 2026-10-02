@@ -90,6 +90,9 @@ _CRYPTO_FACTORY_METHODS: dict[tuple[str, str], str] = {
     ("java/security/MessageDigest", "getInstance"): "message_digest",
     ("java/security/Signature", "getInstance"): "signature",
     ("java/security/KeyPairGenerator", "getInstance"): "keypair_generation",
+    # DH/ECDH/XDH key exchange: the harvest-now-decrypt-later target, and
+    # previously invisible in bytecode.
+    ("javax/crypto/KeyAgreement", "getInstance"): "key_agreement",
     ("java/security/KeyFactory", "getInstance"): "key_factory",
     ("java/security/AlgorithmParameters", "getInstance"): "algorithm_parameters",
     ("java/security/cert/CertificateFactory", "getInstance"): "certificate_factory",

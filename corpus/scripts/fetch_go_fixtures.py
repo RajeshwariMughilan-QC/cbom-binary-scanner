@@ -65,13 +65,13 @@ RELEASES: tuple[GoRelease, ...] = (
     GoRelease(
         version="go1.15.15",
         sha256="0885cf046a9f099e260d98d9ec5d19ea9328f34c8dc4956e1d3cd87daaddb345",
-        pclntab_format="",
+        pclntab_format="go1.2-1.15",
         note=(
             "The go1.2 format (magic 0xFFFFFFFB), whose header is a different "
-            "shape entirely. Deliberately NOT supported by the parser — this "
-            "fixture exists so that the honest-gap behaviour is tested: "
-            "is_go_binary() must still say True so the caller reports a "
-            "coverage flag rather than silently finding nothing."
+            "shape entirely: no name-table offset, functab straight after the "
+            "header, and _func offsets relative to the table start. Read since "
+            "W1 P4 (2026-10-01); before that this fixture tested the "
+            "honest-gap behaviour instead."
         ),
     ),
     GoRelease(

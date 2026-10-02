@@ -14,11 +14,22 @@ honest statement "we do not have a password to try", degrading to
 `CoverageFlag.KEYSTORE_PASSWORD_REQUIRED` rather than guessing one. Tests
 call these functions directly with a real, known password (the one used to
 build the fixture) to prove the parsing logic itself is correct.
+
+**Amended 2026-09-30: published defaults are tried, and success is a
+finding.** Trying a vendor's *documented* default is not guessing a secret:
+`changeit` is the JDK's published default store password (keytool
+documentation; the password of the JDK's own `cacerts`), and PKCS #12 permits
+an empty password, which many exporters write. A store that opens with one of
+`DOCUMENTED_DEFAULT_PASSWORDS` is protected by a public value, which the
+scanner reports as `CoverageFlag.KEYSTORE_DEFAULT_PASSWORD`. Nothing beyond
+that list is ever attempted; any other store still ends in
+`KEYSTORE_PASSWORD_REQUIRED`.
 """
 
 from __future__ import annotations
 
 import importlib.util
+from collections.abc import Callable
 
 from cbom_binary_scanner._internal.artifact_config.certificates import (
     _certificate_from,
@@ -31,6 +42,23 @@ from cbom_binary_scanner._internal.artifact_config.certificates import (
 from cbom_binary_scanner._internal.evidence import CertificateMaterial, RelatedCryptoMaterial
 
 _KeystoreItem = CertificateMaterial | RelatedCryptoMaterial
+
+# Published defaults only (see the module docstring's amendment).
+DOCUMENTED_DEFAULT_PASSWORDS: tuple[str, ...] = (
+    "changeit",  # the JDK's documented default, tried in order to report it
+    "",  # PKCS #12 permits an empty password
+)
+
+
+def open_with_documented_default(
+    parse: Callable[[bytes, str | None], tuple[_KeystoreItem, ...]], data: bytes
+) -> tuple[_KeystoreItem, ...]:
+    """The store's contents if one documented default opens it, else ()."""
+    for password in DOCUMENTED_DEFAULT_PASSWORDS:
+        items = parse(data, password)
+        if items:
+            return items
+    return ()
 
 
 def pyjks_available() -> bool:
@@ -51,7 +79,14 @@ def parse_pkcs12(data: bytes, password: str | None = None) -> tuple[_KeystoreIte
     try:
         loaded = pkcs12.load_key_and_certificates(data, password.encode("utf-8"))
     except (ValueError, UnsupportedAlgorithm, TypeError):
-        return ()
+        if password:
+            return ()
+        # An "empty" password is written either as a zero-length password or
+        # as none at all, depending on the exporting tool.
+        try:
+            loaded = pkcs12.load_key_and_certificates(data, None)
+        except (ValueError, UnsupportedAlgorithm, TypeError):
+            return ()
 
     key, cert, additional_certs = loaded
     results: list[_KeystoreItem] = []

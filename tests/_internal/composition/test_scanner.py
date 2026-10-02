@@ -300,3 +300,59 @@ def test_libtomcrypt_full_banner_hand_built_fixture() -> None:
     ltc = next(fp for fp in fingerprints if fp.name == "LibTomCrypt")
     assert ltc.version == "1.18.2"
     assert ltc.confidence is Confidence.HIGH
+
+
+def _names(data: bytes) -> set[str]:
+    return {fp.name for fp in find_library_fingerprints(data)}
+
+
+@pytest.mark.parametrize(
+    "blob",
+    [
+        b"\x00gnutls_init\x00",  # GnuTLS's own API
+        b"\x00aead_tls_init\x00",  # a BoringSSL internal
+        b"\x00dtls_initial_state\x00",  # Botan
+    ],
+)
+def test_symbols_match_whole_names_not_substrings(blob: bytes) -> None:
+    # `tls_init` as a raw substring once attributed LibreSSL to all three.
+    assert "LibreSSL" not in _names(blob)
+
+
+@pytest.mark.parametrize(
+    "blob",
+    [
+        b"\x00tls_init\x00",  # ELF .dynstr
+        b"\x00_tls_init\x00",  # Mach-O leading underscore
+        b"\x00__imp_tls_init\x00",  # PE import thunk
+        b"\x00tls_init@@LIBTLS_1\x00",  # GNU symbol version suffix
+    ],
+)
+def test_whole_name_matching_allows_toolchain_decorations(blob: bytes) -> None:
+    assert "LibreSSL" in _names(blob)
+
+
+def test_itanium_mangled_prefix_still_matches() -> None:
+    assert "Crypto++" in _names(b"\x00_ZN8CryptoPP3AES4BaseE\x00")
+
+
+def test_nettle_reports_no_version_it_cannot_read() -> None:
+    # Nettle embeds no version string; a bare-number pattern once reported
+    # "1.3" (from an OID) as Nettle's version at HIGH confidence.
+    blob = b"\x00nettle_sha256_init\x00" + b"\x00TLS1.3\x00" + b"\x00 1.3.6.1.4 \x00"
+    [nettle] = [fp for fp in find_library_fingerprints(blob) if fp.name == "Nettle"]
+    assert nettle.version is None
+    assert nettle.confidence is Confidence.LOW
+
+
+def test_libressl_banner_suppresses_the_redundant_openssl_attribution() -> None:
+    blob = b"\x00LibreSSL 3.8.2\x00EVP_EncryptUpdate\x00SSL_CTX_new\x00"
+    assert _names(blob) >= {"LibreSSL"}
+    assert "OpenSSL" not in _names(blob)
+
+
+def test_libtls_symbol_alone_does_not_hide_openssl() -> None:
+    # libretls exports libtls's API on top of real OpenSSL: a symbol-only
+    # LibreSSL match is not proof the OpenSSL surface belongs to LibreSSL.
+    blob = b"\x00tls_init\x00EVP_EncryptUpdate\x00SSL_CTX_new\x00RSA_public_encrypt\x00"
+    assert {"LibreSSL", "OpenSSL"} <= _names(blob)

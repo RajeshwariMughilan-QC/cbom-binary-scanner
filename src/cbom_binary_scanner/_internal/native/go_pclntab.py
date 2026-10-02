@@ -164,13 +164,64 @@ _PACKAGES: dict[str, _Pkg] = {
     "golang.org/x/crypto/hkdf": _Pkg("hkdf", GoCryptoKind.HASH_MAC_KDF, "HKDF derivation"),
     # --- CSPRNG. ------------------------------------------------------------
     "crypto/rand": _Pkg("csprng", GoCryptoKind.RANDOM, "cryptographic random source"),
+    # W1 P4: x/crypto packages the standard library vendors into crypto/tls,
+    # and go1.22-1.23's internal homes of HPKE and ML-KEM.
+    "golang.org/x/crypto/poly1305": _Pkg("poly1305", GoCryptoKind.SYMMETRIC, "one-time MAC"),
+    "golang.org/x/crypto/internal/poly1305": _Pkg(
+        "poly1305", GoCryptoKind.SYMMETRIC, "one-time MAC"
+    ),
+    "crypto/internal/hpke": _Pkg("hpke", GoCryptoKind.ASYMMETRIC, "hybrid public-key encryption"),
+    "crypto/internal/mlkem768": _Pkg("ml-kem", GoCryptoKind.POST_QUANTUM, "ML-KEM-768 KEM"),
+}
+
+# Facts only a function name carries: which RSA scheme, which SHA-2
+# truncation, which TLS PRF. Exact standard-library API names; a name matches
+# when it is the key or a closure/method under it (`crypto/tls.prf12.func1`).
+_FUNCTIONS: dict[str, _Pkg] = {
+    "crypto/rsa.EncryptOAEP": _Pkg("rsa-oaep", GoCryptoKind.ASYMMETRIC, "RSA-OAEP encryption"),
+    "crypto/rsa.DecryptOAEP": _Pkg("rsa-oaep", GoCryptoKind.ASYMMETRIC, "RSA-OAEP decryption"),
+    "crypto/rsa.SignPSS": _Pkg("rsa-pss", GoCryptoKind.ASYMMETRIC, "RSA-PSS signature"),
+    "crypto/rsa.VerifyPSS": _Pkg("rsa-pss", GoCryptoKind.ASYMMETRIC, "RSA-PSS verification"),
+    "crypto/sha256.New224": _Pkg("sha-224", GoCryptoKind.HASH_MAC_KDF, "SHA-224 digest"),
+    "crypto/sha256.Sum224": _Pkg("sha-224", GoCryptoKind.HASH_MAC_KDF, "SHA-224 digest"),
+    "crypto/sha512.New384": _Pkg("sha-384", GoCryptoKind.HASH_MAC_KDF, "SHA-384 digest"),
+    "crypto/sha512.Sum384": _Pkg("sha-384", GoCryptoKind.HASH_MAC_KDF, "SHA-384 digest"),
+    "crypto/sha512.New512_224": _Pkg(
+        "sha-512/224", GoCryptoKind.HASH_MAC_KDF, "SHA-512/224 digest"
+    ),
+    "crypto/sha512.Sum512_224": _Pkg(
+        "sha-512/224", GoCryptoKind.HASH_MAC_KDF, "SHA-512/224 digest"
+    ),
+    "crypto/sha512.New512_256": _Pkg(
+        "sha-512/256", GoCryptoKind.HASH_MAC_KDF, "SHA-512/256 digest"
+    ),
+    "crypto/sha512.Sum512_256": _Pkg(
+        "sha-512/256", GoCryptoKind.HASH_MAC_KDF, "SHA-512/256 digest"
+    ),
+    "crypto/des.NewTripleDESCipher": _Pkg("3des", GoCryptoKind.SYMMETRIC, "3DES block cipher"),
+    "crypto/tls.prf10": _Pkg("tls-prf", GoCryptoKind.PROTOCOL, "TLS 1.0/1.1 PRF"),
+    "crypto/tls.prf12": _Pkg("tls-prf", GoCryptoKind.PROTOCOL, "TLS 1.2 PRF"),
+    "golang.org/x/crypto/chacha20poly1305.NewX": _Pkg(
+        "xchacha20", GoCryptoKind.SYMMETRIC, "XChaCha20-Poly1305 AEAD"
+    ),
+    "golang.org/x/crypto/sha3.NewShake128": _Pkg(
+        "shake", GoCryptoKind.HASH_MAC_KDF, "SHAKE128 XOF"
+    ),
+    "golang.org/x/crypto/sha3.NewShake256": _Pkg(
+        "shake", GoCryptoKind.HASH_MAC_KDF, "SHAKE256 XOF"
+    ),
+    "crypto/sha3.NewSHAKE128": _Pkg("shake", GoCryptoKind.HASH_MAC_KDF, "SHAKE128 XOF"),
+    "crypto/sha3.NewSHAKE256": _Pkg("shake", GoCryptoKind.HASH_MAC_KDF, "SHAKE256 XOF"),
 }
 
 # Go modules are vendored by copying the tree under `<module>/vendor/`, so the
 # same package shows up as e.g.
 # `github.com/docker/cli/vendor/golang.org/x/crypto/ssh.NewClient`.
 # Normalising to the upstream path is what makes one table entry cover both.
-_VENDOR = re.compile(r"^.*?/vendor/")
+# The standard library vendors x/crypto with no module prefix at all
+# (`vendor/golang.org/x/crypto/hkdf.Extract`), so the prefix is optional — a
+# required one hid crypto/tls's HKDF, Poly1305 and ChaCha20-Poly1305.
+_VENDOR = re.compile(r"^(?:.*?/)?vendor/")
 
 
 @dataclass(frozen=True)
@@ -310,7 +361,63 @@ def find_pclntab(data: bytes) -> GoPclntabHeader | None:
                 )
                 if header is not None:
                     return header
+    return _find_go12_pclntab(data)
+
+
+_GO12_VERSION = "go1.2-1.15"
+
+
+def _find_go12_pclntab(data: bytes) -> GoPclntabHeader | None:
+    """The go1.2-go1.15 layout, which carries no name-table offset at all.
+
+    `pcHeader` is just magic, pad, pad, minLC, ptrSize and `nfunctab`;
+    `functab` follows immediately as {entry uintptr, funcoff uintptr} pairs
+    with absolute addresses, and each `_func`'s `nameoff` is relative to the
+    table start rather than to a separate `funcnametab`. A magic match is only
+    accepted once the whole function table walks cleanly, names included,
+    since four bytes alone prove nothing.
+    """
+    for little_endian in (True, False):
+        endian = "<" if little_endian else ">"
+        needle = struct.pack(endian + "I", _GO12_MAGIC)
+        search_from = 0
+        while (offset := data.find(needle, search_from)) >= 0:
+            search_from = offset + 1
+            if offset + 8 > len(data):
+                break
+            pad1, pad2, min_lc, ptr_size = data[offset + 4 : offset + 8]
+            if pad1 or pad2 or min_lc not in (1, 2, 4) or ptr_size not in (4, 8):
+                continue
+            word = "Q" if ptr_size == 8 else "I"
+            try:
+                nfunc = struct.unpack_from(endian + word, data, offset + 8)[0]
+            except struct.error:
+                continue
+            header = GoPclntabHeader(
+                offset=offset,
+                go_version=_GO12_VERSION,
+                ptr_size=ptr_size,
+                little_endian=little_endian,
+                nfunc=nfunc,
+                funcname_start=offset,  # nameoff is relative to the table start
+                funcname_end=len(data),
+                pcln_offset=8 + ptr_size,
+                text_start=None,
+            )
+            index = build_function_index(data, header)
+            if index is not None and _names_look_real(index.functions):
+                return header
     return None
+
+
+def _names_look_real(functions: tuple[GoFunction, ...]) -> bool:
+    """A walk can "succeed" over the wrong bytes, so the names must read as
+    names: no control characters, and nearly all printable ASCII. Not all —
+    go1.15 marks local types with a UTF-8 middle dot (`net.dialResult·1`)."""
+    if any(ch < " " for f in functions for ch in f.name):
+        return False
+    ascii_names = sum(1 for f in functions if "�" not in f.name)
+    return ascii_names >= 0.99 * len(functions)
 
 
 def _decode_header(
@@ -414,6 +521,9 @@ def build_function_index(data: bytes, header: GoPclntabHeader) -> GoFunctionInde
     name_offset_within_func = 4 if modern else header.ptr_size
 
     base = header.offset + header.pcln_offset
+    # `funcoff` is relative to `functab` since go1.16, but to the table start
+    # (the header) before it.
+    func_base = header.offset if header.go_version == _GO12_VERSION else base
     # `functab` holds nfunc+1 entries; the trailing one is a sentinel marking
     # the end of the text segment, which is what bounds the last function.
     if base + (header.nfunc + 1) * entry_size > len(data):
@@ -427,7 +537,7 @@ def build_function_index(data: bytes, header: GoPclntabHeader) -> GoFunctionInde
         for index in range(header.nfunc):
             entry_off, func_off = struct.unpack_from(entry_format, data, base + index * entry_size)
             name_off = struct.unpack_from(
-                endian + "i", data, base + func_off + name_offset_within_func
+                endian + "i", data, func_base + func_off + name_offset_within_func
             )[0]
             name = _read_name(data, header, name_off)
             if name is None:
@@ -476,6 +586,10 @@ def iter_function_names(data: bytes, header: GoPclntabHeader) -> list[str]:
     addressed by byte offset, so reading it end to end needs no per-function
     record walk. Bounded by ``cu_offset``, so it never runs past the region.
     """
+    if header.go_version == _GO12_VERSION:
+        # Before 1.16 names are interleaved with other tables: walk `functab`.
+        index = build_function_index(data, header)
+        return [] if index is None else [f.name for f in index.functions]
     blob = data[header.funcname_start : header.funcname_end]
     return [name.decode("ascii", "replace") for name in blob.split(b"\x00") if name]
 
@@ -496,6 +610,16 @@ def _package_of(name: str) -> str | None:
     return best
 
 
+def _function_of(name: str) -> str | None:
+    """The `_FUNCTIONS` key a function name is, or sits under (a closure or
+    method: `crypto/tls.prf12.func1`), or None."""
+    candidate = _VENDOR.sub("", name)
+    for key in _FUNCTIONS:
+        if candidate == key or candidate.startswith(key + "."):
+            return key
+    return None
+
+
 def scan_go_symbols(data: bytes) -> tuple[GoSymbolHit, ...]:
     """Recover Go function names and report the crypto packages among them.
 
@@ -511,11 +635,11 @@ def scan_go_symbols(data: bytes) -> tuple[GoSymbolHit, ...]:
     first_seen: dict[str, str] = {}
     counts: dict[str, int] = {}
     for name in iter_function_names(data, header):
-        package = _package_of(name)
-        if package is None:
-            continue
-        counts[package] = counts.get(package, 0) + 1
-        first_seen.setdefault(package, name)
+        for key in (_package_of(name), _function_of(name)):
+            if key is None:
+                continue
+            counts[key] = counts.get(key, 0) + 1
+            first_seen.setdefault(key, name)
 
     # Names alone answer "which algorithms are here"; the index is what puts an
     # address on them. It is optional on purpose — a binary whose `functab` we
@@ -529,17 +653,20 @@ def scan_go_symbols(data: bytes) -> tuple[GoSymbolHit, ...]:
                 addresses.setdefault(function.name, function.address)
 
     hits = []
-    for package in sorted(counts):
-        meta = _PACKAGES[package]
-        function_name = first_seen[package]
+    for key in sorted(counts):
+        # A key is a package path, or (for _FUNCTIONS) a function under one.
+        # A function key stays whole in `package` (`crypto/tls.prf12`), so it
+        # never collides with the package-level hit for the same package.
+        meta = _PACKAGES.get(key) or _FUNCTIONS[key]
+        function_name = first_seen[key]
         hits.append(
             GoSymbolHit(
-                package=package,
+                package=key,
                 registry_ref=meta.registry_ref,
                 kind=meta.kind,
                 operation=meta.operation,
                 function=function_name,
-                function_count=counts[package],
+                function_count=counts[key],
                 offset=header.offset,
                 address=addresses.get(function_name),
             )

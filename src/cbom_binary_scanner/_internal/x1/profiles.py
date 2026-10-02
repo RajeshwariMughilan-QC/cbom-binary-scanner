@@ -47,8 +47,10 @@ from cbom_binary_scanner._internal.x1.derivations import (
     compute_ml_dsa_ntt_zetas,
     compute_ml_kem_ntt_zetas,
     compute_sha256_initial_hash,
+    compute_sha256_round_constants,
     compute_sha384_initial_hash,
     compute_sha512_initial_hash,
+    compute_sha512_round_constants,
 )
 from cbom_binary_scanner._internal.x1.des_tables_generated import DES_SPTRANS_OPENSSL_LE
 from cbom_binary_scanner._internal.x1.schema import (
@@ -556,6 +558,48 @@ SHA_512 = DetectionProfile(
     ),
 )
 
+# The SHA-2 round-constant tables, at compression-function level — the same
+# reasoning as KECCAK_F1600 below. An optimising compiler turns the IV words
+# into instruction immediates, so the IV markers above miss -O2 builds; K is a
+# data table the compression loop indexes and survives. But K{256} is shared
+# with SHA-224 and K{512} with SHA-384 and SHA-512/t, so a match proves the
+# compression function and no particular output length.
+SHA256_COMPRESSION = DetectionProfile(
+    registry_ref="sha256-compression",
+    family="merkle-damgard-compression",
+    # Reports the weakest standard instantiation (SHA-224), as KECCAK_F1600 does.
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(),
+    oids=(),  # a compression function is not itself a registered algorithm
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("round_constants", compute_sha256_round_constants()),),
+    sources=(
+        "FIPS 180-4 §4.2.2 — K{256}, the first 32 bits of the fractional parts of "
+        "the cube roots of the first 64 primes, derived in x1/derivations.py and "
+        "checked against the standard's published first and last words",
+        "Corpus round-trip (little-endian): present in OpenSSL 3.3.2, mbedTLS, "
+        "wolfSSL, libsodium (stripped and unstripped) and Botan 2.19.5",
+    ),
+)
+
+SHA512_COMPRESSION = DetectionProfile(
+    registry_ref="sha512-compression",
+    family="merkle-damgard-compression",
+    quantum_risk=QuantumRisk.WEAKENED,  # weakest instantiation: SHA-512/224
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("round_constants", compute_sha512_round_constants()),),
+    sources=(
+        "FIPS 180-4 §4.2.3 — K{512}, the first 64 bits of the fractional parts of "
+        "the cube roots of the first 80 primes, derived in x1/derivations.py and "
+        "checked against the standard's published first and last words",
+        "Corpus round-trip (little-endian): present in BoringSSL, LibTomCrypt, "
+        "mbedTLS, wolfSSL, libsodium (stripped and unstripped) and the Go 1.23 "
+        "toolchain",
+    ),
+)
+
 CHACHA20_POLY1305 = DetectionProfile(
     registry_ref="chacha20-poly1305",
     family="stream-cipher-aead",
@@ -760,6 +804,74 @@ SLH_DSA_SHA2_128S = DetectionProfile(
         "corpus/build/openssl's own 3.3.2 fixture predates OpenSSL's SLH-DSA "
         "support, added in 3.5.0; see test_oid_scanner.py's module docstring "
         "for exactly how this fixture was produced)",
+    ),
+)
+
+SLH_DSA_SHA2_256S = DetectionProfile(
+    registry_ref="slh-dsa-sha2-256s",
+    family="hash-based-signature",
+    quantum_risk=QuantumRisk.RESISTANT,
+    symbols=("PQCLEAN_SPHINCSSHA2256SSIMPLE_CLEAN_crypto_sign_keypair",),
+    oids=("2.16.840.1.101.3.4.3.24",),  # NIST CSOR sigAlgs arc — id-slh-dsa-sha2-256s
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "NIST CSOR sigAlgs arc — id-slh-dsa-sha2-256s (sigAlgs 24); matches "
+        "vendor/openssl-objects/2026-09-09/objects.txt",
+        "Symbol confirmed against PQClean's real crypto_sign/sphincs-sha2-256s-simple/clean/api.h",
+        "OID confirmed present in tests/fixtures/native/libcrypto_openssl_3_5_8_x86_64.a",
+    ),
+)
+
+SLH_DSA_SHAKE_128S = DetectionProfile(
+    registry_ref="slh-dsa-shake-128s",
+    family="hash-based-signature",
+    quantum_risk=QuantumRisk.RESISTANT,
+    symbols=("PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_crypto_sign_keypair",),
+    oids=("2.16.840.1.101.3.4.3.26",),  # NIST CSOR sigAlgs arc — id-slh-dsa-shake-128s
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "NIST CSOR sigAlgs arc — id-slh-dsa-shake-128s (sigAlgs 26); matches "
+        "vendor/openssl-objects/2026-09-09/objects.txt",
+        "Symbol confirmed against PQClean's real crypto_sign/sphincs-shake-128s-simple/clean/api.h",
+        "OID confirmed present in tests/fixtures/native/libcrypto_openssl_3_5_8_x86_64.a",
+    ),
+)
+
+SLH_DSA_SHAKE_256S = DetectionProfile(
+    registry_ref="slh-dsa-shake-256s",
+    family="hash-based-signature",
+    quantum_risk=QuantumRisk.RESISTANT,
+    symbols=("PQCLEAN_SPHINCSSHAKE256SSIMPLE_CLEAN_crypto_sign_keypair",),
+    oids=("2.16.840.1.101.3.4.3.30",),  # NIST CSOR sigAlgs arc — id-slh-dsa-shake-256s
+    big_integer_constants=(),
+    fixed_byte_markers=(),
+    sources=(
+        "NIST CSOR sigAlgs arc — id-slh-dsa-shake-256s (sigAlgs 30); matches "
+        "vendor/openssl-objects/2026-09-09/objects.txt",
+        "Symbol confirmed against PQClean's real crypto_sign/sphincs-shake-256s-simple/clean/api.h",
+        "OID confirmed present in tests/fixtures/native/libcrypto_openssl_3_5_8_x86_64.a",
+    ),
+)
+
+# Hybrid TLS key exchange has no OID: it is a TLS supported-group code point
+# (4588), and implementations carry the registry's name for it verbatim in
+# their group tables. Detected by that literal, never by an invented OID.
+X25519MLKEM768 = DetectionProfile(
+    registry_ref="x25519-mlkem768",
+    family="hybrid-pqc-kem",
+    quantum_risk=QuantumRisk.RESISTANT,
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=(FixedByteMarker("tls-group-name", b"X25519MLKEM768"),),
+    sources=(
+        "IANA TLS Supported Groups registry, value 4588 'X25519MLKEM768' "
+        "(vendor/iana-tls-parameters/2026-09-09/tls-parameters-8.csv)",
+        "Literal confirmed present in corpus/build/nss (NSS 3.127 libnss3.so) and "
+        "corpus/build/boringssl libcrypto.a; absent from OpenSSL 3.3.2 and Go 1.23 "
+        "(which predate it — Go 1.23 carries the draft X25519Kyber768Draft00)",
     ),
 )
 
@@ -1584,6 +1696,8 @@ ALL_PROFILES: tuple[DetectionProfile, ...] = (
     SHA_1,
     SHA_384,
     SHA_512,
+    SHA256_COMPRESSION,
+    SHA512_COMPRESSION,
     CHACHA20_POLY1305,
     ML_KEM_768,
     ML_KEM_512,
@@ -1592,6 +1706,10 @@ ALL_PROFILES: tuple[DetectionProfile, ...] = (
     ML_DSA_44,
     ML_DSA_87,
     SLH_DSA_SHA2_128S,
+    SLH_DSA_SHA2_256S,
+    SLH_DSA_SHAKE_128S,
+    SLH_DSA_SHAKE_256S,
+    X25519MLKEM768,
     ML_KEM,
     ML_DSA,
     AES,

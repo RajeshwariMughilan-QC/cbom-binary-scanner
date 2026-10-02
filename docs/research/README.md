@@ -51,3 +51,8 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   is 91.8–100%, better than feared; four real defects found, the worst being ML-DSA
   reported as classical DSA. The literal held-out gate is blocked on four unbuilt corpus
   libraries.
+- [0005 — Generalizable symbol attribution, and growing the corpus](0005-generalizable-symbol-attribution.md)
+  — W1's harvest reaches 96.8% on libraries the corpus holds but 55.3% on one held out.
+  Adopts scan-time rules over structured symbol tables only, with a vocabulary compiled from
+  CycloneDX, OpenSSL, BouncyCastle, Conscrypt and liboqs; adds Nettle, libgcrypt, Crypto++,
+  LibreSSL and AWS-LC, several versions each, and Debian `symbols` files as version data.

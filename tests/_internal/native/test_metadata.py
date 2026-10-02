@@ -35,14 +35,14 @@ def test_real_elf_with_no_crypto_signal_is_flagged_no_crypto_resolved() -> None:
 def test_unambiguous_rsa_marker_produces_rsa_evidence() -> None:
     """RSA_generate_key_ex is unique to the `rsa` profile's symbols —
     resolved via api_markers.py's profile-derived map, not a hand-typed name."""
-    data = b"padding" + b"RSA_generate_key_ex" + b"padding"
+    data = b"padding\x00" + b"RSA_generate_key_ex" + b"\x00padding"
     result = analyze_native_metadata(data, "app", ("app",))
     algorithms = {hypothesis_name(e.hypothesis) for e in result.evidence}
     assert "rsa" in algorithms
 
 
 def test_curve25519_symbol_produces_curve25519_evidence() -> None:
-    data = b"padding" + b"X25519" + b"padding"
+    data = b"padding\x00" + b"X25519" + b"\x00padding"
     result = analyze_native_metadata(data, "app", ("app",))
     algorithms = {hypothesis_name(e.hypothesis) for e in result.evidence}
     assert "curve25519" in algorithms
@@ -51,14 +51,14 @@ def test_curve25519_symbol_produces_curve25519_evidence() -> None:
 def test_symbol_shared_by_multiple_profiles_produces_no_algorithm_evidence() -> None:
     """EC_KEY_new_by_curve_name is ambiguous among secp256r1/secp384r1/
     secp256k1 — contributes coverage only, never a guessed curve."""
-    data = b"padding" + b"EC_KEY_new_by_curve_name" + b"padding"
+    data = b"padding\x00" + b"EC_KEY_new_by_curve_name" + b"\x00padding"
     result = analyze_native_metadata(data, "app", ("app",))
     assert result.evidence == ()
     assert any(c.flag is CoverageFlag.LINKED_CRYPTO_LIBRARIES for c in result.coverage)
 
 
 def test_ambiguous_modexp_marker_is_named_honestly_not_guessed() -> None:
-    data = b"padding" + b"BN_mod_exp" + b"padding"
+    data = b"padding\x00" + b"BN_mod_exp" + b"\x00padding"
     result = analyze_native_metadata(data, "app", ("app",))
     assert len(result.evidence) == 1
     assert "unspecified" in hypothesis_name(result.evidence[0].hypothesis)
@@ -71,7 +71,7 @@ def test_ambiguous_modexp_marker_only_emitted_once_even_if_repeated() -> None:
 
 
 def test_windows_cng_marker_contributes_coverage_not_a_guessed_algorithm() -> None:
-    data = b"padding" + b"BCryptOpenAlgorithmProvider" + b"padding"
+    data = b"padding\x00" + b"BCryptOpenAlgorithmProvider" + b"\x00padding"
     result = analyze_native_metadata(data, "app.exe", ("app.exe",))
     assert result.evidence == ()
     assert any(c.flag is CoverageFlag.LINKED_CRYPTO_LIBRARIES for c in result.coverage)

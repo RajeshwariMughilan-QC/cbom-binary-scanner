@@ -309,7 +309,8 @@ def test_symbol_only_native_fixture_flags_version_unknown_not_resolved(tmp_path:
     flag fires instead of `LIBRARY_FINGERPRINT_RESOLVED`, mirroring N2/N3's
     own tiered-honesty pattern."""
     native = tmp_path / "libexample.so"
-    native.write_bytes(b"\x7fELF" + b"padding" * 4 + b"EVP_EncryptUpdate" + b"padding" * 4)
+    # NUL-delimited, as in a real string table: symbols match as whole names.
+    native.write_bytes(b"\x7fELF" + b"padding" * 4 + b"\x00EVP_EncryptUpdate\x00" + b"padding" * 4)
 
     result = _scan(native)
 

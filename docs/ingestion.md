@@ -52,11 +52,16 @@ deferred:**
 - **Container image (Docker/OCI) identification**, tagging `CoverageFlag.CONTAINER_IMAGE`
   when a top-level tar's members include `manifest.json` (Docker `save` format) or
   `index.json`+`oci-layout` (OCI layout) — verified against a real `docker save
-  hello-world:latest` output. **Layer merging stays out of scope**, same as originally
-  planned: the generic tar extractor already recurses into every member it writes, so a
-  container image's layers are all still reached and scanned individually; what's not
-  attempted is presenting one whiteout-aware, manifest-ordered merged filesystem view
-  instead of N separate layer trees.
+  hello-world:latest` output.
+- **Layer merging** (added 2026-09-30). Every layer is still extracted and scanned, then
+  each image is reduced to the filesystem it runs with. Layer order comes only from the
+  image's metadata — `manifest.json` "Layers", or OCI `index.json` → manifest blob →
+  "layers" — never from tar member order. Whiteouts (`.wh.<name>`, opaque `.wh..wh..opq`)
+  remove full paths from *lower* layers only; a higher-layer file replaces a lower copy.
+  Removed content is counted in `CoverageFlag.LAYER_CONTENT_SUPPRESSED` with example paths,
+  because it still ships inside the image tarball. An archive holding several images, a
+  multi-platform OCI index, or a plain tar that merely contains `.wh.` names is left
+  unmerged: there is no single filesystem to report.
 - **Cheap identification tags for formats that already extracted**: a `.nuspec` member
   tags `CoverageFlag.NUGET_PACKAGE`; an `AppxManifest.xml` member tags
   `CoverageFlag.APP_PACKAGE`; a top-level tar that isn't a container image gets
@@ -69,8 +74,8 @@ The `pycdlib`/`rpmfile`/`zstandard` dependencies live in a new `archives` extras
 them, consistent with "optional dependency degrades loudly" being a standing project
 principle rather than a new one.
 
-**Still explicitly out of scope:** Android ODEX (see the routing gaps below) and true
-manifest-aware container-image layer merging (noted above).
+**Still explicitly out of scope:** Android ODEX (see the routing gaps below), and merging
+archives with several images or multi-platform indexes (noted above).
 
 ## Routing: the exception table, made executable
 

@@ -49,6 +49,8 @@ from cbom_binary_scanner._internal.native.macho import (
     parse_macho,
 )
 from cbom_binary_scanner._internal.native.pe_imports import parse_pe_imports
+from cbom_binary_scanner._internal.native.symbol_rules import attribute_symbol_table
+from cbom_binary_scanner._internal.native.symbol_table import symbol_table
 
 _CRYPTO_LIBRARY_NAME_MARKERS = (
     "ssl",
@@ -87,7 +89,23 @@ def analyze_native_metadata(
         CoverageRecord(CoverageFlag.NATIVE_USAGE_NOT_ANALYZED),
     ]
 
+    # One record per (algorithm, channel): a library naming RSA in 223 symbols
+    # is one finding with its first symbol and a count, not 223 records.
+    found: dict[tuple[str, str], tuple[str, str, int]] = {}
+
     def emit(algorithm_name: str, operation: str, detection_method: str) -> None:
+        key = (algorithm_name, detection_method.split(":", 1)[0])
+        first = found.get(key)
+        found[key] = (
+            (operation, detection_method, 1) if first is None else (*first[:2], first[2] + 1)
+        )
+
+    def flush() -> None:
+        for (algorithm_name, _channel), (operation, method, count) in found.items():
+            detection_method = method if count == 1 else f"{method} (+{count - 1} more)"
+            record(algorithm_name, operation, detection_method)
+
+    def record(algorithm_name: str, operation: str, detection_method: str) -> None:
         evidence.append(
             build_algorithm_evidence(
                 evidence_id=_next_id(id_counter),
@@ -149,7 +167,7 @@ def analyze_native_metadata(
     seen_ambiguous = False
     for hit in find_api_markers(data):
         if hit.registry_ref is not None:
-            emit(hit.registry_ref, "asymmetric key operation", f"api-symbol:{hit.marker}")
+            emit(hit.registry_ref, "symbol reference", f"api-symbol:{hit.marker}")
         elif hit.family is ApiFamily.BIGNUM_MODEXP and not seen_ambiguous:
             emit(_AMBIGUOUS_ASYMMETRIC_NAME, "modular exponentiation", f"api-symbol:{hit.marker}")
             seen_ambiguous = True
@@ -160,6 +178,15 @@ def analyze_native_metadata(
             ApiFamily.GENERIC_ASYMMETRIC_OPERATION,
         ):
             coverage.append(CoverageRecord(CoverageFlag.LINKED_CRYPTO_LIBRARIES, detail=hit.marker))
+
+    # W1b: the rules over the binary's own symbol tables, for algorithms the
+    # exact table above did not already name. A name it attributed is never
+    # counted again here — one fact read twice would pass for corroboration.
+    already = {name for name, _channel in found}
+    for algorithm_name, marker in attribute_symbol_table(symbol_table(data).names):
+        if algorithm_name not in already:
+            emit(algorithm_name, "symbol reference", f"symbol-rule:{marker}")
+    flush()
 
     if not evidence and not crypto_libraries:
         coverage.append(CoverageRecord(CoverageFlag.NATIVE_NO_CRYPTO_RESOLVED))

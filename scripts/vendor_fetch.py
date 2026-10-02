@@ -21,8 +21,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import subprocess
 import sys
+import tempfile
 import urllib.request
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -118,6 +121,67 @@ class Source:
     license_note: str
     why: str
     files: tuple[tuple[str, str], ...] = field(default_factory=tuple)  # (relative path, URL)
+    derived: tuple[DerivedFile, ...] = field(default_factory=tuple)
+
+
+@dataclass(frozen=True)
+class DerivedFile:
+    """A snapshot file computed from a pinned upstream input rather than copied.
+
+    For inputs too large or too opaque to vendor as-is (a provider jar), the
+    snapshot holds a reviewable text derivation and the manifest pins the
+    input's own SHA-256 next to the output's, so the derivation is
+    reproducible and the upstream bytes are still identified exactly.
+    """
+
+    path: str
+    url: str
+    derive: Callable[[bytes], bytes]
+    method: str  # where the derivation is defined, for the manifest
+
+
+# Lists a JCA provider's registrations: one line per service, `type<TAB>name`
+# for an implementation and `type<TAB>alias<TAB>target` for an alias. Run
+# with the JDK against the provider jar at vendor time only — the scanner
+# never executes it.
+_JCA_DUMP_JAVA = """
+import java.security.Provider;
+import java.util.TreeSet;
+public class JcaDump {
+  public static void main(String[] a) throws Exception {
+    Provider p = (Provider) Class.forName(a[0]).getDeclaredConstructor().newInstance();
+    TreeSet<String> out = new TreeSet<>();
+    for (Object k : p.keySet()) {
+      String key = k.toString();
+      if (key.contains(" ")) continue; // attributes, not services
+      if (key.startsWith("Alg.Alias.")) {
+        String rest = key.substring(10); int dot = rest.indexOf('.');
+        if (dot > 0) out.add(rest.substring(0, dot) + "\\t" + rest.substring(dot + 1)
+                             + "\\t" + p.getProperty(key));
+      } else { int dot = key.indexOf('.');
+        if (dot > 0) out.add(key.substring(0, dot) + "\\t" + key.substring(dot + 1)); }
+    }
+    for (String line : out) System.out.println(line);
+  }
+}
+"""
+
+
+def _dump_jca_provider(provider_class: str) -> Callable[[bytes], bytes]:
+    def derive(jar: bytes) -> bytes:
+        with tempfile.TemporaryDirectory() as scratch:
+            jar_path = Path(scratch) / "provider.jar"
+            jar_path.write_bytes(jar)
+            source = Path(scratch) / "JcaDump.java"
+            source.write_text(_JCA_DUMP_JAVA, encoding="utf-8")
+            completed = subprocess.run(  # noqa: S603 — fixed argv, vendor-time developer tool
+                ["java", "-cp", str(jar_path), str(source), provider_class],  # noqa: S607
+                capture_output=True,
+                check=True,
+            )
+        return completed.stdout.replace(b"\r\n", b"\n")
+
+    return derive
 
 
 SOURCES: tuple[Source, ...] = (
@@ -370,6 +434,52 @@ SOURCES: tuple[Source, ...] = (
             ),
         ),
     ),
+    Source(
+        name="bouncycastle-provider",
+        license_note="MIT (bcgit/bc-java LICENSE.html)",
+        why=(
+            "W1b vocabulary: every JCA service the BouncyCastle provider registers and every "
+            "alias it maps onto one (RIJNDAEL -> AES, GOST3411 variants, DSTU7624, "
+            "THREEFISH-512, the PQC families), dumped from the release jar's own provider "
+            "map. The widest open-licence catalogue of algorithm names in practical use, "
+            "with the alias -> algorithm pairing no name list carries."
+        ),
+        files=(
+            ("LICENSE.html", "https://raw.githubusercontent.com/bcgit/bc-java/main/LICENSE.html"),
+        ),
+        derived=(
+            DerivedFile(
+                path="registrations.tsv",
+                url="https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.jar",
+                derive=_dump_jca_provider("org.bouncycastle.jce.provider.BouncyCastleProvider"),
+                method="scripts/vendor_fetch.py:_dump_jca_provider (JDK, provider keySet)",
+            ),
+        ),
+    ),
+    Source(
+        name="liboqs",
+        license_note="MIT (open-quantum-safe/liboqs LICENSE.txt)",
+        why=(
+            "W1b vocabulary: liboqs's canonical post-quantum algorithm identifiers "
+            '(`#define OQS_KEM_alg_ml_kem_768 "ML-KEM-768"`, `OQS_SIG_alg_falcon_512`), '
+            "covering families CycloneDX has no entry for (HQC, BIKE, Classic McEliece, "
+            "FrodoKEM, NTRU Prime, MAYO, CROSS, UOV, SNOVA)."
+        ),
+        files=(
+            (
+                "kem.h",
+                "https://raw.githubusercontent.com/open-quantum-safe/liboqs/main/src/kem/kem.h",
+            ),
+            (
+                "sig.h",
+                "https://raw.githubusercontent.com/open-quantum-safe/liboqs/main/src/sig/sig.h",
+            ),
+            (
+                "LICENSE.txt",
+                "https://raw.githubusercontent.com/open-quantum-safe/liboqs/main/LICENSE.txt",
+            ),
+        ),
+    ),
 )
 
 
@@ -396,7 +506,13 @@ def latest_snapshot(source: Source) -> Path | None:
     return dated[-1] if dated else None
 
 
-def write_manifest(target: Path, source: Source, date: str, digests: dict[str, str]) -> None:
+def write_manifest(
+    target: Path,
+    source: Source,
+    date: str,
+    digests: dict[str, str],
+    input_digests: dict[str, str] | None = None,
+) -> None:
     lines = [
         "# Generated by scripts/vendor_fetch.py — do not edit by hand.",
         "#",
@@ -417,6 +533,18 @@ def write_manifest(target: Path, source: Source, date: str, digests: dict[str, s
                 "",
             ]
         )
+    for derived in source.derived:
+        lines.extend(
+            [
+                "[[file]]",
+                f'path = "{derived.path}"',
+                f'url = "{derived.url}"',
+                f'sha256 = "{digests[derived.path]}"',
+                f'input_sha256 = "{(input_digests or {})[derived.path]}"',
+                f'derivation = "{derived.method}"',
+                "",
+            ]
+        )
     (target / "MANIFEST.toml").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
@@ -429,8 +557,14 @@ def fetch_source(source: Source, date: str, *, check_only: bool) -> int:
     digests: dict[str, str] = {}
     changed = 0
 
-    for relative, url in source.files:
-        payload = fetch(url)
+    input_digests: dict[str, str] = {}
+    pending: list[tuple[str, bytes]] = [(relative, fetch(url)) for relative, url in source.files]
+    for derived in source.derived:
+        upstream = fetch(derived.url)
+        input_digests[derived.path] = sha256_of(upstream)
+        pending.append((derived.path, derived.derive(upstream)))
+
+    for relative, payload in pending:
         digest = sha256_of(payload)
         digests[relative] = digest
 
@@ -453,7 +587,7 @@ def fetch_source(source: Source, date: str, *, check_only: bool) -> int:
             destination.write_bytes(payload)
 
     if not check_only:
-        write_manifest(target, source, date, digests)
+        write_manifest(target, source, date, digests, input_digests)
     return changed
 
 

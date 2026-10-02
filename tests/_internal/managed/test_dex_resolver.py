@@ -8,9 +8,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from cbom_binary_scanner._internal.evidence import hypothesis_name
 from cbom_binary_scanner._internal.managed.dex_resolver import (
     DexResolverResult,
+    _is_recognized_jca_value,
     analyze_dex_group,
     androguard_available,
 )
@@ -126,3 +129,64 @@ def test_empty_dex_blob_list_returns_empty_result() -> None:
     assert result.evidence == ()
     assert result.coverage == ()
     assert result.native_delegations == ()
+
+
+# tests/fixtures/native/concat_classes.dex — real d8 output, built from
+# tests/fixtures/managed/java_src/concat/{Crypto,V}.java with
+# `javac --release 8` then `d8 --min-api 21` (build-tools 35.0.0). Java 8
+# lowers `+` to StringBuilder, and d8 reuses registers aggressively, which is
+# exactly the shape that exposed cartesian junk in the concatenation model.
+CONCAT_DEX = Path(__file__).parent.parent.parent / "fixtures" / "native" / "concat_classes.dex"
+
+
+def _concat_names_by_method() -> dict[str, set[str]]:
+    result = analyze_dex_group([CONCAT_DEX.read_bytes()], "app.apk", ("app.apk",))
+    by_method: dict[str, set[str]] = {}
+    for e in result.evidence:
+        name = hypothesis_name(e.hypothesis)
+        mode = e.parameters.mode
+        by_method.setdefault(str(e.location.function), set()).add(
+            f"{name}/{mode}" if mode else name
+        )
+    return by_method
+
+
+def test_stringbuilder_concatenation_resolves_on_real_d8_output() -> None:
+    by_method = _concat_names_by_method()
+    assert by_method["sbExplicit"] == {"Blowfish/CBC"}
+    assert by_method["sbChain"] == {"RC4"}
+    assert by_method["concatVar"] == {"RSA/ECB"}
+
+
+def test_concatenation_never_reports_a_cartesian_product_of_registers() -> None:
+    # Before the fix these methods also yielded AESAES, AESDES, DESAES,
+    # DESDES, BlowfishBlowfish and RSARSA.
+    names = set().union(*_concat_names_by_method().values())
+    for junk in ("AESAES", "AESDES", "DESAES", "DESDES", "BlowfishBlowfish", "RSARSA"):
+        assert junk not in names
+
+
+def test_both_arms_of_a_ternary_survive_concatenation() -> None:
+    assert {"AES/CBC", "DES/CBC"} <= _concat_names_by_method()["branch"]
+
+
+@pytest.mark.parametrize(
+    ("value", "recognized"),
+    [
+        ("AES/GCM/NoPadding", True),
+        ("SHA256withECDSA", True),
+        ("RSA/ECB/OAEPWithSHA-256AndMGF1Padding", True),
+        ("AESAES", False),
+        ("AES/GCM/NoPaddingAES", False),  # junk in the padding position
+        ("AES/XYZ/NoPadding", False),  # not a JDK mode
+        ("AES//NoPadding", False),
+        ("A/B/C/D", False),
+    ],
+)
+def test_synthesized_value_recognition(value: str, recognized: bool) -> None:
+    assert _is_recognized_jca_value(value) is recognized
+
+
+def test_key_agreement_is_a_crypto_factory() -> None:
+    # KeyAgreement.getInstance("DH") — key exchange was previously unmodeled.
+    assert _concat_names_by_method()["ka"] == {"DH"}

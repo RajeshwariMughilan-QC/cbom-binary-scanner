@@ -299,3 +299,28 @@ def test_slh_dsa_oid_is_distinct_from_every_ml_dsa_oid() -> None:
     slh_dsa_oids = set(by_ref["slh-dsa-sha2-128s"].oids)
     for ref in ("ml-dsa-44", "ml-dsa-65", "ml-dsa-87"):
         assert slh_dsa_oids.isdisjoint(by_ref[ref].oids)
+
+
+def test_profile_oids_agree_with_objects_txt_on_the_parameter_set() -> None:
+    # A profile once claimed 2.16.840.1.101.3.4.3.22 for SLH-DSA-SHA2-256s;
+    # objects.txt names it id-slh-dsa-sha2-192s, so real 192s findings were
+    # reported as 256s. Family-vs-mode aliases (rc2 / RC2-CBC, secp256r1 /
+    # prime256v1) are legitimate; disagreeing parameter numbers are not.
+    import re
+
+    from cbom_binary_scanner._internal.x1.identity_generated import ALL_OIDS
+
+    by_oid = {entry.oid: entry for entry in ALL_OIDS}
+
+    def numbers(name: str | None) -> set[str]:
+        return set(re.findall(r"\d+", name or ""))
+
+    for profile in ALL_PROFILES:
+        mine = numbers(profile.registry_ref)
+        for oid in profile.oids:
+            entry = by_oid.get(oid)
+            if entry is None or not mine:
+                continue
+            for published in (entry.short_name, entry.long_name):
+                theirs = numbers(published)
+                assert not theirs or theirs == mine, (profile.registry_ref, oid, published)

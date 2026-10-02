@@ -55,6 +55,9 @@ jobs:
       # surfaces as its own failure before this one is reached.
       - run: python scripts/generate_ciphersuites.py --check
       - run: python scripts/generate_capa_constants.py --check
+      - run: python scripts/generate_vocabulary.py --check
+      # Needs corpus/build to regenerate; without it, reports a skip (exit 0).
+      - run: python scripts/harvest_symbols.py --check
       - run: python scripts/compile_x1.py --check
 
   snapshot-drift:

@@ -345,6 +345,8 @@ _X1_ASYMMETRIC: dict[str, RegistryEntry] = {
 # entry needed.
 
 # --- Post-quantum: final NIST-standardized names, by parameter set ---
+_SLH_DSA_CATEGORY_BY_BITS = {"128": 1, "192": 3, "256": 5}  # FIPS 205 Table 2
+
 _PQC_STANDARDIZED: dict[str, RegistryEntry] = {
     name: RegistryEntry(
         primitive=primitive,
@@ -393,12 +395,42 @@ _PQC_STANDARDIZED: dict[str, RegistryEntry] = {
             None,
             "bare 'SLH-DSA'/'SPHINCS+' has no parameter set in the name — level left empty",
         ),
+        # FIPS 205 Table 2: every 128/192/256 parameter set, s and f alike, is
+        # security category 1/3/5.
+        *(
+            (
+                f"SLHDSA{hash_}{bits}{variant}",
+                "signature",
+                "SLH-DSA",
+                category,
+                f"FIPS 205 SLH-DSA-{hash_}-{bits}{variant.lower()} -> category {category}",
+            )
+            for hash_ in ("SHA2", "SHAKE")
+            for bits, category in _SLH_DSA_CATEGORY_BY_BITS.items()
+            for variant in ("S", "F")
+        ),
+        # Hybrid TLS groups (IANA TLS Supported Groups 4587-4589): quantum
+        # resistance comes from the ML-KEM component, so its category applies.
         (
-            "SLHDSASHA2128S",
-            "signature",
-            "SLH-DSA",
-            1,
-            "FIPS 205 SLH-DSA-SHA2-128s -> category 1",
+            "X25519MLKEM768",
+            "kem",
+            "ML-KEM",
+            3,
+            "IANA TLS group 4588: X25519 + ML-KEM-768 -> ML-KEM-768's category 3",
+        ),
+        (
+            "SECP256R1MLKEM768",
+            "kem",
+            "ML-KEM",
+            3,
+            "IANA TLS group 4587: secp256r1 + ML-KEM-768 -> ML-KEM-768's category 3",
+        ),
+        (
+            "SECP384R1MLKEM1024",
+            "kem",
+            "ML-KEM",
+            5,
+            "IANA TLS group 4589: secp384r1 + ML-KEM-1024 -> ML-KEM-1024's category 5",
         ),
         (
             "SPHINCSPLUS",

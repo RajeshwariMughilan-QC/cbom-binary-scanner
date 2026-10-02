@@ -26,6 +26,7 @@ handled by the standard library's `lzma` module).
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import io
 import json
@@ -110,6 +111,27 @@ def _decompress_data_tar(members: dict[str, bytes]) -> bytes:
     raise ValueError(msg)
 
 
+def _control_symbols(members: dict[str, bytes]) -> bytes | None:
+    """The `symbols` file from a .deb's control.tar, when the package has one."""
+    for name, raw in members.items():
+        if not name.startswith("control.tar"):
+            continue
+        if name.endswith(".xz"):
+            import lzma
+
+            raw = lzma.decompress(raw)
+        elif name.endswith(".zst"):
+            raw = _decompress_zstd(raw)
+        elif name.endswith(".gz"):
+            raw = gzip.decompress(raw)
+        with tarfile.open(fileobj=io.BytesIO(raw)) as tf:
+            for member in tf.getmembers():
+                if member.name.lstrip("./") == "symbols" and member.isfile():
+                    extracted = tf.extractfile(member)
+                    return extracted.read() if extracted is not None else None
+    return None
+
+
 def fetch_one(fixture: DebFixture, out_dir: Path) -> FetchedFixture:
     print(f"fetching {fixture.name}: {fixture.url}")
     with urllib.request.urlopen(fixture.url, timeout=60) as response:  # noqa: S310 -- pinned https URL
@@ -124,12 +146,20 @@ def fetch_one(fixture: DebFixture, out_dir: Path) -> FetchedFixture:
         )
         raise RuntimeError(msg)
 
-    ar_members = _parse_ar(deb_bytes)
-    data_tar = _decompress_data_tar(ar_members)
-    with tarfile.open(fileobj=io.BytesIO(data_tar)) as tf:
+    symbols: bytes | None = None
+    if fixture.archive_format == "apk":
+        # Alpine: signature, control and data tar streams, gzip-concatenated.
+        payload = gzip.decompress(deb_bytes)
+        tf_options = {"ignore_zeros": True}
+    else:
+        ar_members = _parse_ar(deb_bytes)
+        payload = _decompress_data_tar(ar_members)
+        tf_options = {}
+        symbols = _control_symbols(ar_members)
+    with tarfile.open(fileobj=io.BytesIO(payload), **tf_options) as tf:  # type: ignore[arg-type]
         member = tf.extractfile(fixture.so_member)
         if member is None:
-            msg = f"{fixture.name}: {fixture.so_member!r} not found in data.tar"
+            msg = f"{fixture.name}: {fixture.so_member!r} not found in the package"
             raise RuntimeError(msg)
         so_bytes = member.read()
 
@@ -137,6 +167,10 @@ def fetch_one(fixture: DebFixture, out_dir: Path) -> FetchedFixture:
     lib_dir.mkdir(parents=True, exist_ok=True)
     so_path = lib_dir / (Path(fixture.so_member).name)
     so_path.write_bytes(so_bytes)
+    if symbols is not None:
+        # deb-symbols(5): each exported symbol with the first package version
+        # that provided it — W1b P6's version data. Kept beside the library.
+        so_path.with_name(so_path.name + ".symbols").write_bytes(symbols)
 
     return FetchedFixture(
         name=fixture.name,

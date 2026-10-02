@@ -1,0 +1,5143 @@
+{
+ "_about": "Reference inventory for native recall measurement (W1 of docs/plans/coverage-leadership-roadmap.md). Produced 2026-09-30 by a blind manual analysis that never saw the scanner's code or output: symbol tables (ar members parsed directly; lief for .so), ASCII/UTF-16 strings, ~50 constant tables, ~90 DER/dotted OIDs, Go pclntab function names. Confidence: 'certain' = implementing symbol, Go function or constant table; 'likely' = object-member name, import, or OID/ASN.1 table entry; 'weak' = name or OID only. Only 'certain' is scored. Spot-checked, not exhaustively reviewed: treat a disagreement as a question, not automatically as a scanner miss.",
+ "artifacts": {
+  "boringssl/gcc-O2/libcrypto.a": {
+   "findings": [
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_des_ede"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "symbol: AES_CMAC"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "certain",
+     "evidence": "symbol: AES_cbc_encrypt"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aead_aes_128_ccm_matter"
+    },
+    {
+     "algorithm": "AES-CFB",
+     "confidence": "certain",
+     "evidence": "symbol: AES_cfb128_encrypt"
+    },
+    {
+     "algorithm": "AES-CTR",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aes_128_ctr"
+    },
+    {
+     "algorithm": "AES-ECB",
+     "confidence": "certain",
+     "evidence": "symbol: AES_ecb_encrypt"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aes_128_gcm"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "certain",
+     "evidence": "symbol: AES_wrap_key"
+    },
+    {
+     "algorithm": "AES-OFB",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aes_128_ofb"
+    },
+    {
+     "algorithm": "AES-SIV",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aead_aes_128_gcm_siv"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "certain",
+     "evidence": "constant: BLAKE2 sigma permutation row 1 at file offset 0x6863b4"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aead_aes_128_ccm_matter"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "certain",
+     "evidence": "symbol: AES_CMAC"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x74dc4c"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aead_chacha20_poly1305"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES SP-box (OpenSSL SPtrans) at file offset 0x98c444"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0x9c086c"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "certain",
+     "evidence": "symbol: CTR_DRBG_new"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "certain",
+     "evidence": "symbol: DSA_bits"
+    },
+    {
+     "algorithm": "EAX",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aead_aes_128_eax"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: X25519"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: ECDSA_SIG_new"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "constant: Ed25519 d constant at file offset 0x944e20"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aes_128_gcm"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: HKDF"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: HMAC"
+    },
+    {
+     "algorithm": "HPKE",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_HPKE_AEAD_id"
+    },
+    {
+     "algorithm": "MD4",
+     "confidence": "certain",
+     "evidence": "symbol: MD4"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x1c49fc9"
+    },
+    {
+     "algorithm": "ML-DSA",
+     "confidence": "certain",
+     "evidence": "symbol: MLDSA44_sign"
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "confidence": "certain",
+     "evidence": "symbol: MLDSA44_sign"
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "confidence": "certain",
+     "evidence": "symbol: MLDSA65_sign"
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "confidence": "certain",
+     "evidence": "symbol: MLDSA87_sign"
+    },
+    {
+     "algorithm": "ML-KEM",
+     "confidence": "certain",
+     "evidence": "constant: Kyber/ML-KEM NTT zetas at file offset 0x17feec"
+    },
+    {
+     "algorithm": "ML-KEM-1024",
+     "confidence": "certain",
+     "evidence": "symbol: MLKEM1024_decap"
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "confidence": "certain",
+     "evidence": "symbol: MLKEM768_decap"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "symbol: _ZL7kPBKDF2"
+    },
+    {
+     "algorithm": "PKCS12-KDF",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN4bssl14pkcs12_key_genEPKcmPKhmhjmPhPK9env_md_st"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "constant: Poly1305 r-clamp mask 0x0ffffffc0fffffff at file offset 0x1c44474"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "certain",
+     "evidence": "constant: RC2 PITABLE at file offset 0x82c404"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "certain",
+     "evidence": "symbol: RC4"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: ENGINE_get_RSA_method"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_PKEY_CTX_get_rsa_oaep_md"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: RSA_PSS_PARAMS_new"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x4269cf"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0x112f77"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K table at file offset 0x4318d0"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0x18634c"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x112f77"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 IV at file offset 0x686364"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x134b8f"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "certain",
+     "evidence": "symbol: SLHDSA_SHAKE_256F_sign"
+    },
+    {
+     "algorithm": "SLH-DSA",
+     "confidence": "certain",
+     "evidence": "symbol: SLHDSA_SHA2_128S_sign"
+    },
+    {
+     "algorithm": "SPAKE2",
+     "confidence": "certain",
+     "evidence": "symbol: SPAKE2_CTX_new"
+    },
+    {
+     "algorithm": "Salsa20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x74dc4c"
+    },
+    {
+     "algorithm": "SipHash",
+     "confidence": "certain",
+     "evidence": "constant: SipHash init 'somepseudorandomly' at file offset 0x1191802"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "certain",
+     "evidence": "symbol: CRYPTO_tls1_prf"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "symbol: X25519"
+    },
+    {
+     "algorithm": "XChaCha20",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aead_xchacha20_poly1305"
+    },
+    {
+     "algorithm": "scrypt",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_PBE_scrypt"
+    },
+    {
+     "algorithm": "AES-EAX",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + EAX mode implementation both present"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "weak",
+     "evidence": "string: AES-128-XTS"
+    },
+    {
+     "algorithm": "Blowfish",
+     "confidence": "weak",
+     "evidence": "oid: bf-cbc 1.3.6.1.4.1.3029.1.2 DER at 0xef407d"
+    },
+    {
+     "algorithm": "CAST5",
+     "confidence": "weak",
+     "evidence": "oid: cast5-cbc 1.2.840.113533.7.66.10 DER at 0xef40a8"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "weak",
+     "evidence": "oid: camellia128-cbc 1.2.392.200011.61.1.1.1.2 DER at 0xef51fa"
+    },
+    {
+     "algorithm": "DESX",
+     "confidence": "weak",
+     "evidence": "string: DESX-CBC"
+    },
+    {
+     "algorithm": "GOST 28147-89",
+     "confidence": "weak",
+     "evidence": "string: gost89"
+    },
+    {
+     "algorithm": "GOST R 34.11-94",
+     "confidence": "weak",
+     "evidence": "string: prf-gostr3411-94"
+    },
+    {
+     "algorithm": "IDEA",
+     "confidence": "weak",
+     "evidence": "oid: idea-cbc 1.3.6.1.4.1.188.7.1.1.2 DER at 0xef3f46"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "weak",
+     "evidence": "oid: md2 1.2.840.113549.2.2 DER at 0xef3e85"
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 1.2.840.113549.1.5.13 DER at 0xef421a"
+    },
+    {
+     "algorithm": "RC5",
+     "confidence": "weak",
+     "evidence": "string: RC5-CBC"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "weak",
+     "evidence": "string: RIPEMD160"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "weak",
+     "evidence": "oid: seed-cbc 1.2.410.200004.1.4 DER at 0xef527a"
+    },
+    {
+     "algorithm": "Streebog",
+     "confidence": "weak",
+     "evidence": "string: prf-gostr3411-94"
+    },
+    {
+     "algorithm": "Whirlpool",
+     "confidence": "weak",
+     "evidence": "string: whirlpool"
+    },
+    {
+     "algorithm": "XMSS",
+     "confidence": "weak",
+     "evidence": "string: xmss_sig"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "weak",
+     "evidence": "string: AES-128-XTS"
+    }
+   ],
+   "library": "BoringSSL libcrypto (static)",
+   "version": "unversioned ('BoringSSL' string only; ML-KEM/ML-DSA/SLH-DSA present => 2024+ tree)"
+  },
+  "boringssl/gcc-O2/libcrypto.stripped.a": {
+   "findings": [
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "certain",
+     "evidence": "constant: BLAKE2 sigma permutation row 1 at file offset 0x1612be"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x17a7ce"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES SP-box (OpenSSL SPtrans) at file offset 0x1e73f6"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0x1ed096"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "constant: Ed25519 d constant at file offset 0x1d0b22"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x45b74b"
+    },
+    {
+     "algorithm": "ML-KEM",
+     "confidence": "certain",
+     "evidence": "constant: Kyber/ML-KEM NTT zetas at file offset 0xafc46"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "constant: Poly1305 r-clamp mask 0x0ffffffc0fffffff at file offset 0x45a986"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "certain",
+     "evidence": "constant: RC2 PITABLE at file offset 0x1a20ee"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x10d169"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0x42961"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K table at file offset 0x11636a"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0xb60a6"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x42961"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 IV at file offset 0x16126e"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x64579"
+    },
+    {
+     "algorithm": "SipHash",
+     "confidence": "certain",
+     "evidence": "constant: SipHash init 'somepseudorandomly' at file offset 0x301600"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "likely",
+     "evidence": "objname: aes.cc"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "objname: e_aesgcmsiv.cc"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: e_chacha20poly1305.cc"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "likely",
+     "evidence": "objname: dsa.cc"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "likely",
+     "evidence": "objname: ecdh.cc"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "likely",
+     "evidence": "objname: ecdsa_asn1.cc"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "likely",
+     "evidence": "objname: ghash-x86_64-linux.S"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "likely",
+     "evidence": "objname: p_hkdf.cc"
+    },
+    {
+     "algorithm": "HPKE",
+     "confidence": "likely",
+     "evidence": "objname: hpke.cc"
+    },
+    {
+     "algorithm": "MD4",
+     "confidence": "likely",
+     "evidence": "objname: md4.cc"
+    },
+    {
+     "algorithm": "ML-DSA",
+     "confidence": "likely",
+     "evidence": "objname: mldsa.cc"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "likely",
+     "evidence": "objname: pbkdf.cc"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "likely",
+     "evidence": "objname: rc4.cc"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "likely",
+     "evidence": "objname: p_rsa.cc"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "likely",
+     "evidence": "objname: rsa_pss.cc"
+    },
+    {
+     "algorithm": "SLH-DSA",
+     "confidence": "likely",
+     "evidence": "objname: slhdsa.cc"
+    },
+    {
+     "algorithm": "SPAKE2",
+     "confidence": "likely",
+     "evidence": "objname: spake25519.cc"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "likely",
+     "evidence": "objname: p_x25519.cc"
+    },
+    {
+     "algorithm": "scrypt",
+     "confidence": "likely",
+     "evidence": "objname: scrypt.cc"
+    },
+    {
+     "algorithm": "3DES",
+     "confidence": "weak",
+     "evidence": "oid: des-ede3-cbc 1.2.840.113549.3.7 DER at 0x2a40bd"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "weak",
+     "evidence": "oid: aes128-CBC 2.16.840.1.101.3.4.1.2 DER at 0x2a4bbc"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "weak",
+     "evidence": "oid: aes128-CCM 2.16.840.1.101.3.4.1.7 DER at 0x2a5699"
+    },
+    {
+     "algorithm": "AES-CFB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-CFB"
+    },
+    {
+     "algorithm": "AES-CTR",
+     "confidence": "weak",
+     "evidence": "string: AES-128-CTR"
+    },
+    {
+     "algorithm": "AES-ECB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-ECB"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "weak",
+     "evidence": "oid: id-aes128-wrap 2.16.840.1.101.3.4.1.5 DER at 0x2a5434"
+    },
+    {
+     "algorithm": "AES-OFB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-OFB"
+    },
+    {
+     "algorithm": "AES-SIV",
+     "confidence": "weak",
+     "evidence": "string: .text._ZN4bssl23aes_gcm_siv_asm_capableEv"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "weak",
+     "evidence": "string: AES-128-XTS"
+    },
+    {
+     "algorithm": "Blowfish",
+     "confidence": "weak",
+     "evidence": "oid: bf-cbc 1.3.6.1.4.1.3029.1.2 DER at 0x2a41d7"
+    },
+    {
+     "algorithm": "CAST5",
+     "confidence": "weak",
+     "evidence": "oid: cast5-cbc 1.2.840.113533.7.66.10 DER at 0x2a4202"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "weak",
+     "evidence": "string: aes-128-ccm"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "weak",
+     "evidence": "string: .text._ZN4bssl6DeleteI11cmac_ctx_stEEvPT_"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "weak",
+     "evidence": "oid: camellia128-cbc 1.2.392.200011.61.1.1.1.2 DER at 0x2a5354"
+    },
+    {
+     "algorithm": "DESX",
+     "confidence": "weak",
+     "evidence": "string: DESX-CBC"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "weak",
+     "evidence": "string: DRBG Clear KAT"
+    },
+    {
+     "algorithm": "GOST 28147-89",
+     "confidence": "weak",
+     "evidence": "string: gost89"
+    },
+    {
+     "algorithm": "GOST R 34.11-94",
+     "confidence": "weak",
+     "evidence": "string: prf-gostr3411-94"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "weak",
+     "evidence": "oid: hmacWithSHA1 1.2.840.113549.2.7 DER at 0x2a4386"
+    },
+    {
+     "algorithm": "IDEA",
+     "confidence": "weak",
+     "evidence": "oid: idea-cbc 1.3.6.1.4.1.188.7.1.1.2 DER at 0x2a40a0"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "weak",
+     "evidence": "oid: md2 1.2.840.113549.2.2 DER at 0x2a3fdf"
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "confidence": "weak",
+     "evidence": "oid: id-ml-dsa-44 2.16.840.1.101.3.4.3.17 DER at 0x263842"
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "confidence": "weak",
+     "evidence": "oid: id-ml-dsa-65 2.16.840.1.101.3.4.3.18 DER at 0x263852"
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "confidence": "weak",
+     "evidence": "oid: id-ml-dsa-87 2.16.840.1.101.3.4.3.19 DER at 0x263862"
+    },
+    {
+     "algorithm": "ML-KEM-1024",
+     "confidence": "weak",
+     "evidence": "oid: id-alg-ml-kem-1024 2.16.840.1.101.3.4.4.3 DER at 0x26cc0e"
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "confidence": "weak",
+     "evidence": "oid: id-alg-ml-kem-768 2.16.840.1.101.3.4.4.2 DER at 0x26cbfe"
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 1.2.840.113549.1.5.13 DER at 0x2a4374"
+    },
+    {
+     "algorithm": "PKCS12-KDF",
+     "confidence": "weak",
+     "evidence": "string: int bssl::pkcs12_key_gen(const char*, size_t, const uint8_t*, size_t, uint8_t, uint32_t, size_t, uint8_t*, const EVP_MD*)"
+    },
+    {
+     "algorithm": "RC5",
+     "confidence": "weak",
+     "evidence": "string: RC5-CBC"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "weak",
+     "evidence": "string: RIPEMD160"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "weak",
+     "evidence": "oid: id-RSAES-OAEP 1.2.840.113549.1.1.7 DER at 0x2a5718"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "weak",
+     "evidence": "oid: seed-cbc 1.2.410.200004.1.4 DER at 0x2a53d4"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "weak",
+     "evidence": "string: void hpke_shake256_labeled_derive(bssl::Span<unsigned char>, bssl::Span<const unsigned char>, bssl::Span<const unsigned char>, std::string_view, bssl::S"
+    },
+    {
+     "algorithm": "Streebog",
+     "confidence": "weak",
+     "evidence": "string: prf-gostr3411-94"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "weak",
+     "evidence": "string: TLS10-KDF KAT"
+    },
+    {
+     "algorithm": "Whirlpool",
+     "confidence": "weak",
+     "evidence": "string: whirlpool"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "weak",
+     "evidence": "string: AES-128-XTS"
+    }
+   ],
+   "library": "BoringSSL libcrypto (static, fully stripped objects)",
+   "version": "unversioned ('BoringSSL' string only)"
+  },
+  "botan/system-package/libbotan-2.so.19.19.5": {
+   "findings": [
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan9TripleDESE"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan7AES_128D0Ev"
+    },
+    {
+     "algorithm": "ARIA",
+     "confidence": "certain",
+     "evidence": "constant: ARIA SB2 / key constants at file offset 0x4afcb0"
+    },
+    {
+     "algorithm": "Argon2",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan6Argon2D0Ev"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan7BLAKE2bC1Em"
+    },
+    {
+     "algorithm": "Blowfish",
+     "confidence": "certain",
+     "evidence": "constant: Blowfish P-array (pi) at file offset 0x4afcf0"
+    },
+    {
+     "algorithm": "CAST5",
+     "confidence": "certain",
+     "evidence": "constant: CAST5 S1 at file offset 0x4bc340"
+    },
+    {
+     "algorithm": "CAST6",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan8CAST_256E"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan14CCM_DecryptionD0Ev"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan4CMACD0Ev"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "certain",
+     "evidence": "constant: Camellia SBOX1 / SP1110 / sigma at file offset 0x4b6580"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x4b07a0"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan21ChaCha20Poly1305_ModeC1Ev"
+    },
+    {
+     "algorithm": "Classic McEliece",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan18McEliece_PublicKeyD0Ev"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES SP-box (Outerbridge SP1) at file offset 0x4bf800"
+    },
+    {
+     "algorithm": "DESX",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan4DESXE"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0x4a12c2"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan9HMAC_DRBG6updateEPKhm"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan13DSA_PublicKeyD0Ev"
+    },
+    {
+     "algorithm": "EAX",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan14EAX_DecryptionD0Ev"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan14ECDH_PublicKeyE"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan15ECDSA_PublicKeyD0Ev"
+    },
+    {
+     "algorithm": "ECIES",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan15ECIES_DecryptorD0Ev"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "constant: Ed25519 d constant at file offset 0x4eb3a0"
+    },
+    {
+     "algorithm": "ElGamal",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan17ElGamal_PublicKeyD0Ev"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan14GCM_DecryptionD0Ev"
+    },
+    {
+     "algorithm": "GMAC",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan4GMACD0Ev"
+    },
+    {
+     "algorithm": "GOST 28147-89",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan13GOST_28147_89D0Ev"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan4HKDFD0Ev"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan14SP800_56A_HMACD0Ev"
+    },
+    {
+     "algorithm": "IDEA",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan4IDEAD0Ev"
+    },
+    {
+     "algorithm": "KASUMI",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan6KASUMIE"
+    },
+    {
+     "algorithm": "KBKDF (SP800-108)",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan17SP800_108_CounterD0Ev"
+    },
+    {
+     "algorithm": "MD4",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan3MD4E"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x23fb5b"
+    },
+    {
+     "algorithm": "Noekeon",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan7Noekeon2RCE"
+    },
+    {
+     "algorithm": "OCB",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan14OCB_DecryptionD0Ev"
+    },
+    {
+     "algorithm": "PBKDF1",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan12PKCS5_PBKDF1E"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan12Bcrypt_PBKDFD0Ev"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan21ChaCha20Poly1305_ModeC1Ev"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan3RC4C1Em"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "certain",
+     "evidence": "constant: RIPEMD-160 constants a953fd4e,50a28be6,5c4dd124,6d703ef3,7a6d76e9 at file offset 0x24362d"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan13RSA_PublicKeyD0Ev"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan4OAEPE"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan4PSSRD0Ev"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "certain",
+     "evidence": "constant: SEED SS0 / S0 at file offset 0x4c14c0"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x23f336"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV at file offset 0x4b00b0"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 IV at file offset 0x4b00d0"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0x4cbe40"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x4b0140"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 IV at file offset 0x4b0030"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x4b0100"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan9SHAKE_1285clearEv"
+    },
+    {
+     "algorithm": "SM2",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan13SM2_PublicKeyD0Ev"
+    },
+    {
+     "algorithm": "SM3",
+     "confidence": "certain",
+     "evidence": "constant: SM3 IV at file offset 0x4b0180"
+    },
+    {
+     "algorithm": "SM4",
+     "confidence": "certain",
+     "evidence": "constant: SM4 S-box / CK / FK at file offset 0x4c2500"
+    },
+    {
+     "algorithm": "SRP",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan19SRP6_Server_Session5step2ERKNS_6BigIntE"
+    },
+    {
+     "algorithm": "Salsa20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x4b07a0"
+    },
+    {
+     "algorithm": "Serpent",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan7SerpentD0Ev"
+    },
+    {
+     "algorithm": "SipHash",
+     "confidence": "certain",
+     "evidence": "constant: SipHash init 'somepseudorandomly' at file offset 0x4b01c0"
+    },
+    {
+     "algorithm": "Streebog",
+     "confidence": "certain",
+     "evidence": "constant: Streebog A matrix at file offset 0x4cff38"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan7TLS_PRFE"
+    },
+    {
+     "algorithm": "Threefish",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan13Threefish_512D0Ev"
+    },
+    {
+     "algorithm": "Tiger",
+     "confidence": "certain",
+     "evidence": "constant: Tiger t1 at file offset 0x4d1b60"
+    },
+    {
+     "algorithm": "Twofish",
+     "confidence": "certain",
+     "evidence": "constant: Twofish q0/MDS tables at file offset 0x4c3a40"
+    },
+    {
+     "algorithm": "Whirlpool",
+     "confidence": "certain",
+     "evidence": "constant: Whirlpool C0 at file offset 0x4d5c00"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan20Curve25519_PublicKeyD0Ev"
+    },
+    {
+     "algorithm": "XChaCha20",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan6Sodium23crypto_stream_xchacha20EPhmPKhS3_"
+    },
+    {
+     "algorithm": "XMSS",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan14XMSS_PublicKeyD0Ev"
+    },
+    {
+     "algorithm": "XSalsa20",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan7Salsa208hsalsa20EPjPKj"
+    },
+    {
+     "algorithm": "XTEA",
+     "confidence": "certain",
+     "evidence": "symbol: _ZTIN5Botan4XTEAE"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan14XTS_DecryptionD0Ev"
+    },
+    {
+     "algorithm": "bcrypt",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan12Bcrypt_PBKDFD0Ev"
+    },
+    {
+     "algorithm": "scrypt",
+     "confidence": "certain",
+     "evidence": "symbol: _ZN5Botan6ScryptD0Ev"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "likely",
+     "evidence": "oid: aes128-CBC dotted string '2.16.840.1.101.3.4.1.2'"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "likely",
+     "evidence": "oid: aes128-CCM dotted string '2.16.840.1.101.3.4.1.7'"
+    },
+    {
+     "algorithm": "AES-EAX",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + EAX mode implementation both present"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "oid: aes128-GCM dotted string '2.16.840.1.101.3.4.1.6'"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "likely",
+     "evidence": "oid: id-aes128-wrap dotted string '2.16.840.1.101.3.4.1.5'"
+    },
+    {
+     "algorithm": "AES-OCB",
+     "confidence": "likely",
+     "evidence": "string: AES-128/OCB"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + XTS mode implementation both present"
+    },
+    {
+     "algorithm": "AES-SIV",
+     "confidence": "weak",
+     "evidence": "string: AES-128/SIV"
+    },
+    {
+     "algorithm": "EdDSA",
+     "confidence": "weak",
+     "evidence": "string: EDDSA_25H"
+    },
+    {
+     "algorithm": "GOST R 34.10-2001",
+     "confidence": "weak",
+     "evidence": "oid: gost2001 dotted string '1.2.643.2.2.19'"
+    },
+    {
+     "algorithm": "GOST R 34.10-2012",
+     "confidence": "weak",
+     "evidence": "oid: gost2012_256 dotted string '1.2.643.7.1.1.1.1'"
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 dotted string '1.2.840.113549.1.5.13'"
+    }
+   ],
+   "library": "Botan 2 (shared, Debian/Ubuntu)",
+   "version": "Botan 2.19.5 (string 'Botan 2.19.5 (unreleased, revision unknown, distribution ...')"
+  },
+  "gnutls/system-package/libgnutls.so.30.42.0": {
+   "findings": [
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0x1aae80"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "certain",
+     "evidence": "symbol: _dsa_generate_dss_g"
+    },
+    {
+     "algorithm": "EdDSA",
+     "confidence": "certain",
+     "evidence": "symbol: _gnutls_pubkey_import_ecc_eddsa"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "constant: GHASH rem_4bit / rem_8bit table at file offset 0x15f780"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: gnutls_hkdf_expand"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: gnutls_hmac"
+    },
+    {
+     "algorithm": "HPKE",
+     "confidence": "certain",
+     "evidence": "symbol: gnutls_hpke_init"
+    },
+    {
+     "algorithm": "Kuznyechik",
+     "confidence": "certain",
+     "evidence": "constant: Kuznyechik pi S-box at file offset 0x20d900"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "symbol: gnutls_pbkdf2"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: _gnutls_rsa_pms_set_version"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "symbol: gnutls_x509_spki_get_rsa_oaep_params"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: gnutls_x509_spki_get_rsa_pss_params"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x162b0f"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 IV at file offset 0x1a4f70"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0x16d000"
+    },
+    {
+     "algorithm": "SRP",
+     "confidence": "certain",
+     "evidence": "symbol: gnutls_srp_1024_group_prime"
+    },
+    {
+     "algorithm": "3DES",
+     "confidence": "likely",
+     "evidence": "import: nettle_des3_decrypt"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "likely",
+     "evidence": "import: nettle_aes128_decrypt"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "likely",
+     "evidence": "oid: aes128-CBC dotted string '2.16.840.1.101.3.4.1.2'"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "likely",
+     "evidence": "string: AES-128-CCM"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "import: nettle_gcm_aes128_digest"
+    },
+    {
+     "algorithm": "AES-SIV",
+     "confidence": "likely",
+     "evidence": "import: nettle_siv_cmac_aes128_set_key"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "likely",
+     "evidence": "import: nettle_xts_aes128_decrypt_message"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "likely",
+     "evidence": "import: nettle_ccm_decrypt_message"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "likely",
+     "evidence": "import: nettle_cmac64_init"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "likely",
+     "evidence": "import: nettle_camellia128_crypt"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "likely",
+     "evidence": "import: nettle_chacha_crypt"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "likely",
+     "evidence": "import: nettle_chacha_poly1305_digest"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "likely",
+     "evidence": "import: nettle_des_decrypt"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "likely",
+     "evidence": "string: ANON ECDH"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "likely",
+     "evidence": "import: nettle_ecdsa_sign"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "likely",
+     "evidence": "import: nettle_ed25519_sha512_sign"
+    },
+    {
+     "algorithm": "Ed448",
+     "confidence": "likely",
+     "evidence": "import: nettle_ed448_shake256_sign"
+    },
+    {
+     "algorithm": "GOST 28147-89",
+     "confidence": "likely",
+     "evidence": "string: GOST28147-CPA-CFB"
+    },
+    {
+     "algorithm": "GOST R 34.11-94",
+     "confidence": "likely",
+     "evidence": "import: nettle_gosthash94_init"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "likely",
+     "evidence": "import: nettle_md2_init"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "likely",
+     "evidence": "import: nettle_md5_init"
+    },
+    {
+     "algorithm": "ML-DSA",
+     "confidence": "likely",
+     "evidence": "string: ML-DSA-44"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "likely",
+     "evidence": "import: nettle_chacha_poly1305_digest"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "likely",
+     "evidence": "import: nettle_arctwo_decrypt"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "likely",
+     "evidence": "import: nettle_arcfour_crypt"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "likely",
+     "evidence": "import: nettle_ripemd160_init"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "likely",
+     "evidence": "import: nettle_sha224_init"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "likely",
+     "evidence": "import: nettle_sha3_128_init"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "likely",
+     "evidence": "import: nettle_sha384"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "likely",
+     "evidence": "import: nettle_ed448_shake256_sign"
+    },
+    {
+     "algorithm": "Salsa20",
+     "confidence": "likely",
+     "evidence": "import: nettle_salsa20_crypt"
+    },
+    {
+     "algorithm": "Streebog",
+     "confidence": "likely",
+     "evidence": "import: nettle_streebog256_init"
+    },
+    {
+     "algorithm": "UMAC",
+     "confidence": "likely",
+     "evidence": "import: nettle_umac96_digest"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "likely",
+     "evidence": "import: nettle_curve25519_mul"
+    },
+    {
+     "algorithm": "X448",
+     "confidence": "likely",
+     "evidence": "import: nettle_curve448_mul"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "likely",
+     "evidence": "import: nettle_xts_aes128_decrypt_message"
+    },
+    {
+     "algorithm": "AES-CFB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-CFB"
+    },
+    {
+     "algorithm": "GMAC",
+     "confidence": "weak",
+     "evidence": "string: set_gmac_iv"
+    },
+    {
+     "algorithm": "GOST R 34.10-2001",
+     "confidence": "weak",
+     "evidence": "oid: gost2001 dotted string '1.2.643.2.2.19'"
+    },
+    {
+     "algorithm": "GOST R 34.10-2012",
+     "confidence": "weak",
+     "evidence": "oid: gost2012_256 dotted string '1.2.643.7.1.1.1.1'"
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "confidence": "weak",
+     "evidence": "oid: id-ml-dsa-44 dotted string '2.16.840.1.101.3.4.3.17'"
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "confidence": "weak",
+     "evidence": "oid: id-ml-dsa-65 dotted string '2.16.840.1.101.3.4.3.18'"
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "confidence": "weak",
+     "evidence": "oid: id-ml-dsa-87 dotted string '2.16.840.1.101.3.4.3.19'"
+    },
+    {
+     "algorithm": "ML-KEM",
+     "confidence": "weak",
+     "evidence": "string: ML-KEM-768"
+    },
+    {
+     "algorithm": "ML-KEM-1024",
+     "confidence": "weak",
+     "evidence": "string: ML-KEM-1024"
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "confidence": "weak",
+     "evidence": "string: ML-KEM-768"
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 dotted string '1.2.840.113549.1.5.13'"
+    },
+    {
+     "algorithm": "PBKDF1",
+     "confidence": "weak",
+     "evidence": "string: pbkdf1"
+    },
+    {
+     "algorithm": "PKCS12-KDF",
+     "confidence": "weak",
+     "evidence": "string: read_pkcs12_kdf_params"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "weak",
+     "evidence": "string: error calculating TLS-PRF: MAC-%s"
+    }
+   ],
+   "library": "GnuTLS (shared, Debian/Ubuntu); crypto backend = Nettle/Hogweed (NETTLE_8 imports)",
+   "version": "GnuTLS 3.8.13 (string 'Enabled GnuTLS 3.8.13 logging...')"
+  },
+  "go/go-go1.15.15": {
+   "findings": [
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*crypto/des.tripleDESCipher,crypto/cipher.Block"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES S-box at file offset 0x990aa0"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*crypto/aes.gcmAsm,crypto/cipher.AEAD"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x707a20"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES S1 box bytes at file offset 0x993d00"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "certain",
+     "evidence": "go-func: crypto/dsa.init"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*crypto/tls.ecdheKeyAgreement,crypto/tls.keyAgreement"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: type..eq.crypto/ecdsa.PublicKey"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "constant: Ed25519 d constant at file offset 0x989360"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "constant: GHASH rem_4bit / rem_8bit table at file offset 0x9886c0"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*vendor/golang.org/x/crypto/hkdf.hkdf,io.Reader"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*crypto/hmac.hmac,hash.Hash"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x22fd29"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "constant: Poly1305 r-clamp mask 0x0ffffffc0fffffff at file offset 0x2980c2"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "certain",
+     "evidence": "symbol: type..eq.crypto/rc4.Cipher"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*crypto/rsa.PSSOptions,crypto.SignerOpts"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "go-func: crypto/rsa.DecryptOAEP"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*crypto/rsa.PSSOptions,crypto.SignerOpts"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x223c17"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0x1f0cd4"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K table at file offset 0x71b8e0"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x1f0cd4"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0x995a20"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0x1f0d54"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x1f0dce"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "certain",
+     "evidence": "go-func: crypto/tls.pHash"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "symbol: go.itab.*crypto/tls.x25519Parameters,crypto/tls.ecdheParameters"
+    },
+    {
+     "algorithm": "XChaCha20",
+     "confidence": "certain",
+     "evidence": "go-func: vendor/golang.org/x/crypto/chacha20.HChaCha20"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "weak",
+     "evidence": "string: plg{Ccm"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "weak",
+     "evidence": "string: C0H9C8~DH"
+    }
+   ],
+   "library": "Go toolchain 'go' command binary (static ELF linux/amd64, Go stdlib crypto linked in)",
+   "version": "go1.15.15 (buildinfo/runtime.buildVersion)"
+  },
+  "go/go-go1.23.4": {
+   "findings": [
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "symbol: go:itab.*crypto/des.tripleDESCipher,crypto/cipher.Block"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES S-box at file offset 0xb817e0"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "symbol: type:.eq.crypto/aes.aesCipherGCM"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x813e00"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: go:itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES S1 box bytes at file offset 0xb83da0"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "certain",
+     "evidence": "go-func: crypto/x509.oidPublicKeyDSA"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: go:itab.*crypto/ecdh.x25519Curve,crypto/ecdh.Curve"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: type:.eq.crypto/ecdsa.PublicKey"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "go-func: crypto/ed25519.Verify"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "constant: GHASH rem_4bit / rem_8bit table at file offset 0xb7d140"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: go:itab.*vendor/golang.org/x/crypto/hkdf.hkdf,io.Reader"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: go:itab.*crypto/hmac.hmac,hash.Hash"
+    },
+    {
+     "algorithm": "HPKE",
+     "confidence": "certain",
+     "evidence": "symbol: type:.eq.struct { crypto/internal/hpke.curve crypto/ecdh.Curve; crypto/internal/hpke.hash crypto.Hash; crypto/internal/hpke.nSecret uint16 }"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x2cc3f4"
+    },
+    {
+     "algorithm": "ML-KEM",
+     "confidence": "certain",
+     "evidence": "constant: Kyber/ML-KEM NTT zetas at file offset 0xb81ae0"
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "confidence": "certain",
+     "evidence": "go-func: crypto/internal/mlkem768.compress"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "constant: Poly1305 r-clamp mask 0x0ffffffc0fffffff at file offset 0x2e903b"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "certain",
+     "evidence": "symbol: type:.eq.crypto/rc4.Cipher"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: go:itab.*crypto/rsa.PSSOptions,crypto.SignerOpts"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: go:itab.*crypto/rsa.PSSOptions,crypto.SignerOpts"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x2cdd91"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0x1ee6e8"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K table at file offset 0x8234a0"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "symbol: type:.eq.vendor/golang.org/x/crypto/sha3.state"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x2697ef"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0xb85040"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0x26986d"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x2698e8"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "certain",
+     "evidence": "go-func: vendor/golang.org/x/crypto/sha3.NewShake128"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "certain",
+     "evidence": "go-func: crypto/tls.pHash"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "symbol: go:itab.*crypto/ecdh.x25519Curve,crypto/ecdh.Curve"
+    },
+    {
+     "algorithm": "XChaCha20",
+     "confidence": "certain",
+     "evidence": "go-func: vendor/golang.org/x/crypto/chacha20.HChaCha20"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "weak",
+     "evidence": "string: DH=chc B^"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "weak",
+     "evidence": "string:  rh_rc2KC"
+    }
+   ],
+   "library": "Go toolchain 'go' command binary (static ELF linux/amd64, Go stdlib crypto linked in)",
+   "version": "go1.23.4 (buildinfo/runtime.buildVersion)"
+  },
+  "libsodium/gcc-O2/libsodium.a": {
+   "findings": [
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES T-table Te0 at file offset 0x336aa"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_aead_aes256gcm_abytes"
+    },
+    {
+     "algorithm": "Argon2",
+     "confidence": "certain",
+     "evidence": "symbol: argon2_ctx"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "certain",
+     "evidence": "symbol: blake2b"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "symbol: chacha20_encrypt_bytes.part.0"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_aead_chacha20poly1305_abytes"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "constant: Ed25519 d constant at file offset 0x1dd43"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_aead_aes256gcm_abytes"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_kdf_hkdf_sha256_expand"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_auth_hmacsha256"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "symbol: escrypt_PBKDF2_SHA256"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_aead_chacha20poly1305_abytes"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 IV at file offset 0x3b922"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 IV at file offset 0x3dd62"
+    },
+    {
+     "algorithm": "Salsa20",
+     "confidence": "certain",
+     "evidence": "symbol: blockmix_salsa8"
+    },
+    {
+     "algorithm": "SipHash",
+     "confidence": "certain",
+     "evidence": "constant: SipHash init 'somepseudorandomly' at file offset 0x587ac"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_box_curve25519xchacha20poly1305_easy"
+    },
+    {
+     "algorithm": "XChaCha20",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_aead_xchacha20poly1305_ietf_abytes"
+    },
+    {
+     "algorithm": "XSalsa20",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_box_curve25519xsalsa20poly1305"
+    },
+    {
+     "algorithm": "scrypt",
+     "confidence": "certain",
+     "evidence": "symbol: crypto_pwhash_scryptsalsa208sha256"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "likely",
+     "evidence": "objname: x25519_ref10"
+    }
+   ],
+   "library": "libsodium (static)",
+   "version": "1.0.20 (version string)"
+  },
+  "libsodium/gcc-O2/libsodium.stripped.a": {
+   "findings": [
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES T-table Te0 at file offset 0x20ea8"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "constant: Ed25519 d constant at file offset 0xe3b1"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 IV at file offset 0x269b8"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 IV at file offset 0x286b0"
+    },
+    {
+     "algorithm": "SipHash",
+     "confidence": "certain",
+     "evidence": "constant: SipHash init 'somepseudorandomly' at file offset 0x379e2"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "objname: aead_aes256gcm"
+    },
+    {
+     "algorithm": "Argon2",
+     "confidence": "likely",
+     "evidence": "objname: argon2"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "likely",
+     "evidence": "objname: blake2b-ref"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "likely",
+     "evidence": "objname: chacha20_ref"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: aead_chacha20poly1305"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "likely",
+     "evidence": "objname: x25519_ref10"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "likely",
+     "evidence": "objname: aead_aes256gcm"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "likely",
+     "evidence": "objname: kdf_hkdf_sha256"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "likely",
+     "evidence": "objname: auth_hmacsha256"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "likely",
+     "evidence": "objname: pbkdf2-sha256"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: poly1305_donna"
+    },
+    {
+     "algorithm": "Salsa20",
+     "confidence": "likely",
+     "evidence": "objname: core_hsalsa20"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "likely",
+     "evidence": "objname: x25519_ref10"
+    },
+    {
+     "algorithm": "XChaCha20",
+     "confidence": "likely",
+     "evidence": "objname: core_hchacha20"
+    },
+    {
+     "algorithm": "XSalsa20",
+     "confidence": "likely",
+     "evidence": "objname: core_hsalsa20"
+    },
+    {
+     "algorithm": "scrypt",
+     "confidence": "likely",
+     "evidence": "objname: scrypt_platform"
+    }
+   ],
+   "library": "libsodium (static, fully stripped objects)",
+   "version": "1.0.20 (version string)"
+  },
+  "libtomcrypt/gcc-O2/libtomcrypt.a": {
+   "findings": [
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "symbol: des3_desc"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES T-table Te0 at file offset 0x9e22"
+    },
+    {
+     "algorithm": "Anubis",
+     "confidence": "certain",
+     "evidence": "symbol: anubis_done"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "certain",
+     "evidence": "symbol: blake2b_160_desc"
+    },
+    {
+     "algorithm": "BLAKE2s",
+     "confidence": "certain",
+     "evidence": "symbol: blake2s_128_desc"
+    },
+    {
+     "algorithm": "Blowfish",
+     "confidence": "certain",
+     "evidence": "constant: Blowfish P-array (pi) at file offset 0x15d26"
+    },
+    {
+     "algorithm": "CAST5",
+     "confidence": "certain",
+     "evidence": "constant: CAST5 S1 at file offset 0x1fe56"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "certain",
+     "evidence": "symbol: ccm_done"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "certain",
+     "evidence": "symbol: omac_done"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "certain",
+     "evidence": "constant: Camellia SBOX1 / SP1110 / sigma at file offset 0x1bbca"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "symbol: chacha20_prng_desc"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: chacha20poly1305_done"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES PC-1 table at file offset 0x2b65a"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0x163682"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "certain",
+     "evidence": "symbol: dsa_free"
+    },
+    {
+     "algorithm": "EAX",
+     "confidence": "certain",
+     "evidence": "symbol: eax_done"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: ecc_shared_secret"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: ecc_sign_hash"
+    },
+    {
+     "algorithm": "F9-MAC",
+     "confidence": "certain",
+     "evidence": "symbol: f9_done"
+    },
+    {
+     "algorithm": "Fortuna",
+     "confidence": "certain",
+     "evidence": "symbol: fortuna_desc"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "symbol: gcm_done"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: hkdf"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: hmac_done"
+    },
+    {
+     "algorithm": "KASUMI",
+     "confidence": "certain",
+     "evidence": "symbol: kasumi_desc"
+    },
+    {
+     "algorithm": "KHAZAD",
+     "confidence": "certain",
+     "evidence": "symbol: khazad_desc"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "certain",
+     "evidence": "constant: MD2 S table (pi) at file offset 0x996ee"
+    },
+    {
+     "algorithm": "MD4",
+     "confidence": "certain",
+     "evidence": "symbol: md4_desc"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x9c492"
+    },
+    {
+     "algorithm": "MULTI2",
+     "confidence": "certain",
+     "evidence": "symbol: multi2_desc"
+    },
+    {
+     "algorithm": "Noekeon",
+     "confidence": "certain",
+     "evidence": "symbol: noekeon_desc"
+    },
+    {
+     "algorithm": "OCB",
+     "confidence": "certain",
+     "evidence": "symbol: ocb3_done"
+    },
+    {
+     "algorithm": "PMAC",
+     "confidence": "certain",
+     "evidence": "symbol: pmac_ntz"
+    },
+    {
+     "algorithm": "Pelican-MAC",
+     "confidence": "certain",
+     "evidence": "symbol: pelican_done"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: poly1305_done"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "certain",
+     "evidence": "constant: RC2 PITABLE at file offset 0x3c99a"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "certain",
+     "evidence": "symbol: rc4_desc"
+    },
+    {
+     "algorithm": "RC5",
+     "confidence": "certain",
+     "evidence": "constant: RC5/RC6 magic P32/Q32 at file offset 0x3ea26"
+    },
+    {
+     "algorithm": "RC6",
+     "confidence": "certain",
+     "evidence": "constant: RC5/RC6 magic P32/Q32 at file offset 0x3ea26"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "certain",
+     "evidence": "constant: RIPEMD-160 constants a953fd4e,50a28be6,5c4dd124,6d703ef3,7a6d76e9 at file offset 0xa0ecf"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: rsa_free"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "symbol: pkcs_1_oaep_decode"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: pkcs_1_pss_decode"
+    },
+    {
+     "algorithm": "SAFER",
+     "confidence": "certain",
+     "evidence": "symbol: safer_bias"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "certain",
+     "evidence": "constant: SEED SS0 / S0 at file offset 0x3729e"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x9a921"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0xaac79"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K[0..3] as immediates at file offset 0xabf09"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0xb588e"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0xaeefd"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0xb10e2"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0xb2185"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0xb3311"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "certain",
+     "evidence": "symbol: sha3_shake_done"
+    },
+    {
+     "algorithm": "SOBER-128",
+     "confidence": "certain",
+     "evidence": "symbol: sober128_desc"
+    },
+    {
+     "algorithm": "Skipjack",
+     "confidence": "certain",
+     "evidence": "symbol: skipjack_desc"
+    },
+    {
+     "algorithm": "Tiger",
+     "confidence": "certain",
+     "evidence": "constant: Tiger t1 at file offset 0xbb206"
+    },
+    {
+     "algorithm": "Twofish",
+     "confidence": "certain",
+     "evidence": "constant: Twofish q0/MDS tables at file offset 0x551f2"
+    },
+    {
+     "algorithm": "Whirlpool",
+     "confidence": "certain",
+     "evidence": "constant: Whirlpool C0 at file offset 0xc2b52"
+    },
+    {
+     "algorithm": "XCBC-MAC",
+     "confidence": "certain",
+     "evidence": "symbol: xcbc_file"
+    },
+    {
+     "algorithm": "XTEA",
+     "confidence": "certain",
+     "evidence": "symbol: xtea_desc"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "certain",
+     "evidence": "symbol: xts_done"
+    },
+    {
+     "algorithm": "Yarrow",
+     "confidence": "certain",
+     "evidence": "symbol: yarrow_desc"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + CCM mode implementation both present"
+    },
+    {
+     "algorithm": "AES-EAX",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + EAX mode implementation both present"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + GCM mode implementation both present"
+    },
+    {
+     "algorithm": "AES-OCB",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + OCB mode implementation both present"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + XTS mode implementation both present"
+    }
+   ],
+   "library": "LibTomCrypt (static)",
+   "version": "1.18.2 ('LibTomCrypt 1.18.2')"
+  },
+  "libtomcrypt/gcc-O2/libtomcrypt.stripped.a": {
+   "findings": [
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES T-table Te0 at file offset 0x662a"
+    },
+    {
+     "algorithm": "Blowfish",
+     "confidence": "certain",
+     "evidence": "constant: Blowfish P-array (pi) at file offset 0xfed6"
+    },
+    {
+     "algorithm": "CAST5",
+     "confidence": "certain",
+     "evidence": "constant: CAST5 S1 at file offset 0x18be6"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "certain",
+     "evidence": "constant: Camellia SBOX1 / SP1110 / sigma at file offset 0x15182"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES PC-1 table at file offset 0x236e2"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0xf795a"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "certain",
+     "evidence": "constant: MD2 S table (pi) at file offset 0x71436"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x72f5a"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "certain",
+     "evidence": "constant: RC2 PITABLE at file offset 0x30042"
+    },
+    {
+     "algorithm": "RC5",
+     "confidence": "certain",
+     "evidence": "constant: RC5/RC6 magic P32/Q32 at file offset 0x3155e"
+    },
+    {
+     "algorithm": "RC6",
+     "confidence": "certain",
+     "evidence": "constant: RC5/RC6 magic P32/Q32 at file offset 0x3155e"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "certain",
+     "evidence": "constant: RIPEMD-160 constants a953fd4e,50a28be6,5c4dd124,6d703ef3,7a6d76e9 at file offset 0x76817"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "certain",
+     "evidence": "constant: SEED SS0 / S0 at file offset 0x2c886"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x71ca1"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0x7e239"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K[0..3] as immediates at file offset 0x7eda9"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0x861a6"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x815c5"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0x8308a"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0x8390d"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x84361"
+    },
+    {
+     "algorithm": "Tiger",
+     "confidence": "certain",
+     "evidence": "constant: Tiger t1 at file offset 0x8936e"
+    },
+    {
+     "algorithm": "Twofish",
+     "confidence": "certain",
+     "evidence": "constant: Twofish q0/MDS tables at file offset 0x42d92"
+    },
+    {
+     "algorithm": "Whirlpool",
+     "confidence": "certain",
+     "evidence": "constant: Whirlpool C0 at file offset 0x9032a"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "likely",
+     "evidence": "objname: blake2b"
+    },
+    {
+     "algorithm": "BLAKE2s",
+     "confidence": "likely",
+     "evidence": "objname: blake2s"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "likely",
+     "evidence": "objname: ccm_done"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "likely",
+     "evidence": "objname: omac_done"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "likely",
+     "evidence": "objname: chacha20"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: chacha20poly1305_done"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "likely",
+     "evidence": "objname: dsa_set"
+    },
+    {
+     "algorithm": "EAX",
+     "confidence": "likely",
+     "evidence": "objname: eax_done"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "likely",
+     "evidence": "objname: ecc_shared_secret"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "likely",
+     "evidence": "objname: ecc_sign_hash"
+    },
+    {
+     "algorithm": "F9-MAC",
+     "confidence": "likely",
+     "evidence": "objname: f9_done"
+    },
+    {
+     "algorithm": "Fortuna",
+     "confidence": "likely",
+     "evidence": "objname: fortuna"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "likely",
+     "evidence": "objname: gcm_done"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "likely",
+     "evidence": "objname: hkdf"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "likely",
+     "evidence": "objname: hmac_done"
+    },
+    {
+     "algorithm": "KASUMI",
+     "confidence": "likely",
+     "evidence": "objname: kasumi"
+    },
+    {
+     "algorithm": "KHAZAD",
+     "confidence": "likely",
+     "evidence": "objname: khazad"
+    },
+    {
+     "algorithm": "MD4",
+     "confidence": "likely",
+     "evidence": "objname: md4"
+    },
+    {
+     "algorithm": "MULTI2",
+     "confidence": "likely",
+     "evidence": "objname: multi2"
+    },
+    {
+     "algorithm": "Noekeon",
+     "confidence": "likely",
+     "evidence": "objname: noekeon"
+    },
+    {
+     "algorithm": "OCB",
+     "confidence": "likely",
+     "evidence": "objname: ocb3_done"
+    },
+    {
+     "algorithm": "PMAC",
+     "confidence": "likely",
+     "evidence": "objname: pmac_done"
+    },
+    {
+     "algorithm": "Pelican-MAC",
+     "confidence": "likely",
+     "evidence": "objname: pelican"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: poly1305"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "likely",
+     "evidence": "objname: rc4"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "likely",
+     "evidence": "objname: rsa_set"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "likely",
+     "evidence": "objname: pkcs_1_oaep_decode"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "likely",
+     "evidence": "objname: pkcs_1_pss_decode"
+    },
+    {
+     "algorithm": "SAFER",
+     "confidence": "likely",
+     "evidence": "objname: safer"
+    },
+    {
+     "algorithm": "SOBER-128",
+     "confidence": "likely",
+     "evidence": "objname: sober128"
+    },
+    {
+     "algorithm": "Skipjack",
+     "confidence": "likely",
+     "evidence": "objname: skipjack"
+    },
+    {
+     "algorithm": "XCBC-MAC",
+     "confidence": "likely",
+     "evidence": "objname: xcbc_file"
+    },
+    {
+     "algorithm": "XTEA",
+     "confidence": "likely",
+     "evidence": "objname: xtea"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "likely",
+     "evidence": "objname: xts_done"
+    },
+    {
+     "algorithm": "Yarrow",
+     "confidence": "likely",
+     "evidence": "objname: yarrow"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "weak",
+     "evidence": "string: SHAKE128"
+    }
+   ],
+   "library": "LibTomCrypt (static, fully stripped objects)",
+   "version": "1.18.2 ('LibTomCrypt 1.18.2')"
+  },
+  "libtomcrypt/system-package/libtomcrypt.so.1.0.1": {
+   "findings": [
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "symbol: des3_desc"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES T-table Te0 at file offset 0xaee60"
+    },
+    {
+     "algorithm": "Anubis",
+     "confidence": "certain",
+     "evidence": "symbol: anubis_done"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "certain",
+     "evidence": "symbol: blake2b_160_desc"
+    },
+    {
+     "algorithm": "BLAKE2s",
+     "confidence": "certain",
+     "evidence": "symbol: blake2s_128_desc"
+    },
+    {
+     "algorithm": "Blowfish",
+     "confidence": "certain",
+     "evidence": "constant: Blowfish P-array (pi) at file offset 0xab080"
+    },
+    {
+     "algorithm": "CAST5",
+     "confidence": "certain",
+     "evidence": "constant: CAST5 S1 at file offset 0xa7b00"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "certain",
+     "evidence": "symbol: ccm_done"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "certain",
+     "evidence": "symbol: omac_done"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "certain",
+     "evidence": "constant: Camellia SBOX1 / SP1110 / sigma at file offset 0xa9c20"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "symbol: chacha20_prng_desc"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: chacha20poly1305_done"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES PC-1 table at file offset 0xa6e48"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0xb5a60"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "certain",
+     "evidence": "symbol: dsa_free"
+    },
+    {
+     "algorithm": "EAX",
+     "confidence": "certain",
+     "evidence": "symbol: eax_done"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: ecc_shared_secret"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: ecc_sign_hash"
+    },
+    {
+     "algorithm": "F9-MAC",
+     "confidence": "certain",
+     "evidence": "symbol: f9_done"
+    },
+    {
+     "algorithm": "Fortuna",
+     "confidence": "certain",
+     "evidence": "symbol: fortuna_desc"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "symbol: gcm_done"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: hkdf"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: hmac_done"
+    },
+    {
+     "algorithm": "KASUMI",
+     "confidence": "certain",
+     "evidence": "symbol: kasumi_desc"
+    },
+    {
+     "algorithm": "KHAZAD",
+     "confidence": "certain",
+     "evidence": "symbol: khazad_desc"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "certain",
+     "evidence": "constant: MD2 S table (pi) at file offset 0xbccc0"
+    },
+    {
+     "algorithm": "MD4",
+     "confidence": "certain",
+     "evidence": "symbol: md4_desc"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x46c93"
+    },
+    {
+     "algorithm": "MULTI2",
+     "confidence": "certain",
+     "evidence": "symbol: multi2_desc"
+    },
+    {
+     "algorithm": "Noekeon",
+     "confidence": "certain",
+     "evidence": "symbol: noekeon_desc"
+    },
+    {
+     "algorithm": "OCB",
+     "confidence": "certain",
+     "evidence": "symbol: ocb3_done"
+    },
+    {
+     "algorithm": "PMAC",
+     "confidence": "certain",
+     "evidence": "symbol: pmac_ntz"
+    },
+    {
+     "algorithm": "Pelican-MAC",
+     "confidence": "certain",
+     "evidence": "symbol: pelican_done"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: poly1305_done"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "certain",
+     "evidence": "constant: RC2 PITABLE at file offset 0x98360"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "certain",
+     "evidence": "symbol: rc4_desc"
+    },
+    {
+     "algorithm": "RC5",
+     "confidence": "certain",
+     "evidence": "constant: RC5/RC6 magic P32/Q32 at file offset 0x98040"
+    },
+    {
+     "algorithm": "RC6",
+     "confidence": "certain",
+     "evidence": "constant: RC5/RC6 magic P32/Q32 at file offset 0x98040"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "certain",
+     "evidence": "constant: RIPEMD-160 constants a953fd4e,50a28be6,5c4dd124,6d703ef3,7a6d76e9 at file offset 0x48888"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: rsa_free"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "symbol: pkcs_1_oaep_decode"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: pkcs_1_pss_decode"
+    },
+    {
+     "algorithm": "SAFER",
+     "confidence": "certain",
+     "evidence": "symbol: safer_done"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "certain",
+     "evidence": "constant: SEED SS0 / S0 at file offset 0x987a0"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x46827"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV at file offset 0xb1770"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 IV at file offset 0xb16b0"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0xc9540"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0xb1798"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 IV at file offset 0xb1310"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0xb1838"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0xb1888"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "certain",
+     "evidence": "symbol: sha3_shake_done"
+    },
+    {
+     "algorithm": "SOBER-128",
+     "confidence": "certain",
+     "evidence": "symbol: sober128_desc"
+    },
+    {
+     "algorithm": "Skipjack",
+     "confidence": "certain",
+     "evidence": "symbol: skipjack_desc"
+    },
+    {
+     "algorithm": "Tiger",
+     "confidence": "certain",
+     "evidence": "constant: Tiger t1 at file offset 0xc7540"
+    },
+    {
+     "algorithm": "Twofish",
+     "confidence": "certain",
+     "evidence": "constant: Twofish q0/MDS tables at file offset 0xb2d00"
+    },
+    {
+     "algorithm": "Whirlpool",
+     "confidence": "certain",
+     "evidence": "constant: Whirlpool C0 at file offset 0xc6d40"
+    },
+    {
+     "algorithm": "XCBC-MAC",
+     "confidence": "certain",
+     "evidence": "symbol: xcbc_file"
+    },
+    {
+     "algorithm": "XTEA",
+     "confidence": "certain",
+     "evidence": "symbol: xtea_desc"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "certain",
+     "evidence": "symbol: xts_done"
+    },
+    {
+     "algorithm": "Yarrow",
+     "confidence": "certain",
+     "evidence": "symbol: yarrow_desc"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + CCM mode implementation both present"
+    },
+    {
+     "algorithm": "AES-EAX",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + EAX mode implementation both present"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + GCM mode implementation both present"
+    },
+    {
+     "algorithm": "AES-OCB",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + OCB mode implementation both present"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "likely",
+     "evidence": "inferred: AES implementation + XTS mode implementation both present"
+    }
+   ],
+   "library": "LibTomCrypt (shared, Debian/Ubuntu)",
+   "version": "1.18.2 ('LibTomCrypt 1.18.2')"
+  },
+  "mbedtls/gcc-O2/libmbedcrypto.a": {
+   "findings": [
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "symbol: des3_set2key"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES S-box at file offset 0xf694"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_cbc_info"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "certain",
+     "evidence": "symbol: ccm_aes_info"
+    },
+    {
+     "algorithm": "AES-CFB",
+     "confidence": "certain",
+     "evidence": "symbol: aes_test_cfb128_ct"
+    },
+    {
+     "algorithm": "AES-CTR",
+     "confidence": "certain",
+     "evidence": "symbol: aes_test_ctr_ct"
+    },
+    {
+     "algorithm": "AES-ECB",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_ecb_info"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "symbol: gcm_aes_info"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "certain",
+     "evidence": "symbol: aes_crypt_cbc_wrap"
+    },
+    {
+     "algorithm": "AES-OFB",
+     "confidence": "certain",
+     "evidence": "symbol: aes_test_ofb_ct"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_xts_info"
+    },
+    {
+     "algorithm": "ARIA",
+     "confidence": "certain",
+     "evidence": "constant: ARIA SB2 / key constants at file offset 0xf594"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_ccm_info"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "certain",
+     "evidence": "symbol: cmac_multiply_by_u"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "certain",
+     "evidence": "constant: Camellia SBOX1 / SP1110 / sigma at file offset 0x24dd0"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "symbol: chacha20_info"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: chachapoly_info"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES SP-box (Outerbridge SP1) at file offset 0x40fbc"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 7919 FFDHE prime prefix at file offset 0xca868"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "certain",
+     "evidence": "symbol: hmac_drbg_reseed_core"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: mbedtls_ecdh_free"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: ecdsa_can_do"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "constant: GHASH rem_4bit / rem_8bit table at file offset 0x7f770"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: mbedtls_hkdf"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: hmac_drbg_reseed_core"
+    },
+    {
+     "algorithm": "LMS/HSS",
+     "confidence": "certain",
+     "evidence": "symbol: psa_to_lms_errors"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x8c2ea"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "symbol: pkcs5_pbkdf2_hmac"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "constant: Poly1305 r-clamp mask 0x0ffffffc0fffffff at file offset 0xab41f"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "certain",
+     "evidence": "constant: RIPEMD-160 constants a953fd4e,50a28be6,5c4dd124,6d703ef3,7a6d76e9 at file offset 0xdb94f"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: mbedtls_rsa_alt_info"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "symbol: mbedtls_rsa_rsaes_oaep_decrypt"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: mbedtls_rsa_rsassa_pss_sign"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0xdac18"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0xee713"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K table at file offset 0xed4c8"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "symbol: keccak_f1600"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0xee713"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0xefb0c"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "certain",
+     "evidence": "symbol: psa_tls12_prf_input"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "symbol: x25519_bad_point_1"
+    },
+    {
+     "algorithm": "X448",
+     "confidence": "certain",
+     "evidence": "symbol: curve448_part_of_n"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_xts_info"
+    },
+    {
+     "algorithm": "PBKDF1",
+     "confidence": "likely",
+     "evidence": "symref: pem_pbkdf1"
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 1.2.840.113549.1.5.13 DER at 0xa5199"
+    }
+   ],
+   "library": "Mbed TLS libmbedcrypto (static)",
+   "version": "not embedded ('Mbed TLS' string only; PSA + LMS present => 3.x)"
+  },
+  "mbedtls/gcc-O2/libmbedcrypto.stripped.a": {
+   "findings": [
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES S-box at file offset 0x6e30"
+    },
+    {
+     "algorithm": "ARIA",
+     "confidence": "certain",
+     "evidence": "constant: ARIA SB2 / key constants at file offset 0x6d30"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "certain",
+     "evidence": "constant: Camellia SBOX1 / SP1110 / sigma at file offset 0x14c4c"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES SP-box (Outerbridge SP1) at file offset 0x24120"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 7919 FFDHE prime prefix at file offset 0x70ed4"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "constant: GHASH rem_4bit / rem_8bit table at file offset 0x464ac"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x4c19e"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "constant: Poly1305 r-clamp mask 0x0ffffffc0fffffff at file offset 0x5e003"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "certain",
+     "evidence": "constant: RIPEMD-160 constants a953fd4e,50a28be6,5c4dd124,6d703ef3,7a6d76e9 at file offset 0x7a883"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x79b4c"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0x86447"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K table at file offset 0x85c14"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x86447"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0x87840"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "string: AES-128-GCM"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "likely",
+     "evidence": "objname: ccm.c"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "likely",
+     "evidence": "objname: cmac.c"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "likely",
+     "evidence": "objname: chacha20.c"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: chachapoly.c"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "likely",
+     "evidence": "objname: ctr_drbg.c"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "likely",
+     "evidence": "objname: ecdh.c"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "likely",
+     "evidence": "objname: ecdsa.c"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "likely",
+     "evidence": "objname: hkdf.c"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "likely",
+     "evidence": "objname: hmac_drbg.c"
+    },
+    {
+     "algorithm": "LMS/HSS",
+     "confidence": "likely",
+     "evidence": "objname: lms.c"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "likely",
+     "evidence": "objname: rsa.c"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "likely",
+     "evidence": "objname: sha3.c"
+    },
+    {
+     "algorithm": "3DES",
+     "confidence": "weak",
+     "evidence": "oid: des-ede3-cbc 1.2.840.113549.3.7 DER at 0x502af"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "weak",
+     "evidence": "oid: aes128-CBC 2.16.840.1.101.3.4.1.2 DER at 0x502d2"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "weak",
+     "evidence": "string: AES-128-CCM"
+    },
+    {
+     "algorithm": "AES-CFB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-CFB128"
+    },
+    {
+     "algorithm": "AES-CTR",
+     "confidence": "weak",
+     "evidence": "string: AES-128-CTR"
+    },
+    {
+     "algorithm": "AES-ECB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-ECB"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "weak",
+     "evidence": "string: AES-128-KW"
+    },
+    {
+     "algorithm": "AES-OFB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-OFB"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "weak",
+     "evidence": "string: AES-128-XTS"
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 1.2.840.113549.1.5.13 DER at 0x5b45d"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBKDF2 1.2.840.113549.1.5.12 DER at 0x58ef2"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "weak",
+     "evidence": "oid: id-RSASSA-PSS 1.2.840.113549.1.1.10 DER at 0x5066b"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "weak",
+     "evidence": "string: X25519"
+    },
+    {
+     "algorithm": "X448",
+     "confidence": "weak",
+     "evidence": "string: ECP_DP_CURVE448_ENABLED"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "weak",
+     "evidence": "string: AES-128-XTS"
+    }
+   ],
+   "library": "Mbed TLS libmbedcrypto (static, fully stripped objects)",
+   "version": "not embedded (PSA + LMS strings => 3.x)"
+  },
+  "nss/system-package/libnss3.so": {
+   "findings": [
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "symbol: SECKEY_CreateDHPrivateKey"
+    },
+    {
+     "algorithm": "HPKE",
+     "confidence": "certain",
+     "evidence": "symbol: PK11_HPKE_Open"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: RSA_FormatBlock"
+    },
+    {
+     "algorithm": "3DES",
+     "confidence": "likely",
+     "evidence": "string: CKK_DES3"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "likely",
+     "evidence": "string: CKK_AES"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "likely",
+     "evidence": "string: CKK_CAMELLIA"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "likely",
+     "evidence": "string: CKK_DES"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "likely",
+     "evidence": "symref: SECKEY_DSAPublicKeyTemplate"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "likely",
+     "evidence": "symref: HASH_GetHMACOidTagByHashOidTag"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "likely",
+     "evidence": "string: CKM_MD5"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "likely",
+     "evidence": "string: CKK_RC2"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "likely",
+     "evidence": "string: CKM_RIPEMD128"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "likely",
+     "evidence": "symref: SECKEY_RSAPSSParamsTemplate"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "likely",
+     "evidence": "string: CKM_DSA_SHA1"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "likely",
+     "evidence": "string: CKM_SHA256"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "likely",
+     "evidence": "string: CKM_SHA512"
+    },
+    {
+     "algorithm": "Skipjack",
+     "confidence": "likely",
+     "evidence": "string: CKK_SKIPJACK"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "weak",
+     "evidence": "string: AES128-CBC"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "weak",
+     "evidence": "string: CKM_AES_CCM"
+    },
+    {
+     "algorithm": "AES-CTR",
+     "confidence": "weak",
+     "evidence": "string: CKM_AES_CTR"
+    },
+    {
+     "algorithm": "AES-ECB",
+     "confidence": "weak",
+     "evidence": "string: CKM_AES_ECB"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "weak",
+     "evidence": "string: AES128-GCM"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "weak",
+     "evidence": "string: CKK_AES_XTS"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "weak",
+     "evidence": "string: CKK_BLAKE2B_160_HMAC"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "weak",
+     "evidence": "string: CKM_AES_CCM"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "weak",
+     "evidence": "string: CKM_AES_CMAC"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "weak",
+     "evidence": "string: CKK_CHACHA20"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "weak",
+     "evidence": "string: CHACHA20-POLY1305"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "weak",
+     "evidence": "string: ECDH-RSA"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "weak",
+     "evidence": "string: CKM_ECDSA"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "weak",
+     "evidence": "string: ED25519"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "weak",
+     "evidence": "string: AES128-GCM"
+    },
+    {
+     "algorithm": "GOST 28147-89",
+     "confidence": "weak",
+     "evidence": "string: CKK_GOST28147"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "weak",
+     "evidence": "string: CKK_HKDF"
+    },
+    {
+     "algorithm": "IDEA",
+     "confidence": "weak",
+     "evidence": "string: CKK_IDEA"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "weak",
+     "evidence": "string: CKM_MD2"
+    },
+    {
+     "algorithm": "ML-DSA",
+     "confidence": "weak",
+     "evidence": "string: ML-DSA"
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "confidence": "weak",
+     "evidence": "string: ML-DSA-44"
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "confidence": "weak",
+     "evidence": "string: ML-DSA-65"
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "confidence": "weak",
+     "evidence": "string: ML-DSA-87"
+    },
+    {
+     "algorithm": "ML-KEM",
+     "confidence": "weak",
+     "evidence": "string: MLKEM768X25519"
+    },
+    {
+     "algorithm": "ML-KEM-1024",
+     "confidence": "weak",
+     "evidence": "string: SECP384R1MLKEM1024"
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "confidence": "weak",
+     "evidence": "string: MLKEM768X25519"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "weak",
+     "evidence": "string: CKK_POLY1305"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "weak",
+     "evidence": "string: CKK_RC4"
+    },
+    {
+     "algorithm": "RC5",
+     "confidence": "weak",
+     "evidence": "string: CKK_RC5"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "weak",
+     "evidence": "string: rsaOaep"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "weak",
+     "evidence": "string: SEED-CBC"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "weak",
+     "evidence": "string: CKM_SHA224"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "weak",
+     "evidence": "string: HMAC-SHA3-224"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "weak",
+     "evidence": "string: CKM_SHA384"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "weak",
+     "evidence": "string: CKK_SHA512_224_HMAC"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "weak",
+     "evidence": "string: CKK_SHA512_256_HMAC"
+    },
+    {
+     "algorithm": "Salsa20",
+     "confidence": "weak",
+     "evidence": "string: CKK_SALSA20"
+    },
+    {
+     "algorithm": "Streebog",
+     "confidence": "weak",
+     "evidence": "string: CKK_GOSTR3411"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "weak",
+     "evidence": "string: CKM_TLS_PRF"
+    },
+    {
+     "algorithm": "Twofish",
+     "confidence": "weak",
+     "evidence": "string: CKK_TWOFISH"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "weak",
+     "evidence": "string: CURVE25519"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "weak",
+     "evidence": "string: CKK_AES_XTS"
+    }
+   ],
+   "library": "Mozilla NSS libnss3 (shared, Debian/Ubuntu) - high-level layer; primitives live in libfreebl3/libsoftokn3, not in this file",
+   "version": "NSS 3.127 ('Version: NSS 3.127'; highest symbol version NSS_3.126)"
+  },
+  "openssl/gcc-O2/libcrypto.a": {
+   "findings": [
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_des_ede"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES S-box at file offset 0x3cd3c"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_cbc"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_ccm"
+    },
+    {
+     "algorithm": "AES-CFB",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aes_128_cfb"
+    },
+    {
+     "algorithm": "AES-CTR",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_ctr"
+    },
+    {
+     "algorithm": "AES-ECB",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_ecb"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_gcm"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "certain",
+     "evidence": "symbol: AES_wrap_key"
+    },
+    {
+     "algorithm": "AES-OCB",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_ocb"
+    },
+    {
+     "algorithm": "AES-OFB",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_ofb"
+    },
+    {
+     "algorithm": "AES-SIV",
+     "confidence": "certain",
+     "evidence": "symbol: aes_gcm_siv_hw"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_xts"
+    },
+    {
+     "algorithm": "ARIA",
+     "confidence": "certain",
+     "evidence": "constant: ARIA SB2 / key constants at file offset 0x58018"
+    },
+    {
+     "algorithm": "Argon2",
+     "confidence": "certain",
+     "evidence": "symbol: kdf_argon2_free"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_blake2b512"
+    },
+    {
+     "algorithm": "BLAKE2s",
+     "confidence": "certain",
+     "evidence": "symbol: blake2s_md"
+    },
+    {
+     "algorithm": "Blowfish",
+     "confidence": "certain",
+     "evidence": "constant: Blowfish P-array (pi) at file offset 0xd9d4c"
+    },
+    {
+     "algorithm": "CAST5",
+     "confidence": "certain",
+     "evidence": "constant: CAST5 S1 at file offset 0x1861a4"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aes_128_ccm"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "certain",
+     "evidence": "symbol: cmac_dup"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "certain",
+     "evidence": "constant: Camellia SBOX1 / SP1110 / sigma at file offset 0x17cb3c"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x186ff8"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: chacha20_poly1305"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES SP-box (OpenSSL SPtrans) at file offset 0x24fe78"
+    },
+    {
+     "algorithm": "DESX",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_desx_cbc"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0x124a6c"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "certain",
+     "evidence": "symbol: drbg_add"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "certain",
+     "evidence": "symbol: DSA_bits"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: ECDH_KDF_X9_62"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: ECDSA_sign"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "constant: Ed25519 d constant at file offset 0x2b7980"
+    },
+    {
+     "algorithm": "Ed448",
+     "confidence": "certain",
+     "evidence": "symbol: ed448_gen"
+    },
+    {
+     "algorithm": "EdDSA",
+     "confidence": "certain",
+     "evidence": "symbol: eddsa_dupctx"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "constant: GHASH rem_4bit / rem_8bit table at file offset 0x5f4a1c"
+    },
+    {
+     "algorithm": "GMAC",
+     "confidence": "certain",
+     "evidence": "symbol: gmac_dup"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: HKDF_Expand"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: HMAC"
+    },
+    {
+     "algorithm": "HPKE",
+     "confidence": "certain",
+     "evidence": "symbol: LABEL_HPKEV1"
+    },
+    {
+     "algorithm": "IDEA",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_idea_cbc"
+    },
+    {
+     "algorithm": "KBKDF (SP800-108)",
+     "confidence": "certain",
+     "evidence": "symbol: kbkdf_dup"
+    },
+    {
+     "algorithm": "KMAC",
+     "confidence": "certain",
+     "evidence": "symbol: kmac_dup"
+    },
+    {
+     "algorithm": "MD4",
+     "confidence": "certain",
+     "evidence": "symbol: MD4"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x526be5"
+    },
+    {
+     "algorithm": "OCB",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_aes_128_ocb"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "symbol: PBKDF2PARAM_new"
+    },
+    {
+     "algorithm": "PKCS12-KDF",
+     "confidence": "certain",
+     "evidence": "symbol: kdf_pkcs12_derive"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "constant: Poly1305 r-clamp mask 0x0ffffffc0fffffff at file offset 0x6a607c"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "certain",
+     "evidence": "constant: RC2 PITABLE at file offset 0x6c7c50"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "certain",
+     "evidence": "symbol: RC4"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "certain",
+     "evidence": "constant: RIPEMD-160 constants a953fd4e,50a28be6,5c4dd124,6d703ef3,7a6d76e9 at file offset 0x6cbe52"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: ENGINE_get_RSA"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "symbol: RSA_OAEP_PARAMS_aux"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: RSA_PSS_PARAMS_aux"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "certain",
+     "evidence": "constant: SEED SS0 / S0 at file offset 0x711e2c"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x46174"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV at file offset 0x732734"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 IV at file offset 0x732754"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0x715418"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x73a030"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 IV at file offset 0x73a070"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0x739fb0"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x739ff0"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "certain",
+     "evidence": "symbol: shake_ctrl"
+    },
+    {
+     "algorithm": "SM2",
+     "confidence": "certain",
+     "evidence": "symbol: _EC_sm2p256v1"
+    },
+    {
+     "algorithm": "SM3",
+     "confidence": "certain",
+     "evidence": "constant: SM3 IV at file offset 0x748f4c"
+    },
+    {
+     "algorithm": "SM4",
+     "confidence": "certain",
+     "evidence": "constant: SM4 S-box / CK / FK at file offset 0x74c108"
+    },
+    {
+     "algorithm": "SRP",
+     "confidence": "certain",
+     "evidence": "symbol: SRP_Calc_A"
+    },
+    {
+     "algorithm": "SSH-KDF",
+     "confidence": "certain",
+     "evidence": "symbol: kdf_sshkdf_dup"
+    },
+    {
+     "algorithm": "SSKDF/X9.63-KDF",
+     "confidence": "certain",
+     "evidence": "symbol: sskdf_dup"
+    },
+    {
+     "algorithm": "SipHash",
+     "confidence": "certain",
+     "evidence": "constant: SipHash init 'somepseudorandomly' at file offset 0x73b026"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "certain",
+     "evidence": "symbol: kdf_tls1_prf_dup"
+    },
+    {
+     "algorithm": "Whirlpool",
+     "confidence": "certain",
+     "evidence": "constant: Whirlpool C0 at file offset 0x798ef0"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "symbol: ossl_d2i_X25519_PUBKEY"
+    },
+    {
+     "algorithm": "X448",
+     "confidence": "certain",
+     "evidence": "symbol: PrivateKeyInfo_x448_desc"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "certain",
+     "evidence": "symbol: aes_128_xts"
+    },
+    {
+     "algorithm": "scrypt",
+     "confidence": "certain",
+     "evidence": "symbol: EVP_PBE_scrypt"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "likely",
+     "evidence": "symref: ossl_der_oid_id_md2"
+    },
+    {
+     "algorithm": "GOST 28147-89",
+     "confidence": "weak",
+     "evidence": "string: gost89"
+    },
+    {
+     "algorithm": "GOST R 34.10-2012",
+     "confidence": "weak",
+     "evidence": "oid: gost2012_256 1.2.643.7.1.1.1.1 DER at 0x60d4d1"
+    },
+    {
+     "algorithm": "GOST R 34.11-94",
+     "confidence": "weak",
+     "evidence": "string: gostr3411-94"
+    },
+    {
+     "algorithm": "Kuznyechik",
+     "confidence": "weak",
+     "evidence": "string: kuznyechik-cbc"
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 1.2.840.113549.1.5.13 DER at 0x60bf80"
+    },
+    {
+     "algorithm": "PBKDF1",
+     "confidence": "weak",
+     "evidence": "string: PBKDF1"
+    },
+    {
+     "algorithm": "RC5",
+     "confidence": "weak",
+     "evidence": "string: RC5-CBC"
+    },
+    {
+     "algorithm": "Streebog",
+     "confidence": "weak",
+     "evidence": "string: gostr3411-94"
+    }
+   ],
+   "library": "OpenSSL libcrypto (static)",
+   "version": "OpenSSL 3.3.2 (string 'OpenSSL 3.3.2 3 Sep 2024')"
+  },
+  "openssl/gcc-O2/libcrypto.stripped.a": {
+   "findings": [
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES S-box at file offset 0x8334"
+    },
+    {
+     "algorithm": "ARIA",
+     "confidence": "certain",
+     "evidence": "constant: ARIA SB2 / key constants at file offset 0x20298"
+    },
+    {
+     "algorithm": "Blowfish",
+     "confidence": "certain",
+     "evidence": "constant: Blowfish P-array (pi) at file offset 0x617ac"
+    },
+    {
+     "algorithm": "CAST5",
+     "confidence": "certain",
+     "evidence": "constant: CAST5 S1 at file offset 0xc6a9c"
+    },
+    {
+     "algorithm": "Camellia",
+     "confidence": "certain",
+     "evidence": "constant: Camellia SBOX1 / SP1110 / sigma at file offset 0xbf2f4"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0xc74d8"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "constant: DES SP-box (OpenSSL SPtrans) at file offset 0x124b28"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 2409/3526 MODP prime prefix at file offset 0x8759c"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "certain",
+     "evidence": "constant: Ed25519 d constant at file offset 0x1671c0"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "constant: GHASH rem_4bit / rem_8bit table at file offset 0x3691e4"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x2af6d5"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "constant: Poly1305 r-clamp mask 0x0ffffffc0fffffff at file offset 0x3bf40c"
+    },
+    {
+     "algorithm": "RC2",
+     "confidence": "certain",
+     "evidence": "constant: RC2 PITABLE at file offset 0x3d1c90"
+    },
+    {
+     "algorithm": "RIPEMD-160",
+     "confidence": "certain",
+     "evidence": "constant: RIPEMD-160 constants a953fd4e,50a28be6,5c4dd124,6d703ef3,7a6d76e9 at file offset 0x3d545a"
+    },
+    {
+     "algorithm": "SEED",
+     "confidence": "certain",
+     "evidence": "constant: SEED SS0 / S0 at file offset 0x3f82d4"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0xfd14"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV at file offset 0x416324"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 IV at file offset 0x416344"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0x3fac40"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x41ce90"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 IV at file offset 0x41ced0"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0x41ce10"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x41ce50"
+    },
+    {
+     "algorithm": "SM3",
+     "confidence": "certain",
+     "evidence": "constant: SM3 IV at file offset 0x42575c"
+    },
+    {
+     "algorithm": "SM4",
+     "confidence": "certain",
+     "evidence": "constant: SM4 S-box / CK / FK at file offset 0x4284e8"
+    },
+    {
+     "algorithm": "SipHash",
+     "confidence": "certain",
+     "evidence": "constant: SipHash init 'somepseudorandomly' at file offset 0x41d5ae"
+    },
+    {
+     "algorithm": "Whirlpool",
+     "confidence": "certain",
+     "evidence": "constant: Whirlpool C0 at file offset 0x44b210"
+    },
+    {
+     "algorithm": "3DES",
+     "confidence": "likely",
+     "evidence": "objname: e_des3"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "likely",
+     "evidence": "objname: e_aes_cbc_hmac_sha1"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-cipher_aes_ccm"
+    },
+    {
+     "algorithm": "AES-CFB",
+     "confidence": "likely",
+     "evidence": "objname: aes_cfb"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "objname: aes-gcm-avx512"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "likely",
+     "evidence": "objname: aes_wrap"
+    },
+    {
+     "algorithm": "AES-OCB",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-cipher_aes_ocb"
+    },
+    {
+     "algorithm": "AES-SIV",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-cipher_aes_siv"
+    },
+    {
+     "algorithm": "AES-XTS",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-cipher_aes_xts"
+    },
+    {
+     "algorithm": "Argon2",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-argon2"
+    },
+    {
+     "algorithm": "BLAKE2b",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-blake2b_mac"
+    },
+    {
+     "algorithm": "BLAKE2s",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-blake2s_mac"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "likely",
+     "evidence": "objname: ccm128"
+    },
+    {
+     "algorithm": "CMAC",
+     "confidence": "likely",
+     "evidence": "objname: cmac"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: e_chacha20_poly1305"
+    },
+    {
+     "algorithm": "DESX",
+     "confidence": "likely",
+     "evidence": "objname: xcbc_enc"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-drbg"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "likely",
+     "evidence": "objname: dsa_err"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "likely",
+     "evidence": "objname: ecdh_kdf"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "likely",
+     "evidence": "objname: ecdsa_vrf"
+    },
+    {
+     "algorithm": "EdDSA",
+     "confidence": "likely",
+     "evidence": "objname: eddsa"
+    },
+    {
+     "algorithm": "GMAC",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-gmac_prov"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-hkdf"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "likely",
+     "evidence": "objname: hmac"
+    },
+    {
+     "algorithm": "HPKE",
+     "confidence": "likely",
+     "evidence": "objname: hpke"
+    },
+    {
+     "algorithm": "IDEA",
+     "confidence": "likely",
+     "evidence": "objname: e_idea"
+    },
+    {
+     "algorithm": "KBKDF (SP800-108)",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-kbkdf"
+    },
+    {
+     "algorithm": "KMAC",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-kmac_prov"
+    },
+    {
+     "algorithm": "MD4",
+     "confidence": "likely",
+     "evidence": "objname: md4_one"
+    },
+    {
+     "algorithm": "OCB",
+     "confidence": "likely",
+     "evidence": "objname: ocb128"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-pbkdf2"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "likely",
+     "evidence": "objname: e_rc4"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "likely",
+     "evidence": "objname: cms_rsa"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "likely",
+     "evidence": "objname: rsa_oaep"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "likely",
+     "evidence": "objname: rsa_pss"
+    },
+    {
+     "algorithm": "SM2",
+     "confidence": "likely",
+     "evidence": "objname: sm2_err"
+    },
+    {
+     "algorithm": "SRP",
+     "confidence": "likely",
+     "evidence": "objname: bn_srp"
+    },
+    {
+     "algorithm": "SSH-KDF",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-sshkdf"
+    },
+    {
+     "algorithm": "SSKDF/X9.63-KDF",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-sskdf"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "likely",
+     "evidence": "objname: libdefault-lib-tls1_prf"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "likely",
+     "evidence": "objname: curve25519"
+    },
+    {
+     "algorithm": "X448",
+     "confidence": "likely",
+     "evidence": "objname: curve448"
+    },
+    {
+     "algorithm": "XTS",
+     "confidence": "likely",
+     "evidence": "objname: xts128"
+    },
+    {
+     "algorithm": "scrypt",
+     "confidence": "likely",
+     "evidence": "objname: p5_scrypt"
+    },
+    {
+     "algorithm": "AES-CTR",
+     "confidence": "weak",
+     "evidence": "string: AES-128-CTR"
+    },
+    {
+     "algorithm": "AES-ECB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-ECB"
+    },
+    {
+     "algorithm": "AES-OFB",
+     "confidence": "weak",
+     "evidence": "string: AES-128-OFB"
+    },
+    {
+     "algorithm": "Ed448",
+     "confidence": "weak",
+     "evidence": "oid: id-Ed448 1.3.101.113 DER at 0x58a670"
+    },
+    {
+     "algorithm": "GOST 28147-89",
+     "confidence": "weak",
+     "evidence": "string: gost89"
+    },
+    {
+     "algorithm": "GOST R 34.10-2012",
+     "confidence": "weak",
+     "evidence": "oid: gost2012_256 1.2.643.7.1.1.1.1 DER at 0x37db21"
+    },
+    {
+     "algorithm": "GOST R 34.11-94",
+     "confidence": "weak",
+     "evidence": "string: gostr3411-94"
+    },
+    {
+     "algorithm": "Kuznyechik",
+     "confidence": "weak",
+     "evidence": "string: kuznyechik-cbc"
+    },
+    {
+     "algorithm": "MD2",
+     "confidence": "weak",
+     "evidence": "oid: md2 1.2.840.113549.2.2 DER at 0x37c231"
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 1.2.840.113549.1.5.13 DER at 0x37c5d0"
+    },
+    {
+     "algorithm": "PBKDF1",
+     "confidence": "weak",
+     "evidence": "string: PBKDF1"
+    },
+    {
+     "algorithm": "PKCS12-KDF",
+     "confidence": "weak",
+     "evidence": "string: kdf_pkcs12_derive"
+    },
+    {
+     "algorithm": "RC5",
+     "confidence": "weak",
+     "evidence": "string: RC5-CBC"
+    },
+    {
+     "algorithm": "SHAKE",
+     "confidence": "weak",
+     "evidence": "oid: shake128 2.16.840.1.101.3.4.2.11 DER at 0x37dd7f"
+    },
+    {
+     "algorithm": "Streebog",
+     "confidence": "weak",
+     "evidence": "string: gostr3411-94"
+    }
+   ],
+   "library": "OpenSSL libcrypto (static, fully stripped objects)",
+   "version": "OpenSSL 3.3.2 (string 'OpenSSL 3.3.2 3 Sep 2024')"
+  },
+  "wolfssl/gcc-O2/libwolfssl.a": {
+   "findings": [
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES T-table Te0 at file offset 0x318e4"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "certain",
+     "evidence": "symbol: wc_AesCbcDecrypt"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "symbol: wc_AesGcmSetIV"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x7983c"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: wc_ChaCha20Poly1305_Init"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 7919 FFDHE prime prefix at file offset 0x4c0c0"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "certain",
+     "evidence": "symbol: Hash_DRBG_Generate"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "certain",
+     "evidence": "symbol: EccSharedSecret"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "certain",
+     "evidence": "symbol: EccSign"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "certain",
+     "evidence": "symbol: GHASH"
+    },
+    {
+     "algorithm": "GMAC",
+     "confidence": "certain",
+     "evidence": "symbol: wc_Gmac"
+    },
+    {
+     "algorithm": "HKDF",
+     "confidence": "certain",
+     "evidence": "symbol: wc_HKDF"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "certain",
+     "evidence": "symbol: TLS_hmac"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x6fb98"
+    },
+    {
+     "algorithm": "PBKDF1",
+     "confidence": "certain",
+     "evidence": "symbol: wc_PBKDF1"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "symbol: wc_PBKDF2"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "certain",
+     "evidence": "symbol: poly1305_blocks"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "symbol: RsaDec"
+    },
+    {
+     "algorithm": "RSA-OAEP",
+     "confidence": "certain",
+     "evidence": "symbol: RsaUnPad_OAEP.isra.0"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "certain",
+     "evidence": "symbol: ConvertHashPss"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x33f2d"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0x1625b"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K table at file offset 0x16a70"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0x3b5e8"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x37c45"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0x38ce4"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0x37703"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x377b3"
+    },
+    {
+     "algorithm": "TLS-PRF",
+     "confidence": "certain",
+     "evidence": "symbol: wc_Tls13_HKDF_Extract"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "likely",
+     "evidence": "symref: wrapAes128Oid"
+    },
+    {
+     "algorithm": "DSA",
+     "confidence": "likely",
+     "evidence": "symref: dsaSigASN"
+    },
+    {
+     "algorithm": "3DES",
+     "confidence": "weak",
+     "evidence": "string: DES3 Known Answer Test check FIPS error"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "weak",
+     "evidence": "string: AES-CCM Authentication check fail"
+    },
+    {
+     "algorithm": "AES-SIV",
+     "confidence": "weak",
+     "evidence": "string: AES-SIV authentication failure"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "weak",
+     "evidence": "string: AES-CCM Authentication check fail"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "weak",
+     "evidence": "string: DES3 Known Answer Test check FIPS error"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "weak",
+     "evidence": "string: wolfCrypt FIPS Ed25519 Known Answer Test Failure"
+    },
+    {
+     "algorithm": "Ed448",
+     "confidence": "weak",
+     "evidence": "string: wolfCrypt FIPS Ed448 Known Answer Test Failure"
+    },
+    {
+     "algorithm": "ML-DSA",
+     "confidence": "weak",
+     "evidence": "string: Wrong key size for Dilithium."
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 1.2.840.113549.1.5.13 DER at 0x5c374"
+    },
+    {
+     "algorithm": "SM4",
+     "confidence": "weak",
+     "evidence": "string: SM4-CCM Authentication check fail"
+    },
+    {
+     "algorithm": "SRP",
+     "confidence": "weak",
+     "evidence": "string: SRP bad key values error"
+    },
+    {
+     "algorithm": "XMSS",
+     "confidence": "weak",
+     "evidence": "string: wc_xmss.c"
+    }
+   ],
+   "library": "wolfSSL / wolfCrypt (static)",
+   "version": "not embedded"
+  },
+  "wolfssl/gcc-O2/libwolfssl.stripped.a": {
+   "findings": [
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "constant: AES T-table Te0 at file offset 0x1eac2"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "constant: \"expand 32-byte k\" sigma at file offset 0x4945a"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "constant: RFC 7919 FFDHE prime prefix at file offset 0x2fafe"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "constant: MD5 T[] constants d76aa478,e8c7b756,242070db,c1bdceee at file offset 0x430a6"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "constant: SHA-1 K constants 5a827999/6ed9eba1/8f1bbcdc/ca62c1d6 as immediates at file offset 0x204bb"
+    },
+    {
+     "algorithm": "SHA-224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-224 IV words as immediates at file offset 0x8eb1"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-256 K table at file offset 0x96c6"
+    },
+    {
+     "algorithm": "SHA-3",
+     "confidence": "certain",
+     "evidence": "constant: Keccak-f[1600] round constants at file offset 0x26b56"
+    },
+    {
+     "algorithm": "SHA-384",
+     "confidence": "certain",
+     "evidence": "constant: SHA-384 IV at file offset 0x23ddb"
+    },
+    {
+     "algorithm": "SHA-512",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512 K table at file offset 0x24e7a"
+    },
+    {
+     "algorithm": "SHA-512/224",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/224 IV at file offset 0x23899"
+    },
+    {
+     "algorithm": "SHA-512/256",
+     "confidence": "certain",
+     "evidence": "constant: SHA-512/256 IV at file offset 0x23949"
+    },
+    {
+     "algorithm": "ChaCha20-Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: chacha20_poly1305"
+    },
+    {
+     "algorithm": "HMAC",
+     "confidence": "likely",
+     "evidence": "objname: hmac"
+    },
+    {
+     "algorithm": "Poly1305",
+     "confidence": "likely",
+     "evidence": "objname: poly1305"
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "likely",
+     "evidence": "objname: rsa"
+    },
+    {
+     "algorithm": "3DES",
+     "confidence": "weak",
+     "evidence": "string: DES3 Known Answer Test check FIPS error"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "weak",
+     "evidence": "oid: aes128-CBC 2.16.840.1.101.3.4.1.2 DER at 0x3e3da"
+    },
+    {
+     "algorithm": "AES-CCM",
+     "confidence": "weak",
+     "evidence": "string: AES-CCM Authentication check fail"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "weak",
+     "evidence": "oid: aes128-GCM 2.16.840.1.101.3.4.1.6 DER at 0x3e3aa"
+    },
+    {
+     "algorithm": "AES-KW",
+     "confidence": "weak",
+     "evidence": "oid: id-aes128-wrap 2.16.840.1.101.3.4.1.5 DER at 0x3e37a"
+    },
+    {
+     "algorithm": "AES-SIV",
+     "confidence": "weak",
+     "evidence": "string: AES-SIV authentication failure"
+    },
+    {
+     "algorithm": "CCM",
+     "confidence": "weak",
+     "evidence": "string: AES-CCM Authentication check fail"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "weak",
+     "evidence": "string: DES3 Known Answer Test check FIPS error"
+    },
+    {
+     "algorithm": "DRBG",
+     "confidence": "weak",
+     "evidence": "string: DRBG Continuous Test FIPS error"
+    },
+    {
+     "algorithm": "ECDH",
+     "confidence": "weak",
+     "evidence": "string: ECDHE-RSA-AES128-SHA"
+    },
+    {
+     "algorithm": "ECDSA",
+     "confidence": "weak",
+     "evidence": "oid: ecdsa-with-SHA1 1.2.840.10045.4.1 DER at 0x3e47a"
+    },
+    {
+     "algorithm": "Ed25519",
+     "confidence": "weak",
+     "evidence": "string: wolfCrypt FIPS Ed25519 Known Answer Test Failure"
+    },
+    {
+     "algorithm": "Ed448",
+     "confidence": "weak",
+     "evidence": "string: wolfCrypt FIPS Ed448 Known Answer Test Failure"
+    },
+    {
+     "algorithm": "GCM",
+     "confidence": "weak",
+     "evidence": "string: TLS_AES_128_GCM_SHA256"
+    },
+    {
+     "algorithm": "ML-DSA",
+     "confidence": "weak",
+     "evidence": "string: Wrong key size for Dilithium."
+    },
+    {
+     "algorithm": "PBES2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBES2 1.2.840.113549.1.5.13 DER at 0x3e27a"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "weak",
+     "evidence": "oid: id-PBKDF2 1.2.840.113549.1.5.12 DER at 0x3e28a"
+    },
+    {
+     "algorithm": "RSA-PSS",
+     "confidence": "weak",
+     "evidence": "oid: id-RSASSA-PSS 1.2.840.113549.1.1.10 DER at 0x3e3fa"
+    },
+    {
+     "algorithm": "SM4",
+     "confidence": "weak",
+     "evidence": "string: SM4-CCM Authentication check fail"
+    },
+    {
+     "algorithm": "SRP",
+     "confidence": "weak",
+     "evidence": "string: SRP bad key values error"
+    },
+    {
+     "algorithm": "XMSS",
+     "confidence": "weak",
+     "evidence": "string: src_libwolfssl_la-wc_xmss.o/"
+    }
+   ],
+   "library": "wolfSSL / wolfCrypt (static, fully stripped objects)",
+   "version": "not embedded"
+  }
+ }
+}

@@ -462,3 +462,27 @@ def test_static_value_of_reads_the_top_of_the_stack_not_the_bottom() -> None:
     assert hypothesis_name(matched[0].hypothesis) == "AES"
     assert matched[0].parameters.mode == "GCM"
     assert matched[0].parameters.padding == "NoPadding"
+
+
+def test_key_agreement_get_instance_is_reported() -> None:
+    key_agreement = MemberRef(
+        "javax/crypto/KeyAgreement",
+        "getInstance",
+        "(Ljava/lang/String;)Ljavax/crypto/KeyAgreement;",
+    )
+    method = ParsedMethod(
+        name="agree",
+        descriptor="()V",
+        is_native=False,
+        instructions=(
+            _insn(InsnKind.LDC_STRING, text="ECDH"),
+            _insn(InsnKind.INVOKE, member=key_agreement, opcode=op.INVOKESTATIC),
+        ),
+    )
+    cls = ParsedClass(
+        this_class="pkg/Agree", super_class="java/lang/Object", fields=(), methods=(method,)
+    )
+    result = analyze_managed_classes((cls,), "artifact.jar", ())
+    [hit] = [e for e in result.evidence if e.location.function == "agree"]
+    assert hypothesis_name(hit.hypothesis) == "ECDH"
+    assert hit.operation == "key_agreement"

@@ -397,3 +397,55 @@ def test_crypto_hits_carry_the_entry_address_of_their_function() -> None:
     resolved = index.function_at(ecdsa.address)
     assert resolved is not None
     assert resolved.name == ecdsa.function
+
+
+# --- W1 P4: vendor paths, function-level facts, go1.2 name validation --------
+
+
+@pytest.mark.parametrize(
+    ("name", "package"),
+    [
+        # the standard library vendors x/crypto with no module prefix at all
+        ("vendor/golang.org/x/crypto/hkdf.Extract", "golang.org/x/crypto/hkdf"),
+        (
+            "github.com/docker/cli/vendor/golang.org/x/crypto/ssh.NewClient",
+            "golang.org/x/crypto/ssh",
+        ),
+        ("golang.org/x/crypto/chacha20poly1305.New", "golang.org/x/crypto/chacha20poly1305"),
+    ],
+)
+def test_vendored_packages_map_to_their_upstream_path(name: str, package: str) -> None:
+    from cbom_binary_scanner._internal.native.go_pclntab import _package_of
+
+    assert _package_of(name) == package
+
+
+@pytest.mark.parametrize(
+    ("name", "key"),
+    [
+        ("crypto/rsa.EncryptOAEP", "crypto/rsa.EncryptOAEP"),
+        ("crypto/tls.prf12.func1", "crypto/tls.prf12"),  # a closure under it
+        (
+            "vendor/golang.org/x/crypto/chacha20poly1305.NewX",
+            "golang.org/x/crypto/chacha20poly1305.NewX",
+        ),
+        ("crypto/rsa.EncryptOAEPWithLabel", None),  # a longer name is not the key
+        ("crypto/sha256.New", None),
+    ],
+)
+def test_function_level_facts_match_exact_names(name: str, key: str | None) -> None:
+    from cbom_binary_scanner._internal.native.go_pclntab import _function_of
+
+    assert _function_of(name) == key
+
+
+def test_go12_names_must_read_as_names() -> None:
+    """A table walk can succeed over the wrong bytes; control characters
+    reject it, while go1.15's UTF-8 middle dot in local type names does not."""
+    from cbom_binary_scanner._internal.native.go_pclntab import GoFunction, _names_look_real
+
+    real = tuple(GoFunction(i, f"runtime.f{i}") for i in range(200))
+    middle_dot = (*real, GoFunction(999, "net.(*dialResult\ufffd\ufffd1).Close"))
+    garbage = (*real, GoFunction(999, "\x01\x02junk"))
+    assert _names_look_real(middle_dot)
+    assert not _names_look_real(garbage)

@@ -121,6 +121,46 @@ def compute_sha384_initial_hash() -> bytes:
     return _sha2_family_initial_hash(_SHA384_PRIMES, 64)
 
 
+def _first_primes(count: int) -> tuple[int, ...]:
+    primes: list[int] = []
+    candidate = 2
+    while len(primes) < count:
+        if all(candidate % p for p in primes if p * p <= candidate):
+            primes.append(candidate)
+        candidate += 1
+    return tuple(primes)
+
+
+def _sha2_round_constants(count: int, word_bits: int) -> bytes:
+    # FIPS 180-4 §4.2.2 / §4.2.3: the first `word_bits` bits of the
+    # fractional part of the cube root of the first `count` primes.
+    #
+    # Why these and not only the IVs: an optimising compiler emits the eight
+    # IV words as instruction immediates, so the IV marker finds nothing in
+    # -O2 code, while K is a real data table the compression loop indexes —
+    # present, little-endian, in the stripped mbedTLS and wolfSSL builds
+    # whose SHA-2 the IV marker missed.
+    getcontext().prec = 80
+    third = Decimal(1) / Decimal(3)
+    words = []
+    for prime in _first_primes(count):
+        root = Decimal(prime) ** third
+        words.append(int((root - int(root)) * (2**word_bits)))
+    return b"".join(word.to_bytes(word_bits // 8, "little") for word in words)
+
+
+def compute_sha256_round_constants() -> bytes:
+    """K{256}: 64 words. Shared with SHA-224, which every surveyed library
+    implements on the same compression function."""
+    return _sha2_round_constants(64, 32)
+
+
+def compute_sha512_round_constants() -> bytes:
+    """K{512}: 80 words. Shared with SHA-384 and SHA-512/t, likewise
+    implemented on SHA-512's compression function."""
+    return _sha2_round_constants(80, 64)
+
+
 # FIPS 180-4 §5.3.1: SHA-1's initial hash values are five *fixed* 32-bit
 # words, not derived from a mathematical formula the way SHA-2's are — a
 # fixed protocol constant cited directly to its defining standard, the same

@@ -64,8 +64,15 @@ class CoverageFlag(Enum):
     UNRECOGNIZED_FORMAT = "unrecognizedFormat"
     ISO_LIB_MISSING = "isoLibMissing"
     RPM_LIB_MISSING = "rpmLibMissing"
+    UNBLOB_LIB_MISSING = "unblobLibMissing"
+    UNBLOB_EXTRACTION = "unblobExtraction"
     DEB_ZSTD_UNSUPPORTED = "debZstdUnsupported"
     CONTAINER_IMAGE = "containerImage"
+    # Files a higher container layer deleted (whiteout) or replaced: they
+    # still ship inside the image tarball but are not in the running
+    # filesystem, so they are left out of the findings — and counted here
+    # rather than dropped silently.
+    LAYER_CONTENT_SUPPRESSED = "layerContentSuppressed"
     NUGET_PACKAGE = "nugetPackage"
     RELEASE_ARCHIVE = "releaseArchive"
     APP_PACKAGE = "appPackage"
@@ -120,6 +127,9 @@ class CoverageFlag(Enum):
     # supplied — never guessed, never a hardcoded empty-password attempt
     # against untrusted input.
     KEYSTORE_PASSWORD_REQUIRED = "keystorePasswordRequired"  # noqa: S105 — a flag name, not a secret
+    # The keystore opened with a published default password ("changeit", or
+    # empty): its contents are reported, and so is the weak protection.
+    KEYSTORE_DEFAULT_PASSWORD = "keystoreDefaultPassword"  # noqa: S105 — a flag name
     # The optional `cryptography`/`pyjks` dependency (the `certs` extra)
     # isn't installed — same degrade pattern as RPM_LIB_MISSING/ISO_LIB_MISSING.
     CRYPTO_LIB_MISSING = "cryptoLibMissing"
