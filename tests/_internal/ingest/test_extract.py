@@ -180,6 +180,106 @@ def test_bad_zip_flags_extract_error_without_raising(tmp_path: Path) -> None:
     assert any(c.flag is CoverageFlag.EXTRACT_ERROR for c in result.coverage)
 
 
+def _zip_with_bad_first_member(path: Path, patch: str) -> None:
+    """A real two-member zip whose *first* member is made unreadable by
+    patching its headers the way real-world archives arrive: the
+    encrypted-flag bit (WinZip/ZipCrypto), an unsupported compression method
+    (99 = WinZip AES), or a corrupt deflate stream. The second member stays
+    intact so the test can tell "skipped one member" from "abandoned the
+    archive"."""
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("bad.class", b"x" * 4096)
+        zf.writestr("good.class", b"good-bytes")
+    raw = bytearray(path.read_bytes())
+    central = raw.find(b"PK\x01\x02")  # first central-directory entry = bad.class
+    if patch == "encrypted":
+        raw[6] |= 0x01
+        raw[central + 8] |= 0x01
+    elif patch == "unsupported_method":
+        raw[8:10] = (99).to_bytes(2, "little")
+        raw[central + 10 : central + 12] = (99).to_bytes(2, "little")
+    else:  # corrupt_deflate: BTYPE=11 is reserved -> "invalid block type"
+        name_len = int.from_bytes(raw[26:28], "little")
+        extra_len = int.from_bytes(raw[28:30], "little")
+        data_start = 30 + name_len + extra_len
+        raw[data_start : data_start + 8] = b"\xff" * 8
+    path.write_bytes(bytes(raw))
+
+
+@pytest.mark.parametrize("patch", ["encrypted", "unsupported_method", "corrupt_deflate"])
+def test_unreadable_zip_member_is_flagged_and_its_siblings_still_extracted(
+    tmp_path: Path, patch: str
+) -> None:
+    archive = tmp_path / "app.jar"
+    _zip_with_bad_first_member(archive, patch)
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+
+    result = extract_recursive(archive, "app.jar", out_dir)
+
+    names = {f.containment.render() for f in result.files}
+    assert "app.jar!/good.class" in names
+    assert "app.jar!/bad.class" not in names
+    assert any(
+        c.flag is CoverageFlag.EXTRACT_ERROR and "app.jar!/bad.class" in (c.detail or "")
+        for c in result.coverage
+    )
+
+
+@pytest.mark.parametrize("mode", ["gz", "xz"])
+def test_truncated_compressed_tar_keeps_what_was_read_and_flags_the_rest(
+    tmp_path: Path, mode: str
+) -> None:
+    import io
+    import os
+
+    whole = tmp_path / f"whole.tar.{mode}"
+    with tarfile.open(whole, "w:gz") if mode == "gz" else tarfile.open(whole, "w:xz") as tf:
+        for name, data in (("first.txt", b"first"), ("second.bin", os.urandom(200_000))):
+            info = tarfile.TarInfo(name=name)
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+    archive = tmp_path / f"release.tar.{mode}"
+    archive.write_bytes(whole.read_bytes()[: whole.stat().st_size // 2])  # cut inside second.bin
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+
+    result = extract_recursive(archive, archive.name, out_dir)
+
+    names = {f.containment.render() for f in result.files}
+    assert f"{archive.name}!/first.txt" in names
+    assert any(
+        c.flag is CoverageFlag.EXTRACT_ERROR and "truncated tar stream" in (c.detail or "")
+        for c in result.coverage
+    )
+
+
+@pytest.mark.parametrize("kind", ["jar", "tar"])
+@pytest.mark.parametrize(
+    "error",
+    [OSError(28, "No space left on device"), RecursionError("maximum recursion depth")],
+)
+def test_environment_failures_and_bugs_are_not_disguised_as_bad_input(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, error: BaseException, kind: str
+) -> None:
+    """Only *input* problems become an EXTRACT_ERROR flag. A full disk, or a
+    RecursionError (a RuntimeError subclass, but a bug), must still surface —
+    a coverage flag would report a broken scanner as an odd archive."""
+    from cbom_binary_scanner._internal.ingest import extract
+
+    def fail(*_args: object, **_kwargs: object) -> Path:
+        raise error
+
+    monkeypatch.setattr(extract, "_write_member", fail)
+    archive = tmp_path / f"app.{kind}"
+    (_make_zip if kind == "jar" else _make_tar)(archive, {"Foo.class": b"foo"})
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+
+    with pytest.raises(type(error)):
+        extract_recursive(archive, archive.name, out_dir)
+
+
 def test_extracts_a_simple_tar(tmp_path: Path) -> None:
     archive = tmp_path / "release.tar"
     _make_tar(archive, {"bin/tool": b"binary-content", "README": b"docs"})
