@@ -220,6 +220,83 @@ class CoverageFlag(Enum):
     DYNAMIC_JAVA_BRIDGE_UNAVAILABLE = "dynamicJavaBridgeUnavailable"
 
 
+# Every flag is exactly one of these two — `tests/_internal/test_evidence.py`
+# fails on a flag in neither, so a new member must be classified when added.
+#
+# A *gap* means some input was not analysed, or its analysis stopped short:
+# the inventory is known to be incomplete. Its presence is what makes a CBOM's
+# `compositions[].aggregate` "incomplete" rather than "unknown" (a static scan
+# never proves "complete"). An *informational* flag describes the input or
+# states the analysis's fixed scope — `*_USAGE_NOT_ANALYZED` says reachability
+# was out of scope, not that the presence inventory has a hole.
+COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
+    {
+        CoverageFlag.TRUNCATED,
+        CoverageFlag.GO_BUILDINFO_STRIPPED,
+        CoverageFlag.DEX_USAGE_NOT_ANALYZED,
+        CoverageFlag.PACKER,
+        CoverageFlag.OBFUSCATION,
+        CoverageFlag.UNRESOLVED_CRYPTO_CALLS,
+        CoverageFlag.SOURCE_SCAN_ERROR,
+        CoverageFlag.EXTRACT_ERROR,
+        CoverageFlag.UNRECOGNIZED_FORMAT,
+        CoverageFlag.ISO_LIB_MISSING,
+        CoverageFlag.RPM_LIB_MISSING,
+        CoverageFlag.UNBLOB_LIB_MISSING,
+        CoverageFlag.DEB_ZSTD_UNSUPPORTED,
+        CoverageFlag.ANALYSIS_BLOCKED,
+        CoverageFlag.PACKER_UNPACK_TOOL_MISSING,
+        CoverageFlag.MANAGED_NOT_YET_ANALYZED,
+        CoverageFlag.NATIVE_DELEGATION_LIBRARY_NOT_FOUND,
+        CoverageFlag.MANAGED_CLASS_PARSE_FAILED,
+        CoverageFlag.CERT_PARSE_FAILED,
+        CoverageFlag.KEYSTORE_PASSWORD_REQUIRED,
+        CoverageFlag.CRYPTO_LIB_MISSING,
+        CoverageFlag.YAML_LIB_MISSING,
+        CoverageFlag.ARTIFACT_CONFIG_NOT_RECOGNIZED,
+        CoverageFlag.ANDROID_LIB_MISSING,
+        CoverageFlag.MACHO_LIB_MISSING,
+        CoverageFlag.DYNAMIC_NOT_ATTEMPTED,
+        CoverageFlag.DYNAMIC_BLOCKED_BY_HOST_PRIVILEGE,
+        CoverageFlag.DYNAMIC_STATIC_LINK_REQUIRES_EBPF,
+        CoverageFlag.DYNAMIC_ATTACH_FAILED,
+        CoverageFlag.DYNAMIC_TIMEOUT_TRUNCATED,
+        CoverageFlag.DYNAMIC_AGENT_CRASHED,
+        CoverageFlag.DYNAMIC_EVENT_DROPPED,
+        CoverageFlag.DYNAMIC_WORKLOAD_FAILED,
+        CoverageFlag.DYNAMIC_JAVA_BRIDGE_UNAVAILABLE,
+    }
+)
+COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
+    {
+        CoverageFlag.BINARY_ARTIFACT,
+        CoverageFlag.GO_USAGE_NOT_ANALYZED,
+        CoverageFlag.GO_STDLIB_FINGERPRINTS,
+        CoverageFlag.NATIVE_PRESENCE,
+        CoverageFlag.NATIVE_USAGE_NOT_ANALYZED,
+        CoverageFlag.LINKED_CRYPTO_LIBRARIES,
+        CoverageFlag.NATIVE_NO_CRYPTO_RESOLVED,
+        CoverageFlag.DOTNET_PROVIDED_CATALOG,
+        CoverageFlag.DOTNET_NAME_DRIVEN_CRYPTO,
+        CoverageFlag.UNBLOB_EXTRACTION,
+        CoverageFlag.CONTAINER_IMAGE,
+        CoverageFlag.LAYER_CONTENT_SUPPRESSED,
+        CoverageFlag.NUGET_PACKAGE,
+        CoverageFlag.RELEASE_ARCHIVE,
+        CoverageFlag.APP_PACKAGE,
+        CoverageFlag.DEB_PACKAGE,
+        CoverageFlag.ISO_IMAGE,
+        CoverageFlag.RPM_PACKAGE,
+        CoverageFlag.MANAGED_NO_CRYPTO_RESOLVED,
+        CoverageFlag.NATIVE_DELEGATION_RESOLVED,
+        CoverageFlag.LIBRARY_FINGERPRINT_RESOLVED,
+        CoverageFlag.LIBRARY_PRESENCE_VERSION_UNKNOWN,
+        CoverageFlag.KEYSTORE_DEFAULT_PASSWORD,
+        CoverageFlag.DYNAMIC_SANDBOX_LIMITS_UNAVAILABLE,
+    }
+)
+
+
 @dataclass(frozen=True)
 class CoverageRecord:
     """A single coverage flag firing, with an optional human-readable detail

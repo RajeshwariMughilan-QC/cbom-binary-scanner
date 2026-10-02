@@ -140,7 +140,11 @@ def _route_pe(path: Path) -> WorkPlan:
     )
 
 
-def route(path: Path) -> WorkPlan:
+def route(path: Path, *, display_name: str | None = None) -> WorkPlan:
+    """``display_name`` is how a coverage detail names the file — the
+    containment path the user knows (`app.jar!/lib/x.bin`), not the
+    extraction temp path, which differs every run and leaks a local path
+    into the CBOM."""
     with path.open("rb") as f:
         head = f.read(_MAGIC_READ_SIZE)
 
@@ -204,5 +208,7 @@ def route(path: Path) -> WorkPlan:
     return WorkPlan(
         (),
         reason="no known format matched",
-        coverage=(CoverageRecord(CoverageFlag.UNRECOGNIZED_FORMAT, detail=str(path)),),
+        coverage=(
+            CoverageRecord(CoverageFlag.UNRECOGNIZED_FORMAT, detail=display_name or str(path)),
+        ),
     )

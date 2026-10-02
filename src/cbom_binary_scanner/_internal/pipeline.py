@@ -867,11 +867,18 @@ def _analyze_one_file(
     logger: Logger,
     id_counter: list[int],
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
-    coverage: list[CoverageRecord] = list(plan.coverage)
     evidence: list[EvidenceRecord] = []
     fingerprints: list[LibraryFingerprint] = []
 
     config_result = analyze_artifact_config(data, artifact_path, extracted.containment.as_tuple())
+    coverage: list[CoverageRecord] = list(plan.coverage)
+    if config_result.findings or config_result.coverage:
+        # The router's UNRECOGNIZED_FORMAT means "no binary analyzer for
+        # this"; M4 recognising the file (a certificate, keystore or TLS
+        # config) means it *was* analysed, and anything M4 could not do it
+        # flags itself, more specifically. Keeping both reported every
+        # certificate scan as an unreadable file.
+        coverage = [c for c in coverage if c.flag is not CoverageFlag.UNRECOGNIZED_FORMAT]
     config_evidence, config_coverage = _promote_artifact_config_hits(
         config_result, artifact_path, extracted.containment.as_tuple(), id_counter
     )
@@ -1285,7 +1292,9 @@ def scan_artifact(
                 continue
 
             files_scanned += 1
-            plan = route(extracted_file.local_path)
+            plan = route(
+                extracted_file.local_path, display_name=extracted_file.containment.render()
+            )
             data = extracted_file.local_path.read_bytes()
 
             if AnalyzerTarget.MANAGED_JVM in plan.targets:

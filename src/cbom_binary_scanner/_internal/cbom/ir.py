@@ -166,8 +166,31 @@ class CbomComponent:
 
 
 @dataclass(frozen=True)
+class CbomCoverage:
+    """One coverage flag as the CBOM reports it. `detail` names files by
+    containment path, never by a local extraction path."""
+
+    flag: str
+    detail: str | None
+    gap: bool
+
+
+@dataclass(frozen=True)
 class CbomDocument:
     components: tuple[CbomComponent, ...]
+    subject_name: str | None = None
+    """The scanned artifact's file name — `metadata.component`."""
+
+    coverage: tuple[CbomCoverage, ...] = ()
+    aggregate: str = "unknown"
+    """CycloneDX `compositions[].aggregate` for the inventory as a whole:
+    "incomplete" when any coverage gap fired, otherwise "unknown" — a static
+    scan can find what is there, never prove nothing else is."""
 
     def to_dict(self) -> dict[str, object]:
-        return {"components": [c.to_dict() for c in self.components]}
+        return {
+            "components": [c.to_dict() for c in self.components],
+            "subject_name": self.subject_name,
+            "coverage": [{"flag": c.flag, "detail": c.detail, "gap": c.gap} for c in self.coverage],
+            "aggregate": self.aggregate,
+        }

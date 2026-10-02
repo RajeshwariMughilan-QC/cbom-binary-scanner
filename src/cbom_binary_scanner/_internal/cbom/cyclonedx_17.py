@@ -13,6 +13,7 @@ adapter, not just a field-name change.
 
 from __future__ import annotations
 
+from cbom_binary_scanner._internal.cbom import cyclonedx_common
 from cbom_binary_scanner._internal.cbom.cyclonedx_registry_data import (
     ALGORITHM_FAMILIES,
     ELLIPTIC_CURVES,
@@ -217,6 +218,7 @@ def to_cyclonedx_1_7(doc: CbomDocument, *, serial_number: str, timestamp: str) -
         "specVersion": _SPEC_VERSION,
         "serialNumber": f"urn:uuid:{serial_number}",
         "version": 1,
-        "metadata": {"timestamp": timestamp},
+        "metadata": cyclonedx_common.metadata(doc, timestamp),
         "components": [_component(c) for c in doc.components],
+        "compositions": cyclonedx_common.compositions(doc),
     }

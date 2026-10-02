@@ -151,3 +151,16 @@ def test_known_limitations_carries_coverage_flags_on_a_finding() -> None:
         known_limitations=(CoverageFlag.TRUNCATED, CoverageFlag.PACKER),
     )
     assert record.to_dict()["known_limitations"] == ["truncated", "packer"]
+
+
+def test_every_coverage_flag_is_classified_as_exactly_one_of_gap_or_informational() -> None:
+    """A CBOM's completeness verdict reads this classification, so a new flag
+    that is neither would silently count as informational."""
+    from cbom_binary_scanner._internal.evidence import (
+        COVERAGE_GAPS,
+        COVERAGE_INFORMATIONAL,
+        CoverageFlag,
+    )
+
+    assert not COVERAGE_GAPS & COVERAGE_INFORMATIONAL
+    assert set(CoverageFlag) == COVERAGE_GAPS | COVERAGE_INFORMATIONAL
