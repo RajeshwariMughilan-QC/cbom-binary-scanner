@@ -350,3 +350,13 @@ corpus build, and gates behaviour with KATs (`tests/_internal/x1/test_primitive_
 Stripped reference recall 88/99 -> 95/99, unstripped 483/497 -> 487/497, 0 scorecard
 identities lost. A lone BLAKE2-style IV no longer reports SHA-2. See dossier
 [0007](../research/0007-primitive-constant-tables.md) for what was not done.
+
+### W3 progress (2026-10-02)
+
+Parameter extraction landed for JVM, DEX and .NET (dossier
+[0008](../research/0008-managed-crypto-parameters.md)): key size, curve, mode, padding and hash
+reach the evidence and the CBOM (`RSA-1024` and `RSA-4096` are different components).
+`SecureRandom`, `KeyStore`, `TrustManagerFactory`/`KeyManagerFactory`, `javax.crypto.KEM`,
+`SecretKeySpec`, `invokedynamic` string recipes, forward-branch stack merging and .NET method
+attribution are in. The 16/16, 20/20, 14/14 gate refers to a benchmark that is not in the
+repository; the equivalent gate on the checked-in fixtures is in the dossier.

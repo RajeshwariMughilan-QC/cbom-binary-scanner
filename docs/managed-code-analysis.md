@@ -273,3 +273,31 @@ passthrough and beyond-depth-bound cases.
   out of scope (a `MethodSpec` token resolves to `None`, an honest gap; P/Invoke's RVA-0
   bodies are recorded as bodyless, never invented) — matching the JVM side's own
   no-branch-modeling stance, not a new gap.
+
+## Parameters: key size, curve, mode (W3)
+
+The algorithm name and its security level are usually different calls, so the resolvers
+track objects as well as strings. Dossier: `docs/research/0008-managed-crypto-parameters.md`.
+
+- `managed/jca_parameters.py` is the one table of what each JCA call means (which argument of
+  `KeyPairGenerator.initialize`, `KeyGenerator.init`, `ECGenParameterSpec`,
+  `RSAKeyGenParameterSpec`, `PBEKeySpec`, `SecretKeySpec`, Android `KeyGenParameterSpec.Builder`
+  carries a size or curve; which calls link a key to the cipher/signature that uses it). The
+  JVM and DEX resolvers share it. `dotnet_parameters.py` is the .NET equivalent, keyed by type
+  name and namespace.
+- `flow.simulate` / `cil_flow.simulate` tag an object with the instruction that created it and
+  carry the tag through `dup`, locals and arguments, track constant `int`s and `byte[]` lengths,
+  and merge the operand stack at forward-branch joins (`flag ? 3072 : 2048` reports both).
+  `invokedynamic makeConcatWithConstants` is evaluated from its `BootstrapMethods` recipe.
+- DEX uses a separate forward dataflow over basic blocks (`dex_parameters.py`) because `d8`
+  reuses registers: a write replaces, a join unions.
+- One finding is emitted per distinct key size; the correlator keeps `RSA` findings with
+  different key sizes or curves as different assets, and the CBOM names them `RSA-1024`,
+  `RSA-4096` with `parameterSetIdentifier` set.
+- New findings: `SecureRandom` (default, named, strong), `KeyStore` types,
+  `TrustManagerFactory`/`KeyManagerFactory` algorithms, `javax.crypto.KEM`, `SecretKeySpec`,
+  `AlgorithmParameterGenerator`; on .NET `RSA.Create(1024)`, `new RSACng(4096)`,
+  `ECDsa.Create(ECCurve.NamedCurves.nistP256)`, `Aes.Create()` + `KeySize`/`Mode`/`Padding`
+  setters, `AesGcm`, `Rfc2898DeriveBytes`, `RandomNumberGenerator`, with the method that made them.
+- Limits: a generator held in a field or built in another method is not linked; loops are not
+  followed; .NET 10 `MLKem`/`MLDsa`/`SlhDsa` is tested on hand-built IL only.

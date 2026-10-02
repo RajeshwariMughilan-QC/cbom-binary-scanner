@@ -65,3 +65,8 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   from vendored RFC text rather than typed, required to occur in a real build, and gated by
   known-answer tests; stripped OpenSSL recall 21/27 -> 27/27. Records what was not done
   (Salsa20, IDEA, RIPEMD-160 immediates).
+- [0008 — Key size, curve and mode in managed code](0008-managed-crypto-parameters.md) — the
+  key size is in a different call from the algorithm name (`initialize(1024)` against
+  `getInstance("RSA")`). Object-tracking simulators for JVM, DEX and CIL, forward-branch
+  stack merging, `invokedynamic` string recipes, and the correlator/CBOM change that makes
+  RSA-1024 and RSA-4096 different components.

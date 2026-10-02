@@ -51,7 +51,7 @@ validation.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 
 from cbom_binary_scanner._internal.managed import jvm_opcodes as op
 from cbom_binary_scanner._internal.managed.classfile import (
@@ -70,6 +70,89 @@ ResolveChain = Callable[[MemberRef], tuple[str, ...]]
 # is), never "no value" (every stack push produces exactly one entry).
 StackEntry = tuple[str, ...]
 _OPAQUE: StackEntry = ()
+
+
+# Non-literal values share the string-tuple representation, told apart by a NUL
+# prefix no Java string literal in a real class file starts with: a constant `int`,
+# an object created at instruction N of this method (a JCA factory result, or a
+# tracked `new`), and a `byte[]` of known length. The resolver reads them back with
+# the helpers below; every consumer that wants strings goes through `literals`.
+_INT = "\x00i:"
+_SITE = "\x00o:"
+_ARRAY = "\x00a:"
+_MAX_CONCAT_RESULTS = 16
+
+
+def is_token(value: str) -> bool:
+    return value.startswith("\x00")
+
+
+def literals(entry: StackEntry) -> tuple[str, ...]:
+    """The string literals in an entry, without the int/object/array tokens."""
+    return tuple(v for v in entry if not is_token(v))
+
+
+def int_values_of(entry: StackEntry) -> tuple[int, ...]:
+    return tuple(int(v[len(_INT) :]) for v in entry if v.startswith(_INT))
+
+
+def site_ids_of(entry: StackEntry) -> tuple[int, ...]:
+    return tuple(int(v[len(_SITE) :]) for v in entry if v.startswith(_SITE))
+
+
+def array_lengths_of(entry: StackEntry) -> tuple[int, ...]:
+    return tuple(int(v[len(_ARRAY) :]) for v in entry if v.startswith(_ARRAY))
+
+
+def _as_text(entry: StackEntry) -> StackEntry:
+    """What an entry contributes to a string concatenation: its literals, and a
+    known `int` as its decimal digits (`"AES" + 256`). Anything else is opaque."""
+    out: list[str] = []
+    for value in entry:
+        if value.startswith(_INT):
+            out.append(value[len(_INT) :])
+        elif is_token(value):
+            return _OPAQUE
+        else:
+            out.append(value)
+    return tuple(dict.fromkeys(out))
+
+
+def _expand_recipe(recipe: str, arguments: list[StackEntry]) -> StackEntry:
+    """Evaluate an `invokedynamic` string-concat recipe: `\x01` is the next dynamic
+    argument. Opaque as soon as any argument is, or when the product of candidate
+    values would exceed `_MAX_CONCAT_RESULTS` (a bound, never a guess)."""
+    results = [""]
+    remaining = iter(arguments)
+    for char in recipe:
+        if char != "\x01":
+            results = [r + char for r in results]
+            continue
+        values = _as_text(next(remaining, _OPAQUE))
+        if not values:
+            return _OPAQUE
+        results = [r + v for r in results for v in values]
+        if len(results) > _MAX_CONCAT_RESULTS:
+            return _OPAQUE
+    return tuple(dict.fromkeys(results))
+
+
+def _union(a: StackEntry, b: StackEntry) -> StackEntry:
+    """Candidates from two control-flow paths. An opaque side contributes nothing, so a
+    known value on the other path survives (as `slot_candidates` already treats stores)."""
+    if not a:
+        return b
+    if not b:
+        return a
+    return tuple(dict.fromkeys((*a, *b)))
+
+
+def _merge_stacks(current: list[StackEntry], incoming: list[StackEntry]) -> list[StackEntry]:
+    """The operand stack where two paths join. The JVM verifier guarantees equal depth
+    at a join, so unequal depths mean the simulation already desynced: keep `current`."""
+    if len(current) != len(incoming):
+        return current
+    return [_union(a, b) for a, b in zip(current, incoming, strict=True)]
 
 
 def _concat_candidates(rec: StackEntry, arg: StackEntry) -> StackEntry:
@@ -111,6 +194,13 @@ def descriptor_returns_void(descriptor: str) -> bool:
 
 
 def find_argument_candidates(
+    stack_before_call: list[StackEntry], argument_count: int, argument_index: int
+) -> StackEntry:
+    """The string literals an argument may hold (see `find_argument_entry`)."""
+    return literals(find_argument_entry(stack_before_call, argument_count, argument_index))
+
+
+def find_argument_entry(
     stack_before_call: list[StackEntry], argument_count: int, argument_index: int
 ) -> StackEntry:
     """`stack_before_call` is the operand stack immediately before a call
@@ -192,7 +282,12 @@ def _apply_stack_shape_op(stack: list[StackEntry], opcode: int) -> bool:
 
 
 def simulate(
-    instructions: tuple[Insn, ...], resolve_chain: ResolveChain
+    instructions: tuple[Insn, ...],
+    resolve_chain: ResolveChain,
+    *,
+    tag_calls: Mapping[tuple[str, str], bool] | None = None,
+    tag_new: frozenset[str] = frozenset(),
+    inherit_owners: frozenset[str] = frozenset(),
 ) -> Iterator[tuple[int, Insn, list[StackEntry]]]:
     """Yields `(idx, insn, stack_before)` for every instruction —
     `stack_before` is the operand stack's tracked content immediately before
@@ -208,11 +303,40 @@ def simulate(
     genuine stack underflow) — never proceeds on state it can no longer
     trust. Everything already yielded before that point remains valid;
     nothing after it is analyzed.
+
+    `tag_calls` and `tag_new` make the simulator track *objects* as well as strings:
+    a call listed in `tag_calls` (`(owner, name)` -> whether the result inherits its
+    receiver's identity) pushes a token naming instruction N as the object's origin,
+    as does a `new` of a class in `tag_new`; the token survives `dup`, `astore`/`aload`
+    and argument passing, so a later `initialize(1024)` can be tied back to the
+    `getInstance("RSA")` it configures. Constant `int`s and `byte[]` lengths are
+    always tracked. With both left at their defaults nothing observable changes for
+    the other callers.
     """
     stack: list[StackEntry] = []
     slot_candidates: dict[int, list[str]] = {}
+    int_slots: dict[int, list[str]] = {}
+    tagged_calls = tag_calls or {}
+    # Forward branches: the stack each jump target will see, so a value built on both arms
+    # of `flag ? a : b` is reported as both rather than whichever arm came last in the
+    # bytecode. Backward jumps (loops) are not followed; the loop body sees the stack it
+    # was entered with, which for javac's statement-level loops is the same.
+    pending: dict[int, list[StackEntry]] = {}
+    reachable = True
 
     for idx, insn in enumerate(instructions):
+        if idx:
+            previous = instructions[idx - 1]
+            for target in previous.branch_targets:
+                if target > previous.offset:
+                    pending[target] = (
+                        _merge_stacks(pending[target], stack) if target in pending else list(stack)
+                    )
+            reachable = not previous.ends_flow
+        joined = pending.pop(insn.offset, None)
+        if joined is not None:
+            stack = _merge_stacks(stack, joined) if reachable else joined
+            reachable = True
         yield idx, insn, list(stack)
 
         if insn.kind is InsnKind.ALOAD and insn.slot is not None:
@@ -229,9 +353,30 @@ def simulate(
         if insn.kind is InsnKind.LDC_STRING and insn.text is not None:
             stack.append((insn.text,))
             continue
+        if insn.kind is InsnKind.INT_CONST and insn.int_value is not None:
+            stack.append((f"{_INT}{insn.int_value}",))
+            continue
+        if insn.kind is InsnKind.ISTORE and insn.slot is not None:
+            value = stack.pop() if stack else _OPAQUE
+            bucket = int_slots.setdefault(insn.slot, [])
+            for candidate in value:
+                if candidate not in bucket:
+                    bucket.append(candidate)
+            continue
+        if insn.kind is InsnKind.ILOAD and insn.slot is not None:
+            stack.append(tuple(int_slots.get(insn.slot, [])))
+            continue
+        if insn.opcode == op.NEWARRAY:
+            if not stack:
+                return
+            count = int_values_of(stack.pop())
+            stack.append(tuple(f"{_ARRAY}{n}" for n in count))
+            continue
         if insn.kind is InsnKind.NEW:
             if insn.text in ("java/lang/StringBuilder", "java/lang/StringBuffer"):
                 stack.append(("",))
+            elif insn.text in tag_new:
+                stack.append((f"{_SITE}{idx}",))
             else:
                 stack.append(_OPAQUE)
             continue
@@ -259,7 +404,7 @@ def simulate(
                     continue
                 if name == "append":
                     rec = stack[-pops]
-                    arg = stack[-pops + 1] if arg_count >= 1 else _OPAQUE
+                    arg = _as_text(stack[-pops + 1]) if arg_count >= 1 else _OPAQUE
                     concatenated = _concat_candidates(rec, arg)
                     del stack[-pops:]
                     stack.append(concatenated)
@@ -289,10 +434,19 @@ def simulate(
                     stack.append(arg)
                     continue
 
+            receiver = stack[-pops] if has_receiver else _OPAQUE
             if pops:
                 del stack[-pops:]
             if not descriptor_returns_void(insn.member.descriptor):
-                stack.append(resolve_chain(insn.member))
+                inherits = tagged_calls.get((owner, name))
+                if inherits is None and owner in inherit_owners:
+                    inherits = True  # a builder's chained call returns the builder
+                if inherits is None:
+                    stack.append(resolve_chain(insn.member))
+                elif inherits:
+                    stack.append(tuple(v for v in receiver if v.startswith(_SITE)))
+                else:
+                    stack.append((f"{_SITE}{idx}",))
             continue
         if insn.kind is InsnKind.INVOKEDYNAMIC and insn.member is not None:
             # javac 9+ compiles every `"a" + b` and every lambda to this. Its
@@ -302,10 +456,14 @@ def simulate(
             pops = len(descriptor_params(insn.member.descriptor))
             if len(stack) < pops:
                 return
+            arguments = stack[len(stack) - pops :] if pops else []
             if pops:
                 del stack[-pops:]
             if not descriptor_returns_void(insn.member.descriptor):
-                stack.append(_OPAQUE)
+                if insn.concat_recipe is not None:
+                    stack.append(_expand_recipe(insn.concat_recipe, arguments))
+                else:
+                    stack.append(_OPAQUE)
             continue
         if insn.opcode in op.STACK_SHAPE_OPCODES:
             if not _apply_stack_shape_op(stack, insn.opcode):
@@ -338,13 +496,13 @@ def simulate(
 
 
 def return_literal_candidates(method: ParsedMethod, resolve_chain: ResolveChain) -> tuple[str, ...]:
-    literals: list[str] = []
+    found: list[str] = []
     for _idx, insn, stack_before in simulate(method.instructions, resolve_chain):
         if insn.kind is InsnKind.ARETURN and stack_before:
-            for candidate in stack_before[-1]:
-                if candidate not in literals:
-                    literals.append(candidate)
-    return tuple(literals)
+            for candidate in literals(stack_before[-1]):
+                if candidate not in found:
+                    found.append(candidate)
+    return tuple(found)
 
 
 def make_chain_resolver(

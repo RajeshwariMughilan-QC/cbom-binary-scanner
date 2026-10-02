@@ -175,6 +175,9 @@ class MemberRefRow:
     owner_name: str
     name: str
     signature: MethodSignature | None
+    # The declaring type's namespace, so `System.Security.Cryptography.RSA` is not confused
+    # with an application's own `RSA`. Empty when the parent is not a TypeRef/TypeDef.
+    owner_namespace: str = ""
 
 
 @dataclass(frozen=True)
@@ -570,15 +573,21 @@ def _parse_tables(
                 tag = coded & 0x7
                 rid = coded >> 3
                 owner_name = ""
+                owner_namespace = ""
                 if tag == 0 and 1 <= rid <= len(type_defs):
                     owner_name = type_defs[rid - 1].name
+                    owner_namespace = type_defs[rid - 1].namespace
                 elif tag == 1 and 1 <= rid <= len(type_refs):
                     owner_name = type_refs[rid - 1].name
+                    owner_namespace = type_refs[rid - 1].namespace
                 name_idx = read_index(row_pos + parent_width, str_width)
                 sig_idx = read_index(row_pos + parent_width + str_width, blob_width)
                 signature = parse_method_signature(read_blob(sig_idx))
                 member_refs_by_rid[i + 1] = MemberRefRow(
-                    owner_name=owner_name, name=read_string(name_idx), signature=signature
+                    owner_name=owner_name,
+                    name=read_string(name_idx),
+                    signature=signature,
+                    owner_namespace=owner_namespace,
                 )
         pos += count * member_ref_row_size
 

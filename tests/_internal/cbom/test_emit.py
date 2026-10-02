@@ -77,3 +77,34 @@ def test_emit_cbom_empty_scan_result_is_still_schema_valid() -> None:
     assert_valid_cyclonedx(output.cyclonedx_1_6, "1.6")
     assert_valid_cyclonedx(output.cyclonedx_1_7, "1.7")
     assert output.internal["components"] == []
+
+
+def _components_by_name(output: dict[str, object]) -> dict[str, dict[str, object]]:
+    components = output["components"]
+    assert isinstance(components, list)
+    return {c["name"]: c for c in components if c.get("type") == "cryptographic-asset"}
+
+
+def test_rsa_key_sizes_are_distinct_components_with_a_parameter_set(tmp_path: Path) -> None:
+    """RSA-1024 and RSA-4096 used to be one `RSA` asset: the key size lives in a
+    different call (`initialize`) from the algorithm name (`getInstance`)."""
+    import zipfile
+
+    archive = tmp_path / "params.jar"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.write(_MANAGED_FIXTURES / "java_classes" / "ParamUsage.class", "ParamUsage.class")
+    output = cbom_binary_scanner.emit_cbom(_scan(archive))
+
+    assert_valid_cyclonedx(output.cyclonedx_1_6, "1.6")
+    assert_valid_cyclonedx(output.cyclonedx_1_7, "1.7")
+    for document in (output.cyclonedx_1_6, output.cyclonedx_1_7):
+        by_name = _components_by_name(document)
+        assert {"RSA-1024", "RSA-4096", "RSA-3072", "RSA-2048"} <= set(by_name)
+        props = by_name["RSA-1024"]["cryptoProperties"]["algorithmProperties"]  # type: ignore[index]
+        assert props["parameterSetIdentifier"] == "1024"
+        props = by_name["RSA-4096"]["cryptoProperties"]["algorithmProperties"]  # type: ignore[index]
+        assert props["parameterSetIdentifier"] == "4096"
+        assert "AES-256" in by_name
+    # The curve is a property of its component, not folded into the name.
+    ec = _components_by_name(output.cyclonedx_1_6)["EC"]["cryptoProperties"]["algorithmProperties"]  # type: ignore[index]
+    assert ec["curve"] == "secp256r1"
