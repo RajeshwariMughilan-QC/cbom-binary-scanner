@@ -84,6 +84,49 @@ def _first_set(records: list[EvidenceRecord], attr: str) -> str | None:
     return None
 
 
+# CycloneDX 1.6/1.7 `algorithmProperties.mode` and `.padding` are closed
+# enums (tests/fixtures/cyclonedx/bom-1.{6,7}.schema.json). Evidence keeps the
+# spelling the source used — JCA `"GCM"`/`"NoPadding"`, .NET `CipherMode.CBC`
+# /`PaddingMode.None` — and this is the one place it becomes a schema value.
+# A recognized mode or padding the enum has no slot for is `other`, never
+# dropped and never forced into the nearest-looking slot.
+_CDX_MODES = frozenset({"cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr"})
+_MODE_ALIASES = {"sic": "ctr"}  # BouncyCastle's name for CTR
+_CDX_PADDINGS: dict[str, str] = {
+    "nopadding": "raw",
+    "none": "raw",  # .NET PaddingMode.None
+    "pkcs5padding": "pkcs5",
+    "pkcs5": "pkcs5",
+    "pkcs7padding": "pkcs7",
+    "pkcs7": "pkcs7",
+    "pkcs1padding": "pkcs1v15",
+    "pkcs1": "pkcs1v15",
+    "oaeppadding": "oaep",
+    "oaep": "oaep",
+}
+
+
+def _cyclonedx_mode(value: str | None) -> str | None:
+    if value is None:
+        return None
+    key = value.strip().lower()
+    key = _MODE_ALIASES.get(key, key)
+    if key in _CDX_MODES:
+        return key
+    # CFB8/CFB128 and OFB64 are the CFB/OFB modes at a stated segment size.
+    base = key.rstrip("0123456789")
+    return base if base in ("cfb", "ofb") else "other"
+
+
+def _cyclonedx_padding(value: str | None) -> str | None:
+    if value is None:
+        return None
+    key = value.strip().lower()
+    if key.startswith("oaepwith"):  # OAEPWithSHA-256AndMGF1Padding and kin
+        return "oaep"
+    return _CDX_PADDINGS.get(key, "other")
+
+
 def _crypto_functions(records: list[EvidenceRecord]) -> tuple[str, ...]:
     functions: list[str] = []
     for record in records:
@@ -112,8 +155,8 @@ def _build_algorithm_component(
         parameter_set_identifier=None,  # no producer sets a resolvable parameter set today
         algorithm_family=classification.algorithm_family,
         curve=_first_set(source_records, "curve"),
-        mode=_first_set(source_records, "mode"),
-        padding=_first_set(source_records, "padding"),
+        mode=_cyclonedx_mode(_first_set(source_records, "mode")),
+        padding=_cyclonedx_padding(_first_set(source_records, "padding")),
         crypto_functions=_crypto_functions(source_records),
         classical_security_level=classification.classical_security_level,
         nist_quantum_security_level=classification.nist_quantum_security_level,

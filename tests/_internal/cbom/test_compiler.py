@@ -10,6 +10,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+import pytest
+
 import cbom_binary_scanner
 from cbom_binary_scanner._internal.cbom.compiler import build_cbom_ir
 from cbom_binary_scanner._internal.confidence import score
@@ -25,6 +27,8 @@ from cbom_binary_scanner._internal.result import ScanResult
 
 _LOGGER = logging.getLogger("cbom_binary_scanner.tests")
 _MANAGED_FIXTURES = Path(__file__).parent.parent.parent / "fixtures" / "managed"
+_SERIAL = "3e671687-395b-41f5-a30f-a58921a69b79"
+_TS = "2026-01-01T00:00:00Z"
 
 
 def _scan(path: Path) -> cbom_binary_scanner.ScanResult:
@@ -154,3 +158,58 @@ def test_empty_scan_result_yields_no_components() -> None:
     )
     doc = build_cbom_ir(empty)
     assert doc.components == ()
+
+
+def test_jca_mode_and_padding_are_emitted_as_cyclonedx_enum_values() -> None:
+    """JCA spells them `CBC`/`PKCS5Padding`/`NoPadding`; CycloneDX 1.6 and 1.7
+    `mode`/`padding` are closed lowercase enums. Emitting the JCA spelling made
+    every JVM finding with a transformation string schema-invalid."""
+    from cbom_binary_scanner._internal.cbom.cyclonedx_16 import to_cyclonedx_1_6
+    from cbom_binary_scanner._internal.cbom.cyclonedx_17 import to_cyclonedx_1_7
+
+    from ._schema_validation import assert_valid_cyclonedx
+
+    fixture = _MANAGED_FIXTURES / "java_classes" / "CryptoUsage.class"
+    doc = build_cbom_ir(_scan(fixture))
+    modes = {c.mode for c in doc.components if c.mode}
+    paddings = {c.padding for c in doc.components if c.padding}
+    assert modes and modes <= {"cbc", "ecb", "gcm"}
+    assert paddings and paddings <= {"pkcs5", "raw"}
+    for emit, version in ((to_cyclonedx_1_6, "1.6"), (to_cyclonedx_1_7, "1.7")):
+        assert_valid_cyclonedx(emit(doc, serial_number=_SERIAL, timestamp=_TS), version)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("mode", "expected"),
+    [
+        ("GCM", "gcm"),
+        ("CFB8", "cfb"),
+        ("OFB64", "ofb"),
+        ("SIC", "ctr"),
+        ("CTS", "other"),
+        (None, None),
+    ],
+)
+def test_mode_mapping(mode: str | None, expected: str | None) -> None:
+    from cbom_binary_scanner._internal.cbom.compiler import _cyclonedx_mode
+
+    assert _cyclonedx_mode(mode) == expected
+
+
+@pytest.mark.parametrize(
+    ("padding", "expected"),
+    [
+        ("NoPadding", "raw"),
+        ("None", "raw"),
+        ("PKCS5Padding", "pkcs5"),
+        ("PKCS7", "pkcs7"),
+        ("PKCS1Padding", "pkcs1v15"),
+        ("OAEPWithSHA-256AndMGF1Padding", "oaep"),
+        ("ISO10126Padding", "other"),
+        (None, None),
+    ],
+)
+def test_padding_mapping(padding: str | None, expected: str | None) -> None:
+    from cbom_binary_scanner._internal.cbom.compiler import _cyclonedx_padding
+
+    assert _cyclonedx_padding(padding) == expected
