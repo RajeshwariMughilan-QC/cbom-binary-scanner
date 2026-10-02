@@ -67,6 +67,31 @@ _RULE_NAME_TO_OWNER: dict[str, tuple[str, str]] = {
 }
 
 
+# Initial values that two hash families share byte for byte (RFC 7693 section
+# 2.6: BLAKE2b's IV is SHA-512's, BLAKE2s's is SHA-256's). Such a marker proves
+# only "one of the two", so it is withdrawn when the file shows the BLAKE2
+# message schedule and does not show the SHA-2 round constants, which no real
+# SHA-2 implementation can do without: K{256}/K{512} are a data table the
+# compression loop indexes, and the compression profiles carry them.
+_SHARED_IV_OWNER: dict[tuple[str, str], tuple[str, str]] = {
+    ("sha-256", "initial_hash"): ("blake2-compression", "sha256-compression"),
+    ("sha-512", "initial_hash"): ("blake2-compression", "sha512-compression"),
+}
+
+
+def _withdraw_shared_ivs(hits: list[ConstantHit]) -> list[ConstantHit]:
+    refs = {hit.registry_ref for hit in hits}
+    return [
+        hit
+        for hit in hits
+        if not (
+            (rule := _SHARED_IV_OWNER.get((hit.registry_ref, hit.marker_name))) is not None
+            and rule[0] in refs
+            and rule[1] not in refs
+        )
+    ]
+
+
 def scan_constants(data: bytes) -> tuple[ConstantHit, ...]:
     if _COMPILED is None:
         return ()  # no profile currently carries a FixedByteMarker
@@ -76,4 +101,4 @@ def scan_constants(data: bytes) -> tuple[ConstantHit, ...]:
         for string_match in match.strings:
             for instance in string_match.instances:
                 hits.append(ConstantHit(registry_ref, marker_name, instance.offset))
-    return tuple(hits)
+    return tuple(_withdraw_shared_ivs(hits))

@@ -1,0 +1,6 @@
+Host *
+    ForwardAgent no
+    KexAlgorithms +diffie-hellman-group1-sha1
+    HostKeyAlgorithms +ssh-rsa
+    Ciphers -aes128-cbc,3des*
+    MACs hmac-sha2-512,hmac-sha2-256

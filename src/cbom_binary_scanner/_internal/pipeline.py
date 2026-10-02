@@ -16,6 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from cbom_binary_scanner._internal.artifact_config.include_resolver import context_for
 from cbom_binary_scanner._internal.artifact_config.scanner import (
     ArtifactConfigResult,
     find_artifact_config,
@@ -90,6 +91,10 @@ from cbom_binary_scanner._internal.native.go_pclntab import (
     GoCryptoKind,
     is_go_binary,
     scan_go_symbols,
+)
+from cbom_binary_scanner._internal.native.instruction_constants import (
+    capstone_available,
+    scan_instruction_constants,
 )
 from cbom_binary_scanner._internal.native.metadata import analyze_native_metadata
 from cbom_binary_scanner._internal.native.oid_scanner import scan_oids
@@ -301,6 +306,34 @@ def _promote_bignum_hits(
                 confidence=score(SpecificAlgorithmTier.N3B_BIGNUM, 0),
                 operation="big-integer constant match",
                 detection_method=f"bignum:{hit.constant_name}:{hit.representation.value}",
+            )
+        )
+    return records
+
+
+def _promote_instruction_constant_hits(
+    data: bytes,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+    symbols: SymbolIndex | None = None,
+    xrefs: XrefIndex | None = None,
+) -> list[EvidenceRecord]:
+    records = []
+    for hit in scan_instruction_constants(data):
+        records.append(
+            build_algorithm_evidence(
+                evidence_id=_next_id(id_counter),
+                artifact_path=artifact_path,
+                containment_chain=containment,
+                location=_locate(data, hit.offset, symbols, xrefs),
+                algorithm=SpecificAlgorithm(name=hit.registry_ref),
+                evidence_type=EvidenceType.STATIC,
+                producer_module="M3",
+                producer_tier=SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS,
+                confidence=score(SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS, 0),
+                operation="instruction-operand constants",
+                detection_method=f"insn-constants:{hit.rule}:{hit.matched}/{hit.total}",
             )
         )
     return records
@@ -574,7 +607,10 @@ def _promote_oid_hits(
 
 
 def analyze_artifact_config(
-    data: bytes, artifact_path: str, containment_chain: tuple[str, ...]
+    data: bytes,
+    artifact_path: str,
+    containment_chain: tuple[str, ...],
+    local_path: Path | None = None,
 ) -> ArtifactConfigResult:
     """M4's per-file hook: content-sniffs `data` for a certificate,
     keystore, standalone key, or crypto policy/app-config file. Called
@@ -587,7 +623,14 @@ def analyze_artifact_config(
     whether there's anything to do for the large majority of files that are
     neither."""
     filename = containment_chain[-1] if containment_chain else artifact_path
-    return find_artifact_config(data, filename)
+    # Server configurations `include` other files; those are read only from inside the
+    # scan, rooted where this file's containing archive or directory was extracted.
+    include = (
+        context_for(local_path, containment_chain[-1])
+        if local_path is not None and containment_chain
+        else None
+    )
+    return find_artifact_config(data, filename, include)
 
 
 def _promote_artifact_config_hits(
@@ -827,6 +870,19 @@ def _analyze_native_bytes(
     evidence.extend(
         _promote_oid_hits(data, artifact_path, containment.as_tuple(), id_counter, symbols, xrefs)
     )
+    if capstone_available():
+        evidence.extend(
+            _promote_instruction_constant_hits(
+                data, artifact_path, containment.as_tuple(), id_counter, symbols, xrefs
+            )
+        )
+    else:
+        coverage.append(
+            CoverageRecord(
+                CoverageFlag.DISASM_LIB_MISSING,
+                detail="capstone not installed — install the 'disasm' extra for N3c",
+            )
+        )
 
     go_evidence, go_coverage = _promote_go_symbol_hits(
         data, artifact_path, containment.as_tuple(), id_counter
@@ -870,7 +926,9 @@ def _analyze_one_file(
     evidence: list[EvidenceRecord] = []
     fingerprints: list[LibraryFingerprint] = []
 
-    config_result = analyze_artifact_config(data, artifact_path, extracted.containment.as_tuple())
+    config_result = analyze_artifact_config(
+        data, artifact_path, extracted.containment.as_tuple(), extracted.local_path
+    )
     coverage: list[CoverageRecord] = list(plan.coverage)
     if config_result.findings or config_result.coverage:
         # The router's UNRECOGNIZED_FORMAT means "no binary analyzer for

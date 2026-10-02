@@ -18,7 +18,7 @@ same "stop rather than guess" discipline used throughout this project.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 
 from cbom_binary_scanner._internal.managed import cil_opcodes as op
@@ -43,6 +43,7 @@ class InsnKind(Enum):
     LDLOC = "ldloc"
     STLOC = "stloc"
     RET = "ret"
+    LDC_I4 = "ldc_i4"  # every ldc.i4 form: `int_value`
     OTHER = "other"
 
 
@@ -56,6 +57,7 @@ class CilMemberRef:
     # external MemberRef target (no body available) or a MethodDef with
     # no body (abstract/extern/P-Invoke) — both honest recursion stops.
     method_rid: int | None
+    owner_namespace: str = ""  # the declaring type's namespace ("" when unknown)
 
 
 @dataclass(frozen=True)
@@ -66,6 +68,12 @@ class Insn:
     text: str | None = None  # LDSTR literal
     member: CilMemberRef | None = None  # CALL — None means resolution failed, an honest gap
     slot: int | None = None  # LDARG/STARG/LDLOC/STLOC slot index
+    int_value: int | None = None  # LDC_I4 only
+    # Absolute IL offsets this instruction may branch to, and whether control cannot
+    # fall through to the next instruction (br, leave, ret, throw). cil_flow.py merges
+    # the operand stack at join points with these.
+    branch_targets: tuple[int, ...] = ()
+    ends_flow: bool = False
 
 
 @dataclass(frozen=True)
@@ -90,13 +98,18 @@ def _resolve_call_target(metadata: DotNetMetadata, token: int) -> CilMemberRef |
             name=decl.name,
             signature=decl.signature,
             method_rid=rid if decl.il is not None else None,
+            owner_namespace=decl.owner_namespace,
         )
     if table == _MEMBERREF_TOKEN_TAG:
         row = metadata.member_refs_by_rid.get(rid)
         if row is None or row.signature is None:
             return None
         return CilMemberRef(
-            owner_name=row.owner_name, name=row.name, signature=row.signature, method_rid=None
+            owner_name=row.owner_name,
+            name=row.name,
+            signature=row.signature,
+            method_rid=None,
+            owner_namespace=row.owner_namespace,
         )
     return None  # MethodSpec (generic instantiation) or anything else — out of scope
 
@@ -125,9 +138,58 @@ def _disassemble(data: bytes, metadata: DotNetMetadata, code: bytes) -> tuple[In
         if length is None:
             break
         insn = _decode(data, metadata, code, offset, opcode, opcode_len)
+        targets, ends = _branch_info(opcode, opcode_len, code, offset, length)
+        if targets or ends:
+            insn = replace(insn, branch_targets=targets, ends_flow=ends)
         instructions.append(insn)
         offset += length
     return tuple(instructions)
+
+
+_LDC_I4_M1, _LDC_I4_0, _LDC_I4_8 = 0x15, 0x16, 0x1E
+_BR_S, _BLT_UN_S, _BR, _BLT_UN = 0x2B, 0x37, 0x38, 0x44  # br.s .. blt.un.s, br .. blt.un
+_ENDFINALLY = 0xDC
+_RETHROW = 0xFE1A
+
+
+def _branch_info(
+    opcode: int, opcode_len: int, code: bytes, offset: int, length: int
+) -> tuple[tuple[int, ...], bool]:
+    """(absolute branch targets, whether control cannot fall through) for one instruction.
+
+    A CIL branch offset is relative to the end of the instruction. Targets outside the
+    method body are dropped rather than followed."""
+    end = offset + length
+    size = len(code)
+    operand_pos = offset + opcode_len
+    if _BR_S <= opcode <= _BLT_UN_S or opcode == op.LEAVE_S:
+        if operand_pos >= size:
+            return (), False
+        target = end + int.from_bytes(code[operand_pos : operand_pos + 1], "little", signed=True)
+        unconditional = opcode in (_BR_S, op.LEAVE_S)
+        return ((target,) if 0 <= target < size else ()), unconditional
+    if _BR <= opcode <= _BLT_UN or opcode == op.LEAVE:
+        if operand_pos + 4 > size:
+            return (), False
+        target = end + int.from_bytes(code[operand_pos : operand_pos + 4], "little", signed=True)
+        unconditional = opcode in (_BR, op.LEAVE)
+        return ((target,) if 0 <= target < size else ()), unconditional
+    if opcode == op.SWITCH:
+        count = (
+            int.from_bytes(code[operand_pos : operand_pos + 4], "little")
+            if operand_pos + 4 <= size
+            else 0
+        )
+        targets = []
+        for i in range(count):
+            at = operand_pos + 4 + 4 * i
+            if at + 4 > size:
+                break
+            target = end + int.from_bytes(code[at : at + 4], "little", signed=True)
+            if 0 <= target < size:
+                targets.append(target)
+        return tuple(targets), False  # a switch that matches nothing falls through
+    return (), opcode in (op.RET, op.THROW, _ENDFINALLY, _RETHROW)
 
 
 def _decode(
@@ -178,6 +240,22 @@ def _decode(
 
     if opcode == op.RET:
         return Insn(offset, InsnKind.RET, opcode)
+    if _LDC_I4_M1 <= opcode <= _LDC_I4_8:
+        return Insn(offset, InsnKind.LDC_I4, opcode, int_value=opcode - _LDC_I4_0)
+    if opcode == op.LDC_I4_S and operand_pos < len(code):
+        value = code[operand_pos]
+        return Insn(
+            offset, InsnKind.LDC_I4, opcode, int_value=value - 256 if value > 127 else value
+        )
+    if opcode == op.LDC_I4:
+        raw = _read_u32(code, operand_pos)
+        if raw is not None:
+            return Insn(
+                offset,
+                InsnKind.LDC_I4,
+                opcode,
+                int_value=raw - (1 << 32) if raw & 0x80000000 else raw,
+            )
 
     return Insn(offset, InsnKind.OTHER, opcode)
 

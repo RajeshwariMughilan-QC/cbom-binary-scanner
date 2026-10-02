@@ -453,3 +453,6 @@ class CipherSuite:
     hash: str | None
     security: str | None  # the upstream table's own rating, recorded not derived
     tls_versions: tuple[str, ...]
+    # Further OpenSSL spellings of the same suite (`EDH-RSA-DES-CBC3-SHA` for
+    # `DHE-RSA-DES-CBC3-SHA`), from OpenSSL's own ssl3.h / tls1.h.
+    openssl_aliases: tuple[str, ...] = ()

@@ -27,7 +27,7 @@ future work (a proper CFG/basic-block construction), out of scope here.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 
 from cbom_binary_scanner._internal.managed import cil_opcodes as op
 from cbom_binary_scanner._internal.managed.cilfile import CilMemberRef, CilMethod, Insn, InsnKind
@@ -50,7 +50,55 @@ _OPAQUE: StackEntry = ()
 _PASSTHROUGH_OPCODES = frozenset({op.CASTCLASS, op.BOX, op.UNBOX_ANY})
 
 
+# Non-literal values share the string-tuple representation, told apart by a NUL prefix no
+# .NET string literal in a real assembly starts with (same scheme as `flow.py`): a constant
+# `int`, an object created at instruction N, and a `byte[]` of known length.
+_INT = "\x00i:"
+_SITE = "\x00o:"
+_ARRAY = "\x00a:"
+
+
+def literals(entry: StackEntry) -> tuple[str, ...]:
+    """The string literals in an entry, without the int/object/array tokens."""
+    return tuple(v for v in entry if not v.startswith("\x00"))
+
+
+def int_values_of(entry: StackEntry) -> tuple[int, ...]:
+    return tuple(int(v[len(_INT) :]) for v in entry if v.startswith(_INT))
+
+
+def site_ids_of(entry: StackEntry) -> tuple[int, ...]:
+    return tuple(int(v[len(_SITE) :]) for v in entry if v.startswith(_SITE))
+
+
+def array_lengths_of(entry: StackEntry) -> tuple[int, ...]:
+    return tuple(int(v[len(_ARRAY) :]) for v in entry if v.startswith(_ARRAY))
+
+
+def _union(a: StackEntry, b: StackEntry) -> StackEntry:
+    if not a:
+        return b
+    if not b:
+        return a
+    return tuple(dict.fromkeys((*a, *b)))
+
+
+def _merge_stacks(current: list[StackEntry], incoming: list[StackEntry]) -> list[StackEntry]:
+    """The operand stack where two paths join; unequal depth means the simulation already
+    desynced, so keep `current`."""
+    if len(current) != len(incoming):
+        return current
+    return [_union(a, b) for a, b in zip(current, incoming, strict=True)]
+
+
 def find_argument_candidates(
+    stack_before_call: list[StackEntry], argument_count: int, argument_index: int
+) -> StackEntry:
+    """The string literals an argument may hold (see `find_argument_entry`)."""
+    return literals(find_argument_entry(stack_before_call, argument_count, argument_index))
+
+
+def find_argument_entry(
     stack_before_call: list[StackEntry], argument_count: int, argument_index: int
 ) -> StackEntry:
     """`stack_before_call` is the operand stack immediately before a call
@@ -85,7 +133,13 @@ def _apply_stack_shape_op(stack: list[StackEntry], opcode: int) -> bool:
 
 
 def simulate(
-    instructions: tuple[Insn, ...], resolve_chain: ResolveChain
+    instructions: tuple[Insn, ...],
+    resolve_chain: ResolveChain,
+    *,
+    tag_calls: Mapping[tuple[str, str], bool] | None = None,
+    tag_new: frozenset[str] = frozenset(),
+    literal_calls: Mapping[tuple[str, str], str | None] | None = None,
+    name_getter_owners: frozenset[str] = frozenset(),
 ) -> Iterator[tuple[int, Insn, list[StackEntry]]]:
     """Yields `(idx, insn, stack_before)` for every instruction —
     `stack_before` is the operand stack's tracked content immediately
@@ -100,13 +154,48 @@ def simulate(
     (`insn.member is None`), a genuine stack underflow, or an
     unrecognized opcode — never proceeding on state it can no longer
     trust. Everything already yielded before that point remains valid.
+
+    `tag_calls` / `tag_new` track *objects* (see `flow.simulate`, which this mirrors): a
+    call in `tag_calls` pushes a token naming instruction N as the object's origin (the
+    flag says the result inherits its receiver's identity instead), as does a `newobj` of
+    a type in `tag_new`. `literal_calls` makes a call's result a known string: a fixed
+    one (`ECCurve.NamedCurves.nistP256` -> "nistP256") or, with `None`, its first
+    argument passed through (`ECCurve.CreateFromFriendlyName("nistP256")`). Constant
+    `int`s, `byte[]` lengths and forward branches (a join merges both arms) are always
+    modelled.
     """
     stack: list[StackEntry] = []
     arg_candidates: dict[int, list[str]] = {}
     local_candidates: dict[int, list[str]] = {}
+    tagged_calls = tag_calls or {}
+    known_results = literal_calls or {}
+    pending: dict[int, list[StackEntry]] = {}
+    reachable = True
 
     for idx, insn in enumerate(instructions):
+        if idx:
+            previous = instructions[idx - 1]
+            for target in previous.branch_targets:
+                if target > previous.offset:
+                    pending[target] = (
+                        _merge_stacks(pending[target], stack) if target in pending else list(stack)
+                    )
+            reachable = not previous.ends_flow
+        joined = pending.pop(insn.offset, None)
+        if joined is not None:
+            stack = _merge_stacks(stack, joined) if reachable else joined
+            reachable = True
         yield idx, insn, list(stack)
+
+        if insn.kind is InsnKind.LDC_I4 and insn.int_value is not None:
+            stack.append((f"{_INT}{insn.int_value}",))
+            continue
+        if insn.opcode == op.NEWARR:
+            if not stack:
+                return
+            count = int_values_of(stack.pop())
+            stack.append(tuple(f"{_ARRAY}{n}" for n in count))
+            continue
 
         if insn.kind is InsnKind.LDARG and insn.slot is not None:
             stack.append(tuple(arg_candidates.get(insn.slot, [])))
@@ -140,11 +229,30 @@ def simulate(
                 )
             if len(stack) < pops:
                 return  # stack underflow — simulation has desynced, stop honestly
+            key = (insn.member.owner_name, insn.member.name)
+            has_receiver = insn.opcode != op.NEWOBJ and insn.member.signature.has_this
+            receiver = stack[-pops] if has_receiver and pops else _OPAQUE
+            first_argument = stack[-pops + (1 if has_receiver else 0)] if pops else _OPAQUE
             if pops:
                 del stack[-pops:]
             if pushes:
-                # newobj's push is a fresh object, never a chased return value.
-                stack.append(_OPAQUE if insn.opcode == op.NEWOBJ else resolve_chain(insn.member))
+                if insn.opcode == op.NEWOBJ:
+                    # newobj's push is a fresh object, never a chased return value.
+                    tagged = insn.member.owner_name in tag_new
+                    stack.append((f"{_SITE}{idx}",) if tagged else _OPAQUE)
+                elif insn.member.owner_name in name_getter_owners and key[1].startswith("get_"):
+                    stack.append((key[1][len("get_") :],))  # the property's own name
+                elif key in known_results:
+                    fixed = known_results[key]
+                    passthrough = literals(first_argument) if pops else ()
+                    stack.append((fixed,) if fixed is not None else passthrough)
+                elif key in tagged_calls:
+                    if tagged_calls[key]:
+                        stack.append(tuple(v for v in receiver if v.startswith(_SITE)))
+                    else:
+                        stack.append((f"{_SITE}{idx}",))
+                else:
+                    stack.append(resolve_chain(insn.member))
             continue
         if insn.opcode in op.STACK_SHAPE_OPCODES:
             if not _apply_stack_shape_op(stack, insn.opcode):
@@ -180,13 +288,13 @@ def _accumulate(candidates: dict[int, list[str]], slot: int, value: StackEntry) 
 
 
 def return_literal_candidates(method: CilMethod, resolve_chain: ResolveChain) -> tuple[str, ...]:
-    literals: list[str] = []
+    found: list[str] = []
     for _idx, insn, stack_before in simulate(method.instructions, resolve_chain):
         if insn.kind is InsnKind.RET and stack_before:
-            for candidate in stack_before[-1]:
-                if candidate not in literals:
-                    literals.append(candidate)
-    return tuple(literals)
+            for candidate in literals(stack_before[-1]):
+                if candidate not in found:
+                    found.append(candidate)
+    return tuple(found)
 
 
 def make_chain_resolver(methods_by_rid: dict[int, CilMethod]) -> ResolveChain:

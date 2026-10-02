@@ -140,6 +140,13 @@ class CoverageFlag(Enum):
     # config-shaped text but none of the known formats matched — an honest
     # "looked, found nothing conclusive" flag, not silence.
     ARTIFACT_CONFIG_NOT_RECOGNIZED = "artifactConfigNotRecognized"
+    # A server configuration (nginx, httpd, sshd, ...) names an `include` the scan
+    # could not honour: the file is not in the scan, is outside the scan root and
+    # was refused, forms a cycle, or is too large to read. The TLS/SSH settings it
+    # would have contributed are missing from the inventory.
+    CONFIG_INCLUDE_UNRESOLVED = "configIncludeUnresolved"
+    # A depth or file-count limit ended include expansion early.
+    CONFIG_LIMIT_REACHED = "configLimitReached"
     # Gap-closure roadmap Phase 1: the optional `androguard` dependency (the
     # `android` extra) isn't installed — a `classes.dex` is recognized and
     # routed to `AnalyzerTarget.MANAGED_DEX` but cannot actually be analyzed
@@ -151,6 +158,11 @@ class CoverageFlag(Enum):
     # its linked-library/imported-symbol extraction (native/macho.py)
     # cannot run without it. Same degrade pattern as ANDROID_LIB_MISSING.
     MACHO_LIB_MISSING = "machoLibMissing"
+    # The optional `capstone` dependency (the `disasm` extra) isn't installed,
+    # so N3c — constants carried as instruction operands, which is how a
+    # compiler emits MD5/SHA-1/SHA-2 initial values and round constants — did
+    # not run on native code. Contiguous-table constants (N3) still did.
+    DISASM_LIB_MISSING = "disasmLibMissing"
     # Phase 9 (M6 dynamic analysis, docs/decisions/0009-m6-dynamic-analysis-kickoff.md).
     # The feasibility gate (M6.0) skipped this target outright — e.g. a bare
     # `.so`/`.dll` with nothing to call it, or firmware needing unknown
@@ -254,8 +266,11 @@ COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.CRYPTO_LIB_MISSING,
         CoverageFlag.YAML_LIB_MISSING,
         CoverageFlag.ARTIFACT_CONFIG_NOT_RECOGNIZED,
+        CoverageFlag.CONFIG_INCLUDE_UNRESOLVED,
+        CoverageFlag.CONFIG_LIMIT_REACHED,
         CoverageFlag.ANDROID_LIB_MISSING,
         CoverageFlag.MACHO_LIB_MISSING,
+        CoverageFlag.DISASM_LIB_MISSING,
         CoverageFlag.DYNAMIC_NOT_ATTEMPTED,
         CoverageFlag.DYNAMIC_BLOCKED_BY_HOST_PRIVILEGE,
         CoverageFlag.DYNAMIC_STATIC_LINK_REQUIRES_EBPF,
@@ -353,6 +368,7 @@ class SpecificAlgorithmTier(Enum):
     N2_METADATA = "n2_metadata"
     N3_CONSTANTS = "n3_constants"
     N3B_BIGNUM = "n3b_bignum"
+    N3C_INSTRUCTION_CONSTANTS = "n3c_instruction_constants"
     N4_HEURISTIC = "n4_heuristic"
     N6_BEHAVIORAL = "n6_behavioral"
     # Dynamic (M6, deferred — see docs/decisions/0001-phase-plan.md).
@@ -641,6 +657,14 @@ class ProtocolConfig:
     point ADR 0006 already established for facts the spec has no field for.
     """
 
+    weaknesses: tuple[str, ...] = ()
+    """What is wrong with what this configuration **enables**, each as a short
+    `kind:subject (source)` string: `protocol:TLSv1.0 (RFC 8996)`,
+    `cipher:RC4-MD5 (rated insecure)`, `ssh-kex:diffie-hellman-group1-sha1
+    (ssh-audit: FAIL_1024BIT_MODULUS)`. The opposite of `disabled_features`, and
+    carried the same way, as a `cbom:` property; the source in the string is
+    what makes a flag checkable rather than an opinion."""
+
     def to_dict(self) -> dict[str, object]:
         return {
             "kind": "protocol",
@@ -648,6 +672,7 @@ class ProtocolConfig:
             "version": self.version,
             "cipher_suites": list(self.cipher_suites),
             "disabled_features": list(self.disabled_features),
+            "weaknesses": list(self.weaknesses),
         }
 
 
@@ -686,6 +711,8 @@ def hypothesis_name(hypothesis: Hypothesis) -> str:
             parts.append("+" + ",".join(sorted(hypothesis.cipher_suites)))
         if hypothesis.disabled_features:
             parts.append("-" + ",".join(sorted(hypothesis.disabled_features)))
+        if hypothesis.weaknesses:
+            parts.append("!" + ",".join(sorted(hypothesis.weaknesses)))
         return " ".join(parts)
     return hypothesis.name
 

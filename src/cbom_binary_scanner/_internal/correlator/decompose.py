@@ -57,11 +57,16 @@ _COMPOSITE_SIGNATURE_ALGORITHMS: dict[str, tuple[str, str]] = {
     "SHA512withECDSA": ("SHA-512", "ECDSA"),
 }
 
-_Key = tuple[type, str]
+_Key = tuple[type, str, int | None, str | None]
 
 
 def _identity(asset: CryptographicAsset) -> _Key:
-    return type(asset.hypothesis), hypothesis_name(asset.hypothesis)
+    return (
+        type(asset.hypothesis),
+        hypothesis_name(asset.hypothesis),
+        asset.key_size,
+        asset.curve,
+    )
 
 
 def _merge(existing: CryptographicAsset, incoming: CryptographicAsset) -> CryptographicAsset:
@@ -119,10 +124,18 @@ def decompose_composites(assets: tuple[CryptographicAsset, ...]) -> tuple[Crypto
             continue
 
         hash_name, signature_name = composite
-        hash_key: _Key = (SpecificAlgorithm, hash_name)
-        signature_key: _Key = (SpecificAlgorithm, signature_name)
+        # The key size and curve belong to the signature half: SHA256withRSA over a
+        # 2048-bit key is a 2048-bit RSA and a SHA-256 with no key at all.
+        hash_key: _Key = (SpecificAlgorithm, hash_name, None, None)
+        signature_key: _Key = (SpecificAlgorithm, signature_name, asset.key_size, asset.curve)
         _insert(
-            replace(asset, hypothesis=SpecificAlgorithm(name=hash_name), composite_with=()),
+            replace(
+                asset,
+                hypothesis=SpecificAlgorithm(name=hash_name),
+                composite_with=(),
+                key_size=None,
+                curve=None,
+            ),
             mint_new_id=True,
         )
         _insert(

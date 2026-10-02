@@ -118,6 +118,9 @@ class CbomComponent:
     # protocol's *absent* capabilities, so the adapters emit these as a
     # `cbom:` property (see ProtocolConfig.disabled_features).
     protocol_disabled_features: tuple[str, ...] = ()
+    # What is wrong with what the configuration enables (ProtocolConfig.weaknesses),
+    # emitted as a `cbom:` property for the same reason.
+    protocol_weaknesses: tuple[str, ...] = ()
     # Phase L3: functions that reference this asset's constants, unioned over
     # its occurrences. CycloneDX's `occurrences[].symbol` holds one name and
     # means "the symbol this was found in"; a constant table is found *in*
@@ -161,6 +164,7 @@ class CbomComponent:
             "protocol_version": self.protocol_version,
             "protocol_cipher_suites": list(self.protocol_cipher_suites),
             "protocol_disabled_features": list(self.protocol_disabled_features),
+            "protocol_weaknesses": list(self.protocol_weaknesses),
             "referenced_by": list(self.referenced_by),
         }
 

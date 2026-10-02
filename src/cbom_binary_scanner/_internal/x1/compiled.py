@@ -78,6 +78,9 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
     b"*\x81\x1c\xcfU\x01\x82-": OidAttribution(
         oid="1.2.156.10197.1.301", registry_ref="sm2", source="std-curves"
     ),
+    b"*\x81\x1c\xcfU\x01\x83\x11": OidAttribution(
+        oid="1.2.156.10197.1.401", registry_ref="sm3", source="profile"
+    ),
     b"*\x81\x1c\xcfU\x01\x83u": OidAttribution(
         oid="1.2.156.10197.1.501",
         registry_ref="sm2-sm3",
@@ -2786,7 +2789,7 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "Botan::GCM_Encryption": "gcm",
     "Botan::GCM_Mode": "gcm",
     "Botan::GMAC": "gmac",
-    "Botan::GOST_28147_89": "gost89",
+    "Botan::GOST_28147_89": "gost28147",
     "Botan::GOST_28147_89_Params": "gost89",
     "Botan::GOST_3410_PrivateKey": "gostr3411-94-with-gostr3410-94",
     "Botan::GOST_3410_PublicKey": "gostr3411-94-with-gostr3410-94",
@@ -2796,6 +2799,7 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "Botan::HKDF_Extract": "hkdf",
     "Botan::HMAC": "hmac",
     "Botan::HMAC_DRBG": "drbg",
+    "Botan::IDEA": "idea",
     "Botan::KASUMI": "kasumi",
     "Botan::KMAC": "kmac",
     "Botan::KMAC128": "kmac128",
@@ -4769,7 +4773,9 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "IDEA_cbc_encrypt": "idea-cbc",
     "IDEA_cfb64_encrypt": "idea-cfb",
     "IDEA_ecb_encrypt": "idea-ecb",
+    "IDEA_encrypt": "idea",
     "IDEA_ofb64_encrypt": "idea-ofb",
+    "IDEA_set_encrypt_key": "idea",
     "KASUMI::E": "kasumi",
     "KASUMI::Ev": "kasumi",
     "KASUMI::clear": "kasumi",

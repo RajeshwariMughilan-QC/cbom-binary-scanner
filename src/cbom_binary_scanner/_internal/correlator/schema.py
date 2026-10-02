@@ -38,9 +38,19 @@ class CryptographicAsset:
     # asset was tied to (e.g. the M3 native evidence a resolved M2 native-delegation task
     # points at), distinct from `occurrences` (which are this asset's *own* hypothesis's
     # supporting records).
+    # The parameter set the evidence stated, when it stated one. RSA-1024 and RSA-4096 are
+    # different assets: without these two the correlator would collapse them into "RSA".
+    key_size: int | None = None
+    curve: str | None = None
 
     def to_dict(self) -> dict[str, object]:
+        parameters: dict[str, object] = {}
+        if self.key_size is not None:
+            parameters["key_size"] = self.key_size
+        if self.curve is not None:
+            parameters["curve"] = self.curve
         return {
+            **parameters,
             "asset_id": self.asset_id,
             "hypothesis": self.hypothesis.to_dict(),
             "confidence": self.confidence.value,

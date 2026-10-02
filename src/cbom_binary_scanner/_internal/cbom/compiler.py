@@ -146,6 +146,12 @@ def _crypto_functions(records: list[EvidenceRecord]) -> tuple[str, ...]:
     return tuple(functions)
 
 
+def _is_sizeable(name: str, key_size: int | None) -> bool:
+    """Whether `name` takes a `-<bits>` suffix: only a bare algorithm word does, never
+    a name that already carries its parameters (`SHA-256`, `PBKDF2WithHmacSHA256`)."""
+    return key_size is not None and name.isalpha()
+
+
 def _build_algorithm_component(
     asset: CryptographicAsset,
     hypothesis: AlgorithmFamily | SpecificAlgorithm,
@@ -155,12 +161,15 @@ def _build_algorithm_component(
     # Unioned across occurrences: one S-box collapsed from several hits is one
     # component, and every function that reaches it is part of the answer.
     referenced_by = sorted({name for r in source_records for name in r.location.referenced_by})
+    name = hypothesis_name(hypothesis)
     return CbomComponent(
         bom_ref=_bom_ref(asset.asset_id),
-        name=hypothesis_name(hypothesis),
+        # A plain-letter name with a stated key size reads `RSA-1024` / `AES-256`, the
+        # CycloneDX convention; the same size is also in parameterSetIdentifier.
+        name=f"{name}-{asset.key_size}" if _is_sizeable(name, asset.key_size) else name,
         asset_type="algorithm",
         primitive=classification.primitive,
-        parameter_set_identifier=None,  # no producer sets a resolvable parameter set today
+        parameter_set_identifier=None if asset.key_size is None else str(asset.key_size),
         algorithm_family=classification.algorithm_family,
         curve=_first_set(source_records, "curve"),
         mode=_cyclonedx_mode(_first_set(source_records, "mode")),
@@ -274,6 +283,7 @@ def _build_protocol_component(
         protocol_version=hypothesis.version,
         protocol_cipher_suites=hypothesis.cipher_suites,
         protocol_disabled_features=hypothesis.disabled_features,
+        protocol_weaknesses=hypothesis.weaknesses,
     )
 
 

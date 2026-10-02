@@ -51,7 +51,7 @@ reflection/native-loading-specific logic belongs in that shared engine.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 
 from cbom_binary_scanner._internal.confidence import score
 from cbom_binary_scanner._internal.evidence import (
@@ -65,6 +65,7 @@ from cbom_binary_scanner._internal.evidence import (
     SpecificAlgorithmTier,
     build_algorithm_evidence,
 )
+from cbom_binary_scanner._internal.managed import jvm_opcodes as op
 from cbom_binary_scanner._internal.managed.classfile import (
     Insn,
     InsnKind,
@@ -73,31 +74,35 @@ from cbom_binary_scanner._internal.managed.classfile import (
 )
 from cbom_binary_scanner._internal.managed.flow import (
     ResolveChain,
+    StackEntry,
+    array_lengths_of,
     descriptor_params,
-    find_argument_candidates,
+    find_argument_entry,
+    int_values_of,
+    literals,
     make_chain_resolver,
     simulate,
+    site_ids_of,
 )
-
-# (owner_internal_name, method_name) -> a short label for EvidenceRecord.operation.
-# Only the `getInstance`-style JCA factory methods whose first argument is the
-# algorithm/transformation string — the shape every finding here is anchored to.
-_CRYPTO_FACTORY_METHODS: dict[tuple[str, str], str] = {
-    ("javax/crypto/Cipher", "getInstance"): "cipher",
-    ("javax/crypto/KeyGenerator", "getInstance"): "key_generation",
-    ("javax/crypto/Mac", "getInstance"): "mac",
-    ("javax/crypto/SecretKeyFactory", "getInstance"): "secret_key_factory",
-    ("java/security/MessageDigest", "getInstance"): "message_digest",
-    ("java/security/Signature", "getInstance"): "signature",
-    ("java/security/KeyPairGenerator", "getInstance"): "keypair_generation",
-    # DH/ECDH/XDH key exchange: the harvest-now-decrypt-later target, and
-    # previously invisible in bytecode.
-    ("javax/crypto/KeyAgreement", "getInstance"): "key_agreement",
-    ("java/security/KeyFactory", "getInstance"): "key_factory",
-    ("java/security/AlgorithmParameters", "getInstance"): "algorithm_parameters",
-    ("java/security/cert/CertificateFactory", "getInstance"): "certificate_factory",
-    ("javax/net/ssl/SSLContext", "getInstance"): "tls_context",
-}
+from cbom_binary_scanner._internal.managed.jca_parameters import (
+    BUILDER_CLASSES,
+    BUILDER_SIZE_METHODS,
+    BUILDER_SPEC_METHODS,
+    CONSTRUCTED_FINDINGS,
+    CRYPTO_FACTORY_METHODS,
+    DEFAULT_ALGORITHM_FACTORIES,
+    INHERITING_CALLS,
+    KEY_CONSUMER_CALLS,
+    KEY_TYPES,
+    PARAMETER_SPECS,
+    SIZE_OR_SPEC_CALLS,
+    SPEC_TO_RECEIVER_CALLS,
+    TRACKED_CLASSES,
+    Arg,
+    SiteParameters,
+    secret_key_spec_algorithm,
+    spec_parameters,
+)
 
 # Known JCA-provider implementation package prefixes — a class living here is
 # registration/engine-internal code (ADR 0004 finding #2: the real
@@ -129,24 +134,134 @@ def _parse_jca_transformation(value: str) -> tuple[str, CryptoParameters]:
     return algorithm, CryptoParameters(mode=mode, padding=padding)
 
 
-def _find_crypto_call_sites(
-    instructions: tuple[Insn, ...], resolve_chain: ResolveChain
-) -> list[tuple[Insn, tuple[str, ...]]]:
-    hits: list[tuple[Insn, tuple[str, ...]]] = []
-    for _idx, insn, stack_before in simulate(instructions, resolve_chain):
-        if insn.kind is InsnKind.INVOKE and insn.member is not None:
-            key = (insn.member.owner_internal_name, insn.member.member_name)
-            if key in _CRYPTO_FACTORY_METHODS:
-                argument_count = len(descriptor_params(insn.member.descriptor))
-                # The algorithm/transformation string is always the first
-                # argument of every real getInstance(...) overload — real
-                # stack accounting finds it correctly regardless of what the
-                # other arguments are or how many instructions they took to
-                # build (see this module's docstring for the bug that
-                # motivated dropping the old fixed-offset restriction).
-                candidates = find_argument_candidates(stack_before, argument_count, 0)
-                hits.append((insn, candidates))
-    return hits
+_STRING = "Ljava/lang/String;"
+_SPEC_PARAMETER = "Ljava/security/spec/AlgorithmParameterSpec;"
+
+
+@dataclass
+class _Site:
+    """One crypto object created in a method, and what later calls said about it."""
+
+    index: int
+    insn: Insn
+    operation: str
+    algorithms: tuple[str, ...]
+    parameters: SiteParameters = field(default_factory=SiteParameters)
+    unresolved: bool = False
+
+
+def _argument(entry: StackEntry) -> Arg:
+    return Arg(
+        strings=literals(entry),
+        ints=int_values_of(entry),
+        array_lengths=array_lengths_of(entry),
+        sites=site_ids_of(entry),
+    )
+
+
+def _walk_method(instructions: tuple[Insn, ...], resolve_chain: ResolveChain) -> dict[int, _Site]:
+    """Every crypto object a method creates, with the parameters its later calls set.
+
+    One linear pass over the simulated stack (`flow.simulate`). The object a call
+    returns is tagged with the instruction that made it, and the tag follows the value
+    through `dup`, locals and arguments, so `kpg.initialize(2048)` finds the
+    `getInstance("RSA")` it configures even when other code sits between them. What it
+    cannot follow — the generator held in a field, or built in another method — simply
+    leaves that site without a size; it never guesses one.
+    """
+    sites: dict[int, _Site] = {}
+    constructed: dict[int, tuple[str, SiteParameters]] = {}  # parameter objects by `new` index
+    tag_calls: dict[tuple[str, str], bool] = dict.fromkeys(CRYPTO_FACTORY_METHODS, False)
+    tag_calls.update(dict.fromkeys(DEFAULT_ALGORITHM_FACTORIES, False))
+    tag_calls.update(dict.fromkeys(INHERITING_CALLS, True))
+
+    for idx, insn, stack_before in simulate(
+        instructions,
+        resolve_chain,
+        tag_calls=tag_calls,
+        tag_new=TRACKED_CLASSES,
+        inherit_owners=BUILDER_CLASSES,
+    ):
+        if insn.kind is not InsnKind.INVOKE or insn.member is None:
+            continue
+        member = insn.member
+        owner, name = member.owner_internal_name, member.member_name
+        params = descriptor_params(member.descriptor)
+        count = len(params)
+        has_receiver = insn.opcode != op.INVOKESTATIC
+        if len(stack_before) < count + (1 if has_receiver else 0):
+            continue
+        arguments = [_argument(find_argument_entry(stack_before, count, i)) for i in range(count)]
+        receivers = site_ids_of(stack_before[-count - 1]) if has_receiver and count >= 0 else ()
+        key = (owner, name)
+
+        if key in CRYPTO_FACTORY_METHODS and params and params[0] == _STRING:
+            sites[idx] = _Site(
+                idx,
+                insn,
+                CRYPTO_FACTORY_METHODS[key],
+                arguments[0].strings,
+                unresolved=not arguments[0].strings,
+            )
+        elif key in DEFAULT_ALGORITHM_FACTORIES:
+            operation, algorithm = DEFAULT_ALGORITHM_FACTORIES[key]
+            sites[idx] = _Site(idx, insn, operation, (algorithm,))
+        elif name == "<init>" and owner in TRACKED_CLASSES:
+            for site_id in receivers:
+                if owner in PARAMETER_SPECS or owner in BUILDER_CLASSES:
+                    constructed[site_id] = (owner, spec_parameters(owner, arguments))
+                    continue
+                algorithms: tuple[str, ...] = ("SecureRandom",)
+                found_params = SiteParameters()
+                if owner == "javax/crypto/spec/SecretKeySpec":
+                    algorithms = secret_key_spec_algorithm(arguments)
+                    found_params = spec_parameters(owner, arguments)
+                sites[site_id] = _Site(
+                    site_id,
+                    insn,
+                    CONSTRUCTED_FINDINGS[owner],
+                    algorithms,
+                    found_params,
+                    unresolved=not algorithms,
+                )
+        elif owner in BUILDER_CLASSES and params:
+            for site_id in receivers:
+                if site_id not in constructed:
+                    continue
+                builder = constructed[site_id][1]
+                if name in BUILDER_SIZE_METHODS and params[0] == "I":
+                    builder.add_size(*arguments[0].ints)
+                elif name in BUILDER_SPEC_METHODS:
+                    for spec_id in arguments[0].sites:
+                        if spec_id in constructed:
+                            builder.absorb(constructed[spec_id][1])
+        elif key in SIZE_OR_SPEC_CALLS and params:
+            targets = [sites[r] for r in receivers if r in sites]
+            if params[0] == "I":
+                for site in targets:
+                    site.parameters.add_size(*arguments[0].ints)
+            elif params[0] == _SPEC_PARAMETER:
+                for spec_id in arguments[0].sites:
+                    if spec_id in constructed:
+                        for site in targets:
+                            site.parameters.absorb(constructed[spec_id][1])
+        elif key in SPEC_TO_RECEIVER_CALLS and params:
+            for spec_id in arguments[0].sites:
+                if spec_id in constructed:
+                    for site_id in receivers:
+                        if site_id in sites:
+                            sites[site_id].parameters.absorb(constructed[spec_id][1])
+        elif key in KEY_CONSUMER_CALLS:
+            for position, param in enumerate(params):
+                if param not in KEY_TYPES:
+                    continue
+                for origin in arguments[position].sites:
+                    if origin not in sites:
+                        continue
+                    for site_id in receivers:
+                        if site_id in sites and site_id != origin:
+                            sites[site_id].parameters.absorb(sites[origin].parameters)
+    return sites
 
 
 @dataclass(frozen=True)
@@ -186,43 +301,53 @@ def analyze_managed_classes(
             else SpecificAlgorithmTier.CALL_SITE
         )
         for method in parsed_class.methods:
-            hits = _find_crypto_call_sites(method.instructions, resolve_chain)
-            for insn, candidates in hits:
-                assert insn.member is not None  # guaranteed by _find_crypto_call_sites
-                operation = _CRYPTO_FACTORY_METHODS[
-                    (insn.member.owner_internal_name, insn.member.member_name)
-                ]
-                if not candidates:
+            for site in sorted(
+                _walk_method(method.instructions, resolve_chain).values(), key=lambda s: s.index
+            ):
+                if site.unresolved or not site.algorithms:
+                    member = site.insn.member
+                    assert member is not None
                     coverage.append(
                         CoverageRecord(
                             CoverageFlag.UNRESOLVED_CRYPTO_CALLS,
                             detail=(
                                 f"{parsed_class.this_class}.{method.name} -> "
-                                f"{insn.member.owner_internal_name}."
-                                f"{insn.member.member_name}"
+                                f"{member.owner_internal_name}.{member.member_name}"
                             ),
                         )
                     )
                     continue
-                for value in candidates:
+                for value in site.algorithms:
                     algorithm, parameters = _parse_jca_transformation(value)
-                    evidence.append(
-                        build_algorithm_evidence(
-                            evidence_id=_next_id(id_counter),
-                            artifact_path=artifact_path,
-                            containment_chain=containment_chain,
-                            location=Location(file=parsed_class.this_class, function=method.name),
-                            algorithm=SpecificAlgorithm(name=algorithm),
-                            evidence_type=EvidenceType.STATIC,
-                            producer_module="M2",
-                            producer_tier=tier,
-                            confidence=score(tier, 0),
-                            operation=operation,
-                            parameters=parameters,
-                            detection_method=f"jvm-bytecode:{operation}",
-                            provider_internal=provider_internal,
+                    # One finding per distinct key size: RSA-1024 and RSA-4096 are
+                    # different findings, and must not be collapsed to "RSA".
+                    key_sizes: list[int | None] = list(site.parameters.key_sizes) or [None]
+                    for key_size in key_sizes:
+                        evidence.append(
+                            build_algorithm_evidence(
+                                evidence_id=_next_id(id_counter),
+                                artifact_path=artifact_path,
+                                containment_chain=containment_chain,
+                                location=Location(
+                                    file=parsed_class.this_class, function=method.name
+                                ),
+                                algorithm=SpecificAlgorithm(name=algorithm),
+                                evidence_type=EvidenceType.STATIC,
+                                producer_module="M2",
+                                producer_tier=tier,
+                                confidence=score(tier, 0),
+                                operation=site.operation,
+                                parameters=replace(
+                                    parameters,
+                                    key_size=key_size,
+                                    curve=site.parameters.curves[0]
+                                    if site.parameters.curves
+                                    else None,
+                                ),
+                                detection_method=f"jvm-bytecode:{site.operation}",
+                                provider_internal=provider_internal,
+                            )
                         )
-                    )
 
     if not evidence:
         coverage.append(CoverageRecord(CoverageFlag.MANAGED_NO_CRYPTO_RESOLVED))

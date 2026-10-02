@@ -153,3 +153,33 @@ those two tools actually found.
   protocol/related-crypto-material deferral this phase closes.
 - [ADR 0005 — Correlator scope](decisions/0005-correlator-scope.md) — rule 3's original,
   broader deferral; ADR 0008 explains why this phase's form is narrower.
+
+## Server configurations: nginx, Apache httpd, HAProxy, OpenSSH (W4)
+
+Dossier: `docs/research/0009-server-config-surfaces.md`. Sniffed by anchored directive markers
+(`^\s*ssl_protocols`, `SSLProtocol`, `ssl-default-bind-*`, `Ciphers`/`KexAlgorithms` plus
+other OpenSSH keywords or an `ssh` file name) **before** the OpenSSL-config sniff, because
+`ssl_conf_command Ciphersuites` and `SSLOpenSSLConfCmd CipherString` contain its markers.
+
+| File | Module | What is read |
+|---|---|---|
+| `nginx.conf` | `nginx_config.py` | `ssl_protocols`, `ssl_ciphers`, `ssl_ecdh_curve`, `ssl_dhparam`, `ssl_conf_command`; tokenizer + recursive descent; per-`server` effective settings with `http` inheritance; `include` |
+| `httpd.conf`, `ssl.conf` | `apache_config.py` | `SSLProtocol` (`all`/`+x`/`-x`/bare), `SSLCipherSuite`, `SSLOpenSSLConfCmd Curves/Groups/DHParameters`, `<VirtualHost>` inheritance, `Include`/`IncludeOptional` |
+| `haproxy.cfg` | `haproxy_config.py` | `ssl-default-bind-*`, per-`bind` overrides, `ssl-min-ver`/`ssl-max-ver`, `force-*`/`no-*`, `ssl-dh-param-file`, `tune.ssl.default-dh-param` |
+| `sshd_config`, `ssh_config` | `ssh_config.py` | `KexAlgorithms`, `Ciphers`, `MACs`, `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms`, ..., `+`/`-`/`^` prefixes, wildcards, `Protocol`, `Include` |
+
+Output: one `ProtocolConfig` per enabled TLS version and one for the cipher policy (suites,
+`disabled_features` for `!x`/`-x`, `weaknesses`), `SpecificAlgorithm` per curve and, for SSH, per
+algorithm a name denotes; every configured suite is decomposed into its algorithms exactly as for
+`openssl.cnf`. `ProtocolConfig.weaknesses` becomes the `cbom:protocol_weaknesses` property.
+
+Weakness sources: protocol versions by RFC 6176 / 7568 / 8996; suites by the vendored table's
+`insecure` rating and ssh-audit's failure text (RC4, DES, 3DES, MD5, plaintext); DH parameters read
+from a `dhparam` file in the scan against Mozilla's `dh_param_size` (2048); SSH names by ssh-audit
+failures, the IANA key-exchange `OK to Implement` column (RFC 9142) and `HISTORIC` annotations.
+
+Includes (`artifact_config/include_resolver.py`): absolute paths resolve under the scan root, relative
+ones under the file's directory, symlinks are followed and the result must stay inside the root;
+depth, file count, per-file and total size are bounded and cycles are cut. An include that could
+not be honoured is `CONFIG_INCLUDE_UNRESOLVED`; a limit hit is `CONFIG_LIMIT_REACHED` (both coverage
+gaps). Malformed or huge input yields what was read, never an exception.

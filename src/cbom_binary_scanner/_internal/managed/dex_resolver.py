@@ -65,7 +65,7 @@ from __future__ import annotations
 import importlib.util
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from cbom_binary_scanner._internal.cbom.crypto_registry import lookup
@@ -84,29 +84,21 @@ from cbom_binary_scanner._internal.evidence import (
     build_algorithm_evidence,
     build_family_evidence,
 )
+from cbom_binary_scanner._internal.managed.dex_parameters import DexSite, walk_parameters
+from cbom_binary_scanner._internal.managed.jca_parameters import (
+    CRYPTO_FACTORY_METHODS,
+    SiteParameters,
+)
 
 if TYPE_CHECKING:
     from androguard.core.analysis.analysis import Analysis, MethodAnalysis
 
-# (owner Dalvik type descriptor, method name) -> EvidenceRecord.operation.
-# Same real-world JCA `getInstance`-style factories `resolver.py` tracks for
-# the JVM side, in Dalvik's `Lpkg/Class;` descriptor form, plus Android's own
-# Keystore provider surface (`KeyStore.getInstance("AndroidKeyStore")`),
-# which is a real, Android-specific addition with no JVM-side equivalent.
+# (owner Dalvik type descriptor, method name) -> EvidenceRecord.operation: the shared
+# JCA factory table (`jca_parameters.py`, also what the JVM resolver uses) in Dalvik's
+# `Lpkg/Class;` descriptor form. `KeyStore.getInstance("AndroidKeyStore")` is the
+# Android-specific case it covers.
 _CRYPTO_FACTORY_METHODS: dict[tuple[str, str], str] = {
-    ("Ljavax/crypto/Cipher;", "getInstance"): "cipher",
-    ("Ljavax/crypto/KeyGenerator;", "getInstance"): "key_generation",
-    ("Ljavax/crypto/Mac;", "getInstance"): "mac",
-    ("Ljavax/crypto/SecretKeyFactory;", "getInstance"): "secret_key_factory",
-    ("Ljava/security/MessageDigest;", "getInstance"): "message_digest",
-    ("Ljava/security/Signature;", "getInstance"): "signature",
-    ("Ljava/security/KeyPairGenerator;", "getInstance"): "keypair_generation",
-    ("Ljavax/crypto/KeyAgreement;", "getInstance"): "key_agreement",
-    ("Ljava/security/KeyFactory;", "getInstance"): "key_factory",
-    ("Ljava/security/AlgorithmParameters;", "getInstance"): "algorithm_parameters",
-    ("Ljava/security/cert/CertificateFactory;", "getInstance"): "certificate_factory",
-    ("Ljavax/net/ssl/SSLContext;", "getInstance"): "tls_context",
-    ("Ljava/security/KeyStore;", "getInstance"): "keystore",
+    (f"L{owner};", name): operation for (owner, name), operation in CRYPTO_FACTORY_METHODS.items()
 }
 
 _CLASS_FOR_NAME = ("Ljava/lang/Class;", "forName")
@@ -210,6 +202,7 @@ class _CryptoCallSite:
     method_name: str
     operation: str
     candidates: tuple[str, ...]
+    offset: int = -1  # the invoke's offset, which keys it to dex_parameters' site
 
 
 @dataclass(frozen=True)
@@ -255,7 +248,10 @@ def _walk_method(
     pending_result: tuple[str, ...] = ()
     synthesized: set[str] = set()  # values produced by concatenation, not read from the dex
 
+    pc = 0  # byte offset of `ins`: the running sum of instruction lengths
     for ins in code.get_bc().get_instructions():
+        pc_here = pc
+        pc += int(ins.get_length())
         name = ins.get_name()
         operands = ins.get_operands(0)
 
@@ -298,6 +294,7 @@ def _walk_method(
                         method_name=method_name,
                         operation=_CRYPTO_FACTORY_METHODS[key],
                         candidates=candidates,
+                        offset=pc_here,
                     )
                 )
                 pending_result = ()
@@ -403,6 +400,10 @@ def _make_chain_resolver(analysis: Analysis) -> ResolveChain:
     return lambda owner, name, desc: resolve(owner, name, desc, _MAX_RESOLUTION_DEPTH)
 
 
+def method_name_of(method_analysis: MethodAnalysis) -> str:
+    return str(method_analysis.get_method().get_name())
+
+
 def _is_native_method(method_analysis: MethodAnalysis) -> bool:
     return bool(method_analysis.get_method().access_flags & _ACC_NATIVE)
 
@@ -481,6 +482,8 @@ def analyze_dex_group(
             walked = _walk_method(class_name, method_analysis, resolve_chain)
             load_library_calls.extend(walked.load_library_calls)
 
+            parameter_sites = walk_parameters(method_analysis)
+            findings: list[tuple[int, str, tuple[str, ...], DexSite | None]] = []
             for hit in walked.crypto_hits:
                 if not hit.candidates:
                     coverage.append(
@@ -490,24 +493,44 @@ def analyze_dex_group(
                         )
                     )
                     continue
-                for value in hit.candidates:
+                findings.append(
+                    (hit.offset, hit.operation, hit.candidates, parameter_sites.get(hit.offset))
+                )
+            # Objects that are findings in their own right (`new SecureRandom()`,
+            # `new SecretKeySpec(...)`): found by the parameter pass, not by getInstance.
+            for extra in parameter_sites.values():
+                if extra.algorithms is not None:
+                    findings.append((extra.offset, extra.operation, extra.algorithms, extra))
+            for _offset, operation, candidates, site in sorted(findings, key=lambda f: f[0]):
+                for value in candidates:
                     algorithm, parameters = _parse_jca_transformation(value)
-                    evidence.append(
-                        build_algorithm_evidence(
-                            evidence_id=_next_id(id_counter),
-                            artifact_path=artifact_path,
-                            containment_chain=containment_chain,
-                            location=Location(file=hit.class_name, function=hit.method_name),
-                            algorithm=SpecificAlgorithm(name=algorithm),
-                            evidence_type=EvidenceType.STATIC,
-                            producer_module="M2",
-                            producer_tier=SpecificAlgorithmTier.CALL_SITE,
-                            confidence=score(SpecificAlgorithmTier.CALL_SITE, 0),
-                            operation=hit.operation,
-                            parameters=parameters,
-                            detection_method=f"dex-bytecode:{hit.operation}",
+                    found = site.parameters if site is not None else SiteParameters()
+                    # One finding per distinct key size, as on the JVM side: RSA-1024 and
+                    # RSA-4096 must stay different findings.
+                    key_sizes: list[int | None] = list(found.key_sizes) or [None]
+                    for key_size in key_sizes:
+                        evidence.append(
+                            build_algorithm_evidence(
+                                evidence_id=_next_id(id_counter),
+                                artifact_path=artifact_path,
+                                containment_chain=containment_chain,
+                                location=Location(
+                                    file=class_name, function=method_name_of(method_analysis)
+                                ),
+                                algorithm=SpecificAlgorithm(name=algorithm),
+                                evidence_type=EvidenceType.STATIC,
+                                producer_module="M2",
+                                producer_tier=SpecificAlgorithmTier.CALL_SITE,
+                                confidence=score(SpecificAlgorithmTier.CALL_SITE, 0),
+                                operation=operation,
+                                parameters=replace(
+                                    parameters,
+                                    key_size=key_size,
+                                    curve=found.curves[0] if found.curves else None,
+                                ),
+                                detection_method=f"dex-bytecode:{operation}",
+                            )
                         )
-                    )
 
             for load in walked.reflective_loads:
                 if load.resolved:

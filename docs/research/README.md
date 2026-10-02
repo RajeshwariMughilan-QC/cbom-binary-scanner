@@ -56,3 +56,22 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   Adopts scan-time rules over structured symbol tables only, with a vocabulary compiled from
   CycloneDX, OpenSSL, BouncyCastle, Conscrypt and liboqs; adds Nettle, libgcrypt, Crypto++,
   LibreSSL and AWS-LC, several versions each, and Debian `symbols` files as version data.
+- [0006 — Identifying algorithms from constants carried in instructions](0006-instruction-constant-identification.md)
+  — the N3c tier: compilers emit hash IVs and round constants as instruction operands, one
+  word per instruction, so contiguous-table matching misses them. Capstone-based operand
+  matching scoped per function, width-exact, distinguishing words only.
+- [0007 — Constant tables for the remaining primitives](0007-primitive-constant-tables.md) —
+  RC2, SEED, ARIA, Camellia, Whirlpool, SM3, GOST, Streebog/Kuznyechik and BLAKE2 tables parsed
+  from vendored RFC text rather than typed, required to occur in a real build, and gated by
+  known-answer tests; stripped OpenSSL recall 21/27 -> 27/27. Records what was not done
+  (Salsa20, IDEA, RIPEMD-160 immediates).
+- [0008 — Key size, curve and mode in managed code](0008-managed-crypto-parameters.md) — the
+  key size is in a different call from the algorithm name (`initialize(1024)` against
+  `getInstance("RSA")`). Object-tracking simulators for JVM, DEX and CIL, forward-branch
+  stack merging, `invokedynamic` string recipes, and the correlator/CBOM change that makes
+  RSA-1024 and RSA-4096 different components.
+- [0009 — Server configuration surfaces: nginx, httpd, HAProxy, OpenSSH](0009-server-config-surfaces.md)
+  — real parsers with each format's own semantics (exclusions are not enablements, `no-sslv3`
+  enables nothing, `tune.ssl.default-dh-param` is a maximum), includes confined to the scan
+  root, OpenSSL names filled from OpenSSL's own headers, and every weakness flag carrying its
+  source (RFC 8996/7568/6176/9142, ssh-audit, IANA, Mozilla guidelines 6.0).

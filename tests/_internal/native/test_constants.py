@@ -131,3 +131,61 @@ def test_real_corpus_openssl_contains_phase3_fixed_byte_markers() -> None:
     assert ("sha-384", "initial_hash") in found
     assert ("sha-512", "initial_hash") in found
     assert ("chacha20-poly1305", "constant") in found
+
+
+def _marker(registry_ref: str, name: str) -> bytes:
+    profile = next(p for p in ALL_PROFILES if p.registry_ref == registry_ref)
+    return next(m.value for m in profile.fixed_byte_markers if m.name == name)
+
+
+_PAD = b"\x00" * 64
+
+
+def test_blake2_only_binary_is_not_reported_as_sha2() -> None:
+    """RFC 7693 2.6: BLAKE2b's IV is SHA-512's and BLAKE2s's is SHA-256's.
+
+    A file with the BLAKE2 message schedule and the shared IV but no SHA-2 round
+    constants is BLAKE2, and the IV match must not name a SHA-2 hash."""
+    data = (
+        _marker("blake2-compression", "sigma")
+        + _PAD
+        + _marker("sha-512", "initial_hash")
+        + _PAD
+        + _marker("sha-256", "initial_hash")
+    )
+    found = {(h.registry_ref, h.marker_name) for h in scan_constants(data)}
+    assert ("blake2-compression", "sigma") in found
+    assert ("sha-512", "initial_hash") not in found
+    assert ("sha-256", "initial_hash") not in found
+
+
+def test_sha2_is_still_reported_beside_blake2_when_its_round_constants_are_present() -> None:
+    """libsodium ships both: K{512} proves a real SHA-512, so its IV stays."""
+    data = (
+        _marker("blake2-compression", "sigma")
+        + _PAD
+        + _marker("sha-512", "initial_hash")
+        + _PAD
+        + _marker("sha512-compression", "round_constants")
+    )
+    found = {(h.registry_ref, h.marker_name) for h in scan_constants(data)}
+    assert ("sha-512", "initial_hash") in found
+    assert ("sha512-compression", "round_constants") in found
+
+
+def test_shared_iv_without_blake2_is_unchanged() -> None:
+    """The withdrawal is conditional on BLAKE2 evidence; a bare IV is still SHA-2's."""
+    found = {
+        (h.registry_ref, h.marker_name) for h in scan_constants(_marker("sha-512", "initial_hash"))
+    }
+    assert ("sha-512", "initial_hash") in found
+
+
+@pytest.mark.skipif(not _CORPUS_OPENSSL.is_file(), reason="corpus not built")
+def test_stripped_openssl_exposes_the_primitive_tables() -> None:
+    """The W5 gate: tables lifted from the specification find the stripped build's ciphers."""
+    stripped = _CORPUS_OPENSSL.with_name("libcrypto.stripped.a")
+    if not stripped.is_file():
+        pytest.skip("stripped corpus archive not built")
+    found = {h.registry_ref for h in scan_constants(stripped.read_bytes())}
+    assert {"aria", "camellia", "rc2", "seed", "sm3", "whirlpool"} <= found

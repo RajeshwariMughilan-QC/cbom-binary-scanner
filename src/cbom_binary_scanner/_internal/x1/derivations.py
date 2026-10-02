@@ -294,3 +294,118 @@ def compute_ml_dsa_ntt_zetas() -> bytes:
         )
         for i in range(256)
     )
+
+
+# --- Instruction-operand constants (N3c, docs/research/0006) ------------------
+#
+# Words a compiler emits as immediates or displacements rather than as a table.
+# Returned as integers, not bytes: N3c compares operand *values*, so byte order
+# is a property of the instruction encoding, not of the constant.
+
+
+def _integer_root_fraction(n: int, root: int, scale_bits: int) -> int:
+    """floor(2**scale_bits * n**(1/root)), exactly, by integer root."""
+    target = n << (scale_bits * root)
+    lo, hi = 0, 1 << (scale_bits + n.bit_length())
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if mid**root <= target:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo
+
+
+def compute_sha1_round_constants() -> tuple[int, ...]:
+    """K for rounds 0-19, 20-39, 40-59, 60-79: floor(2^30 * sqrt(n)) for
+    n = 2, 3, 5, 10 (FIPS 180-4 §4.2.1 lists the values; this is their
+    origin). Verified by a full SHA-1 against `hashlib.sha1` in the tests."""
+    return tuple(_integer_root_fraction(n, 2, 30) for n in (2, 3, 5, 10))
+
+
+def compute_ripemd160_round_constants() -> tuple[tuple[int, ...], tuple[int, ...]]:
+    """(left line, right line). Dobbertin, Bosselaers, Preneel, RIPEMD-160
+    §3: left K = 0 and floor(2^30 * sqrt(n)), right K' = floor(2^30 * cbrt(n))
+    and 0, for n = 2, 3, 5, 7. The right line is what no other hash uses.
+    Verified by a full RIPEMD-160 against `hashlib`'s in the tests."""
+    left = (0, *(_integer_root_fraction(n, 2, 30) for n in (2, 3, 5, 7)))
+    right = (*(_integer_root_fraction(n, 3, 30) for n in (2, 3, 5, 7)), 0)
+    return left, right
+
+
+def compute_md_family_initial_words() -> tuple[int, ...]:
+    """MD4/MD5/SHA-1/RIPEMD's A-D and SHA-1/RIPEMD-160's E: the nibble
+    sequence 0..f laid out as bytes 01 23 45 67 89 ab cd ef fe dc ba 98 76 54
+    32 10 f0 e1 d2 c3 and read as little-endian words (RFC 1321 §3.3, FIPS
+    180-4 §5.3.1). Shared across five algorithms — evidence for none alone."""
+    raw = bytes.fromhex("0123456789abcdeffedcba9876543210f0e1d2c3")
+    return tuple(int.from_bytes(raw[i : i + 4], "little") for i in range(0, 20, 4))
+
+
+def compute_sha224_initial_words() -> tuple[int, ...]:
+    """FIPS 180-4 §5.3.2: the second 32 bits of the fractional parts of the
+    square roots of the 9th-16th primes — the low halves of SHA-384's IV."""
+    sha384 = compute_sha384_initial_hash()
+    return tuple(int.from_bytes(sha384[i : i + 8], "little") & 0xFFFFFFFF for i in range(0, 64, 8))
+
+
+def _sha512_compress(state: list[int], block: bytes) -> list[int]:
+    mask = (1 << 64) - 1
+    k = compute_sha512_round_constants()
+    rounds = [int.from_bytes(k[i : i + 8], "little") for i in range(0, 640, 8)]
+
+    def rotr(x: int, n: int) -> int:
+        return ((x >> n) | (x << (64 - n))) & mask
+
+    w = [int.from_bytes(block[i : i + 8], "big") for i in range(0, 128, 8)]
+    for t in range(16, 80):
+        s0 = rotr(w[t - 15], 1) ^ rotr(w[t - 15], 8) ^ (w[t - 15] >> 7)
+        s1 = rotr(w[t - 2], 19) ^ rotr(w[t - 2], 61) ^ (w[t - 2] >> 6)
+        w.append((w[t - 16] + s0 + w[t - 7] + s1) & mask)
+    a, b, c, d, e, f, g, h = state
+    for t in range(80):
+        choose = (e & f) ^ (~e & g)
+        t1 = h + (rotr(e, 14) ^ rotr(e, 18) ^ rotr(e, 41)) + choose + rounds[t] + w[t]
+        t2 = (rotr(a, 28) ^ rotr(a, 34) ^ rotr(a, 39)) + ((a & b) ^ (a & c) ^ (b & c))
+        h, g, f, e, d, c, b, a = g, f, e, (d + t1) & mask, c, b, a, (t1 + t2) & mask
+    return [(x + y) & mask for x, y in zip(state, (a, b, c, d, e, f, g, h), strict=True)]
+
+
+def compute_sha512t_initial_words(t: int) -> tuple[int, ...]:
+    """FIPS 180-4 §5.3.6: SHA-512 over the ASCII string "SHA-512/t", started
+    from SHA-512's IV with every word XORed with 0xa5a5a5a5a5a5a5a5. The
+    resulting digest words are SHA-512/t's IV. Verified end-to-end against
+    `hashlib`'s sha512_224 / sha512_256 in the tests."""
+    iv = compute_sha512_initial_hash()
+    state = [int.from_bytes(iv[i : i + 8], "little") ^ 0xA5A5A5A5A5A5A5A5 for i in range(0, 64, 8)]
+    message = f"SHA-512/{t}".encode("ascii")
+    padded = (
+        message + b"\x80" + b"\x00" * (111 - len(message)) + (len(message) * 8).to_bytes(16, "big")
+    )
+    return tuple(_sha512_compress(state, padded))
+
+
+def compute_siphash_initial_words() -> tuple[int, ...]:
+    """Aumasson & Bernstein, SipHash §2.1: v0..v3 are initialised from the
+    ASCII string "somepseudorandomlygeneratedbytes", eight bytes per word,
+    big-endian. Verified by a full SipHash-2-4 against the paper's Appendix A
+    vector in the tests."""
+    raw = b"somepseudorandomlygeneratedbytes"
+    return tuple(int.from_bytes(raw[i : i + 8], "big") for i in range(0, 32, 8))
+
+
+def compute_poly1305_clamp_words() -> tuple[tuple[int, ...], tuple[int, ...]]:
+    """RFC 8439 §2.5.1's clamp of r, in the two shapes implementations hold it:
+    (64-bit halves, 26-bit limbs). The clamp clears the top four bits of
+    bytes 3, 7, 11, 15 and the bottom two bits of bytes 4, 8, 12. The 26-bit
+    limb masks are what 32-bit implementations (poly1305-donna-32) AND each
+    limb with. Verified by a full Poly1305 against `cryptography`'s in the tests."""
+    clamp = bytearray(b"\xff" * 16)
+    for i in (3, 7, 11, 15):
+        clamp[i] &= 0x0F
+    for i in (4, 8, 12):
+        clamp[i] &= 0xFC
+    value = int.from_bytes(clamp, "little")
+    halves = (value & ((1 << 64) - 1), value >> 64)
+    limbs = tuple((value >> (26 * i)) & ((1 << 26) - 1) for i in range(5))
+    return halves, limbs

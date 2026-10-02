@@ -142,6 +142,16 @@ def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
                 "value": ",".join(component.protocol_disabled_features),
             }
         )
+    if component.protocol_weaknesses:
+        # The counterpart of the above: what the configuration enables that it should
+        # not, each entry naming its source. No schema field exists for a finding about
+        # a protocol, so it is a `cbom:` property.
+        properties.append(
+            {
+                "name": "cbom:protocol_weaknesses",
+                "value": ";".join(component.protocol_weaknesses),
+            }
+        )
     if component.certificate_signature_algorithm is not None:
         properties.append(
             {

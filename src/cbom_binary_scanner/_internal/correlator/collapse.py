@@ -2,10 +2,14 @@
 the same grouping operation at one granularity, so they're implemented
 together rather than as two passes over the evidence list.
 
-Grouping key is `(hypothesis type, hypothesis name)` **within one
-`ScanResult`** — the architecture doc's own worked example ("A naive tool
-would emit six findings [about one artifact]... the correct answer is a
-small number of cryptographic assets") is scoped to a single artifact, and a
+Grouping key is `(hypothesis type, hypothesis name, key size, curve)` **within one
+`ScanResult`** — the last two are `None` for evidence that states no parameter set, so
+every pre-existing grouping is unchanged, and an `RSA` finding with `key_size=1024`
+never collapses into an `RSA` finding with `key_size=4096` (the key size is the
+security level; collapsing them reports the weaker as the stronger or the reverse).
+The architecture doc's own worked example ("A naive tool would emit six findings
+[about one artifact]... the correct answer is a small number of cryptographic
+assets") is scoped to a single artifact, and a
 `ScanResult` already covers exactly one top-level `scan()` call, so no
 further scoping key is needed. Keying on the hypothesis *type*, not just its
 name, is what keeps rule 7 (refuse to over-specify) intact: a
@@ -63,10 +67,15 @@ def collapse_occurrences(evidence: tuple[EvidenceRecord, ...]) -> tuple[Cryptogr
     per distinct (hypothesis type, hypothesis name) pair, in first-seen
     order — "one algorithm used in fifty places is one asset with fifty
     occurrences, not fifty assets" (architecture doc §11, rule 5)."""
-    groups: dict[tuple[type, str], list[EvidenceRecord]] = {}
-    order: list[tuple[type, str]] = []
+    groups: dict[tuple[type, str, int | None, str | None], list[EvidenceRecord]] = {}
+    order: list[tuple[type, str, int | None, str | None]] = []
     for record in evidence:
-        key = (type(record.hypothesis), hypothesis_name(record.hypothesis))
+        key = (
+            type(record.hypothesis),
+            hypothesis_name(record.hypothesis),
+            record.parameters.key_size,
+            record.parameters.curve,
+        )
         if key not in groups:
             groups[key] = []
             order.append(key)
@@ -86,6 +95,8 @@ def collapse_occurrences(evidence: tuple[EvidenceRecord, ...]) -> tuple[Cryptogr
                 confidence=confidence_from_tiers(r.producer_tier for r in records),
                 producer_tiers=distinct_tiers,
                 occurrences=tuple(r.evidence_id for r in records),
+                key_size=key[2],
+                curve=key[3],
             )
         )
     return tuple(assets)
