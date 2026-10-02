@@ -28,6 +28,7 @@ from cbom_binary_scanner._internal.x1.profiles import (
     ML_KEM_768_QINV,
     ML_KEM_768_R,
     ML_KEM_1024,
+    SALSA_CHACHA_CORE,
     SECP256K1_PRIME,
     SECP256R1_B,
     SECP256R1_PRIME,
@@ -243,9 +244,13 @@ def test_dh_group16_prime_matches_openssls_own_closed_form_construction() -> Non
     assert recomputed == DH_MODP_GROUP16_PRIME
 
 
-def test_chacha20_poly1305_constant_decodes_to_the_rfc_8439_ascii_string() -> None:
-    marker = CHACHA20_POLY1305.fixed_byte_markers[0]
-    assert marker.value == b"expand 32-byte k"
+def test_salsa_chacha_sigma_is_primitive_level_not_chacha20_poly1305() -> None:
+    """Salsa20 shares the block constant and neither cipher's constants say
+    anything about Poly1305, so the AEAD profile carries none (W5)."""
+    assert CHACHA20_POLY1305.fixed_byte_markers == ()
+    markers = {m.name: m.value for m in SALSA_CHACHA_CORE.fixed_byte_markers}
+    assert markers["spec_sigma"] == b"expand 32-byte k"
+    assert markers["spec_tau"] == b"expand 16-byte k"
 
 
 def test_sha1_profile_marker_matches_the_derivations_module_constant() -> None:

@@ -121,8 +121,9 @@ def test_real_corpus_libsodium_contains_sha256_initial_hash() -> None:
 )
 def test_real_corpus_openssl_contains_phase3_fixed_byte_markers() -> None:
     """Gap-closure roadmap Phase 3: real corpus hits for SHA-384/SHA-512's
-    algebraically-derived initial hashes and ChaCha20-Poly1305's RFC 8439
-    constant — directly checked before writing this test. SHA-1's marker
+    algebraically-derived initial hashes and the Salsa20/ChaCha block constant
+    (RFC 8439 §2.3, primitive-level since W5) — directly checked before writing
+    this test. SHA-1's marker
     intentionally excluded here — confirmed NOT to hit in this fixture; see
     profiles.py's SHA_1 sources tuple for that honestly-documented negative
     result (its OID still round-trips, in test_oid_scanner.py)."""
@@ -130,4 +131,4 @@ def test_real_corpus_openssl_contains_phase3_fixed_byte_markers() -> None:
     found = {(h.registry_ref, h.marker_name) for h in hits}
     assert ("sha-384", "initial_hash") in found
     assert ("sha-512", "initial_hash") in found
-    assert ("chacha20-poly1305", "constant") in found
+    assert ("salsa-chacha-core", "spec_sigma") in found

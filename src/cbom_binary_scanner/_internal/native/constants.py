@@ -67,6 +67,28 @@ _RULE_NAME_TO_OWNER: dict[str, tuple[str, str]] = {
 }
 
 
+# BLAKE2b's IV is SHA-512's and BLAKE2s's is SHA-256's (RFC 7693 §2.6), so their
+# initial-hash markers match a BLAKE2 build. SHA-2 itself also carries a round
+# constant table, which BLAKE2 does not: when a binary shows BLAKE2's message
+# schedule, an IV hit counts for SHA-2 only if that table is present too.
+_BLAKE2_SHARED_IVS = {"sha-256": "sha256-compression", "sha-512": "sha512-compression"}
+
+
+def _drop_blake2_iv_hits(hits: list[ConstantHit]) -> list[ConstantHit]:
+    refs = {hit.registry_ref for hit in hits}
+    if "blake2" not in refs:
+        return hits
+    return [
+        hit
+        for hit in hits
+        if not (
+            hit.marker_name == "initial_hash"
+            and hit.registry_ref in _BLAKE2_SHARED_IVS
+            and _BLAKE2_SHARED_IVS[hit.registry_ref] not in refs
+        )
+    ]
+
+
 def scan_constants(data: bytes) -> tuple[ConstantHit, ...]:
     if _COMPILED is None:
         return ()  # no profile currently carries a FixedByteMarker
@@ -76,4 +98,4 @@ def scan_constants(data: bytes) -> tuple[ConstantHit, ...]:
         for string_match in match.strings:
             for instance in string_match.instances:
                 hits.append(ConstantHit(registry_ref, marker_name, instance.offset))
-    return tuple(hits)
+    return tuple(_drop_blake2_iv_hits(hits))

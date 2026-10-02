@@ -480,6 +480,73 @@ SOURCES: tuple[Source, ...] = (
             ),
         ),
     ),
+    Source(
+        name="ietf-cipher-specs",
+        license_note=(
+            "RFC 2268/3713/4269/4357: Internet Society Full Copyright Statement (derivative "
+            "works permitted without restriction if the notice is kept, document unmodified); "
+            "RFC 5794/5831/6986/7693/7801/7836/8891 and draft-sca-cfrg-sm3-02: IETF Trust, BCP 78 "
+            "(code components under the Revised BSD licence per Trust Legal Provisions 4.e). "
+            "Each file is vendored unmodified with its own notice."
+        ),
+        why=(
+            "W5 Tier 3 constants for stripped-binary detection: the normative published "
+            "tables (RC2 PITABLE, Camellia/SEED/ARIA S-boxes, GOST 28147-89 S-box parameter "
+            "sets, Streebog and Kuznyechik pi/tau/A/C, BLAKE2 sigma, SM3 constants) are parsed "
+            "from the specification text by scripts/generate_constant_tables.py instead of "
+            "being typed, and each is proven by a full-algorithm known-answer test."
+        ),
+        files=(
+            (
+                "rfc2268.txt",
+                "https://www.rfc-editor.org/rfc/rfc2268.txt",
+            ),
+            (
+                "rfc3713.txt",
+                "https://www.rfc-editor.org/rfc/rfc3713.txt",
+            ),
+            (
+                "rfc4269.txt",
+                "https://www.rfc-editor.org/rfc/rfc4269.txt",
+            ),
+            (
+                "rfc4357.txt",
+                "https://www.rfc-editor.org/rfc/rfc4357.txt",
+            ),
+            (
+                "rfc5794.txt",
+                "https://www.rfc-editor.org/rfc/rfc5794.txt",
+            ),
+            (
+                "rfc5831.txt",
+                "https://www.rfc-editor.org/rfc/rfc5831.txt",
+            ),
+            (
+                "rfc6986.txt",
+                "https://www.rfc-editor.org/rfc/rfc6986.txt",
+            ),
+            (
+                "rfc7693.txt",
+                "https://www.rfc-editor.org/rfc/rfc7693.txt",
+            ),
+            (
+                "rfc7801.txt",
+                "https://www.rfc-editor.org/rfc/rfc7801.txt",
+            ),
+            (
+                "rfc7836.txt",
+                "https://www.rfc-editor.org/rfc/rfc7836.txt",
+            ),
+            (
+                "rfc8891.txt",
+                "https://www.rfc-editor.org/rfc/rfc8891.txt",
+            ),
+            (
+                "draft-sca-cfrg-sm3-02.txt",
+                "https://www.ietf.org/archive/id/draft-sca-cfrg-sm3-02.txt",
+            ),
+        ),
+    ),
 )
 
 

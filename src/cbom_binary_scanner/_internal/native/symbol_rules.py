@@ -117,6 +117,14 @@ def _ordered_parts(symbol: str) -> list[str]:
     return [part.lower() for part in re.split(_SPLIT, symbol) if part]
 
 
+def _is_namespaced_class(symbol: str, token: str) -> bool:
+    """`Botan::IDEA`, `CryptoPP::SEED`: the symbol is exactly a class qualified by
+    its namespace and the class name is the algorithm in capitals. Unlike the bare
+    word (`mbedtls_ctr_drbg_seed`, `idea` in prose) this cannot be anything else;
+    a lower-case `Outer::seed` is a method and does not qualify."""
+    return re.fullmatch(rf"[A-Za-z_][A-Za-z0-9_]*::{token.upper()}", symbol) is not None
+
+
 def _has_adjacent_mode(parts: list[str], token: str) -> bool:
     """A cipher-mode token immediately beside ``token`` in the symbol name."""
     for index, part in enumerate(parts):
@@ -157,7 +165,11 @@ def matched_algorithms(symbol: str) -> tuple[str, ...]:
     # found by the X3 harness, which had it as ground truth for a SEED cipher
     # mbedTLS does not implement.
     parts = _ordered_parts(symbol)
-    matched = [t for t in matched if t not in _NEEDS_MODE or _has_adjacent_mode(parts, t)]
+    matched = [
+        t
+        for t in matched
+        if t not in _NEEDS_MODE or _has_adjacent_mode(parts, t) or _is_namespaced_class(symbol, t)
+    ]
     # `dsa` loses to `ml_dsa`; `sha256` does not lose to `sha3`, since neither
     # contains the other.
     matched = [t for t in matched if not any(t != other and t in other for other in matched)]
@@ -396,7 +408,11 @@ def _w1_matched(symbol: str) -> list[str]:
     tokens = _tokenize(symbol)
     matched = [token for token in _ALL_TOKENS if token in tokens]
     parts = _ordered_parts(symbol)
-    matched = [t for t in matched if t not in _NEEDS_MODE or _has_adjacent_mode(parts, t)]
+    matched = [
+        t
+        for t in matched
+        if t not in _NEEDS_MODE or _has_adjacent_mode(parts, t) or _is_namespaced_class(symbol, t)
+    ]
     matched = [
         t for t in matched if t not in _NEEDS_OPERATION or _beside(parts, t, _corroborators(t))
     ]

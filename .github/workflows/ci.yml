@@ -50,6 +50,7 @@ jobs:
       - run: python scripts/generate_curves.py --check
       - run: python scripts/generate_identity.py --check
       - run: python scripts/generate_des_tables.py --check
+      - run: python scripts/generate_constant_tables.py --check
       - run: python scripts/generate_hooks.py --check
       # Last: the compiler reads every table above, so a stale input
       # surfaces as its own failure before this one is reached.

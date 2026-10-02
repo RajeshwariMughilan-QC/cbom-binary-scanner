@@ -41,7 +41,19 @@ VENDOR_ROOT = Path(__file__).resolve().parent.parent / "vendor"
 # all, because CommonCrypto passes it as a bare integer. A reviewer should
 # confirm that reading still holds before a second APSL source is added,
 # rather than treating this entry as APSL being generally fine here.
-_PERMITTED_LICENCE_MARKERS = ("Apache-2.0", "MIT", "public domain", "CC0", "APSL-2.0")
+# "IETF Trust, BCP 78" is here for the `ietf-cipher-specs` snapshot (W5): RFC
+# text vendored verbatim, whose Full Copyright Statement (pre-2009 RFCs) and
+# Trust Legal Provisions (later ones) permit reuse and, for code components,
+# the Revised BSD licence. Only the published constants are read out of it, at
+# generation time; no RFC text is compiled into the product.
+_PERMITTED_LICENCE_MARKERS = (
+    "Apache-2.0",
+    "MIT",
+    "public domain",
+    "CC0",
+    "APSL-2.0",
+    "IETF Trust, BCP 78",
+)
 
 
 def _manifests() -> list[Path]:

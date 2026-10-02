@@ -32,7 +32,6 @@ from cbom_binary_scanner._internal.x1.capa_constants_generated import (
     ENCRYPT_DATA_USING_DES_SP8,
 )
 from cbom_binary_scanner._internal.x1.cipher_tables_generated import (
-    ARIA_SB2,
     CAST5_S_TABLE0,
     CAST5_S_TABLE1,
     CAST5_S_TABLE2,
@@ -59,6 +58,7 @@ from cbom_binary_scanner._internal.x1.schema import (
     FixedByteMarker,
     QuantumRisk,
 )
+from cbom_binary_scanner._internal.x1.spec_markers import markers_for
 
 # --- Elliptic curves -----------------------------------------------------
 
@@ -619,12 +619,10 @@ CHACHA20_POLY1305 = DetectionProfile(
     # leaving this empty is the honest choice, not an invented value.
     oids=(),
     big_integer_constants=(),
-    fixed_byte_markers=(
-        # RFC 8439 §2.3 — the four constant words that initialize every
-        # ChaCha20 block, which decode to this exact ASCII string (verified
-        # byte-for-byte, not assumed from the hex alone).
-        FixedByteMarker("constant", b"expand 32-byte k"),
-    ),
+    # The "expand 32-byte k" block constant moved to the primitive-level
+    # `salsa-chacha-core` profile (W5): Salsa20 uses the same bytes, and neither
+    # cipher's constants say anything about Poly1305 or the AEAD composition.
+    fixed_byte_markers=(),
     # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
         "Symbols extended by the Phase C corpus harvest "
@@ -1231,7 +1229,10 @@ CAMELLIA = DetectionProfile(
     # Imported from capa (Apache-2.0) and confirmed in the corpus's mbedTLS
     # builds. Camellia had no profile at all before this, so the whole
     # algorithm was undetectable despite being in two corpus libraries.
-    fixed_byte_markers=(FixedByteMarker("sbox", ENCRYPT_DATA_USING_CAMELLIA_CALCCRYPTO_SBOX),),
+    fixed_byte_markers=(
+        FixedByteMarker("sbox", ENCRYPT_DATA_USING_CAMELLIA_CALCCRYPTO_SBOX),
+        *markers_for("camellia"),
+    ),
     sources=(
         "RFC 3713 (Camellia specification); OID resolved from the vendored "
         "OpenSSL objects.txt snapshot, never typed from memory",
@@ -1240,6 +1241,9 @@ CAMELLIA = DetectionProfile(
         "x1/capa_constants_generated.py",
         "Measured 2026-09-26: the 256-byte S-box appears in mbedTLS corpus "
         "builds; all four symbols confirmed in openssl/mbedtls artifacts",
+        "W5: SBOX2-4, the 32-bit lane tables (OpenSSL, libtomcrypt, libgcrypt, Nettle) "
+        "and the sigma constants, derived from the RFC 3713 text and proven by a "
+        "known-answer test against `cryptography` (docs/research/0007)",
     ),
 )
 
@@ -1427,11 +1431,12 @@ RC2 = DetectionProfile(
     ),
     oids=("1.2.840.113549.3.2",),  # rsadsi 3 2 : RC2-CBC
     big_integer_constants=(),
-    # RC2's PITABLE is a 256-byte permutation and would be a good marker, but
-    # it was not independently verified in this pass, so it is omitted rather
-    # than shipped on faith -- the standard the rest of this module is held to.
-    fixed_byte_markers=(),
-    sources=("RFC 2268; OID resolved from the vendored OpenSSL objects.txt snapshot (rsadsi 3 2)",),
+    # PITABLE parsed from RFC 2268 and proven against Cryptodome ARC2 (W5).
+    fixed_byte_markers=markers_for("rc2"),
+    sources=(
+        "RFC 2268; OID resolved from the vendored OpenSSL objects.txt snapshot (rsadsi 3 2)",
+        "PITABLE: RFC 2268 text, known-answer tested (docs/research/0007)",
+    ),
 )
 
 WHIRLPOOL = DetectionProfile(
@@ -1447,13 +1452,15 @@ WHIRLPOOL = DetectionProfile(
     ),
     oids=("1.0.10118.3.0.55",),  # iso 0 10118 3 0 55 : whirlpool
     big_integer_constants=(),
-    # Whirlpool's S-box is derived from a pair of 4-bit mini-boxes rather than
-    # tabulated in the standard, and deriving it correctly was not done in this
-    # pass. Omitted rather than hand-typed.
-    fixed_byte_markers=(),
+    # The S-box is derived from the two published mini-boxes and the circulant
+    # matrix (x1/spec_derivations.py); the C0 table and round constants are what
+    # implementations store. Proven against OpenSSL's Whirlpool and the ISO vectors.
+    fixed_byte_markers=markers_for("whirlpool"),
     sources=(
         "ISO/IEC 10118-3; OID resolved from the vendored OpenSSL objects.txt "
         "snapshot (iso 0 10118 3 0 55)",
+        "Barreto and Rijmen, The Whirlpool Hashing Function (2003 tweak): mini-boxes "
+        "E and R, cir(1,1,4,1,8,5,2,9) over GF(2^8)/0x11D (docs/research/0007)",
     ),
 )
 
@@ -1533,11 +1540,13 @@ ARIA = DetectionProfile(
     # profiles use. Left empty rather than carrying an unverified value.
     oids=(),
     big_integer_constants=(),
-    # ARIA's S-boxes S1/S2/X1/X2 are real and OpenSSL emits them as file-local
-    # tables -- Phase L3 resolves `ossl_aria_encrypt` as their user. Adding
-    # them as markers needs the derivation verified first.
-    fixed_byte_markers=(FixedByteMarker("s2", ARIA_SB2),),
-    sources=("RFC 5794; symbols confirmed present in the mbedTLS and OpenSSL corpus builds",),
+    # SB2/SB4 and OpenSSL's combined S1/S2/X1/X2 words, from RFC 5794 (W5). SB1
+    # and SB3 are the AES S-box and its inverse and are deliberately not markers.
+    fixed_byte_markers=markers_for("aria"),
+    sources=(
+        "RFC 5794; symbols confirmed present in the mbedTLS and OpenSSL corpus builds",
+        "S-boxes parsed from RFC 5794 and proven by the RFC's own example (docs/research/0007)",
+    ),
 )
 
 RIPEMD160 = DetectionProfile(
@@ -1593,8 +1602,14 @@ SEED = DetectionProfile(
     ),
     oids=("1.2.410.200004.1.4",),  # kisa 1 4 : SEED-CBC
     big_integer_constants=(),
-    fixed_byte_markers=(),
-    sources=("RFC 4269; OID resolved from the vendored OpenSSL objects.txt snapshot (kisa 1 4)",),
+    # S0/S1, the four SS tables and the golden-ratio key constants, parsed from
+    # RFC 4269 (SS tables cross-checked against the RFC's own S0/S1 formula) and
+    # proven by the RFC's test vectors (W5).
+    fixed_byte_markers=markers_for("seed"),
+    sources=(
+        "RFC 4269; OID resolved from the vendored OpenSSL objects.txt snapshot (kisa 1 4)",
+        "Tables: RFC 4269 Appendix A, known-answer tested (docs/research/0007)",
+    ),
 )
 
 
@@ -1655,6 +1670,121 @@ IDEA = DetectionProfile(
     # IDEA derives its subkeys by rotation and has no fixed table at all.
     fixed_byte_markers=(),
     sources=("Lai-Massey / RFC 3058; OID read directly from objects.txt",),
+)
+
+
+# ---------------------------------------------------------------------------
+# W5 (docs/research/0007): algorithms whose constants identify them in a binary
+# with no symbols. Every marker is parsed from a vendored specification, proven
+# by a known-answer test and observed in a corpus build. Constants that two
+# algorithms share are attributed at primitive level, never to one of them.
+# ---------------------------------------------------------------------------
+
+SM3 = DetectionProfile(
+    registry_ref="sm3",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # 256-bit digest; Grover only
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    # The IV. T_j is an instruction immediate in every build measured (it is
+    # exported as an integer to the instruction tier, not scanned as bytes).
+    fixed_byte_markers=markers_for("sm3"),
+    sources=(
+        "draft-sca-cfrg-sm3-02 §4.1 (the English text of GB/T 32905-2016), proven by a "
+        "full SM3 against hashlib (docs/research/0007)",
+    ),
+)
+
+# BLAKE2b and BLAKE2s share one message schedule. Their IVs are the SHA-512 and
+# SHA-256 IVs, which is why a BLAKE2 build used to be reported as SHA-2.
+BLAKE2 = DetectionProfile(
+    registry_ref="blake2",
+    family="haifa-hash",
+    quantum_risk=QuantumRisk.WEAKENED,  # weakest instantiation: BLAKE2s-128
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=markers_for("blake2"),
+    sources=(
+        "RFC 7693 §2.7 SIGMA, proven by a BLAKE2b implementation against hashlib "
+        "(docs/research/0007)",
+    ),
+)
+
+# The GOST 28147-89 S-box parameter sets (RFC 4357, RFC 7836) are shared by the
+# cipher, by GOST R 34.11-94 (a hash built on the cipher) and by Magma, so a
+# match proves the S-box family and none of the three alone.
+GOST28147_89 = DetectionProfile(
+    registry_ref="gost28147-89",
+    family="feistel-block-cipher",
+    quantum_risk=QuantumRisk.WEAKENED,  # 64-bit block
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=markers_for("gost28147-89"),
+    sources=(
+        "RFC 4357 §11 and RFC 7836 App. C; all eight sets proven against gost-engine "
+        "and RFC 8891 (docs/research/0007)",
+    ),
+)
+
+STREEBOG = DetectionProfile(
+    registry_ref="streebog",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    # The combined S/P/L lookup table and the twelve iteration constants. Its
+    # S-box is Kuznyechik's too, so that is a separate primitive-level profile.
+    fixed_byte_markers=markers_for("streebog"),
+    sources=("RFC 6986 §6, proven against the RFC's own examples (docs/research/0007)",),
+)
+
+# Streebog's Pi' is byte-for-byte Kuznyechik's pi (RFC 6986 vs RFC 7801; the
+# generator asserts it), so the S-box alone proves "a GOST R 34.11-2012 or
+# GOST R 34.12-2015 primitive".
+GOST_PI_SBOX = DetectionProfile(
+    registry_ref="gost-pi-sbox",
+    family="spn-shared-sbox",
+    quantum_risk=QuantumRisk.WEAKENED,  # the weaker of its two users (Streebog)
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=markers_for("gost-pi-sbox"),
+    sources=("RFC 6986 Pi' == RFC 7801 pi, asserted by scripts/generate_constant_tables.py",),
+)
+
+KUZNYECHIK = DetectionProfile(
+    registry_ref="kuznyechik",
+    family="spn-block-cipher",
+    quantum_risk=QuantumRisk.RESISTANT_HIGH,  # 256-bit key, 128-bit block
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    # Only the inverse S-box is specific: Streebog never decrypts.
+    fixed_byte_markers=markers_for("kuznyechik"),
+    sources=("RFC 7801 §4.1, proven against the RFC's example (docs/research/0007)",),
+)
+
+# Salsa20 and ChaCha share the constants "expand 32-byte k" and "expand 16-byte
+# k"; only the placement in the state differs, which no byte scan sees. The
+# earlier marker on the `chacha20-poly1305` profile therefore made every
+# Salsa20-only build claim an AEAD it may not contain.
+SALSA_CHACHA_CORE = DetectionProfile(
+    registry_ref="salsa-chacha-core",
+    family="stream-cipher-core",
+    # tau selects a 128-bit key, so the floor is the 128-bit instantiation.
+    quantum_risk=QuantumRisk.WEAKENED_LOW,
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    fixed_byte_markers=markers_for("salsa-chacha-core"),
+    sources=(
+        "Bernstein's Salsa20 specification and RFC 8439 §2.3; both ciphers run with these "
+        "bytes against Cryptodome / cryptography in the known-answer tests",
+    ),
 )
 
 
@@ -1726,4 +1856,11 @@ ALL_PROFILES: tuple[DetectionProfile, ...] = (
     TRIPLE_DES,
     BLOWFISH,
     CAMELLIA,
+    SM3,
+    BLAKE2,
+    GOST28147_89,
+    STREEBOG,
+    GOST_PI_SBOX,
+    KUZNYECHIK,
+    SALSA_CHACHA_CORE,
 )
