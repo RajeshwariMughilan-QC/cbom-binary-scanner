@@ -78,6 +78,7 @@ class InsnKind(Enum):
     ALOAD = "aload"
     OTHER_LOCAL_STORE = "other_local_store"  # istore/lstore/fstore/dstore/iinc
     NEW = "new"
+    INVOKEDYNAMIC = "invokedynamic"  # `member` is the call site: owner "", name + descriptor
     ARETURN = "areturn"
     OTHER = "other"
 
@@ -182,7 +183,7 @@ def _parse_class(data: bytes) -> ParsedClass | None:
 
     constant_pool_count = cursor.u2()
     raw_pool = _read_raw_constant_pool(cursor, constant_pool_count)
-    utf8, class_names, member_refs, string_values = _resolve_constant_pool(raw_pool)
+    utf8, class_names, member_refs, string_values, call_sites = _resolve_constant_pool(raw_pool)
 
     cursor.u2()  # access_flags — not needed
     this_class_index = cursor.u2()
@@ -197,7 +198,7 @@ def _parse_class(data: bytes) -> ParsedClass | None:
         cursor.u2()
 
     fields = _parse_fields(cursor, utf8, string_values)
-    methods = _parse_methods(cursor, utf8, class_names, member_refs, string_values)
+    methods = _parse_methods(cursor, utf8, class_names, member_refs, string_values, call_sites)
 
     return ParsedClass(
         this_class=this_class, super_class=super_class, fields=fields, methods=methods
@@ -255,7 +256,9 @@ def _read_raw_constant_pool(cursor: _Cursor, count: int) -> dict[int, _RawConsta
 
 def _resolve_constant_pool(
     pool: dict[int, _RawConstant],
-) -> tuple[dict[int, str], dict[int, str], dict[int, MemberRef], dict[int, str]]:
+) -> tuple[
+    dict[int, str], dict[int, str], dict[int, MemberRef], dict[int, str], dict[int, MemberRef]
+]:
     utf8: dict[int, str] = {
         i: c.text for i, c in pool.items() if c.tag == _CONSTANT_UTF8 and c.text is not None
     }
@@ -296,7 +299,18 @@ def _resolve_constant_pool(
             if text is not None:
                 string_values[i] = text
 
-    return utf8, class_names, member_refs, string_values
+    # An invokedynamic call site has no owner class — its target is chosen at
+    # run time by a bootstrap method — but its NameAndType descriptor fixes
+    # exactly what it pops and pushes, which is all the stack simulator needs.
+    call_sites: dict[int, MemberRef] = {}
+    for i, c in pool.items():
+        if c.tag == _CONSTANT_INVOKE_DYNAMIC:
+            _bootstrap_index, nat_index = c.data
+            nat = name_and_type(nat_index)
+            if nat is not None:
+                call_sites[i] = MemberRef("", nat[0], nat[1])
+
+    return utf8, class_names, member_refs, string_values, call_sites
 
 
 def _parse_fields(
@@ -336,6 +350,7 @@ def _parse_methods(
     class_names: dict[int, str],
     member_refs: dict[int, MemberRef],
     string_values: dict[int, str],
+    call_sites: dict[int, MemberRef],
 ) -> tuple[ParsedMethod, ...]:
     count = cursor.u2()
     methods = []
@@ -351,7 +366,7 @@ def _parse_methods(
             attr_start = cursor.pos
             if attr_name == "Code":
                 instructions = _parse_code_attribute(
-                    cursor, class_names, member_refs, string_values
+                    cursor, class_names, member_refs, string_values, call_sites
                 )
             cursor.pos = attr_start + attr_length
         methods.append(
@@ -370,12 +385,13 @@ def _parse_code_attribute(
     class_names: dict[int, str],
     member_refs: dict[int, MemberRef],
     string_values: dict[int, str],
+    call_sites: dict[int, MemberRef],
 ) -> tuple[Insn, ...]:
     cursor.u2()  # max_stack
     cursor.u2()  # max_locals
     code_length = cursor.u4()
     code = cursor.bytes_(code_length)
-    instructions = _disassemble(code, class_names, member_refs, string_values)
+    instructions = _disassemble(code, class_names, member_refs, string_values, call_sites)
 
     exception_table_length = cursor.u2()
     for _ in range(exception_table_length):
@@ -417,6 +433,7 @@ def _disassemble(
     class_names: dict[int, str],
     member_refs: dict[int, MemberRef],
     string_values: dict[int, str],
+    call_sites: dict[int, MemberRef],
 ) -> tuple[Insn, ...]:
     instructions: list[Insn] = []
     offset = 0
@@ -430,7 +447,9 @@ def _disassemble(
         # from the stream still has a real stack effect at runtime, and
         # flow.py's stack simulator needs every one of them to keep depth
         # accounting (and therefore argument-position lookup) correct.
-        instructions.append(_decode(opcode, code, offset, class_names, member_refs, string_values))
+        instructions.append(
+            _decode(opcode, code, offset, class_names, member_refs, string_values, call_sites)
+        )
         offset += length
     return tuple(instructions)
 
@@ -442,6 +461,7 @@ def _decode(
     class_names: dict[int, str],
     member_refs: dict[int, MemberRef],
     string_values: dict[int, str],
+    call_sites: dict[int, MemberRef],
 ) -> Insn:
     if opcode in (op.LDC, op.LDC_W):
         index = (
@@ -464,6 +484,12 @@ def _decode(
         if member is None:
             return Insn(offset, InsnKind.OTHER, opcode=opcode)  # malformed constant pool ref
         return Insn(offset, InsnKind.INVOKE, member=member, opcode=opcode)
+    if opcode == op.INVOKEDYNAMIC:
+        index = int.from_bytes(code[offset + 1 : offset + 3], "big")
+        call_site = call_sites.get(index)
+        if call_site is None:
+            return Insn(offset, InsnKind.OTHER, opcode=opcode)  # malformed constant pool ref
+        return Insn(offset, InsnKind.INVOKEDYNAMIC, member=call_site, opcode=opcode)
     if opcode == op.ASTORE:
         return Insn(offset, InsnKind.ASTORE, slot=code[offset + 1], opcode=opcode)
     if opcode in _ASTORE_SHORT:

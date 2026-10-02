@@ -294,6 +294,19 @@ def simulate(
             if not descriptor_returns_void(insn.member.descriptor):
                 stack.append(resolve_chain(insn.member))
             continue
+        if insn.kind is InsnKind.INVOKEDYNAMIC and insn.member is not None:
+            # javac 9+ compiles every `"a" + b` and every lambda to this. Its
+            # descriptor fixes the stack effect (no receiver); the produced
+            # value is chosen at run time, so it is opaque — but the rest of
+            # the method stays analyzable, which stopping here would not.
+            pops = len(descriptor_params(insn.member.descriptor))
+            if len(stack) < pops:
+                return
+            if pops:
+                del stack[-pops:]
+            if not descriptor_returns_void(insn.member.descriptor):
+                stack.append(_OPAQUE)
+            continue
         if insn.opcode in op.STACK_SHAPE_OPCODES:
             if not _apply_stack_shape_op(stack, insn.opcode):
                 return
@@ -314,7 +327,7 @@ def simulate(
             else op.fixed_stack_effect(insn.opcode)
         )
         if effect is None:
-            return  # invokedynamic, or a truncated wide/multianewarray — can't account further
+            return  # unresolvable invokedynamic, or a truncated wide/multianewarray
         pops, pushes = effect
         if len(stack) < pops:
             return  # underflow — stop rather than guess

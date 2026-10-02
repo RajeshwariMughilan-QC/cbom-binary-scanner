@@ -462,3 +462,34 @@ def test_static_value_of_reads_the_top_of_the_stack_not_the_bottom() -> None:
     assert hypothesis_name(matched[0].hypothesis) == "AES"
     assert matched[0].parameters.mode == "GCM"
     assert matched[0].parameters.padding == "NoPadding"
+
+
+INDY_CRYPTO = FIXTURES / "IndyCrypto.class"  # javac --release 11; see java_src/IndyCrypto.java
+
+
+def test_invokedynamic_call_site_is_decoded_with_its_descriptor() -> None:
+    (parsed,) = _load(INDY_CRYPTO)
+    method = next(m for m in parsed.methods if m.name == "afterConcat")
+    indy = [i for i in method.instructions if i.kind is InsnKind.INVOKEDYNAMIC]
+    assert len(indy) == 1
+    assert indy[0].member is not None
+    assert indy[0].member.member_name == "makeConcatWithConstants"
+    assert indy[0].member.descriptor == "(Ljava/lang/String;)Ljava/lang/String;"
+
+
+def test_crypto_after_a_string_concatenation_or_lambda_is_still_found() -> None:
+    """javac 9+ compiles `"a" + b` and every lambda to invokedynamic. The
+    simulator used to stop at it, silently losing every later call in the
+    method — here AES/CBC and MD5, with no coverage flag to say so."""
+    result = analyze_managed_classes(_load(INDY_CRYPTO), "IndyCrypto.jar", ())
+    by_function = {(e.location.function, hypothesis_name(e.hypothesis)) for e in result.evidence}
+    assert ("afterConcat", "AES") in by_function
+    assert ("afterLambda", "MD5") in by_function
+    after_concat = next(e for e in result.evidence if e.location.function == "afterConcat")
+    assert after_concat.parameters.mode == "CBC"
+
+
+def test_an_algorithm_built_by_invokedynamic_is_reported_unresolved_not_dropped() -> None:
+    result = analyze_managed_classes(_load(INDY_CRYPTO), "IndyCrypto.jar", ())
+    assert not any(e.location.function == "concatIsTheArgument" for e in result.evidence)
+    assert any(c.flag is CoverageFlag.UNRESOLVED_CRYPTO_CALLS for c in result.coverage)
