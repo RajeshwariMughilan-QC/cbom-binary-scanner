@@ -6,10 +6,18 @@ only evidence IDs), and the one place that calls the PQC classifier.
 
 from __future__ import annotations
 
-from cbom_binary_scanner._internal.cbom.ir import CbomComponent, CbomDocument, CbomOccurrence
+from pathlib import PurePath
+
+from cbom_binary_scanner._internal.cbom.ir import (
+    CbomComponent,
+    CbomCoverage,
+    CbomDocument,
+    CbomOccurrence,
+)
 from cbom_binary_scanner._internal.cbom.pqc_classifier import classify
 from cbom_binary_scanner._internal.correlator.schema import CryptographicAsset
 from cbom_binary_scanner._internal.evidence import (
+    COVERAGE_GAPS,
     AlgorithmFamily,
     CertificateMaterial,
     EvidenceRecord,
@@ -290,4 +298,20 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
         source_records = [evidence_by_id[eid] for eid in asset.occurrences if eid in evidence_by_id]
         components.append(_build_component(asset, source_records))
 
-    return CbomDocument(components=tuple(components))
+    # The same flag on the same file repeats once per producer that saw it;
+    # the CBOM states each fact once, in first-seen order.
+    coverage: list[CbomCoverage] = []
+    seen: set[tuple[str, str | None]] = set()
+    for record in result.coverage:
+        key = (record.flag.value, record.detail)
+        if key not in seen:
+            seen.add(key)
+            coverage.append(CbomCoverage(*key, gap=record.flag in COVERAGE_GAPS))
+
+    return CbomDocument(
+        components=tuple(components),
+        # The file name only: the CBOM is shared, the scanning host's paths aren't.
+        subject_name=PurePath(result.artifact_path).name or None,
+        coverage=tuple(coverage),
+        aggregate="incomplete" if any(c.gap for c in coverage) else "unknown",
+    )

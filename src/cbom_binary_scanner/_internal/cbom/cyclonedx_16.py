@@ -11,6 +11,7 @@ unaffected by the 1.6->1.7 cryptography restructuring.
 
 from __future__ import annotations
 
+from cbom_binary_scanner._internal.cbom import cyclonedx_common
 from cbom_binary_scanner._internal.cbom.ir import CbomComponent, CbomDocument, CbomOccurrence
 
 _SPEC_VERSION = "1.6"
@@ -221,6 +222,7 @@ def to_cyclonedx_1_6(doc: CbomDocument, *, serial_number: str, timestamp: str) -
         "specVersion": _SPEC_VERSION,
         "serialNumber": f"urn:uuid:{serial_number}",
         "version": 1,
-        "metadata": {"timestamp": timestamp},
+        "metadata": cyclonedx_common.metadata(doc, timestamp),
         "components": [_component(c) for c in doc.components],
+        "compositions": cyclonedx_common.compositions(doc),
     }

@@ -26,7 +26,8 @@ from cbom_binary_scanner._internal.evidence import (
 from cbom_binary_scanner._internal.result import ScanResult
 
 _LOGGER = logging.getLogger("cbom_binary_scanner.tests")
-_MANAGED_FIXTURES = Path(__file__).parent.parent.parent / "fixtures" / "managed"
+_FIXTURES = Path(__file__).parent.parent.parent / "fixtures"
+_MANAGED_FIXTURES = _FIXTURES / "managed"
 _SERIAL = "3e671687-395b-41f5-a30f-a58921a69b79"
 _TS = "2026-01-01T00:00:00Z"
 
@@ -213,3 +214,57 @@ def test_padding_mapping(padding: str | None, expected: str | None) -> None:
     from cbom_binary_scanner._internal.cbom.compiler import _cyclonedx_padding
 
     assert _cyclonedx_padding(padding) == expected
+
+
+def _emit_both(doc: object) -> list[dict[str, object]]:
+    from cbom_binary_scanner._internal.cbom.cyclonedx_16 import to_cyclonedx_1_6
+    from cbom_binary_scanner._internal.cbom.cyclonedx_17 import to_cyclonedx_1_7
+
+    from ._schema_validation import assert_valid_cyclonedx
+
+    outputs = []
+    for emit, version in ((to_cyclonedx_1_6, "1.6"), (to_cyclonedx_1_7, "1.7")):
+        output = emit(doc, serial_number=_SERIAL, timestamp=_TS)  # type: ignore[arg-type]
+        assert_valid_cyclonedx(output, version)  # type: ignore[arg-type]
+        outputs.append(output)
+    return outputs
+
+
+def test_an_unreadable_input_is_an_incomplete_cbom_not_an_empty_one(tmp_path: Path) -> None:
+    """Before: `{"components": []}` either way, so "no cryptography" and "could
+    not read it" were the same document."""
+    archive = tmp_path / "bundle.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("blob.bin", b"\x00\x01opaque bytes, no known format" * 4)
+    for output in _emit_both(build_cbom_ir(_scan(archive))):
+        assert output["compositions"] == [
+            {"aggregate": "incomplete", "assemblies": ["scanned-artifact"]}
+        ]
+        metadata = output["metadata"]
+        assert isinstance(metadata, dict)
+        assert metadata["component"]["name"] == "bundle.zip"
+        assert metadata["tools"]["components"][0]["name"] == "cbom-binary-scanner"
+        gaps = [p["value"] for p in metadata["properties"] if p["name"] == "cbom:coverage_gap"]
+        # Named by containment path, not by the extraction temp file.
+        assert "unrecognizedFormat: bundle.zip!/blob.bin" in gaps
+
+
+def test_a_clean_scan_is_unknown_never_claimed_complete() -> None:
+    """A certificate the config scanner fully parsed: no gap, so "unknown" —
+    and not "unrecognizedFormat", which every PEM used to carry because the
+    binary router does not know the format the config scanner does."""
+    doc = build_cbom_ir(_scan(_FIXTURES / "artifact_config" / "self_signed_cert.pem"))
+    assert doc.components
+    assert not any(c.gap for c in doc.coverage)
+    for output in _emit_both(doc):
+        assert output["compositions"] == [
+            {"aggregate": "unknown", "assemblies": ["scanned-artifact"]}
+        ]
+
+
+def test_coverage_details_are_identical_across_runs(tmp_path: Path) -> None:
+    archive = tmp_path / "bundle.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("blob.bin", b"\x00\x01opaque" * 8)
+    first, second = (build_cbom_ir(_scan(archive)).coverage for _ in range(2))
+    assert first == second
