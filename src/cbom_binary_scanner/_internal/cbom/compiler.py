@@ -283,6 +283,7 @@ def _build_protocol_component(
         protocol_version=hypothesis.version,
         protocol_cipher_suites=hypothesis.cipher_suites,
         protocol_disabled_features=hypothesis.disabled_features,
+        protocol_weaknesses=hypothesis.weaknesses,
     )
 
 

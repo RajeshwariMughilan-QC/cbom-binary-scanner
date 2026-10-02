@@ -44,6 +44,9 @@ VENDOR_ROOT = Path(__file__).resolve().parent.parent / "vendor"
 # "IETF Trust" covers RFC / Internet-Draft text vendored unmodified (the Trust
 # Legal Provisions permit reproducing it in unmodified form); it is read at
 # generation time to parse constant tables and nothing from it is compiled in.
+# "MPL-2.0" is the second file-level-copyleft entry (after APSL-2.0): Mozilla's
+# server-side TLS guidelines JSON is vendored unmodified with its LICENSE and read at
+# generation time for the minimum DH size; nothing MPL-covered is edited or compiled in.
 _PERMITTED_LICENCE_MARKERS = (
     "Apache-2.0",
     "MIT",
@@ -51,6 +54,7 @@ _PERMITTED_LICENCE_MARKERS = (
     "CC0",
     "APSL-2.0",
     "IETF Trust",
+    "MPL-2.0",
 )
 
 

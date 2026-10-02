@@ -488,6 +488,102 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="openssl-ssl-headers",
+        license_note="Apache-2.0 (OpenSSL 3.x)",
+        why=(
+            "W4: OpenSSL's own cipher-suite spellings. ssl3.h and tls1.h pair every suite's "
+            "code point (SSL3_CK_*, TLS1_CK_*) with its OpenSSL name (*_TXT_*) and its IANA "
+            "name (*_RFC_*), including the aliases (EDH-RSA-DES-CBC3-SHA for "
+            "DHE-RSA-DES-CBC3-SHA). The sonar-cryptography table leaves openssl_name empty "
+            "for 187 of 348 suites, among them RC4-MD5; `scripts/generate_ciphersuites.py` "
+            "fills them from here, cross-checking each code point."
+        ),
+        files=(
+            (
+                "ssl3.h",
+                "https://raw.githubusercontent.com/openssl/openssl/master/include/openssl/ssl3.h",
+            ),
+            (
+                "tls1.h",
+                "https://raw.githubusercontent.com/openssl/openssl/master/include/openssl/tls1.h",
+            ),
+            ("LICENSE.txt", "https://raw.githubusercontent.com/openssl/openssl/master/LICENSE.txt"),
+        ),
+    ),
+    Source(
+        name="mozilla-server-side-tls",
+        license_note=(
+            "MPL-2.0 (mozilla/ssl-config-generator LICENSE; file-level copyleft: vendored "
+            "unmodified, never edited, nothing from it compiled into the product)"
+        ),
+        why=(
+            "W4: the minimum Diffie-Hellman parameter size (`dh_param_size`), the TLS versions "
+            "and the cipher/curve lists of Mozilla's server-side TLS configurations, read at "
+            "generation time to set the weak-DH threshold and to cross-check protocol names."
+        ),
+        files=(
+            (
+                "6.0.json",
+                "https://raw.githubusercontent.com/mozilla/ssl-config-generator/master/docs/guidelines/6.0.json",
+            ),
+            (
+                "LICENSE",
+                "https://raw.githubusercontent.com/mozilla/ssl-config-generator/master/LICENSE",
+            ),
+        ),
+    ),
+    Source(
+        name="ssh-audit-kexdb",
+        license_note="MIT (jtesta/ssh-audit LICENSE)",
+        why=(
+            "W4: ssh-audit's algorithm database: for each SSH key-exchange, host-key, cipher and "
+            "MAC name, the failures and warnings it records (`FAIL_SHA1`, `FAIL_3DES`, "
+            "`FAIL_1024BIT_MODULUS`...). Parsed as text, never executed. A name with a failure "
+            "is flagged weak in an sshd_config."
+        ),
+        files=(
+            (
+                # Kept as .txt: it is data read as text, and a vendored .py would be
+                # linted and type-checked as if it were this project's code.
+                "ssh2_kexdb.py.txt",
+                "https://raw.githubusercontent.com/jtesta/ssh-audit/master/src/ssh_audit/ssh2_kexdb.py",
+            ),
+            ("LICENSE", "https://raw.githubusercontent.com/jtesta/ssh-audit/master/LICENSE"),
+        ),
+    ),
+    Source(
+        name="iana-ssh-parameters",
+        license_note=(
+            "IANA registry data, public domain per RFC 8126 / IANA terms "
+            "(https://www.iana.org/help/licensing-terms)"
+        ),
+        why=(
+            "W4: the Secure Shell registries. Every algorithm name the SSH config parser "
+            "classifies is checked against them (a typo in a table of names would otherwise "
+            "pass silently), and the key-exchange registry's `OK to Implement` column "
+            "(`SHOULD NOT` for diffie-hellman-group1-sha1, RFC 9142) is an authoritative "
+            "weakness signal."
+        ),
+        files=(
+            (
+                "kex-names.csv",
+                "https://www.iana.org/assignments/ssh-parameters/ssh-parameters-16.csv",
+            ),
+            (
+                "encryption-names.csv",
+                "https://www.iana.org/assignments/ssh-parameters/ssh-parameters-17.csv",
+            ),
+            (
+                "mac-names.csv",
+                "https://www.iana.org/assignments/ssh-parameters/ssh-parameters-18.csv",
+            ),
+            (
+                "public-key-names.csv",
+                "https://www.iana.org/assignments/ssh-parameters/ssh-parameters-19.csv",
+            ),
+        ),
+    ),
+    Source(
         name="liboqs",
         license_note="MIT (open-quantum-safe/liboqs LICENSE.txt)",
         why=(

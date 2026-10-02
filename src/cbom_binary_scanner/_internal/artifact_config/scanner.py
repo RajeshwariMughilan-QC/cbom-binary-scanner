@@ -15,12 +15,15 @@ from pathlib import Path
 from cbom_binary_scanner._internal.artifact_config.android_netsec import (
     parse_network_security_config,
 )
+from cbom_binary_scanner._internal.artifact_config.apache_config import parse_apache_config
 from cbom_binary_scanner._internal.artifact_config.certificates import (
     PEM_CERTIFICATE_MARKER,
     cryptography_available,
     find_standalone_pem_keys,
     parse_x509_certificate,
 )
+from cbom_binary_scanner._internal.artifact_config.haproxy_config import parse_haproxy_config
+from cbom_binary_scanner._internal.artifact_config.include_resolver import IncludeContext
 from cbom_binary_scanner._internal.artifact_config.java_security import (
     parse_java_security_policy,
 )
@@ -30,12 +33,15 @@ from cbom_binary_scanner._internal.artifact_config.keystores import (
     parse_pkcs12,
     pyjks_available,
 )
+from cbom_binary_scanner._internal.artifact_config.nginx_config import parse_nginx_config
 from cbom_binary_scanner._internal.artifact_config.openssl_config import parse_openssl_config
 from cbom_binary_scanner._internal.artifact_config.spring_config import (
     parse_spring_boot_ssl_properties,
     parse_spring_security_xml,
     yaml_available,
 )
+from cbom_binary_scanner._internal.artifact_config.ssh_config import parse_ssh_config
+from cbom_binary_scanner._internal.artifact_config.tls_policy import ServerConfigResult
 from cbom_binary_scanner._internal.evidence import (
     CertificateMaterial,
     CoverageFlag,
@@ -80,6 +86,37 @@ _NETSEC_ROOT_MARKER = b"<network-security-config"
 _SPRING_BEANS_ROOT_MARKER = b"<beans"
 _SPRING_CRYPTO_CLASS_MARKER = b"org.springframework.security.crypto."
 _SPRING_BOOT_SSL_MARKER = b"server.ssl."
+
+# Server configurations are read in full (up to this many bytes): their TLS directives are as
+# likely to sit at the end of a long file as at the start, unlike the small policy files above.
+_SERVER_CONFIG_MAX_BYTES = 1 << 20
+
+# Content markers, each anchored to a directive at the start of a line so that a comment, a
+# string or an unrelated file that merely mentions `ssl_protocols` is not a configuration.
+_NGINX_RE = re.compile(
+    rb"(?:^|[;{])\s*ssl_(?:protocols|ciphers|ecdh_curve|dhparam|conf_command)\s", re.MULTILINE
+)
+_APACHE_RE = re.compile(
+    rb"^\s*(?:SSLProtocol|SSLCipherSuite|SSLOpenSSLConfCmd)\s", re.MULTILINE | re.IGNORECASE
+)
+_HAPROXY_RE = re.compile(
+    rb"^\s*(?:ssl-default-bind-(?:ciphers|ciphersuites|options|curves)|ssl-dh-param-file"
+    rb"|tune\.ssl\.default-dh-param)\s"
+    rb"|^\s*bind\s+\S+.*\sssl\s",
+    re.MULTILINE,
+)
+_SSH_ALGORITHM_RE = re.compile(
+    rb"^\s*(?:Ciphers|MACs|KexAlgorithms|HostKeyAlgorithms|PubkeyAcceptedAlgorithms"
+    rb"|PubkeyAcceptedKeyTypes|CASignatureAlgorithms|HostbasedAcceptedAlgorithms"
+    rb"|GSSAPIKexAlgorithms)\s*[=\s]\s*\S",
+    re.MULTILINE | re.IGNORECASE,
+)
+_SSH_CONTEXT_RE = re.compile(
+    rb"^\s*(?:Port|PermitRootLogin|PasswordAuthentication|Subsystem|HostKey|UsePAM|AllowUsers"
+    rb"|X11Forwarding|ListenAddress|AuthorizedKeysFile|StrictHostKeyChecking|IdentityFile"
+    rb"|ForwardAgent|Host|Match|Protocol)\b",
+    re.MULTILINE | re.IGNORECASE,
+)
 
 _TEXT_SNIFF_MAX_BYTES = 1024
 _CONTENT_LOOKUP_MAX_BYTES = 65536  # bounded — never scan an entire multi-GB file for a text marker
@@ -139,7 +176,43 @@ def _spring_is_yaml(filename: str, data: bytes) -> bool:
     return _SPRING_BOOT_SSL_MARKER not in data
 
 
-def find_artifact_config(data: bytes, filename: str) -> ArtifactConfigResult:
+def _from_server_config(source: str, result: ServerConfigResult) -> ArtifactConfigResult:
+    """A parser's result as the dispatcher's: an unresolved or cut include is a coverage gap
+    in the inventory, never silence."""
+    coverage: list[CoverageFlag] = []
+    if result.problems:
+        coverage.append(CoverageFlag.CONFIG_INCLUDE_UNRESOLVED)
+    if result.limit_hit:
+        coverage.append(CoverageFlag.CONFIG_LIMIT_REACHED)
+    return ArtifactConfigResult(
+        findings=tuple(result.findings), coverage=tuple(coverage), source=source
+    )
+
+
+def _sniff_server_config(
+    data: bytes, filename: str, include: IncludeContext | None
+) -> ArtifactConfigResult | None:
+    """nginx, Apache httpd, HAProxy and OpenSSH configurations, by anchored content markers."""
+    window = data[:_SERVER_CONFIG_MAX_BYTES]
+    if not _looks_like_text(window[:_TEXT_SNIFF_MAX_BYTES]):
+        return None
+    text = window.decode("utf-8", errors="replace")
+    if _NGINX_RE.search(window):
+        return _from_server_config("nginx_config", parse_nginx_config(text, include))
+    if _APACHE_RE.search(window):
+        return _from_server_config("apache_config", parse_apache_config(text, include))
+    if _HAPROXY_RE.search(window):
+        return _from_server_config("haproxy_config", parse_haproxy_config(text, include))
+    if _SSH_ALGORITHM_RE.search(window) and (
+        "ssh" in filename.lower() or len(_SSH_CONTEXT_RE.findall(window)) >= 2
+    ):
+        return _from_server_config("ssh_config", parse_ssh_config(text, include))
+    return None
+
+
+def find_artifact_config(
+    data: bytes, filename: str, include: IncludeContext | None = None
+) -> ArtifactConfigResult:
     """Content-sniffs `data` against every M4 format, in order from most to
     least structurally specific, and returns whichever single format's
     parser produced results (or an honest "recognized but not parsed"
@@ -220,6 +293,12 @@ def find_artifact_config(data: bytes, filename: str) -> ArtifactConfigResult:
         return ArtifactConfigResult(findings=(), coverage=())
 
     text = window.decode("utf-8", errors="replace")
+
+    # Server configurations first: an nginx `ssl_conf_command Ciphersuites ...` and an Apache
+    # `SSLOpenSSLConfCmd CipherString ...` contain the words the OpenSSL-config sniff keys on.
+    server_result = _sniff_server_config(data, filename, include)
+    if server_result is not None and (server_result.findings or server_result.coverage):
+        return server_result
 
     if any(marker in window for marker in _JAVA_SECURITY_MARKERS):
         java_findings = parse_java_security_policy(text)

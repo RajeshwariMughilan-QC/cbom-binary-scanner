@@ -70,3 +70,8 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   `getInstance("RSA")`). Object-tracking simulators for JVM, DEX and CIL, forward-branch
   stack merging, `invokedynamic` string recipes, and the correlator/CBOM change that makes
   RSA-1024 and RSA-4096 different components.
+- [0009 — Server configuration surfaces: nginx, httpd, HAProxy, OpenSSH](0009-server-config-surfaces.md)
+  — real parsers with each format's own semantics (exclusions are not enablements, `no-sslv3`
+  enables nothing, `tune.ssl.default-dh-param` is a maximum), includes confined to the scan
+  root, OpenSSL names filled from OpenSSL's own headers, and every weakness flag carrying its
+  source (RFC 8996/7568/6176/9142, ssh-audit, IANA, Mozilla guidelines 6.0).

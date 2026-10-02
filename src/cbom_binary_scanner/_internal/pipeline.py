@@ -16,6 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from cbom_binary_scanner._internal.artifact_config.include_resolver import context_for
 from cbom_binary_scanner._internal.artifact_config.scanner import (
     ArtifactConfigResult,
     find_artifact_config,
@@ -606,7 +607,10 @@ def _promote_oid_hits(
 
 
 def analyze_artifact_config(
-    data: bytes, artifact_path: str, containment_chain: tuple[str, ...]
+    data: bytes,
+    artifact_path: str,
+    containment_chain: tuple[str, ...],
+    local_path: Path | None = None,
 ) -> ArtifactConfigResult:
     """M4's per-file hook: content-sniffs `data` for a certificate,
     keystore, standalone key, or crypto policy/app-config file. Called
@@ -619,7 +623,14 @@ def analyze_artifact_config(
     whether there's anything to do for the large majority of files that are
     neither."""
     filename = containment_chain[-1] if containment_chain else artifact_path
-    return find_artifact_config(data, filename)
+    # Server configurations `include` other files; those are read only from inside the
+    # scan, rooted where this file's containing archive or directory was extracted.
+    include = (
+        context_for(local_path, containment_chain[-1])
+        if local_path is not None and containment_chain
+        else None
+    )
+    return find_artifact_config(data, filename, include)
 
 
 def _promote_artifact_config_hits(
@@ -915,7 +926,9 @@ def _analyze_one_file(
     evidence: list[EvidenceRecord] = []
     fingerprints: list[LibraryFingerprint] = []
 
-    config_result = analyze_artifact_config(data, artifact_path, extracted.containment.as_tuple())
+    config_result = analyze_artifact_config(
+        data, artifact_path, extracted.containment.as_tuple(), extracted.local_path
+    )
     coverage: list[CoverageRecord] = list(plan.coverage)
     if config_result.findings or config_result.coverage:
         # The router's UNRECOGNIZED_FORMAT means "no binary analyzer for

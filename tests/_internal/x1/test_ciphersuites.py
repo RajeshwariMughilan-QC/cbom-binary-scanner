@@ -104,7 +104,7 @@ def test_no_name_resolves_to_two_different_suites() -> None:
     asserts that rule held, so a lookup can never silently pick one of two
     meanings."""
     for name, suite in SUITES_BY_NAME.items():
-        assert name in (suite.name, suite.openssl_name, suite.gnutls_name)
+        assert name in (suite.name, suite.openssl_name, suite.gnutls_name, *suite.openssl_aliases)
 
 
 def test_decomposition_never_invents_a_role() -> None:
@@ -114,3 +114,59 @@ def test_decomposition_never_invents_a_role() -> None:
             assert algorithm.role in allowed
             assert algorithm.name.strip() == algorithm.name
             assert algorithm.name
+
+
+def test_openssl_names_the_sonar_table_leaves_blank_come_from_openssls_own_headers() -> None:
+    """RC4-MD5 is OpenSSL's spelling of TLS_RSA_WITH_RC4_128_MD5; the vendored sonar table has
+    no OpenSSL name for it (187 of 348 are blank), so an nginx.conf saying `RC4-MD5`
+    decomposed to nothing until ssl3.h / tls1.h were read."""
+    suite = lookup("RC4-MD5")
+    assert suite is not None and suite.name == "TLS_RSA_WITH_RC4_128_MD5"
+    assert [(a.role, a.name) for a in decompose("RC4-MD5")] == [
+        ("key-exchange", "RSA"),
+        ("authentication", "RSA"),
+        ("encryption", "RC4-128"),
+        ("hash", "MD5"),
+    ]
+    assert suite.security == "insecure"
+
+
+def test_openssl_aliases_resolve_to_the_same_suite_as_the_primary_name() -> None:
+    primary = lookup("DHE-RSA-DES-CBC3-SHA")
+    alias = lookup("EDH-RSA-DES-CBC3-SHA")
+    assert primary is not None and alias is primary
+    assert "EDH-RSA-DES-CBC3-SHA" in primary.openssl_aliases
+
+
+def test_the_header_parser_follows_aliases_and_requires_the_two_facts_to_agree() -> None:
+    import importlib.util
+    import sys
+    from pathlib import Path
+    from typing import Any
+
+    path = Path(__file__).resolve().parents[3] / "scripts" / "generate_ciphersuites.py"
+    spec = importlib.util.spec_from_file_location("generate_ciphersuites_under_test", path)
+    assert spec is not None and spec.loader is not None
+    module: Any = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    spellings = module.parse_openssl_headers()
+    assert spellings["RC4-MD5"][0] == "TLS_RSA_WITH_RC4_128_MD5"
+    assert spellings["EDH-RSA-DES-CBC3-SHA"][1] == spellings["DHE-RSA-DES-CBC3-SHA"][1]
+    rows: list[dict[str, object]] = [
+        {
+            "name": "TLS_X",
+            "code_point": "0x00,0x04",
+            "openssl_name": None,
+            "openssl_aliases": [],
+        },
+        {
+            "name": "TLS_Y",
+            "code_point": "0x00,0x05",
+            "openssl_name": None,
+            "openssl_aliases": [],
+        },
+    ]
+    module.parse_openssl_headers = lambda: {"BAD": ("TLS_X", 5, "X")}  # name says X, code says Y
+    _filled, _added, problems = module.apply_openssl_headers(rows)
+    assert problems and "BAD" in problems[0]

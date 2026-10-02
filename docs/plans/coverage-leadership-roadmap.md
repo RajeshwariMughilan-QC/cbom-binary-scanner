@@ -360,3 +360,12 @@ reach the evidence and the CBOM (`RSA-1024` and `RSA-4096` are different compone
 `SecretKeySpec`, `invokedynamic` string recipes, forward-branch stack merging and .NET method
 attribution are in. The 16/16, 20/20, 14/14 gate refers to a benchmark that is not in the
 repository; the equivalent gate on the checked-in fixtures is in the dossier.
+
+### W4 progress (2026-10-02)
+
+nginx, Apache httpd (`mod_ssl`), HAProxy and `sshd_config`/`ssh_config` parsers landed (dossier
+[0009](../research/0009-server-config-surfaces.md)). Gate: the benchmark nginx.conf is fully
+decomposed (`RC4-MD5` now resolves -- OpenSSL's own headers fill the 97 names the sonar table left
+blank), TLS 1.0 / 1.1, RC4-MD5, DES-CBC3-SHA and a 1024-bit dhparam are flagged with their sources;
+an sshd_config fixture flags `ssh-rsa`, `diffie-hellman-group1-sha1`, `3des-cbc`, `hmac-md5` and
+`hmac-sha1-96`. Not done: OpenSSH key files, client-side (`proxy_ssl_*`, `SSLProxy*`) settings.

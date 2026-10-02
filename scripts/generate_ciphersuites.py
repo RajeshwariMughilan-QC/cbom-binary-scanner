@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -63,6 +64,98 @@ def latest_snapshot() -> Path:
     if not dated:
         raise SystemExit(f"no dated snapshot under {VENDOR_ROOT}")
     return dated[-1]
+
+
+HEADERS_ROOT = REPO_ROOT / "vendor" / "openssl-ssl-headers"
+_DEFINE = re.compile(
+    r"^\s*#\s*define\s+((?:SSL3|TLS1_3|TLS1)_(CK|TXT|RFC))_(\w+)\s+(\"[^\"]*\"|\w+)\s*(?:/\*.*)?$"
+)
+
+
+def parse_openssl_headers() -> dict[str, tuple[str, int | None, str | None]]:
+    """OpenSSL's own suite spellings from ssl3.h and tls1.h.
+
+    Returns `{openssl_name: (iana_name_or_empty, code_point_or_None, defined_as)}`
+    for every `*_TXT_*` define that resolves to a string. The header pairs each
+    suite's three spellings: `*_CK_*` its code point, `*_TXT_*` OpenSSL's name,
+    `*_RFC_*` the IANA name. An alias (`SSL3_CK_EDH_RSA_DES_192_CBC3_SHA`) is a
+    define whose value is another define; it is followed, not guessed.
+    """
+    if not HEADERS_ROOT.is_dir():
+        return {}
+    dated = sorted(p for p in HEADERS_ROOT.iterdir() if p.is_dir())
+    if not dated:
+        return {}
+    defines: dict[tuple[str, str, str], str] = {}
+    for header in ("ssl3.h", "tls1.h"):
+        for line in (dated[-1] / header).read_text(encoding="utf-8").splitlines():
+            found = _DEFINE.match(line)
+            if found:
+                prefix, kind, rest, value = found.groups()
+                defines[(prefix.rsplit("_", 1)[0], kind, rest)] = value
+
+    def resolve(prefix: str, kind: str, name: str, depth: int = 0) -> str | None:
+        value = defines.get((prefix, kind, name))
+        if value is None or depth > 4:
+            return None
+        if value.startswith('"') or value.lower().startswith("0x"):
+            return value
+        # Another define: `SSL3_CK_DHE_RSA_...` -> same prefix, same kind.
+        alias = re.match(r"^(?:SSL3|TLS1_3|TLS1)_(?:CK|TXT|RFC)_(\w+)$", value)
+        return resolve(prefix, kind, alias.group(1), depth + 1) if alias else None
+
+    out: dict[str, tuple[str, int | None, str | None]] = {}
+    for (prefix, kind, name), _value in sorted(defines.items()):
+        if kind != "TXT":
+            continue
+        text = resolve(prefix, "TXT", name)
+        if text is None or not text.startswith('"'):
+            continue
+        rfc = resolve(prefix, "RFC", name)
+        ck = resolve(prefix, "CK", name)
+        code = int(ck, 16) & 0xFFFF if ck and ck.lower().startswith("0x") else None
+        out[text.strip('"')] = (rfc.strip('"') if rfc else "", code, name)
+    return out
+
+
+def apply_openssl_headers(rows: list[dict[str, object]]) -> tuple[int, int, list[str]]:
+    """Fill `openssl_name` and collect aliases from OpenSSL's headers.
+
+    Two independent facts name the suite a header entry belongs to: the IANA
+    name (`*_RFC_*`) and the code point (`*_CK_*`). They must agree; a
+    disagreement is reported and the entry skipped, never resolved by choosing
+    one. Returns (names filled in, aliases added, disagreements).
+    """
+    spellings = parse_openssl_headers()
+    by_iana = {str(r["name"]): r for r in rows}
+    by_code = {str(r["code_point"]).lower(): r for r in rows}
+    filled = added = 0
+    problems: list[str] = []
+    for openssl_name, (iana, code, _define) in spellings.items():
+        by_name_row = by_iana.get(iana) if iana else None
+        by_code_row = (
+            by_code.get(f"{code >> 8:#04x},{code & 0xFF:#04x}") if code is not None else None
+        )
+        if by_name_row is not None and by_code_row is not None and by_name_row is not by_code_row:
+            problems.append(
+                f"{openssl_name}: header RFC name says {by_name_row['name']}, code point says "
+                f"{by_code_row['name']}"
+            )
+            continue
+        row = by_name_row or by_code_row
+        if row is None:
+            continue
+        aliases = row.setdefault("openssl_aliases", [])
+        assert isinstance(aliases, list)
+        if not row["openssl_name"]:
+            row["openssl_name"] = openssl_name
+            filled += 1
+        elif openssl_name != row["openssl_name"] and openssl_name not in aliases:
+            aliases.append(openssl_name)
+            added += 1
+    for row in rows:
+        row["openssl_aliases"] = tuple(sorted(row.get("openssl_aliases", [])))  # type: ignore[call-overload]
+    return filled, added, problems
 
 
 def _clean(value: object) -> str | None:
@@ -122,7 +215,11 @@ def render(rows: list[dict[str, object]], snapshot: Path, agreed: int) -> str:
         "`scripts/generate_ciphersuites.py`.",
         "",
         "Each suite carries the four algorithms its name denotes, plus OpenSSL's and",
-        "GnuTLS's own spellings of it. A TLS 1.3 suite has no separate key-exchange or",
+        "GnuTLS's own spellings of it. OpenSSL names the table leaves blank, and OpenSSL's",
+        "aliases (`EDH-RSA-DES-CBC3-SHA`), come from vendor/openssl-ssl-headers, each",
+        "cross-checked by IANA name against code point.",
+        "",
+        "A TLS 1.3 suite has no separate key-exchange or",
         "authentication algorithm — those are negotiated independently of the suite —",
         "so those fields are `None` rather than a placeholder string.",
         "",
@@ -149,6 +246,7 @@ def render(rows: list[dict[str, object]], snapshot: Path, agreed: int) -> str:
             f"        hash={row['hash']!r},",
             f"        security={row['security']!r},",
             f"        tls_versions={row['tls_versions']!r},",
+            f"        openssl_aliases={row['openssl_aliases']!r},",
             "    ),",
         ]
     lines += [
@@ -161,7 +259,8 @@ def render(rows: list[dict[str, object]], snapshot: Path, agreed: int) -> str:
     ]
     claims: dict[str, list[str]] = {}
     for row in rows:
-        for key in (row["name"], row["openssl_name"], row["gnutls_name"]):
+        keys = (row["name"], row["openssl_name"], row["gnutls_name"], *row["openssl_aliases"])  # type: ignore[misc]
+        for key in keys:
             if key:
                 claims.setdefault(str(key), []).append(str(row["name"]))
     by_name = {row["name"]: row for row in rows}
@@ -195,6 +294,13 @@ def main(argv: list[str]) -> int:
     snapshot = latest_snapshot()
     rows = parse((snapshot / "ciphersuites.json").read_text(encoding="utf-8"))
     agreed, disagreements = cross_check(rows)
+    filled, aliased, header_problems = apply_openssl_headers(rows)
+    if header_problems:
+        for line in header_problems:
+            print(f"  DISAGREEMENT {line}")
+        raise SystemExit(
+            f"{len(header_problems)} OpenSSL header entr(ies) disagree with themselves"
+        )
     if disagreements:
         # Loud rather than lenient, the same rule the OID parser follows: a
         # code-point disagreement between two independent sources is the one
@@ -216,7 +322,8 @@ def main(argv: list[str]) -> int:
     decomposed = sum(1 for r in rows if r["encryption"] and r["hash"])
     print(
         f"wrote {OUTPUT.relative_to(REPO_ROOT)}: {len(rows)} suites, "
-        f"{decomposed} fully decomposed, {agreed} cross-checked against IANA"
+        f"{decomposed} fully decomposed, {agreed} cross-checked against IANA; OpenSSL headers "
+        f"filled {filled} names and {aliased} aliases"
     )
     return 0
 
