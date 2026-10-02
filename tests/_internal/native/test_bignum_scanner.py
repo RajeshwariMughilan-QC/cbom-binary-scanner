@@ -5,27 +5,61 @@ from pathlib import Path
 import pytest
 
 from cbom_binary_scanner._internal.native.bignum_scanner import scan_bignum_constants
+from cbom_binary_scanner._internal.x1.compiled import CURVE_SCAN_PROFILES
 from cbom_binary_scanner._internal.x1.materializer import Representation, materialize
 from cbom_binary_scanner._internal.x1.profiles import ALL_PROFILES, CURVE25519, RSA
+
+# What the pipeline scans with: hand profiles plus the compiled standard curves.
+_SCANNED = ALL_PROFILES + CURVE_SCAN_PROFILES
 
 _CORPUS_ROOT = Path(__file__).parent.parent.parent.parent / "corpus" / "build"
 _CORPUS_LIBSODIUM = _CORPUS_ROOT / "libsodium" / "gcc-O2" / "libsodium.a"
 _CORPUS_OPENSSL = _CORPUS_ROOT / "openssl" / "gcc-O2" / "libcrypto.a"
 
 
-def test_finds_a_synthetically_embedded_curve25519_prime() -> None:
+def _be(value: int, width: int) -> bytes:
+    return materialize(value, width, (Representation.BIG_ENDIAN,))[Representation.BIG_ENDIAN]
+
+
+def test_a_structured_prime_alone_is_not_a_curve() -> None:
+    """The Curve25519 prime is 7F FF..FF ED: two informative bytes in 32. Fill,
+    padding and resources contain such runs; on its own it identifies nothing."""
     prime = CURVE25519.big_integer_constants[0].value
-    pattern = materialize(prime, 32, (Representation.BIG_ENDIAN,))[Representation.BIG_ENDIAN]
-    data = b"padding-before" + pattern + b"padding-after"
+    assert scan_bignum_constants(b"padding-before" + _be(prime, 32) + b"after", _SCANNED) == ()
 
-    hits = scan_bignum_constants(data, (CURVE25519,))
 
-    matches = [
-        h for h in hits if h.constant_name == "p" and h.representation is Representation.BIG_ENDIAN
+def test_a_structured_prime_is_reported_beside_an_informative_parameter() -> None:
+    prime = CURVE25519.big_integer_constants[0].value
+    order = next(
+        c.value
+        for p in CURVE_SCAN_PROFILES
+        if p.registry_ref == "curve25519"
+        for c in p.big_integer_constants
+        if c.name == "n"
+    )
+    data = b"padding-before" + _be(prime, 32) + b"--" + _be(order, 32)
+
+    hits = scan_bignum_constants(data, _SCANNED)
+
+    prime_hits = [
+        h
+        for h in hits
+        if h.registry_ref == "curve25519"
+        and h.constant_name == "p"
+        and h.representation is Representation.BIG_ENDIAN
     ]
-    assert len(matches) == 1
-    assert matches[0].offset == len(b"padding-before")
-    assert matches[0].registry_ref == "curve25519"
+    assert len(prime_hits) == 1
+    assert prime_hits[0].offset == len(b"padding-before")
+    assert any(h.registry_ref == "curve25519" and h.constant_name == "n" for h in hits)
+
+
+def test_pkcs1_padding_and_ff_fill_are_not_secp521r1() -> None:
+    """Measured false positives: P-521's prime is 0x01 then 65 bytes of FF —
+    exactly a PKCS#1 v1.5 signature pad, and a run of FF fill."""
+    pkcs1_pad = b"\x00\x01" + b"\xff" * 202 + b"\x00"
+    fill = b"\xff" * 4096 + (1).to_bytes(8, "little")
+    for data in (pkcs1_pad, fill):
+        assert not {h.registry_ref for h in scan_bignum_constants(data, _SCANNED)}
 
 
 def test_finds_no_hits_in_unrelated_data() -> None:
@@ -50,9 +84,12 @@ def test_real_corpus_libsodium_contains_the_curve25519_prime() -> None:
     the value is tightly packed at 32 bytes — see the module docstring in
     bignum_scanner.py for why that's expected, not a bug)."""
     data = _CORPUS_LIBSODIUM.read_bytes()
-    hits = scan_bignum_constants(data, (CURVE25519,))
+    hits = scan_bignum_constants(data, _SCANNED)
     assert any(
-        h.constant_name == "p" and h.representation is Representation.LE64_LIMBS for h in hits
+        h.registry_ref == "curve25519"
+        and h.constant_name == "p"
+        and h.representation is Representation.LE64_LIMBS
+        for h in hits
     )
 
 
@@ -78,7 +115,7 @@ def test_real_corpus_openssl_contains_phase3_profile_bignum_constants() -> None:
     the only thing that ever matched was the two-byte `a24`.
     """
     data = _CORPUS_OPENSSL.read_bytes()
-    hits = scan_bignum_constants(data, ALL_PROFILES)
+    hits = scan_bignum_constants(data, _SCANNED)
     refs = {h.registry_ref for h in hits}
 
     # Long, distinctive constants: still found, and these are the real ones.

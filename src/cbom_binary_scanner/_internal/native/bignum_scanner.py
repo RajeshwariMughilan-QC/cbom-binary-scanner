@@ -78,6 +78,30 @@ _CURVE_FAMILIES_WITH_RADIX_FORMS = frozenset({"montgomery-curve", "twisted-edwar
 # zeroes, which is longer but no more distinctive.
 _MIN_FINGERPRINT_BYTES = 16
 
+# Width is not information either. Every standard curve prime is a special
+# form chosen for fast reduction — P-521's is 2**521 - 1, P-224's
+# 2**224 - 2**96 + 1 — so as bytes it is runs of FF and 00 with one to three
+# other bytes: 66 bytes wide, ~1 byte of content. Those runs occur in
+# padding, resources and fill: P-224's prime matched in 28 of 1,232 System32
+# files, P-521's is exactly PKCS#1 v1.5 padding, and Chakra.dll "contained"
+# Ed448, X448 and P-192.
+#
+# **Measured, not chosen.** Across every scannable constant (hand profiles
+# plus the compiled standard-curve set), the share of bytes that are neither
+# 00 nor FF is bimodal: <= 10% (13 primes, six `a = p - 3`, Ed448's `d`, one
+# `gy`) or >= 50% (everything else), nothing between. The threshold sits in
+# the gap. Such a *structured* constant is never evidence on its own: it is
+# reported only where the same identity also matched an informative
+# parameter (b, n, a generator coordinate) in the same file. Cost: X448,
+# whose standard parameters are all structured or tiny, is no longer found
+# by constants alone — symbols and OIDs still find it.
+_MIN_INFORMATIVE_FRACTION = 0.25
+
+
+def _is_informative(value: int) -> bool:
+    raw = value.to_bytes(_byte_length_for(value), "big")
+    return sum(b not in (0x00, 0xFF) for b in raw) >= _MIN_INFORMATIVE_FRACTION * len(raw)
+
 
 @dataclass(frozen=True)
 class BignumHit:
@@ -119,7 +143,7 @@ def _find_all(data: bytes, pattern: bytes) -> list[int]:
 @cache
 def _pattern_table(
     profiles: tuple[DetectionProfile, ...],
-) -> tuple[tuple[bytes, tuple[tuple[str, str, Representation], ...]], ...]:
+) -> tuple[tuple[bytes, tuple[tuple[str, str, Representation, bool], ...]], ...]:
     """Distinct byte pattern -> every claim that pattern satisfies.
 
     Two savings, both measured rather than assumed on a 10 MiB buffer with
@@ -137,7 +161,7 @@ def _pattern_table(
       of a thousand-file archive was re-materializing every constant a
       thousand times. Cheap per call (~1 ms) and pure waste at scale.
     """
-    claims: dict[bytes, list[tuple[str, str, Representation]]] = {}
+    claims: dict[bytes, list[tuple[str, str, Representation, bool]]] = {}
     for profile in profiles:
         modulus = next((c.value for c in profile.big_integer_constants if c.is_modulus), None)
         for constant in profile.big_integer_constants:
@@ -151,22 +175,30 @@ def _pattern_table(
                 representations,
                 modulus=modulus if needs_modulus else None,
             )
+            informative = _is_informative(constant.value)
             for rep, pattern in variants.items():
                 if not pattern:
                     continue
-                claims.setdefault(pattern, []).append((profile.registry_ref, constant.name, rep))
+                claims.setdefault(pattern, []).append(
+                    (profile.registry_ref, constant.name, rep, informative)
+                )
     return tuple((pattern, tuple(entries)) for pattern, entries in claims.items())
 
 
 def scan_bignum_constants(
     data: bytes, profiles: tuple[DetectionProfile, ...]
 ) -> tuple[BignumHit, ...]:
-    hits: list[BignumHit] = []
+    hits: list[tuple[BignumHit, bool]] = []
     for pattern, claims in _pattern_table(profiles):
         offsets = _find_all(data, pattern)
         if not offsets:
             continue
-        for registry_ref, constant_name, rep in claims:
+        for registry_ref, constant_name, rep, informative in claims:
             for offset in offsets:
-                hits.append(BignumHit(registry_ref, constant_name, rep, offset))
-    return tuple(hits)
+                hits.append((BignumHit(registry_ref, constant_name, rep, offset), informative))
+    # A structured constant (see `_MIN_INFORMATIVE_FRACTION`) stands only beside
+    # an informative one for the same identity; alone it is fill, not a curve.
+    corroborated = {hit.registry_ref for hit, informative in hits if informative}
+    return tuple(
+        hit for hit, informative in hits if informative or hit.registry_ref in corroborated
+    )
