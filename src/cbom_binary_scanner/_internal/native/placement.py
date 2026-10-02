@@ -34,7 +34,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from cbom_binary_scanner._internal.native.ar_archive import is_archive
+from cbom_binary_scanner._internal.native.ar_archive import is_archive, members
 
 _ELF_MAGIC = b"\x7fELF"
 _PE_MAGIC = b"PE\x00\x00"
@@ -322,3 +322,37 @@ def sections_of(data: bytes) -> tuple[Section, ...]:
     if data.startswith(_MZ_MAGIC):
         return _sections_pe(data)
     return ()
+
+
+# Joins executable sections so a byte pattern can never straddle two of them:
+# every hardware-instruction pattern needs a nonzero opcode byte after its
+# prefix, which a run of zeros cannot supply.
+_SECTION_SEPARATOR = b"\x00" * 4
+
+
+def executable_bytes(data: bytes) -> bytes | None:
+    """The bytes of every executable section, or ``None`` when the format's
+    sections cannot be read (Mach-O, raw firmware, an ELF without section
+    headers) — "unknown", which the caller must not confuse with "no code".
+
+    An archive is walked member by member, since each object file carries its
+    own section headers. Data, resources, debug info, overlays and an
+    Authenticode blob are all outside the result, which is the point: an
+    instruction pattern found there is a coincidence, not an instruction.
+    """
+    if is_archive(data):
+        chunks = [
+            member[s.file_offset : s.file_offset + s.size]
+            for _, member in members(data)
+            for s in sections_of(member)
+            if s.executable and s.occupies_file
+        ]
+        return _SECTION_SEPARATOR.join(chunks)
+    sections = sections_of(data)
+    if not sections:
+        return None
+    return _SECTION_SEPARATOR.join(
+        data[s.file_offset : s.file_offset + s.size]
+        for s in sections
+        if s.executable and s.occupies_file
+    )

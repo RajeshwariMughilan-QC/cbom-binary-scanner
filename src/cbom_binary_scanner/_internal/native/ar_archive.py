@@ -73,6 +73,14 @@ def _members(data: bytes) -> list[tuple[str, bytes]]:
     return members
 
 
+def members(data: bytes) -> list[tuple[str, bytes]]:
+    """Every complete member of an `ar` archive, as `(raw header name, bytes)`.
+    The symbol table (`/`) and long-name table (`//`) are included — they are
+    members too; a caller wanting object files filters on the bytes, not the
+    name."""
+    return _members(data)
+
+
 def _parse_index(body: bytes) -> tuple[str, ...]:
     """The `/` member: count, offsets, then that many NUL-terminated names."""
     if len(body) < 4:

@@ -73,43 +73,64 @@ class HardwareCryptoHint:
         return self.aes_ni or self.pclmulqdq or self.sha_extensions or self.arm_crypto_extension
 
 
-def _contains_legacy_opcode(data: bytes, prefix: bytes, opcodes: frozenset[int]) -> bool:
-    start = 0
-    while True:
+def _count_legacy_opcode(data: bytes, prefix: bytes, opcodes: frozenset[int], limit: int) -> int:
+    hits = start = 0
+    while hits < limit:
         idx = data.find(prefix, start)
         if idx == -1:
-            return False
+            break
         next_byte_idx = idx + len(prefix)
         if next_byte_idx < len(data) and data[next_byte_idx] in opcodes:
-            return True
+            hits += 1
         start = idx + 1
+    return hits
 
 
-def _contains_vex_opcode(data: bytes, opcode_map: int, opcodes: frozenset[int]) -> bool:
-    start = 0
-    while True:
+def _count_vex_opcode(data: bytes, opcode_map: int, opcodes: frozenset[int], limit: int) -> int:
+    hits = start = 0
+    while hits < limit:
         idx = data.find(bytes([_VEX3_PREFIX]), start)
         if idx == -1 or idx + 4 > len(data):
-            return False
+            break
         byte1, byte2, opcode = data[idx + 1], data[idx + 2], data[idx + 3]
         if (byte1 & 0b00011111) == opcode_map and (byte2 & 0b11) == _PP_66 and opcode in opcodes:
-            return True
+            hits += 1
         start = idx + 1
+    return hits
 
 
-def detect_hardware_crypto(data: bytes) -> HardwareCryptoHint:
-    aes_ni = (
-        _contains_legacy_opcode(data, _AESNI_LEGACY_PREFIX, _AESNI_OPCODES)
-        or _AESKEYGENASSIST_LEGACY in data
-        or _contains_vex_opcode(data, _MAP_0F38, _AESNI_OPCODES)
-        or _contains_vex_opcode(data, _MAP_0F3A, frozenset({0xDF}))
-    )
-    pclmulqdq = _PCLMULQDQ_LEGACY in data or _contains_vex_opcode(
-        data, _MAP_0F3A, frozenset({0x44})
-    )
+def _count_fixed(data: bytes, needle: bytes, limit: int) -> int:
+    hits = start = 0
+    while hits < limit:
+        idx = data.find(needle, start)
+        if idx == -1:
+            break
+        hits += 1
+        start = idx + 1
+    return hits
+
+
+def detect_hardware_crypto(data: bytes, *, min_x86_hits: int = 1) -> HardwareCryptoHint:
+    """Which instruction families appear in ``data``.
+
+    ``min_x86_hits`` is how many matching instructions of a family it takes
+    to report it. One is right for a hand-built fixture; the pipeline asks for
+    more, because the x86 patterns are short (3-4 bytes, with masked fields)
+    and coincide with ordinary bytes roughly once per 2-6 MiB, while any real
+    implementation issues one instruction per round — AES-128 alone is ten.
+    The Arm patterns are fixed 32-bit words, rare enough by chance that one
+    hit stays a hit.
+    """
+    n = min_x86_hits
+    aes_hits = _count_legacy_opcode(data, _AESNI_LEGACY_PREFIX, _AESNI_OPCODES, n)
+    aes_hits += _count_fixed(data, _AESKEYGENASSIST_LEGACY, n - aes_hits)
+    aes_hits += _count_vex_opcode(data, _MAP_0F38, _AESNI_OPCODES, n - aes_hits)
+    aes_hits += _count_vex_opcode(data, _MAP_0F3A, frozenset({0xDF}), n - aes_hits)
+    clmul_hits = _count_fixed(data, _PCLMULQDQ_LEGACY, n)
+    clmul_hits += _count_vex_opcode(data, _MAP_0F3A, frozenset({0x44}), n - clmul_hits)
     return HardwareCryptoHint(
-        aes_ni=aes_ni,
-        pclmulqdq=pclmulqdq,
-        sha_extensions=_contains_legacy_opcode(data, _SHA256_PREFIX, _SHA256_OPCODES),
+        aes_ni=aes_hits >= n,
+        pclmulqdq=clmul_hits >= n,
+        sha_extensions=_count_legacy_opcode(data, _SHA256_PREFIX, _SHA256_OPCODES, n) >= n,
         arm_crypto_extension=any(instr in data for instr in _ARM_AES_INSTRUCTIONS),
     )
