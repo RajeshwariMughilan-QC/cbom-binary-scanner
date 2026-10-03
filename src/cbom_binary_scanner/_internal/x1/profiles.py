@@ -40,19 +40,19 @@ from cbom_binary_scanner._internal.x1.cipher_tables_generated import (
     SM4_SBOX,
 )
 from cbom_binary_scanner._internal.x1.derivations import (
-    compute_sha224_initial_words,
-    compute_sha512t_initial_words,
     SHA1_INITIAL_HASH,
     compute_aes_sbox,
     compute_keccak_round_constants,
     compute_md5_t_table,
     compute_ml_dsa_ntt_zetas,
     compute_ml_kem_ntt_zetas,
+    compute_sha224_initial_words,
     compute_sha256_initial_hash,
     compute_sha256_round_constants,
     compute_sha384_initial_hash,
     compute_sha512_initial_hash,
     compute_sha512_round_constants,
+    compute_sha512t_initial_words,
 )
 from cbom_binary_scanner._internal.x1.des_tables_generated import DES_SPTRANS_OPENSSL_LE
 from cbom_binary_scanner._internal.x1.primitive_tables_generated import (

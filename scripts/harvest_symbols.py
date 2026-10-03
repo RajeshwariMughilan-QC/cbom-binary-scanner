@@ -75,6 +75,12 @@ _LIBRARY_PREFIXES: tuple[tuple[str, str], ...] = (
     ("wolfssl", "wc_"),
     ("libsodium", "crypto_"),
     ("nss", "PK11_"),
+    ("nss", "CKM_"),
+    ("nettle", "nettle_"),
+    ("libgcrypt", "gcry_"),
+    ("botan", "botan_"),
+    ("libtomcrypt", "_desc"),
+    ("libressl", "EVP_"),
 )
 
 
@@ -118,6 +124,21 @@ def manifest_symbols() -> set[str]:
             parts = line.split()
             if parts:
                 names.add(parts[0])
+    # Dossier 0011: LibreSSL and libsodium publish export lists too (ISC-family
+    # licences, read from the vendored COPYING/LICENSE). GnuTLS (LGPL) and NSS
+    # (MPL) lists are not vendored; their exports come from the corpus .dynsym.
+    for vendor_dir, filename in (
+        ("libressl-symbols", "Symbols.list"),
+        ("libsodium-symbols", "emscripten-symbols.def"),
+    ):
+        root = REPO_ROOT / "vendor" / vendor_dir
+        for snapshot in sorted(root.glob("*/"))[-1:]:
+            path = snapshot / filename
+            if path.is_file():
+                for line in path.read_text(encoding="utf-8").splitlines():
+                    parts = line.split()
+                    if parts:
+                        names.add(parts[0].removeprefix("_"))  # emscripten adds "_"
     return names
 
 
@@ -145,7 +166,10 @@ def in_public_prefix(symbol: str, library: str) -> bool:
     See docs/research/0004-attribution-rule-validation.md.
     """
     prefixes = [p for lib, p in _LIBRARY_PREFIXES if lib == library]
-    return not prefixes or any(symbol.startswith(p) for p in prefixes)
+    # a leading "_" marks a suffix convention (LibTomCrypt `aes_desc`)
+    return not prefixes or any(
+        symbol.endswith(p) if p.startswith("_") else symbol.startswith(p) for p in prefixes
+    )
 
 
 def is_crypto_shaped(symbol: str, library: str) -> bool:

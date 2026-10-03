@@ -88,6 +88,9 @@ class _Pkg:
 # when its presence names an algorithm. `crypto/subtle` and `crypto/internal/
 # alias` are real crypto packages that name nothing, so they are absent rather
 # than mapped to a vague label.
+# So are `crypto/elliptic`, `crypto/cipher`, `crypto/internal/nistec` and
+# `crypto/internal/bigmod`: their labels were junk on the benchmark (0011);
+# the curves and modes they serve are reported by name elsewhere.
 _PACKAGES: dict[str, _Pkg] = {
     # --- Asymmetric: quantum-vulnerable, each one a migration ticket. -------
     "crypto/rsa": _Pkg("rsa", GoCryptoKind.ASYMMETRIC, "RSA operation"),
@@ -95,15 +98,8 @@ _PACKAGES: dict[str, _Pkg] = {
     "crypto/ecdsa": _Pkg("ecdsa", GoCryptoKind.ASYMMETRIC, "ECDSA signature"),
     "crypto/ed25519": _Pkg("ed25519", GoCryptoKind.ASYMMETRIC, "EdDSA signature"),
     "crypto/ecdh": _Pkg("ecdh", GoCryptoKind.ASYMMETRIC, "elliptic-curve key agreement"),
-    "crypto/elliptic": _Pkg("elliptic-curve", GoCryptoKind.ASYMMETRIC, "elliptic-curve arithmetic"),
-    "crypto/internal/nistec": _Pkg(
-        "nist-curves", GoCryptoKind.ASYMMETRIC, "NIST curve point arithmetic"
-    ),
     "crypto/internal/edwards25519": _Pkg(
         "ed25519", GoCryptoKind.ASYMMETRIC, "Edwards-curve field arithmetic"
-    ),
-    "crypto/internal/bigmod": _Pkg(
-        "modular-arithmetic", GoCryptoKind.ASYMMETRIC, "constant-time modular arithmetic"
     ),
     "golang.org/x/crypto/curve25519": _Pkg(
         "curve25519", GoCryptoKind.ASYMMETRIC, "X25519 key agreement"
@@ -125,9 +121,6 @@ _PACKAGES: dict[str, _Pkg] = {
     "crypto/aes": _Pkg("aes", GoCryptoKind.SYMMETRIC, "AES block cipher"),
     "crypto/des": _Pkg("des", GoCryptoKind.SYMMETRIC, "DES/3DES block cipher"),
     "crypto/rc4": _Pkg("rc4", GoCryptoKind.SYMMETRIC, "RC4 stream cipher"),
-    "crypto/cipher": _Pkg(
-        "block-cipher-mode", GoCryptoKind.SYMMETRIC, "block cipher mode of operation"
-    ),
     "crypto/chacha20poly1305": _Pkg(
         "chacha20-poly1305", GoCryptoKind.SYMMETRIC, "AEAD construction"
     ),

@@ -387,6 +387,7 @@ _BETWEEN_CIPHER_AND_MODE = frozenset({"ede", "ede3", "crypt"})
 # Composed onto a cipher (EVP_aes_128_ocb, EVP_aes_128_siv) but kept out of
 # _CIPHER_MODES, which also gates the SEED/IDEA word rule.
 _AEAD_MODES = frozenset({"ocb", "siv"})
+_SP800_108 = re.compile(r"sp_?800_?108", re.IGNORECASE)
 _MODE_REF = {"cfb1": "cfb", "cfb8": "cfb", "cfb64": "cfb", "ofb64": "ofb", "wrap": "kw"}
 
 
@@ -496,6 +497,9 @@ def registry_ref_of(symbol: str, library: str = "") -> str | None:
         # a libc random-number API whose generator is platform-defined
         # (ChaCha20 on OpenBSD/macOS), not a use of the RC4 cipher
         return "csprng"
+    if _SP800_108.search(symbol):
+        # NIST SP 800-108 names KBKDF by its document number (Botan::SP800_108_Counter)
+        return "kbkdf"
     matched = [t for t in _w1_matched(symbol) if _in_context(t, parts, symbol)]
     if not matched:
         if library in _LIBRARY_BARE_SHA and _bare_sha(parts):

@@ -47,6 +47,9 @@ VENDOR_ROOT = Path(__file__).resolve().parent.parent / "vendor"
 # "MPL-2.0" is the second file-level-copyleft entry (after APSL-2.0): Mozilla's
 # server-side TLS guidelines JSON is vendored unmodified with its LICENSE and read at
 # generation time for the minimum DH size; nothing MPL-covered is edited or compiled in.
+# "ISC" (dossier 0011) is MIT-equivalent: libsodium's and LibreSSL's export lists. LibreSSL's
+# inherited code is under the BSD-style OpenSSL + SSLeay licences (notice-preserving, no
+# copyleft); only exported symbol names are read, at generation time.
 _PERMITTED_LICENCE_MARKERS = (
     "Apache-2.0",
     "MIT",
@@ -55,6 +58,7 @@ _PERMITTED_LICENCE_MARKERS = (
     "APSL-2.0",
     "IETF Trust",
     "MPL-2.0",
+    "ISC",
 )
 
 
