@@ -40,6 +40,7 @@ from cbom_binary_scanner._internal.evidence import (
     build_algorithm_evidence,
 )
 from cbom_binary_scanner._internal.native.api_markers import ApiFamily, find_api_markers
+from cbom_binary_scanner._internal.native.cng_literals import find_cng_algorithms
 from cbom_binary_scanner._internal.native.elf import parse_elf
 from cbom_binary_scanner._internal.native.hardware import detect_hardware_crypto
 from cbom_binary_scanner._internal.native.macho import (
@@ -187,11 +188,16 @@ def analyze_native_metadata(
             seen_ambiguous = True
         elif hit.family in (
             ApiFamily.WINDOWS_CNG,
+            ApiFamily.WINDOWS_CAPI,
             ApiFamily.PKCS11,
             ApiFamily.APPLE_COMMON_CRYPTO,
             ApiFamily.GENERIC_ASYMMETRIC_OPERATION,
         ):
             coverage.append(CoverageRecord(CoverageFlag.LINKED_CRYPTO_LIBRARIES, detail=hit.marker))
+
+    # W6: CNG algorithm-identifier literals beside a CNG entry point (dossier 0013).
+    for algorithm_name, identifier in find_cng_algorithms(data):
+        emit(algorithm_name, "CNG algorithm provider", f"cng-literal:{identifier}")
 
     # W1b: the rules over the binary's own symbol tables, for algorithms the
     # exact table above did not already name. A name it attributed is never

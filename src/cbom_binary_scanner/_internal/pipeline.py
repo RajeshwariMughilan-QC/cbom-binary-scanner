@@ -111,6 +111,7 @@ from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 from cbom_binary_scanner._internal.result import ScanResult
 from cbom_binary_scanner._internal.x1.ciphersuites import decompose
 from cbom_binary_scanner._internal.x1.compiled import CURVE_SCAN_PROFILES
+from cbom_binary_scanner._internal.x1.group_profiles import GROUP_PROFILES
 from cbom_binary_scanner._internal.x1.profiles import ALL_PROFILES
 
 _NATIVE_LIBRARY_EXTENSIONS = (".so", ".dll", ".dylib")
@@ -295,7 +296,7 @@ def _promote_bignum_hits(
     xrefs: XrefIndex | None = None,
 ) -> list[EvidenceRecord]:
     records = []
-    for hit in scan_bignum_constants(data, ALL_PROFILES + CURVE_SCAN_PROFILES):
+    for hit in scan_bignum_constants(data, ALL_PROFILES + CURVE_SCAN_PROFILES + GROUP_PROFILES):
         records.append(
             build_algorithm_evidence(
                 evidence_id=_next_id(id_counter),

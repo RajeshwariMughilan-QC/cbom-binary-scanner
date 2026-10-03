@@ -22,6 +22,7 @@ from cbom_binary_scanner._internal.artifact_config.certificates import (
     find_standalone_pem_keys,
     parse_der_key,
     parse_x509_certificate,
+    pem_key_algorithms,
 )
 from cbom_binary_scanner._internal.artifact_config.haproxy_config import parse_haproxy_config
 from cbom_binary_scanner._internal.artifact_config.include_resolver import IncludeContext
@@ -42,6 +43,7 @@ from cbom_binary_scanner._internal.artifact_config.spring_config import (
     yaml_available,
 )
 from cbom_binary_scanner._internal.artifact_config.ssh_config import parse_ssh_config
+from cbom_binary_scanner._internal.artifact_config.ssh_keys import MARK_BEGIN, find_ssh_keys
 from cbom_binary_scanner._internal.artifact_config.tls_policy import ServerConfigResult
 from cbom_binary_scanner._internal.evidence import (
     CertificateMaterial,
@@ -164,6 +166,7 @@ def _parse_certificate_and_key_findings(
         coverage.append(CoverageFlag.CERT_PARSE_FAILED)
 
     findings.extend(find_standalone_pem_keys(data))
+    findings.extend(SpecificAlgorithm(name=name) for name in pem_key_algorithms(data))
     return findings, coverage
 
 
@@ -235,6 +238,7 @@ def find_artifact_config(
             b"-----BEGIN PRIVATE KEY-----",
             b"-----BEGIN RSA PRIVATE KEY-----",
             b"-----BEGIN EC PRIVATE KEY-----",
+            b"-----BEGIN DSA PRIVATE KEY-----",
             b"-----BEGIN ENCRYPTED PRIVATE KEY-----",
             b"-----BEGIN PUBLIC KEY-----",
         )
@@ -242,6 +246,11 @@ def find_artifact_config(
         findings, coverage = _parse_certificate_and_key_findings(data)
         return ArtifactConfigResult(
             findings=tuple(findings), coverage=tuple(coverage), source="certificate_or_key"
+        )
+
+    if MARK_BEGIN in data[:_CONTENT_LOOKUP_MAX_BYTES]:
+        return ArtifactConfigResult(
+            findings=find_ssh_keys(data[:_CONTENT_LOOKUP_MAX_BYTES]), coverage=(), source="ssh_key"
         )
 
     if data.startswith(_JKS_MAGIC) or data.startswith(_JCEKS_MAGIC):
@@ -307,6 +316,10 @@ def find_artifact_config(
     server_result = _sniff_server_config(data, filename, include)
     if server_result is not None and (server_result.findings or server_result.coverage):
         return server_result
+
+    ssh_keys = find_ssh_keys(window)
+    if ssh_keys:
+        return ArtifactConfigResult(findings=ssh_keys, coverage=(), source="ssh_key")
 
     if any(marker in window for marker in _JAVA_SECURITY_MARKERS):
         java_findings = parse_java_security_policy(text)

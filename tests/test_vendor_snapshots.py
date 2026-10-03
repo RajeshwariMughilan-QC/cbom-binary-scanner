@@ -50,6 +50,9 @@ VENDOR_ROOT = Path(__file__).resolve().parent.parent / "vendor"
 # "ISC" (dossier 0011) is MIT-equivalent: libsodium's and LibreSSL's export lists. LibreSSL's
 # inherited code is under the BSD-style OpenSSL + SSLeay licences (notice-preserving, no
 # copyleft); only exported symbol names are read, at generation time.
+# "BSD" is for OpenSSH's own format documents and sshkey.c (`openssh-key-format`), whose
+# LICENCE states every component is "under a BSD licence, or a licence more free than that";
+# read by tests only, to check the key-file parser's format literals, never compiled in.
 _PERMITTED_LICENCE_MARKERS = (
     "Apache-2.0",
     "MIT",
@@ -59,6 +62,7 @@ _PERMITTED_LICENCE_MARKERS = (
     "IETF Trust",
     "MPL-2.0",
     "ISC",
+    "BSD",
 )
 
 

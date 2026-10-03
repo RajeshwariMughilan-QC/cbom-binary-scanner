@@ -363,6 +363,17 @@ _X1_ASYMMETRIC: dict[str, RegistryEntry] = {
         ("ED448", "signature", "ML-DSA (FIPS 204)", False),
         ("MODPGROUP14", "key-agree", "ML-KEM (FIPS 203)", True),
         ("MODPGROUP16", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("MODPGROUP1", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("MODPGROUP2", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("MODPGROUP5", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("MODPGROUP15", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("MODPGROUP17", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("MODPGROUP18", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("FFDHE2048", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("FFDHE3072", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("FFDHE4096", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("FFDHE6144", "key-agree", "ML-KEM (FIPS 203)", True),
+        ("FFDHE8192", "key-agree", "ML-KEM (FIPS 203)", True),
     )
 }
 # `ed25519` (x1's registry_ref) normalizes to the same key as the JVM/.NET-style
@@ -582,6 +593,7 @@ _X3_ADDITIONS: dict[str, RegistryEntry] = {
         ),
         ("SEED", "block-cipher", "SEED", 128, None, None, True, "RFC 4269"),
         ("ARIA", "block-cipher", "ARIA", None, None, None, True, "RFC 5794"),
+        ("TWOFISH", "block-cipher", "Twofish", None, None, None, True, "Twofish paper (1998)"),
         ("SM4", "block-cipher", "SM4", 128, None, None, True, "RFC 8998"),
     )
 }

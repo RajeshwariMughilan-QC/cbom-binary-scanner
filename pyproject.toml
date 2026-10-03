@@ -27,6 +27,8 @@ dependencies = [
 [project.scripts]
 # The package was importable but not runnable until this existed.
 cbom-scan = "cbom_binary_scanner._internal.cli:main"
+# Interactive: asks what to scan, writes a readable text report.
+cbom-wizard = "cbom_binary_scanner._internal.wizard:main"
 
 [project.optional-dependencies]
 dev = [

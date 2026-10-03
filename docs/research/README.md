@@ -79,3 +79,16 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   — 51 inputs rebuilt by script, two provenance-labelled ground truths (the blind native
   reference; a source-derived managed/config one), junk and false-attribution defined so
   they cannot be gamed by hand, and the W7 defects the first frozen run exposed.
+- [0012 — Finite-field DH groups and Twofish tables](0012-dh-groups-and-twofish-constants.md) —
+  W5 second slice: 13 MODP/FFDHE primes parsed from RFC 2409/3526/7919 and checked against the
+  RFCs' closed forms and OpenSSL; Twofish q0/q1 derived from the paper's t-tables and equal to
+  Go's and Bouncy Castle's, with a full-cipher KAT.
+- [0013 — Windows CNG algorithm-id literals and CAPI imports](0013-windows-cng-capi-literals.md)
+  — W6: UTF-16 `BCRYPT_*_ALGORITHM` literals from the generated windows-rs table, reported only
+  as whole wide strings beside a CNG entry point; CAPI as an API-family marker. certutil.exe
+  0 -> 14 algorithms. CALG_* ids not done: no vendored source.
+- [0014 — OpenSSH key files and Match/Host scope](0014-openssh-keys-and-config-scope.md) —
+  public keys (.pub, authorized_keys, known_hosts) by self-verifying blobs, openssh-key-v1
+  private keys with cipher/KDF/rounds from the plaintext header, PEM DSA and key algorithms;
+  sshd/ssh_config weaknesses carry their Match/Host scope. Literals checked against OpenSSH's
+  vendored PROTOCOL.key and sshkey.c.

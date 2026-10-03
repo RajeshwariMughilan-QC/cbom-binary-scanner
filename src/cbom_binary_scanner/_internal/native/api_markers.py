@@ -35,6 +35,7 @@ from cbom_binary_scanner._internal.x1.schema import DetectionProfile
 
 class ApiFamily(Enum):
     WINDOWS_CNG = "windows_cng"
+    WINDOWS_CAPI = "windows_capi"
     APPLE_COMMON_CRYPTO = "apple_common_crypto"
     PKCS11 = "pkcs11"
     GENERIC_ASYMMETRIC_OPERATION = "generic_asymmetric_operation"
@@ -53,6 +54,17 @@ _GENERIC_MARKERS: dict[ApiFamily, tuple[str, ...]] = {
         "BCryptEncrypt",
         "BCryptDecrypt",
         "NCryptOpenStorageProvider",
+    ),
+    # advapi32.dll exports, as windows-rs declares them (dossier 0013).
+    ApiFamily.WINDOWS_CAPI: (
+        "CryptAcquireContextW",
+        "CryptAcquireContextA",
+        "CryptCreateHash",
+        "CryptGenKey",
+        "CryptImportKey",
+        "CryptDeriveKey",
+        "CryptEncrypt",
+        "CryptDecrypt",
     ),
     ApiFamily.APPLE_COMMON_CRYPTO: (
         "CCCryptorCreate",

@@ -51,6 +51,7 @@ jobs:
       - run: python scripts/generate_identity.py --check
       - run: python scripts/generate_des_tables.py --check
       - run: python scripts/generate_primitive_tables.py --check
+      - run: python scripts/generate_group_constants.py --check
       - run: python scripts/generate_network_policy.py --check
       - run: python scripts/generate_hooks.py --check
       # Last: the compiler reads every table above, so a stale input
