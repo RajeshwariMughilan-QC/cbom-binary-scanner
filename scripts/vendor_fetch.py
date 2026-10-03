@@ -488,6 +488,65 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="ietf-dh-groups",
+        license_note=(
+            "Internet Society (RFC 2409/3526: Full Copyright Statement permits unmodified "
+            "copies) or IETF Trust (RFC 7919: Trust Legal Provisions) -- RFC text "
+            "reproduced unmodified, read at generation time only"
+        ),
+        why=(
+            "W5 finite-field Diffie-Hellman groups: the Oakley/MODP primes (RFC 2409 "
+            "section 6, RFC 3526) and the negotiated FFDHE groups (RFC 7919 appendix A). "
+            "`scripts/generate_group_constants.py` parses each prime out of the RFC text and "
+            "refuses one that disagrees with the closed form the RFC states beside it."
+        ),
+        files=(
+            ("rfc2409.txt", "https://www.rfc-editor.org/rfc/rfc2409.txt"),
+            ("rfc3526.txt", "https://www.rfc-editor.org/rfc/rfc3526.txt"),
+            ("rfc7919.txt", "https://www.rfc-editor.org/rfc/rfc7919.txt"),
+        ),
+    ),
+    Source(
+        name="twofish-reference",
+        license_note=(
+            "MIT (bcgit/bc-java LICENSE.html) and BSD-3-Clause (golang/crypto LICENSE) -- "
+            "read at generation time and by the known-answer tests only"
+        ),
+        why=(
+            "W5 Twofish tables. The Twofish paper is not an RFC and is not redistributable; "
+            "Go's test suite carries the paper's 4-bit permutations t0..t3 (section 4.3.5), "
+            "from which `scripts/generate_group_constants.py` derives q0/q1 and requires them to "
+            "equal the tables in two independently written implementations (Go, Bouncy "
+            "Castle). Both projects' test vectors are the behavioural KAT."
+        ),
+        files=(
+            (
+                "bc-LICENSE.html",
+                "https://raw.githubusercontent.com/bcgit/bc-java/6d7d611b9dcb20c59b2172975ba2a863f17705dc/LICENSE.html",
+            ),
+            (
+                "TwofishEngine.java",
+                "https://raw.githubusercontent.com/bcgit/bc-java/6d7d611b9dcb20c59b2172975ba2a863f17705dc/core/src/main/java/org/bouncycastle/crypto/engines/TwofishEngine.java",
+            ),
+            (
+                "TwofishTest.java",
+                "https://raw.githubusercontent.com/bcgit/bc-java/6d7d611b9dcb20c59b2172975ba2a863f17705dc/core/src/test/java/org/bouncycastle/crypto/test/TwofishTest.java",
+            ),
+            (
+                "go-LICENSE",
+                "https://raw.githubusercontent.com/golang/crypto/b39ff6d641ecc5bb4b241737cb0c6b646f3e12a9/LICENSE",
+            ),
+            (
+                "twofish.go",
+                "https://raw.githubusercontent.com/golang/crypto/b39ff6d641ecc5bb4b241737cb0c6b646f3e12a9/twofish/twofish.go",
+            ),
+            (
+                "twofish_test.go",
+                "https://raw.githubusercontent.com/golang/crypto/b39ff6d641ecc5bb4b241737cb0c6b646f3e12a9/twofish/twofish_test.go",
+            ),
+        ),
+    ),
+    Source(
         name="openssl-ssl-headers",
         license_note="Apache-2.0 (OpenSSL 3.x)",
         why=(

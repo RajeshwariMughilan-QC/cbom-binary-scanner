@@ -27,6 +27,7 @@ from dataclasses import dataclass
 
 import yara
 
+from cbom_binary_scanner._internal.x1.group_profiles import GROUP_PROFILES
 from cbom_binary_scanner._internal.x1.profiles import ALL_PROFILES
 from cbom_binary_scanner._internal.x1.schema import DetectionProfile
 
@@ -58,11 +59,12 @@ class ConstantHit:
     offset: int
 
 
-_YARA_RULES_SOURCE = _build_yara_source(ALL_PROFILES)
+_SCANNED_PROFILES = ALL_PROFILES + GROUP_PROFILES
+_YARA_RULES_SOURCE = _build_yara_source(_SCANNED_PROFILES)
 _COMPILED = yara.compile(source=_YARA_RULES_SOURCE) if _YARA_RULES_SOURCE else None
 _RULE_NAME_TO_OWNER: dict[str, tuple[str, str]] = {
     _rule_name(profile.registry_ref, marker.name): (profile.registry_ref, marker.name)
-    for profile in ALL_PROFILES
+    for profile in _SCANNED_PROFILES
     for marker in profile.fixed_byte_markers
 }
 
