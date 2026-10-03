@@ -83,3 +83,8 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   — W6: UTF-16 `BCRYPT_*_ALGORITHM` literals from the generated windows-rs table, reported only
   as whole wide strings beside a CNG entry point; CAPI as an API-family marker. certutil.exe
   0 -> 14 algorithms. CALG_* ids not done: no vendored source.
+- [0014 — OpenSSH key files and Match/Host scope](0014-openssh-keys-and-config-scope.md) —
+  public keys (.pub, authorized_keys, known_hosts) by self-verifying blobs, openssh-key-v1
+  private keys with cipher/KDF/rounds from the plaintext header, PEM DSA and key algorithms;
+  sshd/ssh_config weaknesses carry their Match/Host scope. Literals checked against OpenSSH's
+  vendored PROTOCOL.key and sshkey.c.

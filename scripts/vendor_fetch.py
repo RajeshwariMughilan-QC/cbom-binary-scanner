@@ -596,6 +596,35 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="openssh-key-format",
+        license_note="BSD-style (openssh-portable LICENCE)",
+        why=(
+            "W6/0014: OpenSSH's own description of its key formats. PROTOCOL.key defines the "
+            "openssh-key-v1 private-key container (magic, cipher name, KDF name and options, "
+            "public-key blobs); PROTOCOL.certkeys the certificate key types; sshkey.c the "
+            "public-key blob layout and the key-type name table. Parsed by the scanner's "
+            "tests as the authority for every format literal it matches."
+        ),
+        files=(
+            (
+                "PROTOCOL.key",
+                "https://raw.githubusercontent.com/openssh/openssh-portable/V_9_9_P1/PROTOCOL.key",
+            ),
+            (
+                "PROTOCOL.certkeys",
+                "https://raw.githubusercontent.com/openssh/openssh-portable/V_9_9_P1/PROTOCOL.certkeys",
+            ),
+            (
+                "sshkey.c",
+                "https://raw.githubusercontent.com/openssh/openssh-portable/V_9_9_P1/sshkey.c",
+            ),
+            (
+                "LICENCE",
+                "https://raw.githubusercontent.com/openssh/openssh-portable/V_9_9_P1/LICENCE",
+            ),
+        ),
+    ),
+    Source(
         name="ssh-audit-kexdb",
         license_note="MIT (jtesta/ssh-audit LICENSE)",
         why=(

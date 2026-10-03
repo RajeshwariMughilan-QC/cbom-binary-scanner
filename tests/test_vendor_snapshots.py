@@ -47,6 +47,9 @@ VENDOR_ROOT = Path(__file__).resolve().parent.parent / "vendor"
 # "MPL-2.0" is the second file-level-copyleft entry (after APSL-2.0): Mozilla's
 # server-side TLS guidelines JSON is vendored unmodified with its LICENSE and read at
 # generation time for the minimum DH size; nothing MPL-covered is edited or compiled in.
+# "BSD" is for OpenSSH's own format documents and sshkey.c (`openssh-key-format`), whose
+# LICENCE states every component is "under a BSD licence, or a licence more free than that";
+# read by tests only, to check the key-file parser's format literals, never compiled in.
 _PERMITTED_LICENCE_MARKERS = (
     "Apache-2.0",
     "MIT",
@@ -55,6 +58,7 @@ _PERMITTED_LICENCE_MARKERS = (
     "APSL-2.0",
     "IETF Trust",
     "MPL-2.0",
+    "BSD",
 )
 
 

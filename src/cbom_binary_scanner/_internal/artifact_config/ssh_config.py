@@ -20,8 +20,10 @@ annotates it `SHOULD NOT` / `MUST NOT` (RFC 9142), or when the IANA encryption r
 it HISTORIC (RFC 8758). Each flag carries its source. `Protocol 1` is flagged citing the
 OpenSSH 7.5 release notes, which announced removal of SSH protocol 1 support.
 
-`Match` and `Host` blocks are read flat: every algorithm the file names anywhere is part of
-what it configures.
+Every algorithm the file names anywhere is part of what it configures, but a name set inside a
+`Match` or `Host` block applies only there, so each weakness it carries names that scope
+(`[Match User legacy]`); `Host *` and `Match all` are global. A block runs to the next
+`Match`/`Host` line or the end of its file, so one in an included file does not leak back.
 """
 
 from __future__ import annotations
@@ -219,12 +221,17 @@ def _kex_algorithms(base: str) -> list[str]:
 class _Lists:
     enabled: dict[str, list[str]] = field(default_factory=dict)  # section -> names
     disabled: dict[str, list[str]] = field(default_factory=dict)
-    protocol_one: bool = False
+    protocol_one: list[str] = field(default_factory=list)  # scopes Protocol 1 was set in
+    scopes: dict[tuple[str, str], list[str]] = field(default_factory=dict)
     total: int = 0
 
-    def add(self, section: str, names: list[str], *, disabled: bool) -> None:
+    def add(self, section: str, names: list[str], *, disabled: bool, scope: str = "") -> None:
         bucket = (self.disabled if disabled else self.enabled).setdefault(section, [])
         for name in names:
+            if not disabled:
+                seen = self.scopes.setdefault((section, name), [])
+                if scope not in seen:
+                    seen.append(scope)
             if name not in bucket and self.total < _MAX_NAMES:
                 bucket.append(name)
                 self.total += 1
@@ -243,7 +250,24 @@ def _split_line(line: str) -> tuple[str, str] | None:
     return match.group(1).lower(), value
 
 
-def _read(text: str, lists: _Lists, include: IncludeContext | None, depth: int) -> bool:
+def _scope_of(keyword: str, value: str) -> str:
+    """The block a `Match`/`Host` line opens; "" for one that applies everywhere."""
+    words = value.split()
+    if keyword == "host" and words == ["*"]:
+        return ""
+    if keyword == "match" and [w.lower() for w in words] == ["all"]:
+        return ""
+    return f"{'Match' if keyword == 'match' else 'Host'} {' '.join(words)}"
+
+
+def _scoped(text: str, scopes: list[str]) -> list[str]:
+    """`text` once per scope it was set in, each non-global one named."""
+    return [text if not scope else f"{text} [{scope}]" for scope in scopes or [""]]
+
+
+def _read(
+    text: str, lists: _Lists, include: IncludeContext | None, depth: int, scope: str = ""
+) -> bool:
     limit_hit = False
     for count, line in enumerate(text.splitlines()):
         if count >= _MAX_LINES:
@@ -262,13 +286,19 @@ def _read(text: str, lists: _Lists, include: IncludeContext | None, depth: int) 
                         continue
                     try:
                         limit_hit |= _read(
-                            data.decode("utf-8", errors="replace"), lists, include, depth + 1
+                            data.decode("utf-8", errors="replace"),
+                            lists,
+                            include,
+                            depth + 1,
+                            scope,
                         )
                     finally:
                         include.leave(path)
+        elif keyword in ("match", "host"):
+            scope = _scope_of(keyword, value)
         elif keyword == "protocol":
-            if "1" in re.split(r"[,\s]+", value):
-                lists.protocol_one = True
+            if "1" in re.split(r"[,\s]+", value) and scope not in lists.protocol_one:
+                lists.protocol_one.append(scope)
         elif keyword in _KEYWORD_SECTION:
             section = _KEYWORD_SECTION[keyword]
             prefix = value[:1] if value[:1] in "+-^" else ""
@@ -277,7 +307,7 @@ def _read(text: str, lists: _Lists, include: IncludeContext | None, depth: int) 
                 item = item.strip()
                 if item:
                     names.extend(_expand(item, section))
-            lists.add(section, names, disabled=prefix == "-")
+            lists.add(section, names, disabled=prefix == "-", scope=scope)
     return limit_hit
 
 
@@ -292,15 +322,19 @@ def parse_ssh_config(text: str, include: IncludeContext | None = None) -> Server
     for section in ("kex", "key", "enc", "mac"):
         for name in lists.enabled.get(section, []):
             enabled.append(name)
-            weak.extend(weaknesses_of(section, name))
+            for weakness in weaknesses_of(section, name):
+                weak.extend(_scoped(weakness, lists.scopes.get((section, name), [])))
             algorithms.extend(algorithms_of(section, name))
     disabled = [
         n for section in ("kex", "key", "enc", "mac") for n in lists.disabled.get(section, [])
     ]
     if lists.protocol_one:
-        weak.append(
-            "ssh-protocol:1 (OpenSSH 7.5 release notes: support for the SSH v.1 protocol "
-            "is being removed)"
+        weak.extend(
+            _scoped(
+                "ssh-protocol:1 (OpenSSH 7.5 release notes: support for the SSH v.1 protocol "
+                "is being removed)",
+                lists.protocol_one,
+            )
         )
 
     findings: list[ProtocolConfig | SpecificAlgorithm] = []

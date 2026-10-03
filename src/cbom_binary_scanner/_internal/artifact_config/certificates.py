@@ -13,6 +13,7 @@ the same "recognized, not yet analyzable" honesty pattern
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 from typing import TYPE_CHECKING
 
@@ -136,6 +137,7 @@ _PEM_PRIVATE_KEY_MARKERS = (
     b"-----BEGIN PRIVATE KEY-----",
     b"-----BEGIN RSA PRIVATE KEY-----",
     b"-----BEGIN EC PRIVATE KEY-----",
+    b"-----BEGIN DSA PRIVATE KEY-----",
     b"-----BEGIN ENCRYPTED PRIVATE KEY-----",
 )
 _PEM_ENCRYPTED_PRIVATE_KEY_MARKER = b"-----BEGIN ENCRYPTED PRIVATE KEY-----"
@@ -183,3 +185,36 @@ def find_standalone_pem_keys(data: bytes) -> tuple[RelatedCryptoMaterial, ...]:
     if _PEM_PUBLIC_KEY_MARKER in data:
         results.append(_standalone_public_key_material(data))
     return tuple(results)
+
+
+def pem_key_algorithms(data: bytes) -> tuple[str, ...]:
+    """The algorithm of each unencrypted standalone PEM key (dossier 0014): RSA, DSA,
+    Ed25519/Ed448, or an EC key's named curve -- never a guess for anything else."""
+    if not cryptography_available():
+        return ()
+    from cryptography.exceptions import UnsupportedAlgorithm
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.serialization import (
+        load_pem_private_key,
+        load_pem_public_key,
+    )
+
+    keys: list[object] = []
+    if (
+        any(marker in data for marker in _PEM_PRIVATE_KEY_MARKERS)
+        and _PEM_ENCRYPTED_PRIVATE_KEY_MARKER not in data
+    ):
+        with contextlib.suppress(ValueError, UnsupportedAlgorithm, TypeError):
+            keys.append(load_pem_private_key(data, password=None).public_key())
+    if _PEM_PUBLIC_KEY_MARKER in data:
+        with contextlib.suppress(ValueError, UnsupportedAlgorithm, TypeError):
+            keys.append(load_pem_public_key(data))
+    names: list[str] = []
+    for key in keys:
+        if isinstance(key, ec.EllipticCurvePublicKey):
+            names.append(key.curve.name)
+            continue
+        algorithm, _size = _key_algorithm_and_size(key)
+        if algorithm is not None and algorithm != "EC":
+            names.append(algorithm)
+    return tuple(dict.fromkeys(names))
