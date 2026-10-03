@@ -273,7 +273,9 @@ def score_input(
             table_only += 1
             continue
         verdict = classify(name).source
-        if verdict is None and not _is_known(name, known) and canonical(name) not in truth_names:
+        # A name the classifier itself calls "not an algorithm" is no evidence of one.
+        no_algorithm = verdict is None or verdict.startswith("not an algorithm")
+        if no_algorithm and not _is_known(name, known) and canonical(name) not in truth_names:
             junk.add(name)
         if verdict is None:
             unclassified.add(name)

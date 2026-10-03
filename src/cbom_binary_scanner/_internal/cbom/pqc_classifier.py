@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from cbom_binary_scanner._internal.cbom.crypto_registry import lookup, oid_for
+from cbom_binary_scanner._internal.cbom.verdicts import resolve
 from cbom_binary_scanner._internal.evidence import CryptoParameters
 
 
@@ -49,7 +50,7 @@ def classify(
     nothing real to refine against yet; accepting the parameter now avoids
     an API-breaking signature change once one does."""
     del parameters  # not yet populated by any producer — see module docstring
-    entry = lookup(algorithm_name)
+    entry = lookup(algorithm_name) or resolve(algorithm_name)
     if entry is None:
         return _UNCLASSIFIED
     return QuantumRiskClassification(
