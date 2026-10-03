@@ -1,0 +1,756 @@
+{
+ "_about": "Ground truth for the checked-in managed-code and configuration benchmark inputs (W0 of docs/plans/coverage-leadership-roadmap.md). NOT blind: written 2026-10-03 by reading each input's own source (the .java/.cs file it was compiled from, or the config text itself), one entry per algorithm literal that reaches a crypto API or directive, with the source line as evidence. Reviewed line by line against the source; never derived from scanner output. 'certain' = the literal reaches the API call or directive unchanged or through a constant/concatenation a compiler folds or a straight-line local; 'likely' = reaches it only through a branch, a parameter or a heap object. Strings that never reach a crypto API (CryptoUsage$AESMappings' println) are deliberately absent: reporting them is a precision error. The 2026-09-30 analyst's own managed/config ground truth (roadmap section 1) was never committed to the repository; this file replaces it and is not the same inputs.",
+ "artifacts": {
+  "tests/fixtures/managed/java_classes/CryptoUsage.class": {
+   "source": "tests/fixtures/managed/java_src/CryptoUsage.java",
+   "findings": [
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "certain",
+     "evidence": "line 15 Cipher.getInstance(\"AES/CBC/PKCS5Padding\")"
+    },
+    {
+     "algorithm": "DES-ECB",
+     "confidence": "certain",
+     "evidence": "line 11/21 ALGO_CONST \"DES/ECB/NoPadding\""
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "likely",
+     "evidence": "line 30 branch of divergentBranch"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "likely",
+     "evidence": "line 44 returned by getAlgorithmName()"
+    }
+   ]
+  },
+  "tests/fixtures/managed/java_classes/IndyCrypto.class": {
+   "source": "tests/fixtures/managed/java_src/IndyCrypto.java",
+   "findings": [
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "certain",
+     "evidence": "line 12"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "line 18"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "line 22 \"AES/\" + mode (mode is a parameter)"
+    }
+   ]
+  },
+  "tests/fixtures/managed/java_classes/ParamUsage.class": {
+   "source": "tests/fixtures/managed/java_src/ParamUsage.java",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 1024,
+     "confidence": "certain",
+     "evidence": "lines 28-29"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 4096,
+     "confidence": "certain",
+     "evidence": "lines 34-35"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 2048,
+     "confidence": "certain",
+     "evidence": "line 48 RSAKeyGenParameterSpec(2048) / line 104"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 3072,
+     "confidence": "likely",
+     "evidence": "line 55 ternary"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "line 85"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "likely",
+     "evidence": "line 60 ternary"
+    },
+    {
+     "algorithm": "EC",
+     "curve": "secp256r1",
+     "confidence": "certain",
+     "evidence": "lines 64-65"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "lines 70-71 XDH + NamedParameterSpec(\"X25519\")"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "lines 76, 82 KeyGenerator"
+    },
+    {
+     "algorithm": "3DES-CBC",
+     "confidence": "certain",
+     "evidence": "lines 91-92 DESede"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "line 99 PBKDF2WithHmacSHA256"
+    },
+    {
+     "algorithm": "SHA256withRSA",
+     "confidence": "certain",
+     "evidence": "line 106"
+    },
+    {
+     "algorithm": "SHA1PRNG",
+     "confidence": "certain",
+     "evidence": "line 116"
+    },
+    {
+     "algorithm": "PKCS12",
+     "confidence": "certain",
+     "evidence": "line 120 KeyStore"
+    },
+    {
+     "algorithm": "JKS",
+     "confidence": "certain",
+     "evidence": "line 124 KeyStore"
+    },
+    {
+     "algorithm": "DHKEM",
+     "confidence": "certain",
+     "evidence": "line 136 KEM"
+    },
+    {
+     "algorithm": "SHA-2",
+     "confidence": "likely",
+     "evidence": "line 141 \"SHA-\" + n"
+    }
+   ]
+  },
+  "tests/fixtures/native/param_classes.dex": {
+   "source": "tests/fixtures/managed/java_src/android/ParamUsageAndroid.java",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 1024,
+     "confidence": "certain",
+     "evidence": "lines 26-27"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 4096,
+     "confidence": "certain",
+     "evidence": "lines 32-33"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 3072,
+     "confidence": "certain",
+     "evidence": "lines 41-42"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 2048,
+     "confidence": "certain",
+     "evidence": "lines 79-80"
+    },
+    {
+     "algorithm": "AES",
+     "key_size": 256,
+     "confidence": "certain",
+     "evidence": "lines 60-63 AndroidKeyStore setKeySize(256)"
+    },
+    {
+     "algorithm": "EC",
+     "curve": "secp256r1",
+     "confidence": "certain",
+     "evidence": "lines 85-86"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "line 100"
+    },
+    {
+     "algorithm": "3DES-CBC",
+     "confidence": "certain",
+     "evidence": "lines 106-107"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "line 114"
+    },
+    {
+     "algorithm": "SHA256withRSA",
+     "confidence": "certain",
+     "evidence": "line 121"
+    },
+    {
+     "algorithm": "SHA1PRNG",
+     "confidence": "certain",
+     "evidence": "line 131"
+    },
+    {
+     "algorithm": "PKCS12",
+     "confidence": "certain",
+     "evidence": "line 135"
+    }
+   ]
+  },
+  "tests/fixtures/native/concat_classes.dex": {
+   "source": "tests/fixtures/managed/java_src/concat/Crypto.java, V.java",
+   "findings": [
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 5, V.java line 4"
+    },
+    {
+     "algorithm": "3DES-CBC",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 6 \"DES\" + \"ede/CBC/PKCS5Padding\""
+    },
+    {
+     "algorithm": "RSA",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 7 RSA/ECB/PKCS1Padding; line 13"
+    },
+    {
+     "algorithm": "Blowfish-CBC",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 8 StringBuilder"
+    },
+    {
+     "algorithm": "RC4",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 9"
+    },
+    {
+     "algorithm": "SHA-1",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 10 String.valueOf"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 11"
+    },
+    {
+     "algorithm": "EC",
+     "curve": "secp256r1",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 12"
+    },
+    {
+     "algorithm": "SHA256withECDSA",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 14"
+    },
+    {
+     "algorithm": "HMAC-SHA1",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 15"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 16 PBKDF2WithHmacSHA1"
+    },
+    {
+     "algorithm": "DH",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 17 KeyAgreement"
+    },
+    {
+     "algorithm": "SHA1PRNG",
+     "confidence": "certain",
+     "evidence": "Crypto.java line 18"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "Crypto.java lines 19, 20 (SecretKeySpec, static field)"
+    },
+    {
+     "algorithm": "ChaCha20",
+     "confidence": "certain",
+     "evidence": "V.java line 5"
+    },
+    {
+     "algorithm": "AES-CBC",
+     "confidence": "likely",
+     "evidence": "V.java line 6 ternary"
+    },
+    {
+     "algorithm": "DES-CBC",
+     "confidence": "likely",
+     "evidence": "V.java line 6 ternary"
+    }
+   ]
+  },
+  "tests/fixtures/managed/dotnet_dll/ParamUsage.dll": {
+   "source": "tests/fixtures/managed/dotnet_src/ParamUsage.cs",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 1024,
+     "confidence": "certain",
+     "evidence": "line 9"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 4096,
+     "confidence": "certain",
+     "evidence": "line 11"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 2048,
+     "confidence": "certain",
+     "evidence": "line 13 RSACryptoServiceProvider(2048)"
+    },
+    {
+     "algorithm": "RSA",
+     "key_size": 3072,
+     "confidence": "certain",
+     "evidence": "line 15 RSACng(3072)"
+    },
+    {
+     "algorithm": "ECDSA",
+     "curve": "nistP256",
+     "confidence": "certain",
+     "evidence": "line 25"
+    },
+    {
+     "algorithm": "ECDSA",
+     "curve": "nistP384",
+     "confidence": "certain",
+     "evidence": "line 27"
+    },
+    {
+     "algorithm": "ECDH",
+     "curve": "nistP521",
+     "confidence": "certain",
+     "evidence": "line 29"
+    },
+    {
+     "algorithm": "AES",
+     "confidence": "certain",
+     "evidence": "lines 33, 40"
+    },
+    {
+     "algorithm": "AES-GCM",
+     "confidence": "certain",
+     "evidence": "line 42"
+    },
+    {
+     "algorithm": "3DES",
+     "confidence": "certain",
+     "evidence": "line 44"
+    },
+    {
+     "algorithm": "DES",
+     "confidence": "certain",
+     "evidence": "line 46"
+    },
+    {
+     "algorithm": "SHA-256",
+     "confidence": "certain",
+     "evidence": "line 48"
+    },
+    {
+     "algorithm": "MD5",
+     "confidence": "certain",
+     "evidence": "line 50"
+    },
+    {
+     "algorithm": "PBKDF2",
+     "confidence": "certain",
+     "evidence": "line 55 Rfc2898DeriveBytes"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/server/nginx/nginx.conf": {
+   "source": "itself plus its include conf.d/strong.conf",
+   "findings": [
+    {
+     "algorithm": "TLSv1",
+     "confidence": "certain",
+     "evidence": "ssl_protocols"
+    },
+    {
+     "algorithm": "TLSv1.1",
+     "confidence": "certain",
+     "evidence": "ssl_protocols"
+    },
+    {
+     "algorithm": "TLSv1.2",
+     "confidence": "certain",
+     "evidence": "ssl_protocols"
+    },
+    {
+     "algorithm": "RC4-MD5",
+     "confidence": "certain",
+     "evidence": "ssl_ciphers"
+    },
+    {
+     "algorithm": "DES-CBC3-SHA",
+     "confidence": "certain",
+     "evidence": "ssl_ciphers"
+    },
+    {
+     "algorithm": "ECDHE-RSA-AES128-GCM-SHA256",
+     "confidence": "certain",
+     "evidence": "ssl_ciphers"
+    },
+    {
+     "algorithm": "prime256v1",
+     "confidence": "certain",
+     "evidence": "ssl_ecdh_curve"
+    },
+    {
+     "algorithm": "DH",
+     "key_size": 1024,
+     "confidence": "certain",
+     "evidence": "ssl_dhparam ../dh/dhparam1024.pem"
+    },
+    {
+     "algorithm": "TLSv1.3",
+     "confidence": "certain",
+     "evidence": "conf.d/strong.conf ssl_protocols"
+    },
+    {
+     "algorithm": "ECDHE-ECDSA-AES256-GCM-SHA384",
+     "confidence": "certain",
+     "evidence": "conf.d/strong.conf ssl_ciphers"
+    },
+    {
+     "algorithm": "ECDHE-RSA-AES256-GCM-SHA384",
+     "confidence": "certain",
+     "evidence": "conf.d/strong.conf ssl_ciphers"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "conf.d/strong.conf ssl_ecdh_curve"
+    },
+    {
+     "algorithm": "secp384r1",
+     "confidence": "certain",
+     "evidence": "conf.d/strong.conf ssl_ecdh_curve"
+    },
+    {
+     "algorithm": "DH",
+     "key_size": 2048,
+     "confidence": "certain",
+     "evidence": "conf.d/strong.conf ssl_dhparam ../dh/dhparam2048.pem"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/server/apache/ssl.conf": {
+   "source": "itself",
+   "findings": [
+    {
+     "algorithm": "TLSv1.2",
+     "confidence": "certain",
+     "evidence": "SSLProtocol -all +TLSv1.2 +TLSv1.3"
+    },
+    {
+     "algorithm": "TLSv1.3",
+     "confidence": "certain",
+     "evidence": "SSLProtocol"
+    },
+    {
+     "algorithm": "RC4-SHA",
+     "confidence": "certain",
+     "evidence": "SSLCipherSuite"
+    },
+    {
+     "algorithm": "ECDHE-ECDSA-AES256-GCM-SHA384",
+     "confidence": "certain",
+     "evidence": "SSLCipherSuite"
+    },
+    {
+     "algorithm": "ECDHE-RSA-AES256-GCM-SHA384",
+     "confidence": "certain",
+     "evidence": "SSLCipherSuite"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "SSLOpenSSLConfCmd Curves"
+    },
+    {
+     "algorithm": "prime256v1",
+     "confidence": "certain",
+     "evidence": "SSLOpenSSLConfCmd Curves"
+    },
+    {
+     "algorithm": "DH",
+     "key_size": 1024,
+     "confidence": "certain",
+     "evidence": "DHParameters dhparam1024.pem"
+    },
+    {
+     "algorithm": "DH",
+     "key_size": 2048,
+     "confidence": "certain",
+     "evidence": "DHParameters dhparam2048.pem"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/server/haproxy/haproxy.cfg": {
+   "source": "itself",
+   "findings": [
+    {
+     "algorithm": "ECDHE-ECDSA-AES128-GCM-SHA256",
+     "confidence": "certain",
+     "evidence": "ssl-default-bind-ciphers"
+    },
+    {
+     "algorithm": "RC4-MD5",
+     "confidence": "certain",
+     "evidence": "ssl-default-bind-ciphers"
+    },
+    {
+     "algorithm": "AES128-SHA",
+     "confidence": "certain",
+     "evidence": "ssl-default-bind-ciphers"
+    },
+    {
+     "algorithm": "TLS_AES_128_GCM_SHA256",
+     "confidence": "certain",
+     "evidence": "ssl-default-bind-ciphersuites"
+    },
+    {
+     "algorithm": "TLSv1.0",
+     "confidence": "certain",
+     "evidence": "ssl-min-ver TLSv1.0"
+    },
+    {
+     "algorithm": "X25519",
+     "confidence": "certain",
+     "evidence": "bind curves"
+    },
+    {
+     "algorithm": "secp384r1",
+     "confidence": "certain",
+     "evidence": "bind curves"
+    },
+    {
+     "algorithm": "DH",
+     "key_size": 1024,
+     "confidence": "certain",
+     "evidence": "ssl-dh-param-file"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/server/ssh/sshd_config": {
+   "source": "itself",
+   "findings": [
+    {
+     "algorithm": "curve25519-sha256",
+     "confidence": "certain",
+     "evidence": "KexAlgorithms"
+    },
+    {
+     "algorithm": "diffie-hellman-group1-sha1",
+     "confidence": "certain",
+     "evidence": "KexAlgorithms"
+    },
+    {
+     "algorithm": "diffie-hellman-group14-sha256",
+     "confidence": "certain",
+     "evidence": "KexAlgorithms"
+    },
+    {
+     "algorithm": "chacha20-poly1305@openssh.com",
+     "confidence": "certain",
+     "evidence": "Ciphers"
+    },
+    {
+     "algorithm": "aes256-gcm@openssh.com",
+     "confidence": "certain",
+     "evidence": "Ciphers"
+    },
+    {
+     "algorithm": "aes128-ctr",
+     "confidence": "certain",
+     "evidence": "Ciphers"
+    },
+    {
+     "algorithm": "3des-cbc",
+     "confidence": "certain",
+     "evidence": "Ciphers"
+    },
+    {
+     "algorithm": "hmac-sha2-256-etm@openssh.com",
+     "confidence": "certain",
+     "evidence": "MACs"
+    },
+    {
+     "algorithm": "hmac-sha1-96",
+     "confidence": "certain",
+     "evidence": "MACs"
+    },
+    {
+     "algorithm": "hmac-md5",
+     "confidence": "certain",
+     "evidence": "MACs"
+    },
+    {
+     "algorithm": "ssh-ed25519",
+     "confidence": "certain",
+     "evidence": "HostKeyAlgorithms"
+    },
+    {
+     "algorithm": "ssh-rsa",
+     "confidence": "certain",
+     "evidence": "HostKeyAlgorithms"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/server/ssh/ssh_config": {
+   "source": "itself",
+   "findings": [
+    {
+     "algorithm": "diffie-hellman-group1-sha1",
+     "confidence": "certain",
+     "evidence": "KexAlgorithms +"
+    },
+    {
+     "algorithm": "ssh-rsa",
+     "confidence": "certain",
+     "evidence": "HostKeyAlgorithms +"
+    },
+    {
+     "algorithm": "hmac-sha2-512",
+     "confidence": "certain",
+     "evidence": "MACs"
+    },
+    {
+     "algorithm": "hmac-sha2-256",
+     "confidence": "certain",
+     "evidence": "MACs"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/default_password.p12": {
+   "source": "openssl/cryptography load with the documented default password 'changeit'",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 1024,
+     "confidence": "certain",
+     "evidence": "key and certificate"
+    },
+    {
+     "algorithm": "SHA1withRSA",
+     "confidence": "certain",
+     "evidence": "key and certificate (certificate signature)"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/empty_password.p12": {
+   "source": "loaded with the empty password",
+   "findings": [
+    {
+     "algorithm": "EC",
+     "curve": "secp256r1",
+     "confidence": "certain",
+     "evidence": "private key"
+    },
+    {
+     "algorithm": "SHA256withECDSA",
+     "confidence": "certain",
+     "evidence": "certificate signature"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/default_password.jks": {
+   "source": "keytool -list -v -storepass changeit",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 2048,
+     "confidence": "certain",
+     "evidence": "keytool"
+    },
+    {
+     "algorithm": "SHA256withRSA",
+     "confidence": "certain",
+     "evidence": "keytool (certificate signature)"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/self_signed.p12": {
+   "source": "password testpass123 is not a documented default: contents are not readable by a scanner without the password",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 2048,
+     "confidence": "weak",
+     "evidence": "only with the real password"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/self_signed.jks": {
+   "source": "password changeit123 is not a documented default",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 2048,
+     "confidence": "weak",
+     "evidence": "only with the real password"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/self_signed_cert.pem": {
+   "source": "cryptography x509",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 2048,
+     "confidence": "certain",
+     "evidence": "certificate"
+    },
+    {
+     "algorithm": "SHA256withRSA",
+     "confidence": "certain",
+     "evidence": "certificate (certificate signature)"
+    }
+   ]
+  },
+  "tests/fixtures/artifact_config/lets_encrypt_r10_intermediate.pem": {
+   "source": "cryptography x509",
+   "findings": [
+    {
+     "algorithm": "RSA",
+     "key_size": 2048,
+     "confidence": "certain",
+     "evidence": "certificate"
+    },
+    {
+     "algorithm": "SHA256withRSA",
+     "confidence": "certain",
+     "evidence": "certificate (certificate signature)"
+    }
+   ]
+  }
+ }
+}

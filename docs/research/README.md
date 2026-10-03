@@ -75,3 +75,7 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   enables nothing, `tune.ssl.default-dh-param` is a maximum), includes confined to the scan
   root, OpenSSL names filled from OpenSSL's own headers, and every weakness flag carrying its
   source (RFC 8996/7568/6176/9142, ssh-audit, IANA, Mozilla guidelines 6.0).
+- [0010 — A frozen benchmark, and the precision work it exposes](0010-benchmark-and-precision.md)
+  — 51 inputs rebuilt by script, two provenance-labelled ground truths (the blind native
+  reference; a source-derived managed/config one), junk and false-attribution defined so
+  they cannot be gamed by hand, and the W7 defects the first frozen run exposed.
