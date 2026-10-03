@@ -14,7 +14,7 @@ Sources (vendored snapshots, see each MANIFEST.toml):
 - apple-commoncrypto: vendor/apple-commoncrypto/2026-09-22
 - conscrypt-jca-provider: vendor/conscrypt-jca-provider/2026-09-18
 - openssl-symbols: vendor/openssl-symbols/2026-09-26
-- windows-cng-api: vendor/windows-cng-api/2026-09-18
+- windows-cng-api: vendor/windows-cng-api/2026-10-03
 
 50 hooks across 4 libraries, 6 identity probes, 41 CNG algorithm identifiers.
 

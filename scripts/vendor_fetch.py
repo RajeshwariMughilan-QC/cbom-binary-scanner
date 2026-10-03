@@ -378,6 +378,10 @@ SOURCES: tuple[Source, ...] = (
         ),
         files=(
             (
+                "LICENSE-MIT",
+                "https://raw.githubusercontent.com/microsoft/windows-rs/0.48.0/license-mit",
+            ),
+            (
                 "cryptography.rs",
                 "https://raw.githubusercontent.com/microsoft/windows-rs/0.48.0/crates/libs/windows/src/Windows/Win32/Security/Cryptography/mod.rs",
             ),
