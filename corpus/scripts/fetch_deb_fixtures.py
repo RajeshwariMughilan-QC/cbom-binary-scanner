@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import urllib.error
 import urllib.request
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -132,10 +133,45 @@ def _control_symbols(members: dict[str, bytes]) -> bytes | None:
     return None
 
 
+def _from_snapshot(url: str) -> bytes:
+    """A pinned Debian package that has left the live pool (superseded by a newer
+    upload) is still on snapshot.debian.org. Look its file hash up by binary
+    package name and filename; the caller's SHA-256 pin still decides."""
+    filename = url.rsplit("/", 1)[1]
+    binary = filename.split("_", 1)[0]
+    api = "https://snapshot.debian.org/mr/binary/"
+    with urllib.request.urlopen(f"{api}{binary}/", timeout=60) as response:  # noqa: S310
+        versions = json.load(response)["result"]
+    upstream = filename.split("_")[1]
+    for entry in versions:
+        if entry["binary_version"].split(":", 1)[-1] != upstream:
+            continue
+        info_url = (
+            f"https://snapshot.debian.org/mr/package/{entry['source']}/{entry['version']}"
+            f"/binfiles/{binary}/{entry['binary_version']}?fileinfo=1"
+        )
+        with urllib.request.urlopen(info_url, timeout=60) as response:
+            fileinfo = json.load(response)["fileinfo"]
+        for sha1, seen in fileinfo.items():
+            if any(item["name"] == filename and item["archive_name"] == "debian" for item in seen):
+                print(f"  not in the live pool; fetching {filename} from snapshot.debian.org")
+                file_url = f"https://snapshot.debian.org/file/{sha1}"
+                with urllib.request.urlopen(file_url, timeout=120) as response:
+                    data: bytes = response.read()
+                    return data
+    msg = f"{filename}: not in the live pool and not found on snapshot.debian.org"
+    raise RuntimeError(msg)
+
+
 def fetch_one(fixture: DebFixture, out_dir: Path) -> FetchedFixture:
     print(f"fetching {fixture.name}: {fixture.url}")
-    with urllib.request.urlopen(fixture.url, timeout=60) as response:  # noqa: S310 -- pinned https URL
-        deb_bytes = response.read()
+    try:
+        with urllib.request.urlopen(fixture.url, timeout=60) as response:  # noqa: S310 -- pinned https URL
+            deb_bytes = response.read()
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404 or "deb.debian.org" not in fixture.url:
+            raise
+        deb_bytes = _from_snapshot(fixture.url)
 
     actual_sha256 = _sha256(deb_bytes)
     if actual_sha256 != fixture.deb_sha256:

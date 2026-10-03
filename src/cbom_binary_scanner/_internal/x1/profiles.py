@@ -46,11 +46,13 @@ from cbom_binary_scanner._internal.x1.derivations import (
     compute_md5_t_table,
     compute_ml_dsa_ntt_zetas,
     compute_ml_kem_ntt_zetas,
+    compute_sha224_initial_words,
     compute_sha256_initial_hash,
     compute_sha256_round_constants,
     compute_sha384_initial_hash,
     compute_sha512_initial_hash,
     compute_sha512_round_constants,
+    compute_sha512t_initial_words,
 )
 from cbom_binary_scanner._internal.x1.des_tables_generated import DES_SPTRANS_OPENSSL_LE
 from cbom_binary_scanner._internal.x1.primitive_tables_generated import (
@@ -553,6 +555,59 @@ SHA_384 = DetectionProfile(
         "(first 64 bits of the fractional part of sqrt of the 9th-16th primes) "
         "in x1/derivations.py — never hand-typed hex",
     ),
+)
+
+
+def _le_words(words: tuple[int, ...], width: int) -> bytes:
+    # Little-endian native words: the layout every corpus build that carries
+    # these IVs uses (OpenSSL, Botan, libgcrypt, Nettle, LibTomCrypt, Crypto++).
+    return b"".join(word.to_bytes(width, "little") for word in words)
+
+
+_TRUNCATED_SHA2_SOURCES = (
+    "NIST CSOR OID arc",
+    "Initial hash values derived per FIPS 180-4 §5.3.2 (SHA-224: low 32 bits of the "
+    "SHA-384 IV words) and §5.3.6 (SHA-512/t IV generation function) in "
+    "x1/derivations.py — never hand-typed hex; known-answer checked against hashlib",
+)
+
+SHA_224 = DetectionProfile(
+    registry_ref="sha-224",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("SHA224_Init", "EVP_sha224"),
+    oids=("2.16.840.1.101.3.4.2.4",),  # id-sha224
+    big_integer_constants=(),
+    fixed_byte_markers=(
+        FixedByteMarker("initial_hash", _le_words(compute_sha224_initial_words(), 4)),
+    ),
+    sources=_TRUNCATED_SHA2_SOURCES,
+)
+
+SHA_512_224 = DetectionProfile(
+    registry_ref="sha-512-224",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_sha512_224",),
+    oids=("2.16.840.1.101.3.4.2.5",),  # id-sha512-224
+    big_integer_constants=(),
+    fixed_byte_markers=(
+        FixedByteMarker("initial_hash", _le_words(compute_sha512t_initial_words(224), 8)),
+    ),
+    sources=_TRUNCATED_SHA2_SOURCES,
+)
+
+SHA_512_256 = DetectionProfile(
+    registry_ref="sha-512-256",
+    family="merkle-damgard-hash",
+    quantum_risk=QuantumRisk.WEAKENED,
+    symbols=("EVP_sha512_256",),
+    oids=("2.16.840.1.101.3.4.2.6",),  # id-sha512-256
+    big_integer_constants=(),
+    fixed_byte_markers=(
+        FixedByteMarker("initial_hash", _le_words(compute_sha512t_initial_words(256), 8)),
+    ),
+    sources=_TRUNCATED_SHA2_SOURCES,
 )
 
 SHA_512 = DetectionProfile(
@@ -1873,6 +1928,9 @@ ALL_PROFILES: tuple[DetectionProfile, ...] = (
     SHA_256,
     SHA_1,
     SHA_384,
+    SHA_224,
+    SHA_512_224,
+    SHA_512_256,
     SHA_512,
     SHA256_COMPRESSION,
     SHA512_COMPRESSION,

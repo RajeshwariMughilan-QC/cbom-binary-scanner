@@ -183,3 +183,30 @@ def find_standalone_pem_keys(data: bytes) -> tuple[RelatedCryptoMaterial, ...]:
     if _PEM_PUBLIC_KEY_MARKER in data:
         results.append(_standalone_public_key_material(data))
     return tuple(results)
+
+
+def parse_der_key(data: bytes) -> RelatedCryptoMaterial | None:
+    """A bare DER key (PKCS #8 / traditional private key, or SubjectPublicKeyInfo)
+    in a `.der`/`.cer`/`.crt` file that is not a certificate. `None` when it
+    is neither, or when `cryptography` is unavailable."""
+    if not cryptography_available():
+        return None
+    from cryptography.exceptions import UnsupportedAlgorithm
+    from cryptography.hazmat.primitives.serialization import (
+        load_der_private_key,
+        load_der_public_key,
+    )
+
+    try:
+        private_key = load_der_private_key(data, password=None)
+    except (ValueError, UnsupportedAlgorithm, TypeError):
+        pass
+    else:
+        _, size_bits = _key_algorithm_and_size(private_key.public_key())
+        return RelatedCryptoMaterial(material_type="private-key", size_bits=size_bits, format="DER")
+    try:
+        public_key = load_der_public_key(data)
+    except (ValueError, UnsupportedAlgorithm, TypeError):
+        return None
+    _, size_bits = _key_algorithm_and_size(public_key)
+    return RelatedCryptoMaterial(material_type="public-key", size_bits=size_bits, format="DER")

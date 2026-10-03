@@ -186,6 +186,70 @@ def _dump_jca_provider(provider_class: str) -> Callable[[bytes], bytes]:
 
 SOURCES: tuple[Source, ...] = (
     Source(
+        name="libressl-symbols",
+        license_note=(
+            "LibreSSL: ISC for LibreSSL additions, OpenSSL + SSLeay licences for inherited "
+            "code (COPYING, read 2026-10-03); a list of exported names"
+        ),
+        why=(
+            "W1 export manifest for LibreSSL's libcrypto: every exported symbol, the "
+            "'documented' view the corpus harvest is labelled against (dossier 0011). Pinned "
+            "to the last commit touching the file, since the openbsd mirror does not tag "
+            "LibreSSL releases."
+        ),
+        files=(
+            (
+                "Symbols.list",
+                "https://raw.githubusercontent.com/libressl/openbsd/"
+                "f77c42a93e09c937696f65c6aefd2b3120a20cff/src/lib/libcrypto/Symbols.list",
+            ),
+            ("COPYING", "https://raw.githubusercontent.com/libressl/portable/v4.3.2/COPYING"),
+        ),
+    ),
+    Source(
+        name="libsodium-symbols",
+        license_note="ISC (libsodium LICENSE, read 2026-10-03)",
+        why=(
+            "W1 export manifest for libsodium: the exported-symbol list its own build ships "
+            "for the Emscripten target, at the corpus's pinned release tag."
+        ),
+        files=(
+            (
+                "emscripten-symbols.def",
+                "https://raw.githubusercontent.com/jedisct1/libsodium/1.0.20-RELEASE/"
+                "dist-build/emscripten-symbols.def",
+            ),
+            (
+                "LICENSE",
+                "https://raw.githubusercontent.com/jedisct1/libsodium/1.0.20-RELEASE/LICENSE",
+            ),
+        ),
+    ),
+    Source(
+        name="nist-transition-docs",
+        license_note="US-government works, public domain (17 U.S.C. 105)",
+        why=(
+            "W2 verdict sources (dossier 0011): NIST IR 8547 ipd Tables 1-7 (quantum-"
+            "vulnerable families and transition dates, PQC categories, block-cipher and "
+            "hash categories), SP 800-131A Rev. 2 Table 1 (TDEA, SKIPJACK status) and SP "
+            "800-57 Pt 1 Rev. 5 Table 2 (ECC strength by field size)."
+        ),
+        files=(
+            (
+                "NIST.IR.8547.ipd.pdf",
+                "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
+            ),
+            (
+                "NIST.SP.800-131Ar2.pdf",
+                "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+            ),
+            (
+                "NIST.SP.800-57pt1r5.pdf",
+                "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+            ),
+        ),
+    ),
+    Source(
         name="cyclonedx-cryptography-defs",
         license_note="Apache-2.0 (CycloneDX/specification)",
         why=(

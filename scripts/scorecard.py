@@ -36,6 +36,7 @@ own. The detection diff below is the part that is reproducible.
     python scripts/scorecard.py                    # compare against the baseline
     python scripts/scorecard.py --write-baseline   # record a new baseline
     python scripts/scorecard.py --markdown         # human-readable summary
+    python scripts/scorecard.py --benchmark        # the frozen W0 benchmark (scripts/benchmark.py)
 """
 
 from __future__ import annotations
@@ -260,7 +261,15 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--write-baseline", action="store_true", help="record a new baseline")
     parser.add_argument("--markdown", action="store_true", help="print a summary table")
     parser.add_argument("--library", action="append", default=[], help="restrict to a library")
+    parser.add_argument("--benchmark", action="store_true", help="score the frozen benchmark (W0)")
+    parser.add_argument("--write-benchmark", action="store_true", help="freeze benchmark numbers")
     args = parser.parse_args(argv)
+
+    if args.benchmark or args.write_benchmark:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from benchmark import run
+
+        return run(write=args.write_benchmark)
 
     scores, seconds, size = collect(tuple(args.library))
     document = as_document(scores, seconds, size)

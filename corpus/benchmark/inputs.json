@@ -1,0 +1,412 @@
+{
+ "inputs": [
+  {
+   "path": "corpus/build/boringssl/gcc-O2/libcrypto.a",
+   "kind": "native",
+   "library": "boringssl",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "c18c420390dca56dbdf7c0a97c8cb05080e38bb88cdd467a02862fe10b35f5bb"
+  },
+  {
+   "path": "corpus/build/boringssl/gcc-O2/libcrypto.stripped.a",
+   "kind": "native",
+   "library": "boringssl",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "a557cf6a886703658f0647ef9a860b081fefd36c3d1adc9082a0572c5b1edeb6"
+  },
+  {
+   "path": "corpus/build/libsodium/gcc-O2/libsodium.a",
+   "kind": "native",
+   "library": "libsodium",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "618a83b5f07fd5a9e49507cb59b508a3ca1b382462de60e96279e57c97753b43"
+  },
+  {
+   "path": "corpus/build/libsodium/gcc-O2/libsodium.stripped.a",
+   "kind": "native",
+   "library": "libsodium",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "a0dc0742ec7e41f9f7028a6dc56cd5187585728bd358455db77986294865a962"
+  },
+  {
+   "path": "corpus/build/libtomcrypt/gcc-O2/libtomcrypt.a",
+   "kind": "native",
+   "library": "libtomcrypt",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "b21e948e61d9504a5e4891be41b9e6aee168f0fcb578d39f06ec26495669d4aa"
+  },
+  {
+   "path": "corpus/build/libtomcrypt/gcc-O2/libtomcrypt.stripped.a",
+   "kind": "native",
+   "library": "libtomcrypt",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "3ef1bb48a0b2df51315df426807ea1213f1380d6367fa2f39bbb68d49430dafc"
+  },
+  {
+   "path": "corpus/build/mbedtls/gcc-O2/libmbedcrypto.a",
+   "kind": "native",
+   "library": "mbedtls",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "747f597b650d722259e88288503a43d70f93952e3f80a2de3abee95609c46f0a"
+  },
+  {
+   "path": "corpus/build/mbedtls/gcc-O2/libmbedcrypto.stripped.a",
+   "kind": "native",
+   "library": "mbedtls",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "8076707e84c9aa85c374b14b30c11729a2a041a936660dc08555414b7bd506d7"
+  },
+  {
+   "path": "corpus/build/openssl/gcc-O2/libcrypto.a",
+   "kind": "native",
+   "library": "openssl",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "e528c5bfb409c23e9f0bb365e552c3424d306c3c7f65fdcf0e5bc5457185b02e"
+  },
+  {
+   "path": "corpus/build/openssl/gcc-O2/libcrypto.stripped.a",
+   "kind": "native",
+   "library": "openssl",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "8ea19f2a971c63735024bf9af52f2f0355d112fef151fb93499c5a6059f14c75"
+  },
+  {
+   "path": "corpus/build/wolfssl/gcc-O2/libwolfssl.a",
+   "kind": "native",
+   "library": "wolfssl",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "707156be66557b48a2d91e96b920c9d8b863341a5227958566c8655d70c5133d"
+  },
+  {
+   "path": "corpus/build/wolfssl/gcc-O2/libwolfssl.stripped.a",
+   "kind": "native",
+   "library": "wolfssl",
+   "version": null,
+   "provenance": "corpus/recipes.py (pinned ref), gcc -O2",
+   "sha256": "10f6bb63d77aa64d3ff92d828a63e8dc98131207c2ee2dcfb38ca3531f100873"
+  },
+  {
+   "path": "corpus/build/botan/system-package/libbotan-2.so.19.19.5",
+   "kind": "native",
+   "library": "botan",
+   "version": "2.19.5",
+   "provenance": "https://deb.debian.org/debian/pool/main/b/botan/libbotan-2-19_2.19.5+dfsg-4_amd64.deb",
+   "sha256": "f0fc5541fe80e000234ecab515b5f188abdc0f2ec4a6aaf256d4c3e66a84faf3"
+  },
+  {
+   "path": "corpus/build/libtomcrypt/system-package/libtomcrypt.so.1.0.1",
+   "kind": "native",
+   "library": "libtomcrypt",
+   "version": "1.18.2",
+   "provenance": "http://archive.ubuntu.com/ubuntu/pool/universe/libt/libtomcrypt/libtomcrypt1_1.18.2+dfsg-7build2_amd64.deb",
+   "sha256": "818fe67bbaef02ff2c42ad9887c75c2583b5fe775f829f3437096a63f1c8e129"
+  },
+  {
+   "path": "corpus/build/gnutls/system-package/libgnutls.so.30.42.0",
+   "kind": "native",
+   "library": "gnutls",
+   "version": "3.8.13",
+   "provenance": "https://deb.debian.org/debian/pool/main/g/gnutls28/libgnutls30t64_3.8.13-1_amd64.deb",
+   "sha256": "0a70783ab8966037b9cbef3f147264ccfb074cb37bf23ef5ce07d487500b9575"
+  },
+  {
+   "path": "corpus/build/nss/system-package/libnss3.so",
+   "kind": "native",
+   "library": "nss",
+   "version": "3.127",
+   "provenance": "https://deb.debian.org/debian/pool/main/n/nss/libnss3_3.127-1_amd64.deb",
+   "sha256": "05bb4336d051ee239ee3efd09d2d1e7da71d03716ee6570bc4363fd18a931f10"
+  },
+  {
+   "path": "corpus/build/nettle/system-package/libnettle.so.8.4",
+   "kind": "native",
+   "library": "nettle",
+   "version": "3.7.3",
+   "provenance": "https://deb.debian.org/debian/pool/main/n/nettle/libnettle8_3.7.3-1_amd64.deb",
+   "sha256": "1728ad2116381da96d69d62fdb09d774be4ae6d39187ad741732f100c4426d7a"
+  },
+  {
+   "path": "corpus/build/nettle/system-package/libnettle.so.8.6",
+   "kind": "native",
+   "library": "nettle",
+   "version": "3.8.1",
+   "provenance": "https://deb.debian.org/debian/pool/main/n/nettle/libnettle8_3.8.1-2_amd64.deb",
+   "sha256": "63f8ec7a41906ad65a800d27294cdbb34bf6c709252a575ed513a3c048d71019"
+  },
+  {
+   "path": "corpus/build/nettle/system-package/libnettle.so.8.11",
+   "kind": "native",
+   "library": "nettle",
+   "version": "3.10.2",
+   "provenance": "https://deb.debian.org/debian/pool/main/n/nettle/libnettle8t64_3.10.2-1+b1_amd64.deb",
+   "sha256": "908f37f215b7a4f168c01f9cabe93581b535951cdd466268edb23767e5ae30ed"
+  },
+  {
+   "path": "corpus/build/nettle/system-package/libhogweed.so.6.4",
+   "kind": "native",
+   "library": "nettle",
+   "version": "3.7.3",
+   "provenance": "https://deb.debian.org/debian/pool/main/n/nettle/libhogweed6_3.7.3-1_amd64.deb",
+   "sha256": "df1d03ec50bcb83f2c2d6700ac088ac505add67ab1b1c59b6b57ec9d96aa5881"
+  },
+  {
+   "path": "corpus/build/nettle/system-package/libhogweed.so.6.6",
+   "kind": "native",
+   "library": "nettle",
+   "version": "3.8.1",
+   "provenance": "https://deb.debian.org/debian/pool/main/n/nettle/libhogweed6_3.8.1-2_amd64.deb",
+   "sha256": "480675ed8d58f9266ced954eb746c74a6c4ae3479bf5dccbcbc56ff0c814b9e4"
+  },
+  {
+   "path": "corpus/build/nettle/system-package/libhogweed.so.6.11",
+   "kind": "native",
+   "library": "nettle",
+   "version": "3.10.2",
+   "provenance": "https://deb.debian.org/debian/pool/main/n/nettle/libhogweed6t64_3.10.2-1+b1_amd64.deb",
+   "sha256": "55634cc74fd5e73c73ef08196ca91393c55d2d4cb18d366e2621e8ba7c440cb1"
+  },
+  {
+   "path": "corpus/build/libgcrypt/system-package/libgcrypt.so.20.2.8",
+   "kind": "native",
+   "library": "libgcrypt",
+   "version": "1.8.7",
+   "provenance": "https://deb.debian.org/debian/pool/main/libg/libgcrypt20/libgcrypt20_1.8.7-6_amd64.deb",
+   "sha256": "babf88a99ae7a4b8640237d6928f52a7c51d3e009db2737fbc573111b816bb73"
+  },
+  {
+   "path": "corpus/build/libgcrypt/system-package/libgcrypt.so.20.4.1",
+   "kind": "native",
+   "library": "libgcrypt",
+   "version": "1.10.1",
+   "provenance": "https://deb.debian.org/debian/pool/main/libg/libgcrypt20/libgcrypt20_1.10.1-3+deb12u1_amd64.deb",
+   "sha256": "14d0ad938ee07d31ad774567059ac3bb1139e692c6ad21a1450785e880eeb1e8"
+  },
+  {
+   "path": "corpus/build/libgcrypt/system-package/libgcrypt.so.20.5.0",
+   "kind": "native",
+   "library": "libgcrypt",
+   "version": "1.11.0",
+   "provenance": "https://deb.debian.org/debian/pool/main/libg/libgcrypt20/libgcrypt20_1.11.0-7+deb13u1_amd64.deb",
+   "sha256": "c3d1cec07ff0d9f4c3abb67d5d828d4cfcda57c87837f0398efdafe3e01bd92c"
+  },
+  {
+   "path": "corpus/build/libgcrypt/system-package/libgcrypt.so.20.8.9",
+   "kind": "native",
+   "library": "libgcrypt",
+   "version": "1.12.4",
+   "provenance": "https://deb.debian.org/debian/pool/main/libg/libgcrypt20/libgcrypt20_1.12.4-2_amd64.deb",
+   "sha256": "e4439c8089cc7630a862d8b48d1422ea91d5116ff900700046f0a8f26b2d13de"
+  },
+  {
+   "path": "corpus/build/crypto++/system-package/libcrypto++.so.8.4.0",
+   "kind": "native",
+   "library": "crypto++",
+   "version": "8.4.0",
+   "provenance": "https://deb.debian.org/debian/pool/main/libc/libcrypto++/libcrypto++8_8.4.0-1_amd64.deb",
+   "sha256": "5c615278bf990c75e5d8478203671f01b8eaac9ac641eae75a314f7b48f8acf3"
+  },
+  {
+   "path": "corpus/build/crypto++/system-package/libcrypto++.so.8.7.0",
+   "kind": "native",
+   "library": "crypto++",
+   "version": "8.7.0",
+   "provenance": "https://deb.debian.org/debian/pool/main/libc/libcrypto++/libcrypto++8_8.7.0+git220824-1_amd64.deb",
+   "sha256": "d6e23090bfa790a57bd1b96599f07c661e8aabca4cd3cd1da15115264e85d881"
+  },
+  {
+   "path": "corpus/build/crypto++/system-package/libcrypto++.so.8.9.0",
+   "kind": "native",
+   "library": "crypto++",
+   "version": "8.9.0",
+   "provenance": "https://deb.debian.org/debian/pool/main/libc/libcrypto++/libcrypto++8t64_8.9.0-3_amd64.deb",
+   "sha256": "ef25bec8ed7bc5c94139dd58782bf112eb62dfad3521609c2b26d48878310468"
+  },
+  {
+   "path": "corpus/build/libressl/system-package/libcrypto.so.57.0.2",
+   "kind": "native",
+   "library": "libressl",
+   "version": "4.3.2",
+   "provenance": "https://dl-cdn.alpinelinux.org/alpine/edge/community/x86_64/libressl4.3-libcrypto-4.3.2-r0.apk",
+   "sha256": "471546e1d0a25247865237f39291e7322b68b9ab5baa920454f8413041f9bad0"
+  },
+  {
+   "path": "corpus/build/aws-lc/system-package/libcrypto.so",
+   "kind": "native",
+   "library": "aws-lc",
+   "version": "5.10.0",
+   "provenance": "https://dl-cdn.alpinelinux.org/alpine/edge/community/x86_64/aws-lc-5.10.0-r0.apk",
+   "sha256": "125f4f7fbec2f05de83c060841a8bec767ad0a50616a0786b996866802c094df"
+  },
+  {
+   "path": "corpus/build/go/go-go1.15.15",
+   "kind": "native",
+   "library": "go",
+   "version": "1.15.15",
+   "provenance": "corpus/scripts/fetch_go_fixtures.py (go.dev SHA-256)",
+   "sha256": "da445ff546aba31527f4d37fa2d3de5a1b0c6f42bd85bf96b9671afad60629e8"
+  },
+  {
+   "path": "corpus/build/go/go-go1.23.4",
+   "kind": "native",
+   "library": "go",
+   "version": "1.23.4",
+   "provenance": "corpus/scripts/fetch_go_fixtures.py (go.dev SHA-256)",
+   "sha256": "c4859c0d97fe48a45d348c8ceba892a5c2ca1d7f3e429cf3ea4f2c0dae5cc406"
+  },
+  {
+   "path": "tests/fixtures/managed/java_classes/CryptoUsage.class",
+   "kind": "managed",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "3a9cffe5287ffced871e41768c0af896d5d878f013d152b4a2073ea884255937"
+  },
+  {
+   "path": "tests/fixtures/managed/java_classes/IndyCrypto.class",
+   "kind": "managed",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "8c978a9da9bff12a27cbee516d0aef6ae5eb90fa4c1f04f1bfc26b9e373cb5b0"
+  },
+  {
+   "path": "tests/fixtures/managed/java_classes/ParamUsage.class",
+   "kind": "managed",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "9fbf344dc08ed756be87fd334490394ec1150eb030a4106a3c723f500a2a5709"
+  },
+  {
+   "path": "tests/fixtures/native/param_classes.dex",
+   "kind": "managed",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "4eab470f7c8f4db4bfc7c6912ea92e2f5c20555ec4f3ffc2d8a37eaf0af22636"
+  },
+  {
+   "path": "tests/fixtures/native/concat_classes.dex",
+   "kind": "managed",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "4a83d5d896e0b996cb262bca5bbd900dc70c0bde29084abe53de7a05902e3052"
+  },
+  {
+   "path": "tests/fixtures/managed/dotnet_dll/ParamUsage.dll",
+   "kind": "managed",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "1fca684e267964a512275b8705ad0335445190a641fdb6844d58b75ca35ecbf2"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/server/nginx/nginx.conf",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "5947ce55b772711f9d3b96708616c71c482f7cac2ddc59351d3c9257aab2d4c7"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/server/apache/ssl.conf",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "e11983ae2f44977c1a75e28d31aa63873af884509d05ea0b3c1305345e220842"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/server/haproxy/haproxy.cfg",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "1665e6f25f4b11bced711722526045a7dbb447318e9df9a22b3361494facbcae"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/server/ssh/sshd_config",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "9f4d123549861b1f7fdd1892ff7fd1a33729a306dd11eea4da5ca47c029d2966"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/server/ssh/ssh_config",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "97348385e4796b1b90163431240d0b7fc38acdfec3f2c4e772853bc4983599bf"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/default_password.p12",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "73bf3cbb2427fe3b031c63e4b4d8a04e0eba48c7be635a56f22b0360d861de10"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/empty_password.p12",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "034a1972364239352638434f4358b074871bbced114f317ff0e4b64bf4e90085"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/self_signed.p12",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "05441fdeadf70a95d972f8aa7448e43fbc187c3268bd35ef66c007143a53ed7c"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/default_password.jks",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "87d278e16edd653eb3a5b02fc6966d46cce366cb058db25e661f5373295f323d"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/self_signed.jks",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "e16a16d33cd445bb5a2bf138655377c0229367419e9a73c19fe43730bf452fbc"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/self_signed_cert.pem",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "1bcfc2732bf049048298ed5eda225ee9e1a5e9fb290f92ef208789850e974748"
+  },
+  {
+   "path": "tests/fixtures/artifact_config/lets_encrypt_r10_intermediate.pem",
+   "kind": "config",
+   "library": null,
+   "version": null,
+   "provenance": "checked in",
+   "sha256": "29ee679fb573c905bf3538126de6893a9e20ebe1cf400c6df22e5d171c94f543"
+  }
+ ]
+}

@@ -1,0 +1,653 @@
+{
+ "inputs": {
+  "corpus/build/aws-lc/system-package/libcrypto.so": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/boringssl/gcc-O2/libcrypto.a": {
+   "expected": 55,
+   "false_attributions": [],
+   "hit": 53,
+   "junk": [],
+   "kind": "native",
+   "missed": [
+    "aessiv",
+    "salsa20"
+   ],
+   "table_only": 3,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/boringssl/gcc-O2/libcrypto.stripped.a": {
+   "expected": 17,
+   "false_attributions": [],
+   "hit": 16,
+   "junk": [],
+   "kind": "native",
+   "missed": [
+    "poly1305"
+   ],
+   "table_only": 3,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/botan/system-package/libbotan-2.so.19.19.5": {
+   "expected": 75,
+   "false_attributions": [],
+   "hit": 75,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 4,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/crypto++/system-package/libcrypto++.so.8.4.0": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 3,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/crypto++/system-package/libcrypto++.so.8.7.0": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 3,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/crypto++/system-package/libcrypto++.so.8.9.0": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 3,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/gnutls/system-package/libgnutls.so.30.42.0": {
+   "expected": 16,
+   "false_attributions": [],
+   "hit": 15,
+   "junk": [],
+   "kind": "native",
+   "missed": [
+    "eddsa"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/go/go-go1.15.15": {
+   "expected": 28,
+   "false_attributions": [],
+   "hit": 26,
+   "junk": [
+    "tls"
+   ],
+   "kind": "native",
+   "missed": [
+    "ecdh",
+    "xchacha20"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/go/go-go1.23.4": {
+   "expected": 31,
+   "false_attributions": [],
+   "hit": 29,
+   "junk": [
+    "tls"
+   ],
+   "kind": "native",
+   "missed": [
+    "dsa",
+    "xchacha20"
+   ],
+   "table_only": 7,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libgcrypt/system-package/libgcrypt.so.20.2.8": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 1,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libgcrypt/system-package/libgcrypt.so.20.4.1": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 1,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libgcrypt/system-package/libgcrypt.so.20.5.0": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 7,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libgcrypt/system-package/libgcrypt.so.20.8.9": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 7,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libressl/system-package/libcrypto.so.57.0.2": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libsodium/gcc-O2/libsodium.a": {
+   "expected": 19,
+   "false_attributions": [],
+   "hit": 19,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libsodium/gcc-O2/libsodium.stripped.a": {
+   "expected": 5,
+   "false_attributions": [],
+   "hit": 5,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libtomcrypt/gcc-O2/libtomcrypt.a": {
+   "expected": 62,
+   "false_attributions": [],
+   "hit": 62,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libtomcrypt/gcc-O2/libtomcrypt.stripped.a": {
+   "expected": 24,
+   "false_attributions": [],
+   "hit": 24,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/libtomcrypt/system-package/libtomcrypt.so.1.0.1": {
+   "expected": 62,
+   "false_attributions": [],
+   "hit": 62,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/mbedtls/gcc-O2/libmbedcrypto.a": {
+   "expected": 42,
+   "false_attributions": [],
+   "hit": 41,
+   "junk": [],
+   "kind": "native",
+   "missed": [
+    "aeskw"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/mbedtls/gcc-O2/libmbedcrypto.stripped.a": {
+   "expected": 14,
+   "false_attributions": [],
+   "hit": 12,
+   "junk": [],
+   "kind": "native",
+   "missed": [
+    "dh",
+    "sha224"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/nettle/system-package/libhogweed.so.6.11": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/nettle/system-package/libhogweed.so.6.4": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/nettle/system-package/libhogweed.so.6.6": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/nettle/system-package/libnettle.so.8.11": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/nettle/system-package/libnettle.so.8.4": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/nettle/system-package/libnettle.so.8.6": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/nss/system-package/libnss3.so": {
+   "expected": 3,
+   "false_attributions": [],
+   "hit": 2,
+   "junk": [],
+   "kind": "native",
+   "missed": [
+    "dh"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/openssl/gcc-O2/libcrypto.a": {
+   "expected": 76,
+   "false_attributions": [],
+   "hit": 76,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 72,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/openssl/gcc-O2/libcrypto.stripped.a": {
+   "expected": 27,
+   "false_attributions": [],
+   "hit": 27,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 85,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/wolfssl/gcc-O2/libwolfssl.a": {
+   "expected": 28,
+   "false_attributions": [],
+   "hit": 28,
+   "junk": [],
+   "kind": "native",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "corpus/build/wolfssl/gcc-O2/libwolfssl.stripped.a": {
+   "expected": 12,
+   "false_attributions": [],
+   "hit": 11,
+   "junk": [],
+   "kind": "native",
+   "missed": [
+    "dh"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/default_password.jks": {
+   "expected": 2,
+   "false_attributions": [],
+   "hit": 2,
+   "junk": [],
+   "kind": "config",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/default_password.p12": {
+   "expected": 2,
+   "false_attributions": [],
+   "hit": 2,
+   "junk": [],
+   "kind": "config",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/empty_password.p12": {
+   "expected": 2,
+   "false_attributions": [],
+   "hit": 1,
+   "junk": [],
+   "kind": "config",
+   "missed": [
+    "ec@secp256r1"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/lets_encrypt_r10_intermediate.pem": {
+   "expected": 2,
+   "false_attributions": [],
+   "hit": 2,
+   "junk": [],
+   "kind": "config",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/self_signed.jks": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "config",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/self_signed.p12": {
+   "expected": 0,
+   "false_attributions": [],
+   "hit": 0,
+   "junk": [],
+   "kind": "config",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/self_signed_cert.pem": {
+   "expected": 2,
+   "false_attributions": [],
+   "hit": 2,
+   "junk": [],
+   "kind": "config",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/server/apache/ssl.conf": {
+   "expected": 9,
+   "false_attributions": [],
+   "hit": 7,
+   "junk": [],
+   "kind": "config",
+   "missed": [
+    "dh#1024",
+    "dh#2048"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/server/haproxy/haproxy.cfg": {
+   "expected": 8,
+   "false_attributions": [],
+   "hit": 7,
+   "junk": [],
+   "kind": "config",
+   "missed": [
+    "dh#1024"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/server/nginx/nginx.conf": {
+   "expected": 14,
+   "false_attributions": [],
+   "hit": 12,
+   "junk": [],
+   "kind": "config",
+   "missed": [
+    "dh#1024",
+    "dh#2048"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/server/ssh/ssh_config": {
+   "expected": 4,
+   "false_attributions": [],
+   "hit": 4,
+   "junk": [],
+   "kind": "config",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/artifact_config/server/ssh/sshd_config": {
+   "expected": 12,
+   "false_attributions": [],
+   "hit": 12,
+   "junk": [],
+   "kind": "config",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/managed/dotnet_dll/ParamUsage.dll": {
+   "expected": 14,
+   "false_attributions": [],
+   "hit": 14,
+   "junk": [],
+   "kind": "managed",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/managed/java_classes/CryptoUsage.class": {
+   "expected": 2,
+   "false_attributions": [],
+   "hit": 2,
+   "junk": [],
+   "kind": "managed",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/managed/java_classes/IndyCrypto.class": {
+   "expected": 3,
+   "false_attributions": [],
+   "hit": 3,
+   "junk": [],
+   "kind": "managed",
+   "missed": [],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/managed/java_classes/ParamUsage.class": {
+   "expected": 14,
+   "false_attributions": [],
+   "hit": 13,
+   "junk": [
+    "SunX509"
+   ],
+   "kind": "managed",
+   "missed": [
+    "pbkdf2"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/native/concat_classes.dex": {
+   "expected": 15,
+   "false_attributions": [],
+   "hit": 13,
+   "junk": [],
+   "kind": "managed",
+   "missed": [
+    "chacha20",
+    "pbkdf2"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  },
+  "tests/fixtures/native/param_classes.dex": {
+   "expected": 12,
+   "false_attributions": [],
+   "hit": 11,
+   "junk": [
+    "SunX509"
+   ],
+   "kind": "managed",
+   "missed": [
+    "pbkdf2"
+   ],
+   "table_only": 0,
+   "unclassified": [],
+   "unrecognized": 0
+  }
+ },
+ "totals": {
+  "config": {
+   "expected": 57,
+   "false_attributions": 0,
+   "hit": 51,
+   "junk": 0,
+   "table_only": 0,
+   "unclassified": 0,
+   "unrecognized": 0
+  },
+  "inputs": 51,
+  "managed": {
+   "expected": 60,
+   "false_attributions": 0,
+   "hit": 56,
+   "junk": 2,
+   "table_only": 0,
+   "unclassified": 0,
+   "unrecognized": 0
+  },
+  "native_stripped": {
+   "expected": 99,
+   "false_attributions": 0,
+   "hit": 95,
+   "junk": 0,
+   "table_only": 88,
+   "unclassified": 0,
+   "unrecognized": 0
+  },
+  "native_unstripped": {
+   "expected": 497,
+   "false_attributions": 0,
+   "hit": 488,
+   "junk": 2,
+   "table_only": 111,
+   "unclassified": 0,
+   "unrecognized": 0
+  },
+  "seconds": 65,
+  "unclassified_distinct": 0
+ }
+}

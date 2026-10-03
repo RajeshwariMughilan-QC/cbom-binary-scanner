@@ -13,7 +13,8 @@ coverage flag fires on every skip/stop/degrade path.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from cbom_binary_scanner._internal.artifact_config.include_resolver import context_for
@@ -38,6 +39,7 @@ from cbom_binary_scanner._internal.dynamic.plan import (
 )
 from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
 from cbom_binary_scanner._internal.evidence import (
+    COMPILED_IN_TABLE,
     CertificateMaterial,
     Confidence,
     CoverageFlag,
@@ -57,6 +59,7 @@ from cbom_binary_scanner._internal.evidence import (
     build_certificate_evidence,
     build_protocol_evidence,
     build_related_material_evidence,
+    hypothesis_name,
 )
 from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
 from cbom_binary_scanner._internal.ingest.dedup import DedupCache
@@ -606,6 +609,37 @@ def _promote_oid_hits(
     return records
 
 
+_KEY_SIZE_IN_NAME = re.compile(r"(?<=[a-z])(128|192|256)(?=[a-z]|$)")
+
+
+def _base_key(name: str) -> str:
+    key = re.sub(r"[^a-z0-9]", "", name.lower())
+    return _KEY_SIZE_IN_NAME.sub("", key)
+
+
+def _mark_oid_table_only(evidence: list[EvidenceRecord]) -> list[str]:
+    """Rewrite, in place, every OID-derived record that no other tier in this
+    file corroborates into a compiled-in-table record (W7, dossier 0010).
+    Corroboration is by name after case, punctuation and an embedded key size
+    are dropped (`aes-128-cbc` is corroborated by an `aes-cbc` symbol). The
+    rewritten names are returned, sorted, for the coverage record."""
+    other = {
+        _base_key(hypothesis_name(r.hypothesis))
+        for r in evidence
+        if not (r.detection_method or "").startswith("oid:")
+    }
+    marked: set[str] = set()
+    for index, record in enumerate(evidence):
+        if not (record.detection_method or "").startswith("oid:"):
+            continue
+        name = hypothesis_name(record.hypothesis)
+        if _base_key(name) in other:
+            continue
+        evidence[index] = replace(record, finding_type=COMPILED_IN_TABLE)
+        marked.add(name)
+    return sorted(marked)
+
+
 def analyze_artifact_config(
     data: bytes,
     artifact_path: str,
@@ -882,6 +916,12 @@ def _analyze_native_bytes(
                 CoverageFlag.DISASM_LIB_MISSING,
                 detail="capstone not installed — install the 'disasm' extra for N3c",
             )
+        )
+
+    table_only = _mark_oid_table_only(evidence)
+    if table_only:
+        coverage.append(
+            CoverageRecord(CoverageFlag.COMPILED_IN_OID_TABLE, detail=", ".join(table_only))
         )
 
     go_evidence, go_coverage = _promote_go_symbol_hits(

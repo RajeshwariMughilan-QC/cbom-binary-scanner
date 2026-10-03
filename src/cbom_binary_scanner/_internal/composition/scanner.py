@@ -19,6 +19,9 @@ from cbom_binary_scanner._internal.composition.library_profiles import (
 )
 from cbom_binary_scanner._internal.dispatch.router import _SCAN_WINDOW_BYTES
 from cbom_binary_scanner._internal.evidence import Confidence
+from cbom_binary_scanner._internal.native.elf import parse_elf
+from cbom_binary_scanner._internal.native.pe_imports import parse_pe_imports
+from cbom_binary_scanner._internal.native.pe_version import parse_pe_version_info
 
 # The pair this codebase currently needs to disambiguate (BoringSSL's
 # version-banner literal is a strict subset signal of OpenSSL's own symbol
@@ -135,7 +138,7 @@ class LibraryFingerprint:
     ecosystem: str
     version: str | None  # None when only a symbol matched, never guessed
     confidence: Confidence  # HIGH for a version-string match, LOW for symbol-only
-    source: str  # "version_string" | "symbol_marker"
+    source: str  # "version_string" | "symbol_marker" | "pe_versioninfo"
 
 
 def _is_toolchain_comment_noise(window: bytes, start: int) -> bool:
@@ -300,4 +303,97 @@ def find_library_fingerprints(data: bytes) -> tuple[LibraryFingerprint, ...]:
         if bannered is not None and fingerprint.source == "version_string":
             suppressed.add(bannered)
 
-    return tuple(fingerprints)
+    fingerprints = _drop_imported_only(fingerprints, data, window)
+    fingerprints = _drop_boringssl_under_named_fork(fingerprints)
+    return _apply_pe_version_info(tuple(fingerprints), data)
+
+
+def _imported_names(data: bytes) -> frozenset[str]:
+    """Names this file *imports* (undefined ELF dynamic symbols, PE import
+    table) — names it uses from another library rather than contains."""
+    if data[:4] == b"\x7fELF":
+        return frozenset(parse_elf(data).imported_symbols)
+    if data[:2] == b"MZ":
+        return frozenset(parse_pe_imports(data).imported_functions)
+    return frozenset()
+
+
+def _drop_imported_only(
+    fingerprints: list[LibraryFingerprint], data: bytes, window: bytes
+) -> list[LibraryFingerprint]:
+    """A symbol-only fingerprint whose every matched symbol is an import is a
+    dependency, not a component: GnuTLS calls `nettle_sha256_init` from
+    libnettle, it does not contain Nettle."""
+    symbol_only = [fp for fp in fingerprints if fp.source == "symbol_marker"]
+    if not symbol_only:
+        return fingerprints
+    imported = _imported_names(data)
+    if not imported:
+        return fingerprints
+    profiles = {profile.name: profile for profile in ALL_LIBRARY_PROFILES}
+    kept = []
+    for fp in fingerprints:
+        profile = profiles.get(fp.name)
+        if fp.source == "symbol_marker" and profile is not None:
+            present = [s for s in profile.symbols if _symbol_offsets((s,), window)]
+            if present and all(s in imported for s in present):
+                continue
+        kept.append(fp)
+    return kept
+
+
+# Forks that inherited BoringSSL's EVP_AEAD API surface: AWS-LC is derived from
+# BoringSSL, and LibreSSL ported the API. Next to one of them identified by its
+# own version banner, an unversioned BoringSSL match is that fork's surface.
+_BORINGSSL_DERIVED_FORKS = frozenset({"AWS-LC", "LibreSSL"})
+
+
+def _drop_boringssl_under_named_fork(
+    fingerprints: list[LibraryFingerprint],
+) -> list[LibraryFingerprint]:
+    if not any(
+        fp.name in _BORINGSSL_DERIVED_FORKS and fp.version is not None for fp in fingerprints
+    ):
+        return fingerprints
+    return [fp for fp in fingerprints if not (fp.name == "BoringSSL" and fp.version is None)]
+
+
+def _apply_pe_version_info(
+    fingerprints: tuple[LibraryFingerprint, ...], data: bytes
+) -> tuple[LibraryFingerprint, ...]:
+    """A Windows DLL that names itself in its `VERSIONINFO` resource states its
+    own version: that replaces any version read off a nearby number. For the
+    *other* libraries in the same image a bare-number version is a guess the
+    resource now contradicts the provenance of, so it is withdrawn."""
+    if data[:2] != b"MZ":
+        return fingerprints
+    info = parse_pe_version_info(data)
+    if info is None:
+        return fingerprints
+    product = " ".join(
+        info.get(key) or ""
+        for key in ("ProductName", "FileDescription", "InternalName", "CompanyName")
+    ).lower()
+    version_text = info.get("ProductVersion") or info.get("FileVersion") or ""
+    declared = _SEMVER_RE.search(version_text.encode("ascii", errors="ignore"))
+    bare = {profile.name for profile in ALL_LIBRARY_PROFILES if profile.bare_version}
+    out = []
+    for fp in fingerprints:
+        if declared is not None and re.search(rf"\b{re.escape(fp.name.lower())}\b", product):
+            fp = LibraryFingerprint(
+                name=fp.name,
+                ecosystem=fp.ecosystem,
+                version=declared.group().decode("ascii"),
+                confidence=Confidence.HIGH,
+                source="pe_versioninfo",
+            )
+        elif fp.name in bare and fp.version is not None:
+            fp = LibraryFingerprint(
+                name=fp.name,
+                ecosystem=fp.ecosystem,
+                version=None,
+                confidence=Confidence.LOW,
+                source="symbol_marker",
+            )
+        out.append(fp)
+    return tuple(out)
