@@ -1136,19 +1136,13 @@ OID_SCAN_INDEX: dict[bytes, OidAttribution] = {
         oid="2.16.840.1.101.3.4.2.3", registry_ref="sha-512", source="profile"
     ),
     b"`\x86H\x01e\x03\x04\x02\x04": OidAttribution(
-        oid="2.16.840.1.101.3.4.2.4",
-        registry_ref="sha224",
-        source="objects.txt:NIST CSOR nistAlgorithms — AES, SHA-2/3, ML-KEM, ML-DSA, SLH-DSA",
+        oid="2.16.840.1.101.3.4.2.4", registry_ref="sha-224", source="profile"
     ),
     b"`\x86H\x01e\x03\x04\x02\x05": OidAttribution(
-        oid="2.16.840.1.101.3.4.2.5",
-        registry_ref="sha512-224",
-        source="objects.txt:NIST CSOR nistAlgorithms — AES, SHA-2/3, ML-KEM, ML-DSA, SLH-DSA",
+        oid="2.16.840.1.101.3.4.2.5", registry_ref="sha-512-224", source="profile"
     ),
     b"`\x86H\x01e\x03\x04\x02\x06": OidAttribution(
-        oid="2.16.840.1.101.3.4.2.6",
-        registry_ref="sha512-256",
-        source="objects.txt:NIST CSOR nistAlgorithms — AES, SHA-2/3, ML-KEM, ML-DSA, SLH-DSA",
+        oid="2.16.840.1.101.3.4.2.6", registry_ref="sha-512-256", source="profile"
     ),
     b"`\x86H\x01e\x03\x04\x02\x07": OidAttribution(
         oid="2.16.840.1.101.3.4.2.7", registry_ref="sha3-224", source="profile"
@@ -4344,8 +4338,8 @@ SYMBOL_ATTRIBUTION: dict[str, str] = {
     "EVP_sha3_384": "sha3-384",
     "EVP_sha3_512": "sha3-512",
     "EVP_sha512": "sha-512",
-    "EVP_sha512_224": "sha-512/224",
-    "EVP_sha512_256": "sha-512/256",
+    "EVP_sha512_224": "sha-512-224",
+    "EVP_sha512_256": "sha-512-256",
     "EVP_shake128": "shake-128",
     "EVP_shake256": "shake-256",
     "EVP_sm3": "sm3",

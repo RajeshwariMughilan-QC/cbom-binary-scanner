@@ -175,6 +175,8 @@ def _found_keys(evidence: list[dict[str, object]], native: bool) -> set[str]:
     norm = _reference_canonical if native else canonical
     found: set[str] = set()
     for record in evidence:
+        if record.get("finding_type") == "compiledInTable":
+            continue  # a compiled-in table entry is not a finding
         hypothesis = record["hypothesis"]
         assert isinstance(hypothesis, dict)
         params = record.get("parameters") or {}

@@ -117,6 +117,11 @@ class CoverageFlag(Enum):
     # version string found or attributable — honestly weaker than the flag
     # above, never conflated with it (mirrors N2/N3's own tiered honesty).
     LIBRARY_PRESENCE_VERSION_UNKNOWN = "libraryPresenceVersionUnknown"
+    # Names whose only evidence is an entry in a compiled-in OID table (OpenSSL
+    # carries ~70 such as `c2pnb163v1`, `rsa-md2`): the library can *name* them,
+    # nothing shows it implements them. Recorded with `finding_type =
+    # COMPILED_IN_TABLE` and kept out of the asset list; `detail` lists them.
+    COMPILED_IN_OID_TABLE = "compiledInOidTable"
     # M4 (`_internal/artifact_config/`): a file was recognized as a
     # cert/keystore-shaped blob (a PEM/DER marker, JKS magic, a PKCS12 SEQUENCE)
     # but the underlying library couldn't parse it — malformed input, not a
@@ -282,6 +287,9 @@ COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.DYNAMIC_JAVA_BRIDGE_UNAVAILABLE,
     }
 )
+# `EvidenceRecord.finding_type` of an OID-table entry no other tier corroborates.
+COMPILED_IN_TABLE = "compiledInTable"
+
 COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
     {
         CoverageFlag.BINARY_ARTIFACT,
@@ -306,6 +314,7 @@ COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.NATIVE_DELEGATION_RESOLVED,
         CoverageFlag.LIBRARY_FINGERPRINT_RESOLVED,
         CoverageFlag.LIBRARY_PRESENCE_VERSION_UNKNOWN,
+        CoverageFlag.COMPILED_IN_OID_TABLE,
         CoverageFlag.KEYSTORE_DEFAULT_PASSWORD,
         CoverageFlag.DYNAMIC_SANDBOX_LIMITS_UNAVAILABLE,
     }

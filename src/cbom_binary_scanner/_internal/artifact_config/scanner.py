@@ -20,6 +20,7 @@ from cbom_binary_scanner._internal.artifact_config.certificates import (
     PEM_CERTIFICATE_MARKER,
     cryptography_available,
     find_standalone_pem_keys,
+    parse_der_key,
     parse_x509_certificate,
 )
 from cbom_binary_scanner._internal.artifact_config.haproxy_config import parse_haproxy_config
@@ -157,7 +158,9 @@ def _parse_certificate_and_key_findings(
         findings.append(certificate)
     elif not cryptography_available():
         coverage.append(CoverageFlag.CRYPTO_LIB_MISSING)
-    else:
+    elif PEM_CERTIFICATE_MARKER in data:
+        # Only a certificate block that failed to parse is a failed
+        # certificate; a standalone key file is not one.
         coverage.append(CoverageFlag.CERT_PARSE_FAILED)
 
     findings.extend(find_standalone_pem_keys(data))
@@ -278,6 +281,11 @@ def find_artifact_config(
         if certificate is not None:
             return ArtifactConfigResult(
                 findings=(certificate,), coverage=(), source="certificate_or_key"
+            )
+        der_key = parse_der_key(data)
+        if der_key is not None:
+            return ArtifactConfigResult(
+                findings=(der_key,), coverage=(), source="certificate_or_key"
             )
         flag = (
             CoverageFlag.CRYPTO_LIB_MISSING

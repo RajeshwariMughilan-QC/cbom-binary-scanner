@@ -35,6 +35,7 @@ from collections.abc import Iterable
 from cbom_binary_scanner._internal.confidence import escalate, score
 from cbom_binary_scanner._internal.correlator.schema import CryptographicAsset
 from cbom_binary_scanner._internal.evidence import (
+    COMPILED_IN_TABLE,
     Confidence,
     EvidenceRecord,
     ProducerTier,
@@ -70,6 +71,8 @@ def collapse_occurrences(evidence: tuple[EvidenceRecord, ...]) -> tuple[Cryptogr
     groups: dict[tuple[type, str, int | None, str | None], list[EvidenceRecord]] = {}
     order: list[tuple[type, str, int | None, str | None]] = []
     for record in evidence:
+        if record.finding_type == COMPILED_IN_TABLE:
+            continue  # kept in `evidence` for audit; a table entry is not a finding
         key = (
             type(record.hypothesis),
             hypothesis_name(record.hypothesis),

@@ -66,3 +66,24 @@ pinned refs; their licences govern redistribution, which never happens.
 - No PE input in the benchmark carries a version heuristic problem, so VERSIONINFO is
   validated on locally present real DLLs (Python's and Git's OpenSSL/Nettle builds), with
   tests that skip where those files are absent.
+
+## W7 outcome (2026-10-03)
+
+- OID names no other tier corroborates in the same file (after case, punctuation and an
+  embedded key size are dropped) become `finding_type = compiledInTable` records: kept in
+  `evidence`, listed in a `compiledInOidTable` coverage record, never assets. 111 such names
+  on unstripped builds, 88 on stripped.
+- That exposed three analyst-certain algorithms the scanner had only "found" through the OID
+  table on stripped OpenSSL: SHA-224, SHA-512/224, SHA-512/256. Their IVs *are* in the binary
+  as little-endian word tables (the layout in every corpus build carrying them), so they got
+  profiles: IVs derived in `x1/derivations.py`, known-answer checked by running SHA-2 from
+  those IVs over the empty message against `hashlib`. Recall unchanged (95/99 stripped).
+- False attributions 3 → 0: a symbol-only fingerprint whose every matched symbol is an
+  import is dropped (GnuTLS→Nettle); an unversioned BoringSSL match next to a bannered AWS-LC
+  or LibreSSL is withdrawn (both inherited the EVP_AEAD API).
+- PE `VERSIONINFO` parsed (`native/pe_version.py`); a library the resource names takes its
+  `ProductVersion` (`source = pe_versioninfo`); for other bare-version libraries in the same
+  image the guessed version is withdrawn rather than kept.
+- Standalone PEM/DER key files no longer raise `certParseFailed`; bare DER keys are reported.
+- Not done: no benchmark input is a PE crypto DLL, so VERSIONINFO is validated only on the
+  local Python/Git OpenSSL DLLs (tests skip elsewhere).
