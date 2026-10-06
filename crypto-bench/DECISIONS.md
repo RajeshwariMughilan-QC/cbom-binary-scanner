@@ -77,3 +77,26 @@ synthesised.  Raw tool output is stored verbatim (`results/<run>/<tool>/*.raw.js
 ## Known gaps
 Maintained in `tests/known_gaps.txt` (each spec section 4 algorithm that appears in fewer than three ground-truth files, with the reason)
 and summarised in the report README section.
+
+## D10  Generators and what each cannot do
+* **Go** (`generators/go`): official toolchains 1.15.15, 1.18.10, 1.21.13, 1.23.12, 1.26.8; stdlib plus golang.org/x/crypto (version pinned per toolchain);
+  linux/amd64 always, windows/darwin/arm64 and cgo on every third program.  Go 1.24+ links the FIPS-140 module; its extra algorithms are not
+  listed in `also_present` because we cannot enumerate them without a tool (tag `go-fips140-module` marks those inputs).  Darwin builds are real Mach-O
+  produced by the Go linker (no SDK needed); this is the only Mach-O we can produce.  No Mach-O from C (no SDK/osxcross).
+* **Rust**: distro rustc 1.75 only (no rustup toolchains); crates pinned with `=x.y.z`; release/debug, stripped or not.
+* **JVM**: OpenJDK 17 only, so `--release` 8/11/17 (21 is a gap, `javax.crypto.KEM` is a gap); BouncyCastle 1.80 for the lightweight API and PQC classes;
+  ProGuard 7.5 renaming/shrinking only (ProGuard has no string encryption: the "string encryption on" variant is a gap).  Fat jars carry the BC listing derived
+  from the jar's own class names as `also_present`.
+* **Android**: build-tools 34 (d8, aapt2, zipalign, apksigner), android.jar 34, R8 8.5; APKs min SDK 21 and 34; the arm64-v8a JNI library is built with the Ubuntu
+  AArch64 glibc toolchain (content, not runnability, matters).  AAB output is not produced (bundletool + proto resources not attempted).  The APK signing
+  certificate (RSA-2048, SHA-256) is part of the ground truth of every APK.
+* **.NET**: SDK 8.0.400 on Windows; net48 (reference assemblies from NuGet), net6.0, net8.0; single-file and ReadyToRun publish.  NativeAOT needs the MSVC linker and
+  .NET 10 types need a .NET 10 SDK: both are gaps; Obfuscar was not run.
+* **Windows PE**: mingw-w64 only (x86-64 and i686, EXE and DLL); CNG/CAPI/NCrypt identifiers are real; clang-cl/MSVC and PDBs are not available; system DLLs are
+  reference-only (`ground_truth/reference_only_windows_binaries.json`).
+* **Python**: scripts, `.pyc`, PyInstaller one-file and Nuitka one-file; the bundled interpreter's OpenSSL is declared `also_present` by family.
+* **Adversarial**: UPX 4.x on ELF, source-level control-flow flattening written for this benchmark (NOT O-LLVM/Tigress), XOR-encoded tables, computed / stored /
+  immediate constants.  Every constant is computed from its definition; the BLAKE2 sigma permutation is parsed from the vendored libsodium source.  Output of each
+  custom implementation is checked against a reference implementation at generation time and failures are not emitted.
+* **Archives**: no container engine: OCI layouts and docker-save tars are written by script (blobs, manifests, whiteouts).  `.msi` is not produced.  The `.apk`
+  (Alpine) is unsigned.  Deleted-layer content is a decoy (merged filesystem is the truth).
