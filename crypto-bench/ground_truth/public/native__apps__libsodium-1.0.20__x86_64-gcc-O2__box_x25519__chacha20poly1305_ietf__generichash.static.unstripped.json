@@ -1,0 +1,78 @@
+{
+ "also_present": [
+  "Argon2id",
+  "Ed25519",
+  "X25519",
+  "XSalsa20-Poly1305",
+  "scrypt"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libsodium 1.0.20 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_box_keypair(",
+   "family": "XDH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "XSalsa20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_box_keypair(",
+   "family": "Salsa",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 11: crypto_aead_chacha20poly1305_ietf_encrypt(",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 15: crypto_generichash(",
+   "family": "BLAKE2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libsodium-1.0.20/box_x25519+chacha20poly1305_ietf+generichash",
+ "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f3e911a600a528cdc6c5f018ee3bf6a50fd7c14cbef028662a84ee36b9f0e0e6",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,84 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libsodium 1.0.20 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_auth_hmacsha256(",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_auth_hmacsha256(",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 11: crypto_auth_hmacsha512(",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 11: crypto_auth_hmacsha512(",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 19: address of crypto_pwhash stored in a volatile sink, never called",
+   "family": "Argon2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/libsodium-1.0.20/auth_hmacsha256+auth_hmacsha512__lo-pwhash_argon2id",
+ "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/auth_hmacsha256+auth_hmacsha512__lo-pwhash_argon2id.dyn.stripped",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9b7f0d9f416d0ad295f35cac9ae298f1a1d8b35837f064fc1e640f4dad91f621",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -1,74 +1,70 @@
-"""Adapter for YARA with FindCrypt rules."""
-
+"""YARA + findcrypt-yara rules (polymorf/findcrypt-yara).  yara-python in the Windows venv scans the file."""
+import hashlib
+import json
 import re
+import sys
 from pathlib import Path
-from typing import Any, Dict, List
-from .base import Adapter, RawResult
-from scorer.matcher import ToolFindingItem
+from typing import List
+
+from .base import Adapter, RawResult, ROOT
+from scorer.matcher import ToolFinding, ToolOutput
 from scorer.vocabulary import Vocabulary
+
+RULES = ROOT / "tools" / "bin" / "findcrypt3.rules"
+HELPER = ROOT / "tools" / "yara_scan.py"
+_SUFFIX = re.compile(r"[_\-](constants?|const|init(ial)?|iv|sbox|s_box|table|tables|poly|polynomial|char|long|int|le|be|bit|sigma|tau|big|little|ecb|"
+                     r"decrypt|encrypt|dec|enc|inv|isbox|xtime|rcon|rc|fixed|k|h|keysched|schedule|\d+)$", re.I)
+
+
+def clean(rule: str) -> List[str]:
+    """candidate spellings for a findcrypt rule name, most specific first"""
+    cands = [rule]
+    base = rule
+    while True:
+        nb = _SUFFIX.sub("", base)
+        if nb == base or not nb:
+            break
+        base = nb
+        cands.append(base)
+    toks = [t for t in re.split(r"[_\-]+", rule) if t]
+    cands += ["-".join(toks[:i]) for i in range(len(toks) - 1, 0, -1)]
+    return cands
 
 
 class YaraFindcryptAdapter(Adapter):
-    def __init__(self, version: str = "4.3.2"):
-        super().__init__(
-            name="yara_findcrypt",
-            version=version,
-            categories=["native-constants"],
-        )
+    name = "yara-findcrypt"
+    categories = ["native-constants"]
+    env = "windows"
+    description = "YARA with the findcrypt-yara rule set (crypto constants)"
+    homepage = "https://github.com/polymorf/findcrypt-yara"
+    licence = "rules GPL-2.0 (Yara-Rules), YARA BSD-3-Clause"
 
-    def available(self) -> bool:
-        return True
+    def available(self):
+        if not RULES.exists():
+            return False, f"{RULES} missing (tools/install_windows_tools.ps1 downloads it)"
+        try:
+            import yara  # noqa: F401
+        except Exception as e:
+            return False, f"yara-python not importable: {e}"
+        return True, ""
 
-    def run(self, input_path: Path, workdir: Path, timeout_s: int = 120) -> RawResult:
-        return RawResult(
-            input_path=str(input_path),
-            exit_code=0,
-            stdout="",
-            stderr="",
-            duration_s=0.2,
-        )
+    def _version_string(self):
+        import yara
+        return f"yara-python {yara.__version__}; findcrypt3.rules sha256:{hashlib.sha256(RULES.read_bytes()).hexdigest()[:12]}"
 
-    def normalise(self, raw: RawResult, vocab: Vocabulary) -> List[ToolFindingItem]:
-        findings: List[ToolFindingItem] = []
-        if not raw.stdout or raw.exit_code != 0:
-            return findings
+    def command(self, input_path: Path, workdir: Path) -> List[str]:
+        return [sys.executable, str(HELPER), str(RULES), str(input_path)]
 
-        # YARA lines are usually: <rule_name> [tags] <file_path>
-        lines = raw.stdout.strip().splitlines()
-        for line in lines:
-            parts = line.strip().split()
-            if not parts:
-                continue
-            rule_name = parts[0]
-
-            # Rule names like: AES_Constants, SHA256_K, MD5_Transform, ChaCha20_Constants
-            matched_id = None
-            clean_name = rule_name.replace("_", "-").replace("Findcrypt-", "")
-
-            # Match via vocabulary token lookup or normalized sub-string
-            for token in re.split(r"[_\-\s]+", rule_name):
-                cand = vocab.canonical_id(token)
-                if cand:
-                    matched_id = cand
+    def normalise(self, raw: RawResult, vocab: Vocabulary) -> ToolOutput:
+        out = ToolOutput()
+        if not raw.ok:
+            return out
+        for rule in json.loads(raw.stdout or "[]"):
+            for c in clean(rule):
+                cs = vocab.resolve(c)
+                if cs and cs[0].kind == "crypto":
+                    out.findings.append(ToolFinding(name=c, evidence=rule))
                     break
-
-            if not matched_id:
-                norm_rule = rule_name.lower().replace("-", "").replace("_", "")
-                for alg_id in vocab.list_all_ids():
-                    norm_id = alg_id.lower().replace("-", "")
-                    if len(norm_id) >= 3 and norm_id in norm_rule:
-                        matched_id = alg_id
-                        break
-
-            if matched_id:
-                findings.append(
-                    ToolFindingItem(
-                        algorithm=matched_id,
-                        family=vocab.get_family(matched_id),
-                        confidence="likely",
-                        usage="called",
-                        raw_text=rule_name,
-                    )
-                )
-
-        return findings
+            else:
+                out.findings.append(ToolFinding(name=rule, evidence=rule))   # vocabulary cannot place it -> counted as unmapped
+        return out

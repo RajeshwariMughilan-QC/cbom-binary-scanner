@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libsodium 1.0.20 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "XChaCha20",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_stream_xchacha20_xor(",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "XChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 11: crypto_aead_xchacha20poly1305_ietf_encrypt(",
+   "family": "ChaCha",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libsodium-1.0.20/stream_xchacha20+xchacha20poly1305_ietf",
+ "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/stream_xchacha20+xchacha20poly1305_ietf.dyn.stripped",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5da1fbffd908b7edfce79c51d5d0694c4f4a1a202b49350bc6f92eb4e6434e66",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

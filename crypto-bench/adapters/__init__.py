@@ -1,16 +1,26 @@
-"""Adapters package for normalizing detection tools."""
+"""Tool adapters.  `all_adapters()` returns every adapter class instance; availability is checked by the runner."""
+import importlib
 
-from .base import Adapter, RawResult
-from .cbom_scan import CbomScanAdapter
-from .capa import CapaAdapter
-from .yara_findcrypt import YaraFindcryptAdapter
-from .signsrch import SignsrchAdapter
-
-__all__ = [
-    "Adapter",
-    "RawResult",
-    "CbomScanAdapter",
-    "CapaAdapter",
-    "YaraFindcryptAdapter",
-    "SignsrchAdapter",
+_MODULES = [
+    ("cbom_scan", "CbomScanAdapter"), ("capa", "CapaAdapter"), ("yara_findcrypt", "YaraFindcryptAdapter"), ("signsrch", "SignsrchAdapter"),
+    ("cbomkit_theia", "CbomkitTheiaAdapter"), ("cryptoanalysis", "CryptoAnalysisAdapter"), ("cryptoguard", "CryptoGuardAdapter"),
+    ("mobsf", "MobsfAdapter"), ("ssh_audit", "SshAuditAdapter"), ("testssl_sslyze", "SslyzeAdapter"), ("syft", "SyftAdapter"), ("cve_bin_tool", "CveBinToolAdapter"),
 ]
+
+
+def all_adapters():
+    out = []
+    for mod, cls in _MODULES:
+        try:
+            m = importlib.import_module(f"adapters.{mod}")
+        except ModuleNotFoundError as e:
+            if e.name != f"adapters.{mod}":
+                raise
+            continue
+        out.append(getattr(m, cls)())
+    return out
+
+
+def by_name(names):
+    sel = {n.strip().lower() for n in names}
+    return [a for a in all_adapters() if a.name.lower() in sel]

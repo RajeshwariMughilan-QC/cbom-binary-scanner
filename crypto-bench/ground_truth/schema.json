@@ -29,7 +29,7 @@
           "algorithm": {"type": "string"},
           "family": {"type": "string"},
           "params": {"type": "object"},
-          "usage": {"enum": ["called", "linked_only", "non_security", "config_enabled", "config_disabled"]},
+          "usage": {"enum": ["called", "present", "linked_only", "non_security", "config_enabled", "config_disabled"]},
           "confidence": {"enum": ["certain", "likely"]},
           "evidence": {"type": "string", "minLength": 3},
           "category": {"type": "string"}

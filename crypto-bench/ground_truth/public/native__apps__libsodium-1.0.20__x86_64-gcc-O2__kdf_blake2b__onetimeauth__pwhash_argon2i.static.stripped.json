@@ -1,0 +1,68 @@
+{
+ "also_present": [
+  "Argon2id",
+  "Ed25519",
+  "X25519",
+  "XSalsa20-Poly1305",
+  "scrypt"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libsodium 1.0.20 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_kdf_derive_from_key(",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 11: crypto_onetimeauth(",
+   "family": "Poly1305",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Argon2i",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 15: crypto_pwhash_ALG_ARGON2I13",
+   "family": "Argon2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libsodium-1.0.20/kdf_blake2b+onetimeauth+pwhash_argon2i",
+ "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/kdf_blake2b+onetimeauth+pwhash_argon2i.static.stripped",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "29ca4bb443ada37032aca0d41b8a59cb1e791f587cc510acfc6be5793fbb200e",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}
