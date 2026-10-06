@@ -164,3 +164,12 @@ def test_protocol_findings_match_by_version(matcher):
     g = gt([("TLS-1.2", "config_enabled"), ("TLS-1.0", "config_disabled")])
     r = matcher.match(g, out("TLSv1.2"))
     assert lv(r) == ((1, 0, 0), (1, 0, 0), (1, 0, 0))
+
+
+def test_component_of_a_listed_algorithm_is_neutral(matcher):
+    # static program: library lists ECDSA and SHA3-256 in also_present; a tool that reports the curve and the Keccak permutation is not wrong
+    g = gt(["SHA-256"], also_present=["ECDSA", "SHA3-256"])
+    r = matcher.match(g, out("SHA-256", "Curve25519", "Keccak"))
+    assert lv(r) == ((1, 0, 0), (1, 0, 0), (1, 0, 0)) and sorted(r.ignored) == ["Curve25519", "Keccak"]
+    r2 = matcher.match(gt(["SHA-256"], also_present=["SHA3-256"]), out("SHA-256", "Curve25519"))
+    assert lv(r2)[1] == (1, 1, 0)           # no EC algorithm in the listing: the curve is a false positive

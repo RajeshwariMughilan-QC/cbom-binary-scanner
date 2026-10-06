@@ -1,0 +1,35 @@
+{
+ "build": {
+  "publish": "r2r",
+  "sdk": "8.0.400",
+  "tfm": "net8.0"
+ },
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Same program published as r2r (dotnet publish -r win-x64 --self-contained false -p:PublishReadyToRun=true); ReadyToRun adds precompiled native code beside the IL.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:5: new AesCcm(new byte[16])",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "dotnet/n00_aes_ccm",
+ "input_id": "dotnet/net8.0/n00_aes_ccm.r2r.exe",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f8ec1d679e06840afc9b84853feb9b0be000516745bc9f0ed24bbf6bcced7828",
+ "split": "public",
+ "tags": [
+  "ahead-of-time",
+  "managed",
+  "net8.0",
+  "r2r"
+ ],
+ "type": "dotnet"
+}

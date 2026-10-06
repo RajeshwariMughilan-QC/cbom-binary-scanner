@@ -120,6 +120,11 @@ def build(enabled_protocols=(), disabled_protocols=(), ciphers_enabled=(), ciphe
 
 
 def put(iid, text, group, cats, findings, protocols, weaknesses, why, tags=(), recipe="generators/configs/gen_configs.py", typ="config", fname=None):
+    tags = list(tags)
+    if iid.startswith("configs/nginx/"):
+        tags.append("nginx-live")
+    if iid.startswith("configs/ssh/sshd_config"):
+        tags.append("sshd")
     p = OUT / iid.replace("/", "__")
     if isinstance(text, bytes):
         p.write_bytes(text)

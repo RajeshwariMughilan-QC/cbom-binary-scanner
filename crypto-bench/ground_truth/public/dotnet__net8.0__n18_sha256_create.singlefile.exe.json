@@ -1,0 +1,34 @@
+{
+ "build": {
+  "publish": "singlefile",
+  "sdk": "8.0.400",
+  "tfm": "net8.0"
+ },
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Same program published as singlefile (dotnet publish -r win-x64 --self-contained false -p:PublishSingleFile=true); ReadyToRun adds precompiled native code beside the IL.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:5: SHA256.Create()",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "dotnet/n18_sha256_create",
+ "input_id": "dotnet/net8.0/n18_sha256_create.singlefile.exe",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "53ab8b3c7c4f21f4ef0252fdf905ee98246411f161a91132c2946b0bce4a1338",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "singlefile"
+ ],
+ "type": "dotnet"
+}

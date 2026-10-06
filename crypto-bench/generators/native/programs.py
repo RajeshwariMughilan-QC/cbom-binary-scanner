@@ -18,6 +18,7 @@ sys.path.insert(0, str(HERE))
 from core import Emitter, F, VOCAB, run, safe_name  # noqa: E402
 import snip_openssl  # noqa: E402
 import snip_c_libs  # noqa: E402
+import libnames  # noqa: E402
 from libs import V, OUT as BLIBS, LOCK, DEFAULT_MATRIX, SYSROOT  # noqa: E402
 
 WORK = Path(os.environ.get("BAPPS", "/root/bapps"))
@@ -185,10 +186,10 @@ def load_selflist(libdir, vname):
     return json.loads(f.read_text()) if f.exists() else {"names": []}
 
 
-def names_to_canon(names):
-    """resolve a library's own names through the vocabulary; return (sorted canon ids, unmapped names)."""
+def names_to_canon(libdir, names):
+    """resolve a library's own names through the vocabulary; return (canon ids, unmapped names)."""
     ok, bad = {}, []
-    for n in names:
+    for n in libnames.normalise(libdir, names):
         cs = VOCAB.resolve(n)
         if not cs:
             bad.append(n)
@@ -269,7 +270,7 @@ def build_programs(libs):
                 also = []
                 if link == "static":
                     sl = selnames.setdefault(vn, load_selflist(libdir_, vn))
-                    canon, _bad = names_to_canon(sl["names"])
+                    canon, _bad = names_to_canon(libdir_, sl["names"])
                     also = list(canon.keys())
                 tags = [("stripped" if strip else "unstripped"), ("static-link" if link == "static" else "dynamic-link"), v.opt, v.cc]
                 if lo_key:
@@ -313,7 +314,7 @@ def build_libraries(libs):
             except Exception:
                 print("skip (selflist unreadable)", pdir)
                 continue
-            canon, bad = names_to_canon(sl["names"])
+            canon, bad = names_to_canon(libdir, sl["names"])
             unmapped_total.setdefault(libdir, set()).update(bad)
             files = []
             for f in sorted((pdir / "lib").glob("lib*")):

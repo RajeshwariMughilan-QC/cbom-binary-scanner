@@ -1,0 +1,24 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "C# hello world.",
+ "findings": [],
+ "group": "neg/dotnet_hello",
+ "input_id": "negatives/dotnet/hello_world_net6.0.dll",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "2c0692612bd1bc08a834d428fdc81e16930b86a7043cc622a256d2318e02e4db",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "net6.0",
+  "no-crypto"
+ ],
+ "type": "negative"
+}

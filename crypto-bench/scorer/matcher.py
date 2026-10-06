@@ -97,6 +97,11 @@ def _label(c: Canon) -> str:
     return f"{c.algorithm}[{p}]" if p else c.algorithm
 
 
+# components that a larger algorithm in the library necessarily contains (a curve under ECDSA, the Keccak permutation under SHA-3):
+# when the library lists the larger algorithm in also_present, reporting the component is neutral, not a false positive.
+IMPLIED_BY = {"Keccak": {"SHA-3"}, "EC-curve": {"ECDSA", "ECDH", "EdDSA", "XDH", "ECIES", "SM2"}}
+
+
 class Matcher:
     def __init__(self, vocab: Vocabulary, non_security: str = "include"):
         assert non_security in ("include", "exclude")
@@ -213,6 +218,9 @@ class Matcher:
             return d.algorithm == d.family and canon_t.family == d.family   # family-level decoy ("AES" in a doc string)
 
         def is_also(t: Canon) -> bool:
+            implied = IMPLIED_BY.get(t.id) or IMPLIED_BY.get(t.family)
+            if implied and any(a.family in implied for a in also):
+                return True
             for a in also:
                 if t.algorithm == a.algorithm or (a.algorithm == a.family and t.family == a.family):
                     return True

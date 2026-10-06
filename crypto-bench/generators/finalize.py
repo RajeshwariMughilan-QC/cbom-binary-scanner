@@ -31,7 +31,13 @@ def load_all():
     return recs
 
 
+def forced_public():
+    f = GT / "archive_component_groups.json"
+    return set(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else set()
+
+
 def split(recs):
+    fp = forced_public()
     by_type = defaultdict(lambda: defaultdict(list))
     for iid, (r, f) in recs.items():
         by_type[r["type"]][r["group"]].append(iid)
@@ -39,7 +45,7 @@ def split(recs):
     for t, groups in by_type.items():
         total = sum(len(v) for v in groups.values())
         target = round(total * HOLDOUT_FRACTION)
-        order = sorted(groups, key=lambda g: hashlib.sha1(("holdout-v1|" + t + "|" + g).encode()).hexdigest())
+        order = sorted((g for g in groups if g not in fp), key=lambda g: hashlib.sha1(("holdout-v1|" + t + "|" + g).encode()).hexdigest())
         got = 0
         for g in order:
             if got >= target:

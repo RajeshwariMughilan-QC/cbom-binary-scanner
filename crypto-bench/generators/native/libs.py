@@ -198,11 +198,11 @@ def build_wolfssl(v, name, prefix, log):
     src = extract(name, WORK / f"{name}-{v.name}")
     sh("./autogen.sh", src, v, log)
     hw = "--enable-intelasm --enable-aesni" if (v.hw and v.arch in ("x86_64", "i386")) else ("--enable-armasm" if (v.hw and v.arch == "aarch64") else "")
-    flags = ("--enable-all --enable-arc4 --enable-camellia --enable-sm4 --enable-sm3 --enable-sm2 --enable-ripemd --enable-blake2 --enable-blake2s --enable-md2 --enable-md4 "
+    flags = ("--enable-all --enable-arc4 --enable-camellia --enable-sm4-ecb --enable-sm4-cbc --enable-sm4-ctr --enable-sm4-gcm --enable-sm4-ccm --enable-sm3 --enable-sm2 --enable-ripemd --enable-blake2 --enable-blake2s --enable-md2 --enable-md4 "
              "--enable-xts --enable-aeskeywrap --enable-aessiv --enable-aesocb --enable-aesccm --enable-aesctr --enable-xchacha --enable-curve448 --enable-ed448 --enable-scrypt --enable-pwdbased --enable-sha3 --enable-shake128 --enable-shake256 "
-             "--enable-dh --enable-ecccustcurves --enable-brainpool --enable-cmac --enable-siphash --enable-hkdf --enable-srp --enable-kyber --enable-dilithium")
+             "--enable-dh --enable-ecccustcurves --enable-brainpool --enable-cmac --enable-siphash --enable-hkdf --enable-srp --enable-experimental --enable-kyber --enable-dilithium")
     helptxt = subprocess.run("./configure --help", shell=True, cwd=src, capture_output=True, text=True).stdout
-    flags = " ".join(f for f in (flags + " " + hw).split() if f.split("=")[0] in helptxt)
+    flags = " ".join(f for f in (flags + " " + hw).split() if re.search(re.escape(f.split("=")[0]) + r"(?![\w-])", helptxt))
     sh(f"./configure --host={v.host} --prefix={prefix} --enable-static --enable-shared --disable-examples {flags} CC='{v.CC}' CFLAGS='{v.cflags}'", src, v, log)
     sh(f"make -j{JOBS}", src, v, log)
     sh("make install", src, v, log)

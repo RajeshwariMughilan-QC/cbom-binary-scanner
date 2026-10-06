@@ -1,0 +1,2402 @@
+[
+ {
+  "generator": "windows_pe",
+  "group": "pe/w00_capi_3des",
+  "id": "windows/capi/w00_capi_3des.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w00_capi_3des.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "780d70478c0c2fef1e78654d7ee46adb207d5669abd05e1341cf7a236fd905ff",
+  "size": 120432,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w00_capi_3des",
+  "id": "windows/capi/w00_capi_3des.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w00_capi_3des.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5f05647ff9b89afc8c9af6dd08f732abe72b3d898b8ee85b78ae7ebff1657536",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w00_capi_3des",
+  "id": "windows/capi/w00_capi_3des.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w00_capi_3des.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e2fa8cd47e04bfd0b2411616ed3aeb524289cb52e63271acfb92cc7ce608f111",
+  "size": 92833,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w00_capi_3des",
+  "id": "windows/capi/w00_capi_3des.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w00_capi_3des.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "53489cd0187f270722f33ad252c10dca1a733e87d8b5de40712ca8c015b7917d",
+  "size": 13312,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w00_capi_3des",
+  "id": "windows/capi/w00_capi_3des.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w00_capi_3des.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c1f24143332b6d82b3dd3b357576f4c027d5a140734e14c96c1ae52ed15ebf7c",
+  "size": 106301,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w00_capi_3des",
+  "id": "windows/capi/w00_capi_3des.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w00_capi_3des.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d7bdac1939610f03c4c6d75445f4c61886b17fdb6798394bcdd2aa30d07a29cc",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w00_capi_3des",
+  "id": "windows/capi/w00_capi_3des.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w00_capi_3des.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "67e27940d2c57a111a57fcc54105c2be326c2be7689ae0d03512675e89a96005",
+  "size": 86140,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w00_capi_3des",
+  "id": "windows/capi/w00_capi_3des.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w00_capi_3des.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "efd82bda80179ac4ada527cddee85749bcc9f73fa1435e41a03b557959ff5266",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w01_capi_aes128+capi_aes192",
+  "id": "windows/capi/w01_capi_aes128+capi_aes192.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w01_capi_aes128+capi_aes192.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fe02087f28334cef42b2273cecc8733846c1b341a76fbe0c2879051d6c90999c",
+  "size": 120944,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w01_capi_aes128+capi_aes192",
+  "id": "windows/capi/w01_capi_aes128+capi_aes192.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w01_capi_aes128+capi_aes192.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20296949ec27c93944b3d0ce18021be9111b5e4eee4189bd182d8e47f65a136a",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w02_capi_aes256",
+  "id": "windows/capi/w02_capi_aes256.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w02_capi_aes256.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4cdf1f43f1441fdec1ad5775eabac58b4158ea3899a55afc58a9fbe80e5410fb",
+  "size": 120432,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w02_capi_aes256",
+  "id": "windows/capi/w02_capi_aes256.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w02_capi_aes256.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fd43cb2a1dd4a4134f7a1e661084811ef260f1f50ef6497419d70a99243be19a",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w02_capi_aes256",
+  "id": "windows/capi/w02_capi_aes256.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w02_capi_aes256.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "41ae2e78660a7355ede019eddc18ffc1fdeb38e68ee7bb6868cd6184a0e5758a",
+  "size": 92833,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w02_capi_aes256",
+  "id": "windows/capi/w02_capi_aes256.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w02_capi_aes256.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26c43d2bbc14b5cf3a0b6d1e8a2cf8d72b5d9e436efba2b385641eb3060d5cfe",
+  "size": 13312,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w02_capi_aes256",
+  "id": "windows/capi/w02_capi_aes256.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w02_capi_aes256.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c9343004f7154d5078fb72e95bdd6b315b01b97a790bd4e5c148b16771ef15c",
+  "size": 106301,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w02_capi_aes256",
+  "id": "windows/capi/w02_capi_aes256.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w02_capi_aes256.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "27770bcab154fcd0b0e6d99cbbb64aef9519f8ee9b9e49da760de6332e6383f1",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w02_capi_aes256",
+  "id": "windows/capi/w02_capi_aes256.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w02_capi_aes256.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0108e5351ad845e71d78ca42020f2a3110f4332fd0af0ad8f683fecceba7d9ad",
+  "size": 86140,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w02_capi_aes256",
+  "id": "windows/capi/w02_capi_aes256.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w02_capi_aes256.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e4536f0e4e42e4a0d7a15aabdc5d0eab9e779c6eda182886112d27bc1662f62f",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w03_capi_des+capi_dss+capi_genrandom",
+  "id": "windows/capi/w03_capi_des+capi_dss+capi_genrandom.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w03_capi_des+capi_dss+capi_genrandom.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "830caf39bc3d12bd8bc27063a2b6854e398afdcc52af71004a6be941aefa23c0",
+  "size": 121654,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w03_capi_des+capi_dss+capi_genrandom",
+  "id": "windows/capi/w03_capi_des+capi_dss+capi_genrandom.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w03_capi_des+capi_dss+capi_genrandom.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b1de25027c2555a537fe14995196d5aac382b75983d4da85bc279462db59ee04",
+  "size": 15872,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w04_capi_hmac",
+  "id": "windows/capi/w04_capi_hmac.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w04_capi_hmac.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7456ab0e7c3e83464a2168548134f4eb015b165ffddebd9d730736227ae9ee6e",
+  "size": 120032,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w04_capi_hmac",
+  "id": "windows/capi/w04_capi_hmac.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w04_capi_hmac.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "65017952a564cec22ff282f529f0df7cd3cfa977a74b1c592b6ba92d02922d53",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w04_capi_hmac",
+  "id": "windows/capi/w04_capi_hmac.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w04_capi_hmac.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "54ba0574afa0b8166828d4f78532ead54f6ad36de822021200335ed733ac654e",
+  "size": 91921,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w04_capi_hmac",
+  "id": "windows/capi/w04_capi_hmac.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w04_capi_hmac.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "961faac2ab6d90bff7c218ca58a6a8d5983d87db8004632efd9a78dd5465095c",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w04_capi_hmac",
+  "id": "windows/capi/w04_capi_hmac.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w04_capi_hmac.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "55fd05045b70003c272f4ecbc0594e2e71f0c0876a79549195eb376414caf379",
+  "size": 105889,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w04_capi_hmac",
+  "id": "windows/capi/w04_capi_hmac.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w04_capi_hmac.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "164d7342b7a14ef020242e8a17856137ff89bf23ce6b283de731b29b30df473d",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w04_capi_hmac",
+  "id": "windows/capi/w04_capi_hmac.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w04_capi_hmac.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "70ee374226eceac0acbe0bdc8f327f0c6971941963a205b7b470c548849e19d2",
+  "size": 85728,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w04_capi_hmac",
+  "id": "windows/capi/w04_capi_hmac.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w04_capi_hmac.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "25d6ce0c8f5c8eec29dccb15d9a609eab471699bb8fb90c024930f05962a5470",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w05_capi_md2+capi_md4",
+  "id": "windows/capi/w05_capi_md2+capi_md4.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w05_capi_md2+capi_md4.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac9d7999855ea657b92f4eb2702de94fe777ec44901bc8a907393f4edb98e91f",
+  "size": 120954,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w05_capi_md2+capi_md4",
+  "id": "windows/capi/w05_capi_md2+capi_md4.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w05_capi_md2+capi_md4.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b818d9c254c79f04e4ce16d2613ddcc69cc45f177c30a6a120ec2d46631999bb",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w06_capi_md5",
+  "id": "windows/capi/w06_capi_md5.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w06_capi_md5.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b329ea0403e3c26513d0a00260ad3f933aa6e762caf338d9542e8f4d3ba4e479",
+  "size": 120442,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w06_capi_md5",
+  "id": "windows/capi/w06_capi_md5.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w06_capi_md5.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1eab3be156cd025440e60901f7f9ba4a6b61cf35d809f2bc6a2563766629436d",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w06_capi_md5",
+  "id": "windows/capi/w06_capi_md5.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w06_capi_md5.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "33e28aea4f821dc5159b3c473eb7af5e10cb0e1dc6cd465883826f2682e0ec05",
+  "size": 92843,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w06_capi_md5",
+  "id": "windows/capi/w06_capi_md5.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w06_capi_md5.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7fb4df1d350cbc3f483f37d33c8c4cc698a07bbb19ed4d6ac545ac66be4fe18f",
+  "size": 13312,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w06_capi_md5",
+  "id": "windows/capi/w06_capi_md5.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w06_capi_md5.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cb2cfe43c044ca8c76b0649598b63042da7f7bdf5a5661062e6469b168f94a2d",
+  "size": 106311,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w06_capi_md5",
+  "id": "windows/capi/w06_capi_md5.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w06_capi_md5.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "466a29323e4e87e590e67d7d15d02d9a1717e11639131caf7953026e603e4f95",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w06_capi_md5",
+  "id": "windows/capi/w06_capi_md5.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w06_capi_md5.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9040255b7653836658cc24627623dc4ce7b6868ebd3bd2d979f583935658d15f",
+  "size": 86150,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w06_capi_md5",
+  "id": "windows/capi/w06_capi_md5.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w06_capi_md5.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2023072f1b39d9cb9c145e442257398c06cb0ca9e05c3ccdca1a7913a8678ace",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w07_capi_rc2+capi_rc4+capi_rsa1024",
+  "id": "windows/capi/w07_capi_rc2+capi_rc4+capi_rsa1024.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w07_capi_rc2+capi_rc4+capi_rsa1024.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d917687034317eec1585f99a3cab99e0caf8bcf69e25e1df290968de97fd3e88",
+  "size": 120944,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w07_capi_rc2+capi_rc4+capi_rsa1024",
+  "id": "windows/capi/w07_capi_rc2+capi_rc4+capi_rsa1024.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w07_capi_rc2+capi_rc4+capi_rsa1024.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "46d234322aa23d876789361abcd4adeef85b0fb7dfe5a9b47a8e66fdb6702240",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w08_capi_rsa2048",
+  "id": "windows/capi/w08_capi_rsa2048.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w08_capi_rsa2048.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ffdc3e04622062ba05d28324e5143380843b5f4f71803929e6e3c8c5201fa932",
+  "size": 120432,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w08_capi_rsa2048",
+  "id": "windows/capi/w08_capi_rsa2048.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w08_capi_rsa2048.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "72bd3bbd23466dcbe6740c6cc752fa32dcb2b1d58c870a580cef0242a3a44586",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w08_capi_rsa2048",
+  "id": "windows/capi/w08_capi_rsa2048.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w08_capi_rsa2048.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c0d2e6901e1efed8e897f9c2e9482e030629180c8e46aec74fb228ad0343447d",
+  "size": 92833,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w08_capi_rsa2048",
+  "id": "windows/capi/w08_capi_rsa2048.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w08_capi_rsa2048.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "07ca07828783b8aec507b35a8ad7d3abea9239fa6f4133ef03f4dd6f8ff56376",
+  "size": 13312,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w08_capi_rsa2048",
+  "id": "windows/capi/w08_capi_rsa2048.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w08_capi_rsa2048.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2625951554120fb74ebfd0b7be1632becb100f8d9fac1619a6a966f6ea85197f",
+  "size": 106301,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w08_capi_rsa2048",
+  "id": "windows/capi/w08_capi_rsa2048.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w08_capi_rsa2048.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "423bd9194bfb360eaa5d44a8d19c810cfeafe67342701b7110b4c4030e573646",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w08_capi_rsa2048",
+  "id": "windows/capi/w08_capi_rsa2048.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w08_capi_rsa2048.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ae03e0b162f711c22ac8247bf7c2fe7348bdeef7638ab1e1772386039d2395a5",
+  "size": 86140,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w08_capi_rsa2048",
+  "id": "windows/capi/w08_capi_rsa2048.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w08_capi_rsa2048.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1505e64a8bb8fdda3d58593503b00f7a60dfa37c8aca4593bac028eed27a49c9",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w09_capi_rsa4096_sig+capi_sha1",
+  "id": "windows/capi/w09_capi_rsa4096_sig+capi_sha1.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w09_capi_rsa4096_sig+capi_sha1.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a1dd96806a17814edef88a921c5a4a40f60ceeb8581ea04169b7b336a8816aa3",
+  "size": 121858,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w09_capi_rsa4096_sig+capi_sha1",
+  "id": "windows/capi/w09_capi_rsa4096_sig+capi_sha1.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w09_capi_rsa4096_sig+capi_sha1.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "03c7494e98197c93ffd84a451ab226e213a9ebcabdc42b4c660d864a063fa1ff",
+  "size": 15872,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w10_capi_sha256",
+  "id": "windows/capi/w10_capi_sha256.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w10_capi_sha256.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "129187b4073845aabdab3725c7948760295f8a1c160e534024db8d7048f4273f",
+  "size": 120442,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w10_capi_sha256",
+  "id": "windows/capi/w10_capi_sha256.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w10_capi_sha256.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "639662bb31a6fee9bfbe999abceba1368a42c75e6ba8d668a707c816166483f4",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w10_capi_sha256",
+  "id": "windows/capi/w10_capi_sha256.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w10_capi_sha256.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fc3e1b878a5bb2bad3c6ebb3b46648c5fc4e866d91a22aeeb700c02d14f82513",
+  "size": 92843,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w10_capi_sha256",
+  "id": "windows/capi/w10_capi_sha256.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w10_capi_sha256.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "699f6cfe4724b04c991b435899358124f75a6dd17022d2826611f84d5e0bcdf6",
+  "size": 13312,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w10_capi_sha256",
+  "id": "windows/capi/w10_capi_sha256.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w10_capi_sha256.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ecf78bfb412899e3c0ce6376513f3b5ba7cb35a7ac3a1faa986d7f38a131afd7",
+  "size": 106311,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w10_capi_sha256",
+  "id": "windows/capi/w10_capi_sha256.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w10_capi_sha256.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e78a2f616e582d4843f858c8a7d4d6d1bfb5bca67db7b36fe0d0e77420152350",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w10_capi_sha256",
+  "id": "windows/capi/w10_capi_sha256.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w10_capi_sha256.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b6a10ac9404d2ed23c229e527b8cfe3eba3fee3af1f579a45606e2f04a1292c6",
+  "size": 86150,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w10_capi_sha256",
+  "id": "windows/capi/w10_capi_sha256.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w10_capi_sha256.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3b962728ee218eff32943e9545254b25a786c75dcd3961019eb817b7a5f2ad79",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w11_capi_sha384+capi_sha512",
+  "id": "windows/capi/w11_capi_sha384+capi_sha512.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w11_capi_sha384+capi_sha512.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "04210acc80337ea2484e205617228590a158e98c3943bcac2a35063f5d92af0e",
+  "size": 120954,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w11_capi_sha384+capi_sha512",
+  "id": "windows/capi/w11_capi_sha384+capi_sha512.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/capi/w11_capi_sha384+capi_sha512.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ad7b31749971df904428736bbb2a4801a1b5ed734160cad55100f89e00ef6700",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w12_cng_3des",
+  "id": "windows/cng/w12_cng_3des.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w12_cng_3des.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b39ae143bb0425087e9230d91623e2b41852ac7fe8a56a6c418f53a84faf92bc",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w12_cng_3des",
+  "id": "windows/cng/w12_cng_3des.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w12_cng_3des.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a18580a017865f90e6afa987e0f03d7d2b8d2993691bf2bb3dc77717d5f897e3",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w12_cng_3des",
+  "id": "windows/cng/w12_cng_3des.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w12_cng_3des.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b0bb1d9d3188e76e238d1f4c6a9c99d7fa7565f91759bce70ba9899586bd7cc",
+  "size": 91993,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w12_cng_3des",
+  "id": "windows/cng/w12_cng_3des.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w12_cng_3des.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5fcaec2de4c6eb40c69fdc4d138f83b9fae3405c5243d1a0bbb202d96948bdb6",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w12_cng_3des",
+  "id": "windows/cng/w12_cng_3des.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w12_cng_3des.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eabb29d710929b16c2d33c64e2339e24cdb803f869bc64de288f0192b949a04a",
+  "size": 105923,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w12_cng_3des",
+  "id": "windows/cng/w12_cng_3des.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w12_cng_3des.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6a81e33ce20aab0677b53ab284af5e591737db1b5257e416355108050007657f",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w12_cng_3des",
+  "id": "windows/cng/w12_cng_3des.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w12_cng_3des.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "87fb1669216d83b834c2ae131a64634d8f0de889b7aafd53ca7c0ed9ec937882",
+  "size": 85798,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w12_cng_3des",
+  "id": "windows/cng/w12_cng_3des.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w12_cng_3des.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "52c84da4deb9caafe77bc7a6c292a111d80b08e6f8d73e197723deb5bdb4c36e",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w13_cng_aes+cng_aes_cbc",
+  "id": "windows/cng/w13_cng_aes+cng_aes_cbc.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w13_cng_aes+cng_aes_cbc.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c84b9aac701980c3b43dd1a23e0725c085227070f06342be5cd45278f2439753",
+  "size": 120784,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w13_cng_aes+cng_aes_cbc",
+  "id": "windows/cng/w13_cng_aes+cng_aes_cbc.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w13_cng_aes+cng_aes_cbc.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e2ed178f7e414fdf6581bb64f80016a874ead2fb41bcd76f446418e11c10f325",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w14_cng_aes_ccm",
+  "id": "windows/cng/w14_cng_aes_ccm.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w14_cng_aes_ccm.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7a7dfacc253f19732d70dfd835f6c11e6811d333bc08e4a5fb233867ca8aa217",
+  "size": 120272,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w14_cng_aes_ccm",
+  "id": "windows/cng/w14_cng_aes_ccm.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w14_cng_aes_ccm.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fe799cf062aca02b3880f62f8f1e7140c1db216cbe7c6111272f7140248236d2",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w14_cng_aes_ccm",
+  "id": "windows/cng/w14_cng_aes_ccm.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w14_cng_aes_ccm.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f2c16ca213011c3864ba39ab42b3a8febfd3a5ca86acf1ee252fddf0076dab69",
+  "size": 92709,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w14_cng_aes_ccm",
+  "id": "windows/cng/w14_cng_aes_ccm.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w14_cng_aes_ccm.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6c7869b6517c4a652159348069882d1c3387fbb4b930c4a8180ebb1050e74218",
+  "size": 13312,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w14_cng_aes_ccm",
+  "id": "windows/cng/w14_cng_aes_ccm.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w14_cng_aes_ccm.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ca4e3da66700b6518c6d8f902ca01e8e26b0fea7579145928df145994efbf273",
+  "size": 106135,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w14_cng_aes_ccm",
+  "id": "windows/cng/w14_cng_aes_ccm.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w14_cng_aes_ccm.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c11af56281bb291393385b812b84053fcfa1f2890d4ff7c2f01a88793fb9e882",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w14_cng_aes_ccm",
+  "id": "windows/cng/w14_cng_aes_ccm.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w14_cng_aes_ccm.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b36b31b366daa6edba63cc1589df2f5ef474915c08494b8d94334fef6e4eb2c",
+  "size": 86010,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w14_cng_aes_ccm",
+  "id": "windows/cng/w14_cng_aes_ccm.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w14_cng_aes_ccm.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b5d64fff710afd755d4108b88e795424a63ee912573de3b38c1732882402928",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w15_cng_aes_cmac+cng_aes_ecb+cng_aes_gcm",
+  "id": "windows/cng/w15_cng_aes_cmac+cng_aes_ecb+cng_aes_gcm.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w15_cng_aes_cmac+cng_aes_ecb+cng_aes_gcm.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "72ee40632afbe7214cb0b634087a61ef4f4fe283c6fc8ae335580c39e1fc8961",
+  "size": 120784,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w15_cng_aes_cmac+cng_aes_ecb+cng_aes_gcm",
+  "id": "windows/cng/w15_cng_aes_cmac+cng_aes_ecb+cng_aes_gcm.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w15_cng_aes_cmac+cng_aes_ecb+cng_aes_gcm.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "850a39f0bf95bee81658f9ffbcf5d3c272f1ed2cd82e63b96ee81fe1b10124e6",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w16_cng_aes_gmac",
+  "id": "windows/cng/w16_cng_aes_gmac.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w16_cng_aes_gmac.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e8d40a65379d85ee72f14f2a94c90a0e31324e94de656ffcf88d939946abb029",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w16_cng_aes_gmac",
+  "id": "windows/cng/w16_cng_aes_gmac.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w16_cng_aes_gmac.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c45714dd8394cb79db306d99f2d557aa17ea701fb834aef704a1bcf7c6211dd",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w16_cng_aes_gmac",
+  "id": "windows/cng/w16_cng_aes_gmac.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w16_cng_aes_gmac.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "39522861856fe20db679a07fcbc1cf36f14b3adf3290549f0bd1b56c966dd76a",
+  "size": 91993,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w16_cng_aes_gmac",
+  "id": "windows/cng/w16_cng_aes_gmac.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w16_cng_aes_gmac.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c6dd54145010db2ba08aecde7e8759fdd3fa485f83a9c3041054cff24e74c578",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w16_cng_aes_gmac",
+  "id": "windows/cng/w16_cng_aes_gmac.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w16_cng_aes_gmac.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "07ad3e32ed217a4084b46562c67a88e1053b9360d8f07c80c404f74bef6dcd3d",
+  "size": 105923,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w16_cng_aes_gmac",
+  "id": "windows/cng/w16_cng_aes_gmac.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w16_cng_aes_gmac.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fa0cb3fced2c6ad1b4ae879ea5cb5ab8924b0d0694892de683b58a2a6a93bc0b",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w16_cng_aes_gmac",
+  "id": "windows/cng/w16_cng_aes_gmac.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w16_cng_aes_gmac.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "347442aa76a6309fcdd0fa46dfed39e17d18501c6e1a9402a57861e014b6f85f",
+  "size": 85798,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w16_cng_aes_gmac",
+  "id": "windows/cng/w16_cng_aes_gmac.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w16_cng_aes_gmac.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf891dbb8a6d68f829a44aac72bfb702d9c176878c99894e40b7f4de1257dfc2",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w17_cng_aes_hmac_sha256+cng_des",
+  "id": "windows/cng/w17_cng_aes_hmac_sha256+cng_des.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w17_cng_aes_hmac_sha256+cng_des.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4c16c6aca49d9a9102868b5b78041e5c2195ee81393279ce04b1c46e2ac37ac9",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w17_cng_aes_hmac_sha256+cng_des",
+  "id": "windows/cng/w17_cng_aes_hmac_sha256+cng_des.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w17_cng_aes_hmac_sha256+cng_des.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "228d22bc42cb61ed877d96c012ac58d2f8c0cee4a56dec7745951b1b0eda4bd1",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w18_cng_dh",
+  "id": "windows/cng/w18_cng_dh.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w18_cng_dh.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "54b6c2ac618172be8ebfdf770cf8e07e3398dd1e964542205e1d80bc191bc58e",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w18_cng_dh",
+  "id": "windows/cng/w18_cng_dh.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w18_cng_dh.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac580ffd73a57febd0255fe93ce8d660e7b65e5a485b2625ec8c6ce54e3b00ce",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w18_cng_dh",
+  "id": "windows/cng/w18_cng_dh.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w18_cng_dh.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "57bcde5069e6c3317be1de867b9e4e88ba2ecdbe03ee1d7faf72ccf8d33b1d23",
+  "size": 91993,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w18_cng_dh",
+  "id": "windows/cng/w18_cng_dh.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w18_cng_dh.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "debf4ff68d4faf66f2876381caab360dedd70dddf3604c716cbf2d561984afdd",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w18_cng_dh",
+  "id": "windows/cng/w18_cng_dh.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w18_cng_dh.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fbd313ff965fa55ac6426889e2ef5a73713af6ad6b64fa915866b989ec178a0f",
+  "size": 105923,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w18_cng_dh",
+  "id": "windows/cng/w18_cng_dh.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w18_cng_dh.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "90cb38932347905a24509d01c94707e061ea73e692f3c56b3234de0f20d9d0e8",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w18_cng_dh",
+  "id": "windows/cng/w18_cng_dh.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w18_cng_dh.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fd29660f4fba8adad4fc4a4a2661f72436dc871c90358ad09e10ab608b0f40af",
+  "size": 85798,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w18_cng_dh",
+  "id": "windows/cng/w18_cng_dh.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w18_cng_dh.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1e31287eef58489aaae6f511e81571448eedf826e24291f1114d737feae2b21",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w19_cng_dsa+cng_ecdh_p256+cng_ecdh_p384",
+  "id": "windows/cng/w19_cng_dsa+cng_ecdh_p256+cng_ecdh_p384.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w19_cng_dsa+cng_ecdh_p256+cng_ecdh_p384.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3cd8a89ddca85521cfa687c087f29052218742c8e9e1f48d536bdc5283a292c0",
+  "size": 120580,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w19_cng_dsa+cng_ecdh_p256+cng_ecdh_p384",
+  "id": "windows/cng/w19_cng_dsa+cng_ecdh_p256+cng_ecdh_p384.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w19_cng_dsa+cng_ecdh_p256+cng_ecdh_p384.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3b2de8bfdc6b0ef1da5f31d8074c7f289b9e82e3c34eefb12f7db258c2af9810",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w20_cng_ecdh_p521",
+  "id": "windows/cng/w20_cng_ecdh_p521.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w20_cng_ecdh_p521.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d17b72c7944c6f6e8c440ab31704bb84938e5e3e091fe94a5d432cffc58c0623",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w20_cng_ecdh_p521",
+  "id": "windows/cng/w20_cng_ecdh_p521.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w20_cng_ecdh_p521.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "569275740b3187e49b62a15ba2b1b927a2117d27a33ea4c8110357ac40ab09f0",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w20_cng_ecdh_p521",
+  "id": "windows/cng/w20_cng_ecdh_p521.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w20_cng_ecdh_p521.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e0ec08ec17f02745dc7f690bfa396f041e8bb65167cd5a7eb2f52eab0651c9f8",
+  "size": 91993,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w20_cng_ecdh_p521",
+  "id": "windows/cng/w20_cng_ecdh_p521.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w20_cng_ecdh_p521.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d01296cf773705ced3cc3a830caf8271458686d549648be4fa7ce5ab16d6c4fd",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w20_cng_ecdh_p521",
+  "id": "windows/cng/w20_cng_ecdh_p521.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w20_cng_ecdh_p521.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b91f0f071ede7986f8ea30805ef8c3dd82b87f604adcb45286c1e334a9b54fc",
+  "size": 105923,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w20_cng_ecdh_p521",
+  "id": "windows/cng/w20_cng_ecdh_p521.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w20_cng_ecdh_p521.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dd53a533d0b0dff1d55572eab6364374577b4afe8359c6016bc62f5c655a4b9c",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w20_cng_ecdh_p521",
+  "id": "windows/cng/w20_cng_ecdh_p521.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w20_cng_ecdh_p521.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6b937e15aa78dde1157baa3e1333d1ab88c1e93ea35cdad5e77f4b881269aab7",
+  "size": 85798,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w20_cng_ecdh_p521",
+  "id": "windows/cng/w20_cng_ecdh_p521.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w20_cng_ecdh_p521.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "94e2d73434e6ed5ecdba6d97b911fcf514f162ae54a4d8337847cd3dc08045a2",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w21_cng_ecdsa_p256+cng_ecdsa_p384",
+  "id": "windows/cng/w21_cng_ecdsa_p256+cng_ecdsa_p384.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w21_cng_ecdsa_p256+cng_ecdsa_p384.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b18b27d83cb183480c6588b2e08592e82b7c495bd525da3e4eeb3b4a980f97d",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w21_cng_ecdsa_p256+cng_ecdsa_p384",
+  "id": "windows/cng/w21_cng_ecdsa_p256+cng_ecdsa_p384.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w21_cng_ecdsa_p256+cng_ecdsa_p384.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "58f42bebfacbbb6d289ad120a716bf849fbbac63e6c34b1cc3624b66985a9769",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w22_cng_ecdsa_p521",
+  "id": "windows/cng/w22_cng_ecdsa_p521.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w22_cng_ecdsa_p521.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "351328c64155eba2791cbbc469a134213061b824df1776593ecd48a9609df4ec",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w22_cng_ecdsa_p521",
+  "id": "windows/cng/w22_cng_ecdsa_p521.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w22_cng_ecdsa_p521.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "73a6255472653f469df2046151ef4a9f4ee9e0560fe501c24300ea0271936626",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w22_cng_ecdsa_p521",
+  "id": "windows/cng/w22_cng_ecdsa_p521.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w22_cng_ecdsa_p521.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8671ed53bcc2e65079351b81f9a1083141a8131f1b38c0c958e9b58aff97865c",
+  "size": 91993,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w22_cng_ecdsa_p521",
+  "id": "windows/cng/w22_cng_ecdsa_p521.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w22_cng_ecdsa_p521.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a0b52e7cd4067cdaf161902eb29c18292d07f3f22fa8d8cdc5c0b02578db85dc",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w22_cng_ecdsa_p521",
+  "id": "windows/cng/w22_cng_ecdsa_p521.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w22_cng_ecdsa_p521.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1f8e51568160a6ba097c9ce7f0b91cb39305f5787553355a4e7569a19285b1e7",
+  "size": 105923,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w22_cng_ecdsa_p521",
+  "id": "windows/cng/w22_cng_ecdsa_p521.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w22_cng_ecdsa_p521.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d2ac51cdabca8d396d8893529f5d30a269ad8ff8aa3cce8a57a3b283549cd938",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w22_cng_ecdsa_p521",
+  "id": "windows/cng/w22_cng_ecdsa_p521.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w22_cng_ecdsa_p521.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "edc8a61bd18b8123bc1f3eec71f4335e70088989fd6fd60ec9cffae10a168a69",
+  "size": 85798,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w22_cng_ecdsa_p521",
+  "id": "windows/cng/w22_cng_ecdsa_p521.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w22_cng_ecdsa_p521.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7a4d8937b6fb4cfe4ba841c654e2e357b41e257c49d6bf339cfdfd76f02d6da6",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w23_cng_genrandom+cng_kbkdf+cng_md4",
+  "id": "windows/cng/w23_cng_genrandom+cng_kbkdf+cng_md4.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w23_cng_genrandom+cng_kbkdf+cng_md4.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2c950f4f6d19b7ef1173b962a205723d9ec5da558d2f5170c4263fddae91866f",
+  "size": 120268,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w23_cng_genrandom+cng_kbkdf+cng_md4",
+  "id": "windows/cng/w23_cng_genrandom+cng_kbkdf+cng_md4.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w23_cng_genrandom+cng_kbkdf+cng_md4.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6582afe4c5be296c4713ce1106fda938ccefdbd19a4e38d082af9e1735f1f1c8",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w24_cng_md5",
+  "id": "windows/cng/w24_cng_md5.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w24_cng_md5.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0a7c73b100822de22c577e01e1167f19cc9ccc9a0f64cc0376f66c8a4465ecd5",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w24_cng_md5",
+  "id": "windows/cng/w24_cng_md5.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w24_cng_md5.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c1601891a6922a4cb26be227f8bf192956ea8633e2e3bd9baf0acec9a1dfb17",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w24_cng_md5",
+  "id": "windows/cng/w24_cng_md5.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w24_cng_md5.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "323f160460b812b8d655840ee3ffdadaf7f15632821b7a99337a9c98aea92010",
+  "size": 91993,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w24_cng_md5",
+  "id": "windows/cng/w24_cng_md5.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w24_cng_md5.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "191c9b076f4c4be54a926e5fecd388d1124d0e7b60edbfdd4059cd165d6cdeec",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w24_cng_md5",
+  "id": "windows/cng/w24_cng_md5.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w24_cng_md5.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "791323546837ff3f6d4e6375a1e732eccad85bc16376366b4ae2d6ccdbdd99e3",
+  "size": 105923,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w24_cng_md5",
+  "id": "windows/cng/w24_cng_md5.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w24_cng_md5.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d7afa84bc8d8b662b6525f7cea21958c83a5250878113e73402070fdf2205817",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w24_cng_md5",
+  "id": "windows/cng/w24_cng_md5.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w24_cng_md5.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "81757e116d9a017800553212089b8bb8d44e965109293fd05165836a00e9a7b0",
+  "size": 85798,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w24_cng_md5",
+  "id": "windows/cng/w24_cng_md5.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w24_cng_md5.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db0b49f8a48c29bc9a0ac9e8f702fd9f3f6955cf8fde9e5071bef3b8c858d5f4",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w25_cng_pbkdf2+cng_rc2",
+  "id": "windows/cng/w25_cng_pbkdf2+cng_rc2.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w25_cng_pbkdf2+cng_rc2.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88db9edf9a74d1d21ada9eada3f388275fcffa1734185d1c46080ec734f04fc8",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w25_cng_pbkdf2+cng_rc2",
+  "id": "windows/cng/w25_cng_pbkdf2+cng_rc2.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w25_cng_pbkdf2+cng_rc2.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c2df8dead9c538cfacd205d1c2a31c6e0d5091b7c654dc8520a7062644e8d05c",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w26_cng_rc4",
+  "id": "windows/cng/w26_cng_rc4.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w26_cng_rc4.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6395c755b4224a98ed64b757fd28385124d2bf2742e21f84386ae7f4c5fe8d47",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w26_cng_rc4",
+  "id": "windows/cng/w26_cng_rc4.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w26_cng_rc4.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9aff062e8fd9b8900642fe857837460cdc1c81d35dd63525a2401cb0cd3189f3",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w26_cng_rc4",
+  "id": "windows/cng/w26_cng_rc4.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w26_cng_rc4.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9ca54d43b51efff32a1b1b6ab21103e155eb5dcdd09c8bd0b2696b0d51631fe4",
+  "size": 91993,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w26_cng_rc4",
+  "id": "windows/cng/w26_cng_rc4.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w26_cng_rc4.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b59974a500950e405eeb8347cacdc060703e4e22b0eaa2f60296f020393ba48b",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w26_cng_rc4",
+  "id": "windows/cng/w26_cng_rc4.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w26_cng_rc4.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3d9bc9bd117938d510b1dc568055ccc73a280ec1235697d5a4673301b70899a2",
+  "size": 105923,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w26_cng_rc4",
+  "id": "windows/cng/w26_cng_rc4.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w26_cng_rc4.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e99f3830fde101951cad913ee8c37c4ddf47b44941e02759b1a12a1184c6cea3",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w26_cng_rc4",
+  "id": "windows/cng/w26_cng_rc4.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w26_cng_rc4.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f78c30c3ad3b856d0563af3010fb9bd4de01634a990b9d1578fe02ac315b2ff7",
+  "size": 85798,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w26_cng_rc4",
+  "id": "windows/cng/w26_cng_rc4.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w26_cng_rc4.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "45741b517d2539c5b0d23ecc3bd91d70849e0b41cdc77b99c3eeebbced21878b",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w27_cng_rng+cng_rsa+cng_sha1",
+  "id": "windows/cng/w27_cng_rng+cng_rsa+cng_sha1.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w27_cng_rng+cng_rsa+cng_sha1.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b29146adfbd6f9c1378d4d6fc104e176ac4ccb9c9b0e891b9a81f561f449d7a8",
+  "size": 120580,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w27_cng_rng+cng_rsa+cng_sha1",
+  "id": "windows/cng/w27_cng_rng+cng_rsa+cng_sha1.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w27_cng_rng+cng_rsa+cng_sha1.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d9d98224c5927b923464ab76c297c143ac2ec6b24a63f7dc2e132ca7f769700c",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w28_cng_sha256",
+  "id": "windows/cng/w28_cng_sha256.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w28_cng_sha256.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4443b464ab37ea4b9911a5c2cafec3de18fe9a4973655a078b248cfa67652f1e",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w28_cng_sha256",
+  "id": "windows/cng/w28_cng_sha256.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w28_cng_sha256.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "278e949f68c48443eb2b30a016c03f20ef8abd71ff17054d17425b1278731c61",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w28_cng_sha256",
+  "id": "windows/cng/w28_cng_sha256.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w28_cng_sha256.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5cb67f3fc9cc66b375e1e00f67b9074c80aef18872917c22401e721e7915fe0a",
+  "size": 91993,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w28_cng_sha256",
+  "id": "windows/cng/w28_cng_sha256.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w28_cng_sha256.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "017b7f038690212ef8237210b2219daf6c03f1490dddf8b55ea670c6cdaa4285",
+  "size": 12800,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w28_cng_sha256",
+  "id": "windows/cng/w28_cng_sha256.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w28_cng_sha256.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ab38b94a1c9edd9d612fa09f361361b63bd658bb1b82a70689d58a427db55c44",
+  "size": 105923,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w28_cng_sha256",
+  "id": "windows/cng/w28_cng_sha256.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w28_cng_sha256.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3f76bdbbafed84e7b5591fa5ae44a8daeb13140bd0c80ffe9fe88add2592e286",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w28_cng_sha256",
+  "id": "windows/cng/w28_cng_sha256.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w28_cng_sha256.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b05ac9c3e07ec7f1414650403f29a21f230f2a87c88a234eac59c69f69a912e3",
+  "size": 85798,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w28_cng_sha256",
+  "id": "windows/cng/w28_cng_sha256.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w28_cng_sha256.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a38babab08d8d37a7f0b2f35f73e10609a22d99cdc85f914eda75b1ffec6e4d7",
+  "size": 13326,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w29_cng_sha384+cng_sha512",
+  "id": "windows/cng/w29_cng_sha384+cng_sha512.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w29_cng_sha384+cng_sha512.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e6db11666626632052bbd8e735b9e77d1b0c56403fc0e3ef626aa311c6d43fba",
+  "size": 120068,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w29_cng_sha384+cng_sha512",
+  "id": "windows/cng/w29_cng_sha384+cng_sha512.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/cng/w29_cng_sha384+cng_sha512.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "00bb143b6ae07207169d9f4e3654d42027c701797c5ddd4f24a0e1432483b754",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w31_ncrypt_dsa+ncrypt_ecdh_p384+ncrypt_ecdsa_p256",
+  "id": "windows/ncrypt/w31_ncrypt_dsa+ncrypt_ecdh_p384+ncrypt_ecdsa_p256.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w31_ncrypt_dsa+ncrypt_ecdh_p384+ncrypt_ecdsa_p256.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8f64abea7ebb68e79a7c0a7e25ff9fa814c6da33369e2e77e562faf3875b610",
+  "size": 120770,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w31_ncrypt_dsa+ncrypt_ecdh_p384+ncrypt_ecdsa_p256",
+  "id": "windows/ncrypt/w31_ncrypt_dsa+ncrypt_ecdh_p384+ncrypt_ecdsa_p256.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w31_ncrypt_dsa+ncrypt_ecdh_p384+ncrypt_ecdsa_p256.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6bd5394745389161f7bee8d18e4d268bfe3eff4a524469320d548b2a2af643ae",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w32_ncrypt_rsa",
+  "id": "windows/ncrypt/w32_ncrypt_rsa.x86_64.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w32_ncrypt_rsa.x86_64.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9ff7967f1a69f180fa36050092db4d8ad36612fa4dff3273ca012bede226b9b9",
+  "size": 120258,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w32_ncrypt_rsa",
+  "id": "windows/ncrypt/w32_ncrypt_rsa.x86_64.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w32_ncrypt_rsa.x86_64.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ed01dd85324f6d9bb75983c6a19a41656736b389101ba67de7c7f2007ef0860b",
+  "size": 14848,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w32_ncrypt_rsa",
+  "id": "windows/ncrypt/w32_ncrypt_rsa.x86_64.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w32_ncrypt_rsa.x86_64.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a5d3d094bc20db202afe37f4c7fa61aa8dff02eeff248c248c76e8d6ae739fd1",
+  "size": 92695,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w32_ncrypt_rsa",
+  "id": "windows/ncrypt/w32_ncrypt_rsa.x86_64.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w32_ncrypt_rsa.x86_64.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (x86_64-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ba375a4fbc59c8aeb90c43819485b4a1d79a97241d0c4820a63c5d82c5862ebb",
+  "size": 13312,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w32_ncrypt_rsa",
+  "id": "windows/ncrypt/w32_ncrypt_rsa.i386.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w32_ncrypt_rsa.i386.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ba436ac5abaadc6231d41b9b1ec161fa5a0e0d1367277b39b5f024781b03c173",
+  "size": 106121,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w32_ncrypt_rsa",
+  "id": "windows/ncrypt/w32_ncrypt_rsa.i386.stripped.exe",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w32_ncrypt_rsa.i386.stripped.exe",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7b893ac4abbd901451381d1a865bb97829c515e13300d8ebbeaed64c1788b96f",
+  "size": 14862,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w32_ncrypt_rsa",
+  "id": "windows/ncrypt/w32_ncrypt_rsa.i386.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w32_ncrypt_rsa.i386.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a10ef25f4d6e89bf2be32323832fb11ae775d667647a25e6974b4bb090ff5680",
+  "size": 85996,
+  "type": "native-pe"
+ },
+ {
+  "generator": "windows_pe",
+  "group": "pe/w32_ncrypt_rsa",
+  "id": "windows/ncrypt/w32_ncrypt_rsa.i386.stripped.dll",
+  "licences": [
+   "generated (links only Windows import libraries, no Microsoft binaries redistributed)"
+  ],
+  "path": "windows/ncrypt/w32_ncrypt_rsa.i386.stripped.dll",
+  "recipe": "generators/windows/gen_pe.py (i686-w64-mingw32-gcc)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a3bc1e6122856b7d80f893f71e3fae989dd1b2db2cd3d51db8eb98f97e4d9cee",
+  "size": 13326,
+  "type": "native-pe"
+ }
+]

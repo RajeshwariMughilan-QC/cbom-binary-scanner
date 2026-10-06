@@ -3,8 +3,8 @@ import importlib
 
 _MODULES = [
     ("cbom_scan", "CbomScanAdapter"), ("capa", "CapaAdapter"), ("yara_findcrypt", "YaraFindcryptAdapter"), ("signsrch", "SignsrchAdapter"),
-    ("cbomkit_theia", "CbomkitTheiaAdapter"), ("cryptoanalysis", "CryptoAnalysisAdapter"), ("cryptoguard", "CryptoGuardAdapter"),
-    ("mobsf", "MobsfAdapter"), ("ssh_audit", "SshAuditAdapter"), ("testssl_sslyze", "SslyzeAdapter"), ("syft", "SyftAdapter"), ("cve_bin_tool", "CveBinToolAdapter"),
+    ("cbomkit_theia", "CbomkitTheiaAdapter"), ("java_sast", "CryptoAnalysisAdapter"), ("java_sast", "CryptoGuardAdapter"),
+    ("mobsf", "MobsfAdapter"), ("ssh_audit", "SshAuditAdapter"), ("testssl_sslyze", "SslyzeAdapter"), ("testssl_sslyze", "TestsslAdapter"), ("syft", "SyftAdapter"), ("cve_bin_tool", "CveBinToolAdapter"),
 ]
 
 
