@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: algorithms.TripleDES(",
+   "family": "3DES",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y00_crypto_3des_cbc",
+ "input_id": "python/pyc/y00_crypto_3des_cbc.pyc",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "59fda27d6536648b1d2c38fbdf6ef0b21db1fc5f312724b3d975f514d4848ee6",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

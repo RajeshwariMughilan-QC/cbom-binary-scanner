@@ -1,0 +1,50 @@
+{
+ "also_present": [
+  "AES",
+  "BLAKE2",
+  "ECDSA",
+  "HMAC",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "SHA-3",
+  "TLS"
+ ],
+ "categories": [
+  "native-constants",
+  "python-api"
+ ],
+ "derivation": "PyInstaller one-file executable (CPython + bundled libcrypto of the build host python/venv) around the same script; expectations are the script's calls. The bundled interpreter and OpenSSL make extra algorithms present (not scored).",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: algorithms.TripleDES(",
+   "family": "3DES",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y00_crypto_3des_cbc",
+ "input_id": "python/pyinstaller/y00_crypto_3des_cbc",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0b5d6c335409619582e28a3881cffd4e757887249aef9bddf252f6db35aff6cd",
+ "split": "public",
+ "tags": [
+  "packed-bundle",
+  "pyinstaller",
+  "static-link"
+ ],
+ "type": "python"
+}

@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Blowfish",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: algorithms.Blowfish(",
+   "family": "Blowfish",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y02_crypto_blowfish",
+ "input_id": "python/script/y02_crypto_blowfish.py",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "00e58711c6e28178d4e745302a88c3b5e91ef8bc5e929b470b3a98e8765b4923",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}
