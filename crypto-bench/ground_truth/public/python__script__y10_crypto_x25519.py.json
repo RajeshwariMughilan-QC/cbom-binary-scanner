@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: X25519PrivateKey.generate()",
+   "family": "XDH",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y10_crypto_x25519",
+ "input_id": "python/script/y10_crypto_x25519.py",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "aebd3e32bbb8733980ac3c8638f11b52453bd86b3a8a1fdf884d8215661e32a9",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

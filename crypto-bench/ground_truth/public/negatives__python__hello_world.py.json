@@ -1,0 +1,22 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Python hello world.",
+ "findings": [],
+ "group": "neg/py_hello",
+ "input_id": "negatives/python/hello_world.py",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "672b3544b9649f6ddeb51a4324ae941dde7d001a82b7156a52baef32332faafa",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "no-crypto"
+ ],
+ "type": "negative"
+}

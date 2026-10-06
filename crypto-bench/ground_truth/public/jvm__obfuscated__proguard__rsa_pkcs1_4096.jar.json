@@ -1,0 +1,36 @@
+{
+ "build": {
+  "proguard": "7.5.0"
+ },
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Same program as jvm snippet rsa_pkcs1_4096, compiled --release 17 and processed by ProGuard 7.5.0 (renaming, shrinking, repackaging).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: Cipher.getInstance(\"RSA/ECB/PKCS1Padding\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096,
+    "padding": "PKCS1"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvm/pg/rsa_pkcs1_4096",
+ "input_id": "jvm/obfuscated/proguard/rsa_pkcs1_4096.jar",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e74f3cb6fccf9db8d928d507e6489ea595244312f459cb2b408d2adea8fe8d15",
+ "split": "public",
+ "tags": [
+  "obfuscated",
+  "proguard",
+  "release-17"
+ ],
+ "type": "jvm"
+}

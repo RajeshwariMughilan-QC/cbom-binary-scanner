@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "CAST5",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: CAST.new(",
+   "family": "CAST5",
+   "params": {
+    "mode": "ECB"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y22_pycrypto_cast",
+ "input_id": "python/pyc/y22_pycrypto_cast.pyc",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ca4c5eb1a6aa02f9989c5a5abde581143f23012d0e08a936936c3318c124482e",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

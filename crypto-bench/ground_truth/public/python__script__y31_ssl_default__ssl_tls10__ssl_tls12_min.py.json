@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "TLS",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: ssl.create_default_context()",
+   "family": "Protocol",
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.0",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: ssl.TLSVersion.TLSv1",
+   "family": "Protocol",
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:7: ssl.TLSVersion.TLSv1_2",
+   "family": "Protocol",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y31_ssl_default+ssl_tls10+ssl_tls12_min",
+ "input_id": "python/script/y31_ssl_default+ssl_tls10+ssl_tls12_min.py",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "550e66273052eb9d19b6fbf9e4f5bf1e84422f16ed702e2170dd0f2b91c48483",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

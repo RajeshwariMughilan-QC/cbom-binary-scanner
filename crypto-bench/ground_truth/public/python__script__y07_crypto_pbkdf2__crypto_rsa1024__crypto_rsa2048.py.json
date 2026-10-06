@@ -1,0 +1,65 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: PBKDF2HMAC(algorithm=hashes.SHA256()",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: PBKDF2HMAC(algorithm=hashes.SHA256()",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: key_size=1024",
+   "family": "RSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: key_size=2048",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y07_crypto_pbkdf2+crypto_rsa1024+crypto_rsa2048",
+ "input_id": "python/script/y07_crypto_pbkdf2+crypto_rsa1024+crypto_rsa2048.py",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "7d4eba3614c36dbb14667a9832b950518876a377dbcb812b4687c8af270f52eb",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

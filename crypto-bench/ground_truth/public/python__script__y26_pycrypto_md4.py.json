@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "MD4",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: MD4.new(",
+   "family": "MD4",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y26_pycrypto_md4",
+ "input_id": "python/script/y26_pycrypto_md4.py",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1e25ec811a73bc83cfb82b69823efd04c05c2d73a3e1cbf8b9b63b6d93f22456",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RC4",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: ARC4.new(",
+   "family": "RC4",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y20_pycrypto_arc4",
+ "input_id": "python/script/y20_pycrypto_arc4.py",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "df0e0e03a243b54faf5ea0e063fdd30a4e841024c948a55d977f046d2ba21094",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

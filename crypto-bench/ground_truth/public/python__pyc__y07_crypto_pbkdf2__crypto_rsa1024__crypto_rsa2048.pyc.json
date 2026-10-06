@@ -1,0 +1,65 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: PBKDF2HMAC(algorithm=hashes.SHA256()",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: PBKDF2HMAC(algorithm=hashes.SHA256()",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: key_size=1024",
+   "family": "RSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: key_size=2048",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y07_crypto_pbkdf2+crypto_rsa1024+crypto_rsa2048",
+ "input_id": "python/pyc/y07_crypto_pbkdf2+crypto_rsa1024+crypto_rsa2048.pyc",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f89d7e97c4cdf8a6e519d7625c59f0181a6cb486c2a02f832560430fbd240fb6",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

@@ -1,0 +1,32 @@
+{
+ "build": {
+  "proguard": "7.5.0"
+ },
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Same program as jvm snippet aes_wrap, compiled --release 17 and processed by ProGuard 7.5.0 (renaming, shrinking, repackaging).",
+ "findings": [
+  {
+   "algorithm": "AES-256-KW",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: Cipher.getInstance(\"AESWrap\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "jvm/pg/aes_wrap",
+ "input_id": "jvm/obfuscated/proguard/aes_wrap.jar",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b43f37a7714157df1151533c51bdfe83ffe58ece1e8b41ddf23c5c87826fb489",
+ "split": "public",
+ "tags": [
+  "obfuscated",
+  "proguard",
+  "release-17"
+ ],
+ "type": "jvm"
+}

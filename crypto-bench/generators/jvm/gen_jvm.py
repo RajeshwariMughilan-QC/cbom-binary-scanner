@@ -29,8 +29,8 @@ if not BC.exists():
     run(["curl", "-sfL", "-o", str(BC), BC_URL])
 PG = Path("/root/bcache/proguard-base.jar")
 PG_VER = "7.5.0"
-if not PG.exists():
-    run(["bash", "-c", f"curl -sfL -o {PG} https://repo1.maven.org/maven2/com/guardsquare/proguard-base/{PG_VER}/proguard-base-{PG_VER}.jar; curl -sfL -o /root/bcache/proguard-core.jar https://repo1.maven.org/maven2/com/guardsquare/proguard-core/9.1.1/proguard-core-9.1.1.jar; curl -sfL -o /root/bcache/kotlin-stdlib.jar https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.22/kotlin-stdlib-1.9.22.jar; curl -sfL -o /root/bcache/gson.jar https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar"], check=False)
+if not (Path("/root/bcache/log4j-api.jar").exists() and PG.exists()):
+    run(["bash", "-c", f"curl -sfL -o {PG} https://repo1.maven.org/maven2/com/guardsquare/proguard-base/{PG_VER}/proguard-base-{PG_VER}.jar; curl -sfL -o /root/bcache/proguard-core.jar https://repo1.maven.org/maven2/com/guardsquare/proguard-core/9.1.1/proguard-core-9.1.1.jar; curl -sfL -o /root/bcache/kotlin-stdlib.jar https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.22/kotlin-stdlib-1.9.22.jar; curl -sfL -o /root/bcache/gson.jar https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar; curl -sfL -o /root/bcache/log4j-api.jar https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar; curl -sfL -o /root/bcache/log4j-core.jar https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar"], check=False)
 JAVA_VER = run(["bash", "-c", "javac -version 2>&1"]).stdout.strip()
 
 from jvm_snippets import SN, JCA, BCI  # noqa: E402
@@ -162,7 +162,8 @@ bcs = sorted(k for k in SN if SN[k]["bc"])
 hards = sorted(k for k in SN if "hard" in SN[k])
 programs = [(c, "p") for c in chunks(plain)] + [(c, "bc") for c in chunks(bcs)] + [([k], "h") for k in hards]
 count = 0
-for i, (keys, kind) in enumerate(programs):
+ONLY_PG = os.environ.get("BJVM_ONLY") == "proguard"
+for i, (keys, kind) in enumerate([] if ONLY_PG else programs):
     name = f"{kind}{i:03d}_" + "+".join(keys)[:60]
     rel_min = max(SN[k]["rel"] for k in keys)
     rels = [r for r in (8, 11, 17) if r >= rel_min]
@@ -186,7 +187,8 @@ for i, (keys, kind) in enumerate(programs):
             count += 1
 
 # ---- ProGuard-obfuscated jars (renaming + shrinking; ProGuard has no string encryption) ---------------------------------
-pgclasspath = ":".join(str(p) for p in Path("/root/bcache").glob("*.jar") if p.name in ("proguard-base.jar", "proguard-core.jar", "kotlin-stdlib.jar", "gson.jar"))
+pgclasspath = ":".join(str(p) for p in Path("/root/bcache").glob("*.jar") if p.name in ("proguard-base.jar", "proguard-core.jar", "kotlin-stdlib.jar", "gson.jar", "log4j-api.jar", "log4j-core.jar"))
+pg_em = Emitter("jvm_proguard")
 if PG.exists() and pgclasspath:
     sample = [k for k in hards if k.startswith(("hard_literal", "hard_constant", "hard_concat", "hard_method"))][:0] + hards[::6][:12] + plain[::5][:12]
     for k in sample:
@@ -204,8 +206,10 @@ if PG.exists() and pgclasspath:
             print("proguard failed", k, (r.stdout + r.stderr)[-300:])
             continue
         findings = [F(alg, "called", f"BenchApp.java: {SN[k]['call']} (obfuscated by ProGuard {PG_VER}: renaming/shrinking, string constants kept in clear)", "jvm-api", **p) for alg, p in SN[k]["gt"]]
-        em.emit(f"jvm/obfuscated/proguard/{k}.jar", d / "out.jar", type="jvm", group=f"jvm/pg/{k}", categories=["jvm-api"], findings=findings,
+        pg_em.emit(f"jvm/obfuscated/proguard/{k}.jar", d / "out.jar", type="jvm", group=f"jvm/pg/{k}", categories=["jvm-api"], findings=findings,
                 derivation=f"Same program as jvm snippet {k}, compiled --release 17 and processed by ProGuard {PG_VER} (renaming, shrinking, repackaging).",
                 recipe="generators/jvm/gen_jvm.py ProGuard", tags=["obfuscated", "proguard", "release-17"], build={"proguard": PG_VER}, licences=["generated"], reproducible=False, repro_note="ProGuard output order is not guaranteed stable")
-em.flush()
-print("emitted", len(em.ids), "jvm inputs")
+if not ONLY_PG:
+    em.flush()
+pg_em.flush()
+print("emitted", len(em.ids), "jvm inputs", len(pg_em.ids), "proguard inputs")

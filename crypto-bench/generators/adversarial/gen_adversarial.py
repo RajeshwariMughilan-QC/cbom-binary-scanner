@@ -80,7 +80,7 @@ SBOX = aes_sbox()
 assert SBOX[0] == 0x63 and SBOX[1] == 0x7C and SBOX[0x53] == 0xED
 LIBSODIUM = next(Path("/root/bsrc").glob("libsodium-*.tar.gz"))
 with tarfile.open(LIBSODIUM) as t:
-    mem = next(m for m in t.getmembers() if m.name.endswith("crypto_generichash/blake2b/ref/blake2b-ref.c"))
+    mem = next(m for m in t.getmembers() if m.name.endswith("crypto_generichash/blake2b/ref/blake2b-compress-ref.c"))
     txt = t.extractfile(mem).read().decode()
 SIGMA_BLAKE = [[int(x) for x in row.split(",")] for row in re.findall(r"\{\s*((?:\d+\s*,\s*){15}\d+)\s*\}", txt[txt.index("blake2b_sigma"):])][:12]
 assert len(SIGMA_BLAKE) == 12 and sorted(SIGMA_BLAKE[0]) == list(range(16))
@@ -352,7 +352,7 @@ for name, gt, builder, modes, refkey, tags in ALGS:
                     continue
                 for strip in (False, True):
                     out = d / (exe.name + (".stripped" if strip else ""))
-                    shutil.copyfile(exe, out)
+                    (out != exe) and shutil.copyfile(exe, out)
                     if strip:
                         run(["strip", "--strip-all", str(out)])
                     mtags = tags + [f"constants-{mode}", cc, opt, "stripped" if strip else "unstripped"] + (["xor-encoded"] if mode == "xor" else [])
@@ -390,7 +390,7 @@ for cc, ccbin in CCS:
         continue
     for strip in (False, True):
         out = d / (exe.name + (".stripped" if strip else ""))
-        shutil.copyfile(exe, out)
+        (out != exe) and shutil.copyfile(exe, out)
         if strip:
             run(["strip", "--strip-all", str(out)])
         em.emit(f"adversarial/obfuscated/sha256_flattened/{cc}-O2{'-stripped' if strip else ''}", out, type="adversarial", group="adv/sha256_flat", categories=["native-constants"] + ([] if strip else ["native-symbols"]),

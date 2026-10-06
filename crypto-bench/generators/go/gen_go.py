@@ -29,7 +29,7 @@ def add(key, imports, body, gt, call, minv=15, x=False):
     SN[key] = dict(imports=imports, body=body, gt=gt, call=call, minv=minv, x=x)
 
 
-STD = ['"crypto/aes"', '"crypto/cipher"', '"crypto/rand"']
+STD = ['"crypto/aes"', '"crypto/cipher"']
 add("aes_gcm", STD, 'b, _ := aes.NewCipher(make([]byte, 32)); g, _ := cipher.NewGCM(b); g.Seal(nil, make([]byte, 12), []byte("x"), nil)', [("AES", {"mode": "GCM"})], "cipher.NewGCM(b)")
 add("aes_cbc", STD, 'b, _ := aes.NewCipher(make([]byte, 16)); m := cipher.NewCBCEncrypter(b, make([]byte, 16)); m.CryptBlocks(make([]byte, 16), make([]byte, 16))', [("AES", {"mode": "CBC"})], "cipher.NewCBCEncrypter(b")
 add("aes_ctr", STD, 'b, _ := aes.NewCipher(make([]byte, 16)); s := cipher.NewCTR(b, make([]byte, 16)); s.XORKeyStream(make([]byte, 16), make([]byte, 16))', [("AES", {"mode": "CTR"})], "cipher.NewCTR(b")

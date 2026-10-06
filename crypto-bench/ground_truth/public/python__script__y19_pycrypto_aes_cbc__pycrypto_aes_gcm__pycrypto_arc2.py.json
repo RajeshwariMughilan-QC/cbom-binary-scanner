@@ -1,0 +1,57 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: AES.new(bytes(16), AES.MODE_CBC",
+   "family": "AES",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: AES.new(bytes(32), AES.MODE_GCM",
+   "family": "AES",
+   "params": {
+    "mode": "GCM"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: ARC2.new(",
+   "family": "RC2",
+   "params": {
+    "mode": "ECB"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y19_pycrypto_aes_cbc+pycrypto_aes_gcm+pycrypto_arc2",
+ "input_id": "python/script/y19_pycrypto_aes_cbc+pycrypto_aes_gcm+pycrypto_arc2.py",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0a96cfb6a233bc266c4f09665e1df52beeb391abe5c8c9dfbdc85992a87fec9c",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

@@ -1,0 +1,47 @@
+{
+ "also_present": [
+  "AES",
+  "BLAKE2",
+  "ECDSA",
+  "HMAC",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "SHA-3",
+  "TLS"
+ ],
+ "categories": [
+  "native-constants",
+  "python-api"
+ ],
+ "derivation": "PyInstaller one-file executable (CPython + bundled libcrypto of the build host python/venv) around the same script; expectations are the script's calls. The bundled interpreter and OpenSSL make extra algorithms present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: curve='Ed25519'",
+   "family": "EdDSA",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y24_pycrypto_ed25519",
+ "input_id": "python/pyinstaller/y24_pycrypto_ed25519",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9cc477af7fd92070ff8868990b23d3f1135be65f01e30c4cddbcebf35085fb69",
+ "split": "public",
+ "tags": [
+  "packed-bundle",
+  "pyinstaller",
+  "static-link"
+ ],
+ "type": "python"
+}

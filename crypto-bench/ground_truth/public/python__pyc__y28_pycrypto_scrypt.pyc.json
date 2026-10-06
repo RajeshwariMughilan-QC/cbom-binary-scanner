@@ -1,0 +1,32 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "scrypt",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: scrypt('pw'",
+   "family": "scrypt",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y28_pycrypto_scrypt",
+ "input_id": "python/pyc/y28_pycrypto_scrypt.pyc",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fd1bc8ea2e6cd01ff6165ac6bd4820eb06e3c9139c677ffde0e3d0856bd022de",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

@@ -1,0 +1,50 @@
+{
+ "also_present": [
+  "AES",
+  "BLAKE2",
+  "ECDSA",
+  "HMAC",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "SHA-3",
+  "TLS"
+ ],
+ "categories": [
+  "native-constants",
+  "python-api"
+ ],
+ "derivation": "PyInstaller one-file executable (CPython + bundled libcrypto of the build host python/venv) around the same script; expectations are the script's calls. The bundled interpreter and OpenSSL make extra algorithms present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: key_size=4096",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y08_crypto_rsa4096",
+ "input_id": "python/pyinstaller/y08_crypto_rsa4096",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a1fd3964b4d63c5811471908546fe932077e22514be0d3783eaf408308bac9c8",
+ "split": "public",
+ "tags": [
+  "packed-bundle",
+  "pyinstaller",
+  "static-link"
+ ],
+ "type": "python"
+}

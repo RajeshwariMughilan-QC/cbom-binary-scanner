@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "TLS",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: ssl.create_default_context()",
+   "family": "Protocol",
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.0",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: ssl.TLSVersion.TLSv1",
+   "family": "Protocol",
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:7: ssl.TLSVersion.TLSv1_2",
+   "family": "Protocol",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y31_ssl_default+ssl_tls10+ssl_tls12_min",
+ "input_id": "python/pyc/y31_ssl_default+ssl_tls10+ssl_tls12_min.pyc",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "dc265ae4e391be3caac10ac96f906f742a4938762834815b816dde82a27aeed9",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

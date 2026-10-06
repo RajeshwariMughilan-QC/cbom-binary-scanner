@@ -140,7 +140,7 @@ for pi, ks in enumerate(progs):
             cnt += 1
         else:
             print("pyinstaller failed", name, (r.stdout + r.stderr)[-300:])
-    if pi % 8 == 0:
+    if pi % 4 == 2 and not libs:
         r = subprocess.run(f"{VENV}/bin/python -m nuitka --onefile --assume-yes-for-downloads --quiet --output-dir={d}/nuitka --output-filename=app_nuitka {d}/app.py", shell=True, cwd=d, capture_output=True, text=True, timeout=900)
         exe = d / "nuitka" / "app_nuitka"
         if exe.exists():

@@ -1,0 +1,46 @@
+{
+ "also_present": [
+  "AES",
+  "HMAC",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "TLS"
+ ],
+ "categories": [
+  "native-constants",
+  "python-api"
+ ],
+ "derivation": "Nuitka-compiled executable of the same script (hard case: Python compiled to C).",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: algorithms.TripleDES(",
+   "family": "3DES",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y00_crypto_3des_cbc",
+ "input_id": "python/nuitka/y00_crypto_3des_cbc",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8134877559f6c921ffeff62efe5fb32d59a2a44721829e37d169fc7698ee6d9a",
+ "split": "public",
+ "tags": [
+  "compiled-python",
+  "nuitka"
+ ],
+ "type": "python"
+}

@@ -1,0 +1,36 @@
+{
+ "build": {
+  "proguard": "7.5.0"
+ },
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Same program as jvm snippet des_cbc, compiled --release 17 and processed by ProGuard 7.5.0 (renaming, shrinking, repackaging).",
+ "findings": [
+  {
+   "algorithm": "DES",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "DES",
+   "params": {
+    "mode": "CBC",
+    "padding": "PKCS7"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvm/pg/des_cbc",
+ "input_id": "jvm/obfuscated/proguard/des_cbc.jar",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9b85f04338a6b31f752cbb1c5b5778597ed3a718c15b1736dcddab12e14a26ee",
+ "split": "public",
+ "tags": [
+  "obfuscated",
+  "proguard",
+  "release-17"
+ ],
+ "type": "jvm"
+}

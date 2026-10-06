@@ -1,0 +1,58 @@
+{
+ "also_present": [
+  "AES",
+  "BLAKE2",
+  "ECDSA",
+  "HMAC",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "SHA-3",
+  "TLS"
+ ],
+ "categories": [
+  "native-constants",
+  "python-api"
+ ],
+ "derivation": "PyInstaller one-file executable (CPython + bundled libcrypto of the build host python/venv) around the same script; expectations are the script's calls. The bundled interpreter and OpenSSL make extra algorithms present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: ec.SECP384R1()",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: ec.SECP384R1()",
+   "family": "EC-curve",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y04_crypto_ec_p384",
+ "input_id": "python/pyinstaller/y04_crypto_ec_p384",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3899fcc1e649a15eef9cfa36ceca88be6c79397a4b331aad7fc04dfe396b37a9",
+ "split": "public",
+ "tags": [
+  "packed-bundle",
+  "pyinstaller",
+  "static-link"
+ ],
+ "type": "python"
+}

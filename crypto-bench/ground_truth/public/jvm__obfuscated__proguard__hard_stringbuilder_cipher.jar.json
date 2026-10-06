@@ -1,0 +1,36 @@
+{
+ "build": {
+  "proguard": "7.5.0"
+ },
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Same program as jvm snippet hard_stringbuilder_cipher, compiled --release 17 and processed by ProGuard 7.5.0 (renaming, shrinking, repackaging).",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: getInstance( (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "AES",
+   "params": {
+    "mode": "CBC",
+    "padding": "PKCS7"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvm/pg/hard_stringbuilder_cipher",
+ "input_id": "jvm/obfuscated/proguard/hard_stringbuilder_cipher.jar",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ce281ddb1d1eb2667dedc156b9b2e245ad90eb3840c0d8ba49eeeade771a2256",
+ "split": "public",
+ "tags": [
+  "obfuscated",
+  "proguard",
+  "release-17"
+ ],
+ "type": "jvm"
+}

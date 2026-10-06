@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "scrypt",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: Scrypt(salt=",
+   "family": "scrypt",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: algorithms.SM4(",
+   "family": "SM4",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y09_crypto_scrypt+crypto_sm4",
+ "input_id": "python/pyc/y09_crypto_scrypt+crypto_sm4.pyc",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bf530c5b1cea1b39785cd775b4def5cc698fd70e28cedf12145be9bcfa62f526",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

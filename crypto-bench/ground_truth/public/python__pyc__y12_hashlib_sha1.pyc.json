@@ -1,0 +1,27 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "SHA-1",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.sha1(b\"x\")",
+   "family": "SHA-1",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y12_hashlib_sha1",
+ "input_id": "python/pyc/y12_hashlib_sha1.pyc",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "115180a4385707cb72d3761e5272eed499ead3baccd7fe9513c4f6ba6231c639",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

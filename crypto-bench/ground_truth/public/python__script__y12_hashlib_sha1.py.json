@@ -1,0 +1,27 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-1",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.sha1(b\"x\")",
+   "family": "SHA-1",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y12_hashlib_sha1",
+ "input_id": "python/script/y12_hashlib_sha1.py",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "59145095fbf37ca5bd57fb53c341c6df6e6c1747310b5f8b40dd669e3920c4b5",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

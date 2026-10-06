@@ -1,0 +1,36 @@
+{
+ "build": {
+  "proguard": "7.5.0"
+ },
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Same program as jvm snippet hard_method_cipher, compiled --release 17 and processed by ProGuard 7.5.0 (renaming, shrinking, repackaging).",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: getInstance( (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "AES",
+   "params": {
+    "mode": "CBC",
+    "padding": "PKCS7"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvm/pg/hard_method_cipher",
+ "input_id": "jvm/obfuscated/proguard/hard_method_cipher.jar",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "647e040b9d89d6d0a48ff7743d1f5d5753a158727390be7251b53342d1f7eace",
+ "split": "public",
+ "tags": [
+  "obfuscated",
+  "proguard",
+  "release-17"
+ ],
+ "type": "jvm"
+}

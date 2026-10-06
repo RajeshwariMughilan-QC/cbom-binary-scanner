@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HKDF",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: HKDF(algorithm=hashes.SHA256()",
+   "family": "HKDF",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: HKDF(algorithm=hashes.SHA256()",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y06_crypto_hkdf",
+ "input_id": "python/script/y06_crypto_hkdf.py",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8ebd8dc04d10d358e515a7a71ec6599dbe0514fc312e9277948aa6464e48455f",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

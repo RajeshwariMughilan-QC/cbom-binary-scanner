@@ -1,0 +1,42 @@
+{
+ "also_present": [
+  "AES",
+  "BLAKE2",
+  "ECDSA",
+  "HMAC",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "SHA-3",
+  "TLS"
+ ],
+ "categories": [
+  "native-constants",
+  "python-api"
+ ],
+ "derivation": "PyInstaller one-file executable (CPython + bundled libcrypto of the build host python/venv) around the same script; expectations are the script's calls. The bundled interpreter and OpenSSL make extra algorithms present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA-1",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.sha1(b\"x\")",
+   "family": "SHA-1",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y12_hashlib_sha1",
+ "input_id": "python/pyinstaller/y12_hashlib_sha1",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "92838a982dac3adcde04387105fd1a9ed0ec6a05d6b0a7a2d6c99dfb36d5c26e",
+ "split": "public",
+ "tags": [
+  "packed-bundle",
+  "pyinstaller",
+  "static-link"
+ ],
+ "type": "python"
+}

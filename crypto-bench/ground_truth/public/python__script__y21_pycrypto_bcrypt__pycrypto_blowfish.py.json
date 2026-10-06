@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "bcrypt",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: bcrypt(b'pw', 10)",
+   "family": "bcrypt",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: Blowfish.new(",
+   "family": "Blowfish",
+   "params": {
+    "mode": "ECB"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y21_pycrypto_bcrypt+pycrypto_blowfish",
+ "input_id": "python/script/y21_pycrypto_bcrypt+pycrypto_blowfish.py",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "be126db6d99688fa2cfb82b0f805f987cdf0b93aef647bda7b03027409fcf9d7",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

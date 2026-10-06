@@ -1,0 +1,35 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: key_size=4096",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y08_crypto_rsa4096",
+ "input_id": "python/script/y08_crypto_rsa4096.py",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9c4d1112106f64dd698c771c906a2b29991135aa6a266ecd3ea29eab320a669a",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

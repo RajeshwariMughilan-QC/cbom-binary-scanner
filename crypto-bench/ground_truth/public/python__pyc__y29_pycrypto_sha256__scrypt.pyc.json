@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: SHA256.new(",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: hashlib.scrypt(",
+   "family": "scrypt",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y29_pycrypto_sha256+scrypt",
+ "input_id": "python/pyc/y29_pycrypto_sha256+scrypt.pyc",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "08112a3cd2110c4a0f3f9a58deee84b5541dbcba5d5c502d138d56f1b047b408",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}
