@@ -2,139 +2,43 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "CryptoBenchmarkGroundTruth",
   "type": "object",
-  "required": [
-    "input_id",
-    "sha256",
-    "type",
-    "split",
-    "libraries",
-    "derivation",
-    "findings",
-    "must_not_report"
-  ],
+  "required": ["input_id", "sha256", "type", "split", "libraries", "derivation", "findings", "must_not_report", "categories", "group", "negative"],
+  "additionalProperties": false,
   "properties": {
-    "input_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "sha256": {
-      "type": "string",
-      "minLength": 1
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "native-elf",
-        "native-pe",
-        "native-macho",
-        "small-app",
-        "go",
-        "rust",
-        "jvm",
-        "android",
-        "dotnet",
-        "python",
-        "config",
-        "key",
-        "cert",
-        "keystore",
-        "container",
-        "firmware",
-        "negative",
-        "adversarial"
-      ]
-    },
-    "arch": {
-      "type": ["string", "null"]
-    },
-    "stripped": {
-      "type": ["boolean", "null"]
-    },
-    "split": {
-      "type": "string",
-      "enum": ["public", "holdout"]
-    },
-    "libraries": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["name", "version"],
-        "properties": {
-          "name": { "type": "string" },
-          "version": { "type": "string" }
-        }
-      }
-    },
-    "derivation": {
-      "type": "string",
-      "minLength": 5
-    },
+    "input_id": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "type": {"enum": ["native-elf", "native-pe", "native-macho", "small-app", "go", "rust", "jvm", "android", "dotnet", "python",
+                      "config", "key", "cert", "keystore", "container", "firmware", "negative", "adversarial", "source"]},
+    "arch": {"type": ["string", "null"]},
+    "stripped": {"type": ["boolean", "null"]},
+    "split": {"enum": ["public", "holdout"]},
+    "group": {"type": "string", "minLength": 1, "description": "recipe family; the holdout split is drawn on whole groups so variants of one source never straddle the split"},
+    "negative": {"type": "boolean", "description": "true when the input has no cryptography or only decoys"},
+    "categories": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "build": {"type": "object"},
+    "libraries": {"type": "array", "items": {"type": "object", "required": ["name", "version"], "properties": {"name": {"type": "string"}, "version": {"type": "string"}}}},
+    "derivation": {"type": "string", "minLength": 5},
     "findings": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "algorithm",
-          "family",
-          "usage",
-          "confidence",
-          "evidence",
-          "category"
-        ],
+        "additionalProperties": false,
+        "required": ["algorithm", "family", "usage", "confidence", "evidence", "category"],
         "properties": {
-          "algorithm": { "type": "string" },
-          "family": { "type": "string" },
-          "params": {
-            "type": "object"
-          },
-          "usage": {
-            "type": "string",
-            "enum": [
-              "called",
-              "linked_only",
-              "non_security",
-              "config_enabled",
-              "config_disabled"
-            ]
-          },
-          "confidence": {
-            "type": "string",
-            "enum": ["certain", "likely"]
-          },
-          "evidence": {
-            "type": "string",
-            "minLength": 3
-          },
-          "category": { "type": "string" }
+          "algorithm": {"type": "string"},
+          "family": {"type": "string"},
+          "params": {"type": "object"},
+          "usage": {"enum": ["called", "linked_only", "non_security", "config_enabled", "config_disabled"]},
+          "confidence": {"enum": ["certain", "likely"]},
+          "evidence": {"type": "string", "minLength": 3},
+          "category": {"type": "string"}
         }
       }
     },
-    "must_not_report": {
-      "type": "array",
-      "items": { "type": "string" }
-    },
-    "protocols": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["name", "version"],
-        "properties": {
-          "name": { "type": "string" },
-          "version": { "type": "string" },
-          "status": { "type": "string" }
-        }
-      }
-    },
-    "weaknesses": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "source"],
-        "properties": {
-          "id": { "type": "string" },
-          "source": { "type": "string" }
-        }
-      }
-    }
+    "must_not_report": {"type": "array", "items": {"type": "string"}},
+    "also_present": {"type": "array", "items": {"type": "string"}, "description": "real contents deliberately not scored (e.g. rest of a statically linked library)"},
+    "protocols": {"type": "array", "items": {"type": "object", "required": ["name", "version"], "properties": {"name": {"type": "string"}, "version": {"type": "string"}, "status": {"type": "string"}}}},
+    "weaknesses": {"type": "array", "items": {"type": "object", "required": ["id", "source"], "properties": {"id": {"type": "string"}, "source": {"type": "string"}}}}
   }
 }

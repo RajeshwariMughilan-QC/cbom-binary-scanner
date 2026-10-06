@@ -53,6 +53,12 @@ class GroundTruthRecord:
     derivation: str
     findings: List[Finding]
     must_not_report: List[str]
+    categories: List[str] = field(default_factory=list)
+    group: str = ""
+    negative: bool = False
+    also_present: List[str] = field(default_factory=list)
+    tags: List[str] = field(default_factory=list)
+    build: Dict[str, Any] = field(default_factory=dict)
     arch: Optional[str] = None
     stripped: Optional[bool] = None
     protocols: List[Dict[str, str]] = field(default_factory=list)
@@ -61,40 +67,14 @@ class GroundTruthRecord:
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "GroundTruthRecord":
         return cls(
-            input_id=d["input_id"],
-            sha256=d["sha256"],
-            type=d["type"],
-            split=d["split"],
-            libraries=d.get("libraries", []),
-            derivation=d["derivation"],
+            input_id=d["input_id"], sha256=d["sha256"], type=d["type"], split=d["split"],
+            libraries=d.get("libraries", []), derivation=d["derivation"],
             findings=[Finding.from_dict(f) for f in d.get("findings", [])],
-            must_not_report=d.get("must_not_report", []),
-            arch=d.get("arch"),
-            stripped=d.get("stripped"),
-            protocols=d.get("protocols", []),
-            weaknesses=d.get("weaknesses", []),
+            must_not_report=d.get("must_not_report", []), categories=d.get("categories", []),
+            group=d.get("group", ""), negative=d.get("negative", False), also_present=d.get("also_present", []),
+            tags=d.get("tags", []), build=d.get("build", {}), arch=d.get("arch"), stripped=d.get("stripped"),
+            protocols=d.get("protocols", []), weaknesses=d.get("weaknesses", []),
         )
-
-    def to_dict(self) -> Dict[str, Any]:
-        d: Dict[str, Any] = {
-            "input_id": self.input_id,
-            "sha256": self.sha256,
-            "type": self.type,
-            "split": self.split,
-            "libraries": self.libraries,
-            "derivation": self.derivation,
-            "findings": [f.to_dict() for f in self.findings],
-            "must_not_report": self.must_not_report,
-        }
-        if self.arch is not None:
-            d["arch"] = self.arch
-        if self.stripped is not None:
-            d["stripped"] = self.stripped
-        if self.protocols:
-            d["protocols"] = self.protocols
-        if self.weaknesses:
-            d["weaknesses"] = self.weaknesses
-        return d
 
 
 def get_default_schema_path() -> Path:
