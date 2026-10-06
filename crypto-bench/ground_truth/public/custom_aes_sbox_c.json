@@ -1,0 +1,24 @@
+{
+  "input_id": "adversarial/custom_aes_sbox.c",
+  "sha256": "780379819fb32b77fc7703b1258d432d284d1b72f4ebc9bc1ac8ac4baf1456d6",
+  "type": "adversarial",
+  "libraries": [],
+  "derivation": "Embedded AES S-box table without OpenSSL symbols to test constant detector",
+  "findings": [
+    {
+      "algorithm": "AES",
+      "family": "AES",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "sbox table: 0x63, 0x7c, 0x77...",
+      "category": "native-constants"
+    }
+  ],
+  "must_not_report": [
+    "DES",
+    "Blowfish"
+  ],
+  "arch": "x86_64",
+  "stripped": true,
+  "split": "public"
+}

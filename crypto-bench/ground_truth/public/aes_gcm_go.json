@@ -1,0 +1,33 @@
+{
+  "input_id": "go/aes_gcm.go",
+  "sha256": "2a393d47918b3ff1997eb007651376d059e35d902b0653753dcf9581f0b578ec",
+  "type": "go",
+  "libraries": [
+    {
+      "name": "go-stdlib",
+      "version": "1.23.0"
+    }
+  ],
+  "derivation": "crypto/aes and cipher.NewGCM with 32-byte key",
+  "findings": [
+    {
+      "algorithm": "AES-256-GCM",
+      "family": "AES",
+      "params": {
+        "key_bits": 256,
+        "mode": "GCM"
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: aes.NewCipher(32 bytes)",
+      "category": "native-symbols"
+    }
+  ],
+  "must_not_report": [
+    "DES",
+    "RC4"
+  ],
+  "arch": "x86_64",
+  "stripped": true,
+  "split": "public"
+}

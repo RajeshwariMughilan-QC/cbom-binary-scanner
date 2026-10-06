@@ -1,0 +1,35 @@
+{
+  "input_id": "certs/ecdsa_p256.crt",
+  "sha256": "989b55fe90d918e815846f731e54a49cd192f9444cb528d3807b3be698365e27",
+  "type": "cert",
+  "libraries": [
+    {
+      "name": "OpenSSL",
+      "version": "3.3.2"
+    }
+  ],
+  "derivation": "X.509 certificate with secp256r1 curve ECDSA key and SHA-256",
+  "findings": [
+    {
+      "algorithm": "secp256r1",
+      "family": "ECC-Curve",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "NamedCurve prime256v1 (secp256r1)",
+      "category": "certs"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "ECDSA",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "id-ecPublicKey with ecdsa-with-SHA256",
+      "category": "certs"
+    }
+  ],
+  "must_not_report": [
+    "RSA",
+    "Ed25519"
+  ],
+  "split": "holdout"
+}

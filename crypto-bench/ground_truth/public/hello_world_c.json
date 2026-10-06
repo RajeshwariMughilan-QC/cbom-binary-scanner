@@ -1,0 +1,18 @@
+{
+  "input_id": "negatives/hello_world.c",
+  "sha256": "978103724fddb54758310334465cb4efd4b17e23d2f479f7ed93ab126e14ef24",
+  "type": "negative",
+  "libraries": [],
+  "derivation": "C program containing zero cryptography and no cryptographic constants",
+  "findings": [],
+  "must_not_report": [
+    "AES",
+    "DES",
+    "RSA",
+    "SHA-256",
+    "MD5"
+  ],
+  "arch": "x86_64",
+  "stripped": true,
+  "split": "public"
+}

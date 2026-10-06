@@ -1,0 +1,52 @@
+{
+  "input_id": "configs/nginx_strong_tls.conf",
+  "sha256": "debebb6a3e1b01505a78772f9871f502c373108c9d4ac99038c1433408a23588",
+  "type": "config",
+  "libraries": [
+    {
+      "name": "nginx",
+      "version": "1.26.0"
+    }
+  ],
+  "derivation": "nginx configuration restricting to TLS 1.3 only",
+  "findings": [
+    {
+      "algorithm": "TLS-1.3",
+      "family": "TLS",
+      "usage": "config_enabled",
+      "confidence": "certain",
+      "evidence": "ssl_protocols: TLSv1.3",
+      "category": "config-tls"
+    },
+    {
+      "algorithm": "AES-256-GCM",
+      "family": "AES",
+      "usage": "config_enabled",
+      "confidence": "certain",
+      "evidence": "ssl_ciphers: TLS_AES_256_GCM_SHA384",
+      "category": "config-tls"
+    },
+    {
+      "algorithm": "ChaCha20-Poly1305",
+      "family": "ChaCha20",
+      "usage": "config_enabled",
+      "confidence": "certain",
+      "evidence": "ssl_ciphers: TLS_CHACHA20_POLY1305_SHA256",
+      "category": "config-tls"
+    }
+  ],
+  "must_not_report": [
+    "TLS-1.0",
+    "TLS-1.1",
+    "RC4",
+    "3DES"
+  ],
+  "protocols": [
+    {
+      "name": "TLS",
+      "version": "1.3",
+      "status": "enabled"
+    }
+  ],
+  "split": "public"
+}

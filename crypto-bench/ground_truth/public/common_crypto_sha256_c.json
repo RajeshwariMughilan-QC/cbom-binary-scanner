@@ -1,0 +1,32 @@
+{
+  "input_id": "macos/common_crypto_sha256.c",
+  "sha256": "fbba8fead41c08a3ad341367a0e6e9edd5212574827f028e7805aff2d964da91",
+  "type": "native-macho",
+  "libraries": [
+    {
+      "name": "Apple-CommonCrypto",
+      "version": "macos-14"
+    }
+  ],
+  "derivation": "Apple CommonCrypto CC_SHA256 API call",
+  "findings": [
+    {
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "params": {
+        "output_bits": 256
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: CC_SHA256()",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "MD5",
+    "DES"
+  ],
+  "arch": "arm64",
+  "stripped": false,
+  "split": "public"
+}

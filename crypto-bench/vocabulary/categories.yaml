@@ -1,0 +1,52 @@
+categories:
+  - id: native-constants
+    name: Native Cryptographic Constants
+    description: Detection via cryptographic S-boxes, magic numbers, round constants, and lookup tables in compiled native code.
+  - id: native-symbols
+    name: Native Exported & Debug Symbols
+    description: Detection via function names, export tables, and debug symbol entries in binaries.
+  - id: native-api
+    name: Native System & Library APIs
+    description: Detection via calls to native crypto APIs (OpenSSL EVP, Windows CNG/CAPI, Apple CommonCrypto).
+  - id: native-library-content
+    name: Native Compiled Cryptographic Libraries
+    description: Full cryptographic algorithm implementations embedded within compiled shared or static libraries.
+  - id: jvm-api
+    name: JVM Cryptographic APIs
+    description: Cryptographic calls through JCA/JCE (Cipher, MessageDigest, Mac, KeyStore) and BouncyCastle.
+  - id: android-api
+    name: Android Cryptographic APIs
+    description: Android-specific keystore, KeyGenParameterSpec, Conscrypt, and R8/D8 dex bytecode.
+  - id: android-native
+    name: Android Native JNI Cryptography
+    description: Native shared libraries (.so) bundled inside APK/AAB packages.
+  - id: dotnet-api
+    name: .NET Cryptographic APIs
+    description: System.Security.Cryptography APIs in IL, ReadyToRun, and NativeAOT binaries.
+  - id: python-api
+    name: Python Cryptographic APIs
+    description: Python bytecode (.pyc) and frozen executables using hashlib, cryptography, or pycryptodome.
+  - id: config-tls
+    name: TLS Configuration Settings
+    description: TLS/SSL protocol versions, cipher suites, and parameters in server configurations (nginx, apache, openssl.cnf).
+  - id: config-ssh
+    name: SSH Configuration Settings
+    description: Ciphers, MACs, KexAlgorithms, and HostKeyAlgorithms in sshd_config and ssh_config.
+  - id: keystore
+    name: Keystores & Key Containers
+    description: Cryptographic keys and certificates packed in JKS, PKCS#12, BKS containers.
+  - id: certs
+    name: X.509 Certificates
+    description: Standalone X.509 certificates in PEM/DER formats across algorithms, curves, and parameters.
+  - id: ssh-keys
+    name: SSH Keys & Identity Files
+    description: OpenSSH, PEM, and PuTTY private and public keys.
+  - id: containers
+    name: Container & Package Images
+    description: OCI/Docker container images, deb/rpm packages, and nested filesystem archives.
+  - id: library-version
+    name: Third-Party Library Identification
+    description: Recognition of exact cryptographic library names and pinned versions.
+  - id: all
+    name: Universal Coverage
+    description: Claimed capability to inspect and detect across all benchmark categories.

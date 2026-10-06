@@ -1,0 +1,40 @@
+{
+  "input_id": "small_apps/hmac_called_md5_linked.c",
+  "sha256": "30d92e9ce1771183c00e68196a558b0f0dc4d97cd36e8199b772131171993be4",
+  "type": "small-app",
+  "libraries": [
+    {
+      "name": "OpenSSL",
+      "version": "3.3.2"
+    }
+  ],
+  "derivation": "HMAC-SHA256 called in main; MD5 symbol linked but never called",
+  "findings": [
+    {
+      "algorithm": "HMAC-SHA256",
+      "family": "HMAC",
+      "params": {
+        "hash": "SHA-256"
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: HMAC(EVP_sha256())",
+      "category": "native-api"
+    },
+    {
+      "algorithm": "MD5",
+      "family": "MD5",
+      "usage": "linked_only",
+      "confidence": "certain",
+      "evidence": "retain_md5: pointer to MD5_Init",
+      "category": "native-symbols"
+    }
+  ],
+  "must_not_report": [
+    "DES",
+    "RC4"
+  ],
+  "arch": "x86_64",
+  "stripped": false,
+  "split": "public"
+}

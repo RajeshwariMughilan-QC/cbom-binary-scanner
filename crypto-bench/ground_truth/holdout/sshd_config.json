@@ -1,0 +1,60 @@
+{
+  "input_id": "configs/sshd_config",
+  "sha256": "6ba681a806982b7e285c126419bfe187b341519ebdfd43cfdf01cd29bbcfcf2e",
+  "type": "config",
+  "libraries": [
+    {
+      "name": "OpenSSH",
+      "version": "9.7"
+    }
+  ],
+  "derivation": "OpenSSH daemon configuration file specifying ciphers, MACs, and Kex",
+  "findings": [
+    {
+      "algorithm": "SSH-2",
+      "family": "SSH",
+      "usage": "config_enabled",
+      "confidence": "certain",
+      "evidence": "Protocol 2",
+      "category": "config-ssh"
+    },
+    {
+      "algorithm": "ChaCha20-Poly1305",
+      "family": "ChaCha20",
+      "usage": "config_enabled",
+      "confidence": "certain",
+      "evidence": "Ciphers chacha20-poly1305",
+      "category": "config-ssh"
+    },
+    {
+      "algorithm": "AES-256-GCM",
+      "family": "AES",
+      "usage": "config_enabled",
+      "confidence": "certain",
+      "evidence": "Ciphers aes256-gcm",
+      "category": "config-ssh"
+    },
+    {
+      "algorithm": "HMAC-SHA512",
+      "family": "HMAC",
+      "usage": "config_enabled",
+      "confidence": "certain",
+      "evidence": "MACs hmac-sha2-512",
+      "category": "config-ssh"
+    },
+    {
+      "algorithm": "Curve25519",
+      "family": "ECC-Curve",
+      "usage": "config_enabled",
+      "confidence": "certain",
+      "evidence": "KexAlgorithms curve25519-sha256",
+      "category": "config-ssh"
+    }
+  ],
+  "must_not_report": [
+    "RC4",
+    "3DES",
+    "MD5"
+  ],
+  "split": "holdout"
+}

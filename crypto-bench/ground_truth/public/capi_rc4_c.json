@@ -1,0 +1,29 @@
+{
+  "input_id": "windows/capi_rc4.c",
+  "sha256": "071b6d73461c381d2f4891b0b94152199f2b259ece7b1ee60e0edf70e69e586b",
+  "type": "native-pe",
+  "libraries": [
+    {
+      "name": "Windows-CAPI",
+      "version": "10.0"
+    }
+  ],
+  "derivation": "CAPI CryptGenKey CALG_RC4",
+  "findings": [
+    {
+      "algorithm": "RC4",
+      "family": "RC4",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: CryptGenKey(CALG_RC4)",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "AES",
+    "DES"
+  ],
+  "arch": "x86",
+  "stripped": true,
+  "split": "public"
+}

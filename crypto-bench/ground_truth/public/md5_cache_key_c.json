@@ -1,0 +1,29 @@
+{
+  "input_id": "negatives/md5_cache_key.c",
+  "sha256": "4f315086a78ea8c4d5088d290cc853f96e4e91a86d251457b9cca04ad0c5248c",
+  "type": "negative",
+  "libraries": [
+    {
+      "name": "OpenSSL",
+      "version": "3.3.2"
+    }
+  ],
+  "derivation": "MD5 hash invoked strictly for indexing cache filename, annotated as non_security usage (\u00a75.12)",
+  "findings": [
+    {
+      "algorithm": "MD5",
+      "family": "MD5",
+      "usage": "non_security",
+      "confidence": "certain",
+      "evidence": "main: get_cache_filename calls MD5() for URL asset cache key",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "SHA-256",
+    "AES"
+  ],
+  "arch": "x86_64",
+  "stripped": false,
+  "split": "public"
+}

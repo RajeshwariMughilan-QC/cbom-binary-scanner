@@ -1,0 +1,29 @@
+{
+  "input_id": "native/liboqs/ml_kem_768.c",
+  "sha256": "d570bf3f542c5e96e2c45a767f397f7344923bda4b4f0c23fe870108cbe362c0",
+  "type": "native-elf",
+  "libraries": [
+    {
+      "name": "liboqs",
+      "version": "0.10.1"
+    }
+  ],
+  "derivation": "Calls liboqs OQS_KEM_new with OQS_KEM_alg_ml_kem_768",
+  "findings": [
+    {
+      "algorithm": "ML-KEM-768",
+      "family": "ML-KEM",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: OQS_KEM_new(OQS_KEM_alg_ml_kem_768)",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "RSA",
+    "AES"
+  ],
+  "arch": "x86_64",
+  "stripped": true,
+  "split": "public"
+}

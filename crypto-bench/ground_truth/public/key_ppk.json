@@ -1,0 +1,39 @@
+{
+  "input_id": "ssh_keys/key.ppk",
+  "sha256": "659872237fac4774715d5e9736bd0c351e2a8dd401673a08790932fc33442c07",
+  "type": "key",
+  "libraries": [
+    {
+      "name": "PuTTY",
+      "version": "0.81"
+    }
+  ],
+  "derivation": "PuTTY PPK format private key encrypted with AES-256-CBC holding RSA key",
+  "findings": [
+    {
+      "algorithm": "RSA",
+      "family": "RSA",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "Key header: ssh-rsa",
+      "category": "ssh-keys"
+    },
+    {
+      "algorithm": "AES-256-CBC",
+      "family": "AES",
+      "params": {
+        "key_bits": 256,
+        "mode": "CBC"
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "Encryption: aes256-cbc",
+      "category": "ssh-keys"
+    }
+  ],
+  "must_not_report": [
+    "DES",
+    "RC4"
+  ],
+  "split": "public"
+}

@@ -1,0 +1,32 @@
+{
+  "input_id": "native/libsodium/chacha20_poly1305.c",
+  "sha256": "87dc376745a92bc37d82848032d629151ee6f6c04f9cf8b062f311156a526b03",
+  "type": "native-elf",
+  "libraries": [
+    {
+      "name": "libsodium",
+      "version": "1.0.19"
+    }
+  ],
+  "derivation": "Calls libsodium crypto_aead_chacha20poly1305_encrypt",
+  "findings": [
+    {
+      "algorithm": "ChaCha20-Poly1305",
+      "family": "ChaCha20",
+      "params": {
+        "key_bits": 256
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: crypto_aead_chacha20poly1305_encrypt()",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "AES",
+    "DES"
+  ],
+  "arch": "x86_64",
+  "stripped": false,
+  "split": "public"
+}

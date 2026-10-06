@@ -1,0 +1,726 @@
+algorithms:
+  # --- Block Ciphers: AES ---
+  - id: AES
+    family: AES
+    primitive: block-cipher
+    aliases: [aes, rijndael, BCRYPT_AES_ALGORITHM]
+
+  - id: AES-128
+    family: AES
+    primitive: block-cipher
+    key_bits: 128
+    aliases: [aes-128, aes128]
+
+  - id: AES-192
+    family: AES
+    primitive: block-cipher
+    key_bits: 192
+    aliases: [aes-192, aes192]
+
+  - id: AES-256
+    family: AES
+    primitive: block-cipher
+    key_bits: 256
+    aliases: [aes-256, aes256]
+
+  - id: AES-128-ECB
+    family: AES
+    primitive: block-cipher
+    key_bits: 128
+    mode: ECB
+    aliases: [aes-128-ecb, "AES/ECB/PKCS5Padding (128)", "AES/ECB/NoPadding (128)"]
+
+  - id: AES-128-CBC
+    family: AES
+    primitive: block-cipher
+    key_bits: 128
+    mode: CBC
+    aliases: [aes-128-cbc, CALG_AES_128, "AES/CBC/PKCS5Padding (128)", "AES/CBC/NoPadding (128)"]
+
+  - id: AES-128-CFB
+    family: AES
+    primitive: block-cipher
+    key_bits: 128
+    mode: CFB
+    aliases: [aes-128-cfb, "AES/CFB/NoPadding (128)"]
+
+  - id: AES-128-OFB
+    family: AES
+    primitive: block-cipher
+    key_bits: 128
+    mode: OFB
+    aliases: [aes-128-ofb, "AES/OFB/NoPadding (128)"]
+
+  - id: AES-128-CTR
+    family: AES
+    primitive: block-cipher
+    key_bits: 128
+    mode: CTR
+    aliases: [aes-128-ctr, "AES/CTR/NoPadding (128)"]
+
+  - id: AES-128-GCM
+    family: AES
+    primitive: aead
+    key_bits: 128
+    mode: GCM
+    aliases: [aes-128-gcm, "AES/GCM/NoPadding (128)"]
+
+  - id: AES-128-CCM
+    family: AES
+    primitive: aead
+    key_bits: 128
+    mode: CCM
+    aliases: [aes-128-ccm, "AES/CCM/NoPadding (128)"]
+
+  - id: AES-192-ECB
+    family: AES
+    primitive: block-cipher
+    key_bits: 192
+    mode: ECB
+    aliases: [aes-192-ecb, "AES/ECB/PKCS5Padding (192)"]
+
+  - id: AES-192-CBC
+    family: AES
+    primitive: block-cipher
+    key_bits: 192
+    mode: CBC
+    aliases: [aes-192-cbc, CALG_AES_192, "AES/CBC/PKCS5Padding (192)"]
+
+  - id: AES-192-CTR
+    family: AES
+    primitive: block-cipher
+    key_bits: 192
+    mode: CTR
+    aliases: [aes-192-ctr, "AES/CTR/NoPadding (192)"]
+
+  - id: AES-192-GCM
+    family: AES
+    primitive: aead
+    key_bits: 192
+    mode: GCM
+    aliases: [aes-192-gcm, "AES/GCM/NoPadding (192)"]
+
+  - id: AES-256-ECB
+    family: AES
+    primitive: block-cipher
+    key_bits: 256
+    mode: ECB
+    aliases: [aes-256-ecb, "AES/ECB/PKCS5Padding (256)", "AES/ECB/NoPadding (256)"]
+
+  - id: AES-256-CBC
+    family: AES
+    primitive: block-cipher
+    key_bits: 256
+    mode: CBC
+    aliases: [aes-256-cbc, CALG_AES_256, "AES/CBC/PKCS5Padding", "AES/CBC/NoPadding", "AES/CBC/PKCS7Padding"]
+
+  - id: AES-256-CFB
+    family: AES
+    primitive: block-cipher
+    key_bits: 256
+    mode: CFB
+    aliases: [aes-256-cfb, "AES/CFB/NoPadding", "AES/CFB8/NoPadding"]
+
+  - id: AES-256-OFB
+    family: AES
+    primitive: block-cipher
+    key_bits: 256
+    mode: OFB
+    aliases: [aes-256-ofb, "AES/OFB/NoPadding"]
+
+  - id: AES-256-CTR
+    family: AES
+    primitive: block-cipher
+    key_bits: 256
+    mode: CTR
+    aliases: [aes-256-ctr, "AES/CTR/NoPadding"]
+
+  - id: AES-256-GCM
+    family: AES
+    primitive: aead
+    key_bits: 256
+    mode: GCM
+    aliases: [aes-256-gcm, "AES/GCM/NoPadding"]
+
+  - id: AES-256-CCM
+    family: AES
+    primitive: aead
+    key_bits: 256
+    mode: CCM
+    aliases: [aes-256-ccm, "AES/CCM/NoPadding"]
+
+  - id: AES-256-XTS
+    family: AES
+    primitive: block-cipher
+    key_bits: 256
+    mode: XTS
+    aliases: [aes-256-xts, "AES/XTS/NoPadding"]
+
+  - id: AES-256-OCB
+    family: AES
+    primitive: aead
+    key_bits: 256
+    mode: OCB
+    aliases: [aes-256-ocb, "AES/OCB/NoPadding"]
+
+  - id: AES-GCM-SIV
+    family: AES
+    primitive: aead
+    mode: GCM-SIV
+    aliases: [aes-gcm-siv, "AES-GCM-SIV"]
+
+  - id: AES-KW
+    family: AES
+    primitive: key-wrap
+    mode: KW
+    aliases: [aes-kw, aes-keywrap, id-aes256-wrap]
+
+  # --- Block Ciphers: Legacy & International ---
+  - id: DES
+    family: DES
+    primitive: block-cipher
+    key_bits: 56
+    aliases: [des, CALG_DES, BCRYPT_DES_ALGORITHM, "DES/CBC/PKCS5Padding"]
+
+  - id: 3DES
+    family: 3DES
+    primitive: block-cipher
+    key_bits: 168
+    aliases: [3des, des-ede3, des3, tdea, triple-des, CALG_3DES, BCRYPT_3DES_ALGORITHM, "DESede/CBC/PKCS5Padding"]
+
+  - id: Blowfish
+    family: Blowfish
+    primitive: block-cipher
+    aliases: [blowfish, bf-cbc, "Blowfish/CBC/PKCS5Padding"]
+
+  - id: Twofish
+    family: Twofish
+    primitive: block-cipher
+    aliases: [twofish, twofish-cbc]
+
+  - id: Serpent
+    family: Serpent
+    primitive: block-cipher
+    aliases: [serpent, serpent-cbc]
+
+  - id: Camellia
+    family: Camellia
+    primitive: block-cipher
+    aliases: [camellia, camellia-128-cbc, camellia-256-cbc]
+
+  - id: ARIA
+    family: ARIA
+    primitive: block-cipher
+    aliases: [aria, aria-128-cbc, aria-256-gcm]
+
+  - id: SEED
+    family: SEED
+    primitive: block-cipher
+    aliases: [seed, seed-cbc]
+
+  - id: SM4
+    family: SM4
+    primitive: block-cipher
+    aliases: [sm4, sm4-cbc, sm4-gcm]
+
+  - id: CAST5
+    family: CAST5
+    primitive: block-cipher
+    aliases: [cast5, cast-128, cast5-cbc]
+
+  - id: IDEA
+    family: IDEA
+    primitive: block-cipher
+    aliases: [idea, idea-cbc]
+
+  - id: RC2
+    family: RC2
+    primitive: block-cipher
+    aliases: [rc2, CALG_RC2, BCRYPT_RC2_ALGORITHM, rc2-40-cbc]
+
+  - id: GOST-28147-89
+    family: GOST
+    primitive: block-cipher
+    aliases: [gost-28147, gost-28147-89, gost89]
+
+  - id: Kuznyechik
+    family: GOST
+    primitive: block-cipher
+    aliases: [kuznyechik, gost-3412-2015-128, grasshopper]
+
+  # --- Stream Ciphers & AEAD ---
+  - id: RC4
+    family: RC4
+    primitive: stream-cipher
+    aliases: [rc4, arc4, arcfour, CALG_RC4, BCRYPT_RC4_ALGORITHM]
+
+  - id: ChaCha20
+    family: ChaCha20
+    primitive: stream-cipher
+    aliases: [chacha20, chacha, BCRYPT_CHACHA20_ALGORITHM]
+
+  - id: Salsa20
+    family: Salsa20
+    primitive: stream-cipher
+    aliases: [salsa20]
+
+  - id: XChaCha20
+    family: ChaCha20
+    primitive: stream-cipher
+    aliases: [xchacha20]
+
+  - id: ChaCha20-Poly1305
+    family: ChaCha20
+    primitive: aead
+    aliases: [chacha20-poly1305, chacha20-poly1305-ietf, BCRYPT_CHACHA20_POLY1305_ALGORITHM]
+
+  # --- Hashes ---
+  - id: MD4
+    family: MD4
+    primitive: hash
+    aliases: [md4, CALG_MD4, BCRYPT_MD4_ALGORITHM]
+
+  - id: MD5
+    family: MD5
+    primitive: hash
+    aliases: [md5, CALG_MD5, BCRYPT_MD5_ALGORITHM]
+
+  - id: SHA-1
+    family: SHA-1
+    primitive: hash
+    aliases: [sha-1, sha1, CALG_SHA1, BCRYPT_SHA1_ALGORITHM]
+
+  - id: SHA-224
+    family: SHA-2
+    primitive: hash
+    aliases: [sha-224, sha224]
+
+  - id: SHA-256
+    family: SHA-2
+    primitive: hash
+    aliases: [sha-256, sha256, CALG_SHA_256, BCRYPT_SHA256_ALGORITHM]
+
+  - id: SHA-384
+    family: SHA-2
+    primitive: hash
+    aliases: [sha-384, sha384, CALG_SHA_384, BCRYPT_SHA384_ALGORITHM]
+
+  - id: SHA-512
+    family: SHA-2
+    primitive: hash
+    aliases: [sha-512, sha512, CALG_SHA_512, BCRYPT_SHA512_ALGORITHM]
+
+  - id: SHA-512/256
+    family: SHA-2
+    primitive: hash
+    aliases: [sha-512/256, sha512-256]
+
+  - id: SHA3-224
+    family: SHA-3
+    primitive: hash
+    aliases: [sha3-224]
+
+  - id: SHA3-256
+    family: SHA-3
+    primitive: hash
+    aliases: [sha3-256, BCRYPT_SHA3_256_ALGORITHM]
+
+  - id: SHA3-384
+    family: SHA-3
+    primitive: hash
+    aliases: [sha3-384, BCRYPT_SHA3_384_ALGORITHM]
+
+  - id: SHA3-512
+    family: SHA-3
+    primitive: hash
+    aliases: [sha3-512, BCRYPT_SHA3_512_ALGORITHM]
+
+  - id: SHAKE128
+    family: SHA-3
+    primitive: xof
+    aliases: [shake128]
+
+  - id: SHAKE256
+    family: SHA-3
+    primitive: xof
+    aliases: [shake256]
+
+  - id: BLAKE2b
+    family: BLAKE2
+    primitive: hash
+    aliases: [blake2b, blake2b-512]
+
+  - id: BLAKE2s
+    family: BLAKE2
+    primitive: hash
+    aliases: [blake2s, blake2s-256]
+
+  - id: BLAKE3
+    family: BLAKE3
+    primitive: hash
+    aliases: [blake3]
+
+  - id: RIPEMD-160
+    family: RIPEMD
+    primitive: hash
+    aliases: [ripemd-160, ripemd160, rmd160]
+
+  - id: Whirlpool
+    family: Whirlpool
+    primitive: hash
+    aliases: [whirlpool]
+
+  - id: SM3
+    family: SM3
+    primitive: hash
+    aliases: [sm3]
+
+  - id: Streebog
+    family: GOST
+    primitive: hash
+    aliases: [streebog, gost-3411-2012, gost3411]
+
+  # --- MACs ---
+  - id: HMAC
+    family: HMAC
+    primitive: mac
+    aliases: [hmac, CALG_HMAC]
+
+  - id: HMAC-MD5
+    family: HMAC
+    primitive: mac
+    hash: MD5
+    aliases: [hmac-md5, HmacMD5]
+
+  - id: HMAC-SHA1
+    family: HMAC
+    primitive: mac
+    hash: SHA-1
+    aliases: [hmac-sha1, HmacSHA1]
+
+  - id: HMAC-SHA224
+    family: HMAC
+    primitive: mac
+    hash: SHA-224
+    aliases: [hmac-sha224, HmacSHA224]
+
+  - id: HMAC-SHA256
+    family: HMAC
+    primitive: mac
+    hash: SHA-256
+    aliases: [hmac-sha256, HmacSHA256]
+
+  - id: HMAC-SHA384
+    family: HMAC
+    primitive: mac
+    hash: SHA-384
+    aliases: [hmac-sha384, HmacSHA384]
+
+  - id: HMAC-SHA512
+    family: HMAC
+    primitive: mac
+    hash: SHA-512
+    aliases: [hmac-sha512, HmacSHA512]
+
+  - id: HMAC-SHA3-256
+    family: HMAC
+    primitive: mac
+    hash: SHA3-256
+    aliases: [hmac-sha3-256, HmacSHA3-256]
+
+  - id: CMAC
+    family: CMAC
+    primitive: mac
+    aliases: [cmac, aes-cmac]
+
+  - id: GMAC
+    family: GMAC
+    primitive: mac
+    aliases: [gmac, aes-gmac]
+
+  - id: Poly1305
+    family: Poly1305
+    primitive: mac
+    aliases: [poly1305]
+
+  - id: SipHash
+    family: SipHash
+    primitive: mac
+    aliases: [siphash, siphash-2-4]
+
+  # --- KDFs & Password Hashing ---
+  - id: PBKDF2
+    family: PBKDF2
+    primitive: kdf
+    aliases: [pbkdf2, PBKDF2WithHmacSHA256, PBKDF2WithHmacSHA1, Rfc2898DeriveBytes]
+
+  - id: HKDF
+    family: HKDF
+    primitive: kdf
+    aliases: [hkdf, hkdf-sha256]
+
+  - id: scrypt
+    family: scrypt
+    primitive: kdf
+    aliases: [scrypt, id-scrypt]
+
+  - id: Argon2i
+    family: Argon2
+    primitive: kdf
+    aliases: [argon2i]
+
+  - id: Argon2d
+    family: Argon2
+    primitive: kdf
+    aliases: [argon2d]
+
+  - id: Argon2id
+    family: Argon2
+    primitive: kdf
+    aliases: [argon2id, argon2]
+
+  - id: bcrypt
+    family: bcrypt
+    primitive: kdf
+    aliases: [bcrypt]
+
+  - id: KBKDF
+    family: KBKDF
+    primitive: kdf
+    aliases: [kbkdf, sp800-108-kdf]
+
+  # --- Asymmetric / Public Key ---
+  - id: RSA
+    family: RSA
+    primitive: public-key
+    aliases: [rsa, CALG_RSA_KEYX, CALG_RSA_SIGN, BCRYPT_RSA_ALGORITHM]
+
+  - id: RSA-1024
+    family: RSA
+    primitive: public-key
+    key_bits: 1024
+    aliases: [rsa-1024, rsa1024]
+
+  - id: RSA-2048
+    family: RSA
+    primitive: public-key
+    key_bits: 2048
+    aliases: [rsa-2048, rsa2048]
+
+  - id: RSA-3072
+    family: RSA
+    primitive: public-key
+    key_bits: 3072
+    aliases: [rsa-3072, rsa3072]
+
+  - id: RSA-4096
+    family: RSA
+    primitive: public-key
+    key_bits: 4096
+    aliases: [rsa-4096, rsa4096]
+
+  - id: DSA
+    family: DSA
+    primitive: signature
+    aliases: [dsa, CALG_DSS_SIGN, BCRYPT_DSA_ALGORITHM]
+
+  - id: DSA-1024
+    family: DSA
+    primitive: signature
+    key_bits: 1024
+    aliases: [dsa-1024, dsa1024]
+
+  - id: DSA-2048
+    family: DSA
+    primitive: signature
+    key_bits: 2048
+    aliases: [dsa-2048, dsa2048]
+
+  - id: DH
+    family: DH
+    primitive: key-exchange
+    aliases: [dh, diffie-hellman, CALG_DH_EPHEM, BCRYPT_DH_ALGORITHM]
+
+  - id: ECDH
+    family: ECDH
+    primitive: key-exchange
+    aliases: [ecdh, BCRYPT_ECDH_ALGORITHM, BCRYPT_ECDH_P256_ALGORITHM]
+
+  - id: ECDSA
+    family: ECDSA
+    primitive: signature
+    aliases: [ecdsa, BCRYPT_ECDSA_ALGORITHM, BCRYPT_ECDSA_P256_ALGORITHM, SHA256withECDSA]
+
+  # --- Elliptic Curves ---
+  - id: secp256r1
+    family: ECC-Curve
+    primitive: curve
+    aliases: [secp256r1, prime256v1, P-256, nistp256]
+
+  - id: secp384r1
+    family: ECC-Curve
+    primitive: curve
+    aliases: [secp384r1, P-384, nistp384]
+
+  - id: secp521r1
+    family: ECC-Curve
+    primitive: curve
+    aliases: [secp521r1, P-521, nistp521]
+
+  - id: secp256k1
+    family: ECC-Curve
+    primitive: curve
+    aliases: [secp256k1, koblitz256]
+
+  - id: brainpoolP256r1
+    family: ECC-Curve
+    primitive: curve
+    aliases: [brainpoolP256r1, brainpool256]
+
+  - id: brainpoolP384r1
+    family: ECC-Curve
+    primitive: curve
+    aliases: [brainpoolP384r1, brainpool384]
+
+  - id: brainpoolP512r1
+    family: ECC-Curve
+    primitive: curve
+    aliases: [brainpoolP512r1, brainpool512]
+
+  - id: Curve25519
+    family: ECC-Curve
+    primitive: curve
+    aliases: [curve25519, x25519, cv25519]
+
+  - id: Curve448
+    family: ECC-Curve
+    primitive: curve
+    aliases: [curve448, x448]
+
+  - id: Ed25519
+    family: EdDSA
+    primitive: signature
+    aliases: [ed25519, edwards25519]
+
+  - id: Ed448
+    family: EdDSA
+    primitive: signature
+    aliases: [ed448, edwards448]
+
+  - id: SM2
+    family: SM2
+    primitive: public-key
+    aliases: [sm2, sm2p256v1]
+
+  # --- Post-Quantum Cryptography ---
+  - id: ML-KEM-512
+    family: ML-KEM
+    primitive: pqc-kem
+    aliases: [ml-kem-512, kyber512]
+
+  - id: ML-KEM-768
+    family: ML-KEM
+    primitive: pqc-kem
+    aliases: [ml-kem-768, kyber768]
+
+  - id: ML-KEM-1024
+    family: ML-KEM
+    primitive: pqc-kem
+    aliases: [ml-kem-1024, kyber1024]
+
+  - id: ML-DSA-44
+    family: ML-DSA
+    primitive: pqc-sig
+    aliases: [ml-dsa-44, dilithium2]
+
+  - id: ML-DSA-65
+    family: ML-DSA
+    primitive: pqc-sig
+    aliases: [ml-dsa-65, dilithium3]
+
+  - id: ML-DSA-87
+    family: ML-DSA
+    primitive: pqc-sig
+    aliases: [ml-dsa-87, dilithium5]
+
+  - id: SLH-DSA
+    family: SLH-DSA
+    primitive: pqc-sig
+    aliases: [slh-dsa, sphincs-plus, sphincs+]
+
+  - id: Falcon
+    family: Falcon
+    primitive: pqc-sig
+    aliases: [falcon, falcon-512, falcon-1024]
+
+  - id: X25519MLKEM768
+    family: Hybrid-PQC
+    primitive: pqc-kem
+    aliases: [x25519mlkem768, x25519-kyber768]
+
+  # --- Random Number Generators ---
+  - id: CTR_DRBG
+    family: DRBG
+    primitive: drbg
+    aliases: [ctr_drbg, ctr-drbg]
+
+  - id: HMAC_DRBG
+    family: DRBG
+    primitive: drbg
+    aliases: [hmac_drbg, hmac-drbg]
+
+  - id: Hash_DRBG
+    family: DRBG
+    primitive: drbg
+    aliases: [hash_drbg, hash-drbg]
+
+  - id: getrandom
+    family: OS-RNG
+    primitive: drbg
+    aliases: [getrandom, sys_getrandom]
+
+  - id: BCryptGenRandom
+    family: OS-RNG
+    primitive: drbg
+    aliases: [bcryptgenrandom, CryptGenRandom]
+
+  - id: SecureRandom
+    family: JRE-RNG
+    primitive: drbg
+    aliases: [securerandom, SHA1PRNG]
+
+  # --- Protocols ---
+  - id: SSLv3
+    family: SSL
+    primitive: protocol
+    aliases: [sslv3, ssl-3.0]
+
+  - id: TLS-1.0
+    family: TLS
+    primitive: protocol
+    aliases: [tls-1.0, tlsv1, tlsv1.0]
+
+  - id: TLS-1.1
+    family: TLS
+    primitive: protocol
+    aliases: [tls-1.1, tlsv1.1]
+
+  - id: TLS-1.2
+    family: TLS
+    primitive: protocol
+    aliases: [tls-1.2, tlsv1.2]
+
+  - id: TLS-1.3
+    family: TLS
+    primitive: protocol
+    aliases: [tls-1.3, tlsv1.3]
+
+  - id: SSH-2
+    family: SSH
+    primitive: protocol
+    aliases: [ssh-2, ssh2, ssh-2.0]
+
+  - id: DTLS
+    family: DTLS
+    primitive: protocol
+    aliases: [dtls, dtlsv1]

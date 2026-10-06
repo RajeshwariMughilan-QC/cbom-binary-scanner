@@ -1,0 +1,37 @@
+{
+  "input_id": "native/wolfssl/ecc_secp256r1.c",
+  "sha256": "af7c5971191159cd46b7b1d86303cb1af4a46f41a9c630cff2cdd406d4e2834a",
+  "type": "native-elf",
+  "libraries": [
+    {
+      "name": "wolfSSL",
+      "version": "5.7.0"
+    }
+  ],
+  "derivation": "Calls wolfSSL wc_ecc_make_key with 32 bytes (256-bit curve secp256r1)",
+  "findings": [
+    {
+      "algorithm": "secp256r1",
+      "family": "ECC-Curve",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: wc_ecc_make_key(32)",
+      "category": "native-api"
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "ECDSA",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: wc_ecc_init()",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "RSA",
+    "DSA"
+  ],
+  "arch": "x86_64",
+  "stripped": false,
+  "split": "public"
+}

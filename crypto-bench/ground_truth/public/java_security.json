@@ -1,0 +1,43 @@
+{
+  "input_id": "configs/java.security",
+  "sha256": "09ff082d1333f761ff7e552e6cef4cef508712279a3b846250263d5393045e3f",
+  "type": "config",
+  "libraries": [
+    {
+      "name": "OpenJDK",
+      "version": "21.0.2"
+    }
+  ],
+  "derivation": "java.security configuration marking legacy protocols and algorithms as disabled",
+  "findings": [
+    {
+      "algorithm": "SSLv3",
+      "family": "SSL",
+      "usage": "config_disabled",
+      "confidence": "certain",
+      "evidence": "disabledAlgorithms SSLv3",
+      "category": "config-tls"
+    },
+    {
+      "algorithm": "TLS-1.0",
+      "family": "TLS",
+      "usage": "config_disabled",
+      "confidence": "certain",
+      "evidence": "disabledAlgorithms TLSv1",
+      "category": "config-tls"
+    },
+    {
+      "algorithm": "RC4",
+      "family": "RC4",
+      "usage": "config_disabled",
+      "confidence": "certain",
+      "evidence": "disabledAlgorithms RC4",
+      "category": "config-tls"
+    }
+  ],
+  "must_not_report": [
+    "AES-256-GCM",
+    "ChaCha20"
+  ],
+  "split": "public"
+}

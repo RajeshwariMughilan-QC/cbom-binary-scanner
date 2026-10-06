@@ -1,0 +1,32 @@
+{
+  "input_id": "windows/capi_sha256.c",
+  "sha256": "551ba1492c6e595c5ccef2be7e40fa855884395d71742c09194465ead81afb90",
+  "type": "native-pe",
+  "libraries": [
+    {
+      "name": "Windows-CAPI",
+      "version": "10.0"
+    }
+  ],
+  "derivation": "CAPI CryptCreateHash CALG_SHA_256",
+  "findings": [
+    {
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "params": {
+        "output_bits": 256
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: CryptCreateHash(CALG_SHA_256)",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "MD5",
+    "SHA-1"
+  ],
+  "arch": "x86",
+  "stripped": false,
+  "split": "holdout"
+}

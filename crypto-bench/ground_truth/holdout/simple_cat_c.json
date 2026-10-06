@@ -1,0 +1,16 @@
+{
+  "input_id": "negatives/simple_cat.c",
+  "sha256": "94d656c6aecfebbecf52f9a32b8df4d00ed6b7390c71a6d4d9891f00e4b49372",
+  "type": "negative",
+  "libraries": [],
+  "derivation": "Standard I/O character stream echo without cryptography",
+  "findings": [],
+  "must_not_report": [
+    "AES",
+    "RSA",
+    "SHA-256"
+  ],
+  "arch": "x86_64",
+  "stripped": true,
+  "split": "holdout"
+}

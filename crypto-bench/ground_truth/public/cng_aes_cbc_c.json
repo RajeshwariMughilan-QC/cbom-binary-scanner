@@ -1,0 +1,32 @@
+{
+  "input_id": "windows/cng_aes_cbc.c",
+  "sha256": "673fc811d0b6cb75f89e01db3da4124924911b8582fff026d87fea6bc7785daf",
+  "type": "native-pe",
+  "libraries": [
+    {
+      "name": "Windows-CNG",
+      "version": "10.0"
+    }
+  ],
+  "derivation": "CNG API BCryptOpenAlgorithmProvider BCRYPT_AES_ALGORITHM with CBC mode",
+  "findings": [
+    {
+      "algorithm": "AES-256-CBC",
+      "family": "AES",
+      "params": {
+        "mode": "CBC"
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: BCryptOpenAlgorithmProvider(BCRYPT_AES_ALGORITHM)",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "DES",
+    "RC4"
+  ],
+  "arch": "x86_64",
+  "stripped": true,
+  "split": "public"
+}

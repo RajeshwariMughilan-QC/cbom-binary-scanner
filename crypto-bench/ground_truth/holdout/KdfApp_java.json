@@ -1,0 +1,30 @@
+{
+  "input_id": "jvm/KdfApp.java",
+  "sha256": "0e3694253a796fb15e9a01fc2e1d87ce26557eaa5efe295fd762def9dc3a875e",
+  "type": "jvm",
+  "libraries": [
+    {
+      "name": "OpenJDK",
+      "version": "21.0.2"
+    }
+  ],
+  "derivation": "SecretKeyFactory PBKDF2WithHmacSHA256",
+  "findings": [
+    {
+      "algorithm": "PBKDF2",
+      "family": "PBKDF2",
+      "params": {
+        "hash": "SHA-256"
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "KdfApp: SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\")",
+      "category": "jvm-api"
+    }
+  ],
+  "must_not_report": [
+    "scrypt",
+    "bcrypt"
+  ],
+  "split": "holdout"
+}

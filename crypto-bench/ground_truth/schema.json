@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CryptoBenchmarkGroundTruth",
+  "type": "object",
+  "required": [
+    "input_id",
+    "sha256",
+    "type",
+    "split",
+    "libraries",
+    "derivation",
+    "findings",
+    "must_not_report"
+  ],
+  "properties": {
+    "input_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "native-elf",
+        "native-pe",
+        "native-macho",
+        "small-app",
+        "go",
+        "rust",
+        "jvm",
+        "android",
+        "dotnet",
+        "python",
+        "config",
+        "key",
+        "cert",
+        "keystore",
+        "container",
+        "firmware",
+        "negative",
+        "adversarial"
+      ]
+    },
+    "arch": {
+      "type": ["string", "null"]
+    },
+    "stripped": {
+      "type": ["boolean", "null"]
+    },
+    "split": {
+      "type": "string",
+      "enum": ["public", "holdout"]
+    },
+    "libraries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "version"],
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string" }
+        }
+      }
+    },
+    "derivation": {
+      "type": "string",
+      "minLength": 5
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "algorithm",
+          "family",
+          "usage",
+          "confidence",
+          "evidence",
+          "category"
+        ],
+        "properties": {
+          "algorithm": { "type": "string" },
+          "family": { "type": "string" },
+          "params": {
+            "type": "object"
+          },
+          "usage": {
+            "type": "string",
+            "enum": [
+              "called",
+              "linked_only",
+              "non_security",
+              "config_enabled",
+              "config_disabled"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["certain", "likely"]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 3
+          },
+          "category": { "type": "string" }
+        }
+      }
+    },
+    "must_not_report": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "version"],
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "status": { "type": "string" }
+        }
+      }
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      }
+    }
+  }
+}

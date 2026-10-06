@@ -1,0 +1,29 @@
+{
+  "input_id": "macos/sec_key_rsa.c",
+  "sha256": "a406d1d2197e1551582061c183bca5b5aa3b8b17cb506a356433e6b952fac71d",
+  "type": "native-macho",
+  "libraries": [
+    {
+      "name": "Apple-SecurityFramework",
+      "version": "macos-14"
+    }
+  ],
+  "derivation": "Apple Security.framework SecKeyCreateRandomKey call",
+  "findings": [
+    {
+      "algorithm": "RSA",
+      "family": "RSA",
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "main: SecKeyCreateRandomKey()",
+      "category": "native-api"
+    }
+  ],
+  "must_not_report": [
+    "Blowfish",
+    "RC4"
+  ],
+  "arch": "x86_64",
+  "stripped": true,
+  "split": "public"
+}

@@ -1,0 +1,41 @@
+{
+  "input_id": "jvm/RsaSigner.java",
+  "sha256": "74fb3e743cddeaec83f41757131ab10ed45bb02bf120b0bb052168fabb55eb5d",
+  "type": "jvm",
+  "libraries": [
+    {
+      "name": "OpenJDK",
+      "version": "21.0.2"
+    }
+  ],
+  "derivation": "KeyPairGenerator.getInstance('RSA') initialized to 2048 bits and Signature 'SHA256withRSA'",
+  "findings": [
+    {
+      "algorithm": "RSA-2048",
+      "family": "RSA",
+      "params": {
+        "key_bits": 2048
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "RsaSigner: kpg.initialize(2048)",
+      "category": "jvm-api"
+    },
+    {
+      "algorithm": "SHA-256",
+      "family": "SHA-2",
+      "params": {
+        "output_bits": 256
+      },
+      "usage": "called",
+      "confidence": "certain",
+      "evidence": "RsaSigner: Signature.getInstance(\"SHA256withRSA\")",
+      "category": "jvm-api"
+    }
+  ],
+  "must_not_report": [
+    "ECDSA",
+    "Ed25519"
+  ],
+  "split": "public"
+}

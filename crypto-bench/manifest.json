@@ -1,0 +1,886 @@
+{
+  "benchmark_version": "1.0.0",
+  "inputs": [
+    {
+      "id": "native/openssl/aes_256_gcm.c",
+      "path": "native/openssl/aes_256_gcm.c",
+      "split": "holdout",
+      "type": "native-elf",
+      "sha256": "252a9fde9118b5fd65976d59d9259af13b25eb5e3e1869ea672c1ddb9596d3e5",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/native\\openssl/build.sh"
+    },
+    {
+      "id": "native/libsodium/chacha20_poly1305.c",
+      "path": "native/libsodium/chacha20_poly1305.c",
+      "split": "public",
+      "type": "native-elf",
+      "sha256": "87dc376745a92bc37d82848032d629151ee6f6c04f9cf8b062f311156a526b03",
+      "libraries": [
+        {
+          "name": "libsodium",
+          "version": "1.0.19"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/native\\libsodium/build.sh"
+    },
+    {
+      "id": "native/mbedtls/aes_128_ccm.c",
+      "path": "native/mbedtls/aes_128_ccm.c",
+      "split": "public",
+      "type": "native-elf",
+      "sha256": "0412c9d4d1a142bf15ae33688ed2a1c6fa52d7530618f918643de9c99aba77c3",
+      "libraries": [
+        {
+          "name": "mbedTLS",
+          "version": "3.6.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/native\\mbedtls/build.sh"
+    },
+    {
+      "id": "native/wolfssl/ecc_secp256r1.c",
+      "path": "native/wolfssl/ecc_secp256r1.c",
+      "split": "public",
+      "type": "native-elf",
+      "sha256": "af7c5971191159cd46b7b1d86303cb1af4a46f41a9c630cff2cdd406d4e2834a",
+      "libraries": [
+        {
+          "name": "wolfSSL",
+          "version": "5.7.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/native\\wolfssl/build.sh"
+    },
+    {
+      "id": "native/liboqs/ml_kem_768.c",
+      "path": "native/liboqs/ml_kem_768.c",
+      "split": "public",
+      "type": "native-elf",
+      "sha256": "d570bf3f542c5e96e2c45a767f397f7344923bda4b4f0c23fe870108cbe362c0",
+      "libraries": [
+        {
+          "name": "liboqs",
+          "version": "0.10.1"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/native\\liboqs/build.sh"
+    },
+    {
+      "id": "small_apps/rsa_called_sha_linked.c",
+      "path": "small_apps/rsa_called_sha_linked.c",
+      "split": "holdout",
+      "type": "small-app",
+      "sha256": "4bd44679050a60a3eb3a9af47410b0c84ca4e210f0e54643cbbbe03732233d99",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/small_apps/build.sh"
+    },
+    {
+      "id": "small_apps/aes_called_des_linked.c",
+      "path": "small_apps/aes_called_des_linked.c",
+      "split": "public",
+      "type": "small-app",
+      "sha256": "5cd6d44a5f0213f4347427e5447b84110faaf59f95317add0df788b9ce64b6b7",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/small_apps/build.sh"
+    },
+    {
+      "id": "small_apps/hmac_called_md5_linked.c",
+      "path": "small_apps/hmac_called_md5_linked.c",
+      "split": "public",
+      "type": "small-app",
+      "sha256": "30d92e9ce1771183c00e68196a558b0f0dc4d97cd36e8199b772131171993be4",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/small_apps/build.sh"
+    },
+    {
+      "id": "windows/cng_aes_cbc.c",
+      "path": "windows/cng_aes_cbc.c",
+      "split": "public",
+      "type": "native-pe",
+      "sha256": "673fc811d0b6cb75f89e01db3da4124924911b8582fff026d87fea6bc7785daf",
+      "libraries": [
+        {
+          "name": "Windows-CNG",
+          "version": "10.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/windows/build.sh"
+    },
+    {
+      "id": "windows/cng_3des.c",
+      "path": "windows/cng_3des.c",
+      "split": "public",
+      "type": "native-pe",
+      "sha256": "b6ab690886771f54ae699446d768530ffd76361f3fe45b104e88348e880ca3ec",
+      "libraries": [
+        {
+          "name": "Windows-CNG",
+          "version": "10.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/windows/build.sh"
+    },
+    {
+      "id": "windows/capi_sha256.c",
+      "path": "windows/capi_sha256.c",
+      "split": "holdout",
+      "type": "native-pe",
+      "sha256": "551ba1492c6e595c5ccef2be7e40fa855884395d71742c09194465ead81afb90",
+      "libraries": [
+        {
+          "name": "Windows-CAPI",
+          "version": "10.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/windows/build.sh"
+    },
+    {
+      "id": "windows/capi_rc4.c",
+      "path": "windows/capi_rc4.c",
+      "split": "public",
+      "type": "native-pe",
+      "sha256": "071b6d73461c381d2f4891b0b94152199f2b259ece7b1ee60e0edf70e69e586b",
+      "libraries": [
+        {
+          "name": "Windows-CAPI",
+          "version": "10.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/windows/build.sh"
+    },
+    {
+      "id": "macos/common_crypto_sha256.c",
+      "path": "macos/common_crypto_sha256.c",
+      "split": "public",
+      "type": "native-macho",
+      "sha256": "fbba8fead41c08a3ad341367a0e6e9edd5212574827f028e7805aff2d964da91",
+      "libraries": [
+        {
+          "name": "Apple-CommonCrypto",
+          "version": "macos-14"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/macos/build.sh"
+    },
+    {
+      "id": "macos/sec_key_rsa.c",
+      "path": "macos/sec_key_rsa.c",
+      "split": "public",
+      "type": "native-macho",
+      "sha256": "a406d1d2197e1551582061c183bca5b5aa3b8b17cb506a356433e6b952fac71d",
+      "libraries": [
+        {
+          "name": "Apple-SecurityFramework",
+          "version": "macos-14"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/macos/build.sh"
+    },
+    {
+      "id": "go/aes_gcm.go",
+      "path": "go/aes_gcm.go",
+      "split": "public",
+      "type": "go",
+      "sha256": "2a393d47918b3ff1997eb007651376d059e35d902b0653753dcf9581f0b578ec",
+      "libraries": [
+        {
+          "name": "go-stdlib",
+          "version": "1.23.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/go/build.sh"
+    },
+    {
+      "id": "go/ed25519_keygen.go",
+      "path": "go/ed25519_keygen.go",
+      "split": "holdout",
+      "type": "go",
+      "sha256": "254964614075cffc0e0a723b179f8990c6853aeb52cfcffd772532586e4ea5f7",
+      "libraries": [
+        {
+          "name": "go-stdlib",
+          "version": "1.23.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/go/build.sh"
+    },
+    {
+      "id": "rust/sha256_crate.rs",
+      "path": "rust/sha256_crate.rs",
+      "split": "public",
+      "type": "rust",
+      "sha256": "ff369d639f0f71acd5b4ef6f857640ae15b169be6e63263c61cdb92243800928",
+      "libraries": [
+        {
+          "name": "sha2",
+          "version": "0.10.8"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/rust/build.sh"
+    },
+    {
+      "id": "rust/chacha_crate.rs",
+      "path": "rust/chacha_crate.rs",
+      "split": "public",
+      "type": "rust",
+      "sha256": "9398ed2fe1d9bd39da2e068aef6b759a86473c52c39cb0eb2d29e3eaa7b04584",
+      "libraries": [
+        {
+          "name": "chacha20poly1305",
+          "version": "0.10.1"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/rust/build.sh"
+    },
+    {
+      "id": "jvm/CryptoDemo.java",
+      "path": "jvm/CryptoDemo.java",
+      "split": "public",
+      "type": "jvm",
+      "sha256": "4c1d25fc1502cd37657c04a39bf9b2a915870bb3d1d6576419d985a08ad05e58",
+      "libraries": [
+        {
+          "name": "OpenJDK",
+          "version": "21.0.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/jvm/build.sh"
+    },
+    {
+      "id": "jvm/RsaSigner.java",
+      "path": "jvm/RsaSigner.java",
+      "split": "public",
+      "type": "jvm",
+      "sha256": "74fb3e743cddeaec83f41757131ab10ed45bb02bf120b0bb052168fabb55eb5d",
+      "libraries": [
+        {
+          "name": "OpenJDK",
+          "version": "21.0.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/jvm/build.sh"
+    },
+    {
+      "id": "jvm/KdfApp.java",
+      "path": "jvm/KdfApp.java",
+      "split": "holdout",
+      "type": "jvm",
+      "sha256": "0e3694253a796fb15e9a01fc2e1d87ce26557eaa5efe295fd762def9dc3a875e",
+      "libraries": [
+        {
+          "name": "OpenJDK",
+          "version": "21.0.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/jvm/build.sh"
+    },
+    {
+      "id": "jvm/BcLightweight.java",
+      "path": "jvm/BcLightweight.java",
+      "split": "public",
+      "type": "jvm",
+      "sha256": "8ada1cf7d295ad25c5df47c39768cc092171e86bb87a45dea61e911e07e196ef",
+      "libraries": [
+        {
+          "name": "BouncyCastle",
+          "version": "1.78.1"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/jvm/build.sh"
+    },
+    {
+      "id": "android/AndroidKeystoreApp.java",
+      "path": "android/AndroidKeystoreApp.java",
+      "split": "public",
+      "type": "android",
+      "sha256": "8d8512974abc0c108599508a81d312e11644e21a4c3ae01388ca9373a12cb835",
+      "libraries": [
+        {
+          "name": "Android-SDK",
+          "version": "API-34"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/android/build.sh"
+    },
+    {
+      "id": "android/ConscryptApp.java",
+      "path": "android/ConscryptApp.java",
+      "split": "public",
+      "type": "android",
+      "sha256": "4a37a2a12558c31206a5e07d1c85ab9e7eaaca9ee5d4c822829f769e7e4c05c9",
+      "libraries": [
+        {
+          "name": "Conscrypt",
+          "version": "2.5.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/android/build.sh"
+    },
+    {
+      "id": "dotnet/Program.cs",
+      "path": "dotnet/Program.cs",
+      "split": "public",
+      "type": "dotnet",
+      "sha256": "40176b4d929e28f5f905d0355a278f8e9cfada2a319b37e1e579243f26cd8fe5",
+      "libraries": [
+        {
+          "name": ".NET-Runtime",
+          "version": "8.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/dotnet/build.sh"
+    },
+    {
+      "id": "dotnet/LegacyNet.cs",
+      "path": "dotnet/LegacyNet.cs",
+      "split": "holdout",
+      "type": "dotnet",
+      "sha256": "c267bba048e52594ea088039df67ccb1e85fcaad2accac9991b75618feca6a0c",
+      "libraries": [
+        {
+          "name": ".NET-Runtime",
+          "version": "8.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/dotnet/build.sh"
+    },
+    {
+      "id": "python/crypto_script.py",
+      "path": "python/crypto_script.py",
+      "split": "public",
+      "type": "python",
+      "sha256": "e21df523b86520bb78f327ae20b25957ee34f1b7bcb381709a9a226b6f1e5f25",
+      "libraries": [
+        {
+          "name": "cryptography",
+          "version": "42.0.5"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/python/build.sh"
+    },
+    {
+      "id": "python/blake2b_script.py",
+      "path": "python/blake2b_script.py",
+      "split": "public",
+      "type": "python",
+      "sha256": "81d9113fb4f94c5f9904e5c29463b0203436b6b928f29bab9b6abb55f83fb6a8",
+      "libraries": [
+        {
+          "name": "cpython",
+          "version": "3.12"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/python/build.sh"
+    },
+    {
+      "id": "configs/nginx_weak_tls.conf",
+      "path": "configs/nginx_weak_tls.conf",
+      "split": "public",
+      "type": "config",
+      "sha256": "c1842a24df2ec08b5218209dfd00d4b23985fc0bd5cc5d4567c2553eb989b917",
+      "libraries": [
+        {
+          "name": "nginx",
+          "version": "1.24.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/configs/build.sh"
+    },
+    {
+      "id": "configs/nginx_strong_tls.conf",
+      "path": "configs/nginx_strong_tls.conf",
+      "split": "public",
+      "type": "config",
+      "sha256": "debebb6a3e1b01505a78772f9871f502c373108c9d4ac99038c1433408a23588",
+      "libraries": [
+        {
+          "name": "nginx",
+          "version": "1.26.0"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/configs/build.sh"
+    },
+    {
+      "id": "configs/sshd_config",
+      "path": "configs/sshd_config",
+      "split": "holdout",
+      "type": "config",
+      "sha256": "6ba681a806982b7e285c126419bfe187b341519ebdfd43cfdf01cd29bbcfcf2e",
+      "libraries": [
+        {
+          "name": "OpenSSH",
+          "version": "9.7"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/configs/build.sh"
+    },
+    {
+      "id": "configs/openssl.cnf",
+      "path": "configs/openssl.cnf",
+      "split": "public",
+      "type": "config",
+      "sha256": "e782483cd06d8627e9b9ab6f36ae1a11a9c3c0e01ead79d5d3e77aee06683dc0",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/configs/build.sh"
+    },
+    {
+      "id": "configs/java.security",
+      "path": "configs/java.security",
+      "split": "public",
+      "type": "config",
+      "sha256": "09ff082d1333f761ff7e552e6cef4cef508712279a3b846250263d5393045e3f",
+      "libraries": [
+        {
+          "name": "OpenJDK",
+          "version": "21.0.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/configs/build.sh"
+    },
+    {
+      "id": "certs/rsa_2048_sha256.crt",
+      "path": "certs/rsa_2048_sha256.crt",
+      "split": "public",
+      "type": "cert",
+      "sha256": "790eca98f45c0259bbe6afd7fac181b8713307c783c104b7e0b1dedc801c8fa1",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/certs/build.sh"
+    },
+    {
+      "id": "certs/rsa_1024_md5_weak.crt",
+      "path": "certs/rsa_1024_md5_weak.crt",
+      "split": "public",
+      "type": "cert",
+      "sha256": "f2bb75aa361bea80351332177551dcfeb1dda7e7221504da17f20b26f3b3a1d5",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/certs/build.sh"
+    },
+    {
+      "id": "certs/ecdsa_p256.crt",
+      "path": "certs/ecdsa_p256.crt",
+      "split": "holdout",
+      "type": "cert",
+      "sha256": "989b55fe90d918e815846f731e54a49cd192f9444cb528d3807b3be698365e27",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/certs/build.sh"
+    },
+    {
+      "id": "ssh_keys/id_ed25519.pub",
+      "path": "ssh_keys/id_ed25519.pub",
+      "split": "public",
+      "type": "key",
+      "sha256": "b4a91142f78b41aa90fa1855a7949a614aafcde9f0f12a3e423273a64a0c24a0",
+      "libraries": [
+        {
+          "name": "OpenSSH",
+          "version": "9.7"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/ssh_keys/build.sh"
+    },
+    {
+      "id": "ssh_keys/key.ppk",
+      "path": "ssh_keys/key.ppk",
+      "split": "public",
+      "type": "key",
+      "sha256": "659872237fac4774715d5e9736bd0c351e2a8dd401673a08790932fc33442c07",
+      "libraries": [
+        {
+          "name": "PuTTY",
+          "version": "0.81"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/ssh_keys/build.sh"
+    },
+    {
+      "id": "negatives/hello_world.c",
+      "path": "negatives/hello_world.c",
+      "split": "public",
+      "type": "negative",
+      "sha256": "978103724fddb54758310334465cb4efd4b17e23d2f479f7ed93ab126e14ef24",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/crc32_table.c",
+      "path": "negatives/crc32_table.c",
+      "split": "public",
+      "type": "negative",
+      "sha256": "440e806a68f04195b04bd2551514b05c6328f338e86d416a6a720d63a2f1a4c1",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/adler32.c",
+      "path": "negatives/adler32.c",
+      "split": "holdout",
+      "type": "negative",
+      "sha256": "68262a8c4a683338bf0427514c64e0d6537165a0490aa5c645009703832e47db",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/string_decoy.c",
+      "path": "negatives/string_decoy.c",
+      "split": "public",
+      "type": "negative",
+      "sha256": "6a77be60e387f9eab1f214ef50fcdcd989bb8a67dc7e81f934a923d2b43a5f54",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/function_name_decoy.c",
+      "path": "negatives/function_name_decoy.c",
+      "split": "public",
+      "type": "negative",
+      "sha256": "1c3294999e67f2073bad5aee51ebd7700567dba3d5689c9c4dddb40bda9300f5",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/hello_world.py",
+      "path": "negatives/hello_world.py",
+      "split": "public",
+      "type": "negative",
+      "sha256": "88431a9df9d0192d15f38a1911a71a975f837ab7fbd0ec72060f821c8152a294",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/sine_table.c",
+      "path": "negatives/sine_table.c",
+      "split": "public",
+      "type": "negative",
+      "sha256": "717dd77addc545145ec2dd65997142745f39c258b2a6ce35db479829c81c6bde",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/simple_cat.c",
+      "path": "negatives/simple_cat.c",
+      "split": "holdout",
+      "type": "negative",
+      "sha256": "94d656c6aecfebbecf52f9a32b8df4d00ed6b7390c71a6d4d9891f00e4b49372",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/hello_world.go",
+      "path": "negatives/hello_world.go",
+      "split": "public",
+      "type": "negative",
+      "sha256": "6ddd42a98e8b950622323406606fd4ed4bb9808bc81911d733454abf3caf498b",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "negatives/md5_cache_key.c",
+      "path": "negatives/md5_cache_key.c",
+      "split": "public",
+      "type": "negative",
+      "sha256": "4f315086a78ea8c4d5088d290cc853f96e4e91a86d251457b9cca04ad0c5248c",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/negatives/build.sh"
+    },
+    {
+      "id": "containers/Dockerfile.alpine_crypto",
+      "path": "containers/Dockerfile.alpine_crypto",
+      "split": "public",
+      "type": "container",
+      "sha256": "0fe36ccb09ef323c4b3f845ffe6d2355cc36e562101c975e2ce4fe0b48d8b77a",
+      "libraries": [
+        {
+          "name": "OpenSSL",
+          "version": "3.3.2"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/containers/build.sh"
+    },
+    {
+      "id": "containers/Dockerfile.debian_sodium",
+      "path": "containers/Dockerfile.debian_sodium",
+      "split": "public",
+      "type": "container",
+      "sha256": "da7b352996e1213565af4dcb68a997dc402028f5cca5a4116b5ab6312cfa3968",
+      "libraries": [
+        {
+          "name": "libsodium",
+          "version": "1.0.18"
+        }
+      ],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/containers/build.sh"
+    },
+    {
+      "id": "adversarial/expand_32_byte_k.c",
+      "path": "adversarial/expand_32_byte_k.c",
+      "split": "holdout",
+      "type": "adversarial",
+      "sha256": "04f382f6108ea8386661d714e30011ee9c1e25a59e2e4e0ee646ee3dac7d82ad",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/adversarial/build.sh"
+    },
+    {
+      "id": "adversarial/custom_aes_sbox.c",
+      "path": "adversarial/custom_aes_sbox.c",
+      "split": "public",
+      "type": "adversarial",
+      "sha256": "780379819fb32b77fc7703b1258d432d284d1b72f4ebc9bc1ac8ac4baf1456d6",
+      "libraries": [],
+      "licences": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "recipe": "generators/adversarial/build.sh"
+    }
+  ]
+}
