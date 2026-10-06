@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "Artefact created by `openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1 ; openssl crl2pkcs7 -nocrl` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "generating command: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "signature hash set by `-sha1` in: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1",
+   "family": "SHA-1",
+   "usage": "present"
+  }
+ ],
+ "group": "cert/rsa2048_sha1",
+ "input_id": "certs/pkcs7/rsa2048_sha1.p7b",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "7a06a496131d17dacd59dda4d8afdb22ea6be507e86cfa961411b6974e4ec610",
+ "split": "public",
+ "tags": [
+  "pkcs7",
+  "weak"
+ ],
+ "type": "cert",
+ "weaknesses": [
+  {
+   "id": "sha1-signature",
+   "source": "NIST SP 800-131A Rev.2 (SHA-1 digital signatures disallowed); CA-B Forum BR"
+  }
+ ]
+}

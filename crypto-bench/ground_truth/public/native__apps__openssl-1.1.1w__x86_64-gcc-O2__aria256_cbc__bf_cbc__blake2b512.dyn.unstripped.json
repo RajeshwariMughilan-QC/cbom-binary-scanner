@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ARIA-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aria_256_cbc()",
+   "family": "ARIA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Blowfish-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_bf_cbc()",
+   "family": "Blowfish",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_blake2b512()",
+   "family": "BLAKE2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/aria256_cbc+bf_cbc+blake2b512",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/aria256_cbc+bf_cbc+blake2b512.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6ce54ef16cd3d97fe279463330196e1dabda555e08f450445c42b25512dad862",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Camellia-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_camellia_128_cbc()",
+   "family": "Camellia",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/camellia128_cbc",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/camellia128_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ab3ab1cd1430a310a1c3e5a1c9adf48ccdfa91237ef60faaeefb5f383fe9deb2",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

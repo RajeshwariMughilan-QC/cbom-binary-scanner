@@ -1,0 +1,62 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_128_ccm()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_aes_128_cfb128()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-XTS",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 94: address of EVP_aes_128_xts stored in a volatile sink, never called",
+   "family": "AES",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/aes128_ccm+aes128_cfb__lo-aes128_xts",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_xts.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "326521764977fb19ef130258ba2179cb59cd9ce2ef7a65bcfdab5ed2d45c67f9",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,40 @@
+{
+ "arch": "i386",
+ "build": {
+  "arch": "i386",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "6705bba1714961b41a728dfc5debbe348d2966c117649392f8c8139efc83ff14"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: ls inc/bearssl_*.h (one public header per primitive family). Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [],
+ "group": "lib/bearssl-0.6",
+ "input_id": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.a.unstripped",
+ "libraries": [
+  {
+   "name": "bearssl",
+   "version": "0.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": true,
+ "sha256": "7f5fa02b4e279318221c7ada5415c7aa258fe7e236828e2bdeef755df7d8a8ba",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

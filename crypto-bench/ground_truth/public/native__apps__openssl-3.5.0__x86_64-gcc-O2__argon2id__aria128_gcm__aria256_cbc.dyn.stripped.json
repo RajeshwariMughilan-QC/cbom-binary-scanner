@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_KDF_fetch(NULL, \"ARGON2ID\"",
+   "family": "Argon2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ARIA-128-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_aria_128_gcm()",
+   "family": "ARIA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ARIA-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_aria_256_cbc()",
+   "family": "ARIA",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/argon2id+aria128_gcm+aria256_cbc",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "dfc7894ad17cde3843664eefe9a11cedb6ab3d734f18b04d47c5c830dffa1449",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

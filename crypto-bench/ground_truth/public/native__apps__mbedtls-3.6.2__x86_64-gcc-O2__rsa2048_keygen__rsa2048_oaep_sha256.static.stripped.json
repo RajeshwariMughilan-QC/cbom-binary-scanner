@@ -1,0 +1,76 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 2048, 65537)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 2048, 65537)",
+   "family": "DRBG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/rsa2048_keygen+rsa2048_oaep_sha256",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256.static.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "974502d782c9ba947875160a3490f25ca97ed7802db82a4f21b95a4800486235",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

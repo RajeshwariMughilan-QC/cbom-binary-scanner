@@ -1,0 +1,281 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "clang",
+  "hw_crypto": true,
+  "link": "shared",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "d870fad1e31cb787c85161a8894abb9d7283c2a654a9d3d4c6d45a1eba59952c"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: ls src/**/*.o of the build tree (one object per primitive/mode). Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "BLAKE2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "BLAKE2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Blowfish",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "CAST5",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Camellia",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "ChaCha",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "DES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "DH",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "ECC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Fortuna",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "RNG",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "HKDF",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "MD2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "MD4",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "MD5",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Poly1305",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "RC2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "RC4",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "RIPEMD",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "SHA-1",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-3",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Tiger",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Tiger",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Twofish",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Yarrow",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls src/**/*.o of the build tree (one object per primitive/mode) (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "RNG",
+   "usage": "present"
+  }
+ ],
+ "group": "lib/libtomcrypt-1.18.2",
+ "input_id": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.so.unstripped",
+ "libraries": [
+  {
+   "name": "LibTomCrypt",
+   "version": "1.18.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ad432009850f4609923175b073a3c6b099e2027dba6ab4f8fa952cc256782536",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "clang",
+  "shared",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

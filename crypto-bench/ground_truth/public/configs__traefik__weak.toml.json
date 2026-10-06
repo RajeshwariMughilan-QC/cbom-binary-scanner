@@ -1,0 +1,115 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Traefik tls.options); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: enables TLSv1. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: enables TLSv1.1. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: enables TLSv1.2. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: enables TLSv1.3. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "SHA-1",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/traefik/weak",
+ "input_id": "configs/traefik/weak.toml",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  }
+ ],
+ "sha256": "bef631220f01bdf8eab22156d2878920e239e3e0dfeae7b182b3d5d0554ddfef",
+ "split": "public",
+ "tags": [
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "tls-1.0-enabled",
+   "source": "RFC 8996 (TLS 1.0 deprecated)"
+  },
+  {
+   "id": "tls-1.1-enabled",
+   "source": "RFC 8996 (TLS 1.1 deprecated)"
+  }
+ ]
+}

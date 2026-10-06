@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against liboqs 0.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SLH-DSA-SHAKE-256f",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 8: OQS_SIG_alg_sphincs_shake_256f_simple",
+   "family": "SLH-DSA",
+   "usage": "called"
+  }
+ ],
+ "group": "app/liboqs-0.11.0/sphincs_shake_256f",
+ "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "liboqs",
+   "version": "0.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "efeed377d6970e17f80408d67a47bb6ab291adad58db62a39a39297925f0eaca",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

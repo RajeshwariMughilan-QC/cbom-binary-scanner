@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CTR",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_128_ctr()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-ECB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_aes_128_ecb()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_aes_128_gcm()",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/aes128_ctr+aes128_ecb+aes128_gcm",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5866daa8f9be32b1f02a95dc0202be1dd2533e2ab74ba9e919449fa1bed54aaa",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

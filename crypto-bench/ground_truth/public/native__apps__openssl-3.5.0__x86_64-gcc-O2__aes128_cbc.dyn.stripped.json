@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_128_cbc()",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/aes128_cbc",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/aes128_cbc.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fb28d593e173462dc5b412600b29deeee5a16005ff9b2e6093ff7faf34b4907a",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

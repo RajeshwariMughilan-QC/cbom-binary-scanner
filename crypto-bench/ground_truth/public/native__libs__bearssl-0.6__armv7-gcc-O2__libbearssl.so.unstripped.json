@@ -1,0 +1,40 @@
+{
+ "arch": "armv7",
+ "build": {
+  "arch": "armv7",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "shared",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "6705bba1714961b41a728dfc5debbe348d2966c117649392f8c8139efc83ff14"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: ls inc/bearssl_*.h (one public header per primitive family). Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [],
+ "group": "lib/bearssl-0.6",
+ "input_id": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.so.unstripped",
+ "libraries": [
+  {
+   "name": "bearssl",
+   "version": "0.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": true,
+ "sha256": "5e427bdf6f630213d56d4e6088393ff8e38cb09ce42f076cb4df2036ac9f6e9b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "shared",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

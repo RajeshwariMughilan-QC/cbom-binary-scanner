@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against liboqs 0.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Falcon-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 8: OQS_SIG_alg_falcon_512",
+   "family": "Falcon",
+   "usage": "called"
+  },
+  {
+   "algorithm": "FrodoKEM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 12: OQS_KEM_alg_frodokem_640_aes",
+   "family": "FrodoKEM",
+   "usage": "called"
+  }
+ ],
+ "group": "app/liboqs-0.11.0/falcon_512+frodokem_640_aes",
+ "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "liboqs",
+   "version": "0.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "7d69b5e7e3e1b44d62b42b47bb05d1eb93d29cf02ef8efd9908c49fb4ddc2a95",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

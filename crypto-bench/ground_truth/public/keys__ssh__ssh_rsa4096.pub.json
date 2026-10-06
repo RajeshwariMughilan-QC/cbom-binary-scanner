@@ -1,0 +1,31 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t rsa -b 4096` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t rsa -b 4096",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096
+   },
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_rsa4096",
+ "input_id": "keys/ssh/ssh_rsa4096.pub",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5cea6bd2bc8140299f7be51b0bfc4e59aa4b3e566c3c5a6cea5bea9a9c1934ac",
+ "split": "public",
+ "tags": [
+  "openssh-format",
+  "public"
+ ],
+ "type": "key"
+}

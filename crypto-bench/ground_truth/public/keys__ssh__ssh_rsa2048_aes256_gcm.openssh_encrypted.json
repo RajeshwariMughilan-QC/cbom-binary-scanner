@@ -1,0 +1,47 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t rsa -b 2048 -Z aes256-gcm@openssh.com -a 16 -N <pw>` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t rsa -b 2048",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -Z aes256-gcm@openssh.com",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -a 16 (bcrypt_pbkdf, OpenSSH new key format)",
+   "family": "bcrypt",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_rsa2048_aes256_gcm",
+ "input_id": "keys/ssh/ssh_rsa2048_aes256_gcm.openssh_encrypted",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e48bb0c8211b4dd758925cecba6332a2bca7b549148f6057164f9ddef883607d",
+ "split": "public",
+ "tags": [
+  "encrypted",
+  "openssh-format"
+ ],
+ "type": "key"
+}

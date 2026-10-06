@@ -1,0 +1,78 @@
+{
+ "categories": [
+  "config-ssh"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (OpenSSH client algorithm lists); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: Ciphers lists chacha20-poly1305@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "ChaCha",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: Ciphers lists aes256-gcm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: MACs lists hmac-sha2-512-etm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "X25519MLKEM768",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: KexAlgorithms lists mlkem768x25519-sha256. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "ML-KEM",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: KexAlgorithms lists sntrup761x25519-sha512@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "XDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: HostKeyAlgorithms lists ssh-ed25519. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "EdDSA",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/ssh_config/pq_hybrid",
+ "input_id": "configs/ssh/ssh_config.pq_hybrid",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "SSH",
+   "status": "enabled",
+   "version": "2"
+  }
+ ],
+ "sha256": "332c2758b8fce738adc240750e6cc24ea2c9deaa95e132d8a12d104dafa2e3e4",
+ "split": "public",
+ "tags": [
+  "ssh_config",
+  "strong"
+ ],
+ "type": "config"
+}

@@ -1,0 +1,83 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "clang",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-clang-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP521R1",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp521r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP521R1",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP521R1",
+   "family": "DRBG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "family": "HKDF",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/ecdsa_p521+hkdf_sha256",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_p521+hkdf_sha256.static.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c79db5def1a637dead2ee2b9b97a6d7d3800e025cdd8f26255274f987502a00a",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "clang",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

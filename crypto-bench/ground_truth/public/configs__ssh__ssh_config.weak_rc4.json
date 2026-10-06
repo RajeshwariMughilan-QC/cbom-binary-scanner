@@ -1,0 +1,100 @@
+{
+ "categories": [
+  "config-ssh"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (OpenSSH client algorithm lists); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "RC4",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: Ciphers lists arcfour. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "RC4",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "Blowfish-CBC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: Ciphers lists blowfish-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "Blowfish",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "CAST5-CBC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: Ciphers lists cast128-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "CAST5",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: MACs lists hmac-md5. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "params": {
+    "hash": "MD5"
+   },
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: KexAlgorithms lists diffie-hellman-group-exchange-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: HostKeyAlgorithms lists ssh-dss. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DSA",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/ssh_config/weak_rc4",
+ "input_id": "configs/ssh/ssh_config.weak_rc4",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "SSH",
+   "status": "enabled",
+   "version": "2"
+  }
+ ],
+ "sha256": "821e899c86370c26649b2fa72288fdd1173e518a2be5c44e2275516dc496b276",
+ "split": "public",
+ "tags": [
+  "ssh_config",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "weak-cipher-rc4",
+   "source": "RFC 7465 (RC4 prohibited in TLS)"
+  },
+  {
+   "id": "ssh-cbc-cipher",
+   "source": "CPNI-957037 / OpenSSH deprecation of CBC ciphers (CVE-2008-5161)"
+  },
+  {
+   "id": "weak-mac-md5",
+   "source": "RFC 6151 (HMAC-MD5 legacy)"
+  },
+  {
+   "id": "ssh-sha1-kex",
+   "source": "OpenSSH 8.8 release notes (ssh-rsa SHA-1 signatures disabled)"
+  },
+  {
+   "id": "ssh-dsa-hostkey",
+   "source": "OpenSSH 7.0 release notes (ssh-dss disabled by default)"
+  }
+ ]
+}

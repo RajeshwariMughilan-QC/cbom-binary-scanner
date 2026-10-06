@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_chachapoly_encrypt_and_tag(",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_cipher_info_from_type(MBEDTLS_CIPHER_AES_128_ECB)",
+   "family": "CMAC",
+   "params": {
+    "cipher": "AES-128"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-ECB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_cipher_info_from_type(MBEDTLS_CIPHER_AES_128_ECB)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 35: mbedtls_ctr_drbg_seed(",
+   "family": "DRBG",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "833cda9cbf67b1d93684b975d000d73aa2db9fefcd82d42074aa13216db658e5",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

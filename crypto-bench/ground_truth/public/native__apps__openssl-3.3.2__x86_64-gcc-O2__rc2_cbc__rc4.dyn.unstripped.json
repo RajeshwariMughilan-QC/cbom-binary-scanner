@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RC2-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_rc2_cbc()",
+   "family": "RC2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_rc4()",
+   "family": "RC4",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/rc2_cbc+rc4",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc2_cbc+rc4.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "06eb3f979ab0e264996e1c65707fad228713dcf623ebe9c391e2abba69f1d336",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

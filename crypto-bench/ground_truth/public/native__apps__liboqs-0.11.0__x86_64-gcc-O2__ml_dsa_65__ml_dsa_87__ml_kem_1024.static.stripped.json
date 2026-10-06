@@ -1,0 +1,93 @@
+{
+ "also_present": [
+  "BIKE",
+  "Dilithium2",
+  "Dilithium3",
+  "Dilithium5",
+  "Falcon-1024",
+  "Falcon-512",
+  "FrodoKEM",
+  "HQC",
+  "Kyber-1024",
+  "Kyber-512",
+  "Kyber-768",
+  "ML-DSA-44",
+  "ML-DSA-65",
+  "ML-DSA-87",
+  "ML-KEM-1024",
+  "ML-KEM-512",
+  "ML-KEM-768",
+  "NTRU",
+  "SLH-DSA-SHA2-128f",
+  "SLH-DSA-SHA2-128s",
+  "SLH-DSA-SHA2-192f",
+  "SLH-DSA-SHA2-192s",
+  "SLH-DSA-SHA2-256f",
+  "SLH-DSA-SHA2-256s",
+  "SLH-DSA-SHAKE-128f",
+  "SLH-DSA-SHAKE-128s",
+  "SLH-DSA-SHAKE-192f",
+  "SLH-DSA-SHAKE-192s",
+  "SLH-DSA-SHAKE-256f",
+  "SLH-DSA-SHAKE-256s"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against liboqs 0.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ML-DSA-65",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 8: OQS_SIG_alg_ml_dsa_65",
+   "family": "ML-DSA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 12: OQS_SIG_alg_ml_dsa_87",
+   "family": "ML-DSA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-1024",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 16: OQS_KEM_alg_ml_kem_1024",
+   "family": "ML-KEM",
+   "usage": "called"
+  }
+ ],
+ "group": "app/liboqs-0.11.0/ml_dsa_65+ml_dsa_87+ml_kem_1024",
+ "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.static.stripped",
+ "libraries": [
+  {
+   "name": "liboqs",
+   "version": "0.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8e19adc8ba1a53c239aede011cc9369421893a41550fc9bb64e9e8fe26dcb6b4",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

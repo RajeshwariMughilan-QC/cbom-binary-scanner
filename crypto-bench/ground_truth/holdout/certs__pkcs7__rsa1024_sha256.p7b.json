@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "Artefact created by `openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "generating command: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256",
+   "family": "RSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "signature hash set by `-sha256` in: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256",
+   "family": "SHA-2",
+   "usage": "present"
+  }
+ ],
+ "group": "cert/rsa1024_sha256",
+ "input_id": "certs/pkcs7/rsa1024_sha256.p7b",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "537fd4c022e6cb9a3d6c1e8e312438728ace433611812f356065cf1d09128528",
+ "split": "holdout",
+ "tags": [
+  "pkcs7",
+  "weak"
+ ],
+ "type": "cert",
+ "weaknesses": [
+  {
+   "id": "rsa-key-lt-2048",
+   "source": "NIST SP 800-131A Rev.2 (RSA < 2048 bits disallowed for signatures/encryption)"
+  }
+ ]
+}

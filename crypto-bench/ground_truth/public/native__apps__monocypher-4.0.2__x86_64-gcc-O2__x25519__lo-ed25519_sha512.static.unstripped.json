@@ -1,0 +1,64 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Monocypher 4.0.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 9: crypto_x25519_public_key(",
+   "family": "XDH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 16: address of crypto_ed25519_sign stored in a volatile sink, never called",
+   "family": "EdDSA",
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 16: address of crypto_ed25519_sign stored in a volatile sink, never called",
+   "family": "SHA-2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/monocypher-4.0.2/x25519__lo-ed25519_sha512",
+ "input_id": "native/apps/monocypher-4.0.2/x86_64-gcc-O2/x25519__lo-ed25519_sha512.static.unstripped",
+ "libraries": [
+  {
+   "name": "Monocypher",
+   "version": "4.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9028119acb545fb6e2230911d32a53a8ef5c39167242097049a6b62f56772c0f",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "linked-only-variant",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

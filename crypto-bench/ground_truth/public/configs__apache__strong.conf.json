@@ -1,0 +1,150 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Apache mod_ssl SSLProtocol); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: enables TLSv1.2. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: enables TLSv1.3. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SSLv3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: disables SSLv3. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: disables TLSv1. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: disables TLSv1.1. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "ECDSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-RSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-CHACHA20-POLY1305. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "ChaCha",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/apache/strong",
+ "input_id": "configs/apache/strong.conf",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  },
+  {
+   "name": "SSL",
+   "status": "disabled",
+   "version": "3.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.1"
+  }
+ ],
+ "sha256": "bf5b5b000c3dc178b0ee0e43d76b75fa32b7d0ba5340c1961e681a0f97d13346",
+ "split": "public",
+ "tags": [
+  "strong"
+ ],
+ "type": "config"
+}

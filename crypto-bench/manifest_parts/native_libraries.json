@@ -1,0 +1,1322 @@
+[
+ {
+  "generator": "native_libraries",
+  "group": "lib/argon2-20190702",
+  "id": "native/libs/argon2-20190702/aarch64-gcc-O2/libargon2.a.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/argon2-20190702/aarch64-gcc-O2/libargon2.a.unstripped",
+  "recipe": "generators/native/libs.py (argon2-20190702 aarch64-gcc-O2); unstripped copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "46414777fa85b7db287028e49c6f37d3a253dc7fdab377674d11d27dfefad63c",
+  "size": 42552,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/argon2-20190702",
+  "id": "native/libs/argon2-20190702/aarch64-gcc-O2/libargon2.a.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/argon2-20190702/aarch64-gcc-O2/libargon2.a.stripped",
+  "recipe": "generators/native/libs.py (argon2-20190702 aarch64-gcc-O2); strip copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "eb2c50b14f9d0d3eaf84569a37209c740bfa26597cf726870ecea5a03bc4ce3f",
+  "size": 41640,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/argon2-20190702",
+  "id": "native/libs/argon2-20190702/x86_64-gcc-O2/libargon2.a.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/argon2-20190702/x86_64-gcc-O2/libargon2.a.unstripped",
+  "recipe": "generators/native/libs.py (argon2-20190702 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "120a6ca68a64d36249b55543571fa619ff5d52911ac9014dc8d2524e6c342160",
+  "size": 42800,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/argon2-20190702",
+  "id": "native/libs/argon2-20190702/x86_64-gcc-O2/libargon2.a.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/argon2-20190702/x86_64-gcc-O2/libargon2.a.stripped",
+  "recipe": "generators/native/libs.py (argon2-20190702 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "b61dd7caba26a6b996164c1fbc9940052d04cffee1fa767af785a6f384fc7f65",
+  "size": 42600,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.a.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.a.unstripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 aarch64-gcc-O2); unstripped copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "ead9c6b53f63d1fe1a7db38ee476584ea079c218f3c52ab2c81cdfd5271cf933",
+  "size": 849552,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.a.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.a.stripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 aarch64-gcc-O2); strip copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "370259f4264adf6fe170050e0d23bb72b39dc106b65b4bb297dc0d19c9f764ca",
+  "size": 803616,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.so.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.so.unstripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 aarch64-gcc-O2); unstripped copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "aa2a8d15e4ebef4d07d8e06b48e83e367801c5c13fe49c671f14d697b9df11ee",
+  "size": 394864,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.so.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.so.stripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 aarch64-gcc-O2); strip copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "91d76562c22aa64bd9de8a22422ff34ffcd99768ffd6cd814fe42ce677bad827",
+  "size": 331472,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.a.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.a.unstripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 armv7-gcc-O2); unstripped copy via arm-linux-gnueabihf-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "5aacff21fcb2ef3bb1171a65eee89cf37dd9be360fcadbc944f0f1b91266f5b9",
+  "size": 562966,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.a.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.a.stripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 armv7-gcc-O2); strip copy via arm-linux-gnueabihf-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "db9591f63b72e59eb40ad8254bdd4f2a306a3d18e615d1ce6563197a8ff12a74",
+  "size": 526518,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.so.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.so.unstripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 armv7-gcc-O2); unstripped copy via arm-linux-gnueabihf-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "5e427bdf6f630213d56d4e6088393ff8e38cb09ce42f076cb4df2036ac9f6e9b",
+  "size": 273988,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.so.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/armv7-gcc-O2/libbearssl.so.stripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 armv7-gcc-O2); strip copy via arm-linux-gnueabihf-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "53ebc92fc3efc46f559ea2f438357a723bdca9d521f7808d05e61208b7925363",
+  "size": 219744,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.a.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.a.unstripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 i386-gcc-O2); unstripped copy via i686-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "7f5fa02b4e279318221c7ada5415c7aa258fe7e236828e2bdeef755df7d8a8ba",
+  "size": 797444,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.a.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.a.stripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 i386-gcc-O2); strip copy via i686-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "13158487fcc08069d3ff0e79e62a1088d88a8a03f9026689cc7d42c8c1b71400",
+  "size": 788544,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.so.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.so.unstripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 i386-gcc-O2); unstripped copy via i686-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "87bd30ded75848535f4d2cc6c690a966332e5bbb29ccb9650412564a919b24db",
+  "size": 439608,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.so.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/i386-gcc-O2/libbearssl.so.stripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 i386-gcc-O2); strip copy via i686-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "f5e294cc2844b82d2d7976b10db45d8db9d22cd280eef34982eff3e6de81e689",
+  "size": 395500,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/x86_64-gcc-O2/libbearssl.a.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/x86_64-gcc-O2/libbearssl.a.unstripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "991ec02a75af655c269581dfde2ff2028d2881b6fe60b7ee854d98b98475cdb0",
+  "size": 861696,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/x86_64-gcc-O2/libbearssl.a.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/x86_64-gcc-O2/libbearssl.a.stripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "ac366dbdc6dd18fa428cb472ca7169d0449c3fc5c2245f7eb3f544a81f82b62e",
+  "size": 850416,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/x86_64-gcc-O2/libbearssl.so.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/x86_64-gcc-O2/libbearssl.so.unstripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "ae06e60310cbdbd5f54fa81d56e5f2b136f4bd77a618241d95a24580319fc331",
+  "size": 432384,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/bearssl-0.6",
+  "id": "native/libs/bearssl-0.6/x86_64-gcc-O2/libbearssl.so.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/bearssl-0.6/x86_64-gcc-O2/libbearssl.so.stripped",
+  "recipe": "generators/native/libs.py (bearssl-0.6 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "34043f85121b85b061965b8d58b94d78bca0ddd99702a18afe146633ea018804",
+  "size": 384952,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/aarch64-gcc-O2/libblake3.a.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/aarch64-gcc-O2/libblake3.a.unstripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 aarch64-gcc-O2); unstripped copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "7ce117b6638cfe6b3ef397bf54439ded8ec887b9df011081a27a79180ea04bde",
+  "size": 26060,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/aarch64-gcc-O2/libblake3.a.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/aarch64-gcc-O2/libblake3.a.stripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 aarch64-gcc-O2); strip copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "a757146754bfe7438dd1cc6740b91bbc64977ec56b3b0cd90a39db2c1619c9db",
+  "size": 25588,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/aarch64-gcc-O2/libblake3.so.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/aarch64-gcc-O2/libblake3.so.unstripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 aarch64-gcc-O2); unstripped copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "2ed0d8d8328d134f9f9aa323d63b2fd53c4ca16ffbfce470c80ab2336e3ae710",
+  "size": 71152,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/aarch64-gcc-O2/libblake3.so.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/aarch64-gcc-O2/libblake3.so.stripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 aarch64-gcc-O2); strip copy via aarch64-linux-gnu-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "8e6aa4561516d69782a101512e3f4f7c898008b03ef36f9d848f51b665f94179",
+  "size": 67568,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/armv7-gcc-O2/libblake3.a.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/armv7-gcc-O2/libblake3.a.unstripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 armv7-gcc-O2); unstripped copy via arm-linux-gnueabihf-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "bf85409886f9f1b8faca54ba8fb68429d21c67cbb930ffb74897f47d548a895e",
+  "size": 21624,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/armv7-gcc-O2/libblake3.a.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/armv7-gcc-O2/libblake3.a.stripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 armv7-gcc-O2); strip copy via arm-linux-gnueabihf-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "062944242b0c70000f1376fa1242ed9bdc49a6cbc9b99b383ae29efe77d0d88e",
+  "size": 21232,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/armv7-gcc-O2/libblake3.so.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/armv7-gcc-O2/libblake3.so.unstripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 armv7-gcc-O2); unstripped copy via arm-linux-gnueabihf-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "cfc7d9683fb8c26152583d57406f9919806bece9297f0e9fbf1d249595baee14",
+  "size": 25252,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/armv7-gcc-O2/libblake3.so.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/armv7-gcc-O2/libblake3.so.stripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 armv7-gcc-O2); strip copy via arm-linux-gnueabihf-strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "9daa7433ec83bb2be035aa6fef94a9874830d28b864e9a7abe7b28e5dbe39da2",
+  "size": 21864,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/x86_64-gcc-O2/libblake3.a.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/x86_64-gcc-O2/libblake3.a.unstripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "4c9bef95652350fe932b168a9517d6575cb6c9a611fb0b057fc868efea174d0a",
+  "size": 106720,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/x86_64-gcc-O2/libblake3.a.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/x86_64-gcc-O2/libblake3.a.stripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "a850b16546f4ccb1c5358c49f97493f5875cbb1c1aab0fac82b1004ced652e36",
+  "size": 106600,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/x86_64-gcc-O2/libblake3.so.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/x86_64-gcc-O2/libblake3.so.unstripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "011f1bbb214cdd2512565ced4e59e8e33d26b7ad7541038c3c297946dd4b2d25",
+  "size": 105472,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/blake3-1.5.4",
+  "id": "native/libs/blake3-1.5.4/x86_64-gcc-O2/libblake3.so.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/libs/blake3-1.5.4/x86_64-gcc-O2/libblake3.so.stripped",
+  "recipe": "generators/native/libs.py (blake3-1.5.4 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "16455ceb79a7fe0384885cf36313de7848b4d591122aba2ad6378e45b96f86cc",
+  "size": 100632,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/botan-3.6.1",
+  "id": "native/libs/botan-3.6.1/x86_64-gcc-O2/libbotan-3.a.unstripped",
+  "licences": [
+   "BSD-2-Clause"
+  ],
+  "path": "native/libs/botan-3.6.1/x86_64-gcc-O2/libbotan-3.a.unstripped",
+  "recipe": "generators/native/libs.py (botan-3.6.1 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "e4a4ca1d5ec9d2c6bb4cffb76289a1eb26d974275e126b720619dd2ae6aa286b",
+  "size": 24731580,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/botan-3.6.1",
+  "id": "native/libs/botan-3.6.1/x86_64-gcc-O2/libbotan-3.a.stripped",
+  "licences": [
+   "BSD-2-Clause"
+  ],
+  "path": "native/libs/botan-3.6.1/x86_64-gcc-O2/libbotan-3.a.stripped",
+  "recipe": "generators/native/libs.py (botan-3.6.1 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "dae3454f9797afc68cae48b86230e529c3258b648539bd285058552e879ab5f4",
+  "size": 24712052,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/cryptopp-8.9.0",
+  "id": "native/libs/cryptopp-8.9.0/x86_64-gcc-O2/libcryptopp.a.unstripped",
+  "licences": [
+   "BSL-1.0"
+  ],
+  "path": "native/libs/cryptopp-8.9.0/x86_64-gcc-O2/libcryptopp.a.unstripped",
+  "recipe": "generators/native/libs.py (cryptopp-8.9.0 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "2b352cc6199abedf29339409ca4ad11d8c7752947ae9e56d37a03cbb5504fde3",
+  "size": 15624232,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/cryptopp-8.9.0",
+  "id": "native/libs/cryptopp-8.9.0/x86_64-gcc-O2/libcryptopp.a.stripped",
+  "licences": [
+   "BSL-1.0"
+  ],
+  "path": "native/libs/cryptopp-8.9.0/x86_64-gcc-O2/libcryptopp.a.stripped",
+  "recipe": "generators/native/libs.py (cryptopp-8.9.0 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "96edc46992efc6deecb3195712027763ace19d27dcb5622d91ef851cd1d3f919",
+  "size": 15617664,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libgcrypt-1.11.0",
+  "id": "native/libs/libgcrypt-1.11.0/x86_64-gcc-O2/libgcrypt.a.unstripped",
+  "licences": [
+   "LGPL-2.1-or-later"
+  ],
+  "path": "native/libs/libgcrypt-1.11.0/x86_64-gcc-O2/libgcrypt.a.unstripped",
+  "recipe": "generators/native/libs.py (libgcrypt-1.11.0 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "362c2c16eb0e1d315b994776a53156f33cb00ece87c2b453df6048e1552b142c",
+  "size": 2592048,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libgcrypt-1.11.0",
+  "id": "native/libs/libgcrypt-1.11.0/x86_64-gcc-O2/libgcrypt.a.stripped",
+  "licences": [
+   "LGPL-2.1-or-later"
+  ],
+  "path": "native/libs/libgcrypt-1.11.0/x86_64-gcc-O2/libgcrypt.a.stripped",
+  "recipe": "generators/native/libs.py (libgcrypt-1.11.0 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "7fae3599b6e733304a888ee27043f7db11b66ade0aafd447e8f5344fe4c94ee7",
+  "size": 2586912,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/liboqs-0.11.0",
+  "id": "native/libs/liboqs-0.11.0/x86_64-gcc-O2/liboqs.a.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/liboqs-0.11.0/x86_64-gcc-O2/liboqs.a.unstripped",
+  "recipe": "generators/native/libs.py (liboqs-0.11.0 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "f6405656605fae53011bc54f6d1bb3a7f3810360ab7990b23f3138d29deaade9",
+  "size": 14229450,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/liboqs-0.11.0",
+  "id": "native/libs/liboqs-0.11.0/x86_64-gcc-O2/liboqs.a.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/libs/liboqs-0.11.0/x86_64-gcc-O2/liboqs.a.stripped",
+  "recipe": "generators/native/libs.py (liboqs-0.11.0 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "a927feec5f4aab2fc78393fc8b0fd516e2dc62a07875c7810418df09039684e6",
+  "size": 14175170,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libressl-3.9.2",
+  "id": "native/libs/libressl-3.9.2/x86_64-gcc-O2/libcrypto.a.unstripped",
+  "licences": [
+   "ISC/OpenSSL"
+  ],
+  "path": "native/libs/libressl-3.9.2/x86_64-gcc-O2/libcrypto.a.unstripped",
+  "recipe": "generators/native/libs.py (libressl-3.9.2 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "e5ed82fa8878cc42f4280484b8a612fdc1e38427291f7f7d5a7c48a1d6d5a595",
+  "size": 3768852,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libressl-3.9.2",
+  "id": "native/libs/libressl-3.9.2/x86_64-gcc-O2/libcrypto.a.stripped",
+  "licences": [
+   "ISC/OpenSSL"
+  ],
+  "path": "native/libs/libressl-3.9.2/x86_64-gcc-O2/libcrypto.a.stripped",
+  "recipe": "generators/native/libs.py (libressl-3.9.2 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "33c696c24b866df06a4816bdc33d50c15835e9aa3ebb9728564f87142597b216",
+  "size": 3752684,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libsodium-1.0.20",
+  "id": "native/libs/libsodium-1.0.20/x86_64-clang-O2/libsodium.a.unstripped",
+  "licences": [
+   "ISC"
+  ],
+  "path": "native/libs/libsodium-1.0.20/x86_64-clang-O2/libsodium.a.unstripped",
+  "recipe": "generators/native/libs.py (libsodium-1.0.20 x86_64-clang-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "50430aa8e0733272f4c3a7e99966f7fc2bbe4e789cf20a2327befbefedaa247c",
+  "size": 733562,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libsodium-1.0.20",
+  "id": "native/libs/libsodium-1.0.20/x86_64-clang-O2/libsodium.a.stripped",
+  "licences": [
+   "ISC"
+  ],
+  "path": "native/libs/libsodium-1.0.20/x86_64-clang-O2/libsodium.a.stripped",
+  "recipe": "generators/native/libs.py (libsodium-1.0.20 x86_64-clang-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "14e24617c18a562950da0d8850aff62e2f3cd581ab325e730a1a785b271399cc",
+  "size": 737674,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libsodium-1.0.20",
+  "id": "native/libs/libsodium-1.0.20/x86_64-gcc-O2/libsodium.a.unstripped",
+  "licences": [
+   "ISC"
+  ],
+  "path": "native/libs/libsodium-1.0.20/x86_64-gcc-O2/libsodium.a.unstripped",
+  "recipe": "generators/native/libs.py (libsodium-1.0.20 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "798ccbbcd1b584d51579dae46d69016b53ca47370ad1d33728ce300367764450",
+  "size": 680522,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libsodium-1.0.20",
+  "id": "native/libs/libsodium-1.0.20/x86_64-gcc-O2/libsodium.a.stripped",
+  "licences": [
+   "ISC"
+  ],
+  "path": "native/libs/libsodium-1.0.20/x86_64-gcc-O2/libsodium.a.stripped",
+  "recipe": "generators/native/libs.py (libsodium-1.0.20 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "a4c61c5df5eadac900f36c65963b1382da759060069814e12bfc1a2be1fa753e",
+  "size": 674938,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libtomcrypt-1.18.2",
+  "id": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.a.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.a.unstripped",
+  "recipe": "generators/native/libs.py (libtomcrypt-1.18.2 x86_64-clang-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "d4c02fe93499036866e6638d8343d0a27451567fab389489e027c3ab069953b1",
+  "size": 1573960,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libtomcrypt-1.18.2",
+  "id": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.a.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.a.stripped",
+  "recipe": "generators/native/libs.py (libtomcrypt-1.18.2 x86_64-clang-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "61aa6157480495e0209c056f0c19a33622521871274f07c4356cc8afc6872567",
+  "size": 1588160,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libtomcrypt-1.18.2",
+  "id": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.so.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.so.unstripped",
+  "recipe": "generators/native/libs.py (libtomcrypt-1.18.2 x86_64-clang-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "ad432009850f4609923175b073a3c6b099e2027dba6ab4f8fa952cc256782536",
+  "size": 923712,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libtomcrypt-1.18.2",
+  "id": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.so.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/libs/libtomcrypt-1.18.2/x86_64-clang-O2/libtomcrypt.so.stripped",
+  "recipe": "generators/native/libs.py (libtomcrypt-1.18.2 x86_64-clang-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "f005b09ce8dd379f0664f77d4c6d8ba8d3a5e2b3a605469f8712f91794a731fa",
+  "size": 853784,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libtomcrypt-1.18.2",
+  "id": "native/libs/libtomcrypt-1.18.2/x86_64-gcc-O2/libtomcrypt.a.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/libs/libtomcrypt-1.18.2/x86_64-gcc-O2/libtomcrypt.a.unstripped",
+  "recipe": "generators/native/libs.py (libtomcrypt-1.18.2 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "a4692657fa4cecd9bc6f5e50683d1798a9718a1d3cc7df1088a480d46ef44681",
+  "size": 1830408,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libtomcrypt-1.18.2",
+  "id": "native/libs/libtomcrypt-1.18.2/x86_64-gcc-O2/libtomcrypt.a.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/libs/libtomcrypt-1.18.2/x86_64-gcc-O2/libtomcrypt.a.stripped",
+  "recipe": "generators/native/libs.py (libtomcrypt-1.18.2 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "32bd147756d3f2291fb0506241939035c4a744152cd8c806a590603068f96b07",
+  "size": 1811864,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libtomcrypt-1.18.2",
+  "id": "native/libs/libtomcrypt-1.18.2/x86_64-gcc-O2/libtomcrypt.so.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/libs/libtomcrypt-1.18.2/x86_64-gcc-O2/libtomcrypt.so.unstripped",
+  "recipe": "generators/native/libs.py (libtomcrypt-1.18.2 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "259d8d098f9a624805d3e5341e63babcdc9bc9027549a18ab2f98496a5416d31",
+  "size": 1075536,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/libtomcrypt-1.18.2",
+  "id": "native/libs/libtomcrypt-1.18.2/x86_64-gcc-O2/libtomcrypt.so.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/libs/libtomcrypt-1.18.2/x86_64-gcc-O2/libtomcrypt.so.stripped",
+  "recipe": "generators/native/libs.py (libtomcrypt-1.18.2 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "cf6dc68010629660fa82b34e1b25631b3cb8075b410dfe5e1459a7a6e4031d53",
+  "size": 1006136,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/lz4-1.10.0",
+  "id": "native/libs/lz4-1.10.0/x86_64-gcc-O2/liblz4.a.unstripped",
+  "licences": [
+   "BSD-2-Clause"
+  ],
+  "path": "native/libs/lz4-1.10.0/x86_64-gcc-O2/liblz4.a.unstripped",
+  "recipe": "generators/native/libs.py (lz4-1.10.0 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "d20657162a8c1f60fba5e837f7a1618df2bc63a18fcbf3c2f36d509e68baad96",
+  "size": 176634,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/lz4-1.10.0",
+  "id": "native/libs/lz4-1.10.0/x86_64-gcc-O2/liblz4.a.stripped",
+  "licences": [
+   "BSD-2-Clause"
+  ],
+  "path": "native/libs/lz4-1.10.0/x86_64-gcc-O2/liblz4.a.stripped",
+  "recipe": "generators/native/libs.py (lz4-1.10.0 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "d7e0dee2c94fa8d2a3bf4003ccb241a416283a69d9d9242b674c4d497ac07060",
+  "size": 176466,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/lz4-1.10.0",
+  "id": "native/libs/lz4-1.10.0/x86_64-gcc-O2/liblz4.so.unstripped",
+  "licences": [
+   "BSD-2-Clause"
+  ],
+  "path": "native/libs/lz4-1.10.0/x86_64-gcc-O2/liblz4.so.unstripped",
+  "recipe": "generators/native/libs.py (lz4-1.10.0 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "a42c077d3e75d36517f4927f6a0f75b87d1f8450c3b7ce3cbdf32b53b37dda85",
+  "size": 168512,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/lz4-1.10.0",
+  "id": "native/libs/lz4-1.10.0/x86_64-gcc-O2/liblz4.so.stripped",
+  "licences": [
+   "BSD-2-Clause"
+  ],
+  "path": "native/libs/lz4-1.10.0/x86_64-gcc-O2/liblz4.so.stripped",
+  "recipe": "generators/native/libs.py (lz4-1.10.0 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "85563ceddb1456c09562e011128d53eddae336ecb2edc619b3be802a7ea26f8f",
+  "size": 158288,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/mbedtls-3.6.2",
+  "id": "native/libs/mbedtls-3.6.2/x86_64-clang-O2/libmbedcrypto.a.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/libs/mbedtls-3.6.2/x86_64-clang-O2/libmbedcrypto.a.unstripped",
+  "recipe": "generators/native/libs.py (mbedtls-3.6.2 x86_64-clang-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "4dc7ddff0ad2ad9a1e1f2e21f44e6e027cb9937e148866c3027ce90ab049ab06",
+  "size": 976408,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/mbedtls-3.6.2",
+  "id": "native/libs/mbedtls-3.6.2/x86_64-clang-O2/libmbedcrypto.a.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/libs/mbedtls-3.6.2/x86_64-clang-O2/libmbedcrypto.a.stripped",
+  "recipe": "generators/native/libs.py (mbedtls-3.6.2 x86_64-clang-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "3ea44eacb4102eb0cad989120d17aa38b24de55d0598d339a558515f34db3e47",
+  "size": 978480,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/mbedtls-3.6.2",
+  "id": "native/libs/mbedtls-3.6.2/x86_64-gcc-O2/libmbedcrypto.a.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/libs/mbedtls-3.6.2/x86_64-gcc-O2/libmbedcrypto.a.unstripped",
+  "recipe": "generators/native/libs.py (mbedtls-3.6.2 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "12a163d04335cf9ad5aa3701edc7a18a4bbd83031c9a1808abb61f178b0a869a",
+  "size": 1009464,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/mbedtls-3.6.2",
+  "id": "native/libs/mbedtls-3.6.2/x86_64-gcc-O2/libmbedcrypto.a.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/libs/mbedtls-3.6.2/x86_64-gcc-O2/libmbedcrypto.a.stripped",
+  "recipe": "generators/native/libs.py (mbedtls-3.6.2 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "2c6631db1c26930eb0ff1247bec7a79ccb4c1e5c288cbdfd6fb39a2075bd47ab",
+  "size": 1004984,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/monocypher-4.0.2",
+  "id": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.a.unstripped",
+  "licences": [
+   "BSD-2-Clause OR CC0-1.0"
+  ],
+  "path": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.a.unstripped",
+  "recipe": "generators/native/libs.py (monocypher-4.0.2 x86_64-clang-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "dc19e2042ff9c7caf842e77dfc48ae2f8086990100cbee5500c31f558b3a6d05",
+  "size": 98686,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/monocypher-4.0.2",
+  "id": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.a.stripped",
+  "licences": [
+   "BSD-2-Clause OR CC0-1.0"
+  ],
+  "path": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.a.stripped",
+  "recipe": "generators/native/libs.py (monocypher-4.0.2 x86_64-clang-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "4e9d5c1a0dacdec8e1a948a814e8db971f8d20dd162a8c2afdc679bf65a7f98d",
+  "size": 98782,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/monocypher-4.0.2",
+  "id": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.so.unstripped",
+  "licences": [
+   "BSD-2-Clause OR CC0-1.0"
+  ],
+  "path": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.so.unstripped",
+  "recipe": "generators/native/libs.py (monocypher-4.0.2 x86_64-clang-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "2ee0722603fcd64576958aab02f65efcfbc62397635ed95c7e3590d4bbaa4efc",
+  "size": 102184,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/monocypher-4.0.2",
+  "id": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.so.stripped",
+  "licences": [
+   "BSD-2-Clause OR CC0-1.0"
+  ],
+  "path": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.so.stripped",
+  "recipe": "generators/native/libs.py (monocypher-4.0.2 x86_64-clang-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "662e7f0f1b0318e4500f647ed6b63d74e2a6d8ec3f51835ea765199b6e8bb5c8",
+  "size": 96376,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/monocypher-4.0.2",
+  "id": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.a.unstripped",
+  "licences": [
+   "BSD-2-Clause OR CC0-1.0"
+  ],
+  "path": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.a.unstripped",
+  "recipe": "generators/native/libs.py (monocypher-4.0.2 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "0b80171837b700df9abddd9367271184fcc6842bd01c767c86bfbe1529bb41d3",
+  "size": 73574,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/monocypher-4.0.2",
+  "id": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.a.stripped",
+  "licences": [
+   "BSD-2-Clause OR CC0-1.0"
+  ],
+  "path": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.a.stripped",
+  "recipe": "generators/native/libs.py (monocypher-4.0.2 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "a1b972926602b43e05f24750d435bcfd7404d9c9f4d076c1e2fb8d8d428e26de",
+  "size": 73494,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/monocypher-4.0.2",
+  "id": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.so.unstripped",
+  "licences": [
+   "BSD-2-Clause OR CC0-1.0"
+  ],
+  "path": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.so.unstripped",
+  "recipe": "generators/native/libs.py (monocypher-4.0.2 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "ac75f70ee91eb291072f314b680f3adb1439a80af5b803497f1ce861abd0c4af",
+  "size": 73776,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/monocypher-4.0.2",
+  "id": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.so.stripped",
+  "licences": [
+   "BSD-2-Clause OR CC0-1.0"
+  ],
+  "path": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.so.stripped",
+  "recipe": "generators/native/libs.py (monocypher-4.0.2 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "74d6cde3113fc2ab7de018ecc5c5a932e5ff4e43c8ccd3314d775e5382cf26b7",
+  "size": 67928,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/nettle-3.10",
+  "id": "native/libs/nettle-3.10/x86_64-gcc-O2/libhogweed.a.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/libs/nettle-3.10/x86_64-gcc-O2/libhogweed.a.unstripped",
+  "recipe": "generators/native/libs.py (nettle-3.10 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "daf5b613be162eaffe9219d4255e91154e3ba96ce839ddf529a40298b1d6af38",
+  "size": 18919558,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/nettle-3.10",
+  "id": "native/libs/nettle-3.10/x86_64-gcc-O2/libhogweed.a.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/libs/nettle-3.10/x86_64-gcc-O2/libhogweed.a.stripped",
+  "recipe": "generators/native/libs.py (nettle-3.10 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "8afa2a9e909359917bb9b3df34bb3acb7f40b566d6d0e224d225dfd3445050d8",
+  "size": 594350,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/nettle-3.10",
+  "id": "native/libs/nettle-3.10/x86_64-gcc-O2/libnettle.a.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/libs/nettle-3.10/x86_64-gcc-O2/libnettle.a.unstripped",
+  "recipe": "generators/native/libs.py (nettle-3.10 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "65ba18c2837628f41ec035d285a6481a0c43e77e0eb7c612ea6b4b7ac9261af8",
+  "size": 18977142,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/nettle-3.10",
+  "id": "native/libs/nettle-3.10/x86_64-gcc-O2/libnettle.a.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/libs/nettle-3.10/x86_64-gcc-O2/libnettle.a.stripped",
+  "recipe": "generators/native/libs.py (nettle-3.10 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "a2fbdfaf9ffc2ec40c33d387c74f798df52be95e20498449a14b7c35f08077b7",
+  "size": 776038,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/openssl-1.1.1w",
+  "id": "native/libs/openssl-1.1.1w/x86_64-gcc-O2/libcrypto.a.unstripped",
+  "licences": [
+   "OpenSSL (dual OpenSSL/SSLeay)"
+  ],
+  "path": "native/libs/openssl-1.1.1w/x86_64-gcc-O2/libcrypto.a.unstripped",
+  "recipe": "generators/native/libs.py (openssl-1.1.1w x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "7c054a8f24cf6fb5cf57c76562ece8e149ed6fe14c094f635d1caa5db08f956c",
+  "size": 5445902,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/openssl-1.1.1w",
+  "id": "native/libs/openssl-1.1.1w/x86_64-gcc-O2/libcrypto.a.stripped",
+  "licences": [
+   "OpenSSL (dual OpenSSL/SSLeay)"
+  ],
+  "path": "native/libs/openssl-1.1.1w/x86_64-gcc-O2/libcrypto.a.stripped",
+  "recipe": "generators/native/libs.py (openssl-1.1.1w x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "2b47e8f931d9d39c7db0aaddb3393b950f5a999c7b077703945d1c74ed9abba2",
+  "size": 5420886,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/openssl-3.3.2",
+  "id": "native/libs/openssl-3.3.2/x86_64-gcc-O2/libcrypto.a.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/libs/openssl-3.3.2/x86_64-gcc-O2/libcrypto.a.unstripped",
+  "recipe": "generators/native/libs.py (openssl-3.3.2 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "832d7654830c84284342a3344ecc28ffb34840c721a814340fbc94d3a11db747",
+  "size": 10418102,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/openssl-3.3.2",
+  "id": "native/libs/openssl-3.3.2/x86_64-gcc-O2/libcrypto.a.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/libs/openssl-3.3.2/x86_64-gcc-O2/libcrypto.a.stripped",
+  "recipe": "generators/native/libs.py (openssl-3.3.2 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "3ae63c0015df15d6c88b03dae40c94e76d1bc2a8b3b1475e33d7e3b902e23387",
+  "size": 10381974,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/openssl-3.5.0",
+  "id": "native/libs/openssl-3.5.0/x86_64-gcc-O2/libcrypto.a.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/libs/openssl-3.5.0/x86_64-gcc-O2/libcrypto.a.unstripped",
+  "recipe": "generators/native/libs.py (openssl-3.5.0 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "600bd3140715a563b2dfdc11bcb295ebe0151b710d154ef7a56b350831419a29",
+  "size": 11734684,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/openssl-3.5.0",
+  "id": "native/libs/openssl-3.5.0/x86_64-gcc-O2/libcrypto.a.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/libs/openssl-3.5.0/x86_64-gcc-O2/libcrypto.a.stripped",
+  "recipe": "generators/native/libs.py (openssl-3.5.0 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "98fa7c831646f98335d7e8248ae3c32da27d94dfe8f28560b6e7e4c5fd0cdc87",
+  "size": 11696116,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/sqlite-3.46.1",
+  "id": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.a.unstripped",
+  "licences": [
+   "Public domain"
+  ],
+  "path": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.a.unstripped",
+  "recipe": "generators/native/libs.py (sqlite-3.46.1 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "15627dbe7f3ed91e487bfe01955c238b7bebfa084bee2913dc12758ccbcbae3e",
+  "size": 1352122,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/sqlite-3.46.1",
+  "id": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.a.stripped",
+  "licences": [
+   "Public domain"
+  ],
+  "path": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.a.stripped",
+  "recipe": "generators/native/libs.py (sqlite-3.46.1 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "84c594726529d86b00f7baddafda96725f82a8b64b62bf40b7b1114b9413ffdf",
+  "size": 1352090,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/sqlite-3.46.1",
+  "id": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.so.unstripped",
+  "licences": [
+   "Public domain"
+  ],
+  "path": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.so.unstripped",
+  "recipe": "generators/native/libs.py (sqlite-3.46.1 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "6fd54fac489e67f58d2775e4f060501ffd827a104d6eb9b01ef48522d0125f06",
+  "size": 1127160,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/sqlite-3.46.1",
+  "id": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.so.stripped",
+  "licences": [
+   "Public domain"
+  ],
+  "path": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.so.stripped",
+  "recipe": "generators/native/libs.py (sqlite-3.46.1 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "281d51c18208521108119fed6593a8b575070262c784869965920e12fbc94aee",
+  "size": 1048688,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/xz-5.6.2",
+  "id": "native/libs/xz-5.6.2/x86_64-gcc-O2/liblzma.a.unstripped",
+  "licences": [
+   "0BSD/LGPL"
+  ],
+  "path": "native/libs/xz-5.6.2/x86_64-gcc-O2/liblzma.a.unstripped",
+  "recipe": "generators/native/libs.py (xz-5.6.2 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "ce4d0d9ac516e5a80782eb6cb77bd004125100323fe4b7e923074b21b853f05d",
+  "size": 365560,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/xz-5.6.2",
+  "id": "native/libs/xz-5.6.2/x86_64-gcc-O2/liblzma.a.stripped",
+  "licences": [
+   "0BSD/LGPL"
+  ],
+  "path": "native/libs/xz-5.6.2/x86_64-gcc-O2/liblzma.a.stripped",
+  "recipe": "generators/native/libs.py (xz-5.6.2 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "50dc288f9eda2d9f3d25819dfbf99faa301dc3a337d6242cd5cb9778afac8c3f",
+  "size": 362272,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/zlib-1.3.1",
+  "id": "native/libs/zlib-1.3.1/x86_64-gcc-O2/libz.a.unstripped",
+  "licences": [
+   "Zlib"
+  ],
+  "path": "native/libs/zlib-1.3.1/x86_64-gcc-O2/libz.a.unstripped",
+  "recipe": "generators/native/libs.py (zlib-1.3.1 x86_64-gcc-O2); unstripped copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "277caaf924a464822ee00fbe5004c05e3a9f8a3ae07a034f3b4c5c81c73bac17",
+  "size": 129964,
+  "type": "native-elf"
+ },
+ {
+  "generator": "native_libraries",
+  "group": "lib/zlib-1.3.1",
+  "id": "native/libs/zlib-1.3.1/x86_64-gcc-O2/libz.a.stripped",
+  "licences": [
+   "Zlib"
+  ],
+  "path": "native/libs/zlib-1.3.1/x86_64-gcc-O2/libz.a.stripped",
+  "recipe": "generators/native/libs.py (zlib-1.3.1 x86_64-gcc-O2); strip copy via strip",
+  "repro_note": "library builds embed paths/timestamps in some objects; see DECISIONS.md",
+  "reproducible": false,
+  "sha256": "b70ab2dfcda4b22285ebb2f9d84c4f71ea86fa126fd3b10b1510c546fde3125a",
+  "size": 129452,
+  "type": "native-elf"
+ }
+]

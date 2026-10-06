@@ -1,0 +1,38 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "Artefact created by `openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha512.bench.example -days 3650 -sha512` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "generating command: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha512.bench.example -days 3650 -sha512",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "signature hash set by `-sha512` in: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha512.bench.example -days 3650 -sha512",
+   "family": "SHA-2",
+   "usage": "present"
+  }
+ ],
+ "group": "cert/rsa4096_sha512",
+ "input_id": "certs/x509/pem/rsa4096_sha512.crt",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "54aef2aea92e8d55685a1f9908be3e06c3847b076cb775c549e5d5a8aee3ad90",
+ "split": "public",
+ "tags": [
+  "strong"
+ ],
+ "type": "cert"
+}

@@ -1,0 +1,48 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SEED",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_CIPHER_SEED, GCRY_CIPHER_MODE_CBC",
+   "family": "SEED",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/seed",
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/seed.dyn.stripped",
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ed9ebc5c43537a1131c62e7ba0bac78e2f29d7b85b33641633cca9dd65da53ff",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

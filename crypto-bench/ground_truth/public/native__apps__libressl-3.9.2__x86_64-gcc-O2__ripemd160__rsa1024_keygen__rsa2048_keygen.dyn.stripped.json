@@ -1,0 +1,67 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_ripemd160()",
+   "family": "RIPEMD",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_rsa_keygen(1024)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_rsa_keygen(2048)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libressl-3.9.2/ripemd160+rsa1024_keygen+rsa2048_keygen",
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen+rsa2048_keygen.dyn.stripped",
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "83701261a891e6d1a3c448d782d13e1acca7eb99f3eb0ba94d83c4a680c79cda",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

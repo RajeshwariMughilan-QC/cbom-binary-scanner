@@ -1,0 +1,86 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Apache mod_ssl SSLProtocol); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: enables TLSv1.3. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SSLv3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: disables SSLv3. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: disables TLSv1. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: disables TLSv1.1. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "SSLProtocol/SSLCipherSuite: disables TLSv1.2. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  }
+ ],
+ "group": "cfg/apache/tls13_only",
+ "input_id": "configs/apache/tls13_only.conf",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  },
+  {
+   "name": "SSL",
+   "status": "disabled",
+   "version": "3.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.2"
+  }
+ ],
+ "sha256": "a72c3224189ce4cc2c4ddea0a917792901db698c35e0024c6c87a3f32b595b16",
+ "split": "holdout",
+ "tags": [
+  "strong"
+ ],
+ "type": "config"
+}

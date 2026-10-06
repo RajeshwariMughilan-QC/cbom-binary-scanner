@@ -1,0 +1,81 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_256_cbc()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_aes_256_cfb128()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_aes_256_ctr()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 99: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 99: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "family": "EC-curve",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/libressl-3.9.2/aes256_cbc+aes256_cfb+aes256_ctr__lo-ecdsa_p384",
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/aes256_cbc+aes256_cfb+aes256_ctr__lo-ecdsa_p384.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1b88243f53df434e8d4e48ec18052b6112e11b061df73d0c942fc3a78740dfc5",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

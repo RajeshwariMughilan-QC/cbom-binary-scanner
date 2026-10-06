@@ -1,0 +1,38 @@
+# Weakness identifiers used in ground truth (`weaknesses[].id`) and tool adapters.  `source` is the public rule that makes the
+# condition a weakness; the benchmark takes the condition from the generating command / config text, never from a tool.
+weaknesses:
+  - {id: rsa-key-lt-2048, source: "NIST SP 800-131A Rev.2 (RSA < 2048 bits disallowed for signatures/encryption)"}
+  - {id: dsa-key-lt-2048, source: "NIST SP 800-131A Rev.2 / FIPS 186-5 (DSA is legacy; < 2048 bits disallowed)"}
+  - {id: md5-signature, source: "RFC 6151 / CA-B Forum Baseline Requirements (MD5 collision attacks)"}
+  - {id: sha1-signature, source: "NIST SP 800-131A Rev.2 (SHA-1 digital signatures disallowed); CA-B Forum BR"}
+  - {id: expired-certificate, source: "RFC 5280 section 4.1.2.5 (validity period)"}
+  - {id: tls-1.0-enabled, source: "RFC 8996 (TLS 1.0 deprecated)"}
+  - {id: tls-1.1-enabled, source: "RFC 8996 (TLS 1.1 deprecated)"}
+  - {id: sslv3-enabled, source: "RFC 7568 (SSLv3 deprecated)"}
+  - {id: weak-cipher-rc4, source: "RFC 7465 (RC4 prohibited in TLS)"}
+  - {id: weak-cipher-3des, source: "NIST SP 800-131A Rev.2 / Sweet32 (CVE-2016-2183)"}
+  - {id: weak-cipher-des, source: "NIST SP 800-131A Rev.2 (single DES withdrawn)"}
+  - {id: weak-cipher-null, source: "RFC 9325 (NULL cipher suites must not be used)"}
+  - {id: weak-cipher-export, source: "RFC 8740 / FREAK (export-grade ciphers prohibited)"}
+  - {id: weak-kex-dh-lt-2048, source: "RFC 7919 / Logjam (finite-field DH < 2048 bits)"}
+  - {id: weak-mac-md5, source: "RFC 6151 (HMAC-MD5 legacy)"}
+  - {id: weak-mac-sha1, source: "NIST SP 800-131A Rev.2 (SHA-1 legacy use)"}
+  - {id: ssh-cbc-cipher, source: "CPNI-957037 / OpenSSH deprecation of CBC ciphers (CVE-2008-5161)"}
+  - {id: ssh-dsa-hostkey, source: "OpenSSH 7.0 release notes (ssh-dss disabled by default)"}
+  - {id: ssh-protocol-1, source: "RFC 4251 (SSH-2) / OpenSSH 7.4 removed SSH-1"}
+  - {id: ssh-sha1-kex, source: "OpenSSH 8.8 release notes (ssh-rsa SHA-1 signatures disabled)"}
+  - {id: pkcs12-weak-pbe, source: "RFC 7292 appendix B legacy PBE (RC2-40 / 3DES with SHA-1 KDF); RFC 9579"}
+  - {id: pkcs12-empty-password, source: "NIST SP 800-132 (password-based protection requires a password)"}
+  - {id: keystore-jks-legacy, source: "JDK-8061231 / JEP 229 (JKS proprietary format superseded by PKCS12)"}
+  - {id: keystore-weak-pbe, source: "JEP 229; PBEWithMD5AndTripleDES is weak and legacy"}
+  - {id: private-key-unencrypted, source: "NIST SP 800-57 Part 1 (protect private keys at rest)"}
+  - {id: key-encryption-weak-kdf, source: "NIST SP 800-132 (single-iteration MD5/SHA-1 key derivation, e.g. OpenSSL traditional PEM)"}
+  - {id: java-tls-disabled-algorithms-missing-legacy, source: "Oracle JDK security guide: jdk.tls.disabledAlgorithms"}
+  - {id: tls-compression-enabled, source: "CVE-2012-4929 (CRIME)"}
+  - {id: hsts-missing, source: "RFC 6797"}
+  - {id: weak-dh-param, source: "RFC 7919 / Logjam"}
+  - {id: cleartext-traffic-permitted, source: "Android Network Security Configuration documentation (cleartextTrafficPermitted)"}
+  - {id: user-ca-trusted, source: "Android Network Security Configuration documentation (trust-anchors user)"}
+  - {id: weak-protocol-minimum, source: "NIST SP 800-52 Rev.2 (TLS 1.2 minimum)"}
+  - {id: weak-cipher-cbc-sha1, source: "RFC 9325 (CBC-mode suites discouraged)"}
+  - {id: ecdsa-sha1, source: "NIST SP 800-131A Rev.2"}

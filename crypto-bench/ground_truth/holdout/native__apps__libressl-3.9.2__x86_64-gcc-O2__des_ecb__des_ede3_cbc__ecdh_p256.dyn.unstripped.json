@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DES-ECB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_des_ecb()",
+   "family": "DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_des_ede3_cbc()",
+   "family": "3DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_ecdh(NID_X9_62_prime256v1)",
+   "family": "ECDH",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_ecdh(NID_X9_62_prime256v1)",
+   "family": "EC-curve",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libressl-3.9.2/des_ecb+des_ede3_cbc+ecdh_p256",
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+ecdh_p256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "542efe89f16eae876e06f58c8c4e49efa8a207193e4263e73674b8574835d08f",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

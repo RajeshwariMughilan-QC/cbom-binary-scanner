@@ -1,0 +1,281 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "f77b3eff7dcd77c84a7cd4663ef9636c5c870f30fd0a5b432ad72f7b9516b199"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API). Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [
+  {
+   "algorithm": "BIKE",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "BIKE",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Dilithium2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Dilithium3",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Dilithium5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Falcon-1024",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Falcon",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Falcon-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Falcon",
+   "usage": "present"
+  },
+  {
+   "algorithm": "FrodoKEM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "FrodoKEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HQC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HQC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Kyber-1024",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Kyber-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Kyber-768",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-1024",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "NTRU",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "NTRU",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-128f",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-128s",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-192f",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-192s",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-256f",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHA2-256s",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHAKE-128f",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHAKE-128s",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHAKE-192f",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHAKE-192s",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHAKE-256f",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA-SHAKE-256s",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  }
+ ],
+ "group": "lib/liboqs-0.11.0",
+ "input_id": "native/libs/liboqs-0.11.0/x86_64-gcc-O2/liboqs.a.unstripped",
+ "libraries": [
+  {
+   "name": "liboqs",
+   "version": "0.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f6405656605fae53011bc54f6d1bb3a7f3810360ab7990b23f3138d29deaade9",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

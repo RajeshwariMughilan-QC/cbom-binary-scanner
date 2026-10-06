@@ -1,0 +1,66 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "clang",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-clang-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+   "family": "ECDSA",
+   "params": {
+    "curve": "brainpoolP512r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "brainpoolP512r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+   "family": "DRBG",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/ecdsa_bp512",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_bp512.static.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b45de8022547a9bdddff073ba73a8c138be8b2e03937aac33bdf3edc9a9d560c",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "clang",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

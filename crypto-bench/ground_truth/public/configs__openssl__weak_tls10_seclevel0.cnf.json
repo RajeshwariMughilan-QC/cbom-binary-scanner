@@ -1,0 +1,99 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (openssl.cnf MinProtocol/CipherString/providers); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[system_default_sect] MinProtocol: enables TLSv1. OpenSSL 3.0 config(5)/SSL_CONF_cmd(3)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[system_default_sect] MinProtocol: enables TLSv1.1. OpenSSL 3.0 config(5)/SSL_CONF_cmd(3)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[system_default_sect] MinProtocol: enables TLSv1.2. OpenSSL 3.0 config(5)/SSL_CONF_cmd(3)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[system_default_sect] MinProtocol: enables TLSv1.3. OpenSSL 3.0 config(5)/SSL_CONF_cmd(3)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "CipherString ALL:@SECLEVEL=0 enables every suite OpenSSL ships including RC4/3DES (openssl-ciphers(1): ALL, SECLEVEL 0)",
+   "family": "RC4",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/openssl_cnf/weak_tls10_seclevel0",
+ "input_id": "configs/openssl/weak_tls10_seclevel0.cnf",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  }
+ ],
+ "sha256": "660566c7d72dec4fb29dc39765cf199117fe2c19635f9df0b7e61e78ed9a85ad",
+ "split": "public",
+ "tags": [
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "weak-protocol-minimum",
+   "source": "NIST SP 800-52 Rev.2 (TLS 1.2 minimum)"
+  },
+  {
+   "id": "tls-1.0-enabled",
+   "source": "RFC 8996 (TLS 1.0 deprecated)"
+  },
+  {
+   "id": "tls-1.1-enabled",
+   "source": "RFC 8996 (TLS 1.1 deprecated)"
+  },
+  {
+   "id": "weak-cipher-rc4",
+   "source": "RFC 7465 (RC4 prohibited in TLS)"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_blake2b512()",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_blake2s256()",
+   "family": "BLAKE2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/blake2b512+blake2s256",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/blake2b512+blake2s256.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "81329b59fa9ba59e8895bf3c10ef44ff077babbad6fd2cce93d81f8b62efc81f",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

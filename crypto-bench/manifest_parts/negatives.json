@@ -1,0 +1,5072 @@
+[
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "23d9648e73b7eacfec1d30b224c5521452a6863e47e584c4b7f7ee50ce140303",
+  "size": 15880,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d4ebb6ab34cf44b28a7393937dceded00a56bd828c6233fca3fbb607a20692ae",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a6ffbdc3d6b0e11310b0d56c13997f8cbb5f4d644892cdedd0f28b8fe0c0090",
+  "size": 15880,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b43ae2babf1e5796f583c41335b020e0e3e9d4de4956de15eff3de22cc92e93c",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a6ffbdc3d6b0e11310b0d56c13997f8cbb5f4d644892cdedd0f28b8fe0c0090",
+  "size": 15880,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b43ae2babf1e5796f583c41335b020e0e3e9d4de4956de15eff3de22cc92e93c",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fe10de19121ee2efc0a82dbb5329c419aae4c6bc1e3eaa55334333aa7f48b134",
+  "size": 15880,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a411d498cfaa10ecdf34d4a600e79407c1f4affc3308892f7f0cbb851c893043",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b2ee045ffd22c8cf3822f6c55bf11782f0e5b0ba70901db8c63500ca1bc687b",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec8e3b6054952814546f49ecfd66da8ba4b1c7ddfe15c82b2ca89d692160fd0b",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b7bf34962772299d4c59389c33d1bad1ca4087daa558a467f557242858a3a16",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8ce0f96698f5d4f20212463d2eda1a73cabe7143449170d3f227d1a8f4bfa28a",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b7bf34962772299d4c59389c33d1bad1ca4087daa558a467f557242858a3a16",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8ce0f96698f5d4f20212463d2eda1a73cabe7143449170d3f227d1a8f4bfa28a",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c377403b79ca014bf168b81a95de8c218785be0826c79944fb1d7f34ec965bc5",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "51ba570611548ce1d95f570c05a4b692f7cbfc1f1147a68a4634b065c84f9310",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eb777d5bb78617e2b85e926168b391da98a4258f4cab10b88555ea07f4193878",
+  "size": 16008,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "49ddd4e0f901d6726db33a8646766bb3852d46f09a030be78ba2cc564bcfc346",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d50b6202ff13371fb17d75760ef17b88c5f19e7c6c8d37d5b2b732c08ed2eca6",
+  "size": 16048,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c16a4eab6e42c6a0d78f514bba8480826d6de9503bab24fae9b38894ccb5310",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d50b6202ff13371fb17d75760ef17b88c5f19e7c6c8d37d5b2b732c08ed2eca6",
+  "size": 16048,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c16a4eab6e42c6a0d78f514bba8480826d6de9503bab24fae9b38894ccb5310",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1b9d62b9a7647254f18e48b0bfa59fed1690001a71c366bd67babc44fe44822d",
+  "size": 16008,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d1fab5ebdc786e6f4ec5c856f3c8c2328c793d7b40efbaec8dfb6b21bb17a2d2",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "490f60adfde5ebf35659ff31463ed22a28c7463323a3370ac5f6078ffc01d287",
+  "size": 16032,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9f014e29034ca2e5d832354ef36aba0d716c5c0b674a636ad2326cb4a9c48b87",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d3840941514f6842573e80e8bf36e883fa9dd441be338426b03c116f0bbc4d45",
+  "size": 16072,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c3730d903c2b4caf0ff823c18e633b0c6d14bc63610fd4f1e2f791a2b4b638f",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d3840941514f6842573e80e8bf36e883fa9dd441be338426b03c116f0bbc4d45",
+  "size": 16072,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c3730d903c2b4caf0ff823c18e633b0c6d14bc63610fd4f1e2f791a2b4b638f",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "da8a8706231e57da4c48558c78f75ec14c289af4f9cb68f81817e839de84ab8c",
+  "size": 16032,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dfe649327f88fa1c233f2b50e2f4c2a15cd20098ec267d92dd112b25d357d4bd",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8f06440189da8e47b3b710fb1118447c47e052b2a6e40302c4052d5c73ca96ac",
+  "size": 15976,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3050e85cba5589102829307bd94ddb12695d26221a616b0a30c57084d1c5c6ad",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eec808660f621af7abe57135493fd96bc9e5076ff71da467e950b94e0cc40a16",
+  "size": 16024,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8741cec3198c86db3230c71db9aa5a5300d23a51cbb888312a729601ba28313",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eec808660f621af7abe57135493fd96bc9e5076ff71da467e950b94e0cc40a16",
+  "size": 16024,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8741cec3198c86db3230c71db9aa5a5300d23a51cbb888312a729601ba28313",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "283e20018ad723c9208957a272833f0c7b73419828db81116b747e85030849fe",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db2b02b68d4c1085496358b4cc232deb5ef590ea955133f64d148b95e39931f4",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aba92e5db99ec190cc812bf8bb029751eab6fddb54cfbaba805ca23be8295bec",
+  "size": 16000,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "da33be77a7ecbf5ac7d5014f75c9b10e353484272db89a739b4f71b4312a46c7",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5e2020356472d2f6720ce4f025d55f59ff8d8bae2b1042c26d989d66f5f6728e",
+  "size": 16040,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ce036378e3ff7cd8ecd956d9e9401d81910a35ec2d7b547ee84a67c4788bd5ec",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5e2020356472d2f6720ce4f025d55f59ff8d8bae2b1042c26d989d66f5f6728e",
+  "size": 16040,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ce036378e3ff7cd8ecd956d9e9401d81910a35ec2d7b547ee84a67c4788bd5ec",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "34b8d5e1b91872da288f3d1c5eeb8e2cb38ac32d86690de1ca5f3982b91325db",
+  "size": 16000,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2c85e0611f31d54ec174596d4283d51f18dbe462599be34835bf83a5c17dcae4",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "17e04f6d070ad5bf48b2130409bbc92493bbe1c879483a639695695a03327d4c",
+  "size": 16008,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b785be7f78221906182035f761e4091c605d29548dd078461564ff0d1a41f3d1",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dd156239f18aaf3a0f26527eebe754ed5081c63ba8089a407c31fa3060a8d76d",
+  "size": 16008,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26e9a16bdcd0165415d01fd41527361594022b29a57b7e054cf1c0a1fdcb8620",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dd156239f18aaf3a0f26527eebe754ed5081c63ba8089a407c31fa3060a8d76d",
+  "size": 16008,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26e9a16bdcd0165415d01fd41527361594022b29a57b7e054cf1c0a1fdcb8620",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b202c4cb3efd5af648b07ccd2d676ef542f11b947ee347b24178e85edb50ecc2",
+  "size": 16008,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0238cb87b2da88bff1d7ac6b14b0b35fe7f781f6c64b6bbd89dddb042f4fc34b",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c7b4d430ba05480d359e2bdc54c24f1822a33de724c58c43e5dcae72bab391b",
+  "size": 15968,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "678563da4a6de315511fa73b352d21aa77005c92095c75ccccd29c74674dff6d",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7e360d32eea7114710f43f7d757a4083aa7c0a4c1762806accb3e9c7bbb96bac",
+  "size": 15968,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dddb13f70831b717aa08f7526938f62aa10385035be9a7964c00a5f15da16d9b",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7e360d32eea7114710f43f7d757a4083aa7c0a4c1762806accb3e9c7bbb96bac",
+  "size": 15968,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dddb13f70831b717aa08f7526938f62aa10385035be9a7964c00a5f15da16d9b",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ca658609269068db6d0770208dcd448ef9f0ce2ac896592496e63bd9fba3d746",
+  "size": 15968,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6e416a4e897e6de3de253181bd3bf7e8fbfb93810d2baf82e23c8cb42138f1a7",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6d1158f7cf3bd1723e14aa3da57194dc5b28b6551ee84cb0b0c471aeb456b573",
+  "size": 15968,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3c8a2c32671931b6670d8e255c459faa06860d8f4bce760abb221a11c0243e18",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "40727c3bb00b6caa94ecdfb8ffe85fe9fb0b478e65b7f698108269f6b37c13cb",
+  "size": 15976,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b0081de4d203262aff8fab0198f38d9ecf6c9b5ab5bdb54ef8ebfb6d134e6358",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4bc6604e026519afa7a8f2dc40fd4826ea5621e9c4c2f33b1bfc2f134e1d050f",
+  "size": 20072,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9cccfe1aaf9620178a9b7c2cbf4d1e375fbc75b8c7e49eb83ea52cc5ba96e0f9",
+  "size": 18488,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6c4536346cfcf1466f5374246bf4fff36802d39e6051a95cf5d34120278f0095",
+  "size": 15976,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5cb1acbda2d2a87842d8f4b78dd7b6f52ba8bbefb769558203c6ddb495b3cfcc",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92f9bad453a174d615c5e224e6e5957b483093684d3dbac339f4262dbe8e35bf",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eb96f119ddb24df3ea20e380eaba62f951f32f757c51fdcc75f6b4377ef6716b",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "30d44e6423acee9ce13a80f5a959d180a0b67b8e75a2e8686869a538724fad42",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "34497b68ffe6ca9ae9777ce67d358e6d465fc72d6cd302b0aa360f37ec1a473c",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ef7ad51533bd6d404e3bd06a534540eec1dd137dfa550488b378d87289f3a066",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cecbc42c5ff376596a8486997efc9f855ed4c072422d3366160d158bd7212a3c",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "23888c1eb20482aa63e71891686ee75f7203474c5c4548cbce4f3b88c22eb7bb",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9def58aaf4816bcf5e42df8ac442187973b8e4f0b8f69d5d08de5c99344dae8d",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1c6898e6940eecf01b780b21201f3e69f6b1a9c563c190203a2ae15a19eb807b",
+  "size": 15912,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "18cc818b5a116065af9cfb729bd210d1ece9f55303dae97ac80611f15fd64464",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a473af830fc92b35bda5a51c7a4fdc21e41ba143076041e2ba0daa96044adf20",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "df1462788482b180a729c9afdd631ceeca13fe7a28ee0c4b3bb716528b6cbec9",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2679ff46c67be0e4bd0abbeb82952cf7f412bc1f36d55cc3b26383fd2877c3f0",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e055f3e6180ac785ec9610b8ad7d29cc5cb83cf3315418826135fe63e095254f",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4cd38a867e2b202dd43311d4943d42a21f9fc97cf0f1cb9243cd7d2bc4dc9633",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bda8377b7200ede97150585abb0137ff611055c6c0a00df4ba839b7b4105064e",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88335d6bf9f1a1d1d8e257911851e87dd22bbddcd586753833ad63661c4f5480",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "10fd651816290a3d6dd8b6537a86071e2db32e66db9c898ee08d887a30f614ff",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dae6b923e53a0533305904588d40dbbd06046f4f197e559ec2f6c847252e4242",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "997f0072d7143d3f622c1fc333fdf072178dd28630d164868a7a906d4348c644",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dae6b923e53a0533305904588d40dbbd06046f4f197e559ec2f6c847252e4242",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "997f0072d7143d3f622c1fc333fdf072178dd28630d164868a7a906d4348c644",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "df1ec3c109e83033924298b10fb1b34b12c70b35f6f494143cd02b56e20f954e",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5434032bd42054b3e32c03d90aa54c6c1fd8f740407346204632fdf2b8b3d82f",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eb531b1a7fbf31a4cc95a86974a1aac7d5c1e7139562bc2e4b8e1adb26d1131a",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bdf65836650c7bbb0204b26344295aa73be0b050932f9cd8d03c06a8b268c60e",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "98e0be6073e2e7dd4026c2f2c558d1b6da5850d9704af8426421fdce0e1f7f6e",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d225ecdf9628f17dfa1e2d53c66444b1a870745c4aaabbea0749520487f9e7d1",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "98e0be6073e2e7dd4026c2f2c558d1b6da5850d9704af8426421fdce0e1f7f6e",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d225ecdf9628f17dfa1e2d53c66444b1a870745c4aaabbea0749520487f9e7d1",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "44d0351787b75984c7ef9470543c64edbec4c1fa5bf73e58c754f3978ca91c03",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "352701554eb579c9832505d4b93780b07bc12fcbdb1765a95667e62dd65f0469",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "31ee0e03035e171ae7b9d59b97fad780555164d5fa86e8ce739d280ec156bf51",
+  "size": 15944,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d06cf681f655631fd04e18b73659689c8fdb87e066d6cf88aedc96b17e2e6f90",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2f9efd83446292482a9794b8cfabd7d94b33c4cab4b439eb678a70b5811f1b31",
+  "size": 15944,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0dd3c4c420a0fbcb00511c080bfd1c74d7162d430c4338f093f70d5d722fbfaf",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2f9efd83446292482a9794b8cfabd7d94b33c4cab4b439eb678a70b5811f1b31",
+  "size": 15944,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0dd3c4c420a0fbcb00511c080bfd1c74d7162d430c4338f093f70d5d722fbfaf",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5011565a09034f730dcbb436ac5a518fc866415bebd6b30e3c55bf0add3bafe4",
+  "size": 15944,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f99c3e7e6a764e82ea9684180b91d38d26418b04b396d27aea6dd58aa3782480",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "63b2183170065135884dba3a682d18e01a8e2c46906f7900d9020348e74a1cfa",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "28f6331b8007f7c549b778250ba4e483d7ac8be35f7614222d787e4f3cbf1411",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20ba12854bff5e8a4ba4271723838c4fbc018a3bbf3257e35708ee8544667b16",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "459c1beacbeb9350c35d4fbf02675562be453b79d6bdb863bf0576ccdb6dfb17",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20ba12854bff5e8a4ba4271723838c4fbc018a3bbf3257e35708ee8544667b16",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "459c1beacbeb9350c35d4fbf02675562be453b79d6bdb863bf0576ccdb6dfb17",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "073e4e8a8d3da3951fcb045b0f572dd1d042dd171889f07b74891e1f75d56038",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fd4ce2d5fe19d5f0fd1a21b9ae597b49f35254efcc670349711078828b412ace",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "23abe7b2abfc887bf0c6515e5c64ebaf1559ce844df8733339a0eaaa284cb0f5",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0494ee76619bc3ecabaed4eba16bb1d2081ce79720941fde097e61af88955327",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "27a3723fb03eba4743a3bc2d810986ab694b7241599775777b5da7b8a1c9cebe",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b1fc402a849208ef2ed1c346d5c4e483cd88a2c4e6091c29b113ad952a547885",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "793aadf0bc6b660203fb7fe95659421f2a20b70346b97d71f3ad95fd45223f36",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "33da35eb0be7bd74b70ccf617afc18e51c7c73f22e8d862dd42c41860268d69b",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "060049936d9443ac8b66c0b76c20ef45f8993ace09d89aa7965b9628b21180ad",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b887505238c90ea5193797460dfc46b5d89881aca5a98ef3e344bcede0acbf7",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "43b7aea53bc7293639228b3d9d89751819a63f23dac3648a9deff6c2b99345af",
+  "size": 15912,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3239033f96f532632741ad531a239bef5faa228552491b8d2b9d57daa20492a6",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f37c598d456b140ed1dc875965ce4bf915497b7cb3a57a543372022c558a8ad1",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "10fe3bb913b960a182b9be3da719c2fe69f800cd93ce517510d224dbc790eec2",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dbf2cbf86b1081d20112c960c6c886f82985a33feb824996fcb2cb9a5a103016",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb6cdf12d83331b183bef3db39cea49d40ff95ab9e77c02d01413efb76927b7b",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3c843759124869dffe4cec9df09e20b4b2c1a02fb7d38bf0cecd1d1e8ec3d217",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a0a578fb2afd37ecd8a18e69ebb92fb6786a3a986da6eea65eb154c0b7733456",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c2df0a426175b506a561f18d9eb3705e3fdc8c4c521443f5c3965a4fc3a6f186",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cedc1fef5df6db2387a30671648bc4c42ed4289f0ed8c25eff20401b5578fff9",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0189b16ed751fd29907872a5f29468b47ebb293b35948fba5079b88cc0f802d0",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "03bd4a303607e650375f056380c86df07102537ebf755e5770b6578f92cc664a",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0189b16ed751fd29907872a5f29468b47ebb293b35948fba5079b88cc0f802d0",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "03bd4a303607e650375f056380c86df07102537ebf755e5770b6578f92cc664a",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "15ea609b4b982e2ea63b40913f8231fb77a9bd1bb07ca5617c454635e08badd3",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "24b9f8ed62d3a11f82feb5f9f31642e6160188782fbea8c008f1e048fee96049",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7d35fb815ddc9c50327af6530422014c98161e5012e55e6e6454d1b70f0220c8",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f29c4dd7f3fcff0a38c12cd33adb224f84dae9e771adf7c14b3d79fcabf44f34",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20259e5bd44b9b95de1d97b4f13d0464ad1749d846568d6c050e6ecf2eddd242",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "003c6c62ee8311d3d144d07eb72cedfd424f905068ca559e3875dc686c1a580d",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20259e5bd44b9b95de1d97b4f13d0464ad1749d846568d6c050e6ecf2eddd242",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "003c6c62ee8311d3d144d07eb72cedfd424f905068ca559e3875dc686c1a580d",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d580ef031e7e56e8fb70d50bf0f9790b51c7a60d392449a63123de3b90e6f1ee",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a826c08a5f5b021f7aa6bc6cb419c6c7175ea0b70ef3857427fcfb0b0c6b75c6",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fd5c064a1df845afdae45056efae37d0d53b98af1fd76f707106523845e2889c",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "189fb426bdf5b952c0bd6583daac52f38740550bd438c09553fedfa6a7936135",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "22de2dcd0e5dffb91f7c25c3cf14c827db0ccb2065ca7dd0dd9a8c707ceec2ef",
+  "size": 15896,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "288eba61fa2b7aa829d3a78dc508a4715e0b0a17b6b52ea7ac3aaa42bd419c50",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "22de2dcd0e5dffb91f7c25c3cf14c827db0ccb2065ca7dd0dd9a8c707ceec2ef",
+  "size": 15896,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "288eba61fa2b7aa829d3a78dc508a4715e0b0a17b6b52ea7ac3aaa42bd419c50",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c18c443868bb0e9fb6a36aabbefb8753574d0888f3cb2617c5b2e4dd342b5e2a",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "feccf5d19317a78dc7cb796478682135dfa86c96a72a42bd210fe713d917fa61",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a80e11b89115a6e7f0dad9bce3e621e465cca055e0eaa8847c2b4af3b5505e4c",
+  "size": 15920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e92ea89988d778a2d11a41255c10b62d4a02c5605208e39a17034816ee10a1b7",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "954c2573489d5a2a43909950e302a067a6e65c57fa207107473b75ba322ee697",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aa2cfc464d97fbf210870a4292842fc2afea338c901919d7f8ac38ce662ce3b7",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "256f402b9124352d40015529eca79316f3c2cb361e8bd8cbe874b8a5d002d1c3",
+  "size": 15904,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6935754d7026cda9ed5276293499ee19c6c49193a3385232217802d88099f25e",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "828a94c784febd56acc51da1aad0de6fc6e66a25d6d6d9d46d3f7b24e4a1a07e",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "67691d85475d4f2502027afda58385b43a61fc3427f1743e1c1de433474e5398",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f6ff9209bd3f28eec87a2b1a723fe16006a8f092cbbc40de28352bc13ef7845d",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "79c6919b03bc19949ba489537e59e0b2ef84896f436b259cd30c9f9f5e379d53",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "31a16b243802c54934ef23500b325a7ec06624f4f36a1f27508f82943ea9209f",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e3ab75cf4f53be4b12d254a96cc226cc2f3ae07b8a1bb3a3c48e29a9216c915d",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "309dfbe74c9619f673dbf37bce1327d161b89b0d0d645901d72f13ccce84e214",
+  "size": 15904,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "12e95b8199879f052c1a9027864859d0398f9a36df130eb96876cf19b1977314",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b195101f800945a1613d9755f61275e82fceeaeb503bc4c0525ebbe23f7a5b9",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26144caba4ab69de0503e9dad6bda49aa2740cf03a33deab0762b9eb5a98578f",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "91cbdc638fe6ff750d1b77718a139e3c589954e7dbce163c71f888d9714eb3e0",
+  "size": 15968,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "43196a5e89a024bcb27f3f9e1121f0dfffb13236b907a28ad05e6a3cb1ca58f6",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7898c125874eee3f6d2bf29e2618ef6c5c5de2786abe0505e490625c4f36a333",
+  "size": 15936,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "749af9fc77ab9dea21deb79bc911463554cfc792a08867ece6d982fab4abe0de",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7898c125874eee3f6d2bf29e2618ef6c5c5de2786abe0505e490625c4f36a333",
+  "size": 15936,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "749af9fc77ab9dea21deb79bc911463554cfc792a08867ece6d982fab4abe0de",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fccc1f521ac8606d250fd71f8f1616a1bb739b7a3f45e1488181ed72f4df0193",
+  "size": 15936,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8def87260362a84577c455936d7460636a4703fcb8b5d49fc238e98dd7fe68a9",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "27e2c926e715a2b45843d6aeab5b4e246e9c5a006a146753a9a67d5bfea6ff23",
+  "size": 15976,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "737976314588b02fdd831c636cb484f2def16d079cd28944fd3ac00087a33afd",
+  "size": 14408,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3811bfa1c38c922bd777a5537d6aa1b97cd3329312c2ad425251caee6f64ecb5",
+  "size": 15944,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b2ea968ea3e80d206b202db0334c2045b30cdc35e802d57127abfe96333064b3",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3811bfa1c38c922bd777a5537d6aa1b97cd3329312c2ad425251caee6f64ecb5",
+  "size": 15944,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b2ea968ea3e80d206b202db0334c2045b30cdc35e802d57127abfe96333064b3",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b33180374faf1abdd580aeb15166192aa578e4eca43a478cb5d2eca9df7bd0ae",
+  "size": 15944,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "80f9f659320324945f8284d6df504d41fccebea92645dc90cf11bfec8600ca4d",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f60b7e5300995d731475ea1fe5d59bac2906b6cddd2910a7502ee6b236842d06",
+  "size": 16032,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "96597cd5b50af37627c975874d58d931ecfb40f82041fab1ef8ffd3fe61c4643",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "be0ca4a9a155516df150235fac6318cd40d6c35ecd8f2ec1a1416aaaada3fa6d",
+  "size": 15912,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9900ed53993302c92bc7dfd5744e1b9c8837be3782b8ffa0aaefee3b99bf453c",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "be0ca4a9a155516df150235fac6318cd40d6c35ecd8f2ec1a1416aaaada3fa6d",
+  "size": 15912,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9900ed53993302c92bc7dfd5744e1b9c8837be3782b8ffa0aaefee3b99bf453c",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e66e22e1e64be8707825ed3633089c9760143e1592b5efd371227e3f65b85df6",
+  "size": 15960,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "79d92175f5c9160663a417a344268f7b48bf01c3e8d2a1933b11e31dd21ace49",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cd62e24eedf1b4e571f922b36216b4ef5fafc647e03002cbdd65b2d8954d73fc",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "60c88e2acbd5850d8913d0a767303893d150a23d5f9e009273ca2e1b62179b6b",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a07ec51623b26c37ca0063111ca5e62642df61371671b8611e2f534bdfb23ef2",
+  "size": 15912,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c96b70130384dd1c6970faf394dd92115b14849cdd6ae9e0825a3279e4d1ea36",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a07ec51623b26c37ca0063111ca5e62642df61371671b8611e2f534bdfb23ef2",
+  "size": 15912,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c96b70130384dd1c6970faf394dd92115b14849cdd6ae9e0825a3279e4d1ea36",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d41b4ef0fb17dff305cd7e8b1ac5b51de2f233e6562665263fe7f61085857a10",
+  "size": 15912,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5bce68fec22394fcac1b70aa210482305302ea0ad0fbcaf2ab57269f5dfac701",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "498cfe34bd7e03ce1f11f3e309f63c765cfb725572e4e5ae36b53b49c47e0116",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4a5b4d790a579b9b9bda0d07cbc8c0ec8857e538e85ffb6e215b298788ba121c",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "31037a6ac548471e0ab249daa219f1298a2f63dba055e93212470f43767d6a19",
+  "size": 15904,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7e669fe2ecaeb318f6fc2bd14173abb607494d292f35a24961afa71e8e42cea9",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "31037a6ac548471e0ab249daa219f1298a2f63dba055e93212470f43767d6a19",
+  "size": 15904,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7e669fe2ecaeb318f6fc2bd14173abb607494d292f35a24961afa71e8e42cea9",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "033d073455ca1d2c1bfd45a9c8a19c2b21fca38ffe947cb64af196e7b3dcc54a",
+  "size": 15904,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f8ba1a83a20278d3f62b63eb9645a7ae05f63abeae8678a55b8aa62aef39b970",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d20fa0ed1bb554c54e4ce524e213d4bfe0199cbf0c2eb05cbff08bd140f388df",
+  "size": 16000,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b4f89675cc1d6c87a63ba28dfb4f6ecaaee8936cd96e6c199824a477227edd6d",
+  "size": 14416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ad3bc550bac047126e8f7e9474038a5001a9ae9e193eb42e8e9c0e3542e62c50",
+  "size": 15904,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3ca069d0aca955858e19fe77690f2f3d6de075076ad41bdfed1e52e69820d807",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ad3bc550bac047126e8f7e9474038a5001a9ae9e193eb42e8e9c0e3542e62c50",
+  "size": 15904,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3ca069d0aca955858e19fe77690f2f3d6de075076ad41bdfed1e52e69820d807",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1c15e8fc6be01b36b93c0a5c33157a446132f758f9b29ed44ff76c896d83e61c",
+  "size": 15904,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e1fef07c9c13ad9ba3a78691f8871a32e48448eac4073955a41f7f898960ff90",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/gcc-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/gcc-O0",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "38b69cff4c96435cfdc94f9c554d4f1726a9a52aa0220e53b4318852b0e91f09",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/gcc-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/gcc-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "98ddd042d57add560557b8e2ca3782dc1f6f52c60ffa2d7e1644694cb8f6158d",
+  "size": 14448,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "333e3758b3338cbb663397249c990fea4b6b49dfc43f75308d602921fb8c8909",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "71c179f425d63aac328b94d4a8029bf62326c4d436c667aee3fb63cfb3f6d6ce",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/gcc-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/gcc-O3",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "333e3758b3338cbb663397249c990fea4b6b49dfc43f75308d602921fb8c8909",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/gcc-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/gcc-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "71c179f425d63aac328b94d4a8029bf62326c4d436c667aee3fb63cfb3f6d6ce",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/gcc-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/gcc-Os",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92bf1517f8512b8c799aa7117fa13bacc3a50c56646f6f80db30c1499b77a8fc",
+  "size": 15888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/gcc-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/gcc-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5bf54ccf6ae845447ee261b7fae972015a8534189fcd299261571c17ff22194f",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/clang-O0",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/clang-O0",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a616e08c200a735f86464784b2244a38dbbddbee202af3996a94cc7e12d23af5",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/clang-O0-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/clang-O0-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O0 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "36a0b578a884b18feb27143e754ededcc09c2621ff5f962427e5e39fe02db017",
+  "size": 14448,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/clang-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/clang-O2",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6d29dd660d48b665651b1aae338babab0f6d74e3ed8b872436ccc8939395a215",
+  "size": 15896,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/clang-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/clang-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O2 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e9cb5ca5eb1162cbbeff4b51460c9cc500f99ffad7fed0f4050e14e393d91a2",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/clang-O3",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/clang-O3",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6d29dd660d48b665651b1aae338babab0f6d74e3ed8b872436ccc8939395a215",
+  "size": 15896,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/clang-O3-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/clang-O3-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -O3 + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e9cb5ca5eb1162cbbeff4b51460c9cc500f99ffad7fed0f4050e14e393d91a2",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/clang-Os",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/clang-Os",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "89aad25d852c4c12dd07dc1562f12c669376478f27ab648e944f933b70e55dbb",
+  "size": 15936,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/clang-Os-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/clang-Os-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang -Os + strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4c236b425ab68e61e6adc46e12d379588389485737620e71624b55ed1774e6d6",
+  "size": 14400,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "05ccb8ab418db8ea826894e57a0a3c427cea717b2cb375b07194b824f03b6062",
+  "size": 70216,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "66e700596481447a985f7d138524470620eb1e463f935eea803f54f783427187",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec7614e6f8bf7e9ec212a1ce7a57e5e9e04a491f774e8799fb0287011330b799",
+  "size": 7740,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "46de8ee6cd3b8b62c8e4a9ed5f976ddb6e86267cd9495d8059628edb927e7130",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c896f696b1f9d51d813d2a9622459412ab93eb25ae8501c349f0a2c227b68eed",
+  "size": 14852,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/hello_world",
+  "id": "negatives/native/hello_world/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/hello_world/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8f528a433b1bed54f775a7b73078f43f5b5fb78afd92ecc0b7e6184c6af2e0ce",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6c8d37f51941f02a0b11c4c19bd7346cc833f5b20207e61c5fdc312908043a21",
+  "size": 70376,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "511f4733fd09b1e03ef65906b1084cab0df615d3dadd677dbb55312e426e3b4c",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "77947b0ca459ca608a9e29f57a441afe8e462d2ebe5c7eaf7b1a92b646861289",
+  "size": 7872,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cc838d4fbf94c369836f0c2c4eb72e220f0195c5555ae756d23ff63aa70a8d88",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a5c9956af553e8b074d1faaad2f53b204fbbc83d7e5e536fca79cdd5b1b1c9fc",
+  "size": 14980,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/simple_cat",
+  "id": "negatives/native/simple_cat/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/simple_cat/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "638c07f6c5fb1f23aa532529a97b9317a579b0484713da1f40cc1a04334ce0c4",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f70272f1ac912cab22c57f068b2a444c5dcd32298ac3701dbf4542c62f65c5c2",
+  "size": 70352,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2407e46bae4a4faa76a3791449ad484584b0b535268267ce0e9b286e666ef4e7",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a04a0462250b5619a71c232cbdf703aea89029ff61870638df396ed9fd37c672",
+  "size": 7852,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d727207c4bc23c61aae243c979fe826e248b8b4cb0b15d6360f8a637036833dd",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8bdbd3b0b91322fc4b2cf6d04b5cdedef655c166a3c7bd56db66264f466edda6",
+  "size": 14964,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/word_count",
+  "id": "negatives/native/word_count/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/word_count/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4e8ee855d56e6ad62e78bf113ce2cfe6761ad5ca3e16c5f806040af8f8867c09",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8cf4ffc8437f7472cfe75035d0bb351d28dcc3e06f7d42763871b414c548ce68",
+  "size": 70440,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88ceb9a634cc6b1d45af60c84ef9b3444b8ff926cf253fb566b78267a48843bc",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "800f7a3c6accb1fa0c846f9f6df84c78543dde7ecf425167fd01eff403290829",
+  "size": 7920,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d6dfbfc09fe6ebf3e61ce5b55a16635c40394049eaed79c17b029f797d99d374",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "28df8c66dbf4d8afc66f396d0e80e74225191fac9095735ecbe1002220981988",
+  "size": 14996,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sort_ints",
+  "id": "negatives/native/sort_ints/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sort_ints/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "abebf32c813f331ba807af58fbfb06a68daa468d912f7d4e678f18c50bbf5ce0",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b61a7f48c725340fd7a5aac54c787fdbd85a02af324d54f6c0c349342a922e78",
+  "size": 70352,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3d96c9dd7804b8138e378abf98612e248cbc13aec14c9974da629cacd63f92a6",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "575a0c5dbb7148fa655de9242d992996fc607bc0d1be14510d73988fb0b1a940",
+  "size": 7824,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1f63f595afc5df233838400e1ba4a7b7021f031bc0693ff395559f077d08bf76",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6abe6fe76cc65d09fc55009c9de535d5116cb8bcb048dd6d2e66a3031208aa74",
+  "size": 14960,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/matrix_mul",
+  "id": "negatives/native/matrix_mul/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/matrix_mul/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5d97e516eeff43ad05f7778c486395ca4e8beefa39c63b4de047809b770880ea",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cc8618ca794befca38068bd612bd008ca942f1f50c2806585a33340064318cdf",
+  "size": 70272,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c9108c591a4cfaf404ba9f4908268c12f661669e1ed81a25a85a2d0d64d89679",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f684570514ac6c4a6ea25d49c4b4f9d08590fc8dd1f195d09df2563a6168ff7c",
+  "size": 7788,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "17ec392983e33193cc8faa475820d0cbcf441e7336004b60d2470d4615701227",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "deaa5cfa1554ef7010a2a123f1976f5363256f5db43571840cfc1785640e4a5f",
+  "size": 14884,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/fib_recursive",
+  "id": "negatives/native/fib_recursive/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/fib_recursive/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6c4cab17934afb8f978ad86413a064a9f47c171ff21e354f17036b2106e4353a",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20fad7b1c02fe45890a13550d4481de364155080654459677bafc98e7b4ec10a",
+  "size": 70368,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9c984a324f90cdceb1e93e4205521b071bffe70bfb6756bae6542c9b0042ab32",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8f6dc35553c4ce2f39ed2d62e4d30d5b6b4902abc9736409ccca62e8047cbf55",
+  "size": 7868,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fe06d8b05bdee671f9448aa62bfe82ac50a20783d773b9741c94e3b94b12bf33",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b92625348bd535bfb7897edd8caa9deddc7a3b5ef30c4f0123aeb80085716886",
+  "size": 14972,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/string_tokenizer",
+  "id": "negatives/native/string_tokenizer/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/string_tokenizer/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "250a0c21840b0cacfbdb898a43c42c464a3ae5ee69606703de49affa5217a862",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4ce1f423e61596877475c3113309ce472e92c7300ff067ae5613d0c99e731459",
+  "size": 70280,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2929b9c9b8e102c2a8404f32003a7dbaccf84baccd8cd9795323ff2324c25ed9",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "207b19ff49fa2182c6f5c0194f9bf99e7790903bcc6ad6601291af6d54d4137e",
+  "size": 7792,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d6e6145547a0f624286c3c3e1b8015ca803837322ede7f83cf8cc19dca6e4805",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7a4dbcb09a1b3c7c876971a92aedc0cd3cb4de726b79179288c4aa9001cdbc01",
+  "size": 14888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/crc32_table",
+  "id": "negatives/native/crc32_table/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/crc32_table/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d2f3951e001a1d9a37a0d92b677102926706261b2337c4616e00b670d7f94c68",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eae955c3318721d681997e07304276c0b473a99d6b146fecb53299a2cff33b6b",
+  "size": 70216,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "93c7d96f9cd8a54779dea0bda1225fe65f49413d5244f2c20791aa8f834f017f",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3099b6ad45e5993af3f3e3b45d2ea75a0babf2a9988ab8dec389e019f212063c",
+  "size": 7744,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8975f3939fb2db50604b3feda6271113f91f0f8623926fad51d7f236b3b722a9",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8e791491766c0e93ea8b2d94b7ae6ac0d91b8482a92853f81b5a1e1729a66c4e",
+  "size": 14896,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/adler32",
+  "id": "negatives/native/adler32/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/adler32/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "61dac8b4ba22988acb9df2b50c09b9d7ca07ed82dd1f59d5b9c617b2fb927aa1",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3b54fccf9c4c030e1b4d318b9d2e80e791bcd69755d5564674a400eff36f6a5c",
+  "size": 70280,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a8b429a78c6566421fcc86e36015d5dc45c742c5ab728189767a9569fae15e9f",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c7aae0c57ebb95a6e9e1eb8def2505b2005c92dfc49d4e9f04324d451937ae1f",
+  "size": 7788,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c66037f3de6da45001d8167a88f4fde51a576934842e0e96d1e06063690cff99",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1662016e555d18793683649f4a70634828fdc092235ea60cd6397e8366bdcf5e",
+  "size": 14888,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/sine_table",
+  "id": "negatives/native/sine_table/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/sine_table/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c0d01e1acfdef2866076eed06b9be8c447d8a7d488069a0bcdf94c765e9acfe0",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26e62b2ec6633441104202ac32764cc9fd448b2bd1d97267d4a51d078631efe0",
+  "size": 70280,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "52088b0d8ef22264079aa360ff0532e6e90e3d22edeede977591b069eb4029b4",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "06616b40736d7b08bf7ad456562ca553a4d252e59c65d7732483d035112c3b6e",
+  "size": 7796,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f335cb449c814f6baac7a5c4e2428b2a7e18eee49e916fec6d0ebaa5a03b5737",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d0c0f1c8c62366174a694cdc12be506e32a29b6b4e3945943bff390b6edcc5fb",
+  "size": 14932,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/random_sbox_lookalike",
+  "id": "negatives/native/random_sbox_lookalike/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/random_sbox_lookalike/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ba94fa13562c2ff37cc636346ea6c7bc5aec0254f304112794f564e0392192c1",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ce42b26ea7ed04f1a4f56fe194481c3ab959e0e28a81e295acb692c706faeb98",
+  "size": 70264,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a10609537e8c003d215c50eb547cdf6763af0c16cff648f07c74c698958bff5d",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "76242c6a90bbd74876711e3edada53b06886541a4c1d7fc6d580e5d4c3399c7b",
+  "size": 7780,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fdd30bd1c11fead28e8feb3f4a547d8ef1088e72067d67f399d8c9e6862506eb",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "51289dcd804070838ef50005ea25ae88eb0a68423f051b0cd5e217c0ff6ede76",
+  "size": 14892,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/doc_strings_only",
+  "id": "negatives/native/doc_strings_only/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/doc_strings_only/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0faef4301e1db510769ef14dfc89de5b370cfca7d7c0a250d16672e864bc25d1",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bf6a734407a6fd5da636f68d995ef572894ad8f40dd7f6fd9c0ef85128277e1c",
+  "size": 70240,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8609625571f0c9ff13aa6f19e2b3270c88e882fcb0dff1d4c982501f4d134c96",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cee55e973eec74621da0c9c48225ccd1cee1479044f24fe06320baafe1802c08",
+  "size": 7856,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a927a95d0a29eeff931baec5499ce6b3e1d46c49945b9a6d34323216744f3e47",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a5ac6d407505a897d3e1ba6116d62f22f261b3aa0c448b515ed886ef9a340b23",
+  "size": 14964,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/aes_encrypt_function_name_decoy",
+  "id": "negatives/native/aes_encrypt_function_name_decoy/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/aes_encrypt_function_name_decoy/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "08583856ce1a9d380a217079b7e800aff593b0361c12ad17d67f45e6d4063edf",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b4b50e57afa4d3ca9947f277ec1012f6e43c73c0a94e75e68946af9372c6ebcf",
+  "size": 70232,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bd8d2a417623fa4d202b3bad94389ff434b5180d30844b2408249b8217e35a77",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cfd43acc1acc47044320c88aec5d9b5f6cac63c52e39365cb3ef143837a77454",
+  "size": 7760,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "552df395cfec70e223881653697a5445278ea7c9a10fdccd8aa7c917207f11df",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cd049cbc9e334e46343ddce29bd06cd5b849cc0e624b4efc072543056db7af5e",
+  "size": 14872,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/large_noncrypto_prime",
+  "id": "negatives/native/large_noncrypto_prime/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/large_noncrypto_prime/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9c8d764b4b1c79f12ebacbd2278c17bb523439c0e4633064cb699b3f71613961",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/aarch64-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/aarch64-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d5a852f869d91d5126192dd18b1e0478ab7797c100a08832c1bd963dc7910b29",
+  "size": 70224,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/aarch64-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/aarch64-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (aarch64-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5135bcaba6fc4d2319e5cd637d4bde1a109b2c4978ec367c10feab8ca6723d82",
+  "size": 67416,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/armv7-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/armv7-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f4ae0c64583057c3de307c53e52527d3a598ff779b6e95f2cfdadc1c4641bdd3",
+  "size": 7748,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/armv7-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/armv7-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (arm-linux-gnueabihf-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f375c4e40312e4b58baee29ac0cb04cfd548d81cc3fdd8f427a11769a31ad61f",
+  "size": 5468,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/i386-gcc-O2",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/i386-gcc-O2",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "75ab654d5e8c2cd12e294af131a22a5e8f39f964101f82b5f57f3e45cd6da520",
+  "size": 14860,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/oid_name_table_only",
+  "id": "negatives/native/oid_name_table_only/i386-gcc-O2-stripped",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "negatives/native/oid_name_table_only/i386-gcc-O2-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (i686-linux-gnu-gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3f4028573777f512ab6751c2e2383f1521c6cf97a521f9a9bca4df00baa60007",
+  "size": 13600,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/md5_cache_key",
+  "id": "negatives/native/md5_cache_key/gcc-static",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later (mbed TLS)"
+  ],
+  "path": "negatives/native/md5_cache_key/gcc-static",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5264cd183ca02fffd50ca846a953fda8c6b475c5bb6cc6456354c42a76dbe2be",
+  "size": 21112,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/md5_cache_key",
+  "id": "negatives/native/md5_cache_key/gcc-static-stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later (mbed TLS)"
+  ],
+  "path": "negatives/native/md5_cache_key/gcc-static-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fcb2a093033d8c373492c2c97a44dd5f7f3e91c9c383225b98ffd6ea128dfe9e",
+  "size": 18488,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/md5_cache_key",
+  "id": "negatives/native/md5_cache_key/gcc-dyn",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later (mbed TLS)"
+  ],
+  "path": "negatives/native/md5_cache_key/gcc-dyn",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "22c123c6dd766eb73f09a7b367c29dd4cf77900662e82a7c919ef972be1ee021",
+  "size": 16064,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/md5_cache_key",
+  "id": "negatives/native/md5_cache_key/gcc-dyn-stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later (mbed TLS)"
+  ],
+  "path": "negatives/native/md5_cache_key/gcc-dyn-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "65c14af780e38f9d8fd01e22bb1cd3aa606b559b94a113b208eb5fb82f69b23e",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/md5_cache_key",
+  "id": "negatives/native/md5_cache_key/clang-static",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later (mbed TLS)"
+  ],
+  "path": "negatives/native/md5_cache_key/clang-static",
+  "recipe": "generators/negatives/gen_negatives.py (clang, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e66fe9d87c0e1af964b527b0ae2bffcbf950524786df8dbc7a5ff44e104d4fd6",
+  "size": 17208,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/md5_cache_key",
+  "id": "negatives/native/md5_cache_key/clang-static-stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later (mbed TLS)"
+  ],
+  "path": "negatives/native/md5_cache_key/clang-static-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6184ba15c9f91ea015767644cd0f4466a4ae87d48a33dc4f8587fedf7a0e9f1b",
+  "size": 14520,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/md5_cache_key",
+  "id": "negatives/native/md5_cache_key/clang-dyn",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later (mbed TLS)"
+  ],
+  "path": "negatives/native/md5_cache_key/clang-dyn",
+  "recipe": "generators/negatives/gen_negatives.py (clang, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "77ea7a740bac48b709e9764b8f22da04d5cfba474df8cfd903fe6fda3c354bd2",
+  "size": 16040,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/md5_cache_key",
+  "id": "negatives/native/md5_cache_key/clang-dyn-stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later (mbed TLS)"
+  ],
+  "path": "negatives/native/md5_cache_key/clang-dyn-stripped",
+  "recipe": "generators/negatives/gen_negatives.py (clang, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e094fc3d41a9b644be6416da1246c0410d08966e2756174b501344c16966064",
+  "size": 14424,
+  "type": "negative"
+ }
+]

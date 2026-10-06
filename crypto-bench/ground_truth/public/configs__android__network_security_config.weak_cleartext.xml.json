@@ -1,0 +1,29 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Android network_security_config.xml); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [],
+ "group": "cfg/android_nsc/weak_cleartext",
+ "input_id": "configs/android/network_security_config.weak_cleartext.xml",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": true,
+ "sha256": "21628cb731a5e511adb1b43644cd4c0fc16f56593d5c9fb48179f4571a264e75",
+ "split": "public",
+ "tags": [
+  "android",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "cleartext-traffic-permitted",
+   "source": "Android Network Security Configuration documentation (cleartextTrafficPermitted)"
+  },
+  {
+   "id": "user-ca-trusted",
+   "source": "Android Network Security Configuration documentation (trust-anchors user)"
+  }
+ ]
+}

@@ -227,8 +227,8 @@ class Matcher:
             if any(hits(t.canon, d) for d, _ in decoys):
                 scored.append(t)
                 continue
-            matches_exp = any(t.canon.family == e.canon.family for e in exp)
-            if not matches_exp and (is_also(t.canon) or is_ignored_nonsec(t.canon)):
+            is_expected = any(t.canon.algorithm == e.canon.algorithm for e in exp)
+            if not is_expected and (is_also(t.canon) or is_ignored_nonsec(t.canon)):
                 res.ignored.append(_label(t.canon))
                 continue
             scored.append(t)
@@ -271,6 +271,8 @@ class Matcher:
         for ti, t in enumerate(tool):
             if ti in matched_t:
                 continue
+            if self._generic_l2(t.canon) and t.canon.family in e_fam:
+                continue            # family-level report ("AES"): correct but uncommitted, neutral at level 3
             rels = [self._l3_relation(t.canon, e.canon) for e in exp]
             if "coarse" in rels and "conflict" not in rels and "exact" not in rels:
                 continue            # right algorithm, did not commit to the fixed parameters: neutral

@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against BLAKE3 1.5.4 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "BLAKE3",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 6: blake3_hasher_init(&h)",
+   "family": "BLAKE3",
+   "usage": "called"
+  }
+ ],
+ "group": "app/blake3-1.5.4/hash",
+ "input_id": "native/apps/blake3-1.5.4/x86_64-gcc-O2/hash.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "BLAKE3",
+   "version": "1.5.4"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "54c29dfad3399030d574776daac49acf1f14955e522b5f40b9fb9196c7a908f6",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

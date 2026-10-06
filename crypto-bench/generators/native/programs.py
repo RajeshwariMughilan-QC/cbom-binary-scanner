@@ -264,6 +264,8 @@ def build_programs(libs):
                 if not findings:
                     continue
                 cats = {"dyn": ["native-api"], "static": (["native-constants"] if strip else ["native-api", "native-symbols", "native-constants"])}[link]
+                if link == "static":
+                    cats = cats + ["library-version"]
                 also = []
                 if link == "static":
                     sl = selnames.setdefault(vn, load_selflist(libdir_, vn))
@@ -306,7 +308,11 @@ def build_libraries(libs):
                 continue
             vn = pdir.name
             v = V(vn)
-            sl = json.loads((pdir / "selflist.json").read_text())
+            try:
+                sl = json.loads((pdir / "selflist.json").read_text())
+            except Exception:
+                print("skip (selflist unreadable)", pdir)
+                continue
             canon, bad = names_to_canon(sl["names"])
             unmapped_total.setdefault(libdir, set()).update(bad)
             files = []
@@ -334,7 +340,7 @@ def build_libraries(libs):
                             if c.family in ("Protocol", "Format") or c.kind != "crypto":
                                 continue
                             findings.append(F(cid, "present", ev, "native-library-content"))
-                    cats = ["native-library-content", "native-constants"] + ([] if strip else ["native-symbols"])
+                    cats = ["native-library-content", "native-constants", "library-version"] + ([] if strip else ["native-symbols"])
                     em.emit(iid, tmp, type="native-elf", group=f"lib/{libdir}", categories=cats, findings=findings,
                             derivation=("Ground truth is the library's own build-time self-description: " + sl["command"] + ". Names are mapped to the vocabulary; names outside the vocabulary are not scored."
                                         if not crypto_free else "Crypto-free library (negative): contains no cryptographic algorithm."),

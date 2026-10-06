@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DH-ffdhe2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: DH_new_by_nid(NID_ffdhe2048)",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-ffdhe3072",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: DH_new_by_nid(NID_ffdhe3072)",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-modp2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: BN_get_rfc3526_prime_2048(NULL)",
+   "family": "DH",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/dh_ffdhe2048+dh_ffdhe3072+dh_modp2048",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/dh_ffdhe2048+dh_ffdhe3072+dh_modp2048.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a0009b3df76e358bfc4353a0650e2d07f55743eac1e587bb371e025b955df561",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

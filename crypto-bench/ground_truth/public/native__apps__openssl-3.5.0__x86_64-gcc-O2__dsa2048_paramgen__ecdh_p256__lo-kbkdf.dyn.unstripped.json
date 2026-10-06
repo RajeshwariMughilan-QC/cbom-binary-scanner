@@ -1,0 +1,76 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: DSA_generate_parameters_ex(d, 2048",
+   "family": "DSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ecdh(NID_X9_62_prime256v1)",
+   "family": "ECDH",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ecdh(NID_X9_62_prime256v1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "KBKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 94: address of EVP_KDF_fetch stored in a volatile sink, never called",
+   "family": "KBKDF",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/dsa2048_paramgen+ecdh_p256__lo-kbkdf",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/dsa2048_paramgen+ecdh_p256__lo-kbkdf.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ec91bbfee8a97b3fc164fe6e60f086393ed0bd696193d61abe871f3a3cad46ba",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

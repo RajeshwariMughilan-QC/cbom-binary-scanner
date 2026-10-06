@@ -1,0 +1,63 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -H -f known_hosts` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "known_hosts built from the first three .pub files, hashed with ssh-keygen -H",
+   "family": "RSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "known_hosts built from the first three .pub files, hashed with ssh-keygen -H",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "known_hosts built from the first three .pub files, hashed with ssh-keygen -H",
+   "family": "RSA",
+   "params": {
+    "key_bits": 3072
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -H hashes host names with HMAC-SHA1 (OpenSSH manual)",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/known_hosts",
+ "input_id": "keys/ssh/known_hosts_hashed",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "592986c3bf28a0e4935ad588b2422228a05966a89313fecf20b40d1c8a02f816",
+ "split": "public",
+ "tags": [
+  "known_hosts"
+ ],
+ "type": "key"
+}

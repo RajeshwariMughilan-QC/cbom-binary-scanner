@@ -1,0 +1,81 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_chacha20_poly1305()",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 87: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "family": "CMAC",
+   "params": {
+    "cipher": "AES-128"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 87: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DES-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 91: EVP_des_cbc()",
+   "family": "DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 100: address of EVP_blake2s256 stored in a volatile sink, never called",
+   "family": "BLAKE2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/chacha20_poly1305+cmac_aes128+des_cbc__lo-blake2s256",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+des_cbc__lo-blake2s256.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bb2cd7d1274e1897b23367c1d826757a6607814848dc92a2de5e466aae62be27",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

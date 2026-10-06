@@ -1,0 +1,28 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Android network_security_config.xml); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "<pin digest=\"SHA-256\"> in pin-set (certificate pinning digest)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/android_nsc/strong_pinned",
+ "input_id": "configs/android/network_security_config.strong_pinned.xml",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "33ddb7033667846c882400bb132ade73f6103dda49b736f49d1ae9b31c16b71a",
+ "split": "public",
+ "tags": [
+  "android",
+  "strong"
+ ],
+ "type": "config"
+}

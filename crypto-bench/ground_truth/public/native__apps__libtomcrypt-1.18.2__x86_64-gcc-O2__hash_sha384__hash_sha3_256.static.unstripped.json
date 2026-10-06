@@ -1,0 +1,87 @@
+{
+ "also_present": [
+  "AES",
+  "BLAKE2b",
+  "BLAKE2s",
+  "Blowfish",
+  "CAST5",
+  "Camellia",
+  "ChaCha20",
+  "DES",
+  "DH",
+  "ECC",
+  "Fortuna",
+  "HKDF",
+  "MD2",
+  "MD4",
+  "MD5",
+  "Poly1305",
+  "RC2",
+  "RC4",
+  "RIPEMD-160",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-3",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "Tiger",
+  "Twofish",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibTomCrypt 1.18.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 12: tc_hash(&sha384_desc)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 16: tc_hash(&sha3_256_desc)",
+   "family": "SHA-3",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libtomcrypt-1.18.2/hash_sha384+hash_sha3_256",
+ "input_id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.static.unstripped",
+ "libraries": [
+  {
+   "name": "LibTomCrypt",
+   "version": "1.18.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6bfd086052f047a306df221b4a358b71415da38d0f839364bd3b6510580fe7ff",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,38 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "Artefact created by `openssl dsaparam 2048; openssl req -x509 -newkey dsa:param -nodes -days 3650 -sha256` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "generating command: openssl dsaparam 2048; openssl req -x509 -newkey dsa:param -nodes -days 3650 -sha256",
+   "family": "DSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "-sha256",
+   "family": "SHA-2",
+   "usage": "present"
+  }
+ ],
+ "group": "cert/dsa2048_sha256",
+ "input_id": "certs/x509/pem/dsa2048_sha256.crt",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "95dbfa7e8a6bee24e3492ee727287cb39a8c6f50daf15d246fdbc4923ab5e12b",
+ "split": "public",
+ "tags": [
+  "strong"
+ ],
+ "type": "cert"
+}

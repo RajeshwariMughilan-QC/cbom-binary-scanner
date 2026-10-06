@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "MD4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_MD_MD4",
+   "family": "MD4",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/md_md4",
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/md_md4.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b95e5c7e1b25acf3f2300aa048ca25d9c421d1d8594d44daade1a0eb0a407bea",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,82 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DH-ffdhe2048",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: MBEDTLS_DHM_RFC7919_FFDHE2048_P_BIN",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-modp2048",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 46: MBEDTLS_DHM_RFC3526_MODP_2048_P_BIN",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 52: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP256R1",
+   "family": "ECDSA",
+   "params": {
+    "curve": "brainpoolP256r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "brainpoolP256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 52: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP256R1",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 52: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP256R1",
+   "family": "DRBG",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/dh_ffdhe2048+dh_modp2048+ecdsa_bp256",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+ecdsa_bp256.static.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "47c5edc99c43c5b6f43bdd6195f5bbe48b57a693fafe4c86ce533368ad2d519b",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

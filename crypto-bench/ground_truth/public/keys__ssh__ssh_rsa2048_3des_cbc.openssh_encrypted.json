@@ -1,0 +1,53 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t rsa -b 2048 -Z 3des-cbc -a 16 -N <pw>` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t rsa -b 2048",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -Z 3des-cbc",
+   "family": "3DES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -a 16 (bcrypt_pbkdf, OpenSSH new key format)",
+   "family": "bcrypt",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_rsa2048_3des_cbc",
+ "input_id": "keys/ssh/ssh_rsa2048_3des_cbc.openssh_encrypted",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8e834351c467bf57809971244a47cb74550b723ebe484c87ef179bb097c457ce",
+ "split": "public",
+ "tags": [
+  "encrypted",
+  "openssh-format"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "ssh-cbc-cipher",
+   "source": "CPNI-957037 / OpenSSH deprecation of CBC ciphers (CVE-2008-5161)"
+  }
+ ]
+}

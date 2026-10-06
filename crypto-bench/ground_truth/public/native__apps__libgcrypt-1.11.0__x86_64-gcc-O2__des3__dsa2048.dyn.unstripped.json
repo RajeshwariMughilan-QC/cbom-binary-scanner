@@ -1,0 +1,59 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_CIPHER_3DES, GCRY_CIPHER_MODE_CBC",
+   "family": "3DES",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 27: (genkey (dsa (nbits 4:2048)))",
+   "family": "DSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/des3+dsa2048",
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/des3+dsa2048.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e415122578719ed7fb56d385bb9a764d6f2f0b61b0f6417f6297730ee1aed4d7",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

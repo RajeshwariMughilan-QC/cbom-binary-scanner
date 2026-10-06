@@ -1,0 +1,40 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "bc1ca30b1b2654e4e7daf2492c0d204200e55137f23fda6b7142fd7d523bd6b4"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: function prototypes declared in monocypher.h. Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [],
+ "group": "lib/monocypher-4.0.2",
+ "input_id": "native/libs/monocypher-4.0.2/x86_64-gcc-O2/libmonocypher.a.unstripped",
+ "libraries": [
+  {
+   "name": "Monocypher",
+   "version": "4.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": true,
+ "sha256": "0b80171837b700df9abddd9367271184fcc6842bd01c767c86bfbe1529bb41d3",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

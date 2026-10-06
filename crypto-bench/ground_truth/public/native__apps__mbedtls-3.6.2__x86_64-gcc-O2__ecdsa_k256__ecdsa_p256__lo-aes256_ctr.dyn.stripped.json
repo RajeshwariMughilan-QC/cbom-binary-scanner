@@ -1,0 +1,92 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256K1",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256k1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256K1",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256K1",
+   "family": "DRBG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256R1",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256R1",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 53: address of mbedtls_aes_crypt_ctr stored in a volatile sink, never called",
+   "family": "AES",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/ecdsa_k256+ecdsa_p256__lo-aes256_ctr",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256__lo-aes256_ctr.dyn.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e5069cb4e2d3035cb20f54c14bd0986758a6e1be0c1f71700ede9824709231c4",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

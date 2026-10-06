@@ -1,0 +1,44 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t ed25519 -Z aes128-ctr -a 16 -N <pw>` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ed25519",
+   "family": "EdDSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CTR",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -Z aes128-ctr",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -a 16 (bcrypt_pbkdf, OpenSSH new key format)",
+   "family": "bcrypt",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_ed25519255_aes128_ctr",
+ "input_id": "keys/ssh/ssh_ed25519255_aes128_ctr.openssh_encrypted",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1e9a40387c2710a9d4f7270fa8d234ca92ac93566586284bd37ef42c2209f1e9",
+ "split": "public",
+ "tags": [
+  "encrypted",
+  "openssh-format"
+ ],
+ "type": "key"
+}

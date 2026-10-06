@@ -21,8 +21,8 @@ from scorer.vocabulary import Vocabulary  # noqa: E402
 
 VOCAB = Vocabulary()
 INPUTS = Path(os.environ.get("BENCH_INPUTS", ROOT / "inputs"))
-GT_DIR = ROOT / "ground_truth" / "public"
-PARTS_DIR = ROOT / "manifest_parts"
+GT_DIR = Path(os.environ.get("BENCH_GT_DIR", ROOT / "ground_truth" / "public"))
+PARTS_DIR = Path(os.environ.get("BENCH_PARTS_DIR", ROOT / "manifest_parts"))
 SOURCE_DATE_EPOCH = "1700000000"           # 2023-11-14T22:13:20Z, used by every reproducible build
 
 
@@ -102,6 +102,8 @@ class Emitter:
         if weaknesses:
             gt["weaknesses"] = list(weaknesses)
         GT_DIR.mkdir(parents=True, exist_ok=True)
+        if "BENCH_GT_DIR" not in os.environ:
+            (ROOT / "ground_truth" / "holdout" / (safe_name(input_id) + ".json")).unlink(missing_ok=True)
         (GT_DIR / (safe_name(input_id) + ".json")).write_text(json.dumps(gt, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         self.parts.append({"id": input_id, "path": input_id, "type": type, "group": group, "sha256": digest,
                            "size": dst.stat().st_size, "recipe": recipe, "licences": sorted(set(licences)),

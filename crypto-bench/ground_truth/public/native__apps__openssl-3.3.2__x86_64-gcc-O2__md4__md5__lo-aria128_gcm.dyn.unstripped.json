@@ -1,0 +1,62 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "MD4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_md4()",
+   "family": "MD4",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_md5()",
+   "family": "MD5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ARIA-128-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 94: address of EVP_aria_128_gcm stored in a volatile sink, never called",
+   "family": "ARIA",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.3.2/md4+md5__lo-aria128_gcm",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md4+md5__lo-aria128_gcm.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "81ae5276cbdc972c58841eb899f6f530de5f5c58eeda3bb1a14e5946a176aa81",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

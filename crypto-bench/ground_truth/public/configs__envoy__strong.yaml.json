@@ -1,0 +1,103 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Envoy tls_params); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: enables TLSv1.2. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: enables TLSv1.3. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "ECDSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: cipher list names ECDHE-RSA-AES256-GCM-SHA384. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: cipher list names ECDHE-RSA-AES256-GCM-SHA384. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls_params: cipher list names ECDHE-RSA-AES256-GCM-SHA384. Envoy v1.30 TlsParameters (tls_minimum_protocol_version; envoy API docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/envoy/strong",
+ "input_id": "configs/envoy/strong.yaml",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  }
+ ],
+ "sha256": "84432291e296f49d9285fe8e440f96484e1938ae381016a5aa534d64038c7e3c",
+ "split": "public",
+ "tags": [
+  "strong"
+ ],
+ "type": "config"
+}

@@ -1,0 +1,62 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Monocypher 4.0.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 9: CRYPTO_ARGON2_ID",
+   "family": "Argon2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 13: crypto_blake2b(",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "XChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 21: address of crypto_aead_lock stored in a volatile sink, never called",
+   "family": "ChaCha",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/monocypher-4.0.2/argon2+blake2b__lo-aead_xchacha20poly1305",
+ "input_id": "native/apps/monocypher-4.0.2/x86_64-gcc-O2/argon2+blake2b__lo-aead_xchacha20poly1305.dyn.stripped",
+ "libraries": [
+  {
+   "name": "Monocypher",
+   "version": "4.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b36443f136399c7ae6f317efa9fe4a3f18ed7aca7a7362828337ba5c61e838d4",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

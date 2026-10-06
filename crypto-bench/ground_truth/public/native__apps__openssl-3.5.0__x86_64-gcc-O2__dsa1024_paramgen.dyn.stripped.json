@@ -1,0 +1,48 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: DSA_generate_parameters_ex(d, 1024",
+   "family": "DSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/dsa1024_paramgen",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/dsa1024_paramgen.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "326ec25d2707633a5d6a9d0672982a2e4152484c8953acae19385a3dc4759c18",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

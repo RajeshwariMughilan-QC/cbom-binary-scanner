@@ -1,0 +1,74 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Schannel registry export (.reg, UTF-16)); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "SSLv3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\SSL 3.0\\Server Enabled=0: disables SSLv3. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\TLS 1.0\\Server Enabled=0: disables TLSv1. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\TLS 1.1\\Server Enabled=0: disables TLSv1.1. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\TLS 1.2\\Server Enabled=1: enables TLSv1.2. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/schannel/legacy_off_tls12_on",
+ "input_id": "configs/schannel/legacy_off_tls12_on.reg",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "SSL",
+   "status": "disabled",
+   "version": "3.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  }
+ ],
+ "sha256": "303f68173dc3883365237234ae0f9ad2243678b000c530a743c7406694b35d38",
+ "split": "public",
+ "tags": [
+  "strong",
+  "windows"
+ ],
+ "type": "config"
+}

@@ -1,0 +1,61 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t ecdsa -b 256 -m PEM -N <pw>` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ecdsa -b 256",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ecdsa -b 256",
+   "family": "EC-curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -m PEM encrypted private keys use DEK-Info AES-128-CBC (OpenSSH default)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "PEM EVP_BytesToKey KDF uses MD5",
+   "family": "MD5",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_ecdsa256_pem",
+ "input_id": "keys/ssh/ssh_ecdsa256_pem.pem_encrypted",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "12aa3cef3058b049b9fa0bcf19193dccc2aaa5e8794dedc2fec3c0d40284fe7f",
+ "split": "public",
+ "tags": [
+  "encrypted",
+  "pem"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "key-encryption-weak-kdf",
+   "source": "NIST SP 800-132 (single-iteration MD5/SHA-1 key derivation, e.g. OpenSSL traditional PEM)"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Camellia-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_camellia_setkey_enc(&c, K, 128)",
+   "family": "Camellia",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_chacha20_crypt(",
+   "family": "ChaCha",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/camellia128_cbc+chacha20",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "32b3674ba0920f3d6526247560c075df58c56d612c58f7e0fdc108c7891b2ca3",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

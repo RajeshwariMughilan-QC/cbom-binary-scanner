@@ -1,0 +1,40 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "a6c4e8dcb6c7f4b9b67e2c8b43069d65b548970ca17847e3b1e031d3ffdd874a"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration. Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [],
+ "group": "lib/botan-3.6.1",
+ "input_id": "native/libs/botan-3.6.1/x86_64-gcc-O2/libbotan-3.a.unstripped",
+ "libraries": [
+  {
+   "name": "botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": true,
+ "sha256": "e4a4ca1d5ec9d2c6bb4cffb76289a1eb26d974275e126b720619dd2ae6aa286b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

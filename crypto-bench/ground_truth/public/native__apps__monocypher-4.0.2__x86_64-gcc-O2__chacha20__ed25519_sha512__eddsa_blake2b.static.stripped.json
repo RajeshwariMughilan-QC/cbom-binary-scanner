@@ -1,0 +1,69 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Monocypher 4.0.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 9: crypto_chacha20_djb(",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 13: crypto_ed25519_sign(",
+   "family": "EdDSA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 13: crypto_ed25519_sign(",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "EdDSA",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 17: crypto_eddsa_sign(",
+   "family": "EdDSA",
+   "usage": "called"
+  }
+ ],
+ "group": "app/monocypher-4.0.2/chacha20+ed25519_sha512+eddsa_blake2b",
+ "input_id": "native/apps/monocypher-4.0.2/x86_64-gcc-O2/chacha20+ed25519_sha512+eddsa_blake2b.static.stripped",
+ "libraries": [
+  {
+   "name": "Monocypher",
+   "version": "4.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "17e75ec02802d126346ecdb7b39e4444cea17a1e8a9dd8128cb0f313bd1f2af5",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -201,7 +201,9 @@ def build_wolfssl(v, name, prefix, log):
     flags = ("--enable-all --enable-arc4 --enable-camellia --enable-sm4 --enable-sm3 --enable-sm2 --enable-ripemd --enable-blake2 --enable-blake2s --enable-md2 --enable-md4 "
              "--enable-xts --enable-aeskeywrap --enable-aessiv --enable-aesocb --enable-aesccm --enable-aesctr --enable-xchacha --enable-curve448 --enable-ed448 --enable-scrypt --enable-pwdbased --enable-sha3 --enable-shake128 --enable-shake256 "
              "--enable-dh --enable-ecccustcurves --enable-brainpool --enable-cmac --enable-siphash --enable-hkdf --enable-srp --enable-kyber --enable-dilithium")
-    sh(f"./configure --host={v.host} --prefix={prefix} --enable-static --enable-shared --disable-examples {flags} {hw} CC='{v.CC}' CFLAGS='{v.cflags}'", src, v, log)
+    helptxt = subprocess.run("./configure --help", shell=True, cwd=src, capture_output=True, text=True).stdout
+    flags = " ".join(f for f in (flags + " " + hw).split() if f.split("=")[0] in helptxt)
+    sh(f"./configure --host={v.host} --prefix={prefix} --enable-static --enable-shared --disable-examples {flags} CC='{v.CC}' CFLAGS='{v.cflags}'", src, v, log)
     sh(f"make -j{JOBS}", src, v, log)
     sh("make install", src, v, log)
     names = []
@@ -244,20 +246,19 @@ int main(void){ gcry_check_version(NULL); const char*n; int i;
  for(i=1;i<500;i++){ if(gcry_md_test_algo(i)==0 && (n=gcry_md_algo_name(i)) && *n && n[0]!='?') printf("md %s\n",n);}
  for(i=1;i<500;i++){ if(gcry_pk_test_algo(i)==0 && (n=gcry_pk_algo_name(i)) && *n && n[0]!='?') printf("pk %s\n",n);}
  for(i=1;i<500;i++){ if(gcry_mac_test_algo(i)==0 && (n=gcry_mac_algo_name(i)) && *n && n[0]!='?') printf("mac %s\n",n);}
- for(i=1;i<500;i++){ if(gcry_kdf_test_algo(i)==0) printf("kdf %d\n",i);} return 0;}''')
+ return 0;}''')
     exe = WORK / f"gcry_list-{v.name}"
     sh(f"{v.CC} -I{prefix}/include {prog} -o {exe} -L{prefix}/lib -lgcrypt -lgpg-error -Wl,-rpath,{prefix}/lib", WORK, v, log)
     out = run_target(v, str(exe), {"LD_LIBRARY_PATH": f"{prefix}/lib"})
     names = [l.split(" ", 1)[1].strip() for l in out.splitlines() if l.startswith(("cipher ", "md ", "pk ", "mac "))]
-    return {"command": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API)", "names": sorted(set(names)),
-            "kdf_ids": [l for l in out.splitlines() if l.startswith("kdf ")]}
+    return {"command": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API)", "names": sorted(set(names))}
 
 
 def build_nettle(v, name, prefix, log):
     src = extract(name, WORK / f"{name}-{v.name}")
     mini = "--enable-mini-gmp" if v.cross else ""
     hw = "" if v.hw else "--disable-assembler"
-    sh(f"./configure --host={v.host} --prefix={prefix} --enable-static --enable-shared --disable-documentation {mini} {hw} CC='{v.CC}' CFLAGS='{v.cflags}'", src, v, log)
+    sh(f"./configure --host={v.host} --prefix={prefix} --libdir={prefix}/lib --enable-static --enable-shared --disable-documentation {mini} {hw} CC='{v.CC}' CFLAGS='{v.cflags}'", src, v, log)
     sh(f"make -j{JOBS} && make install", src, v, log)
     prog = WORK / f"nettle_list-{v.name}.c"
     prog.write_text(r'''#include <stdio.h>
@@ -343,8 +344,8 @@ def build_monocypher(v, name, prefix, log):
 
 def build_bearssl(v, name, prefix, log):
     src = extract(name, WORK / f"{name}-{v.name}")
-    sh(f"make -j{JOBS} CC='{v.CC}' AR='{v.AR}' LD='{v.CC}' CFLAGS='{v.cflags} -fPIC -W -Wall' LDFLAGS='' lib dll 2>&1 | tail -3 || true; make -j{JOBS} CC='{v.CC}' AR='{v.AR}' LD='{v.CC}' CFLAGS='{v.cflags} -fPIC' lib", src, v, log)
-    sh(f"mkdir -p {prefix}/lib {prefix}/include && cp build/libbearssl.a {prefix}/lib/ && (cp build/libbearssl.so {prefix}/lib/ || {v.CC} -shared -o {prefix}/lib/libbearssl.so -Wl,--whole-archive build/libbearssl.a -Wl,--no-whole-archive) && cp inc/*.h {prefix}/include/", src, v, log)
+    sh(f"make -j{JOBS} CC='{v.CC}' AR='{v.AR}' LD='{v.CC}' CFLAGS='{v.cflags} -fPIC' lib", src, v, log)
+    sh(f"mkdir -p {prefix}/lib {prefix}/include && cp build/libbearssl.a {prefix}/lib/ && {v.CC} -shared -o {prefix}/lib/libbearssl.so -Wl,--whole-archive build/libbearssl.a -Wl,--no-whole-archive && cp inc/*.h {prefix}/include/", src, v, log)
     names = sorted(p.stem for p in (src / "inc").glob("bearssl_*.h"))
     return {"command": "ls inc/bearssl_*.h (one public header per primitive family)", "names": names}
 
@@ -453,6 +454,12 @@ def build_one(lib, vname):
 
 
 if __name__ == "__main__":
+    import fcntl
+    _lock = open("/root/libs_build.lock", "w")
+    try:
+        fcntl.flock(_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("another libs.py build is already running")
     a = sys.argv[1:]
     if not a or a[0] == "list":
         for k, vs in DEFAULT_MATRIX.items():

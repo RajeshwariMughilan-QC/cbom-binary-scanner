@@ -1,0 +1,67 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_MAC_HMAC_SHA512",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_MAC_HMAC_SHA512",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "IDEA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 27: GCRY_CIPHER_IDEA, GCRY_CIPHER_MODE_CBC",
+   "family": "IDEA",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/hmac_sha512+idea",
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/hmac_sha512+idea.dyn.stripped",
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "43ec6011185d5845014ab9316504dc4a50b1f78cd4914546085856d109aa641a",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

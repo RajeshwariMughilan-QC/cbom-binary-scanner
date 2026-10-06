@@ -1,0 +1,136 @@
+{
+ "categories": [
+  "config-tls",
+  "containers"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (nginx with an include directive); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): enables TLSv1. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): enables TLSv1.1. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): enables TLSv1.2. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names AES128-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names AES128-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "SHA-1",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names DES-CBC3-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "3DES",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/nginx/include_weak",
+ "input_id": "configs/nginx/include_weak.tar",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  }
+ ],
+ "sha256": "6e49401ec9b05ea35071012d68a52ecaf16e2e3dba37e1894ddd5cf7523cee9a",
+ "split": "public",
+ "tags": [
+  "include",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "tls-1.0-enabled",
+   "source": "RFC 8996 (TLS 1.0 deprecated)"
+  },
+  {
+   "id": "tls-1.1-enabled",
+   "source": "RFC 8996 (TLS 1.1 deprecated)"
+  },
+  {
+   "id": "weak-cipher-cbc-sha1",
+   "source": "RFC 9325 (CBC-mode suites discouraged)"
+  },
+  {
+   "id": "weak-cipher-3des",
+   "source": "NIST SP 800-131A Rev.2 / Sweet32 (CVE-2016-2183)"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Traefik tls.options); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: enables TLSv1.2. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: enables TLSv1.3. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "ECDSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "ChaCha",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/traefik/strong",
+ "input_id": "configs/traefik/strong.toml",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  }
+ ],
+ "sha256": "8d86f4b150bba7ea1ed81f548629c83a7d8d7541e2bf7152883eb046ce275fb8",
+ "split": "public",
+ "tags": [
+  "strong"
+ ],
+ "type": "config"
+}

@@ -1,0 +1,67 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_CIPHER_MODE_POLY1305",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 27: GCRY_MAC_CMAC_AES",
+   "family": "CMAC",
+   "params": {
+    "cipher": "AES-128"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 31: GCRY_CIPHER_DES, GCRY_CIPHER_MODE_CBC",
+   "family": "DES",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/chacha20_poly1305+cmac_aes+des",
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/chacha20_poly1305+cmac_aes+des.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "be4b6f6704a678c3d4cd167ce224dc94af45f117fa935c0648c7e17e834b3bad",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

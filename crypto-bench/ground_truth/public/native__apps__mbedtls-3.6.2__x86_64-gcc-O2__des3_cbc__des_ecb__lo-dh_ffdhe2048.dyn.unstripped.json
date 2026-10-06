@@ -1,0 +1,62 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "3DES-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_des3_set3key_enc(&c, K)",
+   "family": "3DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DES-ECB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_des_setkey_enc(&c, K)",
+   "family": "DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-ffdhe2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 53: address of mbedtls_dhm_set_group stored in a volatile sink, never called",
+   "family": "DH",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb__lo-dh_ffdhe2048",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-dh_ffdhe2048.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "96a593fdc5bd0e221193c12c82e71521d523771bdaa5ffa85e9c1972feabc8f6",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

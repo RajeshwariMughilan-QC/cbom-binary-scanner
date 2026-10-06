@@ -1,0 +1,65 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_hmac(EVP_sha256())",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_hmac(EVP_sha256())",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Camellia-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 89: address of EVP_camellia_256_cbc stored in a volatile sink, never called",
+   "family": "Camellia",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/hmac_sha256__lo-camellia256_cbc",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/hmac_sha256__lo-camellia256_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c12ff08e529803d8edc4294482d4abcebc9b397a9f863b5c5b788a2eec4fac5d",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

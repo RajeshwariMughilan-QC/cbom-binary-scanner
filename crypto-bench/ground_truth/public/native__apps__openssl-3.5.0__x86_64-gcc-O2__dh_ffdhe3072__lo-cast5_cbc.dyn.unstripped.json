@@ -1,0 +1,54 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DH-ffdhe3072",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: DH_new_by_nid(NID_ffdhe3072)",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CAST5-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 89: address of EVP_cast5_cbc stored in a volatile sink, never called",
+   "family": "CAST5",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/dh_ffdhe3072__lo-cast5_cbc",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/dh_ffdhe3072__lo-cast5_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "371d19fd9e96686e2c2320c72c867e71d83ea7db00d8589f8545a93cecdd3717",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

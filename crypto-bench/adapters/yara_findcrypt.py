@@ -62,7 +62,7 @@ class YaraFindcryptAdapter(Adapter):
         for rule in json.loads(raw.stdout or "[]"):
             for c in clean(rule):
                 cs = vocab.resolve(c)
-                if cs and cs[0].kind == "crypto":
+                if cs:
                     out.findings.append(ToolFinding(name=c, evidence=rule))
                     break
             else:

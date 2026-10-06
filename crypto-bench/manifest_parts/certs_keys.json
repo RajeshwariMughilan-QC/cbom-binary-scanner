@@ -1,0 +1,3317 @@
+[
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_md5",
+  "id": "certs/x509/pem/rsa1024_md5.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa1024_md5.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_md5.bench.example -days 3650 -md5",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "69477b9e307036adeed4acadafdeacc6451eff8680596933be6278ad31f23881",
+  "size": 798,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_md5",
+  "id": "certs/x509/der/rsa1024_md5.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa1024_md5.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_md5.bench.example -days 3650 -md5 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b08d97b5248a81c17f043d0745d350fe35628c424a6f779c426ffce822a79aa6",
+  "size": 548,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_md5",
+  "id": "certs/pkcs7/rsa1024_md5.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/rsa1024_md5.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_md5.bench.example -days 3650 -md5 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "25aa472556cc52740308423a9980d300d2d01ff28670d66600c4684744f9602d",
+  "size": 851,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_md5",
+  "id": "keys/pkcs8/rsa1024_md5.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_md5.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_md5.bench.example -days 3650 -md5 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "82460b354176abcdd6f67b781be8a7810a2318ab67574615288637584a4dfa07",
+  "size": 916,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_md5",
+  "id": "keys/pkcs8/rsa1024_md5.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_md5.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_md5.bench.example -days 3650 -md5 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "999f8153ffceaa398ddd5e19304fecceebf76592bc548f1aaacb55d133195b51",
+  "size": 1086,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_md5",
+  "id": "keys/pkcs8/rsa1024_md5.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_md5.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_md5.bench.example -days 3650 -md5 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "19b5e85fa131fdc5753a41e8a15ca9455989d24e3939145e0ff19de4657eaba4",
+  "size": 993,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_sha1",
+  "id": "certs/x509/pem/rsa1024_sha1.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa1024_sha1.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha1.bench.example -days 3650 -sha1",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "bf68f7264955ab936b641b8e247d1f520ec04f0a05a63d2385361964efbb1c52",
+  "size": 802,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_sha1",
+  "id": "certs/x509/der/rsa1024_sha1.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa1024_sha1.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha1.bench.example -days 3650 -sha1 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "2af7e6acb3b68f377f6edb05d65fec8bfa90e6659e31b9df950535eeea06c883",
+  "size": 550,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_sha1",
+  "id": "certs/pkcs7/rsa1024_sha1.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/rsa1024_sha1.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha1.bench.example -days 3650 -sha1 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "6b608cd02fd16b5610eb26fb3c948d17f13849e2a06fbb568ee6ed46f8a3c539",
+  "size": 851,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_sha1",
+  "id": "keys/pkcs8/rsa1024_sha1.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_sha1.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "58c05a7f6e6672a7dfb8cb6053c85ec4eb171cbc39ff13948f12ec2195dfa4d0",
+  "size": 916,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_sha1",
+  "id": "keys/pkcs8/rsa1024_sha1.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_sha1.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d29564a1ca398cff2f3d8d2f4145fade58c9a74d4b3dea24b7a4d901ffa3f184",
+  "size": 1086,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_sha1",
+  "id": "keys/pkcs8/rsa1024_sha1.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_sha1.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "67883b32e344e12b5496c7f22c548fe17fb7c644c2096b1b39879e4733edeb24",
+  "size": 993,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_sha256",
+  "id": "certs/x509/pem/rsa1024_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa1024_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5b383e6400846015ebfb79b38d3e52b31df532c6b50b4f5d01f27efa06d1f0f7",
+  "size": 806,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_sha256",
+  "id": "certs/x509/der/rsa1024_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa1024_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "82a11945cfe465b6b805629e9ad41092a12ae9ceb19f40a6ee6d5f937624733b",
+  "size": 554,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa1024_sha256",
+  "id": "certs/pkcs7/rsa1024_sha256.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/rsa1024_sha256.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "537fd4c022e6cb9a3d6c1e8e312438728ace433611812f356065cf1d09128528",
+  "size": 859,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_sha256",
+  "id": "keys/pkcs8/rsa1024_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "e7a56599f51e837161d58d3766db68eca2c5f33d6b8d6fd2b87c894767a3f8b9",
+  "size": 916,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_sha256",
+  "id": "keys/pkcs8/rsa1024_sha256.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_sha256.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "bb3faf66325af4e873cfaf7aa5ec2d43def5ecf3312fa7fa28e708019d27ba27",
+  "size": 1086,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa1024_sha256",
+  "id": "keys/pkcs8/rsa1024_sha256.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa1024_sha256.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "2a8a60556b8396a16a65af774dd8a8433b81dea0efb7a4cd02f2e6216f5ee62b",
+  "size": 993,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_md5",
+  "id": "certs/x509/pem/rsa2048_md5.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa2048_md5.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_md5.bench.example -days 3650 -md5",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "8418902b1e08be4efca0a983ee908dc1e47e1007145dcbd8483f047657b8fac7",
+  "size": 1151,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_md5",
+  "id": "certs/x509/der/rsa2048_md5.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa2048_md5.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_md5.bench.example -days 3650 -md5 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "e31073d19545a0445ceb572dbf25d8637f8682eba31705423745786656c7b751",
+  "size": 809,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_md5",
+  "id": "certs/pkcs7/rsa2048_md5.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/rsa2048_md5.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_md5.bench.example -days 3650 -md5 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "50ecdf62a1059f88ee1a57ab6067297e6416524910b5c71c6927eed88444d5b4",
+  "size": 1204,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_md5",
+  "id": "keys/pkcs8/rsa2048_md5.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_md5.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_md5.bench.example -days 3650 -md5 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5e31b0a9115d944587978c37a5e8addcf62f6d1894ac007d6be9f610d37c6912",
+  "size": 1704,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_md5",
+  "id": "keys/pkcs8/rsa2048_md5.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_md5.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_md5.bench.example -days 3650 -md5 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5ef72b5b282c9ba5e91ee3a25169279a9fb455c7765835caca7ab27f20182ef3",
+  "size": 1886,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_md5",
+  "id": "keys/pkcs8/rsa2048_md5.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_md5.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_md5.bench.example -days 3650 -md5 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "88fd741957275a9a6abcdcf0d842122dc18349a4e85fe2874d1e027c607ffcd7",
+  "size": 1785,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_sha1",
+  "id": "certs/x509/pem/rsa2048_sha1.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa2048_sha1.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5f6b0d9199880d61e33d8e3b4a343807dc51ebbcea9d183da9798a71774d4f0d",
+  "size": 1155,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_sha1",
+  "id": "certs/x509/der/rsa2048_sha1.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa2048_sha1.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b31c148e851accfc44120ad41e94fccf98c7adad72650b0333434d57d2535968",
+  "size": 811,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_sha1",
+  "id": "certs/pkcs7/rsa2048_sha1.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/rsa2048_sha1.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7a06a496131d17dacd59dda4d8afdb22ea6be507e86cfa961411b6974e4ec610",
+  "size": 1204,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha1",
+  "id": "keys/pkcs8/rsa2048_sha1.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha1.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "f9dff492d95b08c1915d5e8f22f044bfb773f8bd5a8f7b700b4f240372299b8b",
+  "size": 1704,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha1",
+  "id": "keys/pkcs8/rsa2048_sha1.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha1.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "3fb46002bcfe70da33a2c7a29fa882ec8876406220b9555a44f9eaf42b2081fd",
+  "size": 1886,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha1",
+  "id": "keys/pkcs8/rsa2048_sha1.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha1.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7ee7d95d7ae7d0813414df3fae416b4de0d1b770be80ae47c215703fe45a7ddf",
+  "size": 1785,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_sha256",
+  "id": "certs/x509/pem/rsa2048_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa2048_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "19ab6f1d9eb7659d1b06fb7c841921aa022108e2020619674e24b75491e5926d",
+  "size": 1159,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_sha256",
+  "id": "certs/x509/der/rsa2048_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa2048_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "20ce645d01498f86572d86c7711fb739f5e167fcfbab47557c1793389b65b8a0",
+  "size": 815,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_sha256",
+  "id": "certs/pkcs7/rsa2048_sha256.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/rsa2048_sha256.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "59675493a711484edcdf7010ff536915389dcbc4bfa0b5958e053a476ebef3f5",
+  "size": 1212,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha256",
+  "id": "keys/pkcs8/rsa2048_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "f91a7a49512eaad0660229a3a1d101fe1d3d3f96c1d4e8669a8a1d8384fcadd5",
+  "size": 1708,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha256",
+  "id": "keys/pkcs8/rsa2048_sha256.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha256.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d4989562fb8c60e9db3a486a4aa05b65340a372a08026ee539e718d55d37639b",
+  "size": 1886,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha256",
+  "id": "keys/pkcs8/rsa2048_sha256.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha256.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "27e86e3396a42fb6701562d2d754eca3f322c505eb68f962370ad97c4bcee47e",
+  "size": 1785,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha256",
+  "id": "keys/pem/rsa2048_sha256.rsa_traditional.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pem/rsa2048_sha256.rsa_traditional.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256 ; openssl rsa -traditional",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "0c202085396e4787ffa47c08359475c2e51cce69394ce71452f62770dd73e5eb",
+  "size": 1679,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha256",
+  "id": "keys/pem/rsa2048_sha256.rsa_traditional_aes128cbc.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pem/rsa2048_sha256.rsa_traditional_aes128cbc.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256 ; openssl rsa -traditional -aes128",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "6d3e7dcc9481a13866a88cef526b191fdb85c047ee914129de4206c51ae87251",
+  "size": 1766,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa3072_sha256",
+  "id": "certs/x509/pem/rsa3072_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa3072_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "2009bc36be24eee59d6bf9f9a5ca950ed5af62dbf09e96dff0e5794d6c53d94a",
+  "size": 1505,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa3072_sha256",
+  "id": "certs/x509/der/rsa3072_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa3072_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5d79b8a28584bd73c68f8bd7a224fb730e71970436447ae1a4324b30e0e029a0",
+  "size": 1071,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa3072_sha256",
+  "id": "certs/pkcs7/rsa3072_sha256.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/rsa3072_sha256.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "0b19e9d0300f0673c251126ff1bca8d29d1e737002f3ed8c60569fe0578278c3",
+  "size": 1558,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa3072_sha256",
+  "id": "keys/pkcs8/rsa3072_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa3072_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b6a330ddd2176019d329c08c651164b6b5e55778245fe1b7d1756dca168249e4",
+  "size": 2480,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa3072_sha256",
+  "id": "keys/pkcs8/rsa3072_sha256.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa3072_sha256.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d37239c2a2ad646464300a62c6b1c0092b73f742a2f0fb33145c339e3dbe35c0",
+  "size": 2646,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa3072_sha256",
+  "id": "keys/pkcs8/rsa3072_sha256.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa3072_sha256.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "46d77717dab4eb5edfe3104ed621f28f2968b45da863d7a6b01d4d2e29eb12d5",
+  "size": 2553,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa3072_sha512",
+  "id": "certs/x509/pem/rsa3072_sha512.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa3072_sha512.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha512.bench.example -days 3650 -sha512",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "25ccd871210aefd371ae7488cbec545892d603a095a97054966b03425360076c",
+  "size": 1505,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa3072_sha512",
+  "id": "certs/x509/der/rsa3072_sha512.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa3072_sha512.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha512.bench.example -days 3650 -sha512 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "59736cf3898ec80016b600746784256eaf825a8ca1de3b35741626a8e1f6594f",
+  "size": 1071,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa3072_sha512",
+  "id": "keys/pkcs8/rsa3072_sha512.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa3072_sha512.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "0d6baab58135bdc555a7ff1883c45a5cb86fffcd5bed1e82d021ebd161e464d4",
+  "size": 2484,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa3072_sha512",
+  "id": "keys/pkcs8/rsa3072_sha512.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa3072_sha512.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "21a556c97dbd17b6bc9f9332ebca18f2eed87c88a80c79977b5d690588e99d07",
+  "size": 2666,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa3072_sha512",
+  "id": "keys/pkcs8/rsa3072_sha512.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa3072_sha512.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "f0c5d859fabcaf205c5f93ac3cd1cd2cb7650e9ee032b69c2b75f84e7dc6e55a",
+  "size": 2565,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa4096_sha256",
+  "id": "certs/x509/pem/rsa4096_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa4096_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "63dc91bb55517e618809d2ab9d0d5e873be302b4d776877f7db0eb45255a6fed",
+  "size": 1854,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa4096_sha256",
+  "id": "certs/x509/der/rsa4096_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa4096_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "575bda2484fd3f5b26176a07815915d18d42aef30222577e7c633864053fe289",
+  "size": 1327,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa4096_sha256",
+  "id": "certs/pkcs7/rsa4096_sha256.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/rsa4096_sha256.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "0591b94db9bf178bb86bb384bd6085c57d39bf3a6cef1a266191bb6e94095590",
+  "size": 1903,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa4096_sha256",
+  "id": "keys/pkcs8/rsa4096_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa4096_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "8b01314819c25bdb792620dcad2d2d7519860af35c5203074167b0fc3bd8d6a2",
+  "size": 3272,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa4096_sha256",
+  "id": "keys/pkcs8/rsa4096_sha256.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa4096_sha256.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b80ced4368d85e8339c5598443a825368463fd6384b5d19b6fcae0ac0e4efbfa",
+  "size": 3446,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa4096_sha256",
+  "id": "keys/pkcs8/rsa4096_sha256.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa4096_sha256.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7cdbd60da2edc68c438cb1c4805fd3037190341bd787f00ab6e03c8a5ee7da46",
+  "size": 3345,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa4096_sha512",
+  "id": "certs/x509/pem/rsa4096_sha512.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa4096_sha512.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha512.bench.example -days 3650 -sha512",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "54aef2aea92e8d55685a1f9908be3e06c3847b076cb775c549e5d5a8aee3ad90",
+  "size": 1854,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa4096_sha512",
+  "id": "certs/x509/der/rsa4096_sha512.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa4096_sha512.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha512.bench.example -days 3650 -sha512 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "edc0e89ae7d1e2e4b8a967f33cc2c5aa13a1cf97baa1d571049f5ee430ad7f70",
+  "size": 1327,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa4096_sha512",
+  "id": "keys/pkcs8/rsa4096_sha512.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa4096_sha512.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d6f1d85ca62499ea011cfa3c24df37ac3b1a1b5ef0ef912088e7345119b10567",
+  "size": 3272,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa4096_sha512",
+  "id": "keys/pkcs8/rsa4096_sha512.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa4096_sha512.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "720f2dea89aee885c04452567687b1ac6100add31c5fb08fddfbd0cf768f03bc",
+  "size": 3446,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa4096_sha512",
+  "id": "keys/pkcs8/rsa4096_sha512.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa4096_sha512.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "a6e7ec780a64c0b8f2c504b48d302f64c999a119a831c45c8ae3bc14f7cb699e",
+  "size": 3345,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_sha384",
+  "id": "certs/x509/pem/rsa2048_sha384.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa2048_sha384.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "3a510eab3ef4a7b72c4966cd87c788597b1cfe79b750d42e5481ddc63705b227",
+  "size": 1159,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_sha384",
+  "id": "certs/x509/der/rsa2048_sha384.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa2048_sha384.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "77153960659e00ab65f41a829ef1ccd79c4b4c1dbae3744cde7ad4c29c13596b",
+  "size": 815,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha384",
+  "id": "keys/pkcs8/rsa2048_sha384.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha384.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "4d6647954af850652ac5144b0cee0a26ac0e7609f6f525b0fd0e580292b9c0ad",
+  "size": 1704,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha384",
+  "id": "keys/pkcs8/rsa2048_sha384.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha384.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "00744ebcfde65b295205e90a9efa4963a320f33932f32e457ae6326f677f0b3e",
+  "size": 1886,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_sha384",
+  "id": "keys/pkcs8/rsa2048_sha384.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_sha384.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "be48a5cbaa1e7b4e2fec9612fc9924534bff56328dafc28abe5f540ca05961a9",
+  "size": 1785,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_pss_sha256",
+  "id": "certs/x509/pem/rsa2048_pss_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa2048_pss_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa-pss -pkeyopt rsa_keygen_bits:2048 -sigopt rsa_padding_mode:pss -nodes -subj /CN=rsa2048_pss_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "76930b67f1d3f670fbf85ae69131c69fb215723ed070200bdbd1e6933025eb4b",
+  "size": 1310,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_pss_sha256",
+  "id": "certs/x509/der/rsa2048_pss_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/rsa2048_pss_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa-pss -pkeyopt rsa_keygen_bits:2048 -sigopt rsa_padding_mode:pss -nodes -subj /CN=rsa2048_pss_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "f6be8915adbbbf40f6ce3fbde0fb1a9ffc5cb51fa3b7efc007d6d919d21f359f",
+  "size": 925,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/rsa2048_pss_sha256",
+  "id": "keys/pkcs8/rsa2048_pss_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/rsa2048_pss_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey rsa-pss -pkeyopt rsa_keygen_bits:2048 -sigopt rsa_padding_mode:pss -nodes -subj /CN=rsa2048_pss_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "c775eb0020eae46137f3bca72225ecf282425b018786be8ff67ea2612dcdaa0e",
+  "size": 1700,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256r1_sha256",
+  "id": "certs/x509/pem/ec_secp256r1_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_secp256r1_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7bd614ec3c39748fb188cfe7cda5d85197d89e3f772d4972dc3c436932a0419d",
+  "size": 639,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256r1_sha256",
+  "id": "certs/x509/der/ec_secp256r1_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_secp256r1_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "bb1f711106c44a26cd9e7d2a5fe33a598f57bb4de97c8b8ef791d6f9bd395d73",
+  "size": 430,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256r1_sha256",
+  "id": "certs/pkcs7/ec_secp256r1_sha256.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/ec_secp256r1_sha256.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "e83097a95b1da126ae6138bbb2ff226894c8f7c2d8f03aa722e12c2b6f270d5b",
+  "size": 688,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256r1_sha256",
+  "id": "keys/pkcs8/ec_secp256r1_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256r1_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "4d97a566f87ca74d96c5dfd3ae267c99e1dc92d46e1d72617cf70a2c77b0d119",
+  "size": 241,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256r1_sha256",
+  "id": "keys/pkcs8/ec_secp256r1_sha256.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256r1_sha256.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7fb7f88bea9fb52d0279b71c84792c31bad32ec7873938b14f7e99b9ff110d82",
+  "size": 412,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256r1_sha256",
+  "id": "keys/pkcs8/ec_secp256r1_sha256.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256r1_sha256.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "cd0a80ac95161459985720c8db33d121a4f45ab351e9ace6fcbd3ed7c7aec5c4",
+  "size": 318,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp384r1_sha384",
+  "id": "certs/x509/pem/ec_secp384r1_sha384.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_secp384r1_sha384.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -nodes -subj /CN=ec_secp384r1_sha384.bench.example -days 3650 -sha384",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "4cc09bb86627e21e6a70156964d9eb260a0ff74ad3a7d4a1fed6fb30e663783d",
+  "size": 721,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp384r1_sha384",
+  "id": "certs/x509/der/ec_secp384r1_sha384.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_secp384r1_sha384.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -nodes -subj /CN=ec_secp384r1_sha384.bench.example -days 3650 -sha384 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "34e54bc9448d37aaab2a03ef38f9d386d7fe18d967f80398a26f47784d0ef6c8",
+  "size": 491,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp384r1_sha384",
+  "id": "keys/pkcs8/ec_secp384r1_sha384.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp384r1_sha384.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -nodes -subj /CN=ec_secp384r1_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "e5205238a5aa258a0a4ee26545e5ccf87b736801b0a55a60379e7710be54c3b3",
+  "size": 306,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp384r1_sha384",
+  "id": "keys/pkcs8/ec_secp384r1_sha384.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp384r1_sha384.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -nodes -subj /CN=ec_secp384r1_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "6c8893d79cb7fd04e92bb7197eaf0663c8929f36b0ace011e935b52e340007df",
+  "size": 477,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp384r1_sha384",
+  "id": "keys/pkcs8/ec_secp384r1_sha384.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp384r1_sha384.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -nodes -subj /CN=ec_secp384r1_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d2cb0ea336db8a3d55206cb482a65c81151a2c8aa87403834358c3052fe631dd",
+  "size": 383,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp521r1_sha512",
+  "id": "certs/x509/pem/ec_secp521r1_sha512.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_secp521r1_sha512.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp521r1 -nodes -subj /CN=ec_secp521r1_sha512.bench.example -days 3650 -sha512",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "83f06b9de403fb0b39d82021330399e3d8f555bd623b0eb021bb545b02afa9bf",
+  "size": 818,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp521r1_sha512",
+  "id": "certs/x509/der/ec_secp521r1_sha512.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_secp521r1_sha512.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp521r1 -nodes -subj /CN=ec_secp521r1_sha512.bench.example -days 3650 -sha512 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "708245a98e6c4100f7a9e0397304ffa8efb2439cec7db0f4835f5a7de4212b30",
+  "size": 564,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp521r1_sha512",
+  "id": "keys/pkcs8/ec_secp521r1_sha512.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp521r1_sha512.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp521r1 -nodes -subj /CN=ec_secp521r1_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "09fd51f0c0e6cf425e6096c39e57cdf7bcbd05c088866e99f9ff76bc7dff24f6",
+  "size": 384,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp521r1_sha512",
+  "id": "keys/pkcs8/ec_secp521r1_sha512.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp521r1_sha512.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp521r1 -nodes -subj /CN=ec_secp521r1_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d376da76179e87f2ebf5eef94164849f60b599b22b80b8ec25b2ff5f702cb194",
+  "size": 566,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp521r1_sha512",
+  "id": "keys/pkcs8/ec_secp521r1_sha512.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp521r1_sha512.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp521r1 -nodes -subj /CN=ec_secp521r1_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "3c1059682cd5613cce2cd51f250611e65c354bdb7346030fd908d968ce9c82f3",
+  "size": 460,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256k1_sha256",
+  "id": "certs/x509/pem/ec_secp256k1_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_secp256k1_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp256k1 -nodes -subj /CN=ec_secp256k1_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "518fa90c15426a748c59c855d7b97b385a2c6dac5970fb44fe873c5e28ccdfb0",
+  "size": 631,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256k1_sha256",
+  "id": "certs/x509/der/ec_secp256k1_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_secp256k1_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp256k1 -nodes -subj /CN=ec_secp256k1_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "f7ec557a3a226b45f740a5630babda8497acf0850c8e0c3a2a9b833114e976d7",
+  "size": 425,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256k1_sha256",
+  "id": "certs/pkcs7/ec_secp256k1_sha256.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/ec_secp256k1_sha256.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp256k1 -nodes -subj /CN=ec_secp256k1_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b7206625e2d4b64d7843e9e78c7144b99e4cff4b33efe4544686872e5e04f550",
+  "size": 684,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256k1_sha256",
+  "id": "keys/pkcs8/ec_secp256k1_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256k1_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp256k1 -nodes -subj /CN=ec_secp256k1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5f26c776cc4c751abfa6b2082c1cdb5326b0eb24573628eab4798f4cd1310f92",
+  "size": 237,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256k1_sha256",
+  "id": "keys/pkcs8/ec_secp256k1_sha256.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256k1_sha256.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp256k1 -nodes -subj /CN=ec_secp256k1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "347de916703aec5ecae76640cec12893695d8c89d0fab0c22573f7233f620a18",
+  "size": 412,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256k1_sha256",
+  "id": "keys/pkcs8/ec_secp256k1_sha256.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256k1_sha256.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp256k1 -nodes -subj /CN=ec_secp256k1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "0451761647701f458803af9512715d1557a36f8ec4bf5d58f2051c7bc637490a",
+  "size": 310,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_brainpoolP256r1_sha256",
+  "id": "certs/x509/pem/ec_brainpoolP256r1_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_brainpoolP256r1_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "36069ce2e4b2628875a9e2d40e82d874a7cf956b5ecc98c11b3e5204eb8cb40b",
+  "size": 656,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_brainpoolP256r1_sha256",
+  "id": "certs/x509/der/ec_brainpoolP256r1_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_brainpoolP256r1_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "cc29e5763c3d245b7e7e3e60278e011d1ffc9dab11d4f23e650de5dd5c37c645",
+  "size": 442,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_brainpoolP256r1_sha256",
+  "id": "certs/pkcs7/ec_brainpoolP256r1_sha256.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/ec_brainpoolP256r1_sha256.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "970608080d6ca9f4145a56bdd87816a654a932aa1112af89645467f495567a48",
+  "size": 705,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP256r1_sha256",
+  "id": "keys/pkcs8/ec_brainpoolP256r1_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP256r1_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "3e19e2bba84b21dde329990dc0b4e4cc44229c5618c25887410c3ecf59f07e3b",
+  "size": 245,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP256r1_sha256",
+  "id": "keys/pkcs8/ec_brainpoolP256r1_sha256.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP256r1_sha256.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1d2fb75c5db75d4f6d6c65f81738716062f87d45a69842b8a6855bb24fdd35e9",
+  "size": 412,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP256r1_sha256",
+  "id": "keys/pkcs8/ec_brainpoolP256r1_sha256.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP256r1_sha256.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "aba5ed68a19c4efc0add92141f4ca7f8e42d16b4ac4b2d31bab1440c3b85b294",
+  "size": 318,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_brainpoolP384r1_sha384",
+  "id": "certs/x509/pem/ec_brainpoolP384r1_sha384.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_brainpoolP384r1_sha384.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP384r1 -nodes -subj /CN=ec_brainpoolP384r1_sha384.bench.example -days 3650 -sha384",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "c99f345a9674c1e47c0e0412ce961404678beef2a2e589eb8c3f098a6016962f",
+  "size": 741,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_brainpoolP384r1_sha384",
+  "id": "certs/x509/der/ec_brainpoolP384r1_sha384.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_brainpoolP384r1_sha384.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP384r1 -nodes -subj /CN=ec_brainpoolP384r1_sha384.bench.example -days 3650 -sha384 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "62e0a2b3884bab8cd0062cf7f9cf2d426e6075022e8be5644604256b0c4677f9",
+  "size": 505,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP384r1_sha384",
+  "id": "keys/pkcs8/ec_brainpoolP384r1_sha384.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP384r1_sha384.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP384r1 -nodes -subj /CN=ec_brainpoolP384r1_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "3c843d9075b59405a2c22928d9e43232ebcb979a36ea2cf4fbb486ec4c08acd3",
+  "size": 310,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP384r1_sha384",
+  "id": "keys/pkcs8/ec_brainpoolP384r1_sha384.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP384r1_sha384.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP384r1 -nodes -subj /CN=ec_brainpoolP384r1_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "aedb428aa9d2224919cdd9ddba72ac5ac0631b3ca8743ae3b9d8c8e82342fe71",
+  "size": 477,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP384r1_sha384",
+  "id": "keys/pkcs8/ec_brainpoolP384r1_sha384.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP384r1_sha384.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP384r1 -nodes -subj /CN=ec_brainpoolP384r1_sha384.bench.example -days 3650 -sha384 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "bf0fe9d391fff33a06f106b4cd08275afabd7fe06e0405df262d756a5abf43b4",
+  "size": 383,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_brainpoolP512r1_sha512",
+  "id": "certs/x509/pem/ec_brainpoolP512r1_sha512.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_brainpoolP512r1_sha512.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP512r1 -nodes -subj /CN=ec_brainpoolP512r1_sha512.bench.example -days 3650 -sha512",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "44e26f24782c78d17dfecf077bac4f2dbb30ec273ee221dd98966d12c627d853",
+  "size": 830,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_brainpoolP512r1_sha512",
+  "id": "certs/x509/der/ec_brainpoolP512r1_sha512.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_brainpoolP512r1_sha512.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP512r1 -nodes -subj /CN=ec_brainpoolP512r1_sha512.bench.example -days 3650 -sha512 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "54ef551f207d9944ee052e09396747be707981380808ebb890907261ba0f428e",
+  "size": 573,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP512r1_sha512",
+  "id": "keys/pkcs8/ec_brainpoolP512r1_sha512.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP512r1_sha512.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP512r1 -nodes -subj /CN=ec_brainpoolP512r1_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "dc87ba1e29e35783fd5d3c11ab7f98aa606d54459f54b8eb995e98c99e96f0d8",
+  "size": 379,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP512r1_sha512",
+  "id": "keys/pkcs8/ec_brainpoolP512r1_sha512.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP512r1_sha512.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP512r1 -nodes -subj /CN=ec_brainpoolP512r1_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d254d2bcaf9574e66d34dc703081f75275ef6d215082193f1a105f32078ab7ee",
+  "size": 542,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_brainpoolP512r1_sha512",
+  "id": "keys/pkcs8/ec_brainpoolP512r1_sha512.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_brainpoolP512r1_sha512.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP512r1 -nodes -subj /CN=ec_brainpoolP512r1_sha512.bench.example -days 3650 -sha512 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "0de59218a3a472fd218b114b92810fb8d5ef047bbead1c5766cb0e54d923c160",
+  "size": 452,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp224r1_sha256",
+  "id": "certs/x509/pem/ec_secp224r1_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_secp224r1_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp224r1 -nodes -subj /CN=ec_secp224r1_sha256.bench.example -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "26e4af3d2086f51d68ae4c54d6fd33bcd911327eb446a66ba4092bf1c1c55e1a",
+  "size": 611,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp224r1_sha256",
+  "id": "certs/x509/der/ec_secp224r1_sha256.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_secp224r1_sha256.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp224r1 -nodes -subj /CN=ec_secp224r1_sha256.bench.example -days 3650 -sha256 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "6d999cca8e9104d5f07955bb5ae6623745aa109092576c3616cf5fde78aae529",
+  "size": 409,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp224r1_sha256",
+  "id": "certs/pkcs7/ec_secp224r1_sha256.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/ec_secp224r1_sha256.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp224r1 -nodes -subj /CN=ec_secp224r1_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "336de757589de39150b9006f6a66376f5c51ee4372db1906320ab3af318d0fb9",
+  "size": 660,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp224r1_sha256",
+  "id": "keys/pkcs8/ec_secp224r1_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp224r1_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp224r1 -nodes -subj /CN=ec_secp224r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "c5c943c91cb3909e2e5d684e4dfa096eed789aa5df3a8b790ec1ba2ae0603df6",
+  "size": 221,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp224r1_sha256",
+  "id": "keys/pkcs8/ec_secp224r1_sha256.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp224r1_sha256.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp224r1 -nodes -subj /CN=ec_secp224r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "dfe3f9c7d9f2f813596b2df89d2d4237e7f1dafba9f60a42f92cf0ecd9eba3e9",
+  "size": 387,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp224r1_sha256",
+  "id": "keys/pkcs8/ec_secp224r1_sha256.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp224r1_sha256.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp224r1 -nodes -subj /CN=ec_secp224r1_sha256.bench.example -days 3650 -sha256 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5e1b59217335d432c5b2a8e862b0acf15967b5e9fe4ef2eddbbafb522f3aa0c9",
+  "size": 298,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256r1_sha1",
+  "id": "certs/x509/pem/ec_secp256r1_sha1.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ec_secp256r1_sha1.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha1.bench.example -days 3650 -sha1",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "ad0e00d2c2c2380337489298a38e4e5399d1fc28b27afce8d385769af19f85cf",
+  "size": 627,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256r1_sha1",
+  "id": "certs/x509/der/ec_secp256r1_sha1.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ec_secp256r1_sha1.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha1.bench.example -days 3650 -sha1 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "033dc7a3798aa09896993dd1b3b55f104434ad6f89ef4367f623e4c33a9e4526",
+  "size": 423,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ec_secp256r1_sha1",
+  "id": "certs/pkcs7/ec_secp256r1_sha1.p7b",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/pkcs7/ec_secp256r1_sha1.p7b",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha1.bench.example -days 3650 -sha1 ; openssl crl2pkcs7 -nocrl",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "953255e8abe61c5ff4fc85091f7d9639e68246d4db12f0c13732ba39cd62414c",
+  "size": 680,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256r1_sha1",
+  "id": "keys/pkcs8/ec_secp256r1_sha1.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256r1_sha1.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "730b1d177b8e4bb09a68c7eb80f6965375909d71d5d07f96aec9fe7ee0ca2e78",
+  "size": 241,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256r1_sha1",
+  "id": "keys/pkcs8/ec_secp256r1_sha1.enc_aes256_pbkdf2sha256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256r1_sha1.enc_aes256_pbkdf2sha256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "80d8aad0acffb1f8aa676600e525742e519722185e31adffedf4343cff3ec533",
+  "size": 412,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ec_secp256r1_sha1",
+  "id": "keys/pkcs8/ec_secp256r1_sha1.enc_pbe_sha1_3des.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ec_secp256r1_sha1.enc_pbe_sha1_3des.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj /CN=ec_secp256r1_sha1.bench.example -days 3650 -sha1 ; openssl pkcs8 -topk8 -v1 PBE-SHA1-3DES",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b2d6319472e68163bb8645076c6b787b6c1ebbe6c5c500cc14fc24f641b09a97",
+  "size": 318,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ed25519",
+  "id": "certs/x509/pem/ed25519.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ed25519.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ed25519 -nodes -subj /CN=ed25519.bench.example -days 3650",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b96fb60bac85141273387d6486d0fb467cee88493fb370e5924cbc1fe262609c",
+  "size": 518,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ed25519",
+  "id": "certs/x509/der/ed25519.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ed25519.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ed25519 -nodes -subj /CN=ed25519.bench.example -days 3650 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "ecf173d7052dc44f95269490d4949819027a2372b90c419be4420ba749a4c81f",
+  "size": 341,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ed25519",
+  "id": "keys/pkcs8/ed25519.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ed25519.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ed25519 -nodes -subj /CN=ed25519.bench.example -days 3650 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "86e9e397163c1780bd427e638b6bb6a6550c245e1eabd1f196731db411373166",
+  "size": 119,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ed448",
+  "id": "certs/x509/pem/ed448.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/ed448.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ed448 -nodes -subj /CN=ed448.bench.example -days 3650",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1e7e64c85fca72cebd58a9064bb8e884820b87b4a5d6578d8bf01b0c198af77a",
+  "size": 615,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/ed448",
+  "id": "certs/x509/der/ed448.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/ed448.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ed448 -nodes -subj /CN=ed448.bench.example -days 3650 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "a7c69954fec40c9ec49d46ffbee0fe7da923c91c8b21a2ec21f9130e095eda49",
+  "size": 412,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/ed448",
+  "id": "keys/pkcs8/ed448.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/ed448.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ed448 -nodes -subj /CN=ed448.bench.example -days 3650 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "39e73d915c22d0108c8fe3113a756f2ff40bc4f12ef788d8ecb4092f12bc801b",
+  "size": 156,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/mldsa44",
+  "id": "certs/x509/pem/mldsa44.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/mldsa44.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-44 -nodes -subj /CN=mldsa44.bench.example -days 3650",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "a90ae139e9f3e540545edfc437b7d8c9bba05175a7ca61e564587a2c32bd7c9b",
+  "size": 5474,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/mldsa44",
+  "id": "certs/x509/der/mldsa44.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/mldsa44.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-44 -nodes -subj /CN=mldsa44.bench.example -days 3650 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "3b843982d9dba7b25453d6b85717da6987c07efca2da586d0fa412304bab7056",
+  "size": 4001,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/mldsa44",
+  "id": "keys/pkcs8/mldsa44.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/mldsa44.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-44 -nodes -subj /CN=mldsa44.bench.example -days 3650 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1286b347c929d69883effc7fc5b4c23289c1836b259f5ec6206b712c533939fe",
+  "size": 3613,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/mldsa65",
+  "id": "certs/x509/pem/mldsa65.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/mldsa65.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-65 -nodes -subj /CN=mldsa65.bench.example -days 3650",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "9df835a3f126a25898d4e6b623ec793d0d704e0d617bcea08f44a3f1c74389a8",
+  "size": 7546,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/mldsa65",
+  "id": "certs/x509/der/mldsa65.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/mldsa65.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-65 -nodes -subj /CN=mldsa65.bench.example -days 3650 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d9c1730a9e45a90c1f49a373bee87db6c141bb0e85af60eb188e19b791bcc8ac",
+  "size": 5530,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/mldsa65",
+  "id": "keys/pkcs8/mldsa65.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/mldsa65.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-65 -nodes -subj /CN=mldsa65.bench.example -days 3650 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1944b30ff9b12fb6e13e5a1a4866178e85be0a7fd97cb4c383d264d2c427490a",
+  "size": 5604,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/mldsa87",
+  "id": "certs/x509/pem/mldsa87.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/mldsa87.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-87 -nodes -subj /CN=mldsa87.bench.example -days 3650",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "32c330ca668e42709fc16ff88450a654c53669f345ca41aed4c5c3f14e8cec7a",
+  "size": 10194,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/mldsa87",
+  "id": "certs/x509/der/mldsa87.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/mldsa87.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-87 -nodes -subj /CN=mldsa87.bench.example -days 3650 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7fe8d1869748427ffded9b1358e3efbeb926d090fd02007513ef95a517a9acbe",
+  "size": 7488,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/mldsa87",
+  "id": "keys/pkcs8/mldsa87.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/mldsa87.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey ML-DSA-87 -nodes -subj /CN=mldsa87.bench.example -days 3650 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1224523e539bbd74fcc27b778dd1e5d448e93e1bef284c4e24ddbc472f439328",
+  "size": 6774,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/slhdsa_sha2_128s",
+  "id": "certs/x509/pem/slhdsa_sha2_128s.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/slhdsa_sha2_128s.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey SLH-DSA-SHA2-128s -nodes -subj /CN=slhdsa_sha2_128s.bench.example -days 3650",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7bcc55733ee2f0180fe07f33a10f8fb31cd1bbded0a355e4617c4a0c88bb9348",
+  "size": 11121,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/slhdsa_sha2_128s",
+  "id": "certs/x509/der/slhdsa_sha2_128s.der",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/der/slhdsa_sha2_128s.der",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey SLH-DSA-SHA2-128s -nodes -subj /CN=slhdsa_sha2_128s.bench.example -days 3650 ; openssl x509 -outform DER",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "618c8623860089f3fcd80fe4c9b13c820536ed01df55ee74df93a60a43c82698",
+  "size": 8171,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/slhdsa_sha2_128s",
+  "id": "keys/pkcs8/slhdsa_sha2_128s.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/slhdsa_sha2_128s.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 -newkey SLH-DSA-SHA2-128s -nodes -subj /CN=slhdsa_sha2_128s.bench.example -days 3650 ; openssl pkcs8 -topk8 -nocrypt",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d68f2fce2bf041091d5a82ab0fe31ff9c0bb3a1556ee6b026d2ecc731d187381",
+  "size": 168,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/dsa1024_sha1",
+  "id": "certs/x509/pem/dsa1024_sha1.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/dsa1024_sha1.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl dsaparam 1024; openssl req -x509 -newkey dsa:param -nodes -days 3650 -sha1",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d66ad486b4f952e24b8a1ffdd34e9ec4d23540777077c538ec99c7b59a3be95c",
+  "size": 1029,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/dsa1024_sha1",
+  "id": "keys/pkcs8/dsa1024_sha1.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/dsa1024_sha1.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl dsaparam 1024; openssl req -x509 -newkey dsa:param -nodes -days 3650 -sha1",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "4d5b23208131cedac901fc39acd39697a3c4c452799868680bc7f09e7527fdea",
+  "size": 530,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/dsa2048_sha256",
+  "id": "certs/x509/pem/dsa2048_sha256.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/dsa2048_sha256.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl dsaparam 2048; openssl req -x509 -newkey dsa:param -nodes -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "95dbfa7e8a6bee24e3492ee727287cb39a8c6f50daf15d246fdbc4923ab5e12b",
+  "size": 1566,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "key/dsa2048_sha256",
+  "id": "keys/pkcs8/dsa2048_sha256.unencrypted.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/pkcs8/dsa2048_sha256.unencrypted.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl dsaparam 2048; openssl req -x509 -newkey dsa:param -nodes -days 3650 -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "744afa65c01e09aad28541856c8ba13841d3eaff7ef74b54405a01807f5d6362",
+  "size": 883,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/rsa2048_expired",
+  "id": "certs/x509/pem/rsa2048_expired.crt",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/pem/rsa2048_expired.crt",
+  "recipe": "generators/certs/gen_certs.py: openssl genpkey RSA 2048; openssl x509 -new -not_before 20200101000000Z -not_after 20200102000000Z -sha256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "39d126779182e7cd56f5b8cf43c82598ebcbe05f82e1eaaa9d0a6d7fa1c52c68",
+  "size": 1078,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "cert/chain",
+  "id": "certs/x509/chain/chain_rsa4096_rsa2048_ecp256.pem",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "certs/x509/chain/chain_rsa4096_rsa2048_ecp256.pem",
+  "recipe": "generators/certs/gen_certs.py: openssl req -x509 rsa:4096 root; openssl x509 -req -CA root (rsa:2048 intermediate, sha256); openssl x509 -req -CA int (ec prime256v1 leaf, sha256)",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "eac0f715c7cad5b1199979c0616d4695416ecdc14095501a459c5da22d33b009",
+  "size": 4051,
+  "type": "cert"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/rsa2048/modern_aes256_sha256",
+  "id": "keystores/pkcs12/rsa2048_modern_aes256_sha256_pw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/rsa2048_modern_aes256_sha256_pw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export  -passout pass:benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "eabbf345f4ff54408a9b005d42df7745bc802adc82722b6667f90895e2992fee",
+  "size": 2499,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/rsa2048/modern_aes256_sha256",
+  "id": "keystores/pkcs12/rsa2048_modern_aes256_sha256_emptypw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/rsa2048_modern_aes256_sha256_emptypw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export  -passout pass:<empty>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "af23408787aa9eb49daadf1f1ed658116ec89e0af6254d534980367cc156068e",
+  "size": 2499,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/rsa2048/legacy_3des_rc2_sha1",
+  "id": "keystores/pkcs12/rsa2048_legacy_3des_rc2_sha1_pw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/rsa2048_legacy_3des_rc2_sha1_pw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export -legacy -passout pass:benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "80f6df135c58c138c1b71dcdcec9e723ea3a8ccd7028a98e0a33f5a9c49eb95f",
+  "size": 2333,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/rsa2048/legacy_3des_rc2_sha1",
+  "id": "keystores/pkcs12/rsa2048_legacy_3des_rc2_sha1_emptypw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/rsa2048_legacy_3des_rc2_sha1_emptypw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export -legacy -passout pass:<empty>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d88192dede821300e026a8ac26428d7e51dffde297b9e89c6bfa14dcf45b07d7",
+  "size": 2333,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/rsa2048/aes256_certpbe_keypbe",
+  "id": "keystores/pkcs12/rsa2048_aes256_certpbe_keypbe_pw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/rsa2048_aes256_certpbe_keypbe_pw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export -certpbe AES-256-CBC -keypbe AES-256-CBC -macalg sha256 -passout pass:benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "8859d641128f6d568c0ad2d7b0cf2549b5da1eaf79a3d6a7561550f58dc5446a",
+  "size": 2499,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/rsa2048/3des_only_sha1mac",
+  "id": "keystores/pkcs12/rsa2048_3des_only_sha1mac_pw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/rsa2048_3des_only_sha1mac_pw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export -certpbe PBE-SHA1-3DES -keypbe PBE-SHA1-3DES -macalg sha1 -passout pass:benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "f662633fea0c13b38d8f839081571afc6b6af3af261a56d24dbcb93c2eaf1bd8",
+  "size": 2333,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/ec_p256/modern_aes256_sha256",
+  "id": "keystores/pkcs12/ec_p256_modern_aes256_sha256_pw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/ec_p256_modern_aes256_sha256_pw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export  -passout pass:benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "ad1c3f6c1fc713334ab4989e65ab6cbf509b79f43d7d1b0ed1eb9e7057404417",
+  "size": 1008,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/ec_p256/modern_aes256_sha256",
+  "id": "keystores/pkcs12/ec_p256_modern_aes256_sha256_emptypw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/ec_p256_modern_aes256_sha256_emptypw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export  -passout pass:<empty>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "a6e68687ce27c3c45624ea02a4fdc960bfd5c539933b6c3a499193d1eb1d2a51",
+  "size": 1008,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/ec_p256/legacy_3des_rc2_sha1",
+  "id": "keystores/pkcs12/ec_p256_legacy_3des_rc2_sha1_pw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/ec_p256_legacy_3des_rc2_sha1_pw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export -legacy -passout pass:benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "23463eef75ad2683858fec0a57d8896f01aae51b699fd07ea9b086583c3fa158",
+  "size": 854,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/ec_p256/legacy_3des_rc2_sha1",
+  "id": "keystores/pkcs12/ec_p256_legacy_3des_rc2_sha1_emptypw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/ec_p256_legacy_3des_rc2_sha1_emptypw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export -legacy -passout pass:<empty>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "eb0bd0a3b234eb5c0a2d443293def54acfee4e27db9fa2cb444045114a7d101b",
+  "size": 854,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/ec_p256/aes256_certpbe_keypbe",
+  "id": "keystores/pkcs12/ec_p256_aes256_certpbe_keypbe_pw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/ec_p256_aes256_certpbe_keypbe_pw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export -certpbe AES-256-CBC -keypbe AES-256-CBC -macalg sha256 -passout pass:benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "ebd24d64bf6c2e780db2067c9c6f08153974c0deb2ce8638444ade3349a258fa",
+  "size": 1008,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "p12/ec_p256/3des_only_sha1mac",
+  "id": "keystores/pkcs12/ec_p256_3des_only_sha1mac_pw.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/ec_p256_3des_only_sha1mac_pw.p12",
+  "recipe": "generators/certs/gen_certs.py: openssl pkcs12 -export -certpbe PBE-SHA1-3DES -keypbe PBE-SHA1-3DES -macalg sha1 -passout pass:benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "79cb52cd0fbc721bc45c6c053a6ee68bd4e6374298b2f419b69513e8dc515004",
+  "size": 854,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa1024",
+  "id": "keys/ssh/ssh_rsa1024.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa1024.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 1024 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b578e4e37e40fe1a5920b53b2cb0fd42bc161b57ac7d430bf924d27b4f0c0bae",
+  "size": 1044,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa1024",
+  "id": "keys/ssh/ssh_rsa1024.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa1024.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 1024",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "bacd771a9ce5c46bff7d742c19b3e04f0315c7bd8adacfc72d72f5831423f4f7",
+  "size": 227,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa1024_pem",
+  "id": "keys/ssh/ssh_rsa1024_pem.pem_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa1024_pem.pem_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 1024 -m PEM -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "aa0095706b590021aabc39d430ddb8f2575466a8c14860c08ba37eab30e16a67",
+  "size": 986,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa1024_pkcs8",
+  "id": "keys/ssh/ssh_rsa1024_pkcs8.pkcs8",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa1024_pkcs8.pkcs8",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 1024 -m PKCS8 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "a1fe2bc1d4b26e5b4262626978ac37672861709f6a0332753b26120255500aca",
+  "size": 912,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048",
+  "id": "keys/ssh/ssh_rsa2048.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "bccc7d43a96cd1ca9e64524e84bf81755686d9f25388b47fdf93b7ad88237d1d",
+  "size": 1823,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048",
+  "id": "keys/ssh/ssh_rsa2048.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "030afd15636ecf569141b0fb62d60d3a958fc25616e68a7e1fc17589aafc2a83",
+  "size": 395,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_aes256_ctr",
+  "id": "keys/ssh/ssh_rsa2048_aes256_ctr.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_aes256_ctr.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -Z aes256-ctr -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "e1bbe1aae674cd818f0e7a84580215da4d7f0b9966959a11f8ee3f443fe6c460",
+  "size": 1876,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_aes128_ctr",
+  "id": "keys/ssh/ssh_rsa2048_aes128_ctr.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_aes128_ctr.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -Z aes128-ctr -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "a2ae3dc303762c7b6828f2090e6fbfe8c0d8e29e8926ae29f50bf5087bfecd47",
+  "size": 1876,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_aes256_gcm",
+  "id": "keys/ssh/ssh_rsa2048_aes256_gcm.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_aes256_gcm.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -Z aes256-gcm@openssh.com -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "e48bb0c8211b4dd758925cecba6332a2bca7b549148f6057164f9ddef883607d",
+  "size": 1912,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_aes128_gcm",
+  "id": "keys/ssh/ssh_rsa2048_aes128_gcm.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_aes128_gcm.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -Z aes128-gcm@openssh.com -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "667587c207875e1e6bc886b714ba00f75c5e5abf8158b99504a666994ff8bfbb",
+  "size": 1912,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_chacha20_poly1305",
+  "id": "keys/ssh/ssh_rsa2048_chacha20_poly1305.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_chacha20_poly1305.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -Z chacha20-poly1305@openssh.com -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "559e8643b0bff6d4d6fa45307a4c7b61688bee9231c919c3d9999346ad47deb7",
+  "size": 1912,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_3des_cbc",
+  "id": "keys/ssh/ssh_rsa2048_3des_cbc.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_3des_cbc.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -Z 3des-cbc -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "8e834351c467bf57809971244a47cb74550b723ebe484c87ef179bb097c457ce",
+  "size": 1864,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_aes256_cbc",
+  "id": "keys/ssh/ssh_rsa2048_aes256_cbc.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_aes256_cbc.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -Z aes256-cbc -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "df38fe33d430f9a05623b5d2f5edb6eff74657e263dbb3f2d4f0a3fef64ac04f",
+  "size": 1876,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_pem",
+  "id": "keys/ssh/ssh_rsa2048_pem.pem_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_pem.pem_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -m PEM -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d9dbec410b627ab081534f0d4851f38ec1b1828d0fa246fad067a76b168a20ab",
+  "size": 1766,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa2048_pkcs8",
+  "id": "keys/ssh/ssh_rsa2048_pkcs8.pkcs8",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa2048_pkcs8.pkcs8",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 2048 -m PKCS8 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "568378c71a1c8ac0754e1564833cb814b43d608dda1a25313ed4a667015ca3e3",
+  "size": 1704,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa3072",
+  "id": "keys/ssh/ssh_rsa3072.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa3072.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 3072 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d5013a06f68a04bba78f01cbf4a7a3fc4a3305461f929bdaf940cb96ba1db944",
+  "size": 2602,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa3072",
+  "id": "keys/ssh/ssh_rsa3072.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa3072.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 3072",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7177da686427ad24642c52f71cc56d7a9af4c4a43e8b84c4e3239f87893abdeb",
+  "size": 567,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa4096",
+  "id": "keys/ssh/ssh_rsa4096.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa4096.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 4096 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "04f7ea7af1866b1f01a727db8229d5ea4ed83cb9fab288ed353dd47ff334a58c",
+  "size": 3381,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_rsa4096",
+  "id": "keys/ssh/ssh_rsa4096.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_rsa4096.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t rsa -b 4096",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5cea6bd2bc8140299f7be51b0bfc4e59aa4b3e566c3c5a6cea5bea9a9c1934ac",
+  "size": 739,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_dsa1024",
+  "id": "keys/ssh/ssh_dsa1024.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_dsa1024.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t dsa -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "426496a083bd925e78152263ac0161d94429aa355781509d61cf3cc1d6f75f2d",
+  "size": 1381,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_dsa1024",
+  "id": "keys/ssh/ssh_dsa1024.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_dsa1024.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t dsa",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "efe6b1918ea6c2dec71c6bdfbdf72e0087e6c108676d30c873e684be146cad58",
+  "size": 603,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_dsa1024_pem",
+  "id": "keys/ssh/ssh_dsa1024_pem.pem_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_dsa1024_pem.pem_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t dsa -m PEM -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1b49d5c2e5fe5cd6b5de06acafdd0f3b34a96adde11909150b8bc5f915eb04a0",
+  "size": 751,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_dsa1024_pkcs8",
+  "id": "keys/ssh/ssh_dsa1024_pkcs8.pkcs8",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_dsa1024_pkcs8.pkcs8",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t dsa -m PKCS8 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "796c8ce8386d2e837d96208c58ad623587ece99fd45f84b7905e5074b7dbf912",
+  "size": 509,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ecdsa256",
+  "id": "keys/ssh/ssh_ecdsa256.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ecdsa256.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ecdsa -b 256 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "fc50abf5b9e803754927b2dd4111597d1456673bc2b4efd7072259e56471751b",
+  "size": 505,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ecdsa256",
+  "id": "keys/ssh/ssh_ecdsa256.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ecdsa256.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ecdsa -b 256",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "94e25d213bf7e52de852ab3b4cf7a6049264b2b22a853e5e6e5776b3334c76eb",
+  "size": 175,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ecdsa256_pem",
+  "id": "keys/ssh/ssh_ecdsa256_pem.pem_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ecdsa256_pem.pem_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ecdsa -b 256 -m PEM -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "12aa3cef3058b049b9fa0bcf19193dccc2aaa5e8794dedc2fec3c0d40284fe7f",
+  "size": 314,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ecdsa256_pkcs8",
+  "id": "keys/ssh/ssh_ecdsa256_pkcs8.pkcs8",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ecdsa256_pkcs8.pkcs8",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ecdsa -b 256 -m PKCS8 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "90ef128503c0dd9b26adb1f581b4889d5d4e882aafda57093521711718c3c6f6",
+  "size": 241,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ecdsa384",
+  "id": "keys/ssh/ssh_ecdsa384.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ecdsa384.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ecdsa -b 384 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "0b19466e4970ecd2b309c209207853cd1c03a5877dc61f4f1af8cfcab3f1b2f6",
+  "size": 610,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ecdsa384",
+  "id": "keys/ssh/ssh_ecdsa384.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ecdsa384.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ecdsa -b 384",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "cd55dba98e7dc2f9aad0e066bc0a84e016963629bd6e14971fd78dfa9e10cfe5",
+  "size": 219,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ecdsa521",
+  "id": "keys/ssh/ssh_ecdsa521.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ecdsa521.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ecdsa -b 521 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "7166dfb852c172f77b8f4d39d1ade9b27af6ad909766e5573725a1c213665ab3",
+  "size": 736,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ecdsa521",
+  "id": "keys/ssh/ssh_ecdsa521.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ecdsa521.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ecdsa -b 521",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "400a8807be6120dc17c24f91d26dd4c568229e7328686b8efe577e81a0399a86",
+  "size": 267,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255",
+  "id": "keys/ssh/ssh_ed25519255.openssh_unencrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255.openssh_unencrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519 -N ''",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "0efd479b820f5e32e50efd061c53ff9fa66ed7a2fdf32dc31d7f3ca94632bc71",
+  "size": 399,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255",
+  "id": "keys/ssh/ssh_ed25519255.pub",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255.pub",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "31ce8bb1ad6d6dab60a196889a416e11804b26157286414b2b358105b87ebf97",
+  "size": 95,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255_aes256_ctr",
+  "id": "keys/ssh/ssh_ed25519255_aes256_ctr.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255_aes256_ctr.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519 -Z aes256-ctr -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1652f42cbfb43ab467849a38452332d80271cf77cfa508f2132e10093e992d48",
+  "size": 444,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255_aes128_ctr",
+  "id": "keys/ssh/ssh_ed25519255_aes128_ctr.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255_aes128_ctr.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519 -Z aes128-ctr -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1e9a40387c2710a9d4f7270fa8d234ca92ac93566586284bd37ef42c2209f1e9",
+  "size": 444,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255_aes256_gcm",
+  "id": "keys/ssh/ssh_ed25519255_aes256_gcm.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255_aes256_gcm.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519 -Z aes256-gcm@openssh.com -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "2e9759eb28a74c52dd96b23fc306778a59704361a5e34f55a76732a18095e09e",
+  "size": 480,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255_aes128_gcm",
+  "id": "keys/ssh/ssh_ed25519255_aes128_gcm.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255_aes128_gcm.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519 -Z aes128-gcm@openssh.com -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "4ae08873410b8a1294d9f86be8f01d1afaa9953861ef1ca6b2a9e9f415fee959",
+  "size": 480,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255_chacha20_poly1305",
+  "id": "keys/ssh/ssh_ed25519255_chacha20_poly1305.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255_chacha20_poly1305.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519 -Z chacha20-poly1305@openssh.com -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "729294b4e7d906fa91eb7f7e8cc19e7a4bc057da9ebe93eb73d28831e3439f14",
+  "size": 488,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255_3des_cbc",
+  "id": "keys/ssh/ssh_ed25519255_3des_cbc.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255_3des_cbc.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519 -Z 3des-cbc -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "583590ae6e969c12c73ada251c80bfe48ba4ebc35a2cff06fb6e65bca0e6dd8b",
+  "size": 440,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/ssh_ed25519255_aes256_cbc",
+  "id": "keys/ssh/ssh_ed25519255_aes256_cbc.openssh_encrypted",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/ssh_ed25519255_aes256_cbc.openssh_encrypted",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -t ed25519 -Z aes256-cbc -a 16 -N <pw>",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "1b7f8d007fd3575e6e5d3bd2a85da2e6d94d1287637910298d9e79d3f16cf1b6",
+  "size": 444,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ppk/putty_rsa2048_v2",
+  "id": "keys/putty/putty_rsa2048_v2.ppk",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/putty/putty_rsa2048_v2.ppk",
+  "recipe": "generators/certs/gen_certs.py: puttygen -t rsa ppk v2",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "4848672fe06f63190af9a50774e0e7198354417a402ea1d776a8af32b225e717",
+  "size": 1456,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ppk/putty_rsa2048_v3",
+  "id": "keys/putty/putty_rsa2048_v3.ppk",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/putty/putty_rsa2048_v3.ppk",
+  "recipe": "generators/certs/gen_certs.py: puttygen -t rsa ppk v3",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "6b9a55dc410fc7de839546dfbdff4168b28fb3e69dccebbfd9073ba42c48da38",
+  "size": 1611,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ppk/putty_ed25519255_v2",
+  "id": "keys/putty/putty_ed25519255_v2.ppk",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/putty/putty_ed25519255_v2.ppk",
+  "recipe": "generators/certs/gen_certs.py: puttygen -t ed25519 ppk v2",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b2713750e181b17db8af963266e9dea755ba1c5ccf36cb2f8598de8f54c1b5c2",
+  "size": 310,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ppk/putty_ed25519255_v3",
+  "id": "keys/putty/putty_ed25519255_v3.ppk",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/putty/putty_ed25519255_v3.ppk",
+  "recipe": "generators/certs/gen_certs.py: puttygen -t ed25519 ppk v3",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "f194ed69979f4aeede342d6dc4b663106db652b18b819e8eebd3380abf368d76",
+  "size": 464,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ppk/putty_ecdsa256_v2",
+  "id": "keys/putty/putty_ecdsa256_v2.ppk",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/putty/putty_ecdsa256_v2.ppk",
+  "recipe": "generators/certs/gen_certs.py: puttygen -t ecdsa ppk v2",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "5d68efd7c75b488ff0c1391f4adbba80e64ef42599bfb477841f28fcbb362012",
+  "size": 389,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ppk/putty_ecdsa256_v3",
+  "id": "keys/putty/putty_ecdsa256_v3.ppk",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/putty/putty_ecdsa256_v3.ppk",
+  "recipe": "generators/certs/gen_certs.py: puttygen -t ecdsa ppk v3",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "c49cdf088451c3c22baefb5abf91be98e71c551ad38eaff4b1f0617258c3ddfd",
+  "size": 544,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/authorized_keys",
+  "id": "keys/ssh/authorized_keys",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/authorized_keys",
+  "recipe": "generators/certs/gen_certs.py: cat ssh_*.pub > authorized_keys",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d1cd95f097fbe4f6441e6086547bb68ce92d4df47474ea1fc142d645ca406ec5",
+  "size": 2706,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "sshkey/known_hosts",
+  "id": "keys/ssh/known_hosts_hashed",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/ssh/known_hosts_hashed",
+  "recipe": "generators/certs/gen_certs.py: ssh-keygen -H -f known_hosts",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "592986c3bf28a0e4935ad588b2422228a05966a89313fecf20b40d1c8a02f816",
+  "size": 1330,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/rsa2048",
+  "id": "keys/gpg/rsa2048.public.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/rsa2048.public.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key rsa2048; gpg --export",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "454d3e4bdf3c26cfe485d0c718f216b4a5f595009de39b3603f5b65073f4c8f4",
+  "size": 953,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/rsa2048",
+  "id": "keys/gpg/rsa2048.secret.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/rsa2048.secret.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key rsa2048; gpg --export-secret-keys",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b243d7d29ea8f096a761461f3e6056123f426f913e798eb7b0dfbc345f74aebb",
+  "size": 1836,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/rsa4096",
+  "id": "keys/gpg/rsa4096.public.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/rsa4096.public.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key rsa4096; gpg --export",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "a34650f0244ced431f0c673104e33b6ef38896a4de8a31268260af3427d684d9",
+  "size": 1644,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/rsa4096",
+  "id": "keys/gpg/rsa4096.secret.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/rsa4096.secret.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key rsa4096; gpg --export-secret-keys",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "d484635e89b52e478a2537afedc7776e28d406b34e6bc86b6840ba4727c184e3",
+  "size": 3396,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/ed25519",
+  "id": "keys/gpg/ed25519.public.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/ed25519.public.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key ed25519; gpg --export",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "95b32972fe3756d4b682825abc93c5701f822505c934638ec309488aa148c042",
+  "size": 396,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/ed25519",
+  "id": "keys/gpg/ed25519.secret.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/ed25519.secret.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key ed25519; gpg --export-secret-keys",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "94a0fe60ce45316086a86e5ff7075f0ce371c9de373a0be6179fc547e0fc7a7f",
+  "size": 447,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/nistp256",
+  "id": "keys/gpg/nistp256.public.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/nistp256.public.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key nistp256; gpg --export",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "8cb5905857ed1d831b9ac90d251917e7ca2a0a46ad44bd395ecdb23e90eda8e3",
+  "size": 441,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/nistp256",
+  "id": "keys/gpg/nistp256.secret.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/nistp256.secret.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key nistp256; gpg --export-secret-keys",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "a3307b6ebe61330648ccc2759c5f1f69c0f0d73c68becb8693cbc14a08bf8990",
+  "size": 492,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/brainpool256",
+  "id": "keys/gpg/brainpool256.public.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/brainpool256.public.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key brainpoolP256r1; gpg --export",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "b26f40d7eaa2d02dc2ebebe00227bd407afad8ee0906620d25930588bbbe65de",
+  "size": 445,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "gpg/brainpool256",
+  "id": "keys/gpg/brainpool256.secret.asc",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keys/gpg/brainpool256.secret.asc",
+  "recipe": "generators/certs/gen_certs.py: gpg --quick-gen-key brainpoolP256r1; gpg --export-secret-keys",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "77326ef85c20acc1b509ce2496f531c70c1ab6fcb246196185d4e89926790cad",
+  "size": 500,
+  "type": "key"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/keytool_jks_rsa2048",
+  "id": "keystores/jks/keytool_jks_rsa2048.jks",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/jks/keytool_jks_rsa2048.jks",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg RSA -keysize 2048 -sigalg SHA256withRSA -dname CN=bench -validity 3650 -storetype JKS -keystore /root/bcerts/keytool_jks_rsa2048.jks -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "012f6cffa820302ac827b70dd7bb3cb19c2f63208cd53da57386eb25546e51da",
+  "size": 2063,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/keytool_jks_rsa1024",
+  "id": "keystores/jks/keytool_jks_rsa1024.jks",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/jks/keytool_jks_rsa1024.jks",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg RSA -keysize 1024 -sigalg SHA256withRSA -dname CN=bench -validity 3650 -storetype JKS -keystore /root/bcerts/keytool_jks_rsa1024.jks -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "c596ab2ecbd5505d51e47897046cfe42013a40c25b478e0457b99963160aec99",
+  "size": 1219,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/keytool_jceks_rsa2048",
+  "id": "keystores/jceks/keytool_jceks_rsa2048.jceks",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/jceks/keytool_jceks_rsa2048.jceks",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg RSA -keysize 2048 -sigalg SHA256withRSA -dname CN=bench -validity 3650 -storetype JCEKS -keystore /root/bcerts/keytool_jceks_rsa2048.jceks -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "15d776a465bfbfb9663c4848289291d53d9766ed816da679d477af52d279fe87",
+  "size": 2044,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/keytool_pkcs12_rsa2048",
+  "id": "keystores/pkcs12/keytool_pkcs12_rsa2048.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/keytool_pkcs12_rsa2048.p12",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg RSA -keysize 2048 -sigalg SHA256withRSA -dname CN=bench -validity 3650 -storetype PKCS12 -keystore /root/bcerts/keytool_pkcs12_rsa2048.p12 -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "78a63ba415353fc7ca34efaea64f05ae2f94034116379ad954acc9548e00038f",
+  "size": 2550,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/keytool_pkcs12_rsa4096",
+  "id": "keystores/pkcs12/keytool_pkcs12_rsa4096.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/keytool_pkcs12_rsa4096.p12",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg RSA -keysize 4096 -sigalg SHA256withRSA -dname CN=bench -validity 3650 -storetype PKCS12 -keystore /root/bcerts/keytool_pkcs12_rsa4096.p12 -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "500d33529894e3e422c1ce48a2d05b8e95d84ed33448d8612be449d98635f424",
+  "size": 4214,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/keytool_pkcs12_ec256",
+  "id": "keystores/pkcs12/keytool_pkcs12_ec256.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/keytool_pkcs12_ec256.p12",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg EC -groupname secp256r1 -sigalg SHA256withECDSA -dname CN=bench -validity 3650 -storetype PKCS12 -keystore /root/bcerts/keytool_pkcs12_ec256.p12 -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "2f7905acfd952a212c986690617e3fc0a6b3064ca6350e28fe51649bc4750556",
+  "size": 994,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/keytool_pkcs12_ec384",
+  "id": "keystores/pkcs12/keytool_pkcs12_ec384.p12",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/pkcs12/keytool_pkcs12_ec384.p12",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg EC -groupname secp384r1 -sigalg SHA256withECDSA -dname CN=bench -validity 3650 -storetype PKCS12 -keystore /root/bcerts/keytool_pkcs12_ec384.p12 -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "c9ea5e7dd732a07ee66122ce0d09ddc8232201439aa1ec30c7bc4bc56d87c862",
+  "size": 1074,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/keytool_jks_ec256",
+  "id": "keystores/jks/keytool_jks_ec256.jks",
+  "licences": [
+   "generated artefact (no third-party content)"
+  ],
+  "path": "keystores/jks/keytool_jks_ec256.jks",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg EC -groupname secp256r1 -sigalg SHA256withECDSA -dname CN=bench -validity 3650 -storetype JKS -keystore /root/bcerts/keytool_jks_ec256.jks -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "de020164c25790474c2b7bed9714cc7be5e09614ea66cf900c7900c4946d7b5a",
+  "size": 512,
+  "type": "keystore"
+ },
+ {
+  "generator": "certs_keys",
+  "group": "ks/bks_rsa2048",
+  "id": "keystores/bks/keytool_bks_rsa2048.bks",
+  "licences": [
+   "MIT (Bouncy Castle) - used only to create the store, not redistributed"
+  ],
+  "path": "keystores/bks/keytool_bks_rsa2048.bks",
+  "recipe": "generators/certs/gen_certs.py: keytool -genkeypair -alias bench -keyalg RSA -keysize 2048 -sigalg SHA256withRSA -dname CN=bench -validity 3650 -storetype BKS -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath /root/bcerts/bcprov.jar -keystore /root/bcerts/keytool_bks_rsa2048.bks -storepass benchpass -keypass benchpass",
+  "repro_note": "random key material; ground truth is invariant under regeneration",
+  "reproducible": false,
+  "sha256": "610f14b2c7bd39cd0f97d5a4c36d840435033af76149801e3a030d7e322096ba",
+  "size": 2067,
+  "type": "keystore"
+ }
+]

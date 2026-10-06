@@ -1,0 +1,64 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: (curve \\\"NIST P-521\\\")",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp521r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: (curve \\\"NIST P-521\\\")",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 27: (curve \\\"Ed25519\\\")",
+   "family": "EdDSA",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/ecc_p521+ed25519",
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/ecc_p521+ed25519.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "30794f7be21a736c4402b2bc39580dd5759ba8b62d7f8fd71574169ed2090096",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

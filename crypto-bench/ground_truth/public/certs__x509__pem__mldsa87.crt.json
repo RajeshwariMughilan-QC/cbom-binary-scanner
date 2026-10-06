@@ -1,0 +1,27 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "Artefact created by `openssl req -x509 -newkey ML-DSA-87 -nodes -subj /CN=mldsa87.bench.example -days 3650` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "ML-DSA-87",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "generating command: openssl req -x509 -newkey ML-DSA-87 -nodes -subj /CN=mldsa87.bench.example -days 3650",
+   "family": "ML-DSA",
+   "usage": "present"
+  }
+ ],
+ "group": "cert/mldsa87",
+ "input_id": "certs/x509/pem/mldsa87.crt",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "32c330ca668e42709fc16ff88450a654c53669f345ca41aed4c5c3f14e8cec7a",
+ "split": "public",
+ "tags": [
+  "strong"
+ ],
+ "type": "cert"
+}

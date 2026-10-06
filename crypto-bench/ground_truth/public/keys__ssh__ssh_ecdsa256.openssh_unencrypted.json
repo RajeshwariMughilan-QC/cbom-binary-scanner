@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t ecdsa -b 256 -N ''` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ecdsa -b 256",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ecdsa -b 256",
+   "family": "EC-curve",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_ecdsa256",
+ "input_id": "keys/ssh/ssh_ecdsa256.openssh_unencrypted",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fc50abf5b9e803754927b2dd4111597d1456673bc2b4efd7072259e56471751b",
+ "split": "public",
+ "tags": [
+  "openssh-format",
+  "unencrypted"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "private-key-unencrypted",
+   "source": "NIST SP 800-57 Part 1 (protect private keys at rest)"
+  }
+ ]
+}

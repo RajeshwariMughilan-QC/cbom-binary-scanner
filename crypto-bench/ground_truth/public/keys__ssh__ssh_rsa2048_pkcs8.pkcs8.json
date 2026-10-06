@@ -1,0 +1,37 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t rsa -b 2048 -m PKCS8 -N ''` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t rsa -b 2048",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_rsa2048_pkcs8",
+ "input_id": "keys/ssh/ssh_rsa2048_pkcs8.pkcs8",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "568378c71a1c8ac0754e1564833cb814b43d608dda1a25313ed4a667015ca3e3",
+ "split": "public",
+ "tags": [
+  "pkcs8",
+  "unencrypted"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "private-key-unencrypted",
+   "source": "NIST SP 800-57 Part 1 (protect private keys at rest)"
+  }
+ ]
+}

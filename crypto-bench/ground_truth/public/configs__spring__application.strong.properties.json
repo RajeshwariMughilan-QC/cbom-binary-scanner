@@ -1,0 +1,80 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Spring server.ssl properties); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: enables TLSv1.2. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: enables TLSv1.3. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_AES_256_GCM_SHA384. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_AES_256_GCM_SHA384. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/spring/strong",
+ "input_id": "configs/spring/application.strong.properties",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  }
+ ],
+ "sha256": "0beefd77359d7ad72293cf3f1f374c6d9f7ab50ae17dc08958c24716eda3c934",
+ "split": "public",
+ "tags": [
+  "properties",
+  "strong"
+ ],
+ "type": "config"
+}

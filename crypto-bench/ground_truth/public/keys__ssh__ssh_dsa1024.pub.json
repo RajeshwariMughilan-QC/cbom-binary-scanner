@@ -1,0 +1,41 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t dsa` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t dsa",
+   "family": "DSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_dsa1024",
+ "input_id": "keys/ssh/ssh_dsa1024.pub",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "efe6b1918ea6c2dec71c6bdfbdf72e0087e6c108676d30c873e684be146cad58",
+ "split": "public",
+ "tags": [
+  "openssh-format",
+  "public"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "dsa-key-lt-2048",
+   "source": "NIST SP 800-131A Rev.2 / FIPS 186-5 (DSA is legacy; < 2048 bits disallowed)"
+  },
+  {
+   "id": "ssh-dsa-hostkey",
+   "source": "OpenSSH 7.0 release notes (ssh-dss disabled by default)"
+  }
+ ]
+}

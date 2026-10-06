@@ -1,0 +1,44 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t ed25519 -Z chacha20-poly1305@openssh.com -a 16 -N <pw>` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ed25519",
+   "family": "EdDSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -Z chacha20-poly1305@openssh.com",
+   "family": "ChaCha",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -a 16 (bcrypt_pbkdf, OpenSSH new key format)",
+   "family": "bcrypt",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_ed25519255_chacha20_poly1305",
+ "input_id": "keys/ssh/ssh_ed25519255_chacha20_poly1305.openssh_encrypted",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "729294b4e7d906fa91eb7f7e8cc19e7a4bc057da9ebe93eb73d28831e3439f14",
+ "split": "public",
+ "tags": [
+  "encrypted",
+  "openssh-format"
+ ],
+ "type": "key"
+}

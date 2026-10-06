@@ -1,0 +1,1172 @@
+[
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/strong_tls12_13",
+  "id": "configs/nginx/strong_tls12_13.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/strong_tls12_13.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7ad0bb20dbe071c007c64eb00009a3c209a8ec4ef52073dc56a327628acb57a8",
+  "size": 551,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/strong_tls13_only",
+  "id": "configs/nginx/strong_tls13_only.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/strong_tls13_only.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3b879fff82f66d5432fb5b0a47bba241bd564dae9afd92f2d6e6f2157e288ece",
+  "size": 354,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/weak_tls10_11_12",
+  "id": "configs/nginx/weak_tls10_11_12.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/weak_tls10_11_12.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6ed551f1693b2ed682da26a12e09fc3b06387b4913d7322d759f713f12b3ce78",
+  "size": 436,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/weak_sslv3",
+  "id": "configs/nginx/weak_sslv3.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/weak_sslv3.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "30af8c14c9b8d0beb671c7e760472d568942623cd72079c4ba591c3e2c3ecb2a",
+  "size": 454,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/weak_rc4_3des",
+  "id": "configs/nginx/weak_rc4_3des.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/weak_rc4_3des.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f54f02972ed6cf3326654e4818f8c0184e1ae87270de9785705200e94eefcf8e",
+  "size": 416,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/mixed_cbc_sha1",
+  "id": "configs/nginx/mixed_cbc_sha1.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/mixed_cbc_sha1.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "60b2a9a8acc4c66086fd97a75231d206d6934a4237d2c77ed910bf9ec1cc2d7f",
+  "size": 421,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/explicit_disable_legacy",
+  "id": "configs/nginx/explicit_disable_legacy.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/explicit_disable_legacy.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b1737de2d8d5278b8aa36b58a9f8c14cc9e0ba5c278b3627377bdd845935ea0b",
+  "size": 454,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/default_protocols",
+  "id": "configs/nginx/default_protocols.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/default_protocols.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aa00d03a7cddd5144f62879543a5c302c889bf1f9181b59f0a1ee8f03b68b4dc",
+  "size": 213,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/dhparam_curves",
+  "id": "configs/nginx/dhparam_curves.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/dhparam_curves.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c0de2f70d7efbc57c30f05fd4c3151b18919bedbfe7b109c7d92587c0acad2cd",
+  "size": 372,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/include_weak",
+  "id": "configs/nginx/include_weak.tar",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/include_weak.tar",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6e49401ec9b05ea35071012d68a52ecaf16e2e3dba37e1894ddd5cf7523cee9a",
+  "size": 10240,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/nginx/include_strong",
+  "id": "configs/nginx/include_strong.tar",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/nginx/include_strong.tar",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "96540f9b46173ac22d5a4140dac9fea8832ac9e9c30fc44e7b6affbe80d25674",
+  "size": 10240,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/apache/strong",
+  "id": "configs/apache/strong.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/apache/strong.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bf5b5b000c3dc178b0ee0e43d76b75fa32b7d0ba5340c1961e681a0f97d13346",
+  "size": 405,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/apache/weak_tls10",
+  "id": "configs/apache/weak_tls10.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/apache/weak_tls10.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8391e01ab84972eb4e033f82f6628f5ec9142be4ff5b0062869317f3c626d1cd",
+  "size": 267,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/apache/weak_sslv3",
+  "id": "configs/apache/weak_sslv3.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/apache/weak_sslv3.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7792e764aa61b3c27c0fa10b82cf658374e93cb6b1c14a35872a3ab0f1501354",
+  "size": 306,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/apache/tls13_only",
+  "id": "configs/apache/tls13_only.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/apache/tls13_only.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a72c3224189ce4cc2c4ddea0a917792901db698c35e0024c6c87a3f32b595b16",
+  "size": 201,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/apache/tls12_only",
+  "id": "configs/apache/tls12_only.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/apache/tls12_only.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f5265fde71967037f1769d5eb6682ea0f935a3e72d064d38fd2cae054042f42c",
+  "size": 276,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/apache/curves_dh",
+  "id": "configs/apache/curves_dh.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/apache/curves_dh.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "643a9871927d4e05642b69908d98ba307f73a51421c5c13e21358a1fb0bd8a06",
+  "size": 254,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/haproxy/strong",
+  "id": "configs/haproxy/strong.cfg",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/haproxy/strong.cfg",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "94a46ee86e506d4e8e24fefefd4fe2791035e58c2fa0a3fe858aab0868321cd2",
+  "size": 453,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/haproxy/weak",
+  "id": "configs/haproxy/weak.cfg",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/haproxy/weak.cfg",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2f5fb453d530202e432e24065fddf2b74c724271d39aeb9bc9d11189613356b2",
+  "size": 386,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/haproxy/no_old_flags",
+  "id": "configs/haproxy/no_old_flags.cfg",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/haproxy/no_old_flags.cfg",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "55b6e3279bbd8cc52ccde27e56b188cec2c1e70fa662dc36e6f103541e381928",
+  "size": 403,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/haproxy/weak_tls10",
+  "id": "configs/haproxy/weak_tls10.cfg",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/haproxy/weak_tls10.cfg",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4946b9b311c1ca445886d18ecba1a002a0a23c00169e1ab0cb66fa6cf043f67f",
+  "size": 368,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/lighttpd/strong",
+  "id": "configs/lighttpd/strong.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/lighttpd/strong.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3a90e51009a7866d33aeb9ec979539093e22e800a7f3569a5e3c84f5cebfc0f9",
+  "size": 304,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/lighttpd/weak",
+  "id": "configs/lighttpd/weak.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/lighttpd/weak.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a62356f0cb488db13abe0a9d9c9eba23286151ab76bd773561cd238e4f2a9f78",
+  "size": 246,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/caddy/strong",
+  "id": "configs/caddy/strong.Caddyfile",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/caddy/strong.Caddyfile",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3ef83df02660876b255fa45a016147afc34ca76d88e92859855cfa2647ffc234",
+  "size": 221,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/caddy/weak",
+  "id": "configs/caddy/weak.Caddyfile",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/caddy/weak.Caddyfile",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "924ef7a890999fe7a65148bdeac1a0b209666d5c40748eeeba55ed080e2f7408",
+  "size": 202,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/envoy/strong",
+  "id": "configs/envoy/strong.yaml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/envoy/strong.yaml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "84432291e296f49d9285fe8e440f96484e1938ae381016a5aa534d64038c7e3c",
+  "size": 572,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/envoy/weak",
+  "id": "configs/envoy/weak.yaml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/envoy/weak.yaml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "48daeb98d5f541184c31290d5ce6c56c6783560f33cad4bfc7b585ce4cccfad6",
+  "size": 546,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/traefik/strong",
+  "id": "configs/traefik/strong.toml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/traefik/strong.toml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8d86f4b150bba7ea1ed81f548629c83a7d8d7541e2bf7152883eb046ce275fb8",
+  "size": 160,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/traefik/weak",
+  "id": "configs/traefik/weak.toml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/traefik/weak.toml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bef631220f01bdf8eab22156d2878920e239e3e0dfeae7b182b3d5d0554ddfef",
+  "size": 140,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/sshd/strong",
+  "id": "configs/ssh/sshd_config.strong",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/sshd_config.strong",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7188b7a163aad2f1832270029f6032b9266560e6c97a755fe6a712e0f061beaa",
+  "size": 369,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_config/strong",
+  "id": "configs/ssh/ssh_config.strong",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/ssh_config.strong",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2a89b8dba5ca36e6e86a7c1408019b6e1fcd5d04c7e0421cae6207a9acbd49f7",
+  "size": 292,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/sshd/weak_cbc",
+  "id": "configs/ssh/sshd_config.weak_cbc",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/sshd_config.weak_cbc",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f515888d888317bf6e2f64993d89d7c5f1b55c17ca831cb360940e117a1b847f",
+  "size": 295,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_config/weak_cbc",
+  "id": "configs/ssh/ssh_config.weak_cbc",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/ssh_config.weak_cbc",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "328fdca635aae9c06df057865860443f7484bcfbf7c65cd9480cc49db938024d",
+  "size": 218,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/sshd/weak_rc4",
+  "id": "configs/ssh/sshd_config.weak_rc4",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/sshd_config.weak_rc4",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "54c4fe64d95931805fbd8f82394894de01482cc810d0f2e30abb7ef39c5c835a",
+  "size": 270,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_config/weak_rc4",
+  "id": "configs/ssh/ssh_config.weak_rc4",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/ssh_config.weak_rc4",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "821e899c86370c26649b2fa72288fdd1173e518a2be5c44e2275516dc496b276",
+  "size": 193,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/sshd/mixed",
+  "id": "configs/ssh/sshd_config.mixed",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/sshd_config.mixed",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0ef0c36141e85cae036d381cc667604b4412eaeff36986f3a383bfdd115185c5",
+  "size": 306,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_config/mixed",
+  "id": "configs/ssh/ssh_config.mixed",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/ssh_config.mixed",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d1b4d00badf115986a3e04f56844b373dca7f6a312835dbc426a40c190c498af",
+  "size": 229,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/sshd/pq_hybrid",
+  "id": "configs/ssh/sshd_config.pq_hybrid",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/sshd_config.pq_hybrid",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bccd963f917c7e6406b884d5210ed7ca5462494a9812c831b48182c810a2953b",
+  "size": 345,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_config/pq_hybrid",
+  "id": "configs/ssh/ssh_config.pq_hybrid",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/ssh_config.pq_hybrid",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "332c2758b8fce738adc240750e6cc24ea2c9deaa95e132d8a12d104dafa2e3e4",
+  "size": 268,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/sshd/nist_only",
+  "id": "configs/ssh/sshd_config.nist_only",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/sshd_config.nist_only",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "298391503bc226c3e6b33e483334c10545764024f4ba06b1ccc79ac95dfa388d",
+  "size": 337,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_config/nist_only",
+  "id": "configs/ssh/ssh_config.nist_only",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/ssh_config.nist_only",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "96ab53038e967acbc829846828cc7b39a198556c1da58846320656310aa83930",
+  "size": 260,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_scope/strong_global_weak_match",
+  "id": "configs/ssh/sshd_config.strong_global_weak_match",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/sshd_config.strong_global_weak_match",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0f2073387c087c2185caf83f5d426f6b000b85d94f334bd7cabe38a27ee46242",
+  "size": 489,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_scope/weak_global_strong_match",
+  "id": "configs/ssh/sshd_config.weak_global_strong_match",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/sshd_config.weak_global_strong_match",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e65ec8a3c61cfaf0502c41d467a4780bdadae896e9f5fd6fde4fc2213f8b9eae",
+  "size": 489,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/ssh_scope/client_host_override",
+  "id": "configs/ssh/ssh_config.client_host_override",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/ssh/ssh_config.client_host_override",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2f7c488f228fee9efb082415ccb60c82f5e1b90316144851f6ce3189a6391b91",
+  "size": 455,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/openssl_cnf/strong",
+  "id": "configs/openssl/strong.cnf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/openssl/strong.cnf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8bf59d717b059e6c44c25663fc764ff27e54f6d1a28957ba249118b333ecb915",
+  "size": 296,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/openssl_cnf/weak_tls10_seclevel0",
+  "id": "configs/openssl/weak_tls10_seclevel0.cnf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/openssl/weak_tls10_seclevel0.cnf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "660566c7d72dec4fb29dc39765cf199117fe2c19635f9df0b7e61e78ed9a85ad",
+  "size": 331,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/openssl_cnf/legacy_provider",
+  "id": "configs/openssl/legacy_provider.cnf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/openssl/legacy_provider.cnf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "725bd791c3922dc1fab30fc40f3a2fa341121f0598c21c374acfd0e9ab6dd2fa",
+  "size": 337,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/openssl_cnf/fips_provider",
+  "id": "configs/openssl/fips_provider.cnf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/openssl/fips_provider.cnf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bad9179ba448e4c2f9b18b37ac6411a03d6c02dd33532e504b1a2226e3e49f25",
+  "size": 314,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/java_security/strong_17_default",
+  "id": "configs/java/java.security.strong_17_default",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/java/java.security.strong_17_default",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4af9f61d226f6f71dbbe18e9cb2be60ce2f82b9857844f7edfa094c65f80aeb9",
+  "size": 411,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/java_security/weak_empty",
+  "id": "configs/java/java.security.weak_empty",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/java/java.security.weak_empty",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "af0024cfd7d22c71ccf2025171ba832124812d3fd23d87d9e115c18d8d2cdabf",
+  "size": 235,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/java_security/weak_removed_tls10",
+  "id": "configs/java/java.security.weak_removed_tls10",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/java/java.security.weak_removed_tls10",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0320666bad967cc59da1cb9a9d2c2819d091e5cc0640cad77660897d550c1d41",
+  "size": 313,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/java_security/tls13_only_disabled",
+  "id": "configs/java/java.security.tls13_only_disabled",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/java/java.security.tls13_only_disabled",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "79ea01713fa729cf65a76ca41dba14b8f47ae1a4f1e4a591d873067f28e8b82c",
+  "size": 337,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/java_security/weak_dh512",
+  "id": "configs/java/java.security.weak_dh512",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/java/java.security.weak_dh512",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4f7fc2d4e94d71400c6780be7750b7696086afd88f4af17c3041bcd212d724e3",
+  "size": 305,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/spring/strong",
+  "id": "configs/spring/application.strong.properties",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/spring/application.strong.properties",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0beefd77359d7ad72293cf3f1f374c6d9f7ab50ae17dc08958c24716eda3c934",
+  "size": 309,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/spring_yml/strong",
+  "id": "configs/spring/application.strong.yml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/spring/application.strong.yml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6f390c307ec0e3829ab86bb1597818320ee50008d02e4fd3ddbf2b431229be00",
+  "size": 192,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/spring/weak",
+  "id": "configs/spring/application.weak.properties",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/spring/application.weak.properties",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9aed4e675dce743f3dc69ce989a44c1d7ee2970c14de4fe905a0a502e09e0175",
+  "size": 307,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/spring_yml/weak",
+  "id": "configs/spring/application.weak.yml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/spring/application.weak.yml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fd83c6e8920ffbb263a08c1bb6079bd608234425593b20d4a30c3b208c0f6469",
+  "size": 194,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/android_nsc/strong_pinned",
+  "id": "configs/android/network_security_config.strong_pinned.xml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/android/network_security_config.strong_pinned.xml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "33ddb7033667846c882400bb132ade73f6103dda49b736f49d1ae9b31c16b71a",
+  "size": 442,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/android_nsc/weak_cleartext",
+  "id": "configs/android/network_security_config.weak_cleartext.xml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/android/network_security_config.weak_cleartext.xml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "21628cb731a5e511adb1b43644cd4c0fc16f56593d5c9fb48179f4571a264e75",
+  "size": 248,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/android_nsc/weak_sha1_pin",
+  "id": "configs/android/network_security_config.weak_sha1_pin.xml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/android/network_security_config.weak_sha1_pin.xml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf51971be99f0f85b6c914dd1a863b4d6b8e4bcefb3007f013499cb2fcc26604",
+  "size": 297,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/android_nsc/debug_overrides",
+  "id": "configs/android/network_security_config.debug_overrides.xml",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/android/network_security_config.debug_overrides.xml",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ad40c774a0722d39a0ffbd35e86a9568852358517631fab25e2bc3bc2fe7358a",
+  "size": 187,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/schannel/strong",
+  "id": "configs/schannel/strong.reg",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/schannel/strong.reg",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4cdd546991cb2430f7f3a48c989274faf65a36ac5a4fb73749d438cf9b7c92dc",
+  "size": 2314,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/schannel/weak",
+  "id": "configs/schannel/weak.reg",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/schannel/weak.reg",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5d4cd6346617194f2d32634d3e79c06311dbb4d1396d5f97fcb43fefbb42c92c",
+  "size": 1972,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/schannel/legacy_off_tls12_on",
+  "id": "configs/schannel/legacy_off_tls12_on.reg",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/schannel/legacy_off_tls12_on.reg",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "303f68173dc3883365237234ae0f9ad2243678b000c530a743c7406694b35d38",
+  "size": 1692,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/postfix/strong",
+  "id": "configs/postfix/main.cf.strong",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/postfix/main.cf.strong",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f4e198aef67efea68d5c09bf55802c6440657a58eed709b9cdaee001d6f9e9d4",
+  "size": 240,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/postfix/weak",
+  "id": "configs/postfix/main.cf.weak",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/postfix/main.cf.weak",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "223dad5b40dfff2b60f78b5d05e82b7517c289633d2e7397b1dee7e159020047",
+  "size": 187,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/postfix/tls10",
+  "id": "configs/postfix/main.cf.tls10",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/postfix/main.cf.tls10",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1821c2dfc9548c4d11840c1b25bc054924daf680e39af6a5cbcd69ecbccc1bb1",
+  "size": 206,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/dovecot/strong",
+  "id": "configs/dovecot/dovecot.conf.strong",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/dovecot/dovecot.conf.strong",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6120dc4bd392955fbc953f5ffe64d2382bfeb62288d76736cf6bd4ff3c29c7bb",
+  "size": 180,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/dovecot/weak",
+  "id": "configs/dovecot/dovecot.conf.weak",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/dovecot/dovecot.conf.weak",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db902e30418bee818f0da1cd6114512d1fde100d8fe508c8b30bdc59e6b51603",
+  "size": 152,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/openvpn/strong",
+  "id": "configs/openvpn/client.strong.ovpn",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/openvpn/client.strong.ovpn",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6dcf71aae1a43cdf551a06a2c70e765e0f268175506f748178c1a0a777c5b0f1",
+  "size": 127,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/openvpn/tls12_aes",
+  "id": "configs/openvpn/client.tls12_aes.ovpn",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/openvpn/client.tls12_aes.ovpn",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7c79585335dbc41c90f4b56bd48303b0548599188818c658dc1a0e3a98c238e5",
+  "size": 127,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/openvpn/weak_bf_md5",
+  "id": "configs/openvpn/client.weak_bf_md5.ovpn",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/openvpn/client.weak_bf_md5.ovpn",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7ef9a76c79433b1e134c1f25da5a285a6c2c994a6daddad808b0b979bae14cfe",
+  "size": 119,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/openvpn/weak_3des_sha1",
+  "id": "configs/openvpn/client.weak_3des_sha1.ovpn",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/openvpn/client.weak_3des_sha1.ovpn",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8603c7f9f4212303179bf6387d3b2d1e658b15bfe21f635960d881a863e2c103",
+  "size": 126,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/wireguard/wg0",
+  "id": "configs/wireguard/wg0.conf",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/wireguard/wg0.conf",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "74c919b2f78f0af2c2ebab0408d98af85e44acb3d44dbd96a838ef897e9c8283",
+  "size": 273,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/strongswan/strong",
+  "id": "configs/strongswan/ipsec.conf.strong",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/strongswan/ipsec.conf.strong",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cad8dc66a4a2e2c2ca78247fe4d8962d6c333caa4d756b155cf05611a21ff7fb",
+  "size": 142,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/strongswan/modp2048_sha256",
+  "id": "configs/strongswan/ipsec.conf.modp2048_sha256",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/strongswan/ipsec.conf.modp2048_sha256",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88f8e8409cc368528e731ec825e685f14098f14abdc9dd039376986a429f8d02",
+  "size": 138,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/strongswan/weak_3des_md5",
+  "id": "configs/strongswan/ipsec.conf.weak_3des_md5",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/strongswan/ipsec.conf.weak_3des_md5",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e301ea2fbda9cac3de10baf546e9e0703ba6b93c4ba0b971d147b86b59f081ff",
+  "size": 127,
+  "type": "config"
+ },
+ {
+  "generator": "configs",
+  "group": "cfg/strongswan/weak_aes128_sha1_modp1024",
+  "id": "configs/strongswan/ipsec.conf.weak_aes128_sha1_modp1024",
+  "licences": [
+   "generated (no third-party content)"
+  ],
+  "path": "configs/strongswan/ipsec.conf.weak_aes128_sha1_modp1024",
+  "recipe": "generators/configs/gen_configs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "05b59ac10aff25cc5040c1d531641728879bcc879a2d81567eafbc346a76d5cf",
+  "size": 134,
+  "type": "config"
+ }
+]

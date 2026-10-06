@@ -1,0 +1,57 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t dsa -m PEM -N <pw>` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t dsa",
+   "family": "DSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -m PEM encrypted private keys use DEK-Info AES-128-CBC (OpenSSH default)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "PEM EVP_BytesToKey KDF uses MD5",
+   "family": "MD5",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_dsa1024_pem",
+ "input_id": "keys/ssh/ssh_dsa1024_pem.pem_encrypted",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1b49d5c2e5fe5cd6b5de06acafdd0f3b34a96adde11909150b8bc5f915eb04a0",
+ "split": "holdout",
+ "tags": [
+  "encrypted",
+  "pem"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "key-encryption-weak-kdf",
+   "source": "NIST SP 800-132 (single-iteration MD5/SHA-1 key derivation, e.g. OpenSSL traditional PEM)"
+  },
+  {
+   "id": "dsa-key-lt-2048",
+   "source": "NIST SP 800-131A Rev.2 / FIPS 186-5 (DSA is legacy; < 2048 bits disallowed)"
+  }
+ ]
+}

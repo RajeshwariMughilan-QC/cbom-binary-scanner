@@ -1,0 +1,64 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_aes_crypt_cfb128(",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 53: address of mbedtls_aes_crypt_cbc stored in a volatile sink, never called",
+   "family": "AES",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb__lo-aes256_cbc",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "04e9b495d00ae967d244e6c51a08054fd2beb5bdf5b03dac3dbb88ad52fea54d",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "linked-only-variant",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,84 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP256r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "brainpoolP256r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "brainpoolP256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP256r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_brainpoolP384r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "brainpoolP384r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "brainpoolP384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_brainpoolP384r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 94: address of EVP_ripemd160 stored in a volatile sink, never called",
+   "family": "RIPEMD",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/libressl-3.9.2/ecdsa_bp256+ecdsa_bp384__lo-ripemd160",
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/ecdsa_bp256+ecdsa_bp384__lo-ripemd160.dyn.stripped",
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "84120d7fa35142efbcdbe5731dbee59bda61f07716491fd28cc64ff19f45b789",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

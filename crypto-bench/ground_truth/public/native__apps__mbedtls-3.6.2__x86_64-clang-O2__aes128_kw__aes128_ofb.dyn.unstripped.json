@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "clang",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-clang-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-KW",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_nist_kw_setkey(&k, MBEDTLS_CIPHER_ID_AES, K, 128, 1)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-OFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_aes_crypt_ofb(",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_kw+aes128_ofb.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3bbee832cf190c0f39746a6b6f901afb46322b69b782782a38389a5af0330247",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "clang",
+  "dynamic-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

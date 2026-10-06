@@ -1,85 +1,53 @@
-# Cryptography Detection Benchmark Suite
+# crypto-bench - a tool-neutral benchmark for cryptography detection
 
-A reproducible, tool-neutral benchmark that evaluates how effectively cryptography detection tools identify cryptographic algorithms, primitives, keys, certificates, configurations, and binaries across diverse compilers, architectures, languages, and obfuscation levels.
+Measures how well any tool finds cryptography in compiled software, packages, keys and configuration, and scores each tool only on
+the categories it claims.  Specification: `../../crypto-detection-benchmark-spec.md` (outside the repo).  Every judgement call is in
+[DECISIONS.md](DECISIONS.md).
 
-## Repository Architecture
+**No ground truth was created from a detection tool's output.**  Expected findings come from generated source, build recipes, a
+library's own build-time self-listing, the command that created a key/certificate, or the text of a configuration (plus documented
+server defaults, cited per finding).  `tests/test_ground_truth.py` enforces that no derivation or evidence cites a tool; any later
+correction is logged with its reason in `ground_truth/CHANGELOG.md`.
+
+## Quick start
 
 ```
-crypto-bench/
-├── README.md                  # Benchmark instructions and specifications
-├── DECISIONS.md               # Architectural and design decision records (§2 Rule 1)
-├── Makefile                   # Build, verify, run, score, report make targets (§11)
-├── pyproject.toml             # Python build and pytest configuration
-├── manifest.json              # Hash, recipe, and licensing manifest for all inputs (§2 Rule 2 & 4)
-├── runner.py                  # CLI benchmark orchestrator
-├── vocabulary/
-│   ├── algorithms.yaml        # Canonical algorithm names, families, and alias definitions (§6)
-│   └── categories.yaml        # Tool capability categories (§8.3)
-├── ground_truth/
-│   ├── schema.json            # Draft 2020-12 JSON Schema specification for ground truth (§7)
-│   ├── CHANGELOG.md           # Ground truth modification audit log (§2 Rule 1)
-│   ├── public/*.json          # Public benchmark ground truth records
-│   └── holdout/*.json         # Held-out evaluation ground truth records (§2 Rule 7)
-├── generators/
-│   └── generate_all.py        # Independent source, config, and ground-truth generator
-├── inputs/                    # Public inputs across languages, formats, and categories
-├── holdout/                   # Held-out inputs (20% blind split)
-├── adapters/                  # Normalizing tool adapters (§9)
-│   ├── base.py                # Abstract Adapter interface and data classes
-│   ├── cbom_scan.py           # CycloneDX CBOM format normalizer
-│   ├── capa.py                # Mandiant capa normalizer
-│   ├── yara_findcrypt.py      # YARA findcrypt rule normalizer
-│   └── signsrch.py            # signsrch pattern normalizer
-├── scorer/                    # Evaluation, matching, and metric calculations (§8)
-│   ├── vocabulary.py          # Vocabulary loading and alias resolution
-│   ├── ground_truth.py        # Ground truth record schema validation and loader
-│   ├── matcher.py             # 3-level hierarchical matcher (Family, Algorithm, Parameters)
-│   ├── metrics.py             # Precision, Recall, F1, Decoy penalty, and Usage accuracy
-│   └── report.py              # HTML and Markdown report generator (§10)
-├── results/                   # Raw outputs and evaluation run logs
-├── report/                    # Generated summary.md and index.html reports
-└── tests/                     # Meta-verification pytest test suite
+python -m venv .venv && .venv/bin/pip install pyyaml jsonschema pytest psutil yara-python   # Python 3.11+
+make build            # inputs + ground truth + manifest.json   (LIBS=1 also builds third-party libraries from source: hours)
+make verify           # manifest integrity, then rebuild into build/verify and compare sha256
+make run TOOLS=all    # every adapter available on this machine
+make score report     # report/summary.md and report/index.html
+make test
 ```
 
-## Quick Start
+Linux-side generation (compilers, cross toolchains, Go, Rust, mingw-w64, squashfs, upx) runs in WSL Ubuntu 24.04 or any Linux;
+`generators/build_all.py` dispatches each step to the right environment (`generators/steps.txt` lists the extra steps).  Third-party
+detection tools are installed by `tools/install_linux_tools.sh`, `tools/install_go.sh` and `tools/install_windows_tools.ps1`; versions are
+recorded in every result's `meta.json`.  Adapters report honestly when a tool cannot run (`make status`).
 
-### 1. Run the Test Suite
-The complete test suite verifies vocabulary integrity, schema adherence, hierarchical matching, metrics accuracy, tool adapters, and rule compliance:
+## Layout
 
-```powershell
-python -m pytest crypto-bench/tests -v
-```
+| path | what |
+|---|---|
+| `vocabulary/` | `build_vocab.py` generates `algorithms.yaml` (family / algorithm / params), `categories.yaml`, `weaknesses.yaml` |
+| `generators/` | one module per input family; every generator writes input + ground truth + manifest part from one template |
+| `generators/native/` | pinned library sources (`sources.py`, `sources.lock.json`), build matrix (`libs.py`), snippet tables, program/library emitters |
+| `ground_truth/` | `schema.json`, `public/*.json`, `holdout/*.json` (blind 20%), `CHANGELOG.md` |
+| `inputs/` | generated artefacts (git-ignored; the holdout split is a property of ground truth, see DECISIONS) |
+| `adapters/` | one adapter per tool: `available()`, `run()`, `normalise()` |
+| `scorer/` | vocabulary resolver, three-level matcher, metrics, scoring, report |
+| `results/<run>/<tool>/` | raw tool output + timing/memory (`*.raw.json`), normalised findings (`*.norm.json`), `scores.json` |
+| `report/` | `summary.md`, `index.html` |
+| `tests/` | unit tests (scorer proven on synthetic outputs with hand-computed numbers) and data/spec compliance tests |
 
-To run with coverage analysis:
-```powershell
-python -m pytest crypto-bench/tests --cov=crypto-bench/scorer --cov=crypto-bench/adapters --cov-report=term-missing
-```
+## Reading the report
 
-### 2. Generate and Verify Inputs
-Generate all benchmark inputs and verify bit-for-bit SHA-256 hashes against `manifest.json`:
+1. Start with the **coverage matrix**: it shows which categories each tool claims and how many inputs it actually processed.
+2. Per-category tables give precision / recall / F1 at family, algorithm and parameter level (hierarchical credit, see DECISIONS D3).
+   `-` means "not measurable", never "perfect".  The `unmapped` column counts findings whose names the vocabulary cannot place.
+3. Hard cases (stripped, static, LTO, hardware crypto off, linked-only, decoys) are sliced separately.
+4. Decoy hits are penalised twice (false positive plus the decoy counter).
+5. Public vs holdout side by side: a large gap means tuning to the public set.
+6. Runtime, peak memory, errors, timeouts and determinism are separate metrics; a failure is never scored as "found nothing".
 
-```powershell
-python crypto-bench/runner.py build
-python crypto-bench/runner.py verify
-```
-
-### 3. Run Benchmark Tools & Generate Report
-Execute adapters and score findings:
-
-```powershell
-python crypto-bench/runner.py report
-```
-Reports are generated in:
-- Markdown summary: `report/summary.md`
-- Interactive HTML: `report/index.html`
-
-## Benchmark Rules Adherence
-
-1. **Ground truth comes from source, never tool output (§2 Rule 1):** All ground truth files are produced directly from generator source templates and compilation recipes. Every entry contains a non-empty `evidence` and `derivation` field.
-2. **Recorded SHA-256 and recipes (§2 Rule 2 & 4):** All inputs are cataloged in `manifest.json` with SHA-256 hashes, build recipes, and license records.
-3. **Mandatory Negatives & Decoys (§2 Rule 5):** The suite contains >15% negative inputs (e.g. CRC32 tables, Adler-32, logging string constants, decoy function names) to penalize false positives and decoy triggers.
-4. **Blind Split (§2 Rule 7):** Exactly 20% of inputs are held out in `holdout/` to assess model and tool generalizability.
-5. **Hierarchical Scoring (§8.1):** Evaluations measure precision, recall, and F1 at three granularities:
-   - **Level 1: Family** (e.g. `AES`, `RSA`, `SHA-2`)
-   - **Level 2: Algorithm** (e.g. `AES-256`, `RSA-2048`, `SHA-256`)
-   - **Level 3: Parameters** (e.g. `AES-256-GCM`, `key_bits`, `mode`)
+There is no overall ranking and there never should be one.

@@ -1,0 +1,65 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (strongSwan ike/esp proposals); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "3DES-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ike=3des-md5-modp768! / esp=3des-md5!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
+   "family": "3DES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ike=3des-md5-modp768! / esp=3des-md5!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
+   "family": "MD5",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH-modp768",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ike=3des-md5-modp768! / esp=3des-md5!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
+   "family": "DH",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/strongswan/weak_3des_md5",
+ "input_id": "configs/strongswan/ipsec.conf.weak_3des_md5",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "IPsec-IKEv2",
+   "status": "enabled",
+   "version": "2"
+  }
+ ],
+ "sha256": "e301ea2fbda9cac3de10baf546e9e0703ba6b93c4ba0b971d147b86b59f081ff",
+ "split": "public",
+ "tags": [
+  "ipsec",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "weak-cipher-3des",
+   "source": "NIST SP 800-131A Rev.2 / Sweet32 (CVE-2016-2183)"
+  },
+  {
+   "id": "weak-mac-md5",
+   "source": "RFC 6151 (HMAC-MD5 legacy)"
+  },
+  {
+   "id": "weak-kex-dh-lt-2048",
+   "source": "RFC 7919 / Logjam (finite-field DH < 2048 bits)"
+  }
+ ]
+}

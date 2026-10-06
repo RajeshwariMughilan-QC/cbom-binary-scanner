@@ -1,0 +1,103 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp521r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_hmac(EVP_md5())",
+   "family": "HMAC",
+   "params": {
+    "hash": "MD5"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_hmac(EVP_md5())",
+   "family": "MD5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CAST5-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 99: address of EVP_cast5_cbc stored in a volatile sink, never called",
+   "family": "CAST5",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/libressl-3.9.2/ecdsa_p384+ecdsa_p521+hmac_md5__lo-cast5_cbc",
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521+hmac_md5__lo-cast5_cbc.dyn.stripped",
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c4e7c10aef8bc4803f455af5c0abc9bb5083027157d4c8e87df2065b1f76e537",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,43 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "MD5 used only as a cache key (spec 5.12 non-security hash); scored in or out via usage non_security. Source in generators/negatives/gen_negatives.py (md5_src).",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source: mbedtls_md5() over a URL to build a cache file name (comment in source states non-security use)",
+   "family": "MD5",
+   "usage": "non_security"
+  }
+ ],
+ "group": "neg/md5_cache_key",
+ "input_id": "negatives/native/md5_cache_key/gcc-static",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "RSA"
+ ],
+ "negative": true,
+ "sha256": "5264cd183ca02fffd50ca846a953fda8c6b475c5bb6cc6456354c42a76dbe2be",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "decoy",
+  "gcc",
+  "non-security-hash",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "negative"
+}

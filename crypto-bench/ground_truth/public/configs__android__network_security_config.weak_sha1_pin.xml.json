@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Android network_security_config.xml); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "SHA-1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "<pin digest=\"SHA-1\"> (Android NSC pin digest attribute; SHA-1 digests are accepted but legacy)",
+   "family": "SHA-1",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/android_nsc/weak_sha1_pin",
+ "input_id": "configs/android/network_security_config.weak_sha1_pin.xml",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "cf51971be99f0f85b6c914dd1a863b4d6b8e4bcefb3007f013499cb2fcc26604",
+ "split": "public",
+ "tags": [
+  "android",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "weak-mac-sha1",
+   "source": "NIST SP 800-131A Rev.2 (SHA-1 legacy use)"
+  }
+ ]
+}

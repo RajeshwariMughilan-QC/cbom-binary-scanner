@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_hmac(EVP_sha512())",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_hmac(EVP_sha512())",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "IDEA-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_idea_cbc()",
+   "family": "IDEA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "KBKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_KDF_fetch(NULL, \"KBKDF\"",
+   "family": "KBKDF",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/hmac_sha512+idea_cbc+kbkdf",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/hmac_sha512+idea_cbc+kbkdf.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "03144c02abf0c9a0ea9c3127dc963b9a8b31208a741072329a09ec39d1f76017",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

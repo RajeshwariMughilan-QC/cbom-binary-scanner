@@ -1,0 +1,97 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Caddy tls block); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls { protocols; ciphers }: enables TLSv1. Caddy 2 (tls protocols default tls1.2 tls1.3; ciphers default per Go crypto/tls; Caddy docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls { protocols; ciphers }: enables TLSv1.2. Caddy 2 (tls protocols default tls1.2 tls1.3; ciphers default per Go crypto/tls; Caddy docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls { protocols; ciphers }: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Caddy 2 (tls protocols default tls1.2 tls1.3; ciphers default per Go crypto/tls; Caddy docs)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls { protocols; ciphers }: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Caddy 2 (tls protocols default tls1.2 tls1.3; ciphers default per Go crypto/tls; Caddy docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls { protocols; ciphers }: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Caddy 2 (tls protocols default tls1.2 tls1.3; ciphers default per Go crypto/tls; Caddy docs)",
+   "family": "SHA-1",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls { protocols; ciphers }: cipher list names TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA. Caddy 2 (tls protocols default tls1.2 tls1.3; ciphers default per Go crypto/tls; Caddy docs)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls { protocols; ciphers }: cipher list names TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA. Caddy 2 (tls protocols default tls1.2 tls1.3; ciphers default per Go crypto/tls; Caddy docs)",
+   "family": "3DES",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/caddy/weak",
+ "input_id": "configs/caddy/weak.Caddyfile",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  }
+ ],
+ "sha256": "924ef7a890999fe7a65148bdeac1a0b209666d5c40748eeeba55ed080e2f7408",
+ "split": "public",
+ "tags": [
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "tls-1.0-enabled",
+   "source": "RFC 8996 (TLS 1.0 deprecated)"
+  },
+  {
+   "id": "weak-cipher-3des",
+   "source": "NIST SP 800-131A Rev.2 / Sweet32 (CVE-2016-2183)"
+  }
+ ]
+}

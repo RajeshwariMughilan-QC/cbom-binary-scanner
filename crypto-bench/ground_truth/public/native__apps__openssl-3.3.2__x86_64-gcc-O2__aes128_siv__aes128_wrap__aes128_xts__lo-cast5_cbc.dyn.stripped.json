@@ -1,0 +1,70 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-SIV",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_CIPHER_fetch(NULL, \"AES-128-SIV\"",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-KW",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_aes_128_wrap()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-XTS",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_aes_128_xts()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CAST5-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 99: address of EVP_cast5_cbc stored in a volatile sink, never called",
+   "family": "CAST5",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f625b3541ea74e2a79345764f0e4ade2a59f172745fa223d2976316a61fe0726",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

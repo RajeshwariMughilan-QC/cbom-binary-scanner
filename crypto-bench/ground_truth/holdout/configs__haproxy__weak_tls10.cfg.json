@@ -1,0 +1,148 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (HAProxy ssl-default-bind-*); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: enables TLSv1. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: enables TLSv1.1. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: enables TLSv1.2. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: enables TLSv1.3. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SSLv3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: disables SSLv3. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: cipher list names AES128-SHA. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: cipher list names AES128-SHA. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "SHA-1",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: cipher list names ECDHE-RSA-AES128-SHA. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: cipher list names ECDHE-RSA-AES128-SHA. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: cipher list names TLS_AES_128_GCM_SHA256. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl-default-bind-options/ciphers: cipher list names TLS_AES_128_GCM_SHA256. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/haproxy/weak_tls10",
+ "input_id": "configs/haproxy/weak_tls10.cfg",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  },
+  {
+   "name": "SSL",
+   "status": "disabled",
+   "version": "3.0"
+  }
+ ],
+ "sha256": "4946b9b311c1ca445886d18ecba1a002a0a23c00169e1ab0cb66fa6cf043f67f",
+ "split": "holdout",
+ "tags": [
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "tls-1.0-enabled",
+   "source": "RFC 8996 (TLS 1.0 deprecated)"
+  },
+  {
+   "id": "tls-1.1-enabled",
+   "source": "RFC 8996 (TLS 1.1 deprecated)"
+  },
+  {
+   "id": "weak-cipher-cbc-sha1",
+   "source": "RFC 9325 (CBC-mode suites discouraged)"
+  }
+ ]
+}

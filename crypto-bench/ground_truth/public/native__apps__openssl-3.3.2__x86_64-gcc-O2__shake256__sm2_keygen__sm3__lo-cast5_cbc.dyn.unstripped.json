@@ -1,0 +1,70 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_shake256()",
+   "family": "SHA-3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SM2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_PKEY_SM2",
+   "family": "SM2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_sm3()",
+   "family": "SM3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CAST5-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 99: address of EVP_cast5_cbc stored in a volatile sink, never called",
+   "family": "CAST5",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.3.2/shake256+sm2_keygen+sm3__lo-cast5_cbc",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake256+sm2_keygen+sm3__lo-cast5_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "48cd7657c6cadecd0ffe787ccb41b78399cac1f7389534ffb9c53087144f2ae6",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

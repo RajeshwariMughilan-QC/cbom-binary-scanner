@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DH-modp2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: BN_get_rfc3526_prime_2048(NULL)",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-modp4096",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: BN_get_rfc3526_prime_4096(NULL)",
+   "family": "DH",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/dh_modp2048+dh_modp4096",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a76b81996b356d3e6eb97884f4b143af137058e2bb31e772550462e831b91c2e",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

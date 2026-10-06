@@ -1,0 +1,103 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Schannel registry export (.reg, UTF-16)); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\TLS 1.2\\Server Enabled=1: enables TLSv1.2. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\TLS 1.3\\Server Enabled=1: enables TLSv1.3. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\TLS 1.0\\Server Enabled=0: disables TLSv1. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\TLS 1.1\\Server Enabled=0: disables TLSv1.1. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "SSLv3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Protocols\\SSL 3.0\\Server Enabled=0: disables SSLv3. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "Protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Ciphers\\RC4 128/128 Enabled=0. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "RC4",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "3DES",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Ciphers\\Triple DES 168 Enabled=0. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
+   "family": "3DES",
+   "usage": "config_disabled"
+  }
+ ],
+ "group": "cfg/schannel/strong",
+ "input_id": "configs/schannel/strong.reg",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.1"
+  },
+  {
+   "name": "SSL",
+   "status": "disabled",
+   "version": "3.0"
+  }
+ ],
+ "sha256": "4cdd546991cb2430f7f3a48c989274faf65a36ac5a4fb73749d438cf9b7c92dc",
+ "split": "public",
+ "tags": [
+  "strong",
+  "windows"
+ ],
+ "type": "config"
+}

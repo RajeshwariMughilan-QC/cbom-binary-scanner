@@ -1,0 +1,128 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Dovecot ssl settings); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1.1. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1.2. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1.3. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names AES128-SHA. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names AES128-SHA. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "SHA-1",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names DES-CBC3-SHA. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "3DES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names RC4-SHA. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "RC4",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/dovecot/weak",
+ "input_id": "configs/dovecot/dovecot.conf.weak",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  }
+ ],
+ "sha256": "db902e30418bee818f0da1cd6114512d1fde100d8fe508c8b30bdc59e6b51603",
+ "split": "public",
+ "tags": [
+  "dovecot",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "tls-1.0-enabled",
+   "source": "RFC 8996 (TLS 1.0 deprecated)"
+  },
+  {
+   "id": "tls-1.1-enabled",
+   "source": "RFC 8996 (TLS 1.1 deprecated)"
+  },
+  {
+   "id": "weak-cipher-cbc-sha1",
+   "source": "RFC 9325 (CBC-mode suites discouraged)"
+  },
+  {
+   "id": "weak-cipher-3des",
+   "source": "NIST SP 800-131A Rev.2 / Sweet32 (CVE-2016-2183)"
+  },
+  {
+   "id": "weak-cipher-rc4",
+   "source": "RFC 7465 (RC4 prohibited in TLS)"
+  }
+ ]
+}

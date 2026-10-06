@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_MD_SHAKE128",
+   "family": "SHA-3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 27: GCRY_MD_SHAKE256",
+   "family": "SHA-3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 31: GCRY_MD_SM3",
+   "family": "SM3",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/md_shake128+md_shake256+md_sm3",
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/md_shake128+md_shake256+md_sm3.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b3e2a2bdad21480ee5a9498a3983b4901e1de2f225b8efb42d95b7bf105e303c",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

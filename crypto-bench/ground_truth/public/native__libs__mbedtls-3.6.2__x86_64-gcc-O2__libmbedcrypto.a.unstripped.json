@@ -1,0 +1,40 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "8b54fb9bcf4d5a7078028e0520acddefb7900b3e66fec7f7175bb5b7d85ccdca"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits. Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [],
+ "group": "lib/mbedtls-3.6.2",
+ "input_id": "native/libs/mbedtls-3.6.2/x86_64-gcc-O2/libmbedcrypto.a.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": true,
+ "sha256": "12a163d04335cf9ad5aa3701edc7a18a4bbd83031c9a1808abb61f178b0a869a",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

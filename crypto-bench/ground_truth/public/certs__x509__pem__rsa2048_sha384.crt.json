@@ -1,0 +1,38 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "Artefact created by `openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "generating command: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "signature hash set by `-sha384` in: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384",
+   "family": "SHA-2",
+   "usage": "present"
+  }
+ ],
+ "group": "cert/rsa2048_sha384",
+ "input_id": "certs/x509/pem/rsa2048_sha384.crt",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3a510eab3ef4a7b72c4966cd87c788597b1cfe79b750d42e5481ddc63705b227",
+ "split": "public",
+ "tags": [
+  "strong"
+ ],
+ "type": "cert"
+}

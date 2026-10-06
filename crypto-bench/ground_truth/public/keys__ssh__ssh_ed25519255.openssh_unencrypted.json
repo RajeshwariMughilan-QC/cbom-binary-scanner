@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t ed25519 -N ''` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ed25519",
+   "family": "EdDSA",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_ed25519255",
+ "input_id": "keys/ssh/ssh_ed25519255.openssh_unencrypted",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0efd479b820f5e32e50efd061c53ff9fa66ed7a2fdf32dc31d7f3ca94632bc71",
+ "split": "public",
+ "tags": [
+  "openssh-format",
+  "unencrypted"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "private-key-unencrypted",
+   "source": "NIST SP 800-57 Part 1 (protect private keys at rest)"
+  }
+ ]
+}

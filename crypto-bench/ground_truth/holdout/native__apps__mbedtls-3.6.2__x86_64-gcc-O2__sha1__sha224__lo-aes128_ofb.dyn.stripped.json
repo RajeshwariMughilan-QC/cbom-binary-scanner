@@ -1,0 +1,62 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_sha1(",
+   "family": "SHA-1",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: mbedtls_sha256(",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-OFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 51: address of mbedtls_aes_crypt_ofb stored in a volatile sink, never called",
+   "family": "AES",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/sha1+sha224__lo-aes128_ofb",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha1+sha224__lo-aes128_ofb.dyn.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c9ef00cf685b6ffba235ab492c421e0e18f8d32070535d1960cd540dd4147aae",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

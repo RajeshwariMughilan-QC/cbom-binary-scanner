@@ -1,0 +1,94 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP384r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "brainpoolP384r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "brainpoolP384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP384r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_brainpoolP512r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "brainpoolP512r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "brainpoolP512r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_brainpoolP512r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_ec_sign(NID_secp256k1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256k1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_ec_sign(NID_secp256k1)",
+   "family": "EC-curve",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/ecdsa_bp384+ecdsa_bp512+ecdsa_k256",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512+ecdsa_k256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4f51ed8d64dd1f98f5e8fbde287fa273ef3cdbb5ab885f4cf31bdd22a23ae32b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

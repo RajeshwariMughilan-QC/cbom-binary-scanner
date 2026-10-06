@@ -67,7 +67,7 @@ class CapaAdapter(Adapter):
             hit = False
             for c in cands:
                 cs = vocab.resolve(c)
-                if cs and cs[0].kind == "crypto":
+                if cs:
                     if cs[0].id not in seen:
                         seen.add(cs[0].id)
                         out.findings.append(ToolFinding(name=c, evidence=rname))

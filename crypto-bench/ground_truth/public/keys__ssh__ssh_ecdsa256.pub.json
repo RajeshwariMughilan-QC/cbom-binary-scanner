@@ -1,0 +1,39 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t ecdsa -b 256` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ecdsa -b 256",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ecdsa -b 256",
+   "family": "EC-curve",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_ecdsa256",
+ "input_id": "keys/ssh/ssh_ecdsa256.pub",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "94e25d213bf7e52de852ab3b4cf7a6049264b2b22a853e5e6e5776b3334c76eb",
+ "split": "public",
+ "tags": [
+  "openssh-format",
+  "public"
+ ],
+ "type": "key"
+}
