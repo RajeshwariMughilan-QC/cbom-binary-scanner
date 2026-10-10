@@ -1,0 +1,44 @@
+{
+ "arch": "aarch64",
+ "build": {
+  "arch": "aarch64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "8bfd20c0e1d86f0402f2497cfa71c6ab62d4cd35fd704276e3140bfb71414519"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content"
+ ],
+ "derivation": "Crypto-free library (negative): contains no cryptographic algorithm.",
+ "findings": [],
+ "group": "lib/xz-5.6.2",
+ "input_id": "native/libs/xz-5.6.2/aarch64-gcc-O2/liblzma.a.stripped",
+ "libraries": [
+  {
+   "name": "xz",
+   "version": "5.6.2"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "8db18ec6dbdc23b8e10a892136bf2d211889980bad28303ab0adab6e877de543",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "stripped"
+ ],
+ "type": "native-elf"
+}

@@ -1,0 +1,23 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "javac 17.0.20.1 --release 17: a program with no cryptography.",
+ "findings": [],
+ "group": "neg/jvm_Wordcount",
+ "input_id": "negatives/jvm/Wordcount_java17.class",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5"
+ ],
+ "negative": true,
+ "sha256": "9d1e3c2d2915565e9e2c1b3579d20ebd5b1b559d35df9e127913a6e4aa2c20bd",
+ "split": "public",
+ "tags": [
+  "jvm",
+  "no-crypto",
+  "release-17"
+ ],
+ "type": "negative"
+}

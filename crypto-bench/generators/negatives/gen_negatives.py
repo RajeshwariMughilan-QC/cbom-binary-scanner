@@ -101,6 +101,9 @@ oids = ["2.16.840.1.101.3.4.1.2 aes-128-cbc", "2.16.840.1.101.3.4.2.1 sha256", "
 PROGRAMS["oid_name_table_only"] = ("#include <stdio.h>\nstatic const char *oid_table[] = {\n" + ",\n".join(f'  "{o}"' for o in oids) + '\n};\nint main(void) { for (unsigned i = 0; i < sizeof oid_table / sizeof *oid_table; i++) puts(oid_table[i]); return 0; }\n',
                                   ["AES", "SHA-256", "RSA", "MD5", "ECDSA"], ["decoy", "oid-table"], "An OID-to-name table (like a library's built-in name database) whose algorithms are never compiled in.")
 
+sys.path.insert(0, str(HERE))
+from neg_programs import EXTRA  # noqa: E402
+PROGRAMS.update(EXTRA)
 COMPILERS = [("gcc", "gcc"), ("clang", "clang")]
 OPTS = ["O0", "O2", "O3", "Os"]
 for name, (src, mnr, tags, why) in PROGRAMS.items():
@@ -158,7 +161,7 @@ for lib, (csrc, ldl, mnr) in LIBPROGS.items():
             continue
         d = W / ("lp_" + lib)
         d.mkdir(exist_ok=True)
-        (d / "prog.c").write_text(csrc)
+        (d / "prog.c").write_text(csrc.replace(chr(10) + chr(34), chr(92) + "n" + chr(34)))
         for link in ("static", "dyn"):
             for strip in (False, True):
                 out = d / f"prog.{vname}.{link}{'.stripped' if strip else ''}"

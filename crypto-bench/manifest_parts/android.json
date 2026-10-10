@@ -1,0 +1,850 @@
+[
+ {
+  "generator": "android",
+  "group": "android/a00_aes_cbc_pkcs5",
+  "id": "android/a00_aes_cbc_pkcs5.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a00_aes_cbc_pkcs5.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "4516d3b6d7ab226b9947b8b820e62d3ec92cd7186d4ef5cab620168c3fb794b5",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a00_aes_cbc_pkcs5",
+  "id": "android/a00_aes_cbc_pkcs5.min21.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a00_aes_cbc_pkcs5.min21.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "352db4662c60d95604b1d774076dc0d14bc6ded800a6d5039b79d742d45efbc6",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a00_aes_cbc_pkcs5",
+  "id": "android/a00_aes_cbc_pkcs5.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a00_aes_cbc_pkcs5.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "a59b00cf2c4da03fdf6aca31e7e411a88ea14df6bc8e151d60845fc9dce41574",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a00_aes_cbc_pkcs5",
+  "id": "android/a00_aes_cbc_pkcs5.min34.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a00_aes_cbc_pkcs5.min34.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "0067c73f43156c5d496f845617577695f58f6127f5f889fac50fff359add1a65",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a01_aes_gcm_256+aks_aes_cbc_128",
+  "id": "android/a01_aes_gcm_256+aks_aes_cbc_128.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a01_aes_gcm_256+aks_aes_cbc_128.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "fe0f8ae2a980db878574ae8b0dcbc32d74a473ee6690a6118e4d58b1623ec46a",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a01_aes_gcm_256+aks_aes_cbc_128",
+  "id": "android/a01_aes_gcm_256+aks_aes_cbc_128.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a01_aes_gcm_256+aks_aes_cbc_128.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "da27517f6846a55ee88eeedcf57a586cd7d67786e2b6e53e128ffe3a485d062e",
+  "size": 78298,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a02_aks_aes_gcm_256+aks_ec_p256+aks_hmac_sha256",
+  "id": "android/a02_aks_aes_gcm_256+aks_ec_p256+aks_hmac_sha256.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a02_aks_aes_gcm_256+aks_ec_p256+aks_hmac_sha256.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "e45ca1089bb13501b61585512e774d046d8d8225b2849fbaa6f793e23222ece5",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a02_aks_aes_gcm_256+aks_ec_p256+aks_hmac_sha256",
+  "id": "android/a02_aks_aes_gcm_256+aks_ec_p256+aks_hmac_sha256.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a02_aks_aes_gcm_256+aks_ec_p256+aks_hmac_sha256.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "c3fabeacf61703508ac074eecc68e959eaa99a5172c3d0ae15c75bcd1c39d2cd",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a03_aks_rsa_2048_oaep",
+  "id": "android/a03_aks_rsa_2048_oaep.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a03_aks_rsa_2048_oaep.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "94d4e077c4e22977018b37766939b4fd93aa55b0c9525c47e35c1faab2243bbd",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a03_aks_rsa_2048_oaep",
+  "id": "android/a03_aks_rsa_2048_oaep.min21.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a03_aks_rsa_2048_oaep.min21.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "3525a29e7a525aa75e52c5d7baa891b0968e6e5fc36eebd5f05841f9f9609491",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a03_aks_rsa_2048_oaep",
+  "id": "android/a03_aks_rsa_2048_oaep.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a03_aks_rsa_2048_oaep.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "318f2976e7479bdbb0412de2973ba0bb665601a587c128278aaefb73ff0efc78",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a03_aks_rsa_2048_oaep",
+  "id": "android/a03_aks_rsa_2048_oaep.min34.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a03_aks_rsa_2048_oaep.min34.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "faece75c1cb299215d399d9e67420922836b532c0d2ee6377cb7a13458c682ff",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a04_aks_rsa_3072_pss+android_tls12",
+  "id": "android/a04_aks_rsa_3072_pss+android_tls12.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a04_aks_rsa_3072_pss+android_tls12.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "ae4fa48e4ae0f1de4b2e7ec8ad2a53ab5afb9156379fa877b41a78c8b063f3a3",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a04_aks_rsa_3072_pss+android_tls12",
+  "id": "android/a04_aks_rsa_3072_pss+android_tls12.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a04_aks_rsa_3072_pss+android_tls12.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "7c796b3f1ddd2299c4221aa18d9c29065840d37083a558471d1627bac9bd01a5",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a05_arcfour+bc_aes_engine+bc_chacha7539",
+  "id": "android/a05_arcfour+bc_aes_engine+bc_chacha7539.min21.apk",
+  "licences": [
+   "MIT (Bouncy Castle) classes are referenced, not bundled",
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a05_arcfour+bc_aes_engine+bc_chacha7539.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "51afc9287ac1ffd6924a0ca058e48b33d1764fd62e3676f97b13193c7ae3172d",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a05_arcfour+bc_aes_engine+bc_chacha7539",
+  "id": "android/a05_arcfour+bc_aes_engine+bc_chacha7539.min34.apk",
+  "licences": [
+   "MIT (Bouncy Castle) classes are referenced, not bundled",
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a05_arcfour+bc_aes_engine+bc_chacha7539.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "3799121ad625bd66cbb85563700803df42ead7fe5b7be2286f6f3d47a32705b5",
+  "size": 78298,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a06_bc_dig_sha256",
+  "id": "android/a06_bc_dig_sha256.min21.apk",
+  "licences": [
+   "MIT (Bouncy Castle) classes are referenced, not bundled",
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a06_bc_dig_sha256.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "1cecbdf00bbd117cd1c1d77186d6089f6070e36ad1b73317d4c14086b51d8e30",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a06_bc_dig_sha256",
+  "id": "android/a06_bc_dig_sha256.min21.r8.apk",
+  "licences": [
+   "MIT (Bouncy Castle) classes are referenced, not bundled",
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a06_bc_dig_sha256.min21.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "952988a866d6fc9087faf123de3a7711d28d5b74b1b03a36c470ea911df3075b",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a06_bc_dig_sha256",
+  "id": "android/a06_bc_dig_sha256.min34.apk",
+  "licences": [
+   "MIT (Bouncy Castle) classes are referenced, not bundled",
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a06_bc_dig_sha256.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "3f129b347f8785484e82fdb1be17890420cad90502866affc44f41c4842c75cd",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a06_bc_dig_sha256",
+  "id": "android/a06_bc_dig_sha256.min34.r8.apk",
+  "licences": [
+   "MIT (Bouncy Castle) classes are referenced, not bundled",
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a06_bc_dig_sha256.min34.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "28ee24005a7c1f898cdb603b49c9f8c4eeac9a5f24233299c3ea0311e0347b68",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a07_bc_gcm_aes+bc_twofish",
+  "id": "android/a07_bc_gcm_aes+bc_twofish.min21.apk",
+  "licences": [
+   "MIT (Bouncy Castle) classes are referenced, not bundled",
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a07_bc_gcm_aes+bc_twofish.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "ab08472b92674aad4ca578b2b0813a81fcf79c91d49be7bc59e4146f3565bcf9",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a07_bc_gcm_aes+bc_twofish",
+  "id": "android/a07_bc_gcm_aes+bc_twofish.min34.apk",
+  "licences": [
+   "MIT (Bouncy Castle) classes are referenced, not bundled",
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a07_bc_gcm_aes+bc_twofish.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "e0014dd417000d29d115c4716b2960fbcc346bfa7afdc2c834e58d6d3ac128b0",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a08_conscrypt_provider_gcm+des_cbc+desede_cbc",
+  "id": "android/a08_conscrypt_provider_gcm+des_cbc+desede_cbc.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a08_conscrypt_provider_gcm+des_cbc+desede_cbc.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "27e943c6e011e9954d5efeb2dc9aed4d2883ff639bb031a16049fa2a23eca822",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a08_conscrypt_provider_gcm+des_cbc+desede_cbc",
+  "id": "android/a08_conscrypt_provider_gcm+des_cbc+desede_cbc.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a08_conscrypt_provider_gcm+des_cbc+desede_cbc.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "c9dc757ad3bc3bf815e89703c76478d170a5233a7a7834cc29cfe173e0a81550",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a09_dh_2048",
+  "id": "android/a09_dh_2048.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a09_dh_2048.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "3ca36129c663f570f91705e03a29aaa1af608836c4c3cd3ddf7d5fc73c05ec43",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a09_dh_2048",
+  "id": "android/a09_dh_2048.min21.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a09_dh_2048.min21.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "49c6f3427a4bf820ebc8524ceefa5a5bc17bdb2309e59cdc32b2d06312edc7ec",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a09_dh_2048",
+  "id": "android/a09_dh_2048.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a09_dh_2048.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "f6ff0a1d5f81048d88d3d67ac3a7f3acc47eff93e20925c022939d41529ebb42",
+  "size": 78298,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a09_dh_2048",
+  "id": "android/a09_dh_2048.min34.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a09_dh_2048.min34.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "a124a27753f11de5bfb2a8f5f1ca5476c449845205499c74591a90d86c1ea31c",
+  "size": 78298,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a10_ecdsa_secp256r1+hard_concat_cipher",
+  "id": "android/a10_ecdsa_secp256r1+hard_concat_cipher.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a10_ecdsa_secp256r1+hard_concat_cipher.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "11a34728a8ca0fb5206972fbe4ed5d688235865b96e369134b766aeff9b15f6b",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a10_ecdsa_secp256r1+hard_concat_cipher",
+  "id": "android/a10_ecdsa_secp256r1+hard_concat_cipher.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a10_ecdsa_secp256r1+hard_concat_cipher.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "20123a4a39fac8516d1535677b5f8cf52bb73c1a2eeac5db7548acc3767cbc27",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a11_hard_constant_md+hard_constant_md2+hard_lambda_mac",
+  "id": "android/a11_hard_constant_md+hard_constant_md2+hard_lambda_mac.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a11_hard_constant_md+hard_constant_md2+hard_lambda_mac.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "b6be5bcd98a3608dd65baef6f2b836667c020a434109847542407b390e490645",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a11_hard_constant_md+hard_constant_md2+hard_lambda_mac",
+  "id": "android/a11_hard_constant_md+hard_constant_md2+hard_lambda_mac.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a11_hard_constant_md+hard_constant_md2+hard_lambda_mac.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "c9efebff299a03f2de373bfe5bb014cd379091d5e838614fdbe2949ae1309877",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a12_hard_properties_kpg",
+  "id": "android/a12_hard_properties_kpg.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a12_hard_properties_kpg.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "437c5f8a0a11ca5e92a4c2fca8c92a5ca504a8198a564399921c2c6fc8e47501",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a12_hard_properties_kpg",
+  "id": "android/a12_hard_properties_kpg.min21.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a12_hard_properties_kpg.min21.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "8df43c609fd3f5678fc7fc187cdf99b22dde8edbb50bb55999104b3c62587d88",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a12_hard_properties_kpg",
+  "id": "android/a12_hard_properties_kpg.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a12_hard_properties_kpg.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "16bdedfb79654a6327a785566520e73072da77698f3d1c34081cf3605b913e8d",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a12_hard_properties_kpg",
+  "id": "android/a12_hard_properties_kpg.min34.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a12_hard_properties_kpg.min34.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "f694e6b3cfbf370082138f523500fe55d12c141472961a04155249990a895a97",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a13_hard_reflection_md+hard_reflection_md2",
+  "id": "android/a13_hard_reflection_md+hard_reflection_md2.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a13_hard_reflection_md+hard_reflection_md2.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "6a1614c2e9237cf707a78c1693ab2e83e5d45556e0c231e40d25561e970b6589",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a13_hard_reflection_md+hard_reflection_md2",
+  "id": "android/a13_hard_reflection_md+hard_reflection_md2.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a13_hard_reflection_md+hard_reflection_md2.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "4d35fb78f09ffc4397ab1be5b2af072872aa9273987e61c40eb6c86463cbaebd",
+  "size": 78298,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a14_hard_ternary_sig+keystore_pkcs12+mac_hmacsha1",
+  "id": "android/a14_hard_ternary_sig+keystore_pkcs12+mac_hmacsha1.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a14_hard_ternary_sig+keystore_pkcs12+mac_hmacsha1.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "e80b1d701281aafaf07b3ac68b2c6b68b3ada7191af69525bf55c980fe061ba8",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a14_hard_ternary_sig+keystore_pkcs12+mac_hmacsha1",
+  "id": "android/a14_hard_ternary_sig+keystore_pkcs12+mac_hmacsha1.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a14_hard_ternary_sig+keystore_pkcs12+mac_hmacsha1.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "caa83ef5268cf1c54826c254351fda7e23c5654268c3c53b37a126b610aae8ea",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a15_mac_hmacsha256",
+  "id": "android/a15_mac_hmacsha256.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a15_mac_hmacsha256.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "5d3393f4c9438985591ab856d836abc6f52f9220ce2107f02a6d32f05d22cc76",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a15_mac_hmacsha256",
+  "id": "android/a15_mac_hmacsha256.min21.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a15_mac_hmacsha256.min21.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "b3d1448e66b041443f36b1c3fe4c3fe57a9938c6a2c76e7c0ab0572f46cbdbf8",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a15_mac_hmacsha256",
+  "id": "android/a15_mac_hmacsha256.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a15_mac_hmacsha256.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "27f7b15ba88b8437408f33693abe8ef228549fe6161940d23f99784d375f161c",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a15_mac_hmacsha256",
+  "id": "android/a15_mac_hmacsha256.min34.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a15_mac_hmacsha256.min34.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "f1a5e192f6f28b0bdd6804df0f28c841434150903674bea4050d00cb6625b47f",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a16_md_md5+md_sha_1",
+  "id": "android/a16_md_md5+md_sha_1.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a16_md_md5+md_sha_1.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "1fda3c52b8e07fcb3d95e6a4b5b52f125bd5818354337c86a82b9d2e28a51dc6",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a16_md_md5+md_sha_1",
+  "id": "android/a16_md_md5+md_sha_1.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a16_md_md5+md_sha_1.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "405b73a4b566428f91c221d4c2d7ae32d0ffc4c47e7e2883c37ece48be8a9eb0",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a17_md_sha_256+pbkdf2_sha1+pbkdf2_sha256",
+  "id": "android/a17_md_sha_256+pbkdf2_sha1+pbkdf2_sha256.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a17_md_sha_256+pbkdf2_sha1+pbkdf2_sha256.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "d0542e7d2b3f8b2af15c0a62daa12f90fa1282551210aae6d30741d179d4ee14",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a17_md_sha_256+pbkdf2_sha1+pbkdf2_sha256",
+  "id": "android/a17_md_sha_256+pbkdf2_sha1+pbkdf2_sha256.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a17_md_sha_256+pbkdf2_sha1+pbkdf2_sha256.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "128b3102cb5c41b7f8853f89d63126c1b005e3efb39d9c8f575b5a602e48819a",
+  "size": 78298,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a18_rsa_kpg_1024",
+  "id": "android/a18_rsa_kpg_1024.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a18_rsa_kpg_1024.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "f487e987bb4e12826c39a67b7ecc3d7e90349cd3c86a1938779b1e8489edb619",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a18_rsa_kpg_1024",
+  "id": "android/a18_rsa_kpg_1024.min21.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a18_rsa_kpg_1024.min21.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "cd43e988cfae408a4182e5eb4eca1f679a1534a33bfaa5c278c3ace2bcb218e9",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a18_rsa_kpg_1024",
+  "id": "android/a18_rsa_kpg_1024.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a18_rsa_kpg_1024.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "5530ce0074b28f903466121dede7ef17041e4bab2b1a9f159982feac5d36ba34",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a18_rsa_kpg_1024",
+  "id": "android/a18_rsa_kpg_1024.min34.r8.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a18_rsa_kpg_1024.min34.r8.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "c0427b3733b56b3c6116a00d36521dc7fde4f43cc105f4e66714a78580a4045a",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a19_rsa_oaep_sha256_2048+securerandom_sha1prng",
+  "id": "android/a19_rsa_oaep_sha256_2048+securerandom_sha1prng.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a19_rsa_oaep_sha256_2048+securerandom_sha1prng.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "19d01ac08ecd63d2d3a9a4b1e14fd075730f4e9b74b15a030da11395588ee785",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a19_rsa_oaep_sha256_2048+securerandom_sha1prng",
+  "id": "android/a19_rsa_oaep_sha256_2048+securerandom_sha1prng.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a19_rsa_oaep_sha256_2048+securerandom_sha1prng.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "a5335f91d9a0775bc78b50802b890c06e631367faaa55635dc104c9e39612948",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a20_sig_sha256_rsa_2048+sslcontext_tls10",
+  "id": "android/a20_sig_sha256_rsa_2048+sslcontext_tls10.min21.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a20_sig_sha256_rsa_2048+sslcontext_tls10.min21.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "dbc55e283f004a5607a28a1dd6085f81907f59410d5b9d2f52467905202b884c",
+  "size": 8595,
+  "type": "android"
+ },
+ {
+  "generator": "android",
+  "group": "android/a20_sig_sha256_rsa_2048+sslcontext_tls10",
+  "id": "android/a20_sig_sha256_rsa_2048+sslcontext_tls10.min34.apk",
+  "licences": [
+   "generated; Android SDK tools used as build tools only"
+  ],
+  "path": "android/a20_sig_sha256_rsa_2048+sslcontext_tls10.min34.apk",
+  "recipe": "generators/android/gen_android.py",
+  "repro_note": "apksigner embeds a signature over random-seeded RSA; ground truth invariant",
+  "reproducible": false,
+  "sha256": "04a5ef416b852400f3e520a9b47cb3d2fe47fc5e2a46d68eea88f8032690ac3d",
+  "size": 8595,
+  "type": "android"
+ }
+]

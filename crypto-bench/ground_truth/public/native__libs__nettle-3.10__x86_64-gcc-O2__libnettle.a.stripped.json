@@ -1,0 +1,400 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "b4c518adb174e484cb4acea54118f02380c7133771e7e9beb98a0787194ee47c"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables). Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [
+  {
+   "algorithm": "AES-128",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-GCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "CAST5",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "CMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia-128",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Camellia",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia-128-GCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Camellia",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia-192",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Camellia",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Camellia",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia-256-GCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Camellia",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ChaCha",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GOST-R-34.11-94",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "GOST R 34.11-94",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-MD5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-RIPEMD-160",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SM3",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-Streebog-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-Streebog-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "MD2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "MD4",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "MD5",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "RC2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "RIPEMD",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-1",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SM3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SM4",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Streebog",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program iterating nettle_get_ciphers/hashes/aeads/macs() (the library's own meta tables) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Streebog",
+   "usage": "present"
+  }
+ ],
+ "group": "lib/nettle-3.10",
+ "input_id": "native/libs/nettle-3.10/x86_64-gcc-O2/libnettle.a.stripped",
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a2fbdfaf9ffc2ec40c33d387c74f798df52be95e20498449a14b7c35f08077b7",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "stripped"
+ ],
+ "type": "native-elf"
+}

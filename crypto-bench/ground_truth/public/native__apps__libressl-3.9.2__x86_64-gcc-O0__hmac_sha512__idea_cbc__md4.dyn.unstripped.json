@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_hmac(EVP_sha512())",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_hmac(EVP_sha512())",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "IDEA-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_idea_cbc()",
+   "family": "IDEA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_md4()",
+   "family": "MD4",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libressl-3.9.2/hmac_sha512+idea_cbc+md4",
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/hmac_sha512+idea_cbc+md4.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4a2cee3a0936b8e446fc91da3922e1b42c5d170993697d44a67bd3e5e7320ce8",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

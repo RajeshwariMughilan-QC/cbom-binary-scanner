@@ -186,6 +186,8 @@ add("sm2_keygen", "  return ossl_pkey_gen(EVP_PKEY_SM2, 0);", [("SM2", {})], "EV
 add("rand_bytes", '  unsigned char b[32]; return RAND_bytes(b, sizeof b) != 1;', [("OS-RNG", {})], "RAND_bytes(", "RAND_bytes")
 add("tls12_client", '  SSL_CTX *c = SSL_CTX_new(TLS_client_method()); SSL_CTX_set_min_proto_version(c, TLS1_2_VERSION); SSL_CTX_set_max_proto_version(c, TLS1_2_VERSION); SSL_CTX_free(c); return 0;',
     [("TLS-1.2", {})], "SSL_CTX_set_min_proto_version(c, TLS1_2_VERSION)", "SSL_CTX_set_min_proto_version", ["noLibre0"])
+add("dtls12_client", '  SSL_CTX *c = SSL_CTX_new(DTLS_client_method()); SSL_CTX_set_min_proto_version(c, DTLS1_2_VERSION); SSL_CTX_free(c); return 0;',
+    [("DTLS-1.2", {})], "SSL_CTX_set_min_proto_version(c, DTLS1_2_VERSION)", "SSL_CTX_set_min_proto_version", ["noLibre0"])
 add("ml_kem768", '  EVP_PKEY_CTX *c = EVP_PKEY_CTX_new_from_name(NULL, "ML-KEM-768", NULL); EVP_PKEY *k = NULL; int r = !c || EVP_PKEY_keygen_init(c) <= 0 || EVP_PKEY_keygen(c, &k) <= 0; EVP_PKEY_free(k); EVP_PKEY_CTX_free(c); return r;',
     [("ML-KEM-768", {})], 'EVP_PKEY_CTX_new_from_name(NULL, "ML-KEM-768"', "EVP_PKEY_CTX_new_from_name", ["ossl3.5"])
 add("ml_dsa65", '  EVP_PKEY_CTX *c = EVP_PKEY_CTX_new_from_name(NULL, "ML-DSA-65", NULL); EVP_PKEY *k = NULL; int r = !c || EVP_PKEY_keygen_init(c) <= 0 || EVP_PKEY_keygen(c, &k) <= 0; EVP_PKEY_free(k); EVP_PKEY_CTX_free(c); return r;',

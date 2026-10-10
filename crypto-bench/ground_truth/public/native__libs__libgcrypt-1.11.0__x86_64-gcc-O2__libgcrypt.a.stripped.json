@@ -169,6 +169,22 @@
    "usage": "present"
   },
   {
+   "algorithm": "ElGamal",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ElGamal",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GMAC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "GMAC",
+   "usage": "present"
+  },
+  {
    "algorithm": "GOST-R-34.11-94",
    "category": "native-library-content",
    "confidence": "certain",
@@ -186,142 +202,6 @@
   },
   {
    "algorithm": "HMAC",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-BLAKE2b",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-BLAKE2s",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-MD4",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-MD5",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-RIPEMD-160",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA-1",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA-224",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA-256",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA-384",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA-512",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA-512/256",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA3-224",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA3-256",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA3-384",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SHA3-512",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-SM3",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "HMAC",
-   "usage": "present"
-  },
-  {
-   "algorithm": "HMAC-Whirlpool",
    "category": "native-library-content",
    "confidence": "certain",
    "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
@@ -350,6 +230,14 @@
    "confidence": "certain",
    "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
    "family": "MD5",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "RC2",
    "usage": "present"
   },
   {
@@ -510,6 +398,30 @@
    "confidence": "certain",
    "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
    "family": "Salsa",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Serpent",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Serpent",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Streebog",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling gcry_{cipher,md,pk,mac}_test_algo/_algo_name over algorithm ids 1..499 (the library's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Streebog",
    "usage": "present"
   },
   {

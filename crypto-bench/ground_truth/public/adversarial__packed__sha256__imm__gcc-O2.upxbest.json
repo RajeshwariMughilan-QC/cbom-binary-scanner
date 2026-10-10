@@ -1,0 +1,36 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "level": "--best",
+  "packer": "upx"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "The gcc -O2 build of the custom sha256 implementation compressed with `upx --best`: constants are not visible until unpacked.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "UPX-packed build of the custom sha256 implementation (constants imm)",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/sha256_imm",
+ "input_id": "adversarial/packed/sha256/imm/gcc-O2.upxbest",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "97d931ac42918081e5d3a90aa0a04ce106c302177473ada82cf853bd1735642b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "constants-imm",
+  "custom-implementation",
+  "packed",
+  "upx"
+ ],
+ "type": "adversarial"
+}

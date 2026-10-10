@@ -1,0 +1,26 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "javac 17.0.20.1 --release 11, packaged as a jar: a program with no cryptography.",
+ "findings": [],
+ "group": "neg/jvm_DocStrings",
+ "input_id": "negatives/jvm/DocStrings_java11.jar",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "82fbed64b2aa35f19bdff5e7a5c4f8e558dd6d11e7f4a81ffeee3272bb72d419",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "jar",
+  "jvm",
+  "release-11"
+ ],
+ "type": "negative"
+}

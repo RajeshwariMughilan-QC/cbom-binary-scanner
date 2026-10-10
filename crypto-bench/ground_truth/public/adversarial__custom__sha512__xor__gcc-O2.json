@@ -1,0 +1,41 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "constants": "xor",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: xor.",
+ "findings": [
+  {
+   "algorithm": "SHA-512",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom sha512 implementation (constants xor); main() runs it on a fixed input",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/sha512_xor",
+ "input_id": "adversarial/custom/sha512/xor/gcc-O2",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d30eb2ed5b29539c788a8aa696d3afa25ebf10eef0d7ff8a55df0eed15c6a2b7",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "ambiguous-pair",
+  "constants-xor",
+  "custom-implementation",
+  "gcc",
+  "unstripped",
+  "xor-encoded"
+ ],
+ "type": "adversarial"
+}

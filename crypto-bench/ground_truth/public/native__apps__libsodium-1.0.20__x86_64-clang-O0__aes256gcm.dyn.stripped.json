@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "clang",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libsodium 1.0.20 built by generators/native/libs.py (x86_64-clang-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_aead_aes256gcm_encrypt(",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libsodium-1.0.20/aes256gcm",
+ "input_id": "native/apps/libsodium-1.0.20/x86_64-clang-O0/aes256gcm.dyn.stripped",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a38e7c34dcd8eb107e44451c88036fff26e7280d1d487974dea82d9660a0c336",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O0",
+  "clang",
+  "dynamic-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

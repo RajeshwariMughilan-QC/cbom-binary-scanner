@@ -1,0 +1,41 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "clang",
+  "constants": "inlined",
+  "opt": "O0"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: inlined.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom chacha20 implementation (constants inlined); main() runs it on a fixed input",
+   "family": "ChaCha",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/chacha20_inlined",
+ "input_id": "adversarial/custom/chacha20/inlined/clang-O0",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c44f9f3586951f03d8a064d7e0bf3bdf0d9893f3db7842ced5f9861c46c55c2b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "ambiguous-pair",
+  "clang",
+  "constants-inlined",
+  "custom-implementation",
+  "inlined-constants",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

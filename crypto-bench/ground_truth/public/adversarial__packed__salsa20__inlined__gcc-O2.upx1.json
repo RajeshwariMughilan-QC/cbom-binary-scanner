@@ -1,0 +1,38 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "level": "-1",
+  "packer": "upx"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "The gcc -O2 build of the custom salsa20 implementation compressed with `upx -1`: constants are not visible until unpacked.",
+ "findings": [
+  {
+   "algorithm": "Salsa20",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "UPX-packed build of the custom salsa20 implementation (constants inlined)",
+   "family": "Salsa",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/salsa20_inlined",
+ "input_id": "adversarial/packed/salsa20/inlined/gcc-O2.upx1",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b551637c4906ee43c10069c01d97b73da6ddc3a5bd2a7479c32b4ea6ba12f397",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "ambiguous-pair",
+  "constants-inlined",
+  "custom-implementation",
+  "inlined-constants",
+  "packed",
+  "upx"
+ ],
+ "type": "adversarial"
+}

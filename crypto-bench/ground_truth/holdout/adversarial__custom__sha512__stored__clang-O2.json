@@ -1,0 +1,40 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "clang",
+  "constants": "stored",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: stored.",
+ "findings": [
+  {
+   "algorithm": "SHA-512",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom sha512 implementation (constants stored); main() runs it on a fixed input",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/sha512_stored",
+ "input_id": "adversarial/custom/sha512/stored/clang-O2",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4d479152e6f9a49ec9a035720241486e87cbe4ef6d012d5ec8e1bb29eefa10da",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "ambiguous-pair",
+  "clang",
+  "constants-stored",
+  "custom-implementation",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

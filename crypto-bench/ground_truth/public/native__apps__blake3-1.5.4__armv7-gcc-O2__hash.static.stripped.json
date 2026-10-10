@@ -12,6 +12,7 @@
   "opt": "O2"
  },
  "categories": [
+  "library-version",
   "native-constants"
  ],
  "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against BLAKE3 1.5.4 built by generators/native/libs.py (armv7-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",

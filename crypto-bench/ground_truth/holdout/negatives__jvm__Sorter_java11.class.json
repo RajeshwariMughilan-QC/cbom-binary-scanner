@@ -1,0 +1,23 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "javac 17.0.20.1 --release 11: a program with no cryptography.",
+ "findings": [],
+ "group": "neg/jvm_Sorter",
+ "input_id": "negatives/jvm/Sorter_java11.class",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "870f092ac3f7b7ff16e532b0c408846c3528fa782e9fa7c2efc9baebb1f68ba0",
+ "split": "holdout",
+ "tags": [
+  "jvm",
+  "no-crypto",
+  "release-11"
+ ],
+ "type": "negative"
+}

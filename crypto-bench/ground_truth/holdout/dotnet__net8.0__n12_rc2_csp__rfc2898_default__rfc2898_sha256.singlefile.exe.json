@@ -1,0 +1,72 @@
+{
+ "build": {
+  "publish": "singlefile",
+  "sdk": "8.0.400",
+  "tfm": "net8.0"
+ },
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Same program published as singlefile (dotnet publish -r win-x64 --self-contained false -p:PublishSingleFile=true); ReadyToRun adds precompiled native code beside the IL.",
+ "findings": [
+  {
+   "algorithm": "RC2",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:5: new RC2CryptoServiceProvider()",
+   "family": "RC2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:6: new Rfc2898DeriveBytes(\"pw\", new byte[16], 10000)",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:6: new Rfc2898DeriveBytes(\"pw\", new byte[16], 10000)",
+   "family": "SHA-1",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:7: HashAlgorithmName.SHA256)",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:7: HashAlgorithmName.SHA256)",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "dotnet/n12_rc2_csp+rfc2898_default+rfc2898_sha256",
+ "input_id": "dotnet/net8.0/n12_rc2_csp+rfc2898_default+rfc2898_sha256.singlefile.exe",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1b2d088e236fbaee0146c628ada9613250d7222c43652ceffc8819d6605197e6",
+ "split": "holdout",
+ "tags": [
+  "managed",
+  "net8.0",
+  "singlefile"
+ ],
+ "type": "dotnet"
+}

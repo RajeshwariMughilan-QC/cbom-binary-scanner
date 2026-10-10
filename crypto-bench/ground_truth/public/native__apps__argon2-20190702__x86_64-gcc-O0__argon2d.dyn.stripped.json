@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Argon2 (reference) 20190702 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Argon2d",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 6: argon2d_hash_raw(",
+   "family": "Argon2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/argon2-20190702/argon2d",
+ "input_id": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.dyn.stripped",
+ "libraries": [
+  {
+   "name": "Argon2 (reference)",
+   "version": "20190702"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4f2bd809d533e16a0bce0fc1426670a93b4536cb65139cdbd152fd96c1ec55c6",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

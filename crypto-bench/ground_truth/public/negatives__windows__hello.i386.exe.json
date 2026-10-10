@@ -1,0 +1,30 @@
+{
+ "arch": "i386",
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "mingw-w64 program that calls only kernel32/msvcrt: no CNG, CAPI or NCrypt.",
+ "findings": [],
+ "group": "neg/pe_hello",
+ "input_id": "negatives/windows/hello.i386.exe",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "381c7b7ca9dd22bbb87bbc0c1b2ec17fc36e44556a425a83c6f81e8350e73e23",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "decoy",
+  "no-crypto",
+  "pe",
+  "unstripped"
+ ],
+ "type": "negative"
+}

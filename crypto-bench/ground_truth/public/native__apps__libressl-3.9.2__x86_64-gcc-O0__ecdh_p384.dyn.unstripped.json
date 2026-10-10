@@ -1,0 +1,56 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDH",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ecdh(NID_secp384r1)",
+   "family": "ECDH",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ecdh(NID_secp384r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libressl-3.9.2/ecdh_p384",
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/ecdh_p384.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "200a27130a0f39b4c8950edcd710e62d5c3078e93ca0c7ef33f822f8bb8bb85b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

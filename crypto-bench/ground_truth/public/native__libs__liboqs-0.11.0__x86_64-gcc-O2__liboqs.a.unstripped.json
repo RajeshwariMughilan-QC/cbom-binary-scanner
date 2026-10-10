@@ -26,6 +26,14 @@
    "usage": "present"
   },
   {
+   "algorithm": "Classic-McEliece",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "Classic-McEliece",
+   "usage": "present"
+  },
+  {
    "algorithm": "Dilithium2",
    "category": "native-library-content",
    "confidence": "certain",

@@ -183,7 +183,10 @@ def supported_keys(libdir, reg, own, syslibs, logf):
 
 def load_selflist(libdir, vname):
     f = BLIBS / libdir / vname / "selflist.json"
-    return json.loads(f.read_text()) if f.exists() else {"names": []}
+    try:
+        return json.loads(f.read_text())
+    except Exception:
+        return {"names": []}
 
 
 def names_to_canon(libdir, names):

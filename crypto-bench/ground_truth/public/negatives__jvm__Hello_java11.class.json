@@ -1,0 +1,25 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "javac 17.0.20.1 --release 11: a program with no cryptography.",
+ "findings": [],
+ "group": "neg/jvm_Hello",
+ "input_id": "negatives/jvm/Hello_java11.class",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "895e0ae41725a6d583554f4083fb659d4f14b763fe2e655312f718563d2ed81a",
+ "split": "public",
+ "tags": [
+  "jvm",
+  "no-crypto",
+  "release-11"
+ ],
+ "type": "negative"
+}

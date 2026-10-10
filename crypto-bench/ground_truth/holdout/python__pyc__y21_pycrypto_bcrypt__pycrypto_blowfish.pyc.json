@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "bcrypt",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: bcrypt(b'pw', 10)",
+   "family": "bcrypt",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: Blowfish.new(",
+   "family": "Blowfish",
+   "params": {
+    "mode": "ECB"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y21_pycrypto_bcrypt+pycrypto_blowfish",
+ "input_id": "python/pyc/y21_pycrypto_bcrypt+pycrypto_blowfish.pyc",
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "7c8461bbc54367bb68d0f507036be5c4b09897a0bcb2a18e73fa8ed6af19eb66",
+ "split": "holdout",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

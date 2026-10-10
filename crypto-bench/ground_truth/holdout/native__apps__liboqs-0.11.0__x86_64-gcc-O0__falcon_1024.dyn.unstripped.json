@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against liboqs 0.11.0 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Falcon-1024",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 8: OQS_SIG_alg_falcon_1024",
+   "family": "Falcon",
+   "usage": "called"
+  }
+ ],
+ "group": "app/liboqs-0.11.0/falcon_1024",
+ "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "liboqs",
+   "version": "0.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a2524d9353f81a4ff6802ae474f24e8b567240ddb78790cccf557e45624f1fd7",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

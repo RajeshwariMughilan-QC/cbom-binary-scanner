@@ -155,7 +155,7 @@ def build_openssl(v, name, prefix, log):
     asm = "" if v.hw else " no-asm"
     pre = f"--cross-compile-prefix={v.tp}" if (v.cross and v.cc == "gcc") else ""
     extra = "no-docs " if ver.startswith("3") else ""
-    cfg = f"./Configure {v.ossl} shared {extra}no-tests{asm} --prefix={prefix} --openssldir={prefix}/ssl {pre} {v.cflags}"
+    cfg = f"{'CC=gcc AR=ar RANLIB=ranlib' if (v.cross and v.cc == 'gcc') else 'CC=' + v.CC} ./Configure {v.ossl} shared {extra}no-tests{asm} --prefix={prefix} --openssldir={prefix}/ssl {pre} {v.cflags}"
     if ver.startswith("3.5"):
         pass
     if ver.startswith("1.1.1") and v.arch == "i386" and v.cc == "clang":
@@ -200,7 +200,7 @@ def build_wolfssl(v, name, prefix, log):
     hw = "--enable-intelasm --enable-aesni" if (v.hw and v.arch in ("x86_64", "i386")) else ("--enable-armasm" if (v.hw and v.arch == "aarch64") else "")
     flags = ("--enable-keygen --enable-aesgcm --enable-aesccm --enable-aesctr --enable-aesofb --enable-aescfb --enable-aeskeywrap --enable-aessiv --enable-xts --enable-camellia --enable-arc4 --enable-des3 --enable-md4 --enable-md2 "
              "--enable-ripemd --enable-blake2 --enable-blake2s --enable-sha3 --enable-shake128 --enable-shake256 --enable-sha224 --enable-sha512 --enable-chacha --enable-xchacha --enable-poly1305 --enable-curve25519 --enable-ed25519 --enable-curve448 --enable-ed448 "
-             "--enable-ecc --enable-brainpool --enable-ecccustcurves --enable-dh --enable-dsa --enable-hkdf --enable-pwdbased --enable-scrypt --enable-cmac --enable-siphash --enable-sm3 --enable-sm4-ecb --enable-sm4-cbc --enable-sm4-ctr --enable-sm4-gcm --enable-sm4-ccm --enable-sm2 "
+             "--enable-ecc --enable-brainpool --enable-ecccustcurves --enable-dh --enable-dsa --enable-hkdf --enable-pwdbased --enable-scrypt --enable-cmac --enable-siphash "
              "--enable-tls13 --enable-tlsv10 --enable-oldtls --enable-sslv3")
     helptxt = subprocess.run("./configure --help", shell=True, cwd=src, capture_output=True, text=True).stdout
     flags = " ".join(f for f in (flags + " " + hw).split() if re.search(re.escape(f.split("=")[0]) + r"(?![\w-])", helptxt))

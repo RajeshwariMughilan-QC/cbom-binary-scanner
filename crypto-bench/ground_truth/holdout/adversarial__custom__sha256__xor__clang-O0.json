@@ -1,0 +1,40 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "clang",
+  "constants": "xor",
+  "opt": "O0"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: xor.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom sha256 implementation (constants xor); main() runs it on a fixed input",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/sha256_xor",
+ "input_id": "adversarial/custom/sha256/xor/clang-O0",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f525eafcb3d2fa57d024d707c15b3fe076e7a62a37daf12309d6c5a4b7f42cd1",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "clang",
+  "constants-xor",
+  "custom-implementation",
+  "unstripped",
+  "xor-encoded"
+ ],
+ "type": "adversarial"
+}

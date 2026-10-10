@@ -1,0 +1,39 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "constants": "imm",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: imm.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom sha256 implementation (constants imm); main() runs it on a fixed input",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/sha256_imm",
+ "input_id": "adversarial/custom/sha256/imm/gcc-O2",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a70bda61447a0194264889d3667f1f6bc70e6b0d64123b82449612363db9ae59",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "constants-imm",
+  "custom-implementation",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

@@ -1,0 +1,43 @@
+{
+ "build": {
+  "proguard": "7.5.0"
+ },
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Same program as jvm snippet mac_hmacsha1, compiled --release 17 and processed by ProGuard 7.5.0 (renaming, shrinking, repackaging).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: Mac.getInstance(\"HmacSHA1\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: Mac.getInstance(\"HmacSHA1\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "SHA-1",
+   "usage": "called"
+  }
+ ],
+ "group": "jvm/pg/mac_hmacsha1",
+ "input_id": "jvm/obfuscated/proguard/mac_hmacsha1.jar",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "764d550a8e7fb28d7dfbfb546ac01b44543ea97bf327c4d8b1db9a1ccb966c34",
+ "split": "holdout",
+ "tags": [
+  "obfuscated",
+  "proguard",
+  "release-17"
+ ],
+ "type": "jvm"
+}

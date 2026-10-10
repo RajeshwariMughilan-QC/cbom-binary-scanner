@@ -101,6 +101,9 @@ M.add("dh_modp2048", "  mbedtls_dhm_context d; mbedtls_mpi P, G; mbedtls_dhm_ini
 M.add("tls12_client", "  mbedtls_ssl_config c; mbedtls_ssl_config_init(&c); int rc = mbedtls_ssl_config_defaults(&c, MBEDTLS_SSL_IS_CLIENT, MBEDTLS_SSL_TRANSPORT_STREAM, MBEDTLS_SSL_PRESET_DEFAULT);\n  mbedtls_ssl_conf_min_tls_version(&c, MBEDTLS_SSL_VERSION_TLS1_2); mbedtls_ssl_config_free(&c); return rc;",
       [("TLS-1.2", {})], "mbedtls_ssl_conf_min_tls_version(&c, MBEDTLS_SSL_VERSION_TLS1_2)", "mbedtls_ssl_config_defaults")
 
+M.add("dtls_client", "  mbedtls_ssl_config c; mbedtls_ssl_config_init(&c); int rc = mbedtls_ssl_config_defaults(&c, MBEDTLS_SSL_IS_CLIENT, MBEDTLS_SSL_TRANSPORT_DATAGRAM, MBEDTLS_SSL_PRESET_DEFAULT); mbedtls_ssl_config_free(&c); return rc;",
+      [("DTLS", {})], "MBEDTLS_SSL_TRANSPORT_DATAGRAM", "mbedtls_ssl_config_defaults")
+
 # =============================================================== wolfSSL 5.7 =============================================
 W = Lib("wolfssl", r'''
 #include <wolfssl/options.h>

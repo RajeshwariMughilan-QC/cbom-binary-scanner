@@ -1,0 +1,44 @@
+{
+ "arch": "aarch64",
+ "build": {
+  "arch": "aarch64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "8c29e06cf42aacc1eafc4077ae2ec6c6fcb96a626157e0593d5e82a34fd403c1"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content"
+ ],
+ "derivation": "Crypto-free library (negative): contains no cryptographic algorithm.",
+ "findings": [],
+ "group": "lib/zstd-1.5.6",
+ "input_id": "native/libs/zstd-1.5.6/aarch64-gcc-O2/libzstd.a.stripped",
+ "libraries": [
+  {
+   "name": "zstd",
+   "version": "1.5.6"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "1fb860eecec477dab8d634fec5c74e4c79a3394e61ef05b3de94805ffbb24e90",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "stripped"
+ ],
+ "type": "native-elf"
+}

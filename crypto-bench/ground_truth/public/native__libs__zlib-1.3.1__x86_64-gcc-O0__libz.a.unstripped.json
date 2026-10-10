@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O0",
+  "source_sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Crypto-free library (negative): contains no cryptographic algorithm.",
+ "findings": [],
+ "group": "lib/zlib-1.3.1",
+ "input_id": "native/libs/zlib-1.3.1/x86_64-gcc-O0/libz.a.unstripped",
+ "libraries": [
+  {
+   "name": "zlib",
+   "version": "1.3.1"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "4e70ed92c270eccd8c9efb3579cd4697d5f63ca3b1488790bb772afe3f5c18cd",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "gcc",
+  "static-archive",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

@@ -1,0 +1,25 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "javac 17.0.20.1 --release 8: a program with no cryptography.",
+ "findings": [],
+ "group": "neg/jvm_Hello",
+ "input_id": "negatives/jvm/Hello_java8.class",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "fa4a564f0f6f0a18c2355fbac66ad3af2950f9488342551c41a8ed0b839a7c61",
+ "split": "public",
+ "tags": [
+  "jvm",
+  "no-crypto",
+  "release-8"
+ ],
+ "type": "negative"
+}

@@ -1,0 +1,632 @@
+[
+ {
+  "generator": "rust",
+  "group": "rust/r01_aes128gcm",
+  "id": "rust/r01_aes128gcm/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r01_aes128gcm/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "567c170de6a1dc705a1b43c07248e5367670a00f3e4acfaadbc240c8f23d2680",
+  "size": 13275008,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r01_aes128gcm",
+  "id": "rust/r01_aes128gcm/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r01_aes128gcm/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "e3f0cfda3263678424663de7ef6e1a1037e3670eff33a6b45abb0118118101c6",
+  "size": 395680,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r02_aes256ctr+aes256gcm",
+  "id": "rust/r02_aes256ctr+aes256gcm/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r02_aes256ctr+aes256gcm/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "33709d3ac172d76f7c7b88fe0e03e9ec9c20d57593d0b4875eb40bafc663973f",
+  "size": 13284248,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r02_aes256ctr+aes256gcm",
+  "id": "rust/r02_aes256ctr+aes256gcm/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r02_aes256ctr+aes256gcm/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "889412e6c6cff5bc247292ba3a6e7d6f05810e29dda47042b59ba616c8029219",
+  "size": 403872,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r02_aes256ctr+aes256gcm",
+  "id": "rust/r02_aes256ctr+aes256gcm/debug",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r02_aes256ctr+aes256gcm/debug",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "0ae6272a9b5b769d6c1bd885ac75f80dab71e7ff5babc3df42e5a5f044c952dc",
+  "size": 15138632,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r05_blake2b+blake3",
+  "id": "rust/r05_blake2b+blake3/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r05_blake2b+blake3/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "53fc40302632b23329d6b49640291993f6c541fdb6c2176a6dc3de9b19d9bc26",
+  "size": 13348488,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r05_blake2b+blake3",
+  "id": "rust/r05_blake2b+blake3/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r05_blake2b+blake3/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "f2342f4bce9eadb401973edee7c331a0f57960aff98d0a1a78812c3feee1ec66",
+  "size": 444824,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r08_hkdf+hmac_sha256",
+  "id": "rust/r08_hkdf+hmac_sha256/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r08_hkdf+hmac_sha256/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "ec98cb8cd66ac1dd22f334979ddd7a6aafc45c5e0efd83fdddea2122a069dc69",
+  "size": 13271288,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r08_hkdf+hmac_sha256",
+  "id": "rust/r08_hkdf+hmac_sha256/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r08_hkdf+hmac_sha256/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "01a033c709145178ea2a418ae80b23b02150f1eac2a9577da8ea25cbec8baf32",
+  "size": 395680,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r08_hkdf+hmac_sha256",
+  "id": "rust/r08_hkdf+hmac_sha256/debug",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r08_hkdf+hmac_sha256/debug",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "0e37786d9781e0a896bb935e5f7b9f5378a96baa41764c49c1d7e390efc8071b",
+  "size": 14023408,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r10_md5",
+  "id": "rust/r10_md5/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r10_md5/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "c5be0e53bde2c72178f3f874c849c168dfe49c2db90a25145c86574ad86529d3",
+  "size": 13249288,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r10_md5",
+  "id": "rust/r10_md5/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r10_md5/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "a21b10ddf06d465003d507332034277f3f33a3ab663a3462bc3e501e0f203ef4",
+  "size": 375192,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r10_md5",
+  "id": "rust/r10_md5/debug",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r10_md5/debug",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "bd9942aabdd9fecbcfb21b1dda09090d00e0bc707d3ac28a602449e46a95de05",
+  "size": 13593664,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r15_ring_aes256gcm",
+  "id": "rust/r15_ring_aes256gcm/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r15_ring_aes256gcm/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "e35d97c65a416cf705be93fdd34b3d36042f41cb159387596985515761c0d151",
+  "size": 14307016,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r15_ring_aes256gcm",
+  "id": "rust/r15_ring_aes256gcm/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r15_ring_aes256gcm/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "468b0e95fb442c2d85b79fb983ddbe47c613e32b89f3051f88b4958feb43d95c",
+  "size": 407960,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r16_ring_chacha",
+  "id": "rust/r16_ring_chacha/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r16_ring_chacha/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "4ccb139bb9975de9831eb8a93ac57ac8aca460798fc56195617cf61a01594710",
+  "size": 14329400,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r16_ring_chacha",
+  "id": "rust/r16_ring_chacha/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r16_ring_chacha/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "7a79e824d3df08266bce80e64de2d457515a959f8c8684c41dc1f5c6e6f05455",
+  "size": 432536,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r16_ring_chacha",
+  "id": "rust/r16_ring_chacha/debug",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r16_ring_chacha/debug",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "763fd0da0323230fe21da31899a10ffbf8a4a5e9612e4361d0959ac78d85da5a",
+  "size": 15775840,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r17_ring_ecdsa_p256+ring_ed25519",
+  "id": "rust/r17_ring_ecdsa_p256+ring_ed25519/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r17_ring_ecdsa_p256+ring_ed25519/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "0984bcb94a920e20baa95de87e58709ef528eb7f6a67866a03c0f59e979a17d8",
+  "size": 14553048,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r17_ring_ecdsa_p256+ring_ed25519",
+  "id": "rust/r17_ring_ecdsa_p256+ring_ed25519/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r17_ring_ecdsa_p256+ring_ed25519/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "b656fc59b110efc3f313a4d98f92c7713acf819ff8465703752e2876ed6e4744",
+  "size": 645544,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r18_ring_hmac",
+  "id": "rust/r18_ring_hmac/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r18_ring_hmac/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "f32c49a9a622f41aa0cd522526935c0dc87fd16a1f8e7096624b2ece38ca0166",
+  "size": 14292712,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r18_ring_hmac",
+  "id": "rust/r18_ring_hmac/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r18_ring_hmac/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "015b6e53982a2c59944f4fd8ef7a504e1716ab13bad0f606186ad8986d3a0c13",
+  "size": 395672,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r18_ring_hmac",
+  "id": "rust/r18_ring_hmac/debug",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r18_ring_hmac/debug",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "ac0d159207255a31af8004d6177ea8877568bf79b4f18497abdacd896ca64822",
+  "size": 15687968,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r19_ring_pbkdf2",
+  "id": "rust/r19_ring_pbkdf2/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r19_ring_pbkdf2/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "e032dbfaecbce6dd79cddc311cebababdc00b748a1c9cc4291f288cb8c61f337",
+  "size": 14292800,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r19_ring_pbkdf2",
+  "id": "rust/r19_ring_pbkdf2/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r19_ring_pbkdf2/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "003977f7a756bfd6995f83817ffc04e2ff9859adb7842d8932818785ebbd10fb",
+  "size": 395672,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r20_ring_sha256+ripemd160",
+  "id": "rust/r20_ring_sha256+ripemd160/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r20_ring_sha256+ripemd160/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "a47b220cfce884c2f0438f15954cddf89336f7e7f299ea6a97ec108ed886cbec",
+  "size": 14296288,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r20_ring_sha256+ripemd160",
+  "id": "rust/r20_ring_sha256+ripemd160/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r20_ring_sha256+ripemd160/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "eb0e454f3f972fc2b9eee87ce6e36b68fafd65baa78e2c89006c617fcf1b7dd5",
+  "size": 399768,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r20_ring_sha256+ripemd160",
+  "id": "rust/r20_ring_sha256+ripemd160/debug",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r20_ring_sha256+ripemd160/debug",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "a8a2d5330f712854001a1fa5a3a5371be06cd859be930572677d33e08fad8f5b",
+  "size": 16149912,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r25_sha1",
+  "id": "rust/r25_sha1/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r25_sha1/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "b1a23a086c7d5091ed73c4849ce19ccae5c59b00d7ce2099718bde7ab793d92e",
+  "size": 13258224,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r25_sha1",
+  "id": "rust/r25_sha1/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r25_sha1/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "138fdb154f8cfce958f63107b8ae9205d20e8a87a5e8a971b08f2e6e03f5ff60",
+  "size": 383392,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r26_sha256+sha3_256",
+  "id": "rust/r26_sha256+sha3_256/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r26_sha256+sha3_256/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "cafaefdc9a6ec96a7efa7395a4f0cabc5c69c2e8c44028a66448bd0662285fda",
+  "size": 13266792,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r26_sha256+sha3_256",
+  "id": "rust/r26_sha256+sha3_256/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r26_sha256+sha3_256/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "ead3c7ece66e497b9738063e4474b16cf0582ed111b33d397cb089ec99f28357",
+  "size": 391584,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r26_sha256+sha3_256",
+  "id": "rust/r26_sha256+sha3_256/debug",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r26_sha256+sha3_256/debug",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "07edf3b93be62f776d796f4e5fade65bf1d981b2d9761255363a55bddff232fd",
+  "size": 14325184,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r27_sha512",
+  "id": "rust/r27_sha512/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r27_sha512/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "b48fdfd380fcdf5e30b6b58788af292f8df45259c21d44a9b21960575aed7972",
+  "size": 13270800,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r27_sha512",
+  "id": "rust/r27_sha512/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r27_sha512/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "595833ba2b448d783051dc4003236de69017974e4ea749a70b75a8e901cdd517",
+  "size": 395680,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r28_sm3",
+  "id": "rust/r28_sm3/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r28_sm3/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "cc1dcc74e95686aac68da7971f32e014b1d9ac5f9a1043cab5e1275e2f478d42",
+  "size": 13261760,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r28_sm3",
+  "id": "rust/r28_sm3/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r28_sm3/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "658e1fc9faf5575e1da4714007761b8087404b597530647cdac319b6d3472330",
+  "size": 387480,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r28_sm3",
+  "id": "rust/r28_sm3/debug",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r28_sm3/debug",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "4b1984eddbd17cab26623d405b6d55660dd944b788f69c82dccade21097e016e",
+  "size": 13707968,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r29_streebog+whirlpool",
+  "id": "rust/r29_streebog+whirlpool/release",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r29_streebog+whirlpool/release",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "336cb26281fa6b24f0608b427c61b254757ca141642c578078367f403cfa0ce5",
+  "size": 13286520,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "rust/r29_streebog+whirlpool",
+  "id": "rust/r29_streebog+whirlpool/release-stripped",
+  "licences": [
+   "MIT OR Apache-2.0 (crates)"
+  ],
+  "path": "rust/r29_streebog+whirlpool/release-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "cargo output embeds registry paths despite remap; checked by verify",
+  "reproducible": false,
+  "sha256": "3b49f5252b5936eba4cba9c2a72354fb3bb5a5ff63adaa9306f199af3321e062",
+  "size": 412056,
+  "type": "rust"
+ },
+ {
+  "generator": "rust",
+  "group": "neg/rust_hello",
+  "id": "negatives/rust/hello_world",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/rust/hello_world",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "afca2bb01cf9b6ce68697e2be2ecae0447dc3decdd240ae7bf68e9c2da7ff2ad",
+  "size": 13249280,
+  "type": "negative"
+ },
+ {
+  "generator": "rust",
+  "group": "neg/rust_hello",
+  "id": "negatives/rust/hello_world-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/rust/hello_world-stripped",
+  "recipe": "generators/rust/gen_rust.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f55b5fe5cf22e73c9b39546f9c1d77d8bab22b12266afe0877c1ac02bb76a99e",
+  "size": 375192,
+  "type": "negative"
+ }
+]

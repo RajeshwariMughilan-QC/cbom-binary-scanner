@@ -1,0 +1,38 @@
+{
+ "also_present": [
+  "AES",
+  "HMAC",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "TLS"
+ ],
+ "categories": [
+  "native-constants",
+  "python-api"
+ ],
+ "derivation": "Nuitka-compiled executable of the same script (hard case: Python compiled to C).",
+ "findings": [
+  {
+   "algorithm": "SHA-384",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.sha384(b\"x\")",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y14_hashlib_sha384",
+ "input_id": "python/nuitka/y14_hashlib_sha384",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "984fa0ff8ab5c50ba5902a9690d369b346d07ecc775cf649c73fc37c8b142d48",
+ "split": "public",
+ "tags": [
+  "compiled-python",
+  "nuitka"
+ ],
+ "type": "python"
+}

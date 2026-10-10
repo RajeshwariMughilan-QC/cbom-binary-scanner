@@ -1,0 +1,39 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "clang",
+  "constants": "computed",
+  "opt": "O0"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: computed.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom sha256 implementation (constants computed); main() runs it on a fixed input",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/sha256_computed",
+ "input_id": "adversarial/custom/sha256/computed/clang-O0",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1fa38c27517342f418ef7395d61eebd2c763190270728351c469a79bfdd6b749",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "clang",
+  "constants-computed",
+  "custom-implementation",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

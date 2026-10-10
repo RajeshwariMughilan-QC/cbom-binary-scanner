@@ -1,0 +1,40 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "constants": "stored",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: stored.",
+ "findings": [
+  {
+   "algorithm": "SHA-224",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom sha224 implementation (constants stored); main() runs it on a fixed input",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/sha224_stored",
+ "input_id": "adversarial/custom/sha224/stored/gcc-O2",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6125e057b48d9527351a3f2474ac4774a856718fbb6da67e464978c78ea882ff",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "ambiguous-pair",
+  "constants-stored",
+  "custom-implementation",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

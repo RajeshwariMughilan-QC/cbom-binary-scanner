@@ -1,0 +1,44 @@
+{
+ "arch": "armv7",
+ "build": {
+  "arch": "armv7",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content"
+ ],
+ "derivation": "Crypto-free library (negative): contains no cryptographic algorithm.",
+ "findings": [],
+ "group": "lib/zlib-1.3.1",
+ "input_id": "native/libs/zlib-1.3.1/armv7-gcc-O2/libz.a.stripped",
+ "libraries": [
+  {
+   "name": "zlib",
+   "version": "1.3.1"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "30d258c66b0df82b657f2e50f553eefbd43bbb1fd1f76ccc355f028ce430d584",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-archive",
+  "stripped"
+ ],
+ "type": "native-elf"
+}

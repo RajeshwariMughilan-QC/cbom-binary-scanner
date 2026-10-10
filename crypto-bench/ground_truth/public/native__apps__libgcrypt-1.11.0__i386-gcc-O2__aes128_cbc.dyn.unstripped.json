@@ -1,0 +1,45 @@
+{
+ "arch": "i386",
+ "build": {
+  "arch": "i386",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (i386-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_CBC",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/aes128_cbc",
+ "input_id": "native/apps/libgcrypt-1.11.0/i386-gcc-O2/aes128_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8e7163d5445c7ea12e4333fa29e256a0e8074359ea79264ebec4f15b1e827995",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

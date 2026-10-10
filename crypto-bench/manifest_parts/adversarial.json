@@ -1,0 +1,2162 @@
+[
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/custom/aes128/stored/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/stored/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "246d31bc52bba099c3b7eb43a497bb4ec4b4208142d206e962b1f3ef4ed51da0",
+  "size": 16120,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/custom/aes128/stored/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/stored/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1d3d48c8c19b748d16525a829046166a8c0f8f5b4d7055bdbf988f078a865ad",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/custom/aes128/stored/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/stored/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1de30200374aa56927818eb32cab4979ec15b1b820e1b6c60ef2833f427aceaf",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/custom/aes128/stored/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/stored/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "274abf8aaaa5917b65f1fb9d29de7591514af03d440775c6d1f877909dd5558b",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/custom/aes128/stored/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/stored/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a27ee463851a3980077c956057247e6f803b1f99428ec66da05a5123a02cc046",
+  "size": 16032,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/custom/aes128/stored/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/stored/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0bf51391f4ec10fef5cbbdf7d7de590bdcb703f5f4a0b180f843f6e38fb74a2d",
+  "size": 14400,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/custom/aes128/stored/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/stored/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0b9fce15d0874e90133676e28bd64afd2d90963a74a0924c31dd27d1d04d80bd",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/custom/aes128/stored/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/stored/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c27ad2cdaa698b70578f8ca737996261b57bb73685bf790958161c7793996e0",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/packed/aes128/stored/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/aes128/stored/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "390dc0c55ffea8b807a3091fb91ae73635be8c95263444b8401c11348c5aece2",
+  "size": 6972,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_stored",
+  "id": "adversarial/packed/aes128/stored/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/aes128/stored/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1a3e1173e1c5463400f460c681d01b0561f9698ecdcb35e8dd1b73889527eac5",
+  "size": 7256,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/custom/aes128/computed/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/computed/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b874947fbfe369b40c125b4167a911dae37f0b5a79d28842a83d32e3a47a1e0",
+  "size": 16152,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/custom/aes128/computed/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/computed/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0b9a9e89866a0f022ad48a7923431fde64bef86c7d4e5c276a0dcfbc61f475d7",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/custom/aes128/computed/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/computed/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b63b360febf45a1571364bd8c928c11710e5bb7d0411494923bd0914e1eec3f8",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/custom/aes128/computed/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/computed/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "80c344d5d9dbdf12f64284e6d1412d0523b95f4ff605b8a9bbf5a29fcff34e5a",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/custom/aes128/computed/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/computed/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d38d74a04db69bcf189b83c6f440c830ff36901251b9dd2bdae3500c5aad424b",
+  "size": 16064,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/custom/aes128/computed/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/computed/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b8c6521faec42593738eaa41ec98845d614aa2f0b152c3b9becdafd21c80aa4a",
+  "size": 14400,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/custom/aes128/computed/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/computed/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aba69011d83b7c16b236d92ecec5ff4c87f0c3da8003c1282a2ba8be21f0e4c9",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/custom/aes128/computed/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/computed/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9e01444538ad46a318dddebc6cc8286f74a743b0b508866d6f7b16bc8792c403",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/packed/aes128/computed/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/aes128/computed/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "56390c0f3cee691ce1658f6800701e6a5e024c4840030aaf82749389c2cb4a09",
+  "size": 6796,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_computed",
+  "id": "adversarial/packed/aes128/computed/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/aes128/computed/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6aee394170b166227c30317c4c4a7cfe5384a01bb74c09c568f2571abf3da8d0",
+  "size": 7064,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/custom/aes128/xor/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/xor/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1e6907ce31764ce4dc6d1926ab239d95056961183fb788bb7b46a450c44b7f5",
+  "size": 16120,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/custom/aes128/xor/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/xor/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7caba889a4b70574455be5627f5a4659601c415aca94f65f510bf9d392a2836e",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/custom/aes128/xor/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/xor/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "639a14fe157e62d9edb355571700eb46823d5c11643f595ac8dddcee500a5332",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/custom/aes128/xor/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/xor/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2f5f39a000e042b258b5ac67bd261a55aa2aa027d92379c123b5c5165f4e96d4",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/custom/aes128/xor/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/xor/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f973739f760da457f7e87afd2acd64bb97251f1e92b34d470df3da6d535c697e",
+  "size": 16032,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/custom/aes128/xor/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/xor/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d567c9fb1f654b0321391f874021535cbf0dc7827bbe178f7aee4dd377536bf3",
+  "size": 14400,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/custom/aes128/xor/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/xor/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "da3f777f9023eadc2293ffac6c2fb24c3b85b6184b1a2671058b755a8e6e4558",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/custom/aes128/xor/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/aes128/xor/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5c8239bb4f8bc103b74dfbc62b3bb73fc25d58fcc52f4b5dd389a525c979f66b",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/packed/aes128/xor/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/aes128/xor/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ecd572dc14745a8d8ad27e8498c3897c1c4856cb84f33a249328387f744a478",
+  "size": 6996,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/aes128_xor",
+  "id": "adversarial/packed/aes128/xor/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/aes128/xor/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3710ebead2f1f04f34636a39a07bb7695599f9ae2863943dd93c40bb2d493cb5",
+  "size": 7272,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/custom/sha256/stored/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/stored/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "af2ebcad6f4910f7e3c07f90d826f6ef81c801fab15efc5ffbe60a58da296740",
+  "size": 16280,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/custom/sha256/stored/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/stored/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b8537d895cc7dde3360c31081913e410ce897a5b60e08ea34dae4bd59c61701",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/custom/sha256/stored/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/stored/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf8d3549391f2029332d45b0a0b1b3ef61797ae8acbca1c4170130e0462cb07b",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/custom/sha256/stored/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/stored/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c48ca0184369b6985133dbaa26ab2a546e4fdc2b833a21b861827b609479ec7",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/custom/sha256/stored/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/stored/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c317324c8ace1484fc73961001288350d0fe09d90c6f9c049b3a95c9271c9c64",
+  "size": 16160,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/custom/sha256/stored/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/stored/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d9faecd93cc03133676763d429f0b3e489e6a4c47d6507df67ec21f093187b1b",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/custom/sha256/stored/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/stored/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "af5ee5cd3953bf696cdf6e6aa2e189aa8bd10a490ed6c1709d757c4485d9934a",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/custom/sha256/stored/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/stored/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "da6832af75a30e99cdbc8d6b3d649bc3f7c61b61db6ecc51e81151a323be2073",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/packed/sha256/stored/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha256/stored/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2f78d607947a9c80c94541e2cb7fe058c6e3800d3bce2fc6473f9f5338fd43a7",
+  "size": 7304,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_stored",
+  "id": "adversarial/packed/sha256/stored/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha256/stored/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8f1b7e57e781da38b522f8ce399c38388a11beb42265f588f392728fba912a69",
+  "size": 7588,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/custom/sha256/computed/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/computed/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e2aff99af5e123114a95046a814a80eaa25a6bc49ca4a6039d9afbd64627bcb2",
+  "size": 16344,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/custom/sha256/computed/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/computed/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "74def1188392d58942801db2534bbaf9fe98d41e165c464f1bb332f3d1217629",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/custom/sha256/computed/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/computed/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "244c1eddb6b312b633b7b94497c1f87b4a3ba815f7d3285e98893bdb5ab1a9c3",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/custom/sha256/computed/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/computed/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cfc1c0bf9019334cd480f31355f05ab7c8a74ab7829f134447744c07d351b1f6",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/custom/sha256/computed/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/computed/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1fa38c27517342f418ef7395d61eebd2c763190270728351c469a79bfdd6b749",
+  "size": 16224,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/custom/sha256/computed/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/computed/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "57914bf0bf4d8eca830ed3dd2922131ec345f9cfe586b01b011b98d7c106af3c",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/custom/sha256/computed/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/computed/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8f37e4f37b7fbedb9c6f6101f2e5dcadfad83a28b9c8958d0f509972e67dec90",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/custom/sha256/computed/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/computed/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "55fe169dc6415dd9b195096ca93f238fbe9ba8fe89470fc0ccf9899797937f93",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/packed/sha256/computed/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha256/computed/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fef57a87207578afc4b3ee3e4be1288c652a0efffa704e984cadbf53d1ac10cb",
+  "size": 7376,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_computed",
+  "id": "adversarial/packed/sha256/computed/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha256/computed/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f38c2e2f73fc474cbf22ca42c62a62054fe4ec0b705da4014aeea92743791e9c",
+  "size": 7652,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/custom/sha256/imm/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/imm/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e488e4abff0398a3eded1bd1499109d7306972e570357d7cbb640f3c0032a370",
+  "size": 32664,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/custom/sha256/imm/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/imm/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c53227b35c0942e2ede61762f8c3054be2bb701c7a4ac755364d19ddf4c33a81",
+  "size": 30776,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/custom/sha256/imm/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/imm/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a70bda61447a0194264889d3667f1f6bc70e6b0d64123b82449612363db9ae59",
+  "size": 20072,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/custom/sha256/imm/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/imm/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7d7562a41b5fef52f2c0498d88f5fdf68679e068dde45766696c14b727627b20",
+  "size": 18488,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/custom/sha256/imm/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/imm/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9f6a1b47d0b183e66e4fbae023f9a66e9474c451261120c48648c3bc75ac08b3",
+  "size": 32520,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/custom/sha256/imm/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/imm/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "975b5a33c58507af0b7f63c7b64ac008d80bfc85aa68ae7a3d77a9408d21a056",
+  "size": 30792,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/custom/sha256/imm/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/imm/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fd383c1e87718d3c4c88937a8d67ff447af2e83f0e4c89195ba90408cff2454b",
+  "size": 20032,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/custom/sha256/imm/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/imm/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c5f014ca01b09505b591941e8757ff7d8737066abe8eeb8bca2262accd89c35f",
+  "size": 18504,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/packed/sha256/imm/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha256/imm/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "97d931ac42918081e5d3a90aa0a04ce106c302177473ada82cf853bd1735642b",
+  "size": 8584,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_imm",
+  "id": "adversarial/packed/sha256/imm/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha256/imm/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c94322b6a30c1f26695bdb8624dfa83de9789eee83697be1d6c558e47fd3a50f",
+  "size": 9184,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/custom/sha256/xor/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/xor/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a79be761199e3a9c12a06e61cbdb3a831d05870a422a18fb100e5025ac41adc4",
+  "size": 16280,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/custom/sha256/xor/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/xor/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "79a181db4c0d050ec98eb1e046c36d996ec9076023b2f335774fbb4ae97b6202",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/custom/sha256/xor/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/xor/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "545838694f87ef896ea9c2c6a86885405fa80abc999f4aac60b46b7466166b10",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/custom/sha256/xor/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/xor/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a4a19cd49a0bade010791bc7dabf244ebfd20641ee9eb8bcdd2a2cc62330e5e3",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/custom/sha256/xor/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/xor/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f525eafcb3d2fa57d024d707c15b3fe076e7a62a37daf12309d6c5a4b7f42cd1",
+  "size": 16160,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/custom/sha256/xor/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/xor/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8ccc98b162259d26d1de996097a0d06cb5fadaaeb853455f0a5bb95ef518d9b",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/custom/sha256/xor/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/xor/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d5ce5b77af7c45cc0cc1a68de4057a640311f0b0ce110246285ad95e396e057f",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/custom/sha256/xor/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha256/xor/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "11c8e0285d1430616aea483790c59895ea0304bad0ab236792f80d3182b67b40",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/packed/sha256/xor/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha256/xor/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a072da3796abf31588ed291a4ced71d8924f42de0e83989161c5dcb4d03c7ad3",
+  "size": 7308,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_xor",
+  "id": "adversarial/packed/sha256/xor/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha256/xor/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb4f8ed219d736a40400e5469ca67fa5da40759b638198c63468f5af178ac842",
+  "size": 7588,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/custom/sha224/stored/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/stored/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "de77a5ab20a569e3ba8ec0f1d959692a99143506185ac932fd05edc15a826adc",
+  "size": 16280,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/custom/sha224/stored/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/stored/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "685b6f94dacbd0be1bc31d9e76641fba52b26c175f322291342e9465cc0c96ef",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/custom/sha224/stored/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/stored/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6125e057b48d9527351a3f2474ac4774a856718fbb6da67e464978c78ea882ff",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/custom/sha224/stored/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/stored/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "68f2956a568f7c7fc9ce90159a470d54b0e2de45220187375abaa25d14f038d5",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/custom/sha224/stored/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/stored/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e5b3d12da32971acc468ec764baeda5a388909e63289857cc0ec5483c67ae0a5",
+  "size": 16160,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/custom/sha224/stored/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/stored/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb97a2b5d570f91e0ab57d54531c1083ec056bf49a437e249b50c3744398023b",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/custom/sha224/stored/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/stored/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f61fd01cad8246ecb5b028a898515cb37accb368499dbb914a071a8675fcdff4",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/custom/sha224/stored/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/stored/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "efadece756d590e7e6e33dc248e059cbd20014c9944386ccbb59e345ef78b0e8",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/packed/sha224/stored/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha224/stored/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cd3dc8e223aef0355e713cdcdf99796fc7cecf8c9e6c3684556a082a77ec184d",
+  "size": 7320,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_stored",
+  "id": "adversarial/packed/sha224/stored/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha224/stored/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4476144dd213266fb0f08c23f446d28d7f47095d1abbef3fa4e83da3c789f0ad",
+  "size": 7604,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/custom/sha224/computed/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/computed/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "83b5121232a6685dd1048162bfa9a7a90ee1c022eaffa1b3edf83b16e722a9bd",
+  "size": 16344,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/custom/sha224/computed/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/computed/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3493b963bd82888d6155cf4020403bae9ceb8f9ccb3c2f0919b68fb5542360ae",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/custom/sha224/computed/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/computed/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3cac0aaf8f0dcedbc464a532a24ca7a8eb55bfda8d4ce4fced5ae59bb7cbe70f",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/custom/sha224/computed/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/computed/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c633290ce170cc8b6bdfe0bdb537793413a7635fc64be1cb0c77782b2926d734",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/custom/sha224/computed/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/computed/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dd820bafd4fe7d19081497b973db0a047f660fa785d1e6ff06c81807c06eddcc",
+  "size": 16224,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/custom/sha224/computed/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/computed/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1a1d2f96e4f792ff8856a77d40ab939a99aa3dee17b7056ca6d3ccfcadb10560",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/custom/sha224/computed/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/computed/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c5decbf715bc5557e57302943215541eaccbf252bd343220e5cd43960754448a",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/custom/sha224/computed/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha224/computed/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "52b16d9b65cdae0c7b0fb3bb55a66833a620eaf306b0aea22d303cfc6cedaae7",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/packed/sha224/computed/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha224/computed/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6c854974f8f23fc65167bf38f37e238dccc557cb4b92987b049828f094829827",
+  "size": 7376,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha224_computed",
+  "id": "adversarial/packed/sha224/computed/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha224/computed/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b15f795eb41449725c069b7ccdff581be07bc84183bc437b84d4f40f030a1771",
+  "size": 7656,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/custom/sha512/stored/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/stored/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "534351e8800d9e31d21bdb68db6f4bfdcc7b426ee3967bdc815c0b515dce52a9",
+  "size": 16280,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/custom/sha512/stored/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/stored/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "561fc70c055c44f1e9e3cc012864d454ea03b07c7737a8a67b21ac8f301db0d6",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/custom/sha512/stored/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/stored/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c24a6fb1f2bf7c6b4e01d2b271a08ed51333bc9e4c294c3c50654778fa442ea3",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/custom/sha512/stored/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/stored/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fc788841e4b7bec4e36af65e9c2f66f07b4c1fc94ecafcceb78383130502ab9b",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/custom/sha512/stored/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/stored/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e2bf04d7cda72eec7dc430c25e5e9bf5a14c0499a27f60da71cfd39e67adc0ec",
+  "size": 16208,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/custom/sha512/stored/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/stored/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bbceb5c4788af7ce571d19ed6941fda33365c68c97cc47093412ca234381fa40",
+  "size": 14416,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/custom/sha512/stored/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/stored/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4d479152e6f9a49ec9a035720241486e87cbe4ef6d012d5ec8e1bb29eefa10da",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/custom/sha512/stored/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/stored/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "287a1925b14a7f3007ce0015418289cc6a15686d1c440d20f793a9e0df8956f0",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/packed/sha512/stored/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha512/stored/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ca08e47d87e1e91ac91e82438ed2115e019284a2c751aa4a988a25af2d9b7333",
+  "size": 9492,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_stored",
+  "id": "adversarial/packed/sha512/stored/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha512/stored/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fe73793fd887d714a90852235a3af4b2af8a5626d102e555c22acf23cdb22175",
+  "size": 9772,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/custom/sha512/xor/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/xor/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0df1701a016ec87023cad520aad6610a8c6f037f510f91614308d0e757607453",
+  "size": 16280,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/custom/sha512/xor/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/xor/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fa624fb34a01843b74b330c932e522035069b201ad459cda4226743d269e13c0",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/custom/sha512/xor/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/xor/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d30eb2ed5b29539c788a8aa696d3afa25ebf10eef0d7ff8a55df0eed15c6a2b7",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/custom/sha512/xor/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/xor/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1a3f54a4e961bc3f4b82fe6d7b966a962511456170fe3bc2d9737c929f9e7f98",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/custom/sha512/xor/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/xor/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a5a7cef84919b983e587a80d525255f6e5aa31a793aae4d52e14eb9c7320b3d3",
+  "size": 16208,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/custom/sha512/xor/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/xor/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47703491deea4d5bc17b3fd6f2a4b387680c87a4cdeda6ebc0c8fee71fc44ce0",
+  "size": 14416,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/custom/sha512/xor/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/xor/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3cafec6921b1f92b67c351d687d4cd4e151dde8169fbed08f21724fc1a0ad831",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/custom/sha512/xor/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/sha512/xor/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dfaea16cf57058464bf17f7112d3037f1ee967377de2b9badc1eafb97562f7b0",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/packed/sha512/xor/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha512/xor/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aaf22d58e7c8e5d29ec29a501604c8d5258c89fbf07c3eea704136a6135fdf7b",
+  "size": 9520,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha512_xor",
+  "id": "adversarial/packed/sha512/xor/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/sha512/xor/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3e168479d47ddd06c42e13e78022b3c9bd6752844eb53a80926876d10442439f",
+  "size": 9800,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/custom/blake2b/stored/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/blake2b/stored/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3c3502c3e61d42646da03a6627ad7b0994651d35abec2eb1c69f18eb6477824d",
+  "size": 16112,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/custom/blake2b/stored/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/blake2b/stored/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8df73095dd577bbb33de1d05788da6ca2cbefa5a6ffbe37e7ddc0385f995aec",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/custom/blake2b/stored/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/blake2b/stored/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3bcf7066064ca03311957a901e928a3e7475094a5cc574989a3158bf148bde54",
+  "size": 16032,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/custom/blake2b/stored/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/blake2b/stored/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "904c137e9976cd58f038079c14de654a524c1be420002801c7e88067794fa69b",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/custom/blake2b/stored/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/blake2b/stored/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bef97e67c95837269defe3cd025337171c43805641bb276c5ae43c259bfdf03b",
+  "size": 16040,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/custom/blake2b/stored/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/blake2b/stored/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec4cc98693aab220c5a1d0048366263d277e33314853ef154dcf832c119eba2f",
+  "size": 14416,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/custom/blake2b/stored/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/blake2b/stored/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "976bc3457e3a164aa0448cce87a174dd47bbfb521a20ba3d485f380086b3bf37",
+  "size": 15992,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/custom/blake2b/stored/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/blake2b/stored/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f9231f65552a8b9e2af759709f0a0e4fdb108a91a950e882be3891051d5223c7",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/packed/blake2b/stored/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/blake2b/stored/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4262ee1b17aa7c75471c589e730fe24d1a38571f4e9a2e8205478130874864a8",
+  "size": 7592,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/blake2b_stored",
+  "id": "adversarial/packed/blake2b/stored/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/blake2b/stored/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2738a31aba5680f323fea4e6bf6dd3d250813a2c35ecc0a038ad6c540a15a4ef",
+  "size": 7868,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/custom/chacha20/inlined/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/chacha20/inlined/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d7fe9ef4d78a677e777e7400626812f1c3ff376a60333756524380460dcc0f6a",
+  "size": 15976,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/custom/chacha20/inlined/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/chacha20/inlined/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "22480aec2e9ba533e544cf2ae1b1aa273f4ae3a15df3dcedd0592e0aa9578df8",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/custom/chacha20/inlined/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/chacha20/inlined/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e561bafbe4e9ba797c013c4d6add4ec53f498c3cdac8ebd5041d2e03028c62b7",
+  "size": 15976,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/custom/chacha20/inlined/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/chacha20/inlined/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "feb7c8bf6f8d995f0aa2307179854fde628dea3da6286b07b770343aa94a02ec",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/custom/chacha20/inlined/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/chacha20/inlined/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c44f9f3586951f03d8a064d7e0bf3bdf0d9893f3db7842ced5f9861c46c55c2b",
+  "size": 15984,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/custom/chacha20/inlined/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/chacha20/inlined/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8d5178a6a9239ca40e6c03735f568f617d43c0068591629fa672dd496531214",
+  "size": 14416,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/custom/chacha20/inlined/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/chacha20/inlined/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92d64c8a033b5ce27420730b3804c0622aff942c90173d6b9a2d23db6bc03019",
+  "size": 15936,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/custom/chacha20/inlined/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/chacha20/inlined/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "11f6f8c6390f7cbe2a9945739dc221b0a487f6b52d2f6f38f84b61bfee1ce5e0",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/packed/chacha20/inlined/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/chacha20/inlined/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "79be4f11826ef5f928e099e85e866d61238bb807af585fdaa096a6bbd7e4b899",
+  "size": 6652,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/chacha20_inlined",
+  "id": "adversarial/packed/chacha20/inlined/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/chacha20/inlined/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2aec42bda94aa3da6048c2dca48087cb00043ee6c3dba5ec382c04fdad60a7c5",
+  "size": 6940,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/custom/salsa20/inlined/gcc-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/salsa20/inlined/gcc-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6f8c3f3ab07423f085905fd20736bd39ea4dc132ae2f151b0c18e7b322210489",
+  "size": 15976,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/custom/salsa20/inlined/gcc-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/salsa20/inlined/gcc-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c39f78d83f9dfbea3616ee542357241551a6267ae2463dd49ef371f413b188d9",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/custom/salsa20/inlined/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/salsa20/inlined/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4daf3eecc7438b93795f5ec94eba8c7b618ad1aef7c8c9241a47de87722ea007",
+  "size": 15976,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/custom/salsa20/inlined/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/salsa20/inlined/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (gcc -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d812ea20175b739b6af5fb18851bdc799e118975b24d7740b68ed9b0fd122810",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/custom/salsa20/inlined/clang-O0",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/salsa20/inlined/clang-O0",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c438e10f346602ad9eb2ea7b348e6c00ac0c923fccbe214fccb501bf40042fca",
+  "size": 15984,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/custom/salsa20/inlined/clang-O0-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/salsa20/inlined/clang-O0-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O0)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9dd3f982280b6e1ce89ae878fac12227e845c9dca2a930a6b11182a8c8773ac9",
+  "size": 14416,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/custom/salsa20/inlined/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/salsa20/inlined/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0822b3ce69c8201fe88ba96c13fb5ade371fcb53bc56078fb387cce6b270cf9b",
+  "size": 15936,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/custom/salsa20/inlined/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/custom/salsa20/inlined/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (clang -O2)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8d2159ddde8dc00caf15a66419a34fa5dc1ffdc437ca3d60502cc1536530e1c",
+  "size": 14408,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/packed/salsa20/inlined/gcc-O2.upxbest",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/salsa20/inlined/gcc-O2.upxbest",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx --best)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c4ba873f776959e48231282f3abd97456fb7c93e89e2a689d125bbb313f5b626",
+  "size": 6784,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/salsa20_inlined",
+  "id": "adversarial/packed/salsa20/inlined/gcc-O2.upx1",
+  "licences": [
+   "generated; UPX is GPL-2.0+ with exception, only used as a tool"
+  ],
+  "path": "adversarial/packed/salsa20/inlined/gcc-O2.upx1",
+  "recipe": "generators/adversarial/gen_adversarial.py (upx -1)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b551637c4906ee43c10069c01d97b73da6ddc3a5bd2a7479c32b4ea6ba12f397",
+  "size": 7068,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_flat",
+  "id": "adversarial/obfuscated/sha256_flattened/gcc-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/obfuscated/sha256_flattened/gcc-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (flatten_sha256)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "60e4495b0b622668a41a0bd4a956ad40d7a7eecfcd673c0448c666ac148991b7",
+  "size": 16008,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_flat",
+  "id": "adversarial/obfuscated/sha256_flattened/gcc-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/obfuscated/sha256_flattened/gcc-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (flatten_sha256)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0add4d20fddf3fd009f97b37594d3e90b5071ccdcaa65fe1f7ee91493f422530",
+  "size": 14392,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_flat",
+  "id": "adversarial/obfuscated/sha256_flattened/clang-O2",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/obfuscated/sha256_flattened/clang-O2",
+  "recipe": "generators/adversarial/gen_adversarial.py (flatten_sha256)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b3d84364836cde28198338ecd70dea4be78fbadbe806c5ddc7b47607a109b6c0",
+  "size": 15968,
+  "type": "adversarial"
+ },
+ {
+  "generator": "adversarial",
+  "group": "adv/sha256_flat",
+  "id": "adversarial/obfuscated/sha256_flattened/clang-O2-stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "adversarial/obfuscated/sha256_flattened/clang-O2-stripped",
+  "recipe": "generators/adversarial/gen_adversarial.py (flatten_sha256)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "30e099174693859fcfdec159d9bc0a84f05a33da5a0b1ca8606a94940daf7a7c",
+  "size": 14408,
+  "type": "adversarial"
+ }
+]

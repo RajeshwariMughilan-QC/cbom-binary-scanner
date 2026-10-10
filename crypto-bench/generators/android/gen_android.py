@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE.parent / "jvm"))
 from core import Emitter, F, run  # noqa: E402
 
 SDK = Path("/root/andsdk")
-BT = next(iter(sorted((SDK / "build-tools").glob("*"))), None) if (SDK / "build-tools").exists() else None
+BT = SDK / "build-tools" if (SDK / "build-tools" / "aapt2").exists() else None
 ANDROID_JAR = SDK / "android.jar"
 if not (BT and ANDROID_JAR.exists()):
     sys.exit("android SDK pieces missing: run tools/install_android.sh (dl.google.com); android inputs skipped")

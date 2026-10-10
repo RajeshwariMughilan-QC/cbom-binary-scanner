@@ -318,6 +318,7 @@ for name, opts in SSHV.items():
     lines = "".join(f"{k} {','.join(v)}\n" for k, v in opts.items())
     text = f"# sshd_config ({name})\nPort 2222\nProtocol 2\nHostKey /etc/ssh/ssh_host_ed25519_key\nPermitRootLogin no\nPasswordAuthentication no\n{lines}"
     fs, ws = ssh_findings(opts, "sshd_config")
+    fs.append(F("SSH-2", "config_enabled", "the file sets `Protocol 2`. " + OSSH, "config-ssh"))
     put(f"configs/ssh/sshd_config.{name}", text, f"cfg/sshd/{name}", ["config-ssh"], fs, [{"name": "SSH", "version": "2", "status": "enabled"}], weak(*ws), "OpenSSH server algorithm lists", ["weak" if ws else "strong", "sshd"])
     text = f"# ssh_config ({name})\nHost *\n  Protocol 2\n" + "".join(f"  {k} {','.join(v)}\n" for k, v in opts.items())
     put(f"configs/ssh/ssh_config.{name}", text, f"cfg/ssh_config/{name}", ["config-ssh"], fs, [{"name": "SSH", "version": "2", "status": "enabled"}], weak(*ws), "OpenSSH client algorithm lists", ["weak" if ws else "strong", "ssh_config"])

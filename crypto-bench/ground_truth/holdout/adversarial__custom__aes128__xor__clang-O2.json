@@ -1,0 +1,40 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "clang",
+  "constants": "xor",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: xor.",
+ "findings": [
+  {
+   "algorithm": "AES-128",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom aes128 implementation (constants xor); main() runs it on a fixed input",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/aes128_xor",
+ "input_id": "adversarial/custom/aes128/xor/clang-O2",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "da3f777f9023eadc2293ffac6c2fb24c3b85b6184b1a2671058b755a8e6e4558",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "clang",
+  "constants-xor",
+  "custom-implementation",
+  "unstripped",
+  "xor-encoded"
+ ],
+ "type": "adversarial"
+}

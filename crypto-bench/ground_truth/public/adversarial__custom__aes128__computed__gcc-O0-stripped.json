@@ -1,0 +1,38 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "constants": "computed",
+  "opt": "O0"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: computed.",
+ "findings": [
+  {
+   "algorithm": "AES-128",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom aes128 implementation (constants computed); main() runs it on a fixed input",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/aes128_computed",
+ "input_id": "adversarial/custom/aes128/computed/gcc-O0-stripped",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0b9a9e89866a0f022ad48a7923431fde64bef86c7d4e5c276a0dcfbc61f475d7",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O0",
+  "constants-computed",
+  "custom-implementation",
+  "gcc",
+  "stripped"
+ ],
+ "type": "adversarial"
+}

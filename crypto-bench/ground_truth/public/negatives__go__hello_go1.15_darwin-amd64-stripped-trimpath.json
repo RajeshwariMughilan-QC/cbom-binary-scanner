@@ -1,0 +1,31 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants"
+ ],
+ "derivation": "Go hello world: the runtime and fmt only, no crypto/* package.",
+ "findings": [],
+ "group": "neg/go_hello",
+ "input_id": "negatives/go/hello_go1.15_darwin-amd64-stripped-trimpath",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "a6a0bde9d050074171febd3031c7a5619ff2c6c696df1f5fcd3bef67fbec623e",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "darwin",
+  "decoy",
+  "go1.15",
+  "no-crypto",
+  "static-link",
+  "stripped"
+ ],
+ "type": "negative"
+}

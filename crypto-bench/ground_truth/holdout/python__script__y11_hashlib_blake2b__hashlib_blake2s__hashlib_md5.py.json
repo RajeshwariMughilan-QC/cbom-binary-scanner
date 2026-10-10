@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "BLAKE2b",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.blake2b(b\"x\")",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: hashlib.blake2s(b\"x\")",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:7: hashlib.md5(b\"x\")",
+   "family": "MD5",
+   "usage": "called"
+  }
+ ],
+ "group": "py/y11_hashlib_blake2b+hashlib_blake2s+hashlib_md5",
+ "input_id": "python/script/y11_hashlib_blake2b+hashlib_blake2s+hashlib_md5.py",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0b46b1d404151116d08918290ba347a11defff2ba444d7adeb254de9fd61d46c",
+ "split": "holdout",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

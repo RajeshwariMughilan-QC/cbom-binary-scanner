@@ -1,0 +1,65 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O0",
+  "source_sha256": "daf972a89577f8772602bf2eb38b6a3dd3d922bf5724d45e7f9589b5e830442c"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: argon2 reference implementation: argon2.h (Argon2d, Argon2i, Argon2id). Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [
+  {
+   "algorithm": "Argon2d",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "argon2 reference implementation: argon2.h (Argon2d, Argon2i, Argon2id) (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Argon2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2i",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "argon2 reference implementation: argon2.h (Argon2d, Argon2i, Argon2id) (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Argon2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "argon2 reference implementation: argon2.h (Argon2d, Argon2i, Argon2id) (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Argon2",
+   "usage": "present"
+  }
+ ],
+ "group": "lib/argon2-20190702",
+ "input_id": "native/libs/argon2-20190702/x86_64-gcc-O0/libargon2.a.unstripped",
+ "libraries": [
+  {
+   "name": "Argon2 (reference)",
+   "version": "20190702"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3d1b96eeed74f8c38eeb92e1dcfaa0d4844a00b12b8817ffc10b09deb387f808",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "gcc",
+  "static-archive",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

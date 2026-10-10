@@ -1,0 +1,37 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "level": "-1",
+  "packer": "upx"
+ },
+ "categories": [
+  "native-constants"
+ ],
+ "derivation": "The gcc -O2 build of the custom blake2b implementation compressed with `upx -1`: constants are not visible until unpacked.",
+ "findings": [
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "UPX-packed build of the custom blake2b implementation (constants stored)",
+   "family": "BLAKE2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/blake2b_stored",
+ "input_id": "adversarial/packed/blake2b/stored/gcc-O2.upx1",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2738a31aba5680f323fea4e6bf6dd3d250813a2c35ecc0a038ad6c540a15a4ef",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "ambiguous-pair",
+  "constants-stored",
+  "custom-implementation",
+  "packed",
+  "upx"
+ ],
+ "type": "adversarial"
+}

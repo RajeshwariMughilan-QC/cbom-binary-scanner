@@ -15,8 +15,9 @@ sys.path.insert(0, str(HERE.parent))
 from core import Emitter, F, run  # noqa: E402
 
 W = Path(os.environ.get("BGO", "/root/bgo"))
-shutil.rmtree(W, ignore_errors=True)
-W.mkdir(parents=True)
+if os.environ.get("BGO_ONLY") != "hello":
+    shutil.rmtree(W, ignore_errors=True)
+W.mkdir(parents=True, exist_ok=True)
 em = Emitter("go")
 GOS = {"1.15": "go1.15.15", "1.18": "go1.18.10", "1.21": "go1.21.13", "1.23": "go1.23.12", "1.26": "go1.26.8"}
 XC = {"1.15": "v0.0.0-20210921155107-089bfa567519", "1.18": "v0.17.0", "1.21": "v0.17.0", "1.23": "v0.31.0", "1.26": "v0.31.0"}
@@ -139,7 +140,8 @@ while i < len(keys_all):
     progs.append(keys_all[i:i + n])
     i += n
 count = 0
-for pi, keys in enumerate(progs):
+ONLY_HELLO = os.environ.get("BGO_ONLY") == "hello"
+for pi, keys in enumerate([] if ONLY_HELLO else progs):
     name = f"g{pi:02d}_" + "+".join(keys)[:50]
     minv = max(SN[k]["minv"] for k in keys)
     needs_x = any(SN[k]["x"] for k in keys)
@@ -175,5 +177,19 @@ for pi, keys in enumerate(progs):
                     libraries=[{"name": "Go standard library", "version": GOS[ver].replace("go", "")}] + ([{"name": "golang.org/x/crypto", "version": XC[ver]}] if needs_x else []),
                     licences=["BSD-3-Clause (Go toolchain and x/crypto)"], reproducible=True)
             count += 1
-em.flush()
-print("emitted", len(em.ids), "go inputs")
+# negatives: hello world in every toolchain / flag combination
+hem = Emitter("go_hello")
+add("_hello", ['"fmt"'], 'fmt.Println("hello, world")', [], "fmt.Println(")
+for ver in GOS:
+    for goos, goarch, stripped, trimpath in (("linux", "amd64", False, False), ("linux", "amd64", True, True), ("windows", "amd64", True, True), ("darwin", "amd64", True, True)):
+        tag = f"{goos}-{goarch}{'-stripped' if stripped else ''}{'-trimpath' if trimpath else ''}"
+        d = W / "hello" / f"go{ver}" / tag
+        out, src = build(["_hello"], ver, goos, goarch, False, stripped, trimpath, d)
+        if out:
+            hem.emit(f"negatives/go/hello_go{ver}_{tag}", out, type="negative", group="neg/go_hello", categories=["native-constants", "native-api"] + ([] if stripped else ["native-symbols"]), findings=[], negative=True,
+                    derivation="Go hello world: the runtime and fmt only, no crypto/* package.", recipe="generators/go/gen_go.py", must_not_report=["AES", "SHA-256", "RSA", "MD5"], arch="x86_64", stripped=stripped,
+                    tags=["decoy", "no-crypto", f"go{ver}", goos, "stripped" if stripped else "unstripped", "static-link"], licences=["BSD-3-Clause (Go toolchain)"], reproducible=True)
+hem.flush()
+if not ONLY_HELLO:
+    em.flush()
+print("emitted", len(em.ids), "go inputs;", len(hem.ids), "hello")

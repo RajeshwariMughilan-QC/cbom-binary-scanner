@@ -1,0 +1,41 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "constants": "inlined",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: inlined.",
+ "findings": [
+  {
+   "algorithm": "Salsa20",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom salsa20 implementation (constants inlined); main() runs it on a fixed input",
+   "family": "Salsa",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/salsa20_inlined",
+ "input_id": "adversarial/custom/salsa20/inlined/gcc-O2",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4daf3eecc7438b93795f5ec94eba8c7b618ad1aef7c8c9241a47de87722ea007",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "ambiguous-pair",
+  "constants-inlined",
+  "custom-implementation",
+  "gcc",
+  "inlined-constants",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

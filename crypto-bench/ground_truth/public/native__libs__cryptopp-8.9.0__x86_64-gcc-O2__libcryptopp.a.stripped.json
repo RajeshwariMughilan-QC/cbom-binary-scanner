@@ -17,7 +17,39 @@
  "derivation": "Ground truth is the library's own build-time self-description: ls *.o of the build tree (one object file per implemented primitive). Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
  "findings": [
   {
+   "algorithm": "3DES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "3DES",
+   "usage": "present"
+  },
+  {
    "algorithm": "AES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-CCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-XTS",
    "category": "native-library-content",
    "confidence": "certain",
    "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
@@ -33,7 +65,15 @@
    "usage": "present"
   },
   {
-   "algorithm": "BLAKE2",
+   "algorithm": "BLAKE2b",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "BLAKE2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
    "category": "native-library-content",
    "confidence": "certain",
    "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
@@ -81,14 +121,6 @@
    "usage": "present"
   },
   {
-   "algorithm": "ChaCha20-Poly1305",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "ChaCha",
-   "usage": "present"
-  },
-  {
    "algorithm": "DES",
    "category": "native-library-content",
    "confidence": "certain",
@@ -113,11 +145,35 @@
    "usage": "present"
   },
   {
-   "algorithm": "ElGamal",
+   "algorithm": "ECDH",
    "category": "native-library-content",
    "confidence": "certain",
    "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "ElGamal",
+   "family": "ECDH",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "ECDSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "EdDSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GOST28147-89",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "GOST28147-89",
    "usage": "present"
   },
   {
@@ -169,14 +225,6 @@
    "usage": "present"
   },
   {
-   "algorithm": "OS-RNG",
-   "category": "native-library-content",
-   "confidence": "certain",
-   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
-   "family": "RNG",
-   "usage": "present"
-  },
-  {
    "algorithm": "Poly1305",
    "category": "native-library-content",
    "confidence": "certain",
@@ -201,7 +249,7 @@
    "usage": "present"
   },
   {
-   "algorithm": "RIPEMD",
+   "algorithm": "RIPEMD-160",
    "category": "native-library-content",
    "confidence": "certain",
    "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
@@ -233,7 +281,79 @@
    "usage": "present"
   },
   {
-   "algorithm": "SHA-3",
+   "algorithm": "SHA-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE256",
    "category": "native-library-content",
    "confidence": "certain",
    "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
@@ -286,6 +406,14 @@
    "confidence": "certain",
    "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
    "family": "Twofish",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls *.o of the build tree (one object file per implemented primitive) (library variant x86_64-gcc-O2, selflist.json of the build)",
+   "family": "XDH",
    "usage": "present"
   },
   {

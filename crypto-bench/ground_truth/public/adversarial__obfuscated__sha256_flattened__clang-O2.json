@@ -1,0 +1,34 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Source-level control-flow flattening of the generated SHA-256 (our own transformation script: this is NOT O-LLVM or Tigress, which are unavailable here). Output verified against hashlib.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom SHA-256 whose round loop is rewritten into a switch-dispatched state machine with an opaque predicate",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/sha256_flat",
+ "input_id": "adversarial/obfuscated/sha256_flattened/clang-O2",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b3d84364836cde28198338ecd70dea4be78fbadbe806c5ddc7b47607a109b6c0",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "clang",
+  "control-flow-flattening",
+  "custom-implementation",
+  "obfuscated",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

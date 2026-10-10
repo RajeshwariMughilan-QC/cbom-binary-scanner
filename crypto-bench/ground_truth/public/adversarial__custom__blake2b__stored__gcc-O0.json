@@ -1,0 +1,40 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "constants": "stored",
+  "opt": "O0"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: stored.",
+ "findings": [
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom blake2b implementation (constants stored); main() runs it on a fixed input",
+   "family": "BLAKE2",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/blake2b_stored",
+ "input_id": "adversarial/custom/blake2b/stored/gcc-O0",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3c3502c3e61d42646da03a6627ad7b0994651d35abec2eb1c69f18eb6477824d",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "ambiguous-pair",
+  "constants-stored",
+  "custom-implementation",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

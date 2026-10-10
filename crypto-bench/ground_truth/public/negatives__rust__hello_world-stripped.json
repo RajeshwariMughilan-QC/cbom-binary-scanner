@@ -1,0 +1,28 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants"
+ ],
+ "derivation": "Rust hello world: no cryptography.",
+ "findings": [],
+ "group": "neg/rust_hello",
+ "input_id": "negatives/rust/hello_world-stripped",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "f55b5fe5cf22e73c9b39546f9c1d77d8bab22b12266afe0877c1ac02bb76a99e",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "decoy",
+  "no-crypto",
+  "rust",
+  "stripped"
+ ],
+ "type": "negative"
+}

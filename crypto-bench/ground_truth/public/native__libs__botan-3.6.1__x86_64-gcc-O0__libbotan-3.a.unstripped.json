@@ -1,0 +1,665 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O0",
+  "source_sha256": "a6c4e8dcb6c7f4b9b67e2c8b43069d65b548970ca17847e3b1e031d3ffdd874a"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration. Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "3DES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-CCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-KW",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-OCB",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-SIV",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "AES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ARIA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ARIA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2d",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Argon2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2i",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Argon2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Argon2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "BLAKE2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "BLAKE2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Blowfish",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "CAST5",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "CMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Camellia",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ChaCha",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ChaCha",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "DES",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "DH",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Dilithium2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Dilithium3",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Dilithium5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ML-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ECDH",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ECDSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "EdDSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "EdDSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "FrodoKEM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "FrodoKEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GMAC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "GMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GOST-R-34.11-94",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "GOST R 34.11-94",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GOST28147-89",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "GOST28147-89",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "HKDF",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "HMAC",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "DRBG",
+   "usage": "present"
+  },
+  {
+   "algorithm": "IDEA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "IDEA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "KBKDF",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "KBKDF",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Kuznyechik",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Kuznyechik",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Kyber-1024",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Kyber-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Kyber-768",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "ML-KEM",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "MD4",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "MD5",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "PBKDF2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Poly1305",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "RC4",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "RIPEMD",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "RSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SEED",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SEED",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-1",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SHA-3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SLH-DSA",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SM2",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SM3",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SM4",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Salsa",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Serpent",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Serpent",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SipHash",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "SipHash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Streebog",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Streebog",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Twofish",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "Whirlpool",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "XDH",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "XDH",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "bcrypt",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant x86_64-gcc-O0, selflist.json of the build)",
+   "family": "scrypt",
+   "usage": "present"
+  }
+ ],
+ "group": "lib/botan-3.6.1",
+ "input_id": "native/libs/botan-3.6.1/x86_64-gcc-O0/libbotan-3.a.unstripped",
+ "libraries": [
+  {
+   "name": "botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5fab06d84e5e08a881a12203ddd2e91451c395979cf05ae16b0b9ef939307e18",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "gcc",
+  "static-archive",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

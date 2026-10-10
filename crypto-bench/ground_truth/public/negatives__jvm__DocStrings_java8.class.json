@@ -1,0 +1,25 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "javac 17.0.20.1 --release 8: a program with no cryptography.",
+ "findings": [],
+ "group": "neg/jvm_DocStrings",
+ "input_id": "negatives/jvm/DocStrings_java8.class",
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "020ba4d02d6ccecf0079cece94f97858bac031d86cb19bcc9cf09962de999ade",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "jvm",
+  "release-8"
+ ],
+ "type": "negative"
+}

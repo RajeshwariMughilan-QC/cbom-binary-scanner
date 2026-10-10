@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_whirlpool()",
+   "family": "Whirlpool",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libressl-3.9.2/whirlpool",
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/whirlpool.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6cc9e28604d189a7d2df11cbec9150b5da95f3ceec3d61bbc967cbe402a9b6e8",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

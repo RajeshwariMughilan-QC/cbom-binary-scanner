@@ -331,7 +331,7 @@
   "recipe": "generators/python/gen_python.py (pyinstaller --onefile 6.11.1)",
   "repro_note": "PyInstaller embeds build-host files",
   "reproducible": false,
-  "sha256": "acaad4b94174de92da941c704347db1545b56c75eec10aaabf862262acf1fcf3",
+  "sha256": "a1fd3964b4d63c5811471908546fe932077e22514be0d3783eaf408308bac9c8",
   "size": 11556792,
   "type": "python"
  },
@@ -536,6 +536,21 @@
  },
  {
   "generator": "python",
+  "group": "py/y14_hashlib_sha384",
+  "id": "python/nuitka/y14_hashlib_sha384",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/nuitka/y14_hashlib_sha384",
+  "recipe": "generators/python/gen_python.py (nuitka --onefile 2.5.1)",
+  "repro_note": "",
+  "reproducible": false,
+  "sha256": "984fa0ff8ab5c50ba5902a9690d369b346d07ecc775cf649c73fc37c8b142d48",
+  "size": 6557009,
+  "type": "python"
+ },
+ {
+  "generator": "python",
   "group": "py/y15_hashlib_sha3_256+hashlib_sha3_512+hashlib_sha512",
   "id": "python/script/y15_hashlib_sha3_256+hashlib_sha3_512+hashlib_sha512.py",
   "licences": [
@@ -671,6 +686,21 @@
  },
  {
   "generator": "python",
+  "group": "py/y18_pbkdf2",
+  "id": "python/nuitka/y18_pbkdf2",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/nuitka/y18_pbkdf2",
+  "recipe": "generators/python/gen_python.py (nuitka --onefile 2.5.1)",
+  "repro_note": "",
+  "reproducible": false,
+  "sha256": "05b4389012e6191af8f79f6f7aafd03dfbd633940d3265bb75755540bdc2e7fa",
+  "size": 6557915,
+  "type": "python"
+ },
+ {
+  "generator": "python",
   "group": "py/y19_pycrypto_aes_cbc+pycrypto_aes_gcm+pycrypto_arc2",
   "id": "python/script/y19_pycrypto_aes_cbc+pycrypto_aes_gcm+pycrypto_arc2.py",
   "licences": [
@@ -745,7 +775,7 @@
   "recipe": "generators/python/gen_python.py (pyinstaller --onefile 6.11.1)",
   "repro_note": "PyInstaller embeds build-host files",
   "reproducible": false,
-  "sha256": "3fd3800d8a7cd3a1ec0e89434d47683facdaf8ca0f4197766d2262afdc1ea1aa",
+  "sha256": "2820f64fe1067dc64e3eefd375b757849a0d20efca66773c946d19c19e9a5f92",
   "size": 12083712,
   "type": "python"
  },
@@ -1033,7 +1063,7 @@
   "recipe": "generators/python/gen_python.py (pyinstaller --onefile 6.11.1)",
   "repro_note": "PyInstaller embeds build-host files",
   "reproducible": false,
-  "sha256": "ec1eb0262e507b4ad5757e569fde3829132a9b8cb138035e0bb391b91d587f7f",
+  "sha256": "f3c105806cd8671f6c0d8c75eb58e487667b8f76fcfe63a509557aef1c6d0c44",
   "size": 12081256,
   "type": "python"
  },
@@ -1101,6 +1131,21 @@
  },
  {
   "generator": "python",
+  "group": "py/y30_secrets",
+  "id": "python/nuitka/y30_secrets",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/nuitka/y30_secrets",
+  "recipe": "generators/python/gen_python.py (nuitka --onefile 2.5.1)",
+  "repro_note": "",
+  "reproducible": false,
+  "sha256": "bfea075010742fef2e3213f9897acfb6aeddb345e6b477a6875bb886a87bb66c",
+  "size": 6558217,
+  "type": "python"
+ },
+ {
+  "generator": "python",
   "group": "py/y31_ssl_default+ssl_tls10+ssl_tls12_min",
   "id": "python/script/y31_ssl_default+ssl_tls10+ssl_tls12_min.py",
   "licences": [
@@ -1155,7 +1200,7 @@
   "recipe": "generators/python/gen_python.py",
   "repro_note": "",
   "reproducible": true,
-  "sha256": "28ceba4e002c306adf60a7bc8c6fce106c0f2498b649a5e790d0ad8b065a5b5b",
+  "sha256": "ffe7604d789363a11a77e53edf722d4cb50a5eaef46bfb0eab8b7a105b8a9e24",
   "size": 166,
   "type": "negative"
  }

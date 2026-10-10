@@ -1,0 +1,49 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": false,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "ddd24f26a31d23373e63d9be2e723263ac46c8b6d49902ab08024b573fd2a416"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: BLAKE3 reference C implementation: blake3.h. Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [
+  {
+   "algorithm": "BLAKE3",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "BLAKE3 reference C implementation: blake3.h (library variant x86_64-gcc-O2-nohw, selflist.json of the build)",
+   "family": "BLAKE3",
+   "usage": "present"
+  }
+ ],
+ "group": "lib/blake3-1.5.4",
+ "input_id": "native/libs/blake3-1.5.4/x86_64-gcc-O2-nohw/libblake3.a.stripped",
+ "libraries": [
+  {
+   "name": "BLAKE3",
+   "version": "1.5.4"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "7b83e32b1e4aac56207b2fc5c2ec2e1c1e2fc8aefba4bd56d8d14a109629c260",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "hw-crypto-off",
+  "static-archive",
+  "stripped"
+ ],
+ "type": "native-elf"
+}
