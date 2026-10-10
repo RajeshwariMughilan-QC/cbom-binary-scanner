@@ -81,8 +81,10 @@ def outcome_for(adapter, gt: GroundTruthRecord, run_dir: Path, matcher: Matcher,
     return InputOutcome(gt.input_id, "ok", match=m, duration_s=raw.duration_s, peak_rss_kb=raw.peak_rss_kb, nondeterministic=nd)
 
 
-def score_run(base: Path, run_dir: Path, adapters: List[Any], vocab: Vocabulary, splits=("public", "holdout"), non_security: str = "include") -> Dict[str, Any]:
+def score_run(base: Path, run_dir: Path, adapters: List[Any], vocab: Vocabulary, splits=("public", "holdout"), non_security: str = "include", only=None) -> Dict[str, Any]:
     gts = load_ground_truth(base, splits)
+    if only is not None:
+        gts = {i: g for i, g in gts.items() if i in only}
     matcher = Matcher(vocab, non_security=non_security)
     result: Dict[str, Any] = {"non_security": non_security, "tools": {}, "coverage_matrix": {}, "inputs_total": len(gts)}
     cat_totals: Dict[str, int] = defaultdict(int)
@@ -90,6 +92,7 @@ def score_run(base: Path, run_dir: Path, adapters: List[Any], vocab: Vocabulary,
         for c in g.categories:
             cat_totals[c] += 1
     result["category_totals"] = dict(cat_totals)
+    per_input: List[Dict[str, Any]] = []
     for ad in adapters:
         outcomes: Dict[str, InputOutcome] = {}
         for gt in gts.values():
@@ -98,6 +101,16 @@ def score_run(base: Path, run_dir: Path, adapters: List[Any], vocab: Vocabulary,
             oc = outcome_for(ad, gt, run_dir, matcher, vocab)
             if oc is not None:
                 outcomes[gt.input_id] = oc
+        for iid, oc in outcomes.items():
+            g = gts[iid]
+            row = {"tool": ad.name, "input": iid, "type": g.type, "split": g.split, "tags": g.tags, "negative": g.negative, "status": oc.status,
+                   "duration_s": oc.duration_s, "rss_kb": oc.peak_rss_kb, "nondeterministic": oc.nondeterministic, "message": oc.message}
+            if oc.match:
+                m = oc.match
+                row.update(alg=[m.tp_algorithm, m.fp_algorithm, m.fn_algorithm], par=[m.tp_params, m.fp_params, m.fn_params], fam=[m.tp_family, m.fp_family, m.fn_family],
+                           expected=m.expected, reported=m.reported, missed=m.missed, false_positives=m.false_positives, unmapped=m.unmapped, decoys=m.decoy_details,
+                           usage=[m.usage_correct, m.usage_reported, m.usage_total])
+            per_input.append(row)
         scoped_ids = [i for i, g in gts.items() if in_scope(ad, g)]
         by_cat: Dict[str, List[InputOutcome]] = defaultdict(list)
         by_type: Dict[str, List[InputOutcome]] = defaultdict(list)
@@ -134,4 +147,5 @@ def score_run(base: Path, run_dir: Path, adapters: List[Any], vocab: Vocabulary,
             done = [i for i in in_c if i in outcomes and outcomes[i].status == "ok"]
             row[c] = {"claims": claimed, "inputs": cat_totals[c], "in_scope": len(in_c), "processed": len(done)}
         result["coverage_matrix"][ad.name] = row
+    result["_per_input"] = per_input
     return result

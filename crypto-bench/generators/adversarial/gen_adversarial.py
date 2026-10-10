@@ -367,7 +367,7 @@ for name, gt, builder, modes, refkey, tags in ALGS:
         if base.exists():
             for lvl in ("--best", "-1"):
                 packed = d / f"{base.name}.upx{lvl.strip('-')}"
-                shutil.copyfile(base, packed)
+                shutil.copyfile(base, packed); os.chmod(packed, 0o755)
                 r = subprocess.run(["upx", lvl, "-q", str(packed)], capture_output=True, text=True)
                 if r.returncode:
                     print("upx failed", packed.name, r.stdout[-200:], r.stderr[-200:])

@@ -3,7 +3,7 @@ PYTHON ?= python
 TOOLS  ?= all
 JOBS   ?= 4
 
-.PHONY: all build verify run score report test status clean-results
+.PHONY: benchmark all build verify run score report test status clean-results
 
 build:            ## generate every input, ground truth and manifest.json (third-party libraries: add LIBS=1)
 	$(PYTHON) runner.py build $(if $(LIBS),--with-libs,)
@@ -27,3 +27,6 @@ test:
 	$(PYTHON) -m pytest -q
 
 all: build verify run score report
+
+benchmark:        ## unattended end-to-end run: make benchmark ARGS="--sample 200 --label smoke"
+	$(PYTHON) runner.py benchmark $(ARGS)

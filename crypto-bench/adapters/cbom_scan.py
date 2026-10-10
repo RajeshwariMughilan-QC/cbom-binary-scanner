@@ -1,5 +1,6 @@
 """cbom-scan (our scanner) - CycloneDX 1.7 CBOM output."""
 import json
+import os
 import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -8,10 +9,27 @@ from .base import Adapter, RawResult, ROOT
 from scorer.matcher import ToolFinding, ToolOutput
 from scorer.vocabulary import Vocabulary
 
-REPO = ROOT.parent
-PY = REPO / ".venv" / "Scripts" / "python.exe"
-if not PY.exists():
-    PY = REPO / ".venv" / "bin" / "python"
+MAIN_REPO = ROOT.parent
+
+
+def scanner_repo() -> Path:
+    """checkout of the scanner under test: CBOM_SCAN_REPO (set by `runner.py benchmark --cbom-scan-path/--scanner-ref`) or this repository"""
+    return Path(os.environ.get("CBOM_SCAN_REPO", MAIN_REPO))
+
+
+def scanner_python() -> Path:
+    for base in (scanner_repo(), MAIN_REPO):
+        for rel in (".venv/Scripts/python.exe", ".venv/bin/python"):
+            if (base / rel).exists():
+                return base / rel
+    return Path("python")
+
+
+def git_state(repo: Path) -> str:
+    """short sha plus +dirty when tracked files outside crypto-bench differ from HEAD"""
+    sha = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip() or "nogit"
+    st = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)crypto-bench"], capture_output=True, text=True).stdout.strip()
+    return sha + ("+dirty" if st else "")
 
 
 def _props(comp: Dict[str, Any]) -> Dict[str, str]:
@@ -27,16 +45,20 @@ class CbomScanAdapter(Adapter):
     homepage = "internal: E:/QClairVoyance/binary_analyzer"
     licence = "internal"
 
+    def env_vars(self):
+        src = scanner_repo() / "src"
+        return {"PYTHONPATH": str(src)} if os.environ.get("CBOM_SCAN_REPO") and src.exists() else {}
+
     def available(self):
-        return (PY.exists(), "" if PY.exists() else f"{PY} not found")
+        py = scanner_python()
+        return (py.exists() or str(py) == "python", "" if py.exists() else f"{py} not found")
 
     def _version_string(self):
-        r = subprocess.run([str(PY), "-c", "import importlib.metadata as m;print(m.version('cbom-binary-scanner'))"], capture_output=True, text=True)
-        git = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-        return f"{r.stdout.strip()}+git.{git}"
+        r = subprocess.run([str(scanner_python()), "-c", "import importlib.metadata as m;print(m.version('cbom-binary-scanner'))"], capture_output=True, text=True, env={**os.environ, **self.env_vars()})
+        return f"{r.stdout.strip()}+git.{git_state(scanner_repo())} ({scanner_repo().name})"
 
     def command(self, input_path: Path, workdir: Path) -> List[str]:
-        return [str(PY), "-m", "cbom_binary_scanner._internal.cli", "-q", "--format", "1.7",
+        return [str(scanner_python()), "-m", "cbom_binary_scanner._internal.cli", "-q", "--format", "1.7",
                 "--serial-number", "00000000-0000-0000-0000-000000000000", "--timestamp", "2023-11-14T22:13:20Z", str(input_path)]
 
     def detect_error(self, raw: RawResult) -> Optional[str]:

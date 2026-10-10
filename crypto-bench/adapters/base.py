@@ -135,6 +135,8 @@ class Adapter(ABC):
     env: str = "windows"          # where the tool runs: windows | wsl | none
     max_bytes: Optional[int] = None   # tool is not asked to process larger inputs (recorded as skipped, not as zero findings)
     accepts: Tuple[str, ...] = ()     # input types (ground-truth `type`) the tool processes at all; empty = all
+    default_timeout: int = 120
+    max_parallel: int = 0          # 0 = as many as --jobs
     description: str = ""
     homepage: str = ""
     licence: str = ""
@@ -169,6 +171,10 @@ class Adapter(ABC):
                 self._version = f"unknown ({e})"
         return self._version
 
+    def env_vars(self) -> Dict[str, str]:
+        """extra environment for the tool process (Windows side) - e.g. PYTHONPATH of a different scanner checkout"""
+        return {}
+
     def prepare(self, input_path: Path, workdir: Path) -> Path:
         """Hook to stage the input (e.g. a directory the tool can scan). Default: the file itself."""
         return input_path
@@ -182,7 +188,7 @@ class Adapter(ABC):
         if self.env == "wsl":
             rc, out, err, wall, rss, to = exec_wsl(argv, timeout_s)
         else:
-            rc, out, err, wall, rss, to = exec_windows(argv, timeout_s, cwd=workdir)
+            rc, out, err, wall, rss, to = exec_windows(argv, timeout_s, cwd=workdir, env=self.env_vars())
         raw = RawResult(str(input_path), cmd=" ".join(argv), exit_code=rc, stdout=out, stderr=err[-4000:], duration_s=round(wall, 3), peak_rss_kb=rss, timeout=to)
         if not to:
             raw.error = self.detect_error(raw)

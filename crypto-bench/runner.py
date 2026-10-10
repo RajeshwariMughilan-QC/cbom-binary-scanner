@@ -147,7 +147,7 @@ def cmd_run(args):
         wd = ROOT / "build" / "work" / a.name / safe(g.input_id)
         raw = a.run(ROOT / "inputs" / g.input_id, wd, args.timeout)
         d = raw.to_json()
-        if args.twice:
+        if args.twice and int(hashlib.sha1(g.input_id.encode()).hexdigest()[:6], 16) % max(args.twice_stride, 1) == 0:
             raw2 = a.run(ROOT / "inputs" / g.input_id, wd, args.timeout)
             from scorer.vocabulary import Vocabulary
             v = Vocabulary()
@@ -268,10 +268,18 @@ def main():
     r.add_argument("--tools", default="all"); r.add_argument("--split", default="all", choices=["public", "holdout", "all"])
     r.add_argument("--jobs", type=int, default=4); r.add_argument("--timeout", type=int, default=180); r.add_argument("--limit", type=int)
     r.add_argument("--stride", help="tool=K,... run every K-th input for slow tools"); r.add_argument("--twice", action="store_true")
-    r.add_argument("--run-id"); r.add_argument("--force", action="store_true")
+    r.add_argument("--run-id"); r.add_argument("--force", action="store_true"); r.add_argument("--twice-stride", type=int, default=1, help="with --twice: repeat only every N-th input (by hash)")
     s = sub.add_parser("score"); s.add_argument("--run"); s.add_argument("--non-security", default="include", choices=["include", "exclude"])
     p = sub.add_parser("report"); p.add_argument("--run"); p.add_argument("--rescore", action="store_true")
     sub.add_parser("status")
+    bm = sub.add_parser("benchmark", help="unattended: preflight, incremental build, resumable run of all tools, score, report")
+    bm.add_argument("--tools", default="all"); bm.add_argument("--categories", default=""); bm.add_argument("--splits", default="all", choices=["public", "holdout", "all"])
+    bm.add_argument("--sample", type=int, default=0, help="stratified deterministic smoke subset of N inputs"); bm.add_argument("--jobs", type=int, default=4); bm.add_argument("--timeout", type=int, default=0)
+    bm.add_argument("--rebuild", action="store_true"); bm.add_argument("--no-build", action="store_true"); bm.add_argument("--fresh", action="store_true", help="ignore and clear cached tool results")
+    bm.add_argument("--cbom-scan-path", default=""); bm.add_argument("--scanner-ref", default="", help="git ref of the scanner repo to test (checked out as a worktree)")
+    bm.add_argument("--label", default=""); bm.add_argument("--det-sample", type=int, default=40, help="inputs per tool run twice for the determinism check")
+    bm.add_argument("--non-security", default="include", choices=["include", "exclude"])
+    cp = sub.add_parser("compare", help="delta table between two runs"); cp.add_argument("run_a"); cp.add_argument("run_b"); cp.add_argument("--tool", default="cbom-scan"); cp.add_argument("--limit", type=int, default=25)
     a = sub.add_parser("all"); a.add_argument("--tools", default="all")
     args = ap.parse_args()
     if args.cmd == "build": cmd_build(args)
@@ -280,10 +288,22 @@ def main():
     elif args.cmd == "score": cmd_score(args)
     elif args.cmd == "report": cmd_report(args)
     elif args.cmd == "status": cmd_status(args)
+    elif args.cmd == "benchmark":
+        import benchmark
+        rd = benchmark.run_benchmark(args)
+        benchmark.score_and_report(rd, args.non_security)
+    elif args.cmd == "compare":
+        from scorer.compare import compare
+        def resolve(x):
+            p = Path(x)
+            if x == "latest":
+                return latest_run()
+            return p if p.exists() else ROOT / "results" / x
+        print(compare(resolve(args.run_a), resolve(args.run_b), args.tool, args.limit))
     elif args.cmd == "all":
         cmd_build(argparse.Namespace(steps=None, with_libs=False))
         cmd_verify(argparse.Namespace(steps=None, with_libs=False, integrity_only=False, workdir=None))
-        cmd_run(argparse.Namespace(tools=a.tools, split="all", jobs=4, timeout=180, limit=None, stride=None, twice=False, run_id=None, force=False))
+        cmd_run(argparse.Namespace(tools=a.tools, split="all", jobs=4, timeout=180, limit=None, stride=None, twice=False, twice_stride=1, run_id=None, force=False))
         cmd_score(argparse.Namespace(run=None, non_security="include"))
         cmd_report(argparse.Namespace(run=None, rescore=False))
 
