@@ -25,6 +25,30 @@ Linux-side generation (compilers, cross toolchains, Go, Rust, mingw-w64, squashf
 detection tools are installed by `tools/install_linux_tools.sh`, `tools/install_go.sh` and `tools/install_windows_tools.ps1`; versions are
 recorded in every result's `meta.json`.  Adapters report honestly when a tool cannot run (`make status`).
 
+## How to run the benchmark
+
+One command does everything (preflight, incremental build, resumable parallel runs of every available tool, scoring, report):
+
+```
+python runner.py benchmark                       # or: make benchmark   /   .enchmark.ps1   (Windows)
+python runner.py benchmark --sample 300 --label smoke          # fast stratified smoke subset (deterministic)
+python runner.py benchmark --tools cbom-scan,capa --splits public --categories native-constants,certs --jobs 6
+python runner.py benchmark --cbom-scan-path D:\scanner-checkout --label after-fix     # test another checkout of our scanner
+python runner.py benchmark --scanner-ref abc1234 --label before                       # test a git ref (worktree under build/scanner/)
+python runner.py benchmark --rebuild | --no-build | --fresh                           # force build / never build / ignore cached tool results
+python runner.py compare results/run_A results/run_B --tool cbom-scan                 # delta table, regressions marked, newly missed/found inputs
+python runner.py compare latest run_20261010_120000_before
+```
+
+* **Preflight** prints adapter status, free disk, whether WSL is up, and which tools are skipped and why (MobSF needs a server, cve-bin-tool needs its database).
+* **Incremental build**: manifest inputs are hash-checked (cached by mtime/size in `build/hash_cache.json`); generators run only if inputs are missing or `--rebuild` is given.
+* **Resumable**: every (tool version fingerprint, input sha256) result is cached in `results/cache/`; a crash or a second run only does new work. The cbom-scan fingerprint contains the scanner
+  git sha and a `+dirty` flag. `--det-sample N` inputs per tool are run twice for the determinism check.
+* **Outputs**: `results/<run_id>/` (raw tool output as hard links into the cache, `meta.json`, `scores.json`, `per_input.jsonl`) and `report/<run_id>/` (`summary.md`, `index.html`, `scores.csv`, `per_input.jsonl`), copied to `report/latest/`.
+* Per-tool timeouts and parallelism caps are in `benchmark.py` (`TOOL_LIMITS`); long runs print one progress line every 45 s.
+
+Individual stages remain available: `make build | verify | run | score | report | test`.
+
 ## Layout
 
 | path | what |
