@@ -1,0 +1,61 @@
+{
+ "categories": [
+  "containers"
+ ],
+ "derivation": "npm tarball whose index.js (written by the generator, lines cited) calls Node crypto with literal algorithm names.",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "containers",
+   "confidence": "certain",
+   "evidence": "package/index.js:2: crypto.createHash('md5')",
+   "family": "MD5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "containers",
+   "confidence": "certain",
+   "evidence": "package/index.js:3: createCipheriv('aes-256-gcm'",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "containers",
+   "confidence": "certain",
+   "evidence": "package/index.js:4: createSign('RSA-SHA256')",
+   "family": "RSA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "containers",
+   "confidence": "certain",
+   "evidence": "package/index.js:4: createSign('RSA-SHA256')",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "OS-RNG",
+   "category": "containers",
+   "confidence": "certain",
+   "evidence": "package/index.js:5: crypto.randomBytes(16)",
+   "family": "RNG",
+   "usage": "called"
+  }
+ ],
+ "group": "arch/npm/benchapp",
+ "input_id": "containers/npm/benchapp-1.0.0.tgz",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "841f3f47351e2a84b02805b9ebff36a5679350634e5ec04ffcea52cffbcee9e5",
+ "split": "public",
+ "tags": [
+  "archive",
+  "npm",
+  "package"
+ ],
+ "type": "container"
+}

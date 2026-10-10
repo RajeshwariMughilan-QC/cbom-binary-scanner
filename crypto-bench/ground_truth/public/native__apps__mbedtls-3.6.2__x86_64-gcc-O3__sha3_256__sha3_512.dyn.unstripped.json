@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O3"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O3). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_sha3(",
+   "family": "SHA-3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_sha3(",
+   "family": "SHA-3",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/sha3_256+sha3_512.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a62f811ded9a4a5e8dcf24e17b1df6ad1a151a4a8bb2b34bca4ee9582833f994",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O3",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

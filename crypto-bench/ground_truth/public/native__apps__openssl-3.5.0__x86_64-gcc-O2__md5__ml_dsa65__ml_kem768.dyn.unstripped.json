@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_md5()",
+   "family": "MD5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_PKEY_CTX_new_from_name(NULL, \"ML-DSA-65\"",
+   "family": "ML-DSA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_PKEY_CTX_new_from_name(NULL, \"ML-KEM-768\"",
+   "family": "ML-KEM",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/md5+ml_dsa65+ml_kem768",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/md5+ml_dsa65+ml_kem768.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c61e58daa9a447da669f684c184c225d84dbb3f906bb286ea45f8bf9b3ff98d3",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

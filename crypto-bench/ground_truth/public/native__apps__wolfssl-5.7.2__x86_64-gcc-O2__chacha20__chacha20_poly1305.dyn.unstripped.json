@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_Chacha_SetKey(&c, K, 32)",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_ChaCha20Poly1305_Encrypt(",
+   "family": "ChaCha",
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/chacha20+chacha20_poly1305",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "44b347dac1d7707f61bb9818cd35900759a4368690a4593c42c715fb55bcb533",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

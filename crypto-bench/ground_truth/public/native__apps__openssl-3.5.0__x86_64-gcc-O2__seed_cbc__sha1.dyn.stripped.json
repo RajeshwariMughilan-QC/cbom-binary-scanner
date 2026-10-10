@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SEED-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_seed_cbc()",
+   "family": "SEED",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_sha1()",
+   "family": "SHA-1",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/seed_cbc+sha1",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/seed_cbc+sha1.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "aae487a6f93c16cc35a8affa1b5ae4bfa6d0fc94fe5667d8dd242214a8cf366c",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

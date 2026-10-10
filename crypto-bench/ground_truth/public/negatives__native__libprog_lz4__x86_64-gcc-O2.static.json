@@ -1,0 +1,36 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "library-version",
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Small program linked against lz4-1.10.0 (static), a library with no cryptography; built by generators/negatives/gen_negatives.py against the pinned build from generators/native/libs.py.",
+ "findings": [],
+ "group": "neg/libprog_lz4",
+ "input_id": "negatives/native/libprog_lz4/x86_64-gcc-O2.static",
+ "libraries": [
+  {
+   "name": "lz4",
+   "version": "1.10.0"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "SHA-256",
+  "xxHash"
+ ],
+ "negative": true,
+ "sha256": "a47c2677122c3c682e762a9eac79594eadbbcd28b369bc3a5eb2f31b06186159",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "decoy",
+  "gcc",
+  "no-crypto-library",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "negative"
+}

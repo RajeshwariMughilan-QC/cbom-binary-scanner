@@ -1,0 +1,54 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ARIA-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_aria_setkey_enc(&c, K, 256)",
+   "family": "ARIA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: address of mbedtls_sha512 stored in a volatile sink, never called",
+   "family": "SHA-2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/aria256_cbc__lo-sha512",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.dyn.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1134b2d74258354eac2a718cad2d080bfda1d326cca96d7d3137fff2281ebdb4",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

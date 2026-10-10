@@ -1,0 +1,84 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC(",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC(",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_PKEY_POLY1305",
+   "family": "Poly1305",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 95: address of ECDH_compute_key stored in a volatile sink, never called",
+   "family": "ECDH",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 95: address of ECDH_compute_key stored in a volatile sink, never called",
+   "family": "EC-curve",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/pbkdf2_sha256+poly1305__lo-ecdh_p384",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/pbkdf2_sha256+poly1305__lo-ecdh_p384.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "59021f99de53ed74b9009dfe8042463987c6bf09457bdd22d84e52a7db4d512a",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

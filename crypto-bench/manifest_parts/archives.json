@@ -1,0 +1,392 @@
+[
+ {
+  "generator": "archives",
+  "group": "arch/zip/bundle",
+  "id": "containers/zip/bundle.zip",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/zip/bundle.zip",
+  "recipe": "generators/archives/gen_archives.py (zip)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ffd3a8a4de7f1e0b605a83e1699eb3e6afd244daf2bd89fb87801b37c542414",
+  "size": 142133,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/tar/bundle",
+  "id": "containers/tar/bundle.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/tar/bundle.tar",
+  "recipe": "generators/archives/gen_archives.py (tar)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7c3e8c14fc2b9ef47d6d2e07f5ea3caa66822f12cd1d9dfed01dcf6b131093de",
+  "size": 296960,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/tar.gz/bundle.tar",
+  "id": "containers/tar/bundle.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/tar/bundle.tar.gz",
+  "recipe": "generators/archives/gen_archives.py (tar.gz)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf30d975068914afb11bf0acaa937c86637158fb51dbacc4ed3d878ea121ccc4",
+  "size": 141652,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/tar.xz/bundle.tar",
+  "id": "containers/tar/bundle.tar.xz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/tar/bundle.tar.xz",
+  "recipe": "generators/archives/gen_archives.py (tar.xz)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5ef5e575b6b951052963638ac07e748a6e297508f4d82a5102b098a2ad06be55",
+  "size": 121252,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/tar.zst/bundle.tar",
+  "id": "containers/tar/bundle.tar.zst",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/tar/bundle.tar.zst",
+  "recipe": "generators/archives/gen_archives.py (tar.zst)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8e7b32ad90d093a53f378cab3c3a4d308b952ec9e0f12b46e8151c98b90754e",
+  "size": 150734,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/zip/strong_configs",
+  "id": "containers/zip/strong_configs.zip",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/zip/strong_configs.zip",
+  "recipe": "generators/archives/gen_archives.py (zip)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ce51c148867381373422ab2b8afaee4151d185e2723d8e3aa96ea5840315f9ae",
+  "size": 4560,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/deb/app_weak",
+  "id": "containers/deb/app_weak.deb",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/deb/app_weak.deb",
+  "recipe": "generators/archives/gen_archives.py (deb)",
+  "repro_note": "dpkg-deb member timestamps follow SOURCE_DATE_EPOCH but compression is checked by verify",
+  "reproducible": false,
+  "sha256": "15aafa4f83a5a783e4e05f686aa7076587c13ccf9ee3dfff68b2a531ec74f02c",
+  "size": 118916,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/deb/app_strong",
+  "id": "containers/deb/app_strong.deb",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/deb/app_strong.deb",
+  "recipe": "generators/archives/gen_archives.py (deb)",
+  "repro_note": "dpkg-deb member timestamps follow SOURCE_DATE_EPOCH but compression is checked by verify",
+  "reproducible": false,
+  "sha256": "e5f4cc093f7c3f43d5615c374c9eefdebdc190c6d79658a326b7d8426864aade",
+  "size": 53404,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/deb/arm_app",
+  "id": "containers/deb/arm_app.deb",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/deb/arm_app.deb",
+  "recipe": "generators/archives/gen_archives.py (deb)",
+  "repro_note": "dpkg-deb member timestamps follow SOURCE_DATE_EPOCH but compression is checked by verify",
+  "reproducible": false,
+  "sha256": "0b2b931d5911dba731e631da2409151aeffee750f1d03fd663614319aa50531c",
+  "size": 76848,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/rpm/rpm_weak",
+  "id": "containers/rpm/rpm_weak.rpm",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/rpm/rpm_weak.rpm",
+  "recipe": "generators/archives/gen_archives.py (rpm)",
+  "repro_note": "rpm header carries build host/time",
+  "reproducible": false,
+  "sha256": "202e260cfc5d15d7f28a27f50bfb382419597247bfff32c83454912c896286d9",
+  "size": 144247,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/rpm/rpm_strong",
+  "id": "containers/rpm/rpm_strong.rpm",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/rpm/rpm_strong.rpm",
+  "recipe": "generators/archives/gen_archives.py (rpm)",
+  "repro_note": "rpm header carries build host/time",
+  "reproducible": false,
+  "sha256": "2c957f7c8481daae2dfd00e92708069a6bf8b6377922c92f886e87be011e8df4",
+  "size": 68441,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/apk/benchapp-1.0-r0",
+  "id": "containers/apk/benchapp-1.0-r0.apk",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/apk/benchapp-1.0-r0.apk",
+  "recipe": "generators/archives/gen_archives.py (apk)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e12c04ebd50ecca4b1321d2cb20dfe4bcf7af82f3dd2b1ca0a540b827409b236",
+  "size": 137649,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/nupkg/BenchApp.1.0.0",
+  "id": "containers/nupkg/BenchApp.1.0.0.nupkg",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/nupkg/BenchApp.1.0.0.nupkg",
+  "recipe": "generators/archives/gen_archives.py (nupkg)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "08129d7ad7f6a0b1a642c9058c2b5d4265f3dbbdcac731f4badd3eeb308102be",
+  "size": 9870,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/wheel/benchapp-1.0-py3-none-any",
+  "id": "containers/wheel/benchapp-1.0-py3-none-any.whl",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/wheel/benchapp-1.0-py3-none-any.whl",
+  "recipe": "generators/archives/gen_archives.py (wheel)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "356a8f2057db47ee67d7e453d783b911c6d085127baf3f07445ab04623b6faee",
+  "size": 706,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/npm/benchapp",
+  "id": "containers/npm/benchapp-1.0.0.tgz",
+  "licences": [
+   "generated"
+  ],
+  "path": "containers/npm/benchapp-1.0.0.tgz",
+  "recipe": "generators/archives/gen_archives.py (npm)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "841f3f47351e2a84b02805b9ebff36a5679350634e5ec04ffcea52cffbcee9e5",
+  "size": 327,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/oci/single_layer",
+  "id": "containers/oci/single_layer.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/oci/single_layer.tar",
+  "recipe": "generators/archives/gen_archives.py (oci)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "abf1e87e3d423f578f3b941c62f8cd5504e6db895e5eeeee4d021da346667dfc",
+  "size": 153600,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/oci/multi_layer",
+  "id": "containers/oci/multi_layer.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/oci/multi_layer.tar",
+  "recipe": "generators/archives/gen_archives.py (oci)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6946b8240406370322bbe6d3f7a8d9ed340a3c07f75acbc48707dcd709ec3456",
+  "size": 153600,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/oci/deleted_layer_file",
+  "id": "containers/oci/deleted_layer_file.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/oci/deleted_layer_file.tar",
+  "recipe": "generators/archives/gen_archives.py (oci)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8d6056e4e87dc8ba0e3a65c449c6a2aab7202af5d27729c34d5605c6f793a95a",
+  "size": 153600,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/oci/distroless_like",
+  "id": "containers/oci/distroless_like.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/oci/distroless_like.tar",
+  "recipe": "generators/archives/gen_archives.py (oci)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "05cfea5eaf530826fbb7fe590da70cae74b70fef3bd904e0f48255240aba8c4e",
+  "size": 143360,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/docker-save/save_style",
+  "id": "containers/docker/save_style.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/docker/save_style.tar",
+  "recipe": "generators/archives/gen_archives.py (docker-save)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b42ff50dedecb9033f5ae9d67e4246325b5a6233d0587e2e71dcb5d9c58613b",
+  "size": 296960,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/nested/depth3_tgz_zip_jar.tar",
+  "id": "containers/nested/depth3_tgz_zip_jar.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/nested/depth3_tgz_zip_jar.tar.gz",
+  "recipe": "generators/archives/gen_archives.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "564741999227e2e3bab56ba34077ab1fa6b6edeecf826ab445eb9c41802046ae",
+  "size": 138924,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/nested/depth5_oci_layer_tgz_zip_jar",
+  "id": "containers/nested/depth5_oci_layer_tgz_zip_jar.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/nested/depth5_oci_layer_tgz_zip_jar.tar",
+  "recipe": "generators/archives/gen_archives.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3df030345f40874f9d5157b7814a3f1a1f5d520c40aa23e574adcba320335f8f",
+  "size": 153600,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/nested/depth4_zip_zip_zip",
+  "id": "containers/nested/depth4_zip_zip_zip.zip",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/nested/depth4_zip_zip_zip.zip",
+  "recipe": "generators/archives/gen_archives.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "30da83a03c5db0230d1f80ee94425fcc5eadb38ac2b334d5374e66f22b849808",
+  "size": 1212,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/firmware/router_squashfs",
+  "id": "containers/firmware/router_squashfs.sqsh",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/firmware/router_squashfs.sqsh",
+  "recipe": "generators/archives/gen_archives.py (firmware)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47f34628378ef18945ced0d8fcd664fc3a85127f579efccc4fd6f1816c13e27c",
+  "size": 110592,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/firmware/raw_blob_with_squashfs",
+  "id": "containers/firmware/raw_blob_with_squashfs.bin",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/firmware/raw_blob_with_squashfs.bin",
+  "recipe": "generators/archives/gen_archives.py (firmware)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "37449b24cf522209f74f08ccbe4a411fc2908d429f56eae12df8e97fbb017d17",
+  "size": 128000,
+  "type": "container"
+ },
+ {
+  "generator": "archives",
+  "group": "arch/firmware/router_ext4",
+  "id": "containers/firmware/router_ext4.img",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/firmware/router_ext4.img",
+  "recipe": "generators/archives/gen_archives.py (firmware)",
+  "repro_note": "ext4 image carries creation times/hash seeds",
+  "reproducible": false,
+  "sha256": "2f7bfa9d66f9acb07926a1d491e1c75cc8e10d3019d5dfbffce16750040c94e9",
+  "size": 4194304,
+  "type": "container"
+ }
+]

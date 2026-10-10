@@ -1,0 +1,70 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "CAST5-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_cast5_cbc()",
+   "family": "CAST5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_chacha20()",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_chacha20_poly1305()",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-192-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 99: address of EVP_aes_192_cbc stored in a volatile sink, never called",
+   "family": "AES",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/cast5_cbc+chacha20+chacha20_poly1305__lo-aes192_cbc",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes192_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5348267fb1c77fe4d9b8dd58e1fa2330522b4a1db3728e30654c218eb0879ba2",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

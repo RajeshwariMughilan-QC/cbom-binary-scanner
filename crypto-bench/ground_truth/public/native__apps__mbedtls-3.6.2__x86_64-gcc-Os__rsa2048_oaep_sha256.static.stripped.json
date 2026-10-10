@@ -1,0 +1,112 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "AES-KW",
+  "ARIA",
+  "CMAC",
+  "CTR-DRBG",
+  "Camellia",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC-DRBG",
+  "MD5",
+  "PBKDF2",
+  "Poly1305",
+  "RIPEMD-160",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "X25519",
+  "X448",
+  "brainpoolP256r1",
+  "brainpoolP384r1",
+  "brainpoolP512r1",
+  "secp192r1",
+  "secp224r1",
+  "secp256k1",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "Os"
+ },
+ "categories": [
+  "library-version",
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-Os). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
+   "family": "DRBG",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/rsa2048_oaep_sha256.static.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "139b6ceb7f0af9388a4a1a2e39630b5db25b4182f545de413de0327cf08fe100",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "Os",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

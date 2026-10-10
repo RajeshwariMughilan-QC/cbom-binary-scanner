@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "CAST5-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_cast5_cbc()",
+   "family": "CAST5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_chacha20()",
+   "family": "ChaCha",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/cast5_cbc+chacha20",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/cast5_cbc+chacha20.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5061fe2c89c631f5ab9b9aec9df9d2a9e3f10417c357b5d22118010be1290b5f",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

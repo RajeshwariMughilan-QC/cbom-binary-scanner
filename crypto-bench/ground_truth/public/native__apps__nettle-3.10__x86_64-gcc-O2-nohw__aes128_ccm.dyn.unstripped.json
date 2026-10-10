@@ -1,0 +1,46 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": false,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O2-nohw). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: ccm_aes128_set_key(&c, K)",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/nettle-3.10/aes128_ccm",
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b0cb28e6bf3e0b0a409a0aa402957314d0b0b22a4f0bfc904125c49ccc920502",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "hw-crypto-off",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

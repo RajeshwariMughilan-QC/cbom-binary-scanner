@@ -1,0 +1,107 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-192",
+  "AES-256",
+  "AES-CCM",
+  "AES-CFB",
+  "AES-GCM",
+  "AES-OFB",
+  "AES-SIV",
+  "AES-XTS",
+  "BLAKE2b",
+  "BLAKE2s",
+  "CMAC",
+  "Camellia",
+  "ChaCha20",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "DSA",
+  "ECC",
+  "Ed25519",
+  "Ed448",
+  "GMAC",
+  "HMAC",
+  "HMAC-MD5",
+  "HMAC-SHA-224",
+  "HMAC-SHA-256",
+  "HMAC-SHA-384",
+  "HMAC-SHA-512",
+  "MD2",
+  "MD4",
+  "MD5",
+  "Poly1305",
+  "RC4",
+  "RIPEMD",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-3",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHAKE128",
+  "SHAKE256",
+  "SipHash",
+  "XChaCha20"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "library-version",
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wolfTLSv1_2_client_method()",
+   "family": "Protocol",
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wolfTLSv1_3_client_method()",
+   "family": "Protocol",
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/tls12_client+tls13_client",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/tls12_client+tls13_client.static.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a90c39daebfc3ef0cbbe6eae320fd40ab1c105f9dffd5a5653f432a58a2a287b",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "gcc",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

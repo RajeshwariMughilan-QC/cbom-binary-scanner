@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RC2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: arctwo_set_key(&c, 16, K)",
+   "family": "RC2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: blowfish_set_key(&c, 16, K)",
+   "family": "Blowfish",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Camellia-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: camellia256_set_encrypt_key(&c, K)",
+   "family": "Camellia",
+   "usage": "called"
+  }
+ ],
+ "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc",
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f9a0cf5d14018113173e98d3d8e1e99c67bce5ab99baebfc90ed29c6d5560fd8",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,65 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-KW",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_256_wrap()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-XTS",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_aes_256_xts()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 94: address of RSA_generate_key_ex stored in a volatile sink, never called",
+   "family": "RSA",
+   "params": {
+    "key_bits": 1024
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts__lo-rsa1024_keygen",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a16250bc9351345045fb401d7d0e11957c6bd9907991d220f9cd8cf2011c7f68",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

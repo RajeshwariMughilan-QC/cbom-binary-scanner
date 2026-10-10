@@ -1,0 +1,73 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 83: EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096,
+    "padding": "PKCS1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 83: EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 88: EVP_PBE_scrypt(",
+   "family": "scrypt",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SEED-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 92: EVP_seed_cbc()",
+   "family": "SEED",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/rsa4096_pkcs1_sha512+scrypt+seed_cbc",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "de69eb6238b6ed386f83a68fdc17280fd5a773b6504910ef07e47e9dd99dee2b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

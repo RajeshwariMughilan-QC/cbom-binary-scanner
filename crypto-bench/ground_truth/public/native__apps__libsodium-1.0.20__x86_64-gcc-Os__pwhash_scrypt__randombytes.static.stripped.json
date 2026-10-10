@@ -1,0 +1,75 @@
+{
+ "also_present": [
+  "AES-256-GCM",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Ed25519",
+  "HKDF",
+  "HMAC",
+  "Poly1305",
+  "SHA-256",
+  "SHA-512",
+  "Salsa20",
+  "SipHash",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305",
+  "XSalsa20-Poly1305",
+  "scrypt"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "Os"
+ },
+ "categories": [
+  "library-version",
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libsodium 1.0.20 built by generators/native/libs.py (x86_64-gcc-Os). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "scrypt",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_pwhash_scryptsalsa208sha256(",
+   "family": "scrypt",
+   "usage": "called"
+  },
+  {
+   "algorithm": "OS-RNG",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 11: randombytes_buf(",
+   "family": "RNG",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libsodium-1.0.20/pwhash_scrypt+randombytes",
+ "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-Os/pwhash_scrypt+randombytes.static.stripped",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "47594d057878a5cc6719031cabc9098e6631272c0620493d53833c7da4126b5c",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "Os",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

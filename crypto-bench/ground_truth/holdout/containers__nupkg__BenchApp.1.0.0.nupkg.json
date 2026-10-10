@@ -1,0 +1,29 @@
+{
+ "categories": [
+  "containers"
+ ],
+ "derivation": "NuGet package. Built by generators/archives/gen_archives.py from generated components n00_aes_ccm.debug.dll; expectation is the union of the components' own ground truth.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "file n00_aes_ccm.debug.dll inside the archive: Program.cs:5: new AesCcm(new byte[16])",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "arch/nupkg/BenchApp.1.0.0",
+ "input_id": "containers/nupkg/BenchApp.1.0.0.nupkg",
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "08129d7ad7f6a0b1a642c9058c2b5d4265f3dbbdcac731f4badd3eeb308102be",
+ "split": "holdout",
+ "tags": [
+  "archive",
+  "nupkg",
+  "package"
+ ],
+ "type": "container"
+}

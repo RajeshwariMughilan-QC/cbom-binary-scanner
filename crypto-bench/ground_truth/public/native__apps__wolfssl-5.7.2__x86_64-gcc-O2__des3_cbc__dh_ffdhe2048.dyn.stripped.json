@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "3DES-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_Des3_SetKey(&d, K, IV, DES_ENCRYPTION)",
+   "family": "3DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-ffdhe2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_DhSetNamedKey(&d, WC_FFDHE_2048)",
+   "family": "DH",
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/des3_cbc+dh_ffdhe2048",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.dyn.stripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ed88ef69d72526f4e0cf89dba883328c059baf76599925851b900dc230f5ed8e",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

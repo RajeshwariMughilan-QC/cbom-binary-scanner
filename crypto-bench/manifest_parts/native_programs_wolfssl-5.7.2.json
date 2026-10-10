@@ -1,0 +1,2702 @@
+[
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/aarch64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/aarch64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant aarch64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b36933a8f9f971da1a7a82c973bcbbd8e8935b5b02e4fdabd28ec84c273e2b9",
+  "size": 70832,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/aarch64-gcc-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/aarch64-gcc-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant aarch64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6682e48bcae40bb0f223a922ac5651dfb4f5138cad714aca4409ceb59d9af65e",
+  "size": 67544,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/aarch64-gcc-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/aarch64-gcc-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant aarch64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d1d54c4b5031f4f55be794a34bafb71a50dfa2915cdd91f309166aa7c5d0da6f",
+  "size": 142560,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/aarch64-gcc-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/aarch64-gcc-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant aarch64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b6ddbc425df505e067e9a793dfca9f3fd3e9657e67234df36063974e21bcf3b2",
+  "size": 133080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/armv7-gcc-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/armv7-gcc-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant armv7-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b426217dbd77e5d1ff1cecebeaa3e5a797c0d84e2655a6b47ef0aa2b4d24e8f8",
+  "size": 8264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/armv7-gcc-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/armv7-gcc-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant armv7-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "73208f33a0ce2970de3a6349a73e3c363b5cd67e2575ce02e621837244d9ba89",
+  "size": 5596,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/armv7-gcc-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/armv7-gcc-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant armv7-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4d4a231ab39e0ffa2e3289096855dd71929e9c8bbcbb0fc70dbd6b08103a5b64",
+  "size": 60204,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/armv7-gcc-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/armv7-gcc-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant armv7-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "39a09098e81d2ddd4afe80f90e82b202e5cd12b16ec02c8561189cb001ce3eed",
+  "size": 50652,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "73005b93a3227c979c3983e0bd27da116bb1a3e7e4a758f185ffb1112abc9e10",
+  "size": 16416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes128_cbc.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "95180e9f5337b077173ba9714518133d7b3882f8553ebdd0aed467a23f484af4",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes128_cbc.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ffdf686ff85f05a975de20203b8681c4b4bb4f958854224468c5d7931f46feac",
+  "size": 268088,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes128_cbc.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8117d3bfd9af806b946a03ad4ac83cdf94d39ec79ab8aa6d88c3c5277461e1a5",
+  "size": 234496,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "890af8a8b09b83c50507fbf03c77937173501f022eee16e85da2ff486d7515de",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "582e40d9bf311a16dc26d5daa51b12884ea4ea68228b4d4142d2827cf1c88d21",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20bdccd70179786fed170fe66fa779dbada92a5bd0be121e4e9745bbd7c6fcc5",
+  "size": 249712,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1f05ba2bbd6db1535975ba8ecdf45a14d2a0ea40f162547f06d29e9f99fd3399",
+  "size": 218112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2-nohw, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "491e2dd25233cd41d7e3c00245b062b17654bee2fe2edb574e6fb2e2ce3be089",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2-nohw, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f0499dddf48bb9ce7d1de9375d317cd665be48fd5af18ee2f951c108c4b30101",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2-nohw, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "43708a61a2353c43aed4cb413d0c7170f051aa604883f2468986f1c461f9d550",
+  "size": 87848,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2-nohw, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec00f84255c02794b0d229393a2fe1836e2bd6a76d42fef8e2a594c6e727407c",
+  "size": 80072,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3c01e2777fb65c1686d52e5a874080ea7903eeef8e6401b563df4dfb7736a99d",
+  "size": 16552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "427a3f92a042ada90c55fd70903355128faf60817900f737a267483c2a8cb365",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1a3fa31344d486efe76bca4a6bbcef58b33a1e146f20acd4c24a1b90d74964e0",
+  "size": 249792,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0364ed4d07600f9c310313a9e4d69a030f76a8514ba1af2f328776286eb4cf8c",
+  "size": 218112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr__lo-blake2b",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "768f1abdb612b00787ccb530d5d10caffe411675a44dbf0e6034060566405cf4",
+  "size": 16568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr__lo-blake2b",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "427a3f92a042ada90c55fd70903355128faf60817900f737a267483c2a8cb365",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr__lo-blake2b",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fac3a43a698de19ea94573de59553a15510b9eba0d05f59909add3eba567f965",
+  "size": 249808,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr__lo-blake2b",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0364ed4d07600f9c310313a9e4d69a030f76a8514ba1af2f328776286eb4cf8c",
+  "size": 218112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_gcm+aes256_cbc+aes256_ccm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f98e015529d071e603d3d404a8fcb2fb3a6476074485476aede0f866bdc579cf",
+  "size": 16688,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_gcm+aes256_cbc+aes256_ccm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3baa567e538f82f79be43e29412c69c2d1b5208802042962257345cd68ba8068",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_gcm+aes256_cbc+aes256_ccm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7321fbd2508c7b61e445162cfdfef26c095b728d62f6eab21814169c90b95a9b",
+  "size": 249848,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes128_gcm+aes256_cbc+aes256_ccm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "01862f49fa2d4ebbddfc5b387bcf2b689366a434e5f260791de331cc86ef4498",
+  "size": 218112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_ctr+aes256_gcm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes256_ctr+aes256_gcm.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes256_ctr+aes256_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "50c8bdded385c67a14a9c90b453f9ada7aad4b8f97a0d2a94818c0e571f186ca",
+  "size": 16552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_ctr+aes256_gcm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes256_ctr+aes256_gcm.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes256_ctr+aes256_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eb14a9d7e4e6ad368db751e521c26cc080c58e1c7422987e1d9080bd093ff39d",
+  "size": 268136,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_ctr+aes256_gcm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes256_ctr+aes256_gcm.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/aes256_ctr+aes256_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "35a25720c8e91d76f4c7d2b912cd413a34fb41b921f1a2862482850e74dbbafa",
+  "size": 234496,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_ctr+aes256_gcm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_ctr+aes256_gcm.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_ctr+aes256_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6d30775d2f0ebb7d7f59d7024a0a964a032effea5628a37008ebc827fd1c1f13",
+  "size": 16552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_ctr+aes256_gcm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_ctr+aes256_gcm.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_ctr+aes256_gcm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7638ea1ee3b98a2215335e02ae55cf1181d6f83c18336285dd99eefadf3f7ab6",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_ctr+aes256_gcm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_ctr+aes256_gcm.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_ctr+aes256_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3a83f0a3296deafa534a4947bb570c6adca83d8c49bea13c73e304d3e43f9f5d",
+  "size": 249792,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_ctr+aes256_gcm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_ctr+aes256_gcm.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_ctr+aes256_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9f6f5d2c0af490670a77ad5f5e144936116fb30135268e88cf818e0484ab353a",
+  "size": 218112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d276109b3faaa9089cabeadafc04e70784f93d85d5ff9c9e5aaacf39cb590675",
+  "size": 16664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "56dba53a999ce3e06715ff58bcc3e49a74a40deb3f1ea535fee5be45d938a011",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "58f1854f15bf366229e3c47d603ecc29682c13dc539580304b760f83921e51e3",
+  "size": 267080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5ecdf6e165148cb7902cdc0579c24f72d128dc4df331183efd928dafc139c801",
+  "size": 234496,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s__lo-poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "70c9b2b7615e29bd7c957f7eb57bd9f0534e6688f6c0ab75a1f4d117b7d92cb5",
+  "size": 16672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s__lo-poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "56dba53a999ce3e06715ff58bcc3e49a74a40deb3f1ea535fee5be45d938a011",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s__lo-poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "56cd2ee20d61fa90164d09c523cb3d33abf2901ac68715e9dc74f0f1e85c2f71",
+  "size": 267096,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s__lo-poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5ecdf6e165148cb7902cdc0579c24f72d128dc4df331183efd928dafc139c801",
+  "size": 234496,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/camellia128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d9ae6c72d4a967a55ea7683bf3bb2ac16619b495297ccd6973a733038c1ec00b",
+  "size": 16344,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/camellia128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5c665cc47c9457dfe73bf71e5f90f48534b084d066483f70c01fa4832a4f34a0",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/camellia128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fef5f85cc4ba657c5c11c13a373b95227a10c39cba8de2cb5127efcf8e74e4c4",
+  "size": 37336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/camellia128_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8d59bac5d96c67c033a63d8b61ccca9e854bbfefe995ef47d890566c4b9ae5ac",
+  "size": 35016,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/chacha20+chacha20_poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/chacha20+chacha20_poly1305.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/chacha20+chacha20_poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8154799690579bce8e45962a553d758a66ce8e5b6d7a752cf5fa40edb5999da",
+  "size": 16504,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/chacha20+chacha20_poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/chacha20+chacha20_poly1305.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/chacha20+chacha20_poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0a145c23a8f175dd6cb18b085773e1bf6ceda9eb766ebd7eecb8de4a5710c67e",
+  "size": 42368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/chacha20+chacha20_poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/chacha20+chacha20_poly1305.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/chacha20+chacha20_poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "14f2a38da3f4b03dbe05b85dd049663c8f5d638784fe486c4a7bc5ec52c1cda6",
+  "size": 35200,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/chacha20+chacha20_poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "44b347dac1d7707f61bb9818cd35900759a4368690a4593c42c715fb55bcb533",
+  "size": 16424,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/chacha20+chacha20_poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b3e8e3cd0b3f801db6b8785cc74f30831ede2fe48792eb39ce88a022437650fd",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/chacha20+chacha20_poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "96f0b32de19e004566fcd44c91d532a7ecc1e760977b784b33481e8cfda05434",
+  "size": 37744,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/chacha20+chacha20_poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/chacha20+chacha20_poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "59aa5d17c97b348f38c2d50c79b129d5978b6cc47a3d1725d59c2177817af8c3",
+  "size": 31104,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/cmac_aes128",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "072889abe768e04b2b2ca9471e7c1d81c33c0324b3332139297870d729e52f84",
+  "size": 16336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/cmac_aes128",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9f4976ffb8fec49c1f1ffdf83b8db8021090622d3bd85eb93aea601d63628766",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/cmac_aes128",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "42ce55b5023bcd489d56400e87f0d9682def76095ddad93b63a94f295daeb0a4",
+  "size": 249696,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/cmac_aes128",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "209ca7681c467747ab53f7cefac8a453975ec4f899c5c731f01198454022550b",
+  "size": 218112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/cmac_aes128__lo-x25519",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "25a05af67f49da80833cd84cf826054656e311c11e968f382296902eab77dc95",
+  "size": 16344,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/cmac_aes128__lo-x25519",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9f4976ffb8fec49c1f1ffdf83b8db8021090622d3bd85eb93aea601d63628766",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/cmac_aes128__lo-x25519",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "03f69943439d25b07b81ceb02849864abe48b62c94b855f8bb0cf4c9069803f8",
+  "size": 249704,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/cmac_aes128__lo-x25519",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "209ca7681c467747ab53f7cefac8a453975ec4f899c5c731f01198454022550b",
+  "size": 218112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/des3_cbc+dh_ffdhe2048",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47a0e28bc1da2b8128c79b47dd8d755e230f1f9eb900bd5953dc0e2e030456bf",
+  "size": 16568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/des3_cbc+dh_ffdhe2048",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ed88ef69d72526f4e0cf89dba883328c059baf76599925851b900dc230f5ed8e",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/des3_cbc+dh_ffdhe2048",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1dc99ac818a3b65592384ac2134ca44c6c04018344ebe98b60d6ae5b527261b1",
+  "size": 177192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/des3_cbc+dh_ffdhe2048",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/des3_cbc+dh_ffdhe2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6b9516e9a52fbf3523c629a36f84d8253ec8188d25785446705248c1cb688a42",
+  "size": 164360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4f1b145b87af2b704a0bcdd14ea5f1991a9a19782f90250a555edff406358aec",
+  "size": 16672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "106a2f2df114ad32360fb14221a209a8d769fe014993ee0a06e1148085666820",
+  "size": 1553080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6a29bd2649f2c2df8caca8dec77f177df9376020623fe9460de2299ebacef353",
+  "size": 1411240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0e1b43ace1e378e2fc10606db1098ed372540b0a1293e3ce6e25170aab1d53ac",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "279472094cc367c0ae457600973a65816a8ffb0a395c250dc308b32094416d45",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8f71e4cd8bc450e11ec3903287aa2f2c8970cf3849b150f7eb86a3a2c5b82d50",
+  "size": 1260248,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a292ae897a7a58a957e2c25c86973101b09823b929bf67cbf92fd1f8cfcc6ee6",
+  "size": 1139240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a504173b16adf6783318b5c69d7043fd66a0d64fe1d449265a5855ef7b4f528",
+  "size": 16224,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec7f90581caf485b61a261290071b2db813fdde3899980fc6c792d11051576fd",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db7ea3f7c6753acefcb58a9e5862c191cf4dc8475ccba51df200921373b770c3",
+  "size": 1260192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b8660ccf1f80de14d29b02021fd9f83f998d000bb8ac8b0bb033bb029f753cae",
+  "size": 1139240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384__lo-sha3_256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "97d82ccc23814473d742e332550b6e9570f08a35106023a90e3525cd867ec626",
+  "size": 16240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384__lo-sha3_256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec7f90581caf485b61a261290071b2db813fdde3899980fc6c792d11051576fd",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384__lo-sha3_256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "abcd64a459d809925872fb60807d1eaddaa2412b7e84ab8a84f8ef5851b1b96f",
+  "size": 1260200,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384__lo-sha3_256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b8660ccf1f80de14d29b02021fd9f83f998d000bb8ac8b0bb033bb029f753cae",
+  "size": 1139240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p521+ed25519+ed448",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "490a1049bc02eb9849f5e9257402d946c35c374e3761a6b25076b3ed83536184",
+  "size": 16432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p521+ed25519+ed448",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1effd24beca227bbdeee66f6e8a1bbfaf3a5819964ffbdb5b5cd5387e44d5114",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p521+ed25519+ed448",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "12c9ec30a3999f69b2c58939119adf557cd05d70e6bf8bf607f2e3a08ddb53e9",
+  "size": 1260120,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/ecdsa_p521+ed25519+ed448",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cfe2a5a90c0d90386de15178da916dc65f4898030e64102d4b5838f9ceeaec83",
+  "size": 1139208,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hkdf_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/hkdf_sha256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/hkdf_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c389e23cc5bf1bcfdaddfc92919569c290cf6eeba6ae045239cd7a5e74bc71d",
+  "size": 16256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hkdf_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/hkdf_sha256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/hkdf_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3509c9aab1f854180f04380ba4a2cc434b7ec3536e955f34d5470465d08f1d87",
+  "size": 271960,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hkdf_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/hkdf_sha256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/hkdf_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4d9a66de7df6bbe478135ee5b7c8d174c6013c36597763b64e5f226ae7ffd7c6",
+  "size": 257536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hkdf_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6bfcc0a3a1f45ddbd11d5e73abe136a7f093aef21c5e6f1f9c3087dd9f2d67d4",
+  "size": 16072,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hkdf_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b5772c3590289b5594d27148aeced5369086f1a01a912725f281eeeea62c40c2",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hkdf_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5f9a5760b2cd686ab7d5704b956c391f55296cbe5ad773504157d23d811bb733",
+  "size": 258048,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hkdf_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "125d6b5954584e8eddf2fa2d42bb7660afc8151be717eba5e5b0d4e9bc22e804",
+  "size": 245184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3fbeec8e99d77b66f545ed5657b1705963df8f18b9583154245e2e073725033f",
+  "size": 16456,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6067e5987041eb31fbd410b8e4e87e49e02fd2742b9931857bcc950d8fd89da6",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1468049a7e530375fefc815ac167ccd03c34a74923690e9357b1cd9615929566",
+  "size": 258224,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "56637d22073b37289e0c15c050ea1bf442e9cfde85fcb267df13a8a146ff9c20",
+  "size": 245248,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256__lo-aes128_ccm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256__lo-aes128_ccm.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256__lo-aes128_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d9ad3cbc7f472d34960dffd9291e90242d1cce824e0c89eb92b43ad867003360",
+  "size": 16472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256__lo-aes128_ccm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256__lo-aes128_ccm.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256__lo-aes128_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6067e5987041eb31fbd410b8e4e87e49e02fd2742b9931857bcc950d8fd89da6",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256__lo-aes128_ccm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256__lo-aes128_ccm.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256__lo-aes128_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3de7d5ee77c4eb6523fe42474fff45c0b0e2f761e4c6900b1bcd4ba732c9f3e5",
+  "size": 258240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256__lo-aes128_ccm",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256__lo-aes128_ccm.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256__lo-aes128_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "56637d22073b37289e0c15c050ea1bf442e9cfde85fcb267df13a8a146ff9c20",
+  "size": 245248,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha512",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha512.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "05ffd72b18cdb9685b6317c74d231f3c5dc0ee0cf17c91b80d81fd8007a2d5a5",
+  "size": 16408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha512",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha512.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "50c9a868143ffa6aaf47ebbcd9632d7f47744f7b6e4d8d0023e4343a53329618",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha512",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha512.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4fc2923cd129f78680e8d3e04d758110caf3d5c5839a52262f5e96bcceca27ff",
+  "size": 258176,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/hmac_sha512",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha512.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha512.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "559d2306a56e1d20692b78c600d3de76e8a5c7d484918d07da0a145509735413",
+  "size": 245248,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/md5+pbkdf2_sha256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/md5+pbkdf2_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1c2baaa9124bcf144439138a226bb4144413cdb51e478580f2aef83de1c86776",
+  "size": 16328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/md5+pbkdf2_sha256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/md5+pbkdf2_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ab0885d3bf792d42882e28432671c1c0a99feb0286b2b7b4159d5da5257808bc",
+  "size": 375776,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/md5+pbkdf2_sha256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/md5+pbkdf2_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e7535d101c64e545e7dcfd1fd3f83630c9e87433b3869ef078dc8d93ee45b095",
+  "size": 352216,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3a50bdf4e61a656e01c44b0a0819b24ff5b02315cecfa166370b46381dae42ef",
+  "size": 16120,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "242d7904abcfe79e99dcb7ddffad97b2963bf31a8d598531d707dd779c2ddef4",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1cfa712ce13987fdb7141fe057d6a59cfdbcca8fabefc8e508d50276346a53fc",
+  "size": 331048,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b7f5db9ed2acefa1bf16aef621b9553394b57490e1d09e5ce2c00f03cb735054",
+  "size": 310720,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b7081487eb416c6f57755fa2e975bcb2855f1f68dd13b782d653cda8afd27e6c",
+  "size": 16680,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1f8574e2acf75a6466821fb95bd2d2eec26a8e6340c055edc327fc7239fa50e",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "65800dd6c6fc4f9555e96769d82cf9e0db1800096294a20f0f25f078249cc0de",
+  "size": 31184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "606ca9e3d1b4c10fa9b12a563a1d942d9b2820f4a42c606f21bd9f1e37ecedb0",
+  "size": 26816,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160__lo-cmac_aes128",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e6a17d4682dc629c1d4dd70abb1bfaab81b9fec7fd51c4076d0b977c97cec448",
+  "size": 16696,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160__lo-cmac_aes128",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1f8574e2acf75a6466821fb95bd2d2eec26a8e6340c055edc327fc7239fa50e",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160__lo-cmac_aes128",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "479582420f13597df99e3631836c1a8f48fdad57f2702ca0b60d4e89c1299238",
+  "size": 31200,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160__lo-cmac_aes128",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "606ca9e3d1b4c10fa9b12a563a1d942d9b2820f4a42c606f21bd9f1e37ecedb0",
+  "size": 26816,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rng+rsa1024_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88dc44c9e5eee28adcb57bd206f3eca66e9eaeaae3f20f20c9ec2f2472deb099",
+  "size": 16264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rng+rsa1024_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b4fd3fc80eb5d2394ec720c3192e9a2185b75c181617655bcb0ed5d5b2c01f11",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rng+rsa1024_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8d8ccd25d39c99fa8353c86df58122c2c1879ceb298026763b64aa80febb0b8f",
+  "size": 340776,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rng+rsa1024_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c022fa8a72375077cdf79916f957edb1411d07d4409f19745cedce870b0058b3",
+  "size": 318848,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "41e32622ebf87c0d9f2dd0fc2fdc02fa70f86d6bc230acb3bc145bd69be2457e",
+  "size": 16576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "94899d46445444d1f56896dc3e65bd889ac9776c1ec7591dddd379992394af59",
+  "size": 390192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a656378374d065555f14cb92946002814b1e4972111db3f9d09f62bde88db9b2",
+  "size": 364480,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5eeb23f821ead0100863e9f3caa0886419bca4b34e264469409e86d4821b0228",
+  "size": 16304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "08f29bf09adac00e42e8f381b1270d4c240645cee2f211a4457433c46c325771",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "146e214f936a630b6a8797e95725577863c3b8c73e72e130c34125fc39a92004",
+  "size": 344960,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rsa2048_keygen+rsa3072_keygen+rsa4096_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bdc6186e00600e04a2d027ee4f8ba46b3178ddcf9cfb437337d1e298ac24a583",
+  "size": 322944,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/scrypt",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "94b1db680b8615afdd3320a280759173c7cf74e9af0441cb38f21f3b39c45bf3",
+  "size": 15960,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/scrypt",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "38d4125126647c12c8c6b10120b43af01912baaac03a6e1d95502ea849982f32",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/scrypt",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9926374a691b578de478b01115ca2518da7f0515055cb71c91b9b9c107f50366",
+  "size": 330944,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/scrypt",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fc45e944498bc46e8603b8b569b69064de86fe6526f927d28050258239d35b23",
+  "size": 310656,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/scrypt__lo-poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0b1cd3ca9866ee86dccd3ccf8aee68d0bcf758a652145d7918f104610a418faf",
+  "size": 15976,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/scrypt__lo-poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "38d4125126647c12c8c6b10120b43af01912baaac03a6e1d95502ea849982f32",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/scrypt__lo-poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a4a55a24c6522ad616a7032da98e4c558e0059f6db7b96c431c857a505ceb0cd",
+  "size": 330960,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/scrypt__lo-poly1305",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fc45e944498bc46e8603b8b569b69064de86fe6526f927d28050258239d35b23",
+  "size": 310656,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha1+sha224",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha1+sha224.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha1+sha224.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "17bb20d974c8031a0536325b341ba9e07816618b76e5051ab711dff6e19c1a05",
+  "size": 16112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha1+sha224",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha1+sha224.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha1+sha224.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "62edd9001aca56a1db656cc490931463e5bfe53d04ba371de956839c9510dfd0",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha1+sha224",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha1+sha224.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha1+sha224.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "02414bb2a6ecd701ab11d05e8fbe742dd8f6f17d12122dd230486933dfb017b8",
+  "size": 259152,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha1+sha224",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha1+sha224.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha1+sha224.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8ce245206b71c12b310ebfe988021fd4fa11d041934e9b4c6e573215531b9259",
+  "size": 245184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/sha256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b3534cfe67eed394ac797107954e672d9f7b453694f9909ae643ceb1d0ef992",
+  "size": 16248,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/sha256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "34897462b1c712fe5a414abd441c0e8919420ec12b3a0e8eb33e6c4b6d17af10",
+  "size": 272912,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/sha256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "516d8bf3b86c5f1f67ed2cd70fe4b3379047e54125804fecc9d23bacb5da9065",
+  "size": 257536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "02ef8e9505cd94a70dcfbd4ad1ad7747cf69093872993a90fd820a1cf3de109f",
+  "size": 16072,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha256.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2514d26bbd34770515b0981773384cb97aa05ce821573d5a9729cf5899300c54",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7a720fd61d2ee4f07dc1323feddeeca7e5e5c135c3225e8daff258873846d916",
+  "size": 259144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1813ea1bd6874758b7aa5ba756b27f9620abeef9dc83d640ed6a2e8ec22aa7dd",
+  "size": 245184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha384+sha3_256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4e9c27f9cdd8f27ce33c4963628edb1a067a3c143f8b67186ed8ff959e9fda1c",
+  "size": 16128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha384+sha3_256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8f4fd8f902d02f56a43db798a111db6695cd8e39d933d060402e5f8f7f8e423f",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha384+sha3_256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d9a592184b1b28422d9db4bc63e4ca4ffe67eab1ffb6f1d589b39ac36cdbb7f2",
+  "size": 259160,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha384+sha3_256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0df7d5566fc14fbfbd73679485f8f37c39f6a3595091bba32c904687c99baf96",
+  "size": 245184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha384+sha3_256__lo-aes256_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256__lo-aes256_cbc.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256__lo-aes256_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e7ef1ddabd8435d1bb45352dbe793a0e7c5e02100b0df5de45105e5727bf6ef1",
+  "size": 16136,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha384+sha3_256__lo-aes256_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256__lo-aes256_cbc.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256__lo-aes256_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8f4fd8f902d02f56a43db798a111db6695cd8e39d933d060402e5f8f7f8e423f",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha384+sha3_256__lo-aes256_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256__lo-aes256_cbc.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256__lo-aes256_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9aab24d434bd23e520917e1bb9b16b3df0117ba1af6cef74ce1afb3339ce10bb",
+  "size": 259168,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha384+sha3_256__lo-aes256_cbc",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256__lo-aes256_cbc.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha384+sha3_256__lo-aes256_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0df7d5566fc14fbfbd73679485f8f37c39f6a3595091bba32c904687c99baf96",
+  "size": 245184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha3_512+sha512+siphash",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha3_512+sha512+siphash.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha3_512+sha512+siphash.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9d1147b8a0a5a394dd44455597af3c4d6e355e2c8ca48497e73a7fe992fa0a55",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha3_512+sha512+siphash",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha3_512+sha512+siphash.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha3_512+sha512+siphash.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5bde84ac2cdf380a541bc1d35cfdaeda1ac7f7319690fbeb331b77d589a73514",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha3_512+sha512+siphash",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha3_512+sha512+siphash.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha3_512+sha512+siphash.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "40a1cc0f568081e9bb181c81c6112dfeaf380da9e842dcde39a5e21c9ce4cc3d",
+  "size": 259920,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/sha3_512+sha512+siphash",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha3_512+sha512+siphash.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/sha3_512+sha512+siphash.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "84186369a1949da3b6e77e9bf5300371cd1da0086f8efbe74d5dfb2bc71dae83",
+  "size": 245248,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/tls12_client+tls13_client",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/tls12_client+tls13_client.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/tls12_client+tls13_client.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3f404459f77b31c49f6075df3189073a3d8e8030e4fde1fbe5289eb73d2550a0",
+  "size": 16496,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/tls12_client+tls13_client",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/tls12_client+tls13_client.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/tls12_client+tls13_client.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a90c39daebfc3ef0cbbe6eae320fd40ab1c105f9dffd5a5653f432a58a2a287b",
+  "size": 1552968,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/tls12_client+tls13_client",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/tls12_client+tls13_client.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/tls12_client+tls13_client.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e33e9ac404025d2478b98205a5288810410a1a78fcadb8d41b056e0e16ba263b",
+  "size": 1411184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/tls12_client+tls13_client",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/tls12_client+tls13_client.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/tls12_client+tls13_client.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e208b33e752bbf7844dde6367f446c925041a9d190b3da09cd82b8f32ab670a9",
+  "size": 16136,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/tls12_client+tls13_client",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/tls12_client+tls13_client.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/tls12_client+tls13_client.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f9db7f2ae38af5f2183d06e51bf27a71eeb81cc20926e78e0295d0e02de3fd8d",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/tls12_client+tls13_client",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/tls12_client+tls13_client.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/tls12_client+tls13_client.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f3828254d15a32890c8dd311504b796014f7ff8204e867f2e12c6057b34d14e6",
+  "size": 1260096,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/tls12_client+tls13_client",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/tls12_client+tls13_client.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/tls12_client+tls13_client.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c3619011b119258ce1e60e1b7fca58707b6dbece24f0b41b7c88f4d19e34f3b8",
+  "size": 1139216,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/x25519+x448",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1c9f82adc616796746ac3dce658c29313c48c0b526bafa0bf277a9e4b148ebf8",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/x25519+x448",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "70a30a5fa5ea1c408e09d18b0f3e9a71e3abc7e4fe9ea0ae7d874700184e334a",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/x25519+x448",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "69292335c17a975633b297bb5a65a0eb147bb4d0fba09ddf4c622f6ebde9f86e",
+  "size": 185576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/x25519+x448",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a60fcc0bf1d3b5ea3a9fa8ea1d57039396c4d82321bd15f5db54a09144c5f172",
+  "size": 172560,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/x25519+x448__lo-pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.dyn.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8717939a1d134d66f38be93fd40bfe8df1787cc9cbe289c6b69d1edfd962b165",
+  "size": 16304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/x25519+x448__lo-pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.dyn.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "70a30a5fa5ea1c408e09d18b0f3e9a71e3abc7e4fe9ea0ae7d874700184e334a",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/x25519+x448__lo-pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.static.unstripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4ef812b6a7a747cf3b19376ee3e74bf6c63cd1794b023126ec4223ed3f605268",
+  "size": 185592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_wolfssl-5.7.2",
+  "group": "app/wolfssl-5.7.2/x25519+x448__lo-pbkdf2_sha256",
+  "id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.static.stripped",
+  "licences": [
+   "GPL-2.0-or-later"
+  ],
+  "path": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib wolfssl-5.7.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a60fcc0bf1d3b5ea3a9fa8ea1d57039396c4d82321bd15f5db54a09144c5f172",
+  "size": 172560,
+  "type": "small-app"
+ }
+]

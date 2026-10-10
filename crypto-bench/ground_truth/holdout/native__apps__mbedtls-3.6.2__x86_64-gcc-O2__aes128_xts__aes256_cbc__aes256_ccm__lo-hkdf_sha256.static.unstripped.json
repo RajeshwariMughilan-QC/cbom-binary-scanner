@@ -1,0 +1,130 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "AES-KW",
+  "ARIA",
+  "CMAC",
+  "CTR-DRBG",
+  "Camellia",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC-DRBG",
+  "MD5",
+  "PBKDF2",
+  "Poly1305",
+  "RIPEMD-160",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "X25519",
+  "X448",
+  "brainpoolP256r1",
+  "brainpoolP384r1",
+  "brainpoolP512r1",
+  "secp192r1",
+  "secp224r1",
+  "secp256k1",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-XTS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_aes_xts_setkey_enc(&x, kk, 256)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_aes_setkey_enc(&c, K, 256)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 49: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 256)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 59: address of mbedtls_hkdf stored in a volatile sink, never called",
+   "family": "HKDF",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 59: address of mbedtls_hkdf stored in a volatile sink, never called",
+   "family": "SHA-2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.static.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "cc72c83c50e227bac3797035c54390562ed3e5d9e4443a0a8d7751d720333b88",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "linked-only-variant",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

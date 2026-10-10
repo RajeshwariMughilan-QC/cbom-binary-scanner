@@ -1,0 +1,56 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "family": "SHA-1",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/pbkdf2_sha1",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/pbkdf2_sha1.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1cbf53f82a784c45098481e0167481fbe0b179ac9f649bb5452fbfd38de4f86e",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

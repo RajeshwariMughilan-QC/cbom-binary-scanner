@@ -1,0 +1,116 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "AES-KW",
+  "ARIA",
+  "CMAC",
+  "CTR-DRBG",
+  "Camellia",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC-DRBG",
+  "MD5",
+  "PBKDF2",
+  "Poly1305",
+  "RIPEMD-160",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "X25519",
+  "X448",
+  "brainpoolP256r1",
+  "brainpoolP384r1",
+  "brainpoolP512r1",
+  "secp192r1",
+  "secp224r1",
+  "secp256k1",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "categories": [
+  "certs",
+  "containers"
+ ],
+ "derivation": "RPM package built with rpmbuild. Built by generators/archives/gen_archives.py from generated components aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped, rsa2048_sha256.crt; expectation is the union of the components' own ground truth.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped inside the archive: generated source line 39: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped inside the archive: generated source line 45: mbedtls_aes_crypt_cfb128(",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped inside the archive: generated source line 53: address of mbedtls_aes_crypt_cbc stored in a volatile sink, never called",
+   "family": "AES",
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "file rsa2048_sha256.crt inside the archive: generating command: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "file rsa2048_sha256.crt inside the archive: signature hash set by `-sha256` in: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
+   "family": "SHA-2",
+   "usage": "present"
+  }
+ ],
+ "group": "arch/rpm/rpm_strong",
+ "input_id": "containers/rpm/rpm_strong.rpm",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2c957f7c8481daae2dfd00e92708069a6bf8b6377922c92f886e87be011e8df4",
+ "split": "public",
+ "tags": [
+  "archive",
+  "package",
+  "rpm"
+ ],
+ "type": "container"
+}

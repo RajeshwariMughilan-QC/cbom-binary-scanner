@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O3"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O3). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DES-ECB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_des_ecb()",
+   "family": "DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_des_ede3_cbc()",
+   "family": "3DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-ffdhe2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: DH_new_by_nid(NID_ffdhe2048)",
+   "family": "DH",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/des_ecb+des_ede3_cbc+dh_ffdhe2048",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O3/des_ecb+des_ede3_cbc+dh_ffdhe2048.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c6a882d54783f4db4a11d91542b298ef4922712c6f9a07925ad6844a632c8d19",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O3",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -42,7 +42,8 @@ USED_GROUPS = set()
 
 
 def comp(pattern, nth=0, exclude=()):
-    ids = sorted(i for i in GT_ALL if pattern in i and not any(e in i for e in exclude) and not i.startswith("containers/") and (INPUTS / i).exists())
+    musts = pattern.split("|")
+    ids = sorted(i for i in GT_ALL if all(m in i for m in musts) and not any(e in i for e in exclude) and not i.startswith("containers/") and (INPUTS / i).exists())
     if len(ids) <= nth:
         return None
     return ids[nth]
@@ -130,10 +131,10 @@ def read(i):
 
 # ---- component selection (deterministic) -------------------------------------------------------
 C = {
-    "elf_a": comp("native/apps/libsodium-1.0.20/x86_64-gcc-O2/", 3, ("stripped",)) or comp("native/apps/", 0),
-    "elf_b": comp("native/apps/mbedtls-3.6.2/x86_64-gcc-O2/", 2) or comp("native/apps/", 1),
-    "elf_arm": comp("aarch64-gcc-O2", 0) or comp("native/apps/", 2),
-    "elf_armv7": comp("armv7-gcc-O2", 0) or comp("native/apps/", 3),
+    "elf_a": comp("native/apps/libsodium-1.0.20/x86_64-gcc-O2/|static.unstripped", 3) or comp("native/apps/", 0),
+    "elf_b": comp("native/apps/mbedtls-3.6.2/x86_64-gcc-O2/|static.unstripped", 2) or comp("native/apps/", 1),
+    "elf_arm": comp("native/apps/libsodium-1.0.20/aarch64-gcc-O2/|static.unstripped", 0) or comp("native/apps/", 2),
+    "elf_armv7": comp("native/apps/libsodium-1.0.20/armv7-gcc-O2/|static.unstripped", 1) or comp("native/apps/", 3),
     "cert_good": comp("certs/x509/pem/rsa2048_sha256"),
     "cert_weak": comp("certs/x509/pem/rsa1024_md5"),
     "nginx_weak": comp("configs/nginx/weak_tls10"),

@@ -308,8 +308,6 @@ N = Lib("nettle", r'''
 #include <nettle/poly1305.h>
 #include <nettle/pbkdf2.h>
 #include <nettle/siv-cmac.h>
-#include <nettle/curve25519.h>
-#include <nettle/ed25519.h>
 #include <nettle/yarrow.h>
 static uint8_t K[64] = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32}, IV[32], IN[64] = "benchmark benchmark benchmark", OUT[160];
 ''', "-lnettle", inc=[])
@@ -342,8 +340,6 @@ N.add("cmac_aes128", "  struct cmac_aes128_ctx c; cmac_aes128_set_key(&c, K); cm
 N.add("siv_cmac_aes128", "  struct siv_cmac_aes128_ctx c; siv_cmac_aes128_set_key(&c, K); siv_cmac_aes128_encrypt_message(&c, 12, IV, 0, NULL, 32 + 16, OUT, IN); return 0;", [("AES-128-SIV", {})], "siv_cmac_aes128_set_key(&c, K)", "siv_cmac_aes128_set_key")
 N.add("pbkdf2_sha256", "  struct hmac_sha256_ctx c; hmac_sha256_set_key(&c, 2, (const uint8_t *)\"pw\"); PBKDF2_HMAC_SHA256(&c, 10000, 8, (const uint8_t *)\"saltsalt\", 32, OUT); return 0;" if False else
       "  pbkdf2_hmac_sha256(2, (const uint8_t *)\"pw\", 10000, 8, (const uint8_t *)\"saltsalt\", 32, OUT); return 0;", [("PBKDF2", {"hash": "SHA-256"}), ("SHA-256", {})], "pbkdf2_hmac_sha256(", "pbkdf2_hmac_sha256")
-N.add("x25519", "  curve25519_mul_g(OUT, K); return 0;", [("X25519", {})], "curve25519_mul_g(", "curve25519_mul_g")
-N.add("ed25519", "  uint8_t pk[32], sig[64]; ed25519_sha512_public_key(pk, K); ed25519_sha512_sign(pk, K, 32, IN, sig); return 0;", [("Ed25519", {})], "ed25519_sha512_sign(", "ed25519_sha512_sign")
 N.add("yarrow_rng", "  struct yarrow256_ctx c; yarrow256_init(&c, 0, NULL); yarrow256_seed(&c, 32, K); yarrow256_random(&c, 32, OUT); return 0;", [("Yarrow", {}), ("SHA-256", {}), ("AES-256", {})], "yarrow256_init(&c, 0, NULL)", "yarrow256_init")
 
 # =============================================================== LibTomCrypt 1.18 ========================================

@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-OCB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_128_ocb()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-OFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_aes_128_ofb()",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/aes128_ocb+aes128_ofb",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/aes128_ocb+aes128_ofb.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "7f057bd08aaac66299ff09199d41c96b93fe8c4c5f817927f74554fb53834ef9",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

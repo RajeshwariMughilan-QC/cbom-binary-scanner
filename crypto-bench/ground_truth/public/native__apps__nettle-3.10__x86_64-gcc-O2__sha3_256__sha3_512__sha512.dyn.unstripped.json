@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: sha3_256_init(&c)",
+   "family": "SHA-3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: sha3_512_init(&c)",
+   "family": "SHA-3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: sha512_init(&c)",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/nettle-3.10/sha3_256+sha3_512+sha512",
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4162ddb59b3e0f25eae53dd15ee5a959e2dfbcce4e5189b88e5984740f20cd8d",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

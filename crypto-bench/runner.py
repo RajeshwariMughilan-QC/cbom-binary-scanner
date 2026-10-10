@@ -36,7 +36,7 @@ def latest_run() -> Path:
 def cmd_build(args):
     cmd = [sys.executable, str(ROOT / "generators" / "build_all.py")] + (["--steps", args.steps] if args.steps else []) + (["--with-libs"] if args.with_libs else [])
     subprocess.run(cmd, check=True)
-    subprocess.run([sys.executable, str(ROOT / "generators" / "finalize.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "generators" / "finalize.py")] + ([] if args.steps else ["--prune"]), check=True)
 
 
 def sha256_file(p: Path) -> str:
@@ -278,7 +278,7 @@ def main():
     bm.add_argument("--rebuild", action="store_true"); bm.add_argument("--no-build", action="store_true"); bm.add_argument("--fresh", action="store_true", help="ignore and clear cached tool results")
     bm.add_argument("--cbom-scan-path", default=""); bm.add_argument("--scanner-ref", default="", help="git ref of the scanner repo to test (checked out as a worktree)")
     bm.add_argument("--label", default=""); bm.add_argument("--det-sample", type=int, default=40, help="inputs per tool run twice for the determinism check")
-    bm.add_argument("--non-security", default="include", choices=["include", "exclude"])
+    bm.add_argument("--no-caps", action="store_true", help="do not cap slow tools (capa) to a stratified subset"); bm.add_argument("--non-security", default="include", choices=["include", "exclude"])
     cp = sub.add_parser("compare", help="delta table between two runs"); cp.add_argument("run_a"); cp.add_argument("run_b"); cp.add_argument("--tool", default="cbom-scan"); cp.add_argument("--limit", type=int, default=25)
     a = sub.add_parser("all"); a.add_argument("--tools", default="all")
     args = ap.parse_args()

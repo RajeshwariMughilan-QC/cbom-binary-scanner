@@ -1,0 +1,73 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_Poly1305SetKey(",
+   "family": "Poly1305",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_Arc4SetKey(&a, K, 16)",
+   "family": "RC4",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: wc_InitRipeMd(&r)",
+   "family": "RIPEMD",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 57: address of wc_InitCmac stored in a volatile sink, never called",
+   "family": "CMAC",
+   "params": {
+    "cipher": "AES-128"
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160__lo-cmac_aes128",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.dyn.stripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f1f8574e2acf75a6466821fb95bd2d2eec26a8e6340c055edc327fc7239fa50e",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

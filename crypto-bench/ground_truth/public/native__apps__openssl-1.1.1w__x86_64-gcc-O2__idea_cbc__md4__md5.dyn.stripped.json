@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "IDEA-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_idea_cbc()",
+   "family": "IDEA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_md4()",
+   "family": "MD4",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_md5()",
+   "family": "MD5",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/idea_cbc+md4+md5",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/idea_cbc+md4+md5.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "04ba29eb6312c128bd4d5f809c5e7b4626c885e3183061a4cfe17887fd66cfc0",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

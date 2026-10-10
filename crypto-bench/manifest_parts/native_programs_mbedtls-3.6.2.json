@@ -1,0 +1,4262 @@
+[
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/aarch64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/aarch64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant aarch64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bb2c95087a8ca1883e4d067b01919c143057f337c458906c13fab6357e1b3083",
+  "size": 70832,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/aarch64-gcc-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/aarch64-gcc-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant aarch64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aa61c5f86a95dea793ac4d139c686e1773359741370545286576be8ac457fb8c",
+  "size": 67544,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/aarch64-gcc-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/aarch64-gcc-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant aarch64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5de6ef995051c1f20045168697a22d68f4cb7ca1b0c3205d680f79c312fe5d54",
+  "size": 74000,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/aarch64-gcc-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/aarch64-gcc-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant aarch64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "046f4943013de8470d76fda8ebe3ea456da47ba411d72dbc3c60691a47c1e2e8",
+  "size": 67544,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant armv7-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "90cfaabd4fb05f1d9a4010247a2ab154b6c9dba703037a507d4ffb48183f1a1f",
+  "size": 8268,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant armv7-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "33bb22de24972fc436f897b25bf67a89ff5b9c1d99f851bb555dcf2afc94c5fe",
+  "size": 5596,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant armv7-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "312dd34c5e3c499101087ef741096d729018694264aaa201099f6cb62390c274",
+  "size": 23056,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant armv7-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c19f46053d3cc3f703494ac4427f5755e65ce806734639aca5ecc542e0462127",
+  "size": 17884,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/i386-gcc-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/i386-gcc-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant i386-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "52c6b606d6cc97d9568a54709d9987185b37f262e08567942ec7fda79def7a1a",
+  "size": 15336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/i386-gcc-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/i386-gcc-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant i386-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "61de577620f95aadfb580f24049040cc4c0b51da3860008d684533b74448f53f",
+  "size": 13752,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/i386-gcc-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/i386-gcc-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant i386-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "040b5aab4e45af7bfcd79e4a21c645ef52225a9c157c7d4c873e3a2bcfa2c8cb",
+  "size": 38668,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/i386-gcc-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/i386-gcc-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant i386-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1181ad7738152d6d3ee97e9f6911409f487db6b5258384770bb37dacd975ed98",
+  "size": 34240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O0/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O0/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47de7bc12d2418c2d6b7d1910d4b9153104e3ff6251f276320ed51237e12587d",
+  "size": 16408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O0/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O0/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O0, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2272aeb847885b91128cd406373d93f3235799b525a139e002fa55402ccdf3b9",
+  "size": 14568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O0/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O0/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6e434ced374988be87396365aae8e8a89565f4c75d70b824407df3de43fc0dc4",
+  "size": 44648,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O0/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O0/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "926d609c8640e4d153abaf30a30d6a1480fb80f1bf4f9b80beaf6ab0ef98a1c2",
+  "size": 39216,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e519148564d1b88f3b72260e54da473284cb5f55ec0244356f3c010e75d5c88",
+  "size": 16328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b83d8707b79a8084202c9eaef9814a76f19fd05606a66ac9f045be78258c7e9",
+  "size": 14568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20118cb675dbd9f6ef0076db01397cce3855b1769ecda5dc17510476caad7e63",
+  "size": 35704,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3c76f43a97298e08639ce97b150ad96d66b09a6bf46d12b10d017d83cb8db86e",
+  "size": 31040,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O3/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O3/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e519148564d1b88f3b72260e54da473284cb5f55ec0244356f3c010e75d5c88",
+  "size": 16328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O3/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O3/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O3, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b83d8707b79a8084202c9eaef9814a76f19fd05606a66ac9f045be78258c7e9",
+  "size": 14568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O3/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O3/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d9f3a6b40db1026a4210128d05e48b7140b023bb70eb43e094a87a1ee56ef3f1",
+  "size": 35704,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O3/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O3/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8174c160de75686a5f52c14493ed77fac65585dc8c8dce80675b9b2c9b9cf69a",
+  "size": 31040,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-Os/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-Os/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ae27daee4c38dc23434b22bfe9554c9fd5d9558700249b67f6adc3b0faf25409",
+  "size": 16328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-Os/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-Os/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-Os, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e5e72b817c62d85bf6f7572962ff50ac2f2261c552ff3d6370639803961057a9",
+  "size": 14568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-Os/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-Os/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "19ff7f33c18f7ec804f622212572745f106b422a310019b4b789dcdce65d6782",
+  "size": 31608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-Os/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-Os/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b9c977fc27941df40cc720fd95147665cae472843986f3ab2b0823a3d9a08db",
+  "size": 26944,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ca08ea13ca36144c305ebab6947bdc52378b2b91c66f4debe38f67c37023bfd5",
+  "size": 16656,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "184b8bb2677a6d911fc17c7d046b38f23817d9dd9e9d220a38ebaa2f0b1ccd9e",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5bac05927d4ed182dfadb4ad947f263e3c6cf110cdc36c77d75f3f2163693820",
+  "size": 710064,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b9e081bd589147c359cde090a1eb2f641974dee571b302df09ab986ebaff421",
+  "size": 604608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "52a859dc233138f59380363a51aab8ad6697340c73003a773e6e6bff4a2ce5e9",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "083f28226cddb825ff60285e4a488e346fcc7db0348e95e9ae808f8ab050c7a1",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4d848ffc9d21a3513a2c05088ef311289dc9430b015f397afc68a811fed545b3",
+  "size": 35560,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d0ed1598f40bae48d8f56a9fb610736b633f877024565c2b644cfaa9624bb4c7",
+  "size": 30920,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-lto/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-lto/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2-lto, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ae178f1551a916717b8989a12920a77c3d1d7bfd9ac552b4e3abef3d158ec4e2",
+  "size": 16360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-lto/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-lto/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2-lto, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e596141a882f4e30852ab4925bdba2796129bbb07ac90714dadcf767cfcd232f",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-lto/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-lto/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2-lto, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a1a8486858b7732b30fd5e02f6cf66bb04a6a352d80e389c75845a481f172c98",
+  "size": 20696,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-lto/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-lto/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2-lto, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1a38fe591b629eb30f93a62dd9059f62eeff841a9dc4769aa7ba522cfdff6212",
+  "size": 18632,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2-nohw, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "52a859dc233138f59380363a51aab8ad6697340c73003a773e6e6bff4a2ce5e9",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2-nohw, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "083f28226cddb825ff60285e4a488e346fcc7db0348e95e9ae808f8ab050c7a1",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-nohw/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-nohw/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2-nohw, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf0817a13f3d619751a4fa3c7eefb935f3a01883c1bce0f288b71bbb16ba0c99",
+  "size": 31128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-nohw/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2-nohw/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2-nohw, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f2d5630142c1d679e688f9e364675837e35738d5c32e3094e1584b7d3ee2a649",
+  "size": 26824,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "52a859dc233138f59380363a51aab8ad6697340c73003a773e6e6bff4a2ce5e9",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "083f28226cddb825ff60285e4a488e346fcc7db0348e95e9ae808f8ab050c7a1",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0d9a99736d0a1212acb9480bf9ddd1436ee612c563591d7cdc1d5550090f1c7d",
+  "size": 39656,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9d66c0ea0b0ef76ec57a2d47579cde8ece9830b347dc6313143dab8cea1df6ae",
+  "size": 35016,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b29a8693da0f38311cd0d5589b320082e76eca1abe9aba4b1630bd09078e24c8",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7f65d3718f0c95625bf9b4af27ab9c15082a7600b19be479f474e695c7b108dd",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "60c9cc1e622c94a74a14525454b56380233b14f95d9502d2f878ba3d7e750242",
+  "size": 31464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac1ab275c9906c194d5bbcc42d6d7db973db176b47686c74a7d8076859d0d8e1",
+  "size": 26824,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7fc540521df0176069214485a257399144ff84714e0863ca2d138a1c5ec87e73",
+  "size": 16640,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a455779ccc3b2dcfd89975cfc87422f763bf9ec70d37fd455bb49ddfdd99dfbb",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c425cef2106e29eda5c7a283464402f8270c49ac18540df9bedfd9690550997",
+  "size": 139648,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7ce2416d470c2ed1c913381c0de0a214f05ae9183e80a6bfceb236066e50d2b4",
+  "size": 117144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb__lo-aes256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7835855793dcc3e76cbc5e6a84ff40b07320273e047e94e3759cb3b7e202d76a",
+  "size": 16648,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb__lo-aes256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a455779ccc3b2dcfd89975cfc87422f763bf9ec70d37fd455bb49ddfdd99dfbb",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb__lo-aes256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "04e9b495d00ae967d244e6c51a08054fd2beb5bdf5b03dac3dbb88ad52fea54d",
+  "size": 139664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb__lo-aes256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7ce2416d470c2ed1c913381c0de0a214f05ae9183e80a6bfceb236066e50d2b4",
+  "size": 117144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ctr+aes128_ecb+aes128_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9e272b4fa49981fba69b03b0eb85aed50b7e753d567b543f0e4a6939cd1fa9ff",
+  "size": 16768,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ctr+aes128_ecb+aes128_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7171096923f47ab65142b0aeb891dd458311d35f837c18f3d5ba1c046f7cc5ce",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ctr+aes128_ecb+aes128_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "41203a5a0d62632fbc26d64cc5a7b3c9c9ed255f1eaacded051b5731f23fd909",
+  "size": 139744,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_ctr+aes128_ecb+aes128_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "94c564ac8224651fa0b8045a1e4ae868ff444a0f8d27f6c34827081c4b4266f3",
+  "size": 117144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_kw+aes128_ofb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_kw+aes128_ofb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3bbee832cf190c0f39746a6b6f901afb46322b69b782782a38389a5af0330247",
+  "size": 16552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_kw+aes128_ofb.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_kw+aes128_ofb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c0fa6e1072a24887dfaa2aa5f66302e96156b2a992ed53d12aaa69aac545c773",
+  "size": 143408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_kw+aes128_ofb.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes128_kw+aes128_ofb.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "13334e4764777e56650cf171903967efd26adfe8259f897d65f925c8041712a2",
+  "size": 121368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_kw+aes128_ofb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_kw+aes128_ofb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "573f39e5321679abc097b12c7669f42468a25abd254c56fcadd9589d01b8fd2a",
+  "size": 16888,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_kw+aes128_ofb.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_kw+aes128_ofb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1e552f2b8fac1a3d33238471ba81aa648da2725e324794f5d01b5b25f2eab129",
+  "size": 710080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_kw+aes128_ofb.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_kw+aes128_ofb.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b8ab3760174b7cdc5fc7eb21952d5f50cf6de27c2064309d923196f428a94ab",
+  "size": 604584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "85382c59d08491d6dae8a40e3444a007a6488638ee21e9899a71c3ba53e59ef2",
+  "size": 16584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d574e8171039aa715672992b17a1e66bfda5374cd8d7e8f232f7c7841f9ecb02",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a5111d86347a8185b66326608d81a6b852c87dfd37a27a37b61cd6bbf89326e",
+  "size": 139592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9f92340db9a86863bd88eb7ab12e8ae9b9583ef1160c739fa6ef0847c4dd8db1",
+  "size": 117144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_kw+aes128_ofb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_kw+aes128_ofb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "85382c59d08491d6dae8a40e3444a007a6488638ee21e9899a71c3ba53e59ef2",
+  "size": 16584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_kw+aes128_ofb.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_kw+aes128_ofb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "617ca5a6152114233566a7e4a5ede8127b80fcc90b0412735b7108c825c81e70",
+  "size": 168224,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_kw+aes128_ofb.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes128_kw+aes128_ofb.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2a2b2524ed87bcc6c9734ace739f455f46094c7fb2e467f44ff551de4511ade7",
+  "size": 145816,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_kw+aes128_ofb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_kw+aes128_ofb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1646468f39c5768d25d7fef7ebdbf5bfcf6ff8847e4e390634e115cd0e4a41a4",
+  "size": 16584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_kw+aes128_ofb.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_kw+aes128_ofb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ae3606643cc9ecf2d91398429ad357202ec4b46cc3b243d31bc0ef4efe299b2f",
+  "size": 123416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_kw+aes128_ofb.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes128_kw+aes128_ofb.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9231322187101fa7f05408c51cb18939f2535f22ec93d7452413a5120981baa5",
+  "size": 100760,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9ed18a1f34a4f48d4957e667ec505509ec9ee23cdcdc83ceaa8ab1313bbc8fa0",
+  "size": 16872,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2606937c02360ec2818a5a605d7e94dac270dc7441782b0481c75451c487dd64",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a58ec832deeab21e73cd859e63e279cd29badfa1682c2ddf669eb68c7d349cc8",
+  "size": 139704,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f321e9835c24b9db222cad29563a0384ff1e80e89a1c6cdda933e79e91ac6514",
+  "size": 117144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d75832da5456acbe3f8d426d86cf39ec5fd24656473d640e36d5e3b514dd4d1a",
+  "size": 16888,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2606937c02360ec2818a5a605d7e94dac270dc7441782b0481c75451c487dd64",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cc72c83c50e227bac3797035c54390562ed3e5d9e4443a0a8d7751d720333b88",
+  "size": 139720,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f321e9835c24b9db222cad29563a0384ff1e80e89a1c6cdda933e79e91ac6514",
+  "size": 117144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ctr",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ctr.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ctr.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "44353c926c3dcc509182697e6cb94c5072720406305e1377b3ecdf0938e6b54c",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ctr",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ctr.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ctr.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d0d383ab3c27c1df11119e0d2a1e523b0772bb4b21dc9946e7c5986372ebfd0a",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ctr",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ctr.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ctr.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a57be8a27cf4b9fcf722b13f580e25b4408a0ec0eef62c469579ebfa68bbdf0b",
+  "size": 35560,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ctr",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ctr.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ctr.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dcfe3b7cee9261ba5f45c0ee0256d97050ecc6d5977c83091a1e4ff244337867",
+  "size": 30920,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7faaed1c62485b237a9e2a67bb0471db0c592786589cc70dfbce253562bcfbf2",
+  "size": 16600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes256_ecb+aes256_gcm.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes256_ecb+aes256_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "01a50dcf315b46a8202e8de6e65779af8a15d15778b485511b19efbb8382d426",
+  "size": 143464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes256_ecb+aes256_gcm.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/aes256_ecb+aes256_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8ec67f2941db2da59220b2ac3c50c18bf7bf172e2adab6f57e164af1f48202a",
+  "size": 121368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b03a826e107b2c8b8b41fa8ba9bdfc3fe49fb7a6e9b283fe0701082e47fcd74e",
+  "size": 16880,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes256_ecb+aes256_gcm.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes256_ecb+aes256_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5895203c6d8ede4f44541c60ec493ae66533b5f9c5e28eafab270ef871a0a342",
+  "size": 710088,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes256_ecb+aes256_gcm.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes256_ecb+aes256_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6d6146577845acabccb40df8919164958794057af2ba1e71cdf7d933608062d4",
+  "size": 604584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ea69e221e48e15dd85c4fff4a78f314608c6f1cbae9a10da2a4b31679b9f1d90",
+  "size": 16672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ecb+aes256_gcm.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ecb+aes256_gcm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "732f8a79e1fd2f99cad43faeb7042004ebe21a0a10e5a702e8e3b31d6cc238b5",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ecb+aes256_gcm.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ecb+aes256_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1f73417b71a3748c53a8a72a2d5166e4a9b14307e2927f6f342efd40cc1b5fa6",
+  "size": 139688,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ecb+aes256_gcm.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes256_ecb+aes256_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1afccda9033574ac4bde65210a90f906437adfc34f5d06315aeb8fb9cc6267f4",
+  "size": 117144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ea69e221e48e15dd85c4fff4a78f314608c6f1cbae9a10da2a4b31679b9f1d90",
+  "size": 16672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes256_ecb+aes256_gcm.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes256_ecb+aes256_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c2843c079c86493e49c4842c1778a73b2b814d89a4cc779a41d5f89cf15e05cd",
+  "size": 168312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes256_ecb+aes256_gcm.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/aes256_ecb+aes256_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b137903b21e5d4a66d9f3fb031080893a1c73639e783263a842a8df4076267b8",
+  "size": 145816,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes256_ecb+aes256_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a5a02733852170f3fab49b5860364a538e09953f0e5e2fac9a6637a13be6ef4f",
+  "size": 16672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes256_ecb+aes256_gcm.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes256_ecb+aes256_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b41cfc2560277ddb0cf4ecf0ffa2071f628e14351309b3984ce5d2e0df561a4",
+  "size": 123512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aes256_ecb+aes256_gcm",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes256_ecb+aes256_gcm.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/aes256_ecb+aes256_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bd642e5a7b6fd75ae83697a603b767daf856ee56d3112554af5a3cc985b4caca",
+  "size": 100760,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aria256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8a29418741969d136aa1b5793f52c66922495a5a4d153e3f84e81b20a1402f1",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aria256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1134b2d74258354eac2a718cad2d080bfda1d326cca96d7d3137fff2281ebdb4",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aria256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5630813e17b17da29d089e3d8e9709603d4b6ea6863e065d13c06d82f51f60d8",
+  "size": 21760,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aria256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "70ac28c513898bf9403a0f64a55dd8c572120997f7c10c807183b2ab74648152",
+  "size": 18632,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aria256_cbc__lo-sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c97fb40149b48b4ab7860c984454bb841d98d0f6b51dc95bc3ca40b3e0b0c7a6",
+  "size": 16408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aria256_cbc__lo-sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1134b2d74258354eac2a718cad2d080bfda1d326cca96d7d3137fff2281ebdb4",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aria256_cbc__lo-sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b359122c3b44c5f3df8b44d131ac2df5219c9ea540d20ccad3692a8b6701517",
+  "size": 21768,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/aria256_cbc__lo-sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "70ac28c513898bf9403a0f64a55dd8c572120997f7c10c807183b2ab74648152",
+  "size": 18632,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/camellia128_cbc+chacha20",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "32b3674ba0920f3d6526247560c075df58c56d612c58f7e0fdc108c7891b2ca3",
+  "size": 16480,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/camellia128_cbc+chacha20",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "937fc5e6a4b9c7135833d09d80e6fa8c198a6157fc995d19c4d8dd4c9ba5a744",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/camellia128_cbc+chacha20",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5e110ab9137660d185e5d16a2fb5edeb868ceb7dbde599272892e49c86947552",
+  "size": 30928,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/camellia128_cbc+chacha20",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/camellia128_cbc+chacha20.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "32404f2d3ad00f7ecb0f3a096943c334c54acf9e2198b0136f40db692f0a959d",
+  "size": 26824,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c9f334e228b971675b6785189dc8a56f79a96820ff2a099db7b9142b2d52ecf0",
+  "size": 16792,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bf44be1208ef1567bb3e563a611d0ba5b473d34504450b1c726669debfe26b15",
+  "size": 544560,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db28d5919faa62934c6aaae4f0e9ae5cd64dd3a882a34f15416723ec532309d4",
+  "size": 457400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e31b5df7a3fb2fbbd3dcd7bfc3f8ed3416ff792a76c43dafdcc0937cff3e9a46",
+  "size": 16944,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e3ce1d83ead450181650664598be52b8cd912c09da48ca00063c0d239b95dd63",
+  "size": 710152,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "41741131a92ae2bace03ed68fec39b05b419d517bc9bf17b8969c4b1f1c89fcd",
+  "size": 604584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b694403cdbfe5f4cd220f7d344b31727d3fc61ab4147b1fddff6f87227f7738",
+  "size": 16800,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "833cda9cbf67b1d93684b975d000d73aa2db9fefcd82d42074aa13216db658e5",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4a8ab9b909046d635cdc2111b399391d69bd56eed136a3ecbff610550ee74b3b",
+  "size": 557864,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "055a11cb117377cb061aeab047fb757c19ddb130c7bb22f1afab1db8a008856b",
+  "size": 469416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b694403cdbfe5f4cd220f7d344b31727d3fc61ab4147b1fddff6f87227f7738",
+  "size": 16800,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "314a2ef245c077b621af3832b9088015c7dba727556095bd5e5bdb2e2bfd4f1e",
+  "size": 646968,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b4a8fe23829278d5c21f91e9d7b90e142d4b829a2fe55641cb342d358c4ed93",
+  "size": 559528,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "28e13536e816bdf428f50e94d6e42c56ced2198d47551f4a4d821b5fb2fabd06",
+  "size": 16800,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/chacha20_poly1305+cmac_aes128+ctr_drbg.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "efcade8948628fef6f4b81b2e4c44a182c9c1eb6947c4e93fcb4051246158657",
+  "size": 481800,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/chacha20_poly1305+cmac_aes128+ctr_drbg.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9ab5f5d7494ca75c707a0b68dd4c5086b7c3cd68eb54edb438160b98a8632417",
+  "size": 391720,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "64ec028167de5491643d9554829e73c70ec97ca564c4fcafea5d380fd3613663",
+  "size": 16576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2511ff98cd546b60518dc4c498881b8e1190058f5261b72cfddcb9691d5bd580",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "745f5e3c7bf14732c7094b29e19c98b5ce64088dd74a8501aacaa7abf943c56e",
+  "size": 26432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "83a9c8fb3e20525ddf835d1b1831bf9142d1e54a7c9e13b557b895dab6f2cab5",
+  "size": 22728,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb__lo-ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5a47f15da449d6f449cad46721c7002489fab7a34eb3482e47faa0571f89b6dc",
+  "size": 16584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb__lo-ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2511ff98cd546b60518dc4c498881b8e1190058f5261b72cfddcb9691d5bd580",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb__lo-ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b94a29142b921378e54391a703522ce5cb14ca87bcfa6992a854a728df2c782",
+  "size": 26448,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb__lo-ctr_drbg",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "83a9c8fb3e20525ddf835d1b1831bf9142d1e54a7c9e13b557b895dab6f2cab5",
+  "size": 22728,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/dh_ffdhe2048+dh_modp2048+dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3df4873d2b8ffc041b83feba1b00d925abd12fa7aec94ac621f77e4b1d251445",
+  "size": 16456,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/dh_ffdhe2048+dh_modp2048+dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9ec022969fbc53d61ac8f0bdd16127c8ff64a8d2d8f03b28cdc8da5155da7eef",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/dh_ffdhe2048+dh_modp2048+dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a824b3536763809a2767e1b35117506dd8f739935a355bed13e3c3780f6a8000",
+  "size": 898488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/dh_ffdhe2048+dh_modp2048+dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "52c8051a5c84789a29155b286e8943a4915ce2225ce24c63519e6f2625c36fdf",
+  "size": 780616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_bp256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_bp256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f5060203439460594210e5b955b96656777aab77d72ffd1ea62912a6932ab69e",
+  "size": 16312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_bp256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_bp256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cdd5f0997225b95ca417ea20f45f1784eb1a0a159261ea75bc880aba0e980d42",
+  "size": 544304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_bp256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_bp256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3f5c8ade99934173bebe1cf783f4dcb9f265790988f7d11a66bd6b003e1473d0",
+  "size": 457280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_bp256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_bp256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5fbb719345b797c90cbf3303d8ffb435616d889709f8ad98fb29250f828b1b08",
+  "size": 16664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_bp256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_bp256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dac647948b33072a2fd296274ae16ba5bd8b41303716f47638d39f5d08beae4b",
+  "size": 710064,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_bp256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_bp256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c0cd9ec0cb78ffdce8b71efa76579adbccece79b6fe65a330a0d33633a569508",
+  "size": 604608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a7d9f3ce149164a8a21c69712c911dcef2897081be0a70f2330182482bb1447",
+  "size": 16352,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp256.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4518b31d86aed5378a4ccb3c8b83193a101797158af7ebfe8547f71f64feb4e6",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2354bccdcab1299d918888fc23c556e4bc66e42b25bc3e45fbb1362fdb189707",
+  "size": 557600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3f8053b350669452d08617d8a7a098b370feb8eeb588edd3644ed95223bb2f84",
+  "size": 469280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_bp256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_bp256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a7d9f3ce149164a8a21c69712c911dcef2897081be0a70f2330182482bb1447",
+  "size": 16352,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_bp256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_bp256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e94db30d74df81803cf0fef32f48a951103a2139fe693e9dbb4f2493c0e6ec86",
+  "size": 646704,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_bp256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_bp256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "77fbf946d17446aa21a56a0145bb59d972a5a2493cee40ebc1c05cbe33e4d1d6",
+  "size": 559392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_bp256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_bp256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0d42e6c1cd7cc1b8e78d6a30957b34eb1cf740fc03f79a0d014ec43273b8773a",
+  "size": 16352,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_bp256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_bp256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ec968b305ab07f8e68513a15c64286da058e1a486fb666159e2b4fdd0c2adfc",
+  "size": 481528,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_bp256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_bp256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4d1c70d471334546f57a7bb2ba78b11143a6a9682b7e0cf21fd03df9f4c25a93",
+  "size": 391584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47d169bca0cbcfd6dca41569dbbeea9ecea000b21ba97a2aa3b94b5dae2656b0",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "76ec1ce511a61754b5e68b60c255ea92b4f240fff5e00ec2c0e9c7a7098d636c",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e21ee49c27de8ff4ce68bce77f11d157ffdca3ec25dee2ca038e9ac8ed66bc86",
+  "size": 557648,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6c23843cce3c5f1827e793bc3b30c64071dd9a6de9eaef4271966da6bc279a21",
+  "size": 469280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a08f2a55e7656d760ddb6a10b9f48de1ffd4ac606af1fb38e4323cff7abf0979",
+  "size": 16416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "76ec1ce511a61754b5e68b60c255ea92b4f240fff5e00ec2c0e9c7a7098d636c",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d2ba151e0e09f90f67556e26b7b9ea19591311c8b9640b5a76ae7c8dc955a2e7",
+  "size": 557664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256__lo-aes256_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6c23843cce3c5f1827e793bc3b30c64071dd9a6de9eaef4271966da6bc279a21",
+  "size": 469280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "833e3e0d071bc2c022c188114d72241cc57fb38b1ac8c4ad500d40bbc003e035",
+  "size": 16352,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cd9be6bc938fc28f51a5d84a2e5778e424bd6a9c97667b7f3772a6fadba154e5",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "67af4883e434926b737c5e007ef6d723ffb6fe4058e3b2a46277c517c2328b3b",
+  "size": 557600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d2c05f7865492c24e854ae4bd4fa7fc9b911c38915cb7d1fa18cece6088ebb48",
+  "size": 469280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aef6b1242993fd858b4053461fca3b61c94dd7d02c41788e5380db11c76ad47d",
+  "size": 16320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac6ad5f062dbea6c3ccf4cb04ab36f3d01a506c1456d0f5bdcc1fdcd60b2145b",
+  "size": 544312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_p384+ecdsa_p521.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/ecdsa_p384+ecdsa_p521.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47c7a29e11effd52cc0467d66354ec63af0cae90d172999a8ee15b4a29e6c682",
+  "size": 457280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f04e30719561076e025f26a749dbdcdd456a585bb1604aa18c11b8583852da09",
+  "size": 16712,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f29ee3f428342edb22b3171a655c8cf0b782368ba856e9fa9052a3026a4280a3",
+  "size": 710112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_p384+ecdsa_p521.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/ecdsa_p384+ecdsa_p521.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "11219c9cb954be4d50b9d3bedf6dda9057c7f84b2416d23b19912fa6092dd234",
+  "size": 604608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f5546c423abfd70a999ce7eb830eb9718dabcb2de605d92ac04ad520bab60081",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fc1f8e41b54f911fb58005faf717102cece99f62150dc603fc045b334ed47d06",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b5a4858657bb62c0797f2076d6e56a6c37fa72f5bac249ed91df374e385b3eb5",
+  "size": 557648,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "801a25af126f88d6838785c5a13e23b2a10b37278c9a2d53f86628e76c421a7c",
+  "size": 469280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f5546c423abfd70a999ce7eb830eb9718dabcb2de605d92ac04ad520bab60081",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b83b976d6cebbd88c0035e22afee2f2507a1cceb046dddbe606262c78f965ea8",
+  "size": 646752,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_p384+ecdsa_p521.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/ecdsa_p384+ecdsa_p521.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "58f04a56d18b650252e47647f368e67256a9fab86a738c6671359d2ff10296b9",
+  "size": 559392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_p384+ecdsa_p521.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0ed2601dbf9643a2b55b1a6b9e84159f936c3e713dbb37fc7b321de61dd8a91a",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_p384+ecdsa_p521.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "306cf713d2f6171904e9d8d8081daf7ede6f6d8285595cf1084456e7620e9807",
+  "size": 481576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_p384+ecdsa_p521.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/ecdsa_p384+ecdsa_p521.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bc1a298d701d12d6c3ee80f53685be102aadecdd8da5f241f7583cf37d4bb5cd",
+  "size": 391584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "accda28dc180425a0a0296af43ce01ad60203568b6998df25d5e4494a250c056",
+  "size": 16600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b20d4b63c1d65500422d68f8192f18cb2a035f2eb9f414f337513459d7aa11a",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "afd1970b711a84b160b584339a766fa260558ae3f585a2698156581192171df0",
+  "size": 558024,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b96ea73ba2d5533cd3a4d62ea7a2a794457f0a89506b52d0fc3a4f566777fd8",
+  "size": 469440,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "308008645649b8257dd2ac1ac12cc975fa32beeeecb3f676b5a27a27f3517adf",
+  "size": 16616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b20d4b63c1d65500422d68f8192f18cb2a035f2eb9f414f337513459d7aa11a",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "02241f2b11b4a82f19415ff7900940355c3f00f87b26605d2e4eadb83bdfaa86",
+  "size": 558040,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b96ea73ba2d5533cd3a4d62ea7a2a794457f0a89506b52d0fc3a4f566777fd8",
+  "size": 469440,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hmac_sha256+hmac_sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "04a592308fa2f02556e43a87f17db98873cfae0da704122f1385c7179149aaf8",
+  "size": 16232,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hmac_sha256+hmac_sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3a95091b5c67b44183da59d443c4f9dd83a28906c550dc762839ecebc1d15f2d",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hmac_sha256+hmac_sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "80f6f8859cae622f6f452bd8e6738324d35ed27fd6c3f6022c05e78a7505c7cd",
+  "size": 557816,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/hmac_sha256+hmac_sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a6892e7ead1193ed7b4951ed73a0e977f389e3e0f1b9d27af5231401712ddd7",
+  "size": 469440,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c510568500c3500fa0add7466df01b59f57411054ce8d642da950de66e56958c",
+  "size": 16320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a2ecd5eb19d1fde14b621780978b87d9f27f93446cd9e64a30f575ce34b6a26",
+  "size": 553312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f3a8ffadf70236c58a4e0e70a34cc3473e4a3332bc0e3087108d0493ac53fab0",
+  "size": 465592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5ec20b3efed2e6c0a50dbbbd654a8b02ef7224b7131d314cdc7425c3813ae83f",
+  "size": 16656,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "39b0738cbd0b5b973fbbf5b1f42fccc00754172e364dcbff47ce1874a44edbf0",
+  "size": 719016,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c23f0e80287b6e24298eadd9f7b09cf1f5d476b00bd5172cb4ac39481fde2d58",
+  "size": 612776,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a730315acaed3be2d263e67688280dfc4e158043549b8add9b10c222f618fb6",
+  "size": 16312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/md5+pbkdf2_sha256+poly1305.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/md5+pbkdf2_sha256+poly1305.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5f97d8c191eab7b16820455f0b34a4c1259be853addc752822b878a38f0f3488",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2cb6087c8ef805e12b13815845f49888b84b270ee18e52a56882cec7fed0aa29",
+  "size": 558392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "819982ed6a8ed12fa31722cb3a0645d6b8d9fb4350b79196d1cb4a7edf6ecdb6",
+  "size": 469416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a730315acaed3be2d263e67688280dfc4e158043549b8add9b10c222f618fb6",
+  "size": 16312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8d86e8dbb26663ec18be10056e511b397956ff3b6b15107c3d81506087a7aad0",
+  "size": 651592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8aff71e930dfe49a57f942f9c2b3089ca3883d04b263e7eca7b3954603e53257",
+  "size": 563624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c08e116fa1021eb656f0ff00c2a139637f19ca3606287a709731a56e32e94fac",
+  "size": 16312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/md5+pbkdf2_sha256+poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "09201f0dc71658bd148d506b42f2199965c5b715e8732d16bd9531e342e84739",
+  "size": 486424,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/md5+pbkdf2_sha256+poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "15709e8a1c3067e84a7d2b1ba04698e0a78af1aa079f1c4e77dea4ff00a72613",
+  "size": 395816,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ripemd160",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "35abe8b6903b4c62b7d3d80133768e7efcfd317d4a85eecc048ed46674c9c6d3",
+  "size": 16080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ripemd160",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "02fb2df8fb366b6051136e14d3188a3c47676207707b9afa0aa2d1808dd44463",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ripemd160",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a85d1a760fe216c55dfa87757b86bf0e05cf3338bbdd76b1d4c73911fbd62c9",
+  "size": 25392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ripemd160",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8ccab6bdf0a1dcec197196f0f9a0b4e2acb4e9dff781250dca69e6e2008b448f",
+  "size": 22664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ripemd160__lo-ecdsa_p384",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b5c225d69fde4c3bcc63b6bce1fb43778a383523b70c1ed11802422acb3d62ab",
+  "size": 16096,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ripemd160__lo-ecdsa_p384",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "02fb2df8fb366b6051136e14d3188a3c47676207707b9afa0aa2d1808dd44463",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ripemd160__lo-ecdsa_p384",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "110f33ad79ede1791f91e378d6b9266a918b35eb3ec38b571d6de57f93cfeb8c",
+  "size": 25408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/ripemd160__lo-ecdsa_p384",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8ccab6bdf0a1dcec197196f0f9a0b4e2acb4e9dff781250dca69e6e2008b448f",
+  "size": 22664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa1024_keygen+rsa2048_keygen",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3d5efed581d47fb9dbfb797f1f6b5394ca81114cbc3d6ee03a86a48eb7630194",
+  "size": 16416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa1024_keygen+rsa2048_keygen",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "186aedd0ede805e927f8806679877df32d21b94490a515565ae9ad0168dfa05e",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa1024_keygen+rsa2048_keygen",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7d74b1be6f386c8a3db1c338024fdaac11ee53c1a4921e1ca63a33f57b678716",
+  "size": 557672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa1024_keygen+rsa2048_keygen",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b5a30ded37c7401ad4595e1b962893d9d2dd8b0802d6cb36af6d8a61a92b0fc",
+  "size": 469280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/rsa2048_oaep_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/rsa2048_oaep_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a5deaca410b4cfc179cff7008dad74e8575be99d18eaab4fbbd6ca66318a97c8",
+  "size": 16432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/rsa2048_oaep_sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/rsa2048_oaep_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bc112a4d3c305258de43b664337b6bda956228167ad24fd07140ccd9cfaa4f36",
+  "size": 544312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/rsa2048_oaep_sha256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/rsa2048_oaep_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "477de0e38f5a093051af55c82a558f3cd5e3eecbde8276bddc0d483b7cb35da1",
+  "size": 457288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/rsa2048_oaep_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/rsa2048_oaep_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "159a93ddd0a2554fb142fdd0d7c1a6a9228e499801f64a2384d4e6c250d2b0ff",
+  "size": 16776,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/rsa2048_oaep_sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/rsa2048_oaep_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5a9991bec0bb8afd51eb3c7e92ef6fd7b7ac92721f0425c17a7557232937adab",
+  "size": 710088,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/rsa2048_oaep_sha256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/rsa2048_oaep_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1eb894b5e9dd89c6be66651ab8a8216f033494ca9adb808ca9dae834c8a3d776",
+  "size": 604608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_oaep_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_oaep_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c7a4fda92d82b1b271691e5af94f9e6c1e43fa4802d1effc9c28660430ad712",
+  "size": 16464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_oaep_sha256.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_oaep_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c9a28fce6e9dfccb4c5bd955a55b3ee6b8fce2883f3fb0d0767219cbcba81aa",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_oaep_sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_oaep_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f27d2c36beb738ccd4dc2920afd396b055f3a1ecdc48a76df41cf16e9860c6da",
+  "size": 557624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_oaep_sha256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa2048_oaep_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b7be7f324f4021cb647c03e992284f6e93e6aebc1840231c345a92db676cd64c",
+  "size": 469280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/rsa2048_oaep_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/rsa2048_oaep_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c7a4fda92d82b1b271691e5af94f9e6c1e43fa4802d1effc9c28660430ad712",
+  "size": 16464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/rsa2048_oaep_sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/rsa2048_oaep_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "541d6cbd0afe3996f1e800e89713cc78d3e2599b2dacfe5eedf0d085d5b5da9c",
+  "size": 646728,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/rsa2048_oaep_sha256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/rsa2048_oaep_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2bd4235bd24ae5c62bcffe664e6154f6b373f2b3c78ab179379c44793b9f7ff9",
+  "size": 559392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/rsa2048_oaep_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/rsa2048_oaep_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b5e9b12169b1760dbc1414e6c6be104172f49de50df3f60265d0b1cf5a923d9d",
+  "size": 16464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/rsa2048_oaep_sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/rsa2048_oaep_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eb7d96d3103739bbfcbe7f0b9fb1f907ef9943d67ff9778963e3f62db84734ad",
+  "size": 481560,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/rsa2048_oaep_sha256.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/rsa2048_oaep_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "139b6ceb7f0af9388a4a1a2e39630b5db25b4182f545de413de0327cf08fe100",
+  "size": 391592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "72d449e09853b02ea00c485cbc3caa9ef201331ca3d56407f42f2da4f1c1aca7",
+  "size": 16528,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "869d26b13d173f981cb23514048096acfd29676c7e2e1c805e51eac307ada15d",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d95dbf5541fd359d3865018b03ba98cb6e3b576a0a4bf79bc1adbdb41fc1623a",
+  "size": 557768,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5f343913426677502d95259afaab113199f0706ff4c4b1d9dfc6a5d5027767bb",
+  "size": 469376,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1__lo-sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1__lo-sha512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1__lo-sha512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1405856e34cf22cced96691a361df4e0b6bc08bf877cd2d377ba3a28ac7011b1",
+  "size": 16544,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1__lo-sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1__lo-sha512.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1__lo-sha512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "869d26b13d173f981cb23514048096acfd29676c7e2e1c805e51eac307ada15d",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1__lo-sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1__lo-sha512.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1__lo-sha512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5dbf0d1ebcf70c9913ec5393e9a8c11f956a57ffdaf956b3970cca9cbdf4226a",
+  "size": 557784,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1__lo-sha512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1__lo-sha512.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1__lo-sha512.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5f343913426677502d95259afaab113199f0706ff4c4b1d9dfc6a5d5027767bb",
+  "size": 469376,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha224+sha256+sha384",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha224+sha256+sha384.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha224+sha256+sha384.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f6ab952563f4a8892c74e4ae49a6ff48b01b9d3e600b2e04fd71b43dd763e406",
+  "size": 16128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha224+sha256+sha384",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha224+sha256+sha384.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha224+sha256+sha384.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d94c2b9ebb50dcf1fdadd1e163184935054b5331ac8089a065dd9ae4a2ae4b45",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha224+sha256+sha384",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha224+sha256+sha384.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha224+sha256+sha384.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e51033507d2f8bc8e7fbcfd2d36d6ea00a0d22572167365a771872111771555a",
+  "size": 30376,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha224+sha256+sha384",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha224+sha256+sha384.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha224+sha256+sha384.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "69501ba4d43dbfc44a0b9d115f6e0bc85f4ee929e4b8b06f6dabb7e091433963",
+  "size": 26760,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/sha3_256+sha3_512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/sha3_256+sha3_512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1bd7c533dcb7e63c60ae22ff6e9880ddf7b708ef70ad36e98dbe8dbe123445cc",
+  "size": 16080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/sha3_256+sha3_512.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/sha3_256+sha3_512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "66390c3b8a6f7d1914e8903ef7f3c486cce3f67ba70a4b5005a9acb4ebf12810",
+  "size": 21904,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/sha3_256+sha3_512.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-clang-O2/sha3_256+sha3_512.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d7c25a04d6e557fe8b7acac73514e73f2e20e14cc336767b13d24b2827d3a24d",
+  "size": 18688,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/sha3_256+sha3_512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/sha3_256+sha3_512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7973eaa89af0e0cffcaaec34541b11768ee26aee98aa7ab9d50b3a782b7ea1d6",
+  "size": 16512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/sha3_256+sha3_512.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/sha3_256+sha3_512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3a4709ccf49459011d3a87095a8d265f8a345a09bb5c424968ff36839780511a",
+  "size": 710112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/sha3_256+sha3_512.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/sha3_256+sha3_512.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "22acee5ab2fa69bd0c9e99eff8281ffabb444e2fc60693642f0a66d633f44287",
+  "size": 604608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a62f811ded9a4a5e8dcf24e17b1df6ad1a151a4a8bb2b34bca4ee9582833f994",
+  "size": 16088,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e0e418f34b0534340bcf243ec4c8d97d86df9a9b4c8a0215eb135ea61b5ba2e8",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c60d4e7ee933fedbc1893e81a7f581ad07e61f547e5a64a02af3b434c376f072",
+  "size": 21704,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2c98a240fd4c81e7cdfa58a7c0a218c7255a1469dd9af99590a2176c14eeb416",
+  "size": 18568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/sha3_256+sha3_512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/sha3_256+sha3_512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a62f811ded9a4a5e8dcf24e17b1df6ad1a151a4a8bb2b34bca4ee9582833f994",
+  "size": 16088,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/sha3_256+sha3_512.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/sha3_256+sha3_512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2da9084bd4bb87d20fb250fb71caa31ac4e470f76edab183b10e0f4b500551e0",
+  "size": 21672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/sha3_256+sha3_512.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O3/sha3_256+sha3_512.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "12603bc3f156a445e7f54c44684dde9f8a01ba5bc144792de213689d62f7abd5",
+  "size": 18568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/sha3_256+sha3_512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/sha3_256+sha3_512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a62f811ded9a4a5e8dcf24e17b1df6ad1a151a4a8bb2b34bca4ee9582833f994",
+  "size": 16088,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/sha3_256+sha3_512.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/sha3_256+sha3_512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b612b330312892c690781e183984f5b6d2a6c03b951452cad7885730a775fe6",
+  "size": 17608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/sha3_256+sha3_512.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/sha3_256+sha3_512.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "70b01d78ac5d917193ca051cdb93238e8df10b2ee0c8ef3f8af6ad7833c693f6",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb845aeca37fb5eed71662f6f93c04955105cd5bcc5748401fd80d30016d8df2",
+  "size": 16824,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a3caca08639eae4c71707f0b5c400fe8143e6ba132ebf55420a8aabc94fdc50c",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5205d43ac13ff1baa6b17a93b133802540559956ccf740f5185c9000b4560d36",
+  "size": 898560,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "96c56310ed5508e7fc88bcdb73c920a59c721e8714a43537e5ce86f2e90ef1c6",
+  "size": 780712,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519__lo-dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.dyn.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c57406e711f0df7eca907fb5f238243ba2e63525c97395465489b04825b2d4b5",
+  "size": 16840,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519__lo-dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.dyn.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a3caca08639eae4c71707f0b5c400fe8143e6ba132ebf55420a8aabc94fdc50c",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519__lo-dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.static.unstripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.static.unstripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "978448c58edd4ca92ab24aeb7afd399693b988a2f2d67f27f943b788696f4068",
+  "size": 898576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_mbedtls-3.6.2",
+  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519__lo-dtls_client",
+  "id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.static.stripped",
+  "licences": [
+   "Apache-2.0 OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.static.stripped",
+  "recipe": "generators/native/programs.py (lib mbedtls-3.6.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "96c56310ed5508e7fc88bcdb73c920a59c721e8714a43537e5ce86f2e90ef1c6",
+  "size": 780712,
+  "type": "small-app"
+ }
+]

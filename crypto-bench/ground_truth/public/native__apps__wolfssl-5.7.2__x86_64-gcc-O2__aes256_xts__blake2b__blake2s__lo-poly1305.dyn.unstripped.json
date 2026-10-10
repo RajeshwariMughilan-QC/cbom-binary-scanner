@@ -1,0 +1,70 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-XTS",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_AesXtsSetKey(&x, K, 64",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_InitBlake2b(&b, 64)",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: wc_InitBlake2s(&b, 32)",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 57: address of wc_Poly1305SetKey stored in a volatile sink, never called",
+   "family": "Poly1305",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s__lo-poly1305",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "70c9b2b7615e29bd7c957f7eb57bd9f0534e6688f6c0ab75a1f4d117b7d92cb5",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

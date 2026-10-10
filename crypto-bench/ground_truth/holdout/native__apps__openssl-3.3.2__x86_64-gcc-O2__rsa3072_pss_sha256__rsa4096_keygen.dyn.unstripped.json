@@ -1,0 +1,68 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 84: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 3072,
+    "padding": "PSS"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 84: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 88: ossl_rsa_keygen(4096)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/rsa3072_pss_sha256+rsa4096_keygen",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "63f6598eb6a6b1031b2a9f85c6ef7d83d45275c78a78f00fd33fccf028a016ef",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,83 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_hmac(EVP_sha256())",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_hmac(EVP_sha256())",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_hmac(EVP_sha512())",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_hmac(EVP_sha512())",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "IDEA-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_idea_cbc()",
+   "family": "IDEA",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/hmac_sha256+hmac_sha512+idea_cbc",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "05104386af000b9fa07df570c2088c9db8a609c2f85fb24fd9c9cf2cc9c01540",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,37 @@
+{
+ "categories": [
+  "containers"
+ ],
+ "derivation": "Python wheel. Built by generators/archives/gen_archives.py from generated components y00_crypto_3des_cbc.py; expectation is the union of the components' own ground truth.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "file y00_crypto_3des_cbc.py inside the archive: app.py:4: algorithms.TripleDES(",
+   "family": "3DES",
+   "params": {
+    "mode": "CBC"
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "arch/wheel/benchapp-1.0-py3-none-any",
+ "input_id": "containers/wheel/benchapp-1.0-py3-none-any.whl",
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "356a8f2057db47ee67d7e453d783b911c6d085127baf3f07445ab04623b6faee",
+ "split": "public",
+ "tags": [
+  "archive",
+  "package",
+  "wheel"
+ ],
+ "type": "container"
+}

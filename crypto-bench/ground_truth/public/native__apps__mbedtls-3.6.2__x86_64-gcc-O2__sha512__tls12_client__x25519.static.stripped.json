@@ -1,0 +1,116 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "AES-KW",
+  "ARIA",
+  "CMAC",
+  "CTR-DRBG",
+  "Camellia",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC-DRBG",
+  "MD5",
+  "PBKDF2",
+  "Poly1305",
+  "RIPEMD-160",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "X25519",
+  "X448",
+  "brainpoolP256r1",
+  "brainpoolP384r1",
+  "brainpoolP512r1",
+  "secp192r1",
+  "secp224r1",
+  "secp256k1",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA-512",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_sha512(",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_ssl_conf_min_tls_version(&c, MBEDTLS_SSL_VERSION_TLS1_2)",
+   "family": "Protocol",
+   "usage": "called"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 49: mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
+   "family": "XDH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 49: mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
+   "family": "DRBG",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.static.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "96c56310ed5508e7fc88bcdb73c920a59c721e8714a43537e5ce86f2e90ef1c6",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

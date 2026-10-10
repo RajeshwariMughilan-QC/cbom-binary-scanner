@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-192-CTR",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: aes192_set_encrypt_key(&c, K)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: ccm_aes256_set_key(&c, K)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: aes256_set_encrypt_key(&c, K)",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/nettle-3.10/aes192_ctr+aes256_ccm+aes256_ctr",
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3afb0ae5c3d4343c8ea7d28064c2735ed9cb0925ebabb96b5c3da87c1504c93b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

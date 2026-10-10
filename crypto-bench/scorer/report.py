@@ -47,6 +47,8 @@ def render_markdown(scores: Dict[str, Any], meta: Dict[str, Any], gt_stats: Dict
     A("# Cryptography detection benchmark - report\n")
     A(f"Run `{meta.get('run_id')}`{(' (' + meta['label'] + ')') if meta.get('label') else ''}; splits scored: {', '.join(meta.get('splits', []))}; jobs {meta.get('jobs')}; "
       f"sample: {meta.get('sample') or 'all inputs'}; non-security usage scored **{scores.get('non_security')}**; started {meta.get('started')}; wall {meta.get('wall_s', '?')} s.\n")
+    if meta.get("tool_caps"):
+        A("Slow tools were run on a stratified deterministic subset: " + ", ".join(f"{k} capped at {v} inputs" for k, v in meta["tool_caps"].items()) + " (their coverage below is therefore below 100%; rerun with --no-caps for all).\n")
     A("**Read the coverage matrix first.** Every aggregate is computed only over inputs in categories the tool claims; there is no overall ranking. "
       "`-` means not measurable (zero denominator), never a perfect score. Names the vocabulary cannot place are *unmapped*: excluded from precision and counted per row. "
       "Tool errors, timeouts and size skips are their own metric (section 8) and are never scored as `found nothing`.\n")

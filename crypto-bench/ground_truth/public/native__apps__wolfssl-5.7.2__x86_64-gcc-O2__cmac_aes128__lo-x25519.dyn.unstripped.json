@@ -1,0 +1,65 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "CMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_InitCmac(&c, K, 16, WC_CMAC_AES, NULL)",
+   "family": "CMAC",
+   "params": {
+    "cipher": "AES-128"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: address of wc_curve25519_make_key stored in a volatile sink, never called",
+   "family": "XDH",
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "Hash-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: address of wc_curve25519_make_key stored in a volatile sink, never called",
+   "family": "DRBG",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/cmac_aes128__lo-x25519",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "25a05af67f49da80833cd84cf826054656e311c11e968f382296902eab77dc95",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,45 @@
+{
+ "arch": "armv7",
+ "build": {
+  "arch": "armv7",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (armv7-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_aes_setkey_enc(&c, K, 128)",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/aes128_cbc",
+ "input_id": "native/apps/mbedtls-3.6.2/armv7-gcc-O2/aes128_cbc.dyn.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "33bb22de24972fc436f897b25bf67a89ff5b9c1d99f851bb555dcf2afc94c5fe",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

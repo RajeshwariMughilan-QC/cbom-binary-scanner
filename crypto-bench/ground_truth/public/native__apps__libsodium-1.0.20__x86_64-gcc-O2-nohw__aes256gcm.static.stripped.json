@@ -1,0 +1,68 @@
+{
+ "also_present": [
+  "AES-256-GCM",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Ed25519",
+  "HKDF",
+  "HMAC",
+  "Poly1305",
+  "SHA-256",
+  "SHA-512",
+  "Salsa20",
+  "SipHash",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305",
+  "XSalsa20-Poly1305",
+  "scrypt"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": false,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libsodium 1.0.20 built by generators/native/libs.py (x86_64-gcc-O2-nohw). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_aead_aes256gcm_encrypt(",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libsodium-1.0.20/aes256gcm",
+ "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2-nohw/aes256gcm.static.stripped",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c363330f6cdb3c37b7c932ff9eb26a7be635cfa4f7bbc914c5ef2070c9e773dc",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "hw-crypto-off",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

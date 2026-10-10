@@ -1,0 +1,83 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP384R1",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP384R1",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP384R1",
+   "family": "DRBG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP521R1",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp521r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP521R1",
+   "family": "EC-curve",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/ecdsa_p384+ecdsa_p521",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521.dyn.stripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fc1f8e41b54f911fb58005faf717102cece99f62150dc603fc045b334ed47d06",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

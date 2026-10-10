@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_256_gcm()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-OCB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_aes_256_ocb()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-OFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_aes_256_ofb()",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/aes256_gcm+aes256_ocb+aes256_ofb",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O0/aes256_gcm+aes256_ocb+aes256_ofb.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "be62f9f6510777071f567c6ea004de881c5c5fb27af8e82ce0723102042ebc27",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

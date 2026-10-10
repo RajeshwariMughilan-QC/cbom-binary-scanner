@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_sha3_512()",
+   "family": "SHA-3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_sha512()",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/sha3_512+sha512",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/sha3_512+sha512.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "19c4b0ba427d6d6812ef0b4b75c4d9d73baeb282e801dea221c6c9c1b5f55427",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

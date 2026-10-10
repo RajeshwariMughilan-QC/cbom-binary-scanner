@@ -1,0 +1,75 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "family": "SHA-1",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: PKCS5_PBKDF2_HMAC(",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: PKCS5_PBKDF2_HMAC(",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/pbkdf2_sha1+pbkdf2_sha256",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/pbkdf2_sha1+pbkdf2_sha256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5ddc81f183d58911247c0d6c03f738bc88ee3d69d5b9cca4f5c559b443b5d418",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,45 @@
+{
+ "arch": "i386",
+ "build": {
+  "arch": "i386",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (i386-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_128_cbc()",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/aes128_cbc",
+ "input_id": "native/apps/openssl-1.1.1w/i386-gcc-O2/aes128_cbc.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "48b2779a7a4195d9246ce92f8c18f5906fa7cba4dd2c805fa529e90538318434",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

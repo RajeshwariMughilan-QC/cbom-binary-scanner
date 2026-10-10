@@ -1,0 +1,54 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "scrypt",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_scrypt(",
+   "family": "scrypt",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: address of wc_Poly1305SetKey stored in a volatile sink, never called",
+   "family": "Poly1305",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/scrypt__lo-poly1305",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0b1cd3ca9866ee86dccd3ccf8aee68d0bcf758a652145d7918f104610a418faf",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -32,6 +32,9 @@ TOOL_LIMITS = {   # default per-tool timeout (s) and parallelism cap (0 = --jobs
 }
 
 
+TOOL_CAPS = {"capa": 400, "testssl.sh": 30}   # inputs per tool per run (stratified, deterministic); vivisect-based capa needs ~40 s per binary
+
+
 def log(msg: str):
     print(msg, flush=True)
 
@@ -174,11 +177,18 @@ def run_benchmark(args) -> Path:
         for a in usable:
             shutil.rmtree(cache_root / a.name, ignore_errors=True)
     tasks = []
+    capped: Dict[str, int] = {}
     for a in usable:
         (rd / a.name).mkdir(exist_ok=True)
         fp = fingerprint(a)
         (cache_root / a.name / fp).mkdir(parents=True, exist_ok=True)
         ids = sorted(i for i, g in gts.items() if in_scope(a, g))
+        cap = 0 if args.no_caps else TOOL_CAPS.get(a.name, 0)
+        if cap and len(ids) > cap:
+            sub = {i: gts[i] for i in ids}
+            keep = stratified_sample(sub, cap, seed="cap-" + a.name)
+            ids = [i for i in ids if i in keep]
+            capped[a.name] = cap
         det = set(sorted(ids, key=lambda i: hashlib.sha1(("det" + i).encode()).hexdigest())[:args.det_sample])
         for i in ids:
             tasks.append((a, gts[i], fp, i in det))
@@ -243,7 +253,7 @@ def run_benchmark(args) -> Path:
                 log(f"  [{counters['done']}/{total}] ran {counters['ran']} cached {counters['cached']} task-errors {counters['err']}  elapsed {el:.0f}s  eta {eta:.0f}s")
     meta = {"run_id": run_id, "label": args.label or "", "command": " ".join(sys.argv), "tools": pre["tools"], "splits": splits, "categories": args.categories or "", "sample": args.sample or 0,
             "jobs": args.jobs, "timeout_override": args.timeout, "det_sample": args.det_sample, "started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t_start)), "wall_s": round(time.time() - t_start),
-            "host": "Windows 11 + WSL2 Ubuntu 24.04", "build": build, "preflight": {k: v for k, v in pre.items() if k != "tools"}, **scanner, "counters": counters}
+            "host": "Windows 11 + WSL2 Ubuntu 24.04", "build": build, "preflight": {k: v for k, v in pre.items() if k != "tools"}, **scanner, "counters": counters, "tool_caps": capped}
     (rd / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     (ROOT / "results" / "LATEST").write_text(run_id)
     return rd

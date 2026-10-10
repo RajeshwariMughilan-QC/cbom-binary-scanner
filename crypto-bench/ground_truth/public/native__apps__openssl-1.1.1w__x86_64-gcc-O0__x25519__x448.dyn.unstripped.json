@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_PKEY_X25519",
+   "family": "XDH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_PKEY_X448",
+   "family": "XDH",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/x25519+x448",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/x25519+x448.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "596207aa5e3fe49b8392c76d750fcbade9cc38b329058cc15d8d8fd02b355bcf",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

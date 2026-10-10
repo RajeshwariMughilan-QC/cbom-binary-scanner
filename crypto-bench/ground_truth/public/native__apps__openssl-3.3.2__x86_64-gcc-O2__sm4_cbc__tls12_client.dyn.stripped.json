@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SM4-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_sm4_cbc()",
+   "family": "SM4",
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: SSL_CTX_set_min_proto_version(c, TLS1_2_VERSION)",
+   "family": "Protocol",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/sm4_cbc+tls12_client",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm4_cbc+tls12_client.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a4af9632d20d336899732f32a48da10a77fb82e108a6c494dff60b11c0ce0f20",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

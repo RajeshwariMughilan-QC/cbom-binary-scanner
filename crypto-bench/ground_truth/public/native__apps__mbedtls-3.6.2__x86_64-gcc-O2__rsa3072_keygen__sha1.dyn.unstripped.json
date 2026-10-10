@@ -1,0 +1,64 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 3072, 65537)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 3072
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 3072, 65537)",
+   "family": "DRBG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_sha1(",
+   "family": "SHA-1",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/rsa3072_keygen+sha1",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa3072_keygen+sha1.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "72d449e09853b02ea00c485cbc3caa9ef201331ca3d56407f42f2da4f1c1aca7",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

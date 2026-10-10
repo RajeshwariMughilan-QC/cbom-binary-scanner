@@ -1,0 +1,83 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "family": "HKDF",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_hmac_drbg_seed(&d, mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "family": "DRBG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+   "family": "SHA-1",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "accda28dc180425a0a0296af43ce01ad60203568b6998df25d5e4494a250c056",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

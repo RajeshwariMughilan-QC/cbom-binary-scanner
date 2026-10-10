@@ -18,7 +18,7 @@ def _scores(tmp_path, vocab):
 def test_markdown_has_matrix_before_tables_and_no_overall_rank(tmp_path, vocab):
     sc = _scores(tmp_path, vocab)
     md = render_markdown(sc, {"run_id": "x", "tools": [{"name": "t", "version": "1", "available": True, "categories": ["native-constants"]}], "splits": ["public"], "jobs": 1}, {"inputs": 2})
-    assert md.index("Coverage matrix") < md.index("Per-category results")
+    assert md.index("Coverage matrix") < md.index("Precision / recall / F1")
     assert "ranking" in md.lower() or "no table here is an overall ranking" in md
     assert "Decoy hits" in md and "Public vs holdout" in md
 

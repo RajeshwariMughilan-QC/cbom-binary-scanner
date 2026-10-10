@@ -1,0 +1,62 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_blake2b512()",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_blake2s256()",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 94: address of EVP_sha512_256 stored in a volatile sink, never called",
+   "family": "SHA-2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/blake2b512+blake2s256__lo-sha512_256",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/blake2b512+blake2s256__lo-sha512_256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3ebd8ba94d3918dbf7bc62f7d70b0b6d994254086eaa1dd9c3472c5810fb95df",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

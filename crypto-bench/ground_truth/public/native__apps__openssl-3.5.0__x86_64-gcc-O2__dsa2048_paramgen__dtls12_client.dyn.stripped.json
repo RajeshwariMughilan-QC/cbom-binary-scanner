@@ -1,0 +1,56 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: DSA_generate_parameters_ex(d, 2048",
+   "family": "DSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DTLS-1.2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: SSL_CTX_set_min_proto_version(c, DTLS1_2_VERSION)",
+   "family": "Protocol",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/dsa2048_paramgen+dtls12_client",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1ada6433683235e1f6a1ca730d169cd44e2a74b6100b01b56596c8dda8e161a5",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,64 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_Md5Hash(",
+   "family": "MD5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_PBKDF2(OUT, (const byte *)\"pw\", 2, (const byte *)\"saltsalt\", 8, 10000, 32, WC_SHA256)",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_PBKDF2(OUT, (const byte *)\"pw\", 2, (const byte *)\"saltsalt\", 8, 10000, 32, WC_SHA256)",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O0/md5+pbkdf2_sha256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1c2baaa9124bcf144439138a226bb4144413cdb51e478580f2aef83de1c86776",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

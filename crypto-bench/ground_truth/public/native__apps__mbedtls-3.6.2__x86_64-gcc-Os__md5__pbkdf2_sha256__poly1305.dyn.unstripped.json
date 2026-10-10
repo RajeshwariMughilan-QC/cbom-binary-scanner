@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "Os"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-Os). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_md5(",
+   "family": "MD5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: mbedtls_pkcs5_pbkdf2_hmac_ext(MBEDTLS_MD_SHA256",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: mbedtls_pkcs5_pbkdf2_hmac_ext(MBEDTLS_MD_SHA256",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: mbedtls_poly1305_mac(",
+   "family": "Poly1305",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/md5+pbkdf2_sha256+poly1305",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/md5+pbkdf2_sha256+poly1305.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c08e116fa1021eb656f0ff00c2a139637f19ca3606287a709731a56e32e94fac",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "Os",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

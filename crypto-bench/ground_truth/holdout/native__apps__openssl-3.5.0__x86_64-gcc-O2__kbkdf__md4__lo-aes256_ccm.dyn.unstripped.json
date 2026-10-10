@@ -1,0 +1,62 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "KBKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_KDF_fetch(NULL, \"KBKDF\"",
+   "family": "KBKDF",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_md4()",
+   "family": "MD4",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 94: address of EVP_aes_256_ccm stored in a volatile sink, never called",
+   "family": "AES",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/kbkdf+md4__lo-aes256_ccm",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ccm.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9fb4a27a8e655dad9974925e3b4ddf3f04ff26765f4e86ad929ee469864cbe89",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

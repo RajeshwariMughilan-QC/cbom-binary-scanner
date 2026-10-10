@@ -13861,6 +13861,246 @@
  },
  {
   "generator": "negatives",
+  "group": "neg/libprog_zlib",
+  "id": "negatives/native/libprog_zlib/x86_64-gcc-O2.static",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_zlib/x86_64-gcc-O2.static",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c133909c73313ce5a76b558b59d86b72003d4dd7f22da55a57ca0585bf7686de",
+  "size": 60144,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_zlib",
+  "id": "negatives/native/libprog_zlib/x86_64-gcc-O2.static.stripped",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_zlib/x86_64-gcc-O2.static.stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db6a2b281af96cabe0780031e6db0a57f6ad0c0b2bf6407b2a8a4fa61bfa2df6",
+  "size": 55432,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_zlib",
+  "id": "negatives/native/libprog_zlib/x86_64-gcc-O2.dyn",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_zlib/x86_64-gcc-O2.dyn",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d4a9e50b6c35cd68cbd27edaa761c667dda0efa98163b0eef45efa6425d733d0",
+  "size": 16000,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_zlib",
+  "id": "negatives/native/libprog_zlib/x86_64-gcc-O2.dyn.stripped",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_zlib/x86_64-gcc-O2.dyn.stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db965120231caa01c5c0c927c1141bb56a8c79307a1cf6359008fa965f9336d7",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_lz4",
+  "id": "negatives/native/libprog_lz4/x86_64-gcc-O2.static",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_lz4/x86_64-gcc-O2.static",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a47c2677122c3c682e762a9eac79594eadbbcd28b369bc3a5eb2f31b06186159",
+  "size": 76240,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_lz4",
+  "id": "negatives/native/libprog_lz4/x86_64-gcc-O2.static.stripped",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_lz4/x86_64-gcc-O2.static.stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2cbc2e35840b4d35c73f1270f30220542fbe85fcd360e71195560e85c4adcbc7",
+  "size": 71736,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_lz4",
+  "id": "negatives/native/libprog_lz4/x86_64-gcc-O2.dyn",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_lz4/x86_64-gcc-O2.dyn",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "67cadc1f74aba6057ea9d7677e42956fcef361fd8a1864e0e62ac9d4409be5db",
+  "size": 15984,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_lz4",
+  "id": "negatives/native/libprog_lz4/x86_64-gcc-O2.dyn.stripped",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_lz4/x86_64-gcc-O2.dyn.stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9bbb1ba8c940fe9aabb59d4d886ca2f55841cdd47f8e1136403ef3a6b587c412",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_xz",
+  "id": "negatives/native/libprog_xz/x86_64-gcc-O2.static",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_xz/x86_64-gcc-O2.static",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "69aa7cbcc6a3caa8da41cd61c5883c56b29832ead748c47a0bb0f4758dc87dc6",
+  "size": 16872,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_xz",
+  "id": "negatives/native/libprog_xz/x86_64-gcc-O2.static.stripped",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_xz/x86_64-gcc-O2.static.stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d3d25e970411ea682f5d89a1dcf8cab7e7af33187fc64ef4d8bcdc3b0e9dd451",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_xz",
+  "id": "negatives/native/libprog_xz/x86_64-gcc-O2.dyn",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_xz/x86_64-gcc-O2.dyn",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92a9b4204d45f2c1c441d2e5eec95ad21d00a2a7eae221403b70e14081e98ba5",
+  "size": 15928,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_xz",
+  "id": "negatives/native/libprog_xz/x86_64-gcc-O2.dyn.stripped",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_xz/x86_64-gcc-O2.dyn.stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "76cf15ced0d6fc4eec03ff4f18ea14787cafa8c7749493fe1139607d7e9e2302",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_sqlite",
+  "id": "negatives/native/libprog_sqlite/x86_64-gcc-O2.static",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_sqlite/x86_64-gcc-O2.static",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7509e714d067bdc8879fdf1954434a94dc5f3d1409a50afe3d6661e266c8e2b3",
+  "size": 1101664,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_sqlite",
+  "id": "negatives/native/libprog_sqlite/x86_64-gcc-O2.static.stripped",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_sqlite/x86_64-gcc-O2.static.stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, static)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3a558718be4930bd66d1308fb5acec09fbdaac9b36cd85dfac33b0bb46268ba8",
+  "size": 1022768,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_sqlite",
+  "id": "negatives/native/libprog_sqlite/x86_64-gcc-O2.dyn",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_sqlite/x86_64-gcc-O2.dyn",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "66d414eabc0c2ff97498bfe3a330bbdb73a0ca8215f3bcf4bcf023ed111297cb",
+  "size": 16080,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
+  "group": "neg/libprog_sqlite",
+  "id": "negatives/native/libprog_sqlite/x86_64-gcc-O2.dyn.stripped",
+  "licences": [
+   "see sources.lock.json"
+  ],
+  "path": "negatives/native/libprog_sqlite/x86_64-gcc-O2.dyn.stripped",
+  "recipe": "generators/negatives/gen_negatives.py (gcc, dyn)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d1a548e858c4568a363efa2f8e91af5649cae799621de6751b464aabc44a062d",
+  "size": 14392,
+  "type": "negative"
+ },
+ {
+  "generator": "negatives",
   "group": "neg/md5_cache_key",
   "id": "negatives/native/md5_cache_key/gcc-static",
   "licences": [

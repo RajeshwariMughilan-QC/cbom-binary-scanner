@@ -1,0 +1,3992 @@
+[
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d648d0898305039238aa8df65d9a37c8390c339c13edaa114cb5f5ab3ac4462e",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb28d593e173462dc5b412600b29deeee5a16005ff9b2e6093ff7faf34b4907a",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88401322fb148083a89518b70fb5989ffcc6228846d7862dc710e9baa360b9e3",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "de342c0b38785255ad8ff175c384a1714f86763d5391665b02eb8686a51cc8d2",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cde32bbff71a35d1a5500baf993cc7570efd4ddad523483724a5ffef94a240e7",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1369804d29209c5d61da7344573130647bd60a9aef1ec6c2bd06f012758bf0d",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "096966b02f32fb6de84f858d86210af39322f3a4298cd6874be7af670d6d0c38",
+  "size": 5150312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2edac71c6e9aa6b105b381df0b8c4e6afcb01a9dc6fd909cab073e3758c5253a",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb__lo-aes128_wrap",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "13ad6c4eca22f3b9c9b57c3177ac624dbfad7a91e74b24a2f276b01f3b62d8a4",
+  "size": 16416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb__lo-aes128_wrap",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1369804d29209c5d61da7344573130647bd60a9aef1ec6c2bd06f012758bf0d",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb__lo-aes128_wrap",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0352102b30a2dd8b375bb88edfc3555e7dd71d7cf364918299529dc3aeea12da",
+  "size": 5150328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb__lo-aes128_wrap",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2edac71c6e9aa6b105b381df0b8c4e6afcb01a9dc6fd909cab073e3758c5253a",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ctr+aes128_ecb+aes128_gcm",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fddcd2feb97104a6be9658c557e9e6511b88f710e0e15b684875abb95dd24c11",
+  "size": 16464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ctr+aes128_ecb+aes128_gcm",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5866daa8f9be32b1f02a95dc0202be1dd2533e2ab74ba9e919449fa1bed54aaa",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ctr+aes128_ecb+aes128_gcm",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aef6b4dc86920e68d980df6e22f2af3dc42a827035b3376a3df4c962116dccaa",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ctr+aes128_ecb+aes128_gcm",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4506a3477a4457b6db39bba9b69f59654056570f4181d651f4b36fc6e83cec0a",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ocb+aes128_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ocb+aes128_ofb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ocb+aes128_ofb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2953732113882fdac8a97a0b84ec26608fb7517dd1ce513a5900a9f60915d2c3",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ocb+aes128_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ocb+aes128_ofb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ocb+aes128_ofb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "af0e1a78271951442a8766e8e85ea79eeab373794555acc8ee43b639f7b8aab1",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ocb+aes128_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ocb+aes128_ofb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ocb+aes128_ofb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a488fc4573ed0526dffc0df8d0493fb70a185c04918a916291ff632d70f12538",
+  "size": 5150312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_ocb+aes128_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ocb+aes128_ofb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ocb+aes128_ofb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4e0f8286731e18aff53b7f032e91d54536214c9256bb8ab1681c1c0e92ca11e8",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bb9cfea694115da8f568bf96949ea4af65ba6c91ad0c39166dc38af4c9b070fc",
+  "size": 16464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f625b3541ea74e2a79345764f0e4ade2a59f172745fa223d2976316a61fe0726",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf15886a21dd7bde1d614a8ede2070f0063fa5552eeb8a4e45a584c585eb836a",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b057bb55a4636a159900dd78ae0f7e18f2d9af9ece77e36e59e5fb303112724",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d5727b42083db588e8d7ca17c5d4c750669681ce8c51cbf30fe61dc69cb417a3",
+  "size": 16480,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f625b3541ea74e2a79345764f0e4ade2a59f172745fa223d2976316a61fe0726",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e6c45a924b9f4b06ebeed8b3e95a979a86892595f7ac4ecc3d8e5f65756069b0",
+  "size": 5150336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts__lo-cast5_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b057bb55a4636a159900dd78ae0f7e18f2d9af9ece77e36e59e5fb303112724",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes192_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes192_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes192_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ddb049bf8bec523cbab9a1abad8ae18a094512b1b1287c2251014e47a950630c",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes192_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes192_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes192_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2785fbf9114c9e075ae1fe4ba91808543033e4e6fbde1a36f447a789c27c6d96",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes192_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes192_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes192_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "10b769b8e33853d3bfae8a65bd81f1b113325ff9a9c3a410e4e41b0268037cac",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes192_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes192_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes192_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2c5f9a040448c7bb48af323f0d9535879249f0c24498f06375e96356600d6a05",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cbc+aes256_ccm",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cbc+aes256_ccm.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cbc+aes256_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "06f177273ca64e76466fb5a4e69a0be6221ca4a5f4ed837268cf3b66e718f918",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cbc+aes256_ccm",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cbc+aes256_ccm.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cbc+aes256_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0154ee7a1763ca5c8e139c7b047b26988d5baeafea3d91f6acbb35d8170891db",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cbc+aes256_ccm",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cbc+aes256_ccm.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cbc+aes256_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d4bef732fb302fe39b334c6c4cc98c25f2bab963f56b10364f4e7f2fc1858a03",
+  "size": 5150312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cbc+aes256_ccm",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cbc+aes256_ccm.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cbc+aes256_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "853c644b90cbb99c97ce357364ed3cf51d97b51d9f4862d5fdae468e1f01d752",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "51431c54d00fa5d2135b1500b5e41c63d9a9da0ab72af659fd800381c1d6f865",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a5d1fe79dd61f322a6b7d41b839a101f852661f352c8d008fffec987756e3a2",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "32fc0935856be5accc4fbf80bd9646717f5474b4e8014a9e2427cc2e6cfe1bec",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b945f463ebbd5a768a4d7062c72c347906a85d3762182d3b7d11c177d30dcc52",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cfb__lo-ecdsa_k256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e50a8247f4118cda800032f17a473a4538bea17e3f328a0bbe01d1ae8920a037",
+  "size": 16312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cfb__lo-ecdsa_k256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a5d1fe79dd61f322a6b7d41b839a101f852661f352c8d008fffec987756e3a2",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cfb__lo-ecdsa_k256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c73e7c5e0e172c0b5500180036d215b662db87baecda0dd6d362b3fb5d1a2010",
+  "size": 5150280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_cfb__lo-ecdsa_k256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b945f463ebbd5a768a4d7062c72c347906a85d3762182d3b7d11c177d30dcc52",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_ctr+aes256_ecb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_ctr+aes256_ecb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_ctr+aes256_ecb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "70b8c057c33e0062bbac1b83c07cf696b3f8c0a64aa9e5c9d58efa0c4419e845",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_ctr+aes256_ecb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_ctr+aes256_ecb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_ctr+aes256_ecb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a05b7441f9164a2e1c3293009f38450afe9e7d0125f7d3a66b0bcb613a0ab79e",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_ctr+aes256_ecb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_ctr+aes256_ecb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_ctr+aes256_ecb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c1e09778c90175eb03a29d3ab67e45184e61de7b9dafe783f3ba8e29d16facc2",
+  "size": 5150312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_ctr+aes256_ecb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_ctr+aes256_ecb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_ctr+aes256_ecb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f935363ac718231019749650131f6b78cad43ecbfecd87b3d4c937ea0311e268",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_gcm+aes256_ocb+aes256_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_gcm+aes256_ocb+aes256_ofb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_gcm+aes256_ocb+aes256_ofb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8d45ac12618d801c904694cc976bc1ae326975a10c1ea90794e0df2319482900",
+  "size": 16464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_gcm+aes256_ocb+aes256_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_gcm+aes256_ocb+aes256_ofb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_gcm+aes256_ocb+aes256_ofb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e9e2498bf354d171bd77aec0325b0a96423bfb7635381a11850fe735f5ca02ac",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_gcm+aes256_ocb+aes256_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_gcm+aes256_ocb+aes256_ofb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_gcm+aes256_ocb+aes256_ofb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "410a201c3bae51c30abbf64e35fc2f4b87d2413a09db3de3e84ea31797871b57",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_gcm+aes256_ocb+aes256_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_gcm+aes256_ocb+aes256_ofb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_gcm+aes256_ocb+aes256_ofb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9958be7c6b958362467f895d838f94dbac029ba9889153ed063e1e5b07e46a42",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b2c65edc63cf9051d5c306052dd72f4ec36cc8e389ab4a536c1cbb6ca9af81de",
+  "size": 16400,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3bd0a147953200c108405aabe707df8e92735622d3d7d05f482bbdb935834227",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "25416ea744e6a046cf49e2c7a5f1aba67719f1b6a314f42d25951cc10aa231f2",
+  "size": 5150312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6b091d45b609cada2970cac4f43b7bcceca8ff9bbbf88a39a5687b0289254d9d",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts__lo-rsa1024_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a16250bc9351345045fb401d7d0e11957c6bd9907991d220f9cd8cf2011c7f68",
+  "size": 16416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts__lo-rsa1024_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3bd0a147953200c108405aabe707df8e92735622d3d7d05f482bbdb935834227",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts__lo-rsa1024_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5a898457198f2353f5c06363659366372edb6e024ed816d9a660bc7be71c12d1",
+  "size": 5150328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts__lo-rsa1024_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6b091d45b609cada2970cac4f43b7bcceca8ff9bbbf88a39a5687b0289254d9d",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/argon2id+aria128_gcm+aria256_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7e9d79c7454fcb6dedc0558f936c395a2f47c3401b23b1dc9ffe7936098b80fa",
+  "size": 16624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/argon2id+aria128_gcm+aria256_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dfc7894ad17cde3843664eefe9a11cedb6ab3d734f18b04d47c5c830dffa1449",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/argon2id+aria128_gcm+aria256_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e0403734e77955319ee32d28e35ed0635b1ddd3af00cb7c01d6227616e31baa6",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/argon2id+aria128_gcm+aria256_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f75ff1a982465db8cd2b93c1b4f82c4945a98fd423fcccbe341b8097af318d3c",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/bf_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/bf_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/bf_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3ce567ded0d502cd35a9ddfe2ef11d2542ee72ae0c7339d9948edc759f32e82c",
+  "size": 16288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/bf_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/bf_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/bf_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cb7d70deb372c3f2a27337b8e4279a0f987035890f851eaac52c1de9750abc56",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/bf_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/bf_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/bf_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "66df2453b680a8d6e1396b67d42c5b352f74c6602be25a1f35214cfb0b6ba20c",
+  "size": 5150256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/bf_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/bf_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/bf_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6e36e33a9d0280672cd55cf87debce34d1297f1f87a0dd8170e72e10eac985eb",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/blake2b512+blake2s256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fabb1e139c0e0fe039c99c4c23ff044b7584eda04590e65f809a0578a3f7bcec",
+  "size": 16384,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/blake2b512+blake2s256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "81329b59fa9ba59e8895bf3c10ef44ff077babbad6fd2cce93d81f8b62efc81f",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/blake2b512+blake2s256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aec547607351f97a14df528e918b5ac3b05bf3abe71af9bc58bc8905fdc57bd8",
+  "size": 5150304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/blake2b512+blake2s256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5a1d273c3e0277043d509185f7541a4b93f9338245aa241eec344bdc98a4760d",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/blake2b512+blake2s256__lo-shake256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256__lo-shake256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256__lo-shake256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "73f14e4045244d3a5e66a439d7028948f29e1af1c2de9d5b07bbb81c2581d41b",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/blake2b512+blake2s256__lo-shake256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256__lo-shake256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256__lo-shake256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "81329b59fa9ba59e8895bf3c10ef44ff077babbad6fd2cce93d81f8b62efc81f",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/blake2b512+blake2s256__lo-shake256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256__lo-shake256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256__lo-shake256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cad9cb55d926c805ada4d326d041343a33eb2b40f41a87b27cec0fe34f354d55",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/blake2b512+blake2s256__lo-shake256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256__lo-shake256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/blake2b512+blake2s256__lo-shake256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5a1d273c3e0277043d509185f7541a4b93f9338245aa241eec344bdc98a4760d",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/camellia128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ab3ab1cd1430a310a1c3e5a1c9adf48ccdfa91237ef60faaeefb5f383fe9deb2",
+  "size": 16304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/camellia128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b6e9328be62b577a64a23aa2801af9deea2c0a1135f816968f7d79b3802968d2",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/camellia128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5b5a47cbc90219531723384048f8a3ca15781086ce62a802aff37516781bc4e6",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/camellia128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6d9348d6b55f2180d84e88115b023725aacb377c1a82ca7d7a5b20fa85b46741",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/camellia128_ctr+camellia256_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_ctr+camellia256_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_ctr+camellia256_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6f1094ec5ecc58c5a062038f8e2f7980833706b998c1c37bb4965d3228ac8440",
+  "size": 16416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/camellia128_ctr+camellia256_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_ctr+camellia256_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_ctr+camellia256_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "21e05079848a00fd97684ec33e7d116bcfeaeb9e5158edf655fa781d483c538c",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/camellia128_ctr+camellia256_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_ctr+camellia256_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_ctr+camellia256_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a81b5ae2bb41e7a939063b5ef4c0ffe43e6ad27b264fa14c8b914b2e4871d3d7",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/camellia128_ctr+camellia256_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_ctr+camellia256_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/camellia128_ctr+camellia256_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "93b49d80f0fd855c7c812e27185e19907a1494238420ec7a500e4f95f3e1b308",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cast5_cbc+chacha20+chacha20_poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0e6b13bef08ee64e6bb91ce8b760f8eff02b2f05ac9c2eaa80d34c48ead9f24b",
+  "size": 16472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cast5_cbc+chacha20+chacha20_poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e52aa62d8ee4b36a152c39736fdb2d7e8b25462d81d83f1c5f32b8d2cf287ec9",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cast5_cbc+chacha20+chacha20_poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1a5e8b66d1c1ce88315623ce3718e49114563ba96c2e5cb559c86ce8340d5442",
+  "size": 5150328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cast5_cbc+chacha20+chacha20_poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f6e12d096c98e2c19a64cec74a65c40485b1832591bfeadd9fa480dabb39cce5",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b61c1782839032cc82a633eb3edff43236d905650d48e587becbf16071814ab7",
+  "size": 16488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e52aa62d8ee4b36a152c39736fdb2d7e8b25462d81d83f1c5f32b8d2cf287ec9",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "def6f03d0ecacbf3b8aeb702808fffb98133a3d541d8a6531c5648bacf881b6b",
+  "size": 5150344,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cast5_cbc+chacha20+chacha20_poly1305__lo-aes256_cfb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f6e12d096c98e2c19a64cec74a65c40485b1832591bfeadd9fa480dabb39cce5",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cmac_aes128+des_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cmac_aes128+des_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cmac_aes128+des_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "be134a703b5ae18e02803998d043c61144599c43e3ee8a1cbfce0ce1d83e3593",
+  "size": 16608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cmac_aes128+des_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cmac_aes128+des_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cmac_aes128+des_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "620ada2f4407f9de1b45f4010d3d0c5fb5d4bbac5e3804007a0e10846844904b",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cmac_aes128+des_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cmac_aes128+des_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cmac_aes128+des_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dade2682dc0d0b52c1a670a665622fff0960583301f5bf166a56315e39bb6d76",
+  "size": 5150272,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/cmac_aes128+des_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cmac_aes128+des_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/cmac_aes128+des_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "800e727bca3cd1fcfa62842a8712bc573b014fd8d9ce998131b3386a2fdfdc15",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/des_ecb+des_ede3_cbc+dh_ffdhe2048",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+dh_ffdhe2048.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+dh_ffdhe2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b53b56099485c02e39a0e89a7bb7699eb96001eb4a404034808e7c699fd10da",
+  "size": 16504,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/des_ecb+des_ede3_cbc+dh_ffdhe2048",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+dh_ffdhe2048.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+dh_ffdhe2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3aee1fc8e1239396c3ba30e13a88f0247034a793848763c2476715023ac0c388",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/des_ecb+des_ede3_cbc+dh_ffdhe2048",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+dh_ffdhe2048.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+dh_ffdhe2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7d0f6647f701a631f124c8e250e196600299442b22bb9186afb096b901a70ad9",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/des_ecb+des_ede3_cbc+dh_ffdhe2048",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+dh_ffdhe2048.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/des_ecb+des_ede3_cbc+dh_ffdhe2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8cf819ab78f1965fd63d6e2712d5b7254815dc38fad08d56eec2e6eaa50ce5d1",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_ffdhe3072",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a42e85fff0c4c4ae058dd80afa83de847809809fbf02cbff5621a17e180a199d",
+  "size": 16008,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_ffdhe3072",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a08acfb013bbbc14d94fd3cfbba915a58487672337d646df7f581490b160ff3f",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_ffdhe3072",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ffcef6533c907f91e64a712e9c4093889da7f75fc448276c5788096d1635b1c0",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_ffdhe3072",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6ad733dce023e10178b8755b53ac6b19949693d26bcf25d904b0f8de1d56d709",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_ffdhe3072__lo-chacha20_poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d49b76ff07373608fb3400939d913fd61808630fa7f66b1f1ab44bd39abdee99",
+  "size": 16024,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_ffdhe3072__lo-chacha20_poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a08acfb013bbbc14d94fd3cfbba915a58487672337d646df7f581490b160ff3f",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_ffdhe3072__lo-chacha20_poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5899b2fd258929031d990a67e66ea4cde0bd4b41ae1850c4a6dab67601b3bf14",
+  "size": 5150288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_ffdhe3072__lo-chacha20_poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6ad733dce023e10178b8755b53ac6b19949693d26bcf25d904b0f8de1d56d709",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_modp2048+dh_modp4096",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a76b81996b356d3e6eb97884f4b143af137058e2bb31e772550462e831b91c2e",
+  "size": 16096,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_modp2048+dh_modp4096",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9f021a40d64166206dc0ff0b978593050ffb44e58a3d839411899a366372359e",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_modp2048+dh_modp4096",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e12a52408ae4e4a2f31bacbc114c0877448348f472a5a1b867942441e6396dae",
+  "size": 5150800,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dh_modp2048+dh_modp4096",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0aab93f13e3ab1acb138bf9df587e656419c5a8b91faa5961198baee5adf7551",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dsa1024_paramgen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa1024_paramgen.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa1024_paramgen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "69ae0cd2b0ac61b8f4361ebf9b39c39e39d541498a10165d8ae381b7993ae334",
+  "size": 16072,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dsa1024_paramgen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa1024_paramgen.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa1024_paramgen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "326ec25d2707633a5d6a9d0672982a2e4152484c8953acae19385a3dc4759c18",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dsa1024_paramgen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa1024_paramgen.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa1024_paramgen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3cf0587b284bd388062555436aade69422794483fc120d5737a1138f87e5eca7",
+  "size": 5150304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dsa1024_paramgen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa1024_paramgen.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa1024_paramgen.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "de3af39c21473376c2d5f477414577a254f7cce5626ccf45a8f45f85ff566426",
+  "size": 4559392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dsa2048_paramgen+dtls12_client",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "362b441e0e769d8c7099f5c4d6d7ecff4a416c2357bba2340cb1782ad7811451",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dsa2048_paramgen+dtls12_client",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1ada6433683235e1f6a1ca730d169cd44e2a74b6100b01b56596c8dda8e161a5",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dsa2048_paramgen+dtls12_client__lo-hmac_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client__lo-hmac_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client__lo-hmac_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f391026dad906e6eec2ebba78eb330e130773cb76e4aa250084d3bb16b10b7b5",
+  "size": 16312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/dsa2048_paramgen+dtls12_client__lo-hmac_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client__lo-hmac_sha256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client__lo-hmac_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1ada6433683235e1f6a1ca730d169cd44e2a74b6100b01b56596c8dda8e161a5",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdh_p256+ecdh_p384+ecdsa_bp256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdh_p256+ecdh_p384+ecdsa_bp256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdh_p256+ecdh_p384+ecdsa_bp256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b576319638c31c31445e74d1d27290c593a8432e459e1e568485a408b19c57b8",
+  "size": 16408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdh_p256+ecdh_p384+ecdsa_bp256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdh_p256+ecdh_p384+ecdsa_bp256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdh_p256+ecdh_p384+ecdsa_bp256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d40fbfaee21dd859c3f53cfc460fce016fd5dc6c6b953a3405fcca86f8890e26",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdh_p256+ecdh_p384+ecdsa_bp256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdh_p256+ecdh_p384+ecdsa_bp256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdh_p256+ecdh_p384+ecdsa_bp256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b90ba0c6edba47f74fb0b33a4914f0f5b9e2cd7e8b09dff01d7bf6e08c3b245f",
+  "size": 5150288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdh_p256+ecdh_p384+ecdsa_bp256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdh_p256+ecdh_p384+ecdsa_bp256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdh_p256+ecdh_p384+ecdsa_bp256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "73840e2b7966dc13a2bfabccf23f39df10c86a989dd5e5b8480b11882831f4bd",
+  "size": 4559328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_bp384+ecdsa_bp512",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c11a2091eb2fbf8285ee68b1ac735a471d9893203e2d635cd1cafd8251f8d98e",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_bp384+ecdsa_bp512",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d23d6c5a6ecfd2c9ab2198742ff91786832b8fb5fb52949ec15eb38322e8f7c5",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_bp384+ecdsa_bp512",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8df1c937c05292d0e74aa7a6b24a9de753d3d1c45a0566339085ee0703b8bf49",
+  "size": 5150280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_bp384+ecdsa_bp512",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bd579b9bf5e8f192d9689ee44d6132c32547b5cc0b6539367a5b081be61b5b24",
+  "size": 4559328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "81f35f28428a40bf790e53783aab73f1c82d43b908df08f5bd3ed2bf808b4c1a",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "de72ca816077069ff573ce0a30485c340e78e239f14a5c8adb9216711fef7e10",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "56af2918d34c48196766b4ee9c6907cb3d6070ef700e94c0274ee0c0ad2cf258",
+  "size": 5150288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "acc090ed37b4722edf6213123f5c4540a2828cb2e04f2e589ea9961a8df04d58",
+  "size": 4559328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a777d30f44cd742f46d49b31a2924d5c629dfb4516b5d3810d63f39bc518c1cc",
+  "size": 16304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "de72ca816077069ff573ce0a30485c340e78e239f14a5c8adb9216711fef7e10",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "84dc280a9beb4b5f525081e28567f4c1a53a3a73067d3a966d5c6a3d49179c73",
+  "size": 5150304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "acc090ed37b4722edf6213123f5c4540a2828cb2e04f2e589ea9961a8df04d58",
+  "size": 4559328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_p521",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_p521.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_p521.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6e0f378bb8bf063c63e139b718648b2dfee9267e8ab28cd937bbe5d232a38a54",
+  "size": 16232,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_p521",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_p521.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_p521.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c3fedefadb30aed8a0e89dd3effacf2ca65c44f09936db784826185dc0b5b165",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_p521",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_p521.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_p521.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8627edc604cd6c394fd5e230232ae3d7d4ad390a832103b09398d21ed98f24a4",
+  "size": 5150232,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ecdsa_p521",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_p521.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_p521.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dfd72b6ac12f269d99f5a86d0ded41a1389f16d1d9fccb1f469ff13745e3b647",
+  "size": 4559328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ed25519+ed448",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ed25519+ed448.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ed25519+ed448.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ce137760db6480e8a3a5fca22745e088cc4f71cc99059d01ee193274bec87e8a",
+  "size": 16504,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ed25519+ed448",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ed25519+ed448.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ed25519+ed448.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "309cb7aa7acb4be470b6d151ba4d88480f57480e857f73825051960767b28140",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ed25519+ed448",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ed25519+ed448.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ed25519+ed448.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "afe0300b8ea962626f7be59be0ee1d907ab83ab3447405c21047b1ca197a9dd5",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ed25519+ed448",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ed25519+ed448.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ed25519+ed448.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5a30fa2da602eb6fbbd5d70b8222c5923130bdf6bd77cd43397fbf3085ee767a",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hkdf_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e06ab920659eade3ce0c15053482bcc3c92c61072cd7d40284eb6771a8046078",
+  "size": 16360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hkdf_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db7343239626e179b04082200f9602ed9d68fa44854b8f390651a1b86c1fc294",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hkdf_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e811e1190b2eb55e43fe962ecf640cb52356b18129bf1107c7f5da88ce72f778",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hkdf_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db903a7d9f1115b850e07132be91f4efc1677751ce6c1cbb4799a1a5d84855f4",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hkdf_sha256__lo-aes128_ocb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256__lo-aes128_ocb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256__lo-aes128_ocb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec00ea877df7c497ca6d3a20553e13aa83482008a00a05617da04fe2832e28f8",
+  "size": 16376,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hkdf_sha256__lo-aes128_ocb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256__lo-aes128_ocb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256__lo-aes128_ocb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db7343239626e179b04082200f9602ed9d68fa44854b8f390651a1b86c1fc294",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hkdf_sha256__lo-aes128_ocb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256__lo-aes128_ocb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256__lo-aes128_ocb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fbdc25166bb4809c061b04361d2baf97dd54d56a681bf90a9e12113973795843",
+  "size": 5150280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hkdf_sha256__lo-aes128_ocb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256__lo-aes128_ocb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256__lo-aes128_ocb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db903a7d9f1115b850e07132be91f4efc1677751ce6c1cbb4799a1a5d84855f4",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hmac_md5+hmac_sha1",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_md5+hmac_sha1.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_md5+hmac_sha1.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3d7450fba8cee6e47bed4b994b880ca26481b4edadb6dd210fd26f89eabd5a7e",
+  "size": 16136,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hmac_md5+hmac_sha1",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_md5+hmac_sha1.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_md5+hmac_sha1.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e2e9823cba8582a8414dea2992dfced4646b83f91ecd4e43ded75b031dc9fb70",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hmac_md5+hmac_sha1",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_md5+hmac_sha1.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_md5+hmac_sha1.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "be042b9ef95dda19caa6add2c78518e38ec1929ddcafd7ef503acd7c1c0a2965",
+  "size": 5150304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hmac_md5+hmac_sha1",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_md5+hmac_sha1.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_md5+hmac_sha1.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e0d7b202f550ea9704a309d19e6a1ce60dfe0d23f4c62930e843d81c9210d9aa",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hmac_sha256+hmac_sha512+idea_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c64f6e42b945711854f3fd0c249f906116f1a5a93245d1eeeb9fba0a4a8e06c",
+  "size": 16496,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hmac_sha256+hmac_sha512+idea_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "05104386af000b9fa07df570c2088c9db8a609c2f85fb24fd9c9cf2cc9c01540",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hmac_sha256+hmac_sha512+idea_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "051645be652f78fe6faf8e6b445c03d19ca991e84f25fc0b092a91a02a5c3f6e",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/hmac_sha256+hmac_sha512+idea_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "117cb8165181d756c2379f155dcf2eed68f34cb1ee38cc3c4b7fc5c6ef835198",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/kbkdf+md4",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e863a7e34c203c272ea52e25ed8f729dbfc841ec68592ede3e08a30024a2f0ea",
+  "size": 16488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/kbkdf+md4",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4497ae57d7c7aa3bae1770982eef256b182a8673253f9ba8b27f8d20246d3695",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/kbkdf+md4",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4af924cb148511e1e8916e90df330b2b2b6c6550b4c5426223f2379fafd1fc4f",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/kbkdf+md4",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6f017360db4aa9bf4dd02b9dd7b581fb544f1a38e40432e27b7b860cf473e2e0",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/kbkdf+md4__lo-aes256_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b480cd5518e39e055cbb4dac61f41c67f5aae11561e2a939d4ede8e61ba71fea",
+  "size": 16504,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/kbkdf+md4__lo-aes256_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4497ae57d7c7aa3bae1770982eef256b182a8673253f9ba8b27f8d20246d3695",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/kbkdf+md4__lo-aes256_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1acbffebf0ea6fd025eb33bb74df5395cea8ec960fad894e7d7eafaae6dd1c26",
+  "size": 5150280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/kbkdf+md4__lo-aes256_ofb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6f017360db4aa9bf4dd02b9dd7b581fb544f1a38e40432e27b7b860cf473e2e0",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/md5+pbkdf2_sha1+pbkdf2_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "505223670f893a8aa8ba62889df7edea641835810b6d58446eaaf8143041db10",
+  "size": 16464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/md5+pbkdf2_sha1+pbkdf2_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3a503c79b136879ccdc71ee3f03bacea43a07d43978fa74a2c424d09e281233b",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/md5+pbkdf2_sha1+pbkdf2_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2c87bddbc2975f8b905e0f2968c5079d26b9b1cccf2f29b5101852d347af1cf2",
+  "size": 5150280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/md5+pbkdf2_sha1+pbkdf2_sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2fb57efb90b0b5c4354214ab3a519a8d3c0a6e5c572267d812720dad7f12a9c0",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/poly1305.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/poly1305.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1992ecc3b7e3a131d95ba66636c6874daf2c1ff1bd65dca2ae9effacd0b3cc13",
+  "size": 16352,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/poly1305.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/poly1305.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ba8d05fbaabce5ef965cb7d7a3d08769c8c07d9457585e37e1c07b52054d6801",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/poly1305.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/poly1305.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cb0d0e47a6422e5f7212e84037199bb1a0fd4b29ef88597327b1b4c163f7cdf6",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/poly1305",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/poly1305.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/poly1305.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6f9fcabde7438a36393daccd30221b3bad63c15b66c1d23c321921e19307b9c5",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rand_bytes+rc2_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "17f51fc2a0f198bfa5b22253b46d9944f81132fac2f90c63815de9ca6ea3fbc7",
+  "size": 16352,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rand_bytes+rc2_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26060ac2fb04d38be8ec267690c3f97b2cdc6d0b711d2a6f14968a806a5c83bd",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rand_bytes+rc2_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "82404df3dcd1f72d85e73636a44cca5968478c8b97761433d7d2e425cc016797",
+  "size": 5150272,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rand_bytes+rc2_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "03cebdf9b6fd577158187c7a1505ba92ce63abab7f04e3ac114ccd621ed1b8f1",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rand_bytes+rc2_cbc__lo-dh_modp2048",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc__lo-dh_modp2048.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc__lo-dh_modp2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c476fc541af37c2d145bff129de062b8757858b692bf022b35bff9a1e509eb65",
+  "size": 16368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rand_bytes+rc2_cbc__lo-dh_modp2048",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc__lo-dh_modp2048.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc__lo-dh_modp2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26060ac2fb04d38be8ec267690c3f97b2cdc6d0b711d2a6f14968a806a5c83bd",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rand_bytes+rc2_cbc__lo-dh_modp2048",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc__lo-dh_modp2048.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc__lo-dh_modp2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "644f4a1f3f91cbaafdf217bf8a4a987294c0e5f1e71067897e00f4174e723329",
+  "size": 5150288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rand_bytes+rc2_cbc__lo-dh_modp2048",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc__lo-dh_modp2048.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rand_bytes+rc2_cbc__lo-dh_modp2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "03cebdf9b6fd577158187c7a1505ba92ce63abab7f04e3ac114ccd621ed1b8f1",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rc4",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc4.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc4.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fca68d46f156b6b9238ce59707ef85419a4647786170908d00ac6f94919d852e",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rc4",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc4.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc4.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d43d9584e3ac433a31e62cdef04674ec5e651a18f8cbf4c1a13a580da33d782e",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rc4",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc4.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc4.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "799ac229e8f39e627bf0b5ddd988a9e7f1990838e363070bd9354ee2973ef3dc",
+  "size": 5150256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rc4",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc4.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rc4.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e757363546a9064dbb967e292c7fe9c6ec15fe7138e6f3ce9bc5068de3da9502",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ripemd160+rsa1024_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "40aa6b93e1ed368ebfb5d1b2b95c3ffc95063f52af339d9668a0413b1bbbcbdb",
+  "size": 16592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ripemd160+rsa1024_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "56f69f915d60a686d181d52409dd271dfdcb8a077fbe8ffbeaf55b8497f7cca2",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ripemd160+rsa1024_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "95992a632934e54db0528ecd4e5943c9cf14154a5664e4de056f9762eae4e1e0",
+  "size": 5150280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/ripemd160+rsa1024_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ripemd160+rsa1024_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c76029a3423ca851d5a2a623728236cbb53e2b8cd2a03adabae53acdc828b17b",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8dc3dd9d60e42b7f5f9af0603cb0ab6078b7fc067530768a27a23a47c8f6847",
+  "size": 16944,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "68b77caf13e991af0699074a8b0070d9143f3d17de4df667da5de3fedadfdc31",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "638e2ec8289318e8ffec332cf1b49612837f7c5d2ff6b961e1c7d6dd24c6962a",
+  "size": 5150392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "292178cfc23f49dfdc6fe58dc0e7d08541308d9425d8f26df5ff1dc5b0519bdc",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "48b0cf06f9e669f263f9b991e2632b579b413032595b1c79d0ac2895626ea725",
+  "size": 16960,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "68b77caf13e991af0699074a8b0070d9143f3d17de4df667da5de3fedadfdc31",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c7e5b141c3d59b31f1a3e33a6d05c25237f3705b76e62f5980dd4eabdb24367f",
+  "size": 5150408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "292178cfc23f49dfdc6fe58dc0e7d08541308d9425d8f26df5ff1dc5b0519bdc",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa3072_pss_sha256+rsa4096_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "63f6598eb6a6b1031b2a9f85c6ef7d83d45275c78a78f00fd33fccf028a016ef",
+  "size": 16808,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa3072_pss_sha256+rsa4096_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "235644b979dddc7ee8bca0ef21809b7b7fcfaf1686f85a25c8d5231c7cc6f5a0",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa3072_pss_sha256+rsa4096_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b35dd17099d6b0accf6aaef28fd6e17bf6852b1d7d6008a6d304f01b93a97dd4",
+  "size": 5150336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa3072_pss_sha256+rsa4096_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "21ebe9173c56fe7dd35179e100de26db72c48fa57d4a97bcd0b2ef3f95e8124f",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa4096_pkcs1_sha512+scrypt+seed_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "de69eb6238b6ed386f83a68fdc17280fd5a773b6504910ef07e47e9dd99dee2b",
+  "size": 17088,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa4096_pkcs1_sha512+scrypt+seed_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0b0188b9f72c4156aa01805ec44e619acf0ed4a390b555916b8ea4d9b1a2a37a",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa4096_pkcs1_sha512+scrypt+seed_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec5ddf2a4538cd9fdb779adc7d1c84e01eae73e6b7a7cf08d791007f22cfcfdc",
+  "size": 5154432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/rsa4096_pkcs1_sha512+scrypt+seed_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa4096_pkcs1_sha512+scrypt+seed_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b77ac59f7a5ec7203ffff4ff6d5dafb245ed2d457d7915e367b103e1aaba2cc8",
+  "size": 4563456,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha1",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a7e18c37b903966afe82a934a799410ec6bdf1b6f2160ca890d701d8de7dfebb",
+  "size": 16272,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha1",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a66f392dbe32dbe442ec4d9c283163d59af6dcc1adaca2e7c361a1c46798447",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha1",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e1a8d101a0e64ed68ce75a5f29d6712336f22883ae9a4ad04179053668c11c8c",
+  "size": 5150256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha1",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ea3d41819e156ee2dd5615d4205f3bcbb8357c7c81249f210367ce5ce3a7701",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha1__lo-sha3_384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1__lo-sha3_384.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1__lo-sha3_384.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "45502da74c0f3e558420edede24eab2da7a03b513f61671e01fec66931a3ecdf",
+  "size": 16288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha1__lo-sha3_384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1__lo-sha3_384.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1__lo-sha3_384.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a66f392dbe32dbe442ec4d9c283163d59af6dcc1adaca2e7c361a1c46798447",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha1__lo-sha3_384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1__lo-sha3_384.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1__lo-sha3_384.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7925f0fe4a1741f3bfc6f7d1b2ae2bb4307df9a67af2bd42c2d85c22fa854717",
+  "size": 5150272,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha1__lo-sha3_384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1__lo-sha3_384.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha1__lo-sha3_384.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ea3d41819e156ee2dd5615d4205f3bcbb8357c7c81249f210367ce5ce3a7701",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha224+sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha224+sha256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha224+sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c5159888098472c5438e266a465445add0cc30bc3956253f01274eb6ba150397",
+  "size": 16368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha224+sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha224+sha256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha224+sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3eb7419e6e181d07f6ff8aae378be8fee7af5b1814c024b08b8862c9bc2581b4",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha224+sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha224+sha256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha224+sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fcca6b3077aa1263b8645845be93ff18fd9fbb27da87c20ccfb4ef23d93afc5d",
+  "size": 5150296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha224+sha256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha224+sha256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha224+sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "66e33574eb1b2e1b4dfd3d4378c572924e65483315fca20f4357d83ec2e8b5d4",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha384.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha384.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e388acfe4869dd38633cb6adc43d9cf227a6074169e5874630f21813d0dff313",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha384.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha384.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a33dabcee5b902f1326dffd76aecd55715315b05ed7815a75b9fafb4b7c8697c",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha384.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha384.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c6c3a31b5f3ff37a7b933a582b2aa08e57fa857d40f9c6dde8d062307b4170b",
+  "size": 5150256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha384",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha384.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha384.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "834c753c9e2064231cbea7395161bf73cda31ad85139a11e35f494a7b5da1ef6",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_224+sha3_256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3658b409853b3cb102e7243664c10733a1b379e21a4e5030fac32f542d080c89",
+  "size": 16376,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_224+sha3_256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "620648e7ffcac23c3ecf8b7f7c09dff64de2160d748e1ad43a45d02109e878c6",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_224+sha3_256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4d35c8608040ec791fc318daf480138db8f7b87975702d0b0b0bf89f7cf752d6",
+  "size": 5150304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_224+sha3_256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2c00ecc7af8adc434098419768118cced8f99e53e63f2e939a4cace6072d2889",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_224+sha3_256__lo-aes128_ecb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256__lo-aes128_ecb.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256__lo-aes128_ecb.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "591cfc78227bb86d1c9edec6cddd70ac5eb8b56b3cad68aaffaaef3dd5f5c391",
+  "size": 16392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_224+sha3_256__lo-aes128_ecb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256__lo-aes128_ecb.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256__lo-aes128_ecb.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "620648e7ffcac23c3ecf8b7f7c09dff64de2160d748e1ad43a45d02109e878c6",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_224+sha3_256__lo-aes128_ecb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256__lo-aes128_ecb.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256__lo-aes128_ecb.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6fc0264f4a513c594d19d7f0786c193f8bdee875f8161418c34613289501200c",
+  "size": 5150320,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_224+sha3_256__lo-aes128_ecb",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256__lo-aes128_ecb.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256__lo-aes128_ecb.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2c00ecc7af8adc434098419768118cced8f99e53e63f2e939a4cace6072d2889",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_384+sha3_512+sha512",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_384+sha3_512+sha512.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_384+sha3_512+sha512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0a07807aa7571de0fab4c9d309883ad4f81e1cf694166c560888ff26b7a00777",
+  "size": 16432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_384+sha3_512+sha512",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_384+sha3_512+sha512.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_384+sha3_512+sha512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5bbd77c18da144d396dad9c6f424afdb2cdbe5c6ce01e34a1f57a6eed3a6bc80",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_384+sha3_512+sha512",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_384+sha3_512+sha512.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_384+sha3_512+sha512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5d8a749213587925d9e9a92aa5485026f21404a91aee8e8a58d15c879ce31cc8",
+  "size": 5150312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha3_384+sha3_512+sha512",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_384+sha3_512+sha512.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_384+sha3_512+sha512.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "04110610a2c4d29c144e10f26e636d43e6f40d4ccab70fefb35e412863c2a425",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha512_224+sha512_256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha512_224+sha512_256.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha512_224+sha512_256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "926227de95b64802fbf089d28ff2e03ed1e36c9f492d1c47c9e0e75963ec781a",
+  "size": 16384,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha512_224+sha512_256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha512_224+sha512_256.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha512_224+sha512_256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ca995fd03997ede349776a87f5361705979390701318fae5383f80ac422641ef",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha512_224+sha512_256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha512_224+sha512_256.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha512_224+sha512_256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "78bdaf532a02a352375c7f4092ab0a63e1d5e4336ee22fd8611ed33db47a635b",
+  "size": 5150304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sha512_224+sha512_256",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha512_224+sha512_256.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha512_224+sha512_256.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "28e36bbb5c2e04ffc455afcf5074f9e67445c2a745eef829113dda834934d9c4",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6d5c4d0a3ef024fd499c1bc3d69b6ca364e4879d94113056a60055b4249a9e56",
+  "size": 16664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4a499205bc862e915300ad5e46690105d8b56b6286358b3cce06c9f60c15bd61",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "059408f48a05883c3f2dfd2ba6ba6fc9c99a7d7eefe1c9f3795b65ae2959ea92",
+  "size": 5150312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9c2c49d46b820c8b3d7fa97f32e362940649600aa31a0065fec1342e543e1644",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen__lo-camellia128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5309389d17e69f949d86836cdb87ddf6049fbb754c5026332bf1af350fb3ca57",
+  "size": 16688,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen__lo-camellia128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4a499205bc862e915300ad5e46690105d8b56b6286358b3cce06c9f60c15bd61",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen__lo-camellia128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7d4a7ade64a2db99cc45a0351fbeb3b504a43d118d01c2e8aedd961b1e10a50f",
+  "size": 5150336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen__lo-camellia128_cbc",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9c2c49d46b820c8b3d7fa97f32e362940649600aa31a0065fec1342e543e1644",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sm3",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm3.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm3.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "07121aff6298c9e4d605e8516681532542e0e9f6f4be96c1b4d9651a73fe340a",
+  "size": 16272,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sm3",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm3.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm3.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1219e3625aa53de824a7925a69f0443c638397f2da3fa2542347b885865f2f43",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sm3",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm3.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm3.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "657de2168618c869a9b7e7097a43da5b7afc11ce4fbf8befb446d08583e881d3",
+  "size": 5150256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sm3",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm3.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm3.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e5105b14e9bad5279a7cbd7b1ddd513ff0dd089b97fbbf4804b3c65003944e99",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sm4_cbc+tls12_client",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm4_cbc+tls12_client.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm4_cbc+tls12_client.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eac448ffc87754d44545632e6a873ce498249e37cede12a52076cb3abca0c72e",
+  "size": 16512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/sm4_cbc+tls12_client",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm4_cbc+tls12_client.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm4_cbc+tls12_client.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a4af9632d20d336899732f32a48da10a77fb82e108a6c494dff60b11c0ce0f20",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/whirlpool",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8265ff1f927e5230fcd5d07c6d4975fe296038a27af773169af7a31e09c67963",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/whirlpool",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "deb00c43a9190a3bcf0a9a04715ca452ee4b78833155190bb844e918d251ef91",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/whirlpool",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fd253b045f7f5f9ded77d3337decc9120fff6aca81f01326ddec64af3570249d",
+  "size": 5150264,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/whirlpool",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f98866ab328b08225d8f582e059689dd14cd6a96f0f8efafbd0a297fcf7be490",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/whirlpool__lo-dsa2048_paramgen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "143ad1f10187b58a4b7e1c6ebe1c01e7ee88cb8ff3fcc672e6c8802f2ed0003f",
+  "size": 16304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/whirlpool__lo-dsa2048_paramgen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "deb00c43a9190a3bcf0a9a04715ca452ee4b78833155190bb844e918d251ef91",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/whirlpool__lo-dsa2048_paramgen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7dcfea4d5e10c66325a9261f74ccf4250649274054fe8e995e4362623316cd4f",
+  "size": 5150280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/whirlpool__lo-dsa2048_paramgen",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f98866ab328b08225d8f582e059689dd14cd6a96f0f8efafbd0a297fcf7be490",
+  "size": 4559360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/x25519+x448",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/x25519+x448.dyn.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/x25519+x448.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1ead8ab22724b86ed7d137524837f8fb5370c58ba4328e51a8c7a5c791c7cc26",
+  "size": 16512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/x25519+x448",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/x25519+x448.dyn.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/x25519+x448.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c1510ddf54d1f3bccca78af354a06f86fac41c4ded635b896ae5ea4a37fcc0f6",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/x25519+x448",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/x25519+x448.static.unstripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/x25519+x448.static.unstripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cdcce1da490e21075f2e97b39ac0ed0ccc87e45ffc66265e87d184587f5ef778",
+  "size": 5150304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_openssl-3.3.2",
+  "group": "app/openssl-3.3.2/x25519+x448",
+  "id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/x25519+x448.static.stripped",
+  "licences": [
+   "Apache-2.0"
+  ],
+  "path": "native/apps/openssl-3.3.2/x86_64-gcc-O2/x25519+x448.static.stripped",
+  "recipe": "generators/native/programs.py (lib openssl-3.3.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9776c3b4fa1e9795a39fcbf24c47c074f1605a060e23fbcb459939163c211ecc",
+  "size": 4559360,
+  "type": "small-app"
+ }
+]

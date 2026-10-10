@@ -1,0 +1,102 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "AES-OCB",
+  "BLAKE2b",
+  "BLAKE2s",
+  "Blowfish",
+  "CAST5",
+  "CMAC",
+  "Camellia",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "DES",
+  "DH",
+  "DSA",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC",
+  "MD2",
+  "MD4",
+  "MD5",
+  "Poly1305",
+  "RC2",
+  "RC4",
+  "RIPEMD-128",
+  "RIPEMD-160",
+  "RIPEMD-256",
+  "RSA",
+  "SEED",
+  "SHA-1",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "SHAKE128",
+  "SHAKE256",
+  "Tiger",
+  "Twofish",
+  "Whirlpool"
+ ],
+ "arch": "aarch64",
+ "build": {
+  "arch": "aarch64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibTomCrypt 1.18.2 built by generators/native/libs.py (aarch64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 12: dsa_make_key(&p, find_prng(\"sprng\"), 28, 256, &k)",
+   "family": "DSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "OS-RNG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 12: dsa_make_key(&p, find_prng(\"sprng\"), 28, 256, &k)",
+   "family": "RNG",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libtomcrypt-1.18.2/dsa_2048",
+ "input_id": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.static.unstripped",
+ "libraries": [
+  {
+   "name": "LibTomCrypt",
+   "version": "1.18.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "596b6f8c99c4ec026859464d6309d5626d834174eacd2cfbaef60401118afaf7",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

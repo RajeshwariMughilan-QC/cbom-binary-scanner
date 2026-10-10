@@ -1,0 +1,56 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 83: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+   "family": "HKDF",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 83: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/hkdf_sha256",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "db7343239626e179b04082200f9602ed9d68fa44854b8f390651a1b86c1fc294",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

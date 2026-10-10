@@ -1,0 +1,81 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-XTS",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_aes_xts_setkey_enc(&x, kk, 256)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_aes_setkey_enc(&c, K, 256)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 49: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 256)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 59: address of mbedtls_hkdf stored in a volatile sink, never called",
+   "family": "HKDF",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 59: address of mbedtls_hkdf stored in a volatile sink, never called",
+   "family": "SHA-2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm__lo-hkdf_sha256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d75832da5456acbe3f8d426d86cf39ec5fd24656473d640e36d5e3b514dd4d1a",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

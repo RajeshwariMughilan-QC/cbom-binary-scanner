@@ -1,0 +1,103 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256k1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_ec_sign(NID_secp384r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: ossl_ec_sign(NID_secp384r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 99: address of EVP_shake128 stored in a volatile sink, never called",
+   "family": "SHA-3",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128",
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-shake128.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "de72ca816077069ff573ce0a30485c340e78e239f14a5c8adb9216711fef7e10",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

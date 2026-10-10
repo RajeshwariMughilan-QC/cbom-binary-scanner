@@ -204,11 +204,11 @@ def names_to_canon(libdir, names):
 
 
 def build_programs(libs):
-    em = Emitter("native_programs")
     logf = []
     for libdir in libs:
         if libdir not in FAMILIES or not (BLIBS / libdir).exists():
             continue
+        em = Emitter(f"native_programs_{libdir}")
         kind, disp, licence, own, syslibs = FAMILIES[libdir]
         reg = registry(kind)
         ver = LOCK[libdir]["version"]
@@ -292,9 +292,9 @@ def build_programs(libs):
                             also_present=also, licences=[licence],
                             reproducible=True)
         em.flush()
+        print("emitted", len(em.ids), "program inputs for", libdir, flush=True)
     (WORK / "compile_failures.log").write_text("\n".join(f"{a}\n{b}\n" for a, b in logf))
-    em.flush()
-    print("emitted", len(em.ids), "program inputs;", len(logf), "compile failures logged", flush=True)
+    print(len(logf), "compile failures logged", flush=True)
 
 
 def build_libraries(libs):

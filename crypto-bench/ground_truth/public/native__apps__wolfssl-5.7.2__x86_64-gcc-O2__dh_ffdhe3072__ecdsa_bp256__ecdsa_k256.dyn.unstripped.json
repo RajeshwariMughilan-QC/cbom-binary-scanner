@@ -1,0 +1,91 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DH-ffdhe3072",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_DhSetNamedKey(&d, WC_FFDHE_3072)",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_ecc_make_key_ex(&g, 32, &k, ECC_BRAINPOOLP256R1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "brainpoolP256r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "brainpoolP256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_ecc_make_key_ex(&g, 32, &k, ECC_BRAINPOOLP256R1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Hash-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_ecc_make_key_ex(&g, 32, &k, ECC_BRAINPOOLP256R1)",
+   "family": "DRBG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256K1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256k1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256K1)",
+   "family": "EC-curve",
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/dh_ffdhe3072+ecdsa_bp256+ecdsa_k256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0e1b43ace1e378e2fc10606db1098ed372540b0a1293e3ce6e25170aab1d53ac",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

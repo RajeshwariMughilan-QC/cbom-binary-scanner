@@ -1,8 +1,22 @@
 {
  "also_present": [
+  "AES-256-GCM",
+  "Argon2i",
   "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
   "Ed25519",
+  "HKDF",
+  "HMAC",
+  "Poly1305",
+  "SHA-256",
+  "SHA-512",
+  "Salsa20",
+  "SipHash",
   "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305",
   "XSalsa20-Poly1305",
   "scrypt"
  ],
@@ -16,6 +30,7 @@
   "opt": "O2"
  },
  "categories": [
+  "library-version",
   "native-api",
   "native-constants",
   "native-symbols"

@@ -1,0 +1,33 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Small program linked against sqlite-3.46.1 (dyn), a library with no cryptography; built by generators/negatives/gen_negatives.py against the pinned build from generators/native/libs.py.",
+ "findings": [],
+ "group": "neg/libprog_sqlite",
+ "input_id": "negatives/native/libprog_sqlite/x86_64-gcc-O2.dyn",
+ "libraries": [
+  {
+   "name": "sqlite",
+   "version": "3.46.1"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "66d414eabc0c2ff97498bfe3a330bbdb73a0ca8215f3bcf4bcf023ed111297cb",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "decoy",
+  "dynamic-link",
+  "gcc",
+  "no-crypto-library",
+  "unstripped"
+ ],
+ "type": "negative"
+}

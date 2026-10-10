@@ -1,0 +1,97 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 84: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 3072,
+    "padding": "PSS"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 84: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 88: ossl_rsa_keygen(4096)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 93: EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+   "family": "RSA",
+   "params": {
+    "key_bits": 4096,
+    "padding": "PKCS1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 93: EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-ECB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 103: address of EVP_aes_128_ecb stored in a volatile sink, never called",
+   "family": "AES",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/rsa3072_pss_sha256+rsa4096_keygen+rsa4096_pkcs1_sha512__lo-aes128_ecb",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen+rsa4096_pkcs1_sha512__lo-aes128_ecb.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "154066701ee487040a9d12228b3f11908cf3e73ddea6a71d071f3c76e04d9a1c",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

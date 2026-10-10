@@ -1,0 +1,118 @@
+{
+ "also_present": [
+  "AES-128",
+  "AES-128-GCM",
+  "AES-192",
+  "AES-192-GCM",
+  "AES-256",
+  "AES-256-GCM",
+  "CAST5",
+  "CMAC",
+  "Camellia-128",
+  "Camellia-128-GCM",
+  "Camellia-192",
+  "Camellia-256",
+  "Camellia-256-GCM",
+  "ChaCha20-Poly1305",
+  "GOST-R-34.11-94",
+  "HMAC-MD5",
+  "HMAC-RIPEMD-160",
+  "HMAC-SHA-1",
+  "HMAC-SHA-224",
+  "HMAC-SHA-256",
+  "HMAC-SHA-384",
+  "HMAC-SHA-512",
+  "HMAC-SM3",
+  "HMAC-Streebog-256",
+  "HMAC-Streebog-512",
+  "MD2",
+  "MD4",
+  "MD5",
+  "RC2",
+  "RIPEMD-160",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "SM3",
+  "SM4",
+  "Streebog-256",
+  "Streebog-512"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Yarrow",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
+   "family": "RNG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 44: address of sha1_init stored in a volatile sink, never called",
+   "family": "SHA-1",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/nettle-3.10/yarrow_rng__lo-sha1",
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.static.stripped",
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "756354fe624ba27534d821e32edd5c6ba09028936f22063fe237c555aa2ef91d",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "linked-only-variant",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

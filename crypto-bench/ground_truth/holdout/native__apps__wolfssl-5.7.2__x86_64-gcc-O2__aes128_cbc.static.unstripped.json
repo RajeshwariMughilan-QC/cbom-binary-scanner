@@ -1,0 +1,99 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-192",
+  "AES-256",
+  "AES-CCM",
+  "AES-CFB",
+  "AES-GCM",
+  "AES-OFB",
+  "AES-SIV",
+  "AES-XTS",
+  "BLAKE2b",
+  "BLAKE2s",
+  "CMAC",
+  "Camellia",
+  "ChaCha20",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "DSA",
+  "ECC",
+  "Ed25519",
+  "Ed448",
+  "GMAC",
+  "HMAC",
+  "HMAC-MD5",
+  "HMAC-SHA-224",
+  "HMAC-SHA-256",
+  "HMAC-SHA-384",
+  "HMAC-SHA-512",
+  "MD2",
+  "MD4",
+  "MD5",
+  "Poly1305",
+  "RC4",
+  "RIPEMD",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-3",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHAKE128",
+  "SHAKE256",
+  "SipHash",
+  "XChaCha20"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_AesSetKey(&a, K, 16, IV, AES_ENCRYPTION)",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/aes128_cbc",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_cbc.static.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "20bdccd70179786fed170fe66fa779dbada92a5bd0be121e4e9745bbd7c6fcc5",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

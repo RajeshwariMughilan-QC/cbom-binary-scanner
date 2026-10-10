@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DH-ffdhe2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: MBEDTLS_DHM_RFC7919_FFDHE2048_P_BIN",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-modp2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 46: MBEDTLS_DHM_RFC3526_MODP_2048_P_BIN",
+   "family": "DH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DTLS",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 51: MBEDTLS_SSL_TRANSPORT_DATAGRAM",
+   "family": "Protocol",
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/dh_ffdhe2048+dh_modp2048+dtls_client",
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3df4873d2b8ffc041b83feba1b00d925abd12fa7aec94ac621f77e4b1d251445",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

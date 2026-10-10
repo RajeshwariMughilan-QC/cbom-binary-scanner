@@ -1,0 +1,752 @@
+[
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/aarch64-gcc-O2/falcon_1024.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/aarch64-gcc-O2/falcon_1024.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant aarch64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bc8615b9f35166f35144f4559bd22094b92a5ec8c5e07f213f48be364ac7a290",
+  "size": 70432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/aarch64-gcc-O2/falcon_1024.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/aarch64-gcc-O2/falcon_1024.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant aarch64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0e4cb632725a6d26b7d59a3da15a945288eebe37b03cf17773bd1773d6e21694",
+  "size": 67416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/aarch64-gcc-O2/falcon_1024.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/aarch64-gcc-O2/falcon_1024.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant aarch64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "060a7bcc431a47cc2b7c67745806de775511d647dc1eb5872342a913a447f22f",
+  "size": 1951280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/aarch64-gcc-O2/falcon_1024.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/aarch64-gcc-O2/falcon_1024.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant aarch64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2fcb81864faf92f0d67a8e04c938c1af798561cbf398d8482b91ad6be3b83de1",
+  "size": 1706808,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a2524d9353f81a4ff6802ae474f24e8b567240ddb78790cccf557e45624f1fd7",
+  "size": 16312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d00afedb880360f8a5fedd8ec95de4290d9491a3837ae2e17a75a0c264f24369",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "42155f40edecd96e43e868c5bb9dda8aeebfd264bbe57629be0a2740214a19f2",
+  "size": 8200128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/falcon_1024.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3d313995311c226de8f4c27d4839b3d44eb6d60a5dfe445c03d77e32b938efae",
+  "size": 7646184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_1024.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_1024.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a7b7431437365f27da25cc7c82ea0c4e08d27ab888789b41524b2d245f726fc7",
+  "size": 16104,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_1024.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_1024.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9de33aea07355a39b999dbe9976aef6ec5623cba4e8669a535acaed6ad12b756",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_1024.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_1024.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f8a143e7938001665e16e08709741c2d35041485de514732f2befb304757eecb",
+  "size": 5962488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_1024.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_1024.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "67b54dca136e179087fb2b56e6c70c14d01f9243b4d42ad63329942272546e67",
+  "size": 5627040,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2-nohw/falcon_1024.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2-nohw/falcon_1024.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2-nohw, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a7b7431437365f27da25cc7c82ea0c4e08d27ab888789b41524b2d245f726fc7",
+  "size": 16104,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2-nohw/falcon_1024.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2-nohw/falcon_1024.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2-nohw, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9de33aea07355a39b999dbe9976aef6ec5623cba4e8669a535acaed6ad12b756",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2-nohw/falcon_1024.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2-nohw/falcon_1024.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2-nohw, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "366416fbe949d291e058f9915a79890ad6afedb783af64c9de9765f50c4e4008",
+  "size": 5962488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2-nohw/falcon_1024.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2-nohw/falcon_1024.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2-nohw, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e09982579f242633c8bcde127d72ce90a2315640b9e281e02e2c67c518d1ccbf",
+  "size": 5627040,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_512+frodokem_640_aes",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7d69b5e7e3e1b44d62b42b47bb05d1eb93d29cf02ef8efd9908c49fb4ddc2a95",
+  "size": 16232,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_512+frodokem_640_aes",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fa3df8cfb014a2c9bbd8e1a5d558f0bef9eafb17a9e668ac0aca0471957467e2",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_512+frodokem_640_aes",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "76b079797949c98079e8f0c8cb00e9ef07a819d93954672ff760538620dabc97",
+  "size": 8200048,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/falcon_512+frodokem_640_aes",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a38b420049c29d505b6b850984a6b35f29ea4acf5deeef8ad58d91cdd10cb611",
+  "size": 7646184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/kyber_1024+kyber_512+kyber_768",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b622fa49f75b48edc5959f35ab5e6a5844ecd06c848d8d385e41daaa0d040975",
+  "size": 16160,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/kyber_1024+kyber_512+kyber_768",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "91a72172e0ef409a5b71fb5e8e97f193f481f269ba2b7a56619c22d103483929",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/kyber_1024+kyber_512+kyber_768",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b334b80fb8a026c6de358129136558f85defbb807318e0fbb03424fafd7bf4c1",
+  "size": 2587984,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/kyber_1024+kyber_512+kyber_768",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6f9ebe35f1a86abda125973d2902d4caa5dd526482f0016b6db2f9474d9369fd",
+  "size": 2345576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/mceliece_348864+ml_dsa_44",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/mceliece_348864+ml_dsa_44.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/mceliece_348864+ml_dsa_44.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2383f549b4acc38e345c887bfca62b538fb4a7ddfbbf7fac805ee8e19b15e9e5",
+  "size": 16368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/mceliece_348864+ml_dsa_44",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/mceliece_348864+ml_dsa_44.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/mceliece_348864+ml_dsa_44.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "65bac9fa4270de8c686be588f0631670630e568688e2a2afb3be8d5379fe5b91",
+  "size": 8200184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/mceliece_348864+ml_dsa_44",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/mceliece_348864+ml_dsa_44.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/mceliece_348864+ml_dsa_44.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c3ceff095d50558b23e45e9982525a22f2c0ebf616e1ada66553c41cae9f4800",
+  "size": 7646184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/mceliece_348864+ml_dsa_44",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/mceliece_348864+ml_dsa_44.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/mceliece_348864+ml_dsa_44.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4a5ec8442688ffefa7eebe4714804671d7188bbbcd5d2d8cc9d2c583d517388c",
+  "size": 16232,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/mceliece_348864+ml_dsa_44",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/mceliece_348864+ml_dsa_44.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/mceliece_348864+ml_dsa_44.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "201a4227fbe23095c2168f22f896e42950d77bddda077f514781a9023b9b9b4c",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/mceliece_348864+ml_dsa_44",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/mceliece_348864+ml_dsa_44.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/mceliece_348864+ml_dsa_44.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ea38917c242fbf9e3eb8e75d6dfcd3830fa2b0ba43b24896881b0355a62daeb",
+  "size": 8200048,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/mceliece_348864+ml_dsa_44",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/mceliece_348864+ml_dsa_44.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/mceliece_348864+ml_dsa_44.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "128308099bcff74adb3365adaf48e1405994aee0e141dc8b34cc4b08f16df5d5",
+  "size": 7646184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_dsa_65+ml_dsa_87+ml_kem_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "25c680f0f3cb8e2808805441411bbc7fc01d0ac7041e29f3d37944aeec524bbf",
+  "size": 16272,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_dsa_65+ml_dsa_87+ml_kem_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "59909beea5e417daa92e35285f04139431d58f755fe3173c098c99078634c4e6",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_dsa_65+ml_dsa_87+ml_kem_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eb81a5aa80b608c1a617e53c14a136d9051af98712400f568c4672d4f8b0d419",
+  "size": 8200088,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_dsa_65+ml_dsa_87+ml_kem_1024",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_dsa_65+ml_dsa_87+ml_kem_1024.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8e19adc8ba1a53c239aede011cc9369421893a41550fc9bb64e9e8fe26dcb6b4",
+  "size": 7646184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_512",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5af2a5e4da1cff227983816d0674192de19ed7716757a6accf37850bdca62fc4",
+  "size": 16104,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_512",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f411071c0d97f17f169b83987405b75b9a8ef98fd6514e880a398cae44670281",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_512",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e3d959c3e9ab0cdf55864ac10cde8415d8740f8bb61ed3db63e506e23ef0dc09",
+  "size": 2587928,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_512",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4fa2aef438e4cb80d6e4cb0aeacdd10a00a8ef485d9ce3ae454eb29e3cedba79",
+  "size": 2345576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_768+sphincs_sha2_128s",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/ml_kem_768+sphincs_sha2_128s.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/ml_kem_768+sphincs_sha2_128s.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "056ee19c471dccd1c0b28e1942f6871b3ad003ac6d8ab723b5793c979f10380b",
+  "size": 16376,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_768+sphincs_sha2_128s",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/ml_kem_768+sphincs_sha2_128s.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/ml_kem_768+sphincs_sha2_128s.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6030ed2f88c274d4c50432fde6617acbdd5de3371b51279c83b6fd62a14014f8",
+  "size": 8200192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_768+sphincs_sha2_128s",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/ml_kem_768+sphincs_sha2_128s.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O0/ml_kem_768+sphincs_sha2_128s.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88ab112f15b66bd5a04ebf27230068b5df70988cf188c4f09c7c529293ba7891",
+  "size": 7646184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_768+sphincs_sha2_128s",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "194ec6050502900d259199abd859f97d65aac9c75da615d087f2fbe56134ae96",
+  "size": 16232,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_768+sphincs_sha2_128s",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "38e14a5a6acaebadcf12885ba3396e6444c945a782df64b1c60c9d9fc549cba0",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_768+sphincs_sha2_128s",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "adaf4eaf4dc4ae2e57595bc5ca046b742962ff261aeef3f841440831c3978ca8",
+  "size": 8200048,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/ml_kem_768+sphincs_sha2_128s",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dd9ba4b243da8cb47cbccac3a78b27821cf1f2d5c53487022e2d52acebe6c1bc",
+  "size": 7646184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/sphincs_shake_256f",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.dyn.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "efeed377d6970e17f80408d67a47bb6ab291adad58db62a39a39297925f0eaca",
+  "size": 16112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/sphincs_shake_256f",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.dyn.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "345cbe6f39705f4f91397b093ee3778212804de6901bc954757d862285041763",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/sphincs_shake_256f",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.static.unstripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.static.unstripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d40db84ee702deea7820da777735eb94dd88a41b3b1f85c7b025b02b87ae7dba",
+  "size": 5962488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_liboqs-0.11.0",
+  "group": "app/liboqs-0.11.0/sphincs_shake_256f",
+  "id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.static.stripped",
+  "licences": [
+   "MIT"
+  ],
+  "path": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.static.stripped",
+  "recipe": "generators/native/programs.py (lib liboqs-0.11.0, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf50954e6b51a2e7e7fd79a9c4ebf9a5117134b5616082873e7bdeba4af05cba",
+  "size": 5627040,
+  "type": "small-app"
+ }
+]

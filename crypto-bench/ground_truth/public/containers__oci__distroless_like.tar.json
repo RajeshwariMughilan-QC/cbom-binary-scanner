@@ -1,0 +1,79 @@
+{
+ "also_present": [
+  "AES-256-GCM",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Ed25519",
+  "HKDF",
+  "HMAC",
+  "Poly1305",
+  "SHA-256",
+  "SHA-512",
+  "Salsa20",
+  "SipHash",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305",
+  "XSalsa20-Poly1305",
+  "scrypt"
+ ],
+ "categories": [
+  "containers"
+ ],
+ "derivation": "Distroless-style image: one static binary, no shell, no package manager, no config. Built by generators/archives/gen_archives.py from generated components box_x25519+chacha20poly1305_ietf+generichash.static.unstripped; expectation is the union of the components' own ground truth.",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
+   "family": "XDH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "XSalsa20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
+   "family": "Salsa",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 11: crypto_aead_chacha20poly1305_ietf_encrypt(",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 15: crypto_generichash(",
+   "family": "BLAKE2",
+   "usage": "called"
+  }
+ ],
+ "group": "arch/oci/distroless_like",
+ "input_id": "containers/oci/distroless_like.tar",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "05cfea5eaf530826fbb7fe590da70cae74b70fef3bd904e0f48255240aba8c4e",
+ "split": "public",
+ "tags": [
+  "archive",
+  "distroless",
+  "oci"
+ ],
+ "type": "container"
+}

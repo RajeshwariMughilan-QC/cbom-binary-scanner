@@ -1,0 +1,45 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Camellia-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_CamelliaSetKey(&c, K, 16, IV)",
+   "family": "Camellia",
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/camellia128_cbc",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/camellia128_cbc.dyn.stripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5c665cc47c9457dfe73bf71e5f90f48534b084d066483f70c01fa4832a4f34a0",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

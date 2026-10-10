@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "Os"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibTomCrypt 1.18.2 built by generators/native/libs.py (x86_64-gcc-Os). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 12: tc_hash(&sha1_desc)",
+   "family": "SHA-1",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 16: tc_hash(&sha224_desc)",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 20: tc_hash(&sha256_desc)",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+ "input_id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "LibTomCrypt",
+   "version": "1.18.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6a8d6a7d2039cc5031ca5e276b5c8c6e01ea1b0344c1439db551e531cef04917",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "Os",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

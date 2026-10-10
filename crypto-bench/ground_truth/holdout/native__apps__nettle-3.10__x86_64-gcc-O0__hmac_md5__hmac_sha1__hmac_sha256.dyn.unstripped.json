@@ -1,0 +1,94 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: hmac_md5_set_key(&c, 16, K)",
+   "family": "HMAC",
+   "params": {
+    "hash": "MD5"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: hmac_md5_set_key(&c, 16, K)",
+   "family": "MD5",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: hmac_sha1_set_key(&c, 16, K)",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: hmac_sha1_set_key(&c, 16, K)",
+   "family": "SHA-1",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: hmac_sha256_set_key(&c, 16, K)",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: hmac_sha256_set_key(&c, 16, K)",
+   "family": "SHA-2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/nettle-3.10/hmac_md5+hmac_sha1+hmac_sha256",
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O0/hmac_md5+hmac_sha1+hmac_sha256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ed1909b490898ce427fc09749b17cf3c92cae616820482715fd8962cb69cd7d5",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

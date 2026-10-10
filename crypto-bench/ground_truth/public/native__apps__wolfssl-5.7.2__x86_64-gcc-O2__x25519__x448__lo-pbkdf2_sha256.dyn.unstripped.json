@@ -1,0 +1,81 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_curve25519_make_key(",
+   "family": "XDH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Hash-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_curve25519_make_key(",
+   "family": "DRBG",
+   "usage": "called"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_curve448_make_key(",
+   "family": "XDH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 52: address of wc_PBKDF2 stored in a volatile sink, never called",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 52: address of wc_PBKDF2 stored in a volatile sink, never called",
+   "family": "SHA-2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/x25519+x448__lo-pbkdf2_sha256",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8717939a1d134d66f38be93fd40bfe8df1787cc9cbe289c6b69d1edfd962b165",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

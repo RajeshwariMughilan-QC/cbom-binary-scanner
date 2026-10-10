@@ -1,0 +1,180 @@
+{
+ "also_present": [
+  "AES-256-GCM",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Ed25519",
+  "HKDF",
+  "HMAC",
+  "Poly1305",
+  "SHA-256",
+  "SHA-512",
+  "Salsa20",
+  "SipHash",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305",
+  "XSalsa20-Poly1305",
+  "scrypt"
+ ],
+ "categories": [
+  "certs",
+  "config-tls",
+  "containers"
+ ],
+ "derivation": "OCI layout, three layers. Built by generators/archives/gen_archives.py from generated components box_x25519+chacha20poly1305_ietf+generichash.static.unstripped, strong_tls12_13.conf, rsa2048_sha256.crt; expectation is the union of the components' own ground truth.",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
+   "family": "XDH",
+   "usage": "called"
+  },
+  {
+   "algorithm": "XSalsa20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
+   "family": "Salsa",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 11: crypto_aead_chacha20poly1305_ietf_encrypt(",
+   "family": "ChaCha",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 15: crypto_generichash(",
+   "family": "BLAKE2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1.2. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1.3. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "ECDH",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "ECDSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-CHACHA20-POLY1305. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "ChaCha",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
+   "family": "SHA-2",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "file rsa2048_sha256.crt inside the archive: generating command: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
+   "family": "RSA",
+   "params": {
+    "key_bits": 2048
+   },
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "file rsa2048_sha256.crt inside the archive: signature hash set by `-sha256` in: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
+   "family": "SHA-2",
+   "usage": "present"
+  }
+ ],
+ "group": "arch/oci/multi_layer",
+ "input_id": "containers/oci/multi_layer.tar",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6946b8240406370322bbe6d3f7a8d9ed340a3c07f75acbc48707dcd709ec3456",
+ "split": "public",
+ "tags": [
+  "archive",
+  "multi-layer",
+  "oci"
+ ],
+ "type": "container"
+}

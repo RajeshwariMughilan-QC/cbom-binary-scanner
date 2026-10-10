@@ -1,0 +1,58 @@
+{
+ "also_present": [
+  "Argon2d",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "EdDSA",
+  "Poly1305",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "clang",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "library-version",
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Monocypher 4.0.2 built by generators/native/libs.py (x86_64-clang-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "XChaCha20-Poly1305",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 9: crypto_aead_lock(",
+   "family": "ChaCha",
+   "usage": "called"
+  }
+ ],
+ "group": "app/monocypher-4.0.2/aead_xchacha20poly1305",
+ "input_id": "native/apps/monocypher-4.0.2/x86_64-clang-O0/aead_xchacha20poly1305.static.stripped",
+ "libraries": [
+  {
+   "name": "Monocypher",
+   "version": "4.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "55188e3253091c2bb0425b89230b89c28e52622d59f56a800adf6d06d8daeac0",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O0",
+  "clang",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,62 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_AesCcmSetKey(&a, K, 16)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CTR",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_AesSetKey(&a, K, 16, IV, AES_ENCRYPTION)",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 52: address of wc_InitBlake2b stored in a volatile sink, never called",
+   "family": "BLAKE2",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr__lo-blake2b",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr__lo-blake2b.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "768f1abdb612b00787ccb530d5d10caffe411675a44dbf0e6034060566405cf4",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,302 @@
+[
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/aarch64-gcc-O2/argon2d.dyn.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/aarch64-gcc-O2/argon2d.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant aarch64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0499387c5f124103ef8fd708d22cac8980b995497d1fcbf98932b95b9c5d5b1b",
+  "size": 73920,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/aarch64-gcc-O2/argon2d.dyn.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/aarch64-gcc-O2/argon2d.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant aarch64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "58bcb5a81ebf366bff4bdd873d6acabf5b36c131415f0b07490cc4879960a85e",
+  "size": 67416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/aarch64-gcc-O2/argon2d.static.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/aarch64-gcc-O2/argon2d.static.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant aarch64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a1726710e4fa3ffee7d4d24a9586f61a97d2800606b7ea3c0e982ac7fbafd7cc",
+  "size": 73920,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/aarch64-gcc-O2/argon2d.static.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/aarch64-gcc-O2/argon2d.static.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant aarch64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "58bcb5a81ebf366bff4bdd873d6acabf5b36c131415f0b07490cc4879960a85e",
+  "size": 67416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.dyn.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3c34c65761bab6a8775d5856ee1003f1495183b3448053e5f4a7d7f911d3a4d2",
+  "size": 52616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.dyn.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O0, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4f2bd809d533e16a0bce0fc1426670a93b4536cb65139cdbd152fd96c1ec55c6",
+  "size": 47160,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.static.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.static.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "19aa0cda6d9e1e06c05fd84c865b0b659a7c63f7d715847df6914e0435e92bb1",
+  "size": 52616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.static.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O0/argon2d.static.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4f2bd809d533e16a0bce0fc1426670a93b4536cb65139cdbd152fd96c1ec55c6",
+  "size": 47160,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2d.dyn.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2d.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e937c75cf3ece10e9180582c55a9781bde21162d9babf0970534206e9370afe9",
+  "size": 39576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2d.dyn.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2d.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9c7f189ce35fb87ef581f6c85f2ebb79f07abfc18cb68adbeae472fb84b1e343",
+  "size": 34872,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2d.static.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2d.static.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "39298fc19fcf2f1120d806690fbd15be5b8e5856126309f941c9480d3e8b802a",
+  "size": 39584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2d.static.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2d.static.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9c7f189ce35fb87ef581f6c85f2ebb79f07abfc18cb68adbeae472fb84b1e343",
+  "size": 34872,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2i+argon2id",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.dyn.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "98824900bc5765ce724fdaaa69adbb4e27e604928a289b693d8d4350dc4efb79",
+  "size": 39592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2i+argon2id",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.dyn.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6dbbe71431ed6c9fb877c798d2bff46207e055c729b6d95fcdba6f07ff4c48a3",
+  "size": 34872,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2i+argon2id",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.static.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.static.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3eb45e6110efcb6bbb1c94e5d3b6f43d1f8580bc831fa135dbca112233027e0f",
+  "size": 39592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2i+argon2id",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.static.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.static.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6dbbe71431ed6c9fb877c798d2bff46207e055c729b6d95fcdba6f07ff4c48a3",
+  "size": 34872,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2i+argon2id__lo-argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.dyn.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6b01021d452e9ce2de628f093e3c53d743cf50b361a4f52435004115fc291829",
+  "size": 39600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2i+argon2id__lo-argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.dyn.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6dbbe71431ed6c9fb877c798d2bff46207e055c729b6d95fcdba6f07ff4c48a3",
+  "size": 34872,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2i+argon2id__lo-argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.static.unstripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.static.unstripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1f7b1aa8f4bdb45b3ecceebca2fbf30cf417c26d6ec1ecc2a20ea61116a36cd3",
+  "size": 39600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_argon2-20190702",
+  "group": "app/argon2-20190702/argon2i+argon2id__lo-argon2d",
+  "id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.static.stripped",
+  "licences": [
+   "CC0-1.0 OR Apache-2.0"
+  ],
+  "path": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.static.stripped",
+  "recipe": "generators/native/programs.py (lib argon2-20190702, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6dbbe71431ed6c9fb877c798d2bff46207e055c729b6d95fcdba6f07ff4c48a3",
+  "size": 34872,
+  "type": "small-app"
+ }
+]

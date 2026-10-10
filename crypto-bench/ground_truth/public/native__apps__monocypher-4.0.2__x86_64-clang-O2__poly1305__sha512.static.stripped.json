@@ -1,4 +1,16 @@
 {
+ "also_present": [
+  "Argon2d",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "EdDSA",
+  "Poly1305",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305"
+ ],
  "arch": "x86_64",
  "build": {
   "arch": "x86_64",
@@ -9,6 +21,7 @@
   "opt": "O2"
  },
  "categories": [
+  "library-version",
   "native-constants"
  ],
  "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Monocypher 4.0.2 built by generators/native/libs.py (x86_64-clang-O2). Static programs list the library's own algorithm listing as also_present (not scored).",

@@ -1,0 +1,2192 @@
+[
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/aarch64-gcc-O2/aes128_ccm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/aarch64-gcc-O2/aes128_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant aarch64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f988cbde1329f60e3f695c2de99b3b218410355353d9d82f007bdc9c029014e2",
+  "size": 70752,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/aarch64-gcc-O2/aes128_ccm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/aarch64-gcc-O2/aes128_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant aarch64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a9e7a04a1664d026bddf095c17460a5cd5bedd5625f3609cea2ccaec89f113c4",
+  "size": 67544,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/aarch64-gcc-O2/aes128_ccm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/aarch64-gcc-O2/aes128_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant aarch64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a47a8ac0be564c5745eb68d537fda040b97220f2ca3dd146f6cb68908fd8e6b",
+  "size": 355720,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/aarch64-gcc-O2/aes128_ccm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/aarch64-gcc-O2/aes128_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant aarch64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "521cd48e78f5ce786d6dd34168d2f93164f8418391464af2142a235b687e780f",
+  "size": 67624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/armv7-gcc-O2/aes128_ccm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/armv7-gcc-O2/aes128_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant armv7-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "933c2399b8f51f1e94984c66b965f87433d3b7deff1bca3a8785874d985860f3",
+  "size": 8196,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/armv7-gcc-O2/aes128_ccm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/armv7-gcc-O2/aes128_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant armv7-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6dbfbfd212fb6791f4b54ae578585db58b5fc4c86d93a2326ba7cfa231378b9b",
+  "size": 5596,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/armv7-gcc-O2/aes128_ccm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/armv7-gcc-O2/aes128_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant armv7-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7f09a1e13c69f78485a4a0cfb27579d5e2cf8d19f46947c9bf7cb57aa8997849",
+  "size": 260536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/armv7-gcc-O2/aes128_ccm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/armv7-gcc-O2/aes128_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant armv7-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8d6406377c2b9efbd5d28e3648c328a37752e83e1d118a1ee2d913fd04ecbeb",
+  "size": 62984,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant i386-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b0e0f0a40ec7ac8f0c3778fa2fcd47d41dfcfbae77243c53c365512e765199cf",
+  "size": 15296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant i386-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "30c92dd0d781be17fa85a463ad78ab465983889130a89409e4268706afc6516f",
+  "size": 13752,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant i386-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6730206750ec771d7603951a05895287520443eb89c6da98ce3f895a10048c57",
+  "size": 124360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant i386-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fbe4405358e00f8d06f345ae595674780e55a95e326b9408fea719ba11e14b53",
+  "size": 26040,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/aes128_ccm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/aes128_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a61598b1e87070e367cbc7139c3305e4bb0c22cd16e5f871f63a038b727afb45",
+  "size": 16368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/aes128_ccm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/aes128_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2d47678362f9a09f8decf716987114e61a791443a13fb05939663833193c99b5",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/aes128_ccm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/aes128_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f120c9de33b7c67f130bff3237f220c18ec1a609fa015e6faa35d480a4ceb155",
+  "size": 189312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/aes128_ccm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/aes128_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8866692448bce022fbcc43ce88061b9d153ba33be40460e9ea5e4d363d04e762",
+  "size": 55608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ccm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b0cb28e6bf3e0b0a409a0aa402957314d0b0b22a4f0bfc904125c49ccc920502",
+  "size": 16336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ccm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0fb85e859789666b80e4975a7bc54d4f452d1cbfb5b02a1a5995fb0ed519ea1c",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ccm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a96dd2e4a6eff8e0f87bcfd2a75d4e3c69b3bf6cb7d6608a8eda0832a125cda4",
+  "size": 228800,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ccm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d7e7fa0a11038bd795e10cb01347db140b811c8e0d56f9c984951538c456a944",
+  "size": 55608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2-nohw, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b0cb28e6bf3e0b0a409a0aa402957314d0b0b22a4f0bfc904125c49ccc920502",
+  "size": 16336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2-nohw, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0fb85e859789666b80e4975a7bc54d4f452d1cbfb5b02a1a5995fb0ed519ea1c",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2-nohw, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ff35563a60bfa5cec9caf4ab02e098f91f1eb08825caa43397673383f11d185",
+  "size": 138256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2-nohw/aes128_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2-nohw, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3ade962629f6d808c1cdb24af8b97f599bbfa2ed25c5df0397a88ecc1f773d5e",
+  "size": 26824,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "769d171d6a0f3feaf96ba69f0f1f8ab1d45d3566423c39b3a1ea05fcdba26b70",
+  "size": 16664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "448abbd04fad317c30a6a435cc4db31630f79a7b067b672a5a805275f48c1c06",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f9a9c713e5d517db47127e41abf9743e6dad027e9fc54cbcd6eadddf8eed617c",
+  "size": 218448,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3aeff4eee7d39c2ad8e47a3580aeea3276fa1ba1d91d9d5e1a6f4941f4dd4976",
+  "size": 51512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm__lo-blowfish",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "10df27eddd2a5c4500b8f0508359d27dc423494c4ca4008575a5fc6a01990ef9",
+  "size": 16672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm__lo-blowfish",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "448abbd04fad317c30a6a435cc4db31630f79a7b067b672a5a805275f48c1c06",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm__lo-blowfish",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e77f4e3c4fda32948b6015bb9e2e1bb2c36585a253075685c4761b0b26d4484e",
+  "size": 218464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm__lo-blowfish",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3aeff4eee7d39c2ad8e47a3580aeea3276fa1ba1d91d9d5e1a6f4941f4dd4976",
+  "size": 51512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes192_ctr+aes256_ccm+aes256_ctr",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3afb0ae5c3d4343c8ea7d28064c2735ed9cb0925ebabb96b5c3da87c1504c93b",
+  "size": 16680,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes192_ctr+aes256_ccm+aes256_ctr",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec4de29f6456b08d104bdac240131205ddcf0d72d5832607c0bae6394f087289",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes192_ctr+aes256_ccm+aes256_ctr",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "77c5f2c349227abc8f03cfea14f4f8f33f8a9700eddc3fac54184705948dca64",
+  "size": 230392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes192_ctr+aes256_ccm+aes256_ctr",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes192_ctr+aes256_ccm+aes256_ctr.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a870469fb8ecd1deda2ebf70294151a2782de8d3dd363540f6ce0e54b357154a",
+  "size": 55608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes256_gcm+arcfour",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/aes256_gcm+arcfour.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/aes256_gcm+arcfour.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fa61a5182ddf71aa16870ba3df58aa6345c8957c1d04171743aae599cc71833d",
+  "size": 16632,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes256_gcm+arcfour",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/aes256_gcm+arcfour.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/aes256_gcm+arcfour.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "735bde80cf4949fe90a1dd233c0b08c06553b22224ecaed2ecd9727481979ded",
+  "size": 183384,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes256_gcm+arcfour",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/aes256_gcm+arcfour.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/aes256_gcm+arcfour.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "43b84fd2a7a1943a4b2ccdafa6432bcc0b02ef71d5dd0d6591754ffe5439e80e",
+  "size": 55608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes256_gcm+arcfour",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes256_gcm+arcfour.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes256_gcm+arcfour.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "81fc06fad7c4fb00733006a624edd5a4731b3fd536a2e1718e54614eee0b2a2b",
+  "size": 16640,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes256_gcm+arcfour",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes256_gcm+arcfour.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes256_gcm+arcfour.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8b5062765cc5c96e527f1cffdd46d45880096974f50bcf520b6d4caadb0391b8",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes256_gcm+arcfour",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes256_gcm+arcfour.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes256_gcm+arcfour.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b915a936e2237aef3e19cd5b4b3299869eeb5b65f99f6d1d0ceca91febd77546",
+  "size": 215624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/aes256_gcm+arcfour",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes256_gcm+arcfour.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/aes256_gcm+arcfour.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "83faa9e5a36f39b306c0f97e83cf6d0230e985ae43baa99cf0c0943afc5b0212",
+  "size": 51512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f9a0cf5d14018113173e98d3d8e1e99c67bce5ab99baebfc90ed29c6d5560fd8",
+  "size": 16592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "03a2bd8c2f4e84b3ecb4ef4182d8237e3bdfc86ec8a17bcfd4c356309d5ee417",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "01df67657d486cab6d178eb6dd2c055f55b68d0c3db41bef65e6804ec228a7a4",
+  "size": 118768,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "58314eb9ace3a0505985a4cee7991e8fc03ee5d9c73cfcafec34d22c0b61e926",
+  "size": 30920,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc__lo-sha3_256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8aba9b04983a164527374ec646923503cd298a85b7330ec58ed43946a96b5c58",
+  "size": 16608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc__lo-sha3_256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "03a2bd8c2f4e84b3ecb4ef4182d8237e3bdfc86ec8a17bcfd4c356309d5ee417",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc__lo-sha3_256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2650c828c81d61e5d524b0d04706c6606face24fb6aa913c0473edcf0186a016",
+  "size": 118784,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc__lo-sha3_256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "58314eb9ace3a0505985a4cee7991e8fc03ee5d9c73cfcafec34d22c0b61e926",
+  "size": 30920,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1295887b3703d84a05e2d01ddea483e8902599e5691635cde39e0cdd25fce996",
+  "size": 16368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a2e9333a369df3d187eec22c998a6348d25fa86afdd2e6437e69c988338755c5",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "11ee1a0c83c344a7706fd3f783cd5c3f2f2b91015c58e7339d2df16a653da795",
+  "size": 68816,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0f24a222e85763f16a3b41c751bfe24fdfdcdf1adf924bd37c449c27092f826c",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20_poly1305+cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a09cb998fa07bc43cae9a349b1da54998f4670b677c000d89d76de8e2fa5ed41",
+  "size": 16680,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20_poly1305+cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a8d63e40d088a8d160c94164c14cc06955386461847e1d8f6d6f59c4cd7551fa",
+  "size": 195040,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20_poly1305+cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/chacha20_poly1305+cmac_aes128.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "914860ca2d4c4420144455061c1c57f09bb42e2bb7e8d0b98c12224e1099a481",
+  "size": 55608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20_poly1305+cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8a4bbb0a7302a7e48d0e37ecd2e8562cd74c5f072ccb569dc4ddaa4da0927c9",
+  "size": 16600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20_poly1305+cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "17e62699d7c9d5fe3beede1e691fb6729ce78631eecaf167c3f1e10d70cd6c13",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20_poly1305+cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1c42a87de5c4373e02cdcb0928c20ad4ad2d3bd880902f6d137d65a901d03a71",
+  "size": 228128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/chacha20_poly1305+cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cee221637ca07fe355df721ce58b93689ac168a854a5f92b33f5002ce65c7ee7",
+  "size": 51512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e678f9c1c0b019446275222eb23fb4868b0e6abc2c8f2486eb72933dd66b7632",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a39050dc733fb49b7e15d9640b4ae585f5ad76e80afa72d1fc9e775f20468d3f",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d40c5643e308cbf517ed4ff4442d2f1d33e3d97fce2f136ca9caabc03c645c98",
+  "size": 101120,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e15d58f56bb8269c22e64a09675a3367fdd6451259988c22e558aad002d827a9",
+  "size": 26824,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des__lo-camellia256_cbc",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d0f1460902fa8e7133ba4e0003919a8841f1ed21935e9511b7b1ccfbcb9e8f65",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des__lo-camellia256_cbc",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a39050dc733fb49b7e15d9640b4ae585f5ad76e80afa72d1fc9e775f20468d3f",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des__lo-camellia256_cbc",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fab891bec27f599d7084a015bccdf830c6312cd47e7b5d84c55096483b6c84a3",
+  "size": 101144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des__lo-camellia256_cbc",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e15d58f56bb8269c22e64a09675a3367fdd6451259988c22e558aad002d827a9",
+  "size": 26824,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des3+gosthash94",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des3+gosthash94.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des3+gosthash94.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4098a2b881d6e33c9b0fabdd30e93e3caa51ebd8f8abfc2f9426caf2ab70b99f",
+  "size": 16496,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des3+gosthash94",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des3+gosthash94.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des3+gosthash94.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "616e1e8c8ebc0a1afcd71983efe77afda1101eda81a8ad3cd367de629987e51d",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des3+gosthash94",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des3+gosthash94.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des3+gosthash94.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7db247be31625b388de1caf80dcaa16a96f8ca45ef3651fe4b48479294061ffc",
+  "size": 147192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/des3+gosthash94",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/des3+gosthash94.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/des3+gosthash94.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "76ddc4f74da1cae3b76a9a8353c8f86f1b66400b82e3cf0c6bdd3cef76a778ab",
+  "size": 39112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_md5+hmac_sha1+hmac_sha256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/hmac_md5+hmac_sha1+hmac_sha256.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/hmac_md5+hmac_sha1+hmac_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ed1909b490898ce427fc09749b17cf3c92cae616820482715fd8962cb69cd7d5",
+  "size": 16856,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_md5+hmac_sha1+hmac_sha256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/hmac_md5+hmac_sha1+hmac_sha256.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/hmac_md5+hmac_sha1+hmac_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8f5be4cbc70c4ec1970ec3a645808fcbb37c5a260ad749cdffc960b7b824e05",
+  "size": 212456,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_md5+hmac_sha1+hmac_sha256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/hmac_md5+hmac_sha1+hmac_sha256.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/hmac_md5+hmac_sha1+hmac_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7afca8bbfeefa43bd493e58bf8b74657bee7b540957b8fba4a014684bbea0eb5",
+  "size": 63880,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_md5+hmac_sha1+hmac_sha256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_md5+hmac_sha1+hmac_sha256.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_md5+hmac_sha1+hmac_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4f674596339d64ab6e86bc20e280a6f19baa35b019f9f341f9a282a056fc5fec",
+  "size": 16840,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_md5+hmac_sha1+hmac_sha256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_md5+hmac_sha1+hmac_sha256.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_md5+hmac_sha1+hmac_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20105f15a4d6727a98acdbe3c4cf1d7fe964981031a4bed50b183fc00f310f74",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_md5+hmac_sha1+hmac_sha256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_md5+hmac_sha1+hmac_sha256.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_md5+hmac_sha1+hmac_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "452317fab17665588a29060d45d222f28f6119eb3f32feff92c8576f72a8f65c",
+  "size": 250152,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_md5+hmac_sha1+hmac_sha256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_md5+hmac_sha1+hmac_sha256.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_md5+hmac_sha1+hmac_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e355063ac9c291f9a933c2ce523824e06353ebe61b6297fc5b65c09ba3d234e",
+  "size": 59784,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_sha512+md4",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0806eb5c41d0e7ef267e9f982be1ddddb19d54d6be461ea777d81e1a6cbbb09a",
+  "size": 16560,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_sha512+md4",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c6ad5edef02e73e1708e090bc543af08749cf28de24c49b4443396aaac08d60d",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_sha512+md4",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "38bb42b2e3c7edeaa3b3213179e717988a664a3bc26190dd5988b0623222ee59",
+  "size": 240840,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_sha512+md4",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb0bba2f9659e1de55e8a525a7211249407fb4d5ae566c7b0e7e2596906ac7dd",
+  "size": 63880,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_sha512+md4__lo-aes128_gcm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf4689d8748f33612082686936c4412f72c2338a366d835329b1b1de2000667f",
+  "size": 16568,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_sha512+md4__lo-aes128_gcm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c6ad5edef02e73e1708e090bc543af08749cf28de24c49b4443396aaac08d60d",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_sha512+md4__lo-aes128_gcm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a6dad9b1ea0a97efe07149472aafe9dc586415532585ef4d0fdae17dbd1ad1e2",
+  "size": 240848,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/hmac_sha512+md4__lo-aes128_gcm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb0bba2f9659e1de55e8a525a7211249407fb4d5ae566c7b0e7e2596906ac7dd",
+  "size": 63880,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/md5+pbkdf2_sha256+ripemd160",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "40771a4c8583f11b3e0c1efda0c92547cfa894392138ce6c24fb0aef48d88369",
+  "size": 16488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/md5+pbkdf2_sha256+ripemd160",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20dd0ab323dfc8ff3b47b03b7aaabbaa45efa97d95ec286691e5f39f5831db86",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/md5+pbkdf2_sha256+ripemd160",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a45b32c2139e1e007a5cb35da1db575a46723fc505fc3cdce2957e0f3f1b42b7",
+  "size": 271128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/md5+pbkdf2_sha256+ripemd160",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a103d1eb982d3fc9b6efee64314a4b926408bedba2d8b7cd8a8bb6ec641a0030",
+  "size": 63816,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/salsa20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/salsa20.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/salsa20.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3735b2b2719ae9c4955d20e1e2e664190b68c8db0e2103d5aa043974382472df",
+  "size": 16408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/salsa20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/salsa20.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/salsa20.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "55509aeb46ce35a01024d4bc93e7a9c7dcb103510d1495aa2f4982ca0406a424",
+  "size": 65528,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/salsa20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/salsa20.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/salsa20.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9c7a34c91417715d23d47b56af466aa36520a1286a4e904c490ec2a8f40d0e88",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/salsa20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a41166e41bd66d4583f3eeee7abb8d8773869702169d317e688141f52d8bb5a5",
+  "size": 16376,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/salsa20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "267c360da0326510f5c347b06432e8fac4535970e161f7752567e468e26c0d29",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/salsa20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "87cc419739e1964205915abd346eb2fcf957e43d05bf49b62ddcfaf851917def",
+  "size": 68224,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/salsa20",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0a4e5bf55713b4969bc5bab47d73a8228b3c6071bed7e196d8ba2c65ff18de9a",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/serpent256+sha1",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6b7d8f1903c350b03452e3e8ccac946bb0154046b1c287ce1495cc0d06c4a110",
+  "size": 16496,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/serpent256+sha1",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "74e8bdfa643b61f25b22a059c6c7e82982aaf41b6a70b8fde0cdafc4a5cff685",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/serpent256+sha1",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aae6a7b9a4dab9aba910b7e1823f91a07867c2fa8e481eddb87e3fa674c96faf",
+  "size": 226272,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/serpent256+sha1",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88e1ee5b4df8308c324ecf630eef729130bd9101488e93510d0a9e269edf315b",
+  "size": 55608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/serpent256+sha1__lo-hmac_md5",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1d9e41b6aea57d2bdc40d6a1add348b4ec71c81425f5b1d88e57bc90f12b6084",
+  "size": 16512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/serpent256+sha1__lo-hmac_md5",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "74e8bdfa643b61f25b22a059c6c7e82982aaf41b6a70b8fde0cdafc4a5cff685",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/serpent256+sha1__lo-hmac_md5",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5f92df50725fb7e92d892712d592f37d54aa62e4ae44722a131b6a251d99aa7a",
+  "size": 226288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/serpent256+sha1__lo-hmac_md5",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "88e1ee5b4df8308c324ecf630eef729130bd9101488e93510d0a9e269edf315b",
+  "size": 55608,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha224",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha224.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha224.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3ca6579464b6dafd657044462868ed80f63f81b5da5af726867e45bfc0871b44",
+  "size": 16248,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha224",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha224.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha224.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f6ce2acddf7e39df0be0c82a60ecffb9a305c2790fa2c58ae04de51748514ef2",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha224",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha224.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha224.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7c1c0674acaa97b7f1d1fb35f1f93282a840b3235a0c2389ea690dddbd4ca654",
+  "size": 195968,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha224",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha224.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha224.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b66347c3c8deb548f7c84d43bef981385bbe007663d6ad3859507a977250829a",
+  "size": 47352,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha256+sha384",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/sha256+sha384.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/sha256+sha384.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a5816cd1bd61eaecd46c913802d9c4b49155944452f20660605403424c88bcfa",
+  "size": 16600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha256+sha384",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/sha256+sha384.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/sha256+sha384.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ae51ffdb79b32f939aa18436b0303d8f9d4c979cb4720ef81b9b7a50cdb46ec1",
+  "size": 188880,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha256+sha384",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/sha256+sha384.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/sha256+sha384.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cde30c6dfb88c4e6af81d5f275f85293fb6cbad40eca6488b84ce1040c91adae",
+  "size": 63800,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha256+sha384",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha256+sha384.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha256+sha384.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "392e0e3b4b330fa6739879a87cdb4c5088c260069f63c7ff4a7afbfa9cdf6e40",
+  "size": 16416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha256+sha384",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha256+sha384.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha256+sha384.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4a3fc6fafc5933795cc374e7558bc287724f454e29717b3ddcaace3dff3848d8",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha256+sha384",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha256+sha384.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha256+sha384.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0d9f642a35c238f5a295f6c8d1572e0a72a9ea6c39dda3e6b29f90a1cf193941",
+  "size": 220024,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha256+sha384",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha256+sha384.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha256+sha384.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "60ed9835276097e34b24e7f976a310d0506ecd46ea3091da2f65501034477d50",
+  "size": 59640,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4162ddb59b3e0f25eae53dd15ee5a959e2dfbcce4e5189b88e5984740f20cd8d",
+  "size": 16672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b6742a85b49123200d39b19fe66d47e6685126b7571b125dc16f950164803111",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "71d0f1e9993ce2e22fea7224632d9cce15b38a98fce3be6ce0e4447b0074b420",
+  "size": 224864,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ee52a07605f67706d3db662e6cb52f97939bef2882c545f967ee3570a4ad6c89",
+  "size": 59640,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512__lo-aes256_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512__lo-aes256_ccm.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512__lo-aes256_ccm.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b0a1b4c4d554739ef936c7c740b153ebe4b0c46d1ae3465b457b3dfbc620eb9d",
+  "size": 16688,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512__lo-aes256_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512__lo-aes256_ccm.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512__lo-aes256_ccm.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b6742a85b49123200d39b19fe66d47e6685126b7571b125dc16f950164803111",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512__lo-aes256_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512__lo-aes256_ccm.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512__lo-aes256_ccm.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8092f420c9185d6b4ba3a9f675e661429e9d121ab21726edca22a2cd398d00cf",
+  "size": 224880,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512__lo-aes256_ccm",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512__lo-aes256_ccm.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512__lo-aes256_ccm.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ee52a07605f67706d3db662e6cb52f97939bef2882c545f967ee3570a4ad6c89",
+  "size": 59640,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha512_256+siv_cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha512_256+siv_cmac_aes128.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha512_256+siv_cmac_aes128.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d640bb0a97b24fc609b0a75e4fbff4257447b95ad059f288997120efc5f554a7",
+  "size": 16576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha512_256+siv_cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha512_256+siv_cmac_aes128.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha512_256+siv_cmac_aes128.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3a2bab7352b478347ff92e3166e4385c05a230f0a14ca5f2e33c0e67dce6d3bf",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha512_256+siv_cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha512_256+siv_cmac_aes128.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha512_256+siv_cmac_aes128.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6281d2bb25e2dfe4a9033b2402030e06a0cd3c6fde63783d72571037f204a24d",
+  "size": 266200,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/sha512_256+siv_cmac_aes128",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha512_256+siv_cmac_aes128.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/sha512_256+siv_cmac_aes128.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0806a8cf0157a802410ea191851e712325373a3b1ca80b2b696366e83aee8e08",
+  "size": 63880,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/streebog256+streebog512+twofish256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/streebog256+streebog512+twofish256.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/streebog256+streebog512+twofish256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "69a78f297beed12ce05f4022ad9d1bd5b54bb39e862dd5def9a40bb9fdaab594",
+  "size": 16752,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/streebog256+streebog512+twofish256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/streebog256+streebog512+twofish256.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/streebog256+streebog512+twofish256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "862d030250190a422185584c0e4a929728da1ebb78f251803e3078eed680ddab",
+  "size": 96936,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/streebog256+streebog512+twofish256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O0/streebog256+streebog512+twofish256.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O0/streebog256+streebog512+twofish256.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "352344075167c3ee907ec0c375a7c9bdb3c1796c1510247e6fd4e286c7cd2adb",
+  "size": 39192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/streebog256+streebog512+twofish256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/streebog256+streebog512+twofish256.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/streebog256+streebog512+twofish256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e718d88db9142b27f60e478e0fdaa1737cbc40e602f0c3b95963cad0acfcfc96",
+  "size": 16736,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/streebog256+streebog512+twofish256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/streebog256+streebog512+twofish256.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/streebog256+streebog512+twofish256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b0fd32eeeb9ec134401655b1c1ca1e1d2ee3e36f0222c162fbe5220171aa159b",
+  "size": 14536,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/streebog256+streebog512+twofish256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/streebog256+streebog512+twofish256.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/streebog256+streebog512+twofish256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "da568e42fc217562225f9b44446a0b743b7d32013ab63670f01bc4ae8dd722de",
+  "size": 111480,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/streebog256+streebog512+twofish256",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/streebog256+streebog512+twofish256.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/streebog256+streebog512+twofish256.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "14e37a43059381d0b6e982134089adf4882d48178a2fd0a1ce203c93cda8065a",
+  "size": 35096,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/yarrow_rng",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f50bcaa6f50df7810324be31a846a61b836be65645c0932c4205ba0613242205",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/yarrow_rng",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92906d88e336a050eecf2d6e57cdb4cbc05389245429c5ece2d7da8c97d99c58",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/yarrow_rng",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "044c478a688bfbcb7163d8c33c07463b2dcab362326e793aba875259c9f65d4c",
+  "size": 216480,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/yarrow_rng",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "756354fe624ba27534d821e32edd5c6ba09028936f22063fe237c555aa2ef91d",
+  "size": 51448,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/yarrow_rng__lo-sha1",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.dyn.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "becbe111890a323f23768a9100fa417d505a2a177a1330ec48f399e7b4d40017",
+  "size": 16304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/yarrow_rng__lo-sha1",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.dyn.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92906d88e336a050eecf2d6e57cdb4cbc05389245429c5ece2d7da8c97d99c58",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/yarrow_rng__lo-sha1",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.static.unstripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.static.unstripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "614ff6aac78efb3bd9c554e9867a1b98a274d4f853d559a9625567736fb7e028",
+  "size": 216488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_nettle-3.10",
+  "group": "app/nettle-3.10/yarrow_rng__lo-sha1",
+  "id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.static.stripped",
+  "licences": [
+   "LGPL-3.0-or-later OR GPL-2.0-or-later"
+  ],
+  "path": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.static.stripped",
+  "recipe": "generators/native/programs.py (lib nettle-3.10, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "756354fe624ba27534d821e32edd5c6ba09028936f22063fe237c555aa2ef91d",
+  "size": 51448,
+  "type": "small-app"
+ }
+]

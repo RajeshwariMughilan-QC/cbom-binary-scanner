@@ -1,0 +1,92 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp521r1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "family": "EC-curve",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 90: EVP_PKEY_ED25519",
+   "family": "EdDSA",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 99: address of EVP_whirlpool stored in a volatile sink, never called",
+   "family": "Whirlpool",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/ecdsa_p384+ecdsa_p521+ed25519__lo-whirlpool",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521+ed25519__lo-whirlpool.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "537d20e0fa3fb2e2cd2e8f04af4c289272ce1adfa02c9753670b6c47459df19a",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

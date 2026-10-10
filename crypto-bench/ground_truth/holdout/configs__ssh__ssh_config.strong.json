@@ -84,6 +84,14 @@
    "evidence": "sshd_config: HostKeyAlgorithms lists rsa-sha2-512. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "RSA",
    "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SSH-2",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "the file sets `Protocol 2`. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "Protocol",
+   "usage": "config_enabled"
   }
  ],
  "group": "cfg/ssh_config/strong",

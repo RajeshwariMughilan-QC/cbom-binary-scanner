@@ -1,0 +1,33 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Small program linked against lz4-1.10.0 (dyn), a library with no cryptography; built by generators/negatives/gen_negatives.py against the pinned build from generators/native/libs.py.",
+ "findings": [],
+ "group": "neg/libprog_lz4",
+ "input_id": "negatives/native/libprog_lz4/x86_64-gcc-O2.dyn.stripped",
+ "libraries": [
+  {
+   "name": "lz4",
+   "version": "1.10.0"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "SHA-256",
+  "xxHash"
+ ],
+ "negative": true,
+ "sha256": "9bbb1ba8c940fe9aabb59d4d886ca2f55841cdd47f8e1136403ef3a6b587c412",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "decoy",
+  "dynamic-link",
+  "gcc",
+  "no-crypto-library",
+  "stripped"
+ ],
+ "type": "negative"
+}

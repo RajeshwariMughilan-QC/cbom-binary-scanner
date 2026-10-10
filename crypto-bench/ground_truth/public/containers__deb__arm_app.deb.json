@@ -1,0 +1,174 @@
+{
+ "also_present": [
+  "AES-256-GCM",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Ed25519",
+  "HKDF",
+  "HMAC",
+  "Poly1305",
+  "SHA-256",
+  "SHA-512",
+  "Salsa20",
+  "SipHash",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305",
+  "XSalsa20-Poly1305",
+  "scrypt"
+ ],
+ "categories": [
+  "config-ssh",
+  "containers"
+ ],
+ "derivation": "Debian package built with dpkg-deb. Built by generators/archives/gen_archives.py from generated components aes256gcm.static.unstripped, sshd_config.weak_cbc; expectation is the union of the components' own ground truth.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "file aes256gcm.static.unstripped inside the archive: generated source line 7: crypto_aead_aes256gcm_encrypt(",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: Ciphers lists aes128-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: Ciphers lists 3des-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "3DES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: Ciphers lists aes256-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: MACs lists hmac-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: MACs lists hmac-md5. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "params": {
+    "hash": "MD5"
+   },
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: KexAlgorithms lists diffie-hellman-group1-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DH",
+   "params": {
+    "group": "modp1024"
+   },
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: KexAlgorithms lists diffie-hellman-group14-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DH",
+   "params": {
+    "group": "modp2048"
+   },
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: HostKeyAlgorithms lists ssh-rsa. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "RSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: HostKeyAlgorithms lists ssh-dss. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DSA",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SSH-2",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "file sshd_config.weak_cbc inside the archive: the file sets `Protocol 2`. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "Protocol",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "arch/deb/arm_app",
+ "input_id": "containers/deb/arm_app.deb",
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0b2b931d5911dba731e631da2409151aeffee750f1d03fd663614319aa50531c",
+ "split": "public",
+ "tags": [
+  "archive",
+  "deb",
+  "package"
+ ],
+ "type": "container",
+ "weaknesses": [
+  {
+   "id": "ssh-cbc-cipher",
+   "source": "CPNI-957037 / OpenSSH deprecation of CBC ciphers (CVE-2008-5161)"
+  },
+  {
+   "id": "weak-mac-sha1",
+   "source": "NIST SP 800-131A Rev.2 (SHA-1 legacy use)"
+  },
+  {
+   "id": "weak-mac-md5",
+   "source": "RFC 6151 (HMAC-MD5 legacy)"
+  },
+  {
+   "id": "weak-kex-dh-lt-2048",
+   "source": "RFC 7919 / Logjam (finite-field DH < 2048 bits)"
+  },
+  {
+   "id": "ssh-sha1-kex",
+   "source": "OpenSSH 8.8 release notes (ssh-rsa SHA-1 signatures disabled)"
+  },
+  {
+   "id": "ssh-dsa-hostkey",
+   "source": "OpenSSH 7.0 release notes (ssh-dss disabled by default)"
+  }
+ ]
+}

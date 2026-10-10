@@ -1,0 +1,65 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-CFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_aes_256_cfb128()",
+   "family": "AES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 89: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "family": "ECDSA",
+   "params": {
+    "curve": "secp256k1"
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 89: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "family": "EC-curve",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/aes256_cfb__lo-ecdsa_k256",
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e50a8247f4118cda800032f17a473a4538bea17e3f328a0bbe01d1ae8920a037",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

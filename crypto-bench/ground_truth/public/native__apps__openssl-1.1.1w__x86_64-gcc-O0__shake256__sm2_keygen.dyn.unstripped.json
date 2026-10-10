@@ -1,0 +1,53 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: EVP_shake256()",
+   "family": "SHA-3",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SM2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: EVP_PKEY_SM2",
+   "family": "SM2",
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/shake256+sm2_keygen",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/shake256+sm2_keygen.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b0404047af5ed5c85ea9dd17a8df69567e122703ed10dabc4d24a370bfba893a",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,46 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": false,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2-nohw). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_AesSetKey(&a, K, 16, IV, AES_ENCRYPTION)",
+   "family": "AES",
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/aes128_cbc",
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2-nohw/aes128_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "491e2dd25233cd41d7e3c00245b062b17654bee2fe2edb574e6fb2e2ce3be089",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "hw-crypto-off",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

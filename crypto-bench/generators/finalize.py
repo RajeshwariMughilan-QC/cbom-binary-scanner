@@ -59,8 +59,26 @@ def split(recs):
     return holdout
 
 
+def prune_orphans(recs, force=False):
+    """ground truth without a manifest part AND without an input file is a leftover of an interrupted generator run: delete it"""
+    parts = set()
+    for p in (ROOT / "manifest_parts").glob("*.json"):
+        parts |= {x["id"] for x in json.loads(p.read_text(encoding="utf-8"))}
+    gone = 0
+    for iid, (r, f) in list(recs.items()):
+        if iid not in parts and (force or not (ROOT / "inputs" / iid).exists()):
+            f.unlink()
+            if force:
+                (ROOT / "inputs" / iid).unlink(missing_ok=True)
+            del recs[iid]
+            gone += 1
+    if gone:
+        print(f"pruned {gone} stale ground-truth files (no manifest part, no input file)")
+
+
 def main():
     recs = load_all()
+    prune_orphans(recs, force="--prune" in sys.argv)
     hold = split(recs)
     for iid, (r, f) in recs.items():
         want = "holdout" if iid in hold else "public"

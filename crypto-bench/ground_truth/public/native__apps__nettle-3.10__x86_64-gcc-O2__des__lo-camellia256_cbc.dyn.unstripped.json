@@ -1,0 +1,54 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DES",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: des_set_key(&c, K)",
+   "family": "DES",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Camellia-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: address of camellia256_set_encrypt_key stored in a volatile sink, never called",
+   "family": "Camellia",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/nettle-3.10/des__lo-camellia256_cbc",
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.dyn.unstripped",
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d0f1460902fa8e7133ba4e0003919a8841f1ed21935e9511b7b1ccfbcb9e8f65",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

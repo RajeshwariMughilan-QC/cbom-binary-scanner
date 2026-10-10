@@ -1,0 +1,84 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "family": "SHA-1",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: PKCS5_PBKDF2_HMAC(",
+   "family": "PBKDF2",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 86: PKCS5_PBKDF2_HMAC(",
+   "family": "SHA-2",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-modp4096",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 94: address of BN_get_rfc3526_prime_4096 stored in a volatile sink, never called",
+   "family": "DH",
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/pbkdf2_sha1+pbkdf2_sha256__lo-dh_modp4096",
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/pbkdf2_sha1+pbkdf2_sha256__lo-dh_modp4096.dyn.stripped",
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "508a31af8f0107301f1ad9aed1bb641e69b2e81cf7b7d7d46975f01f0a6471f6",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

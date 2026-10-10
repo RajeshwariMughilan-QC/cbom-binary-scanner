@@ -1,0 +1,2462 @@
+[
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant aarch64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e52ba0b2831fc39bd87886c7ca655cbdf305dc5b6a9baca3ac624b3114bcc8c7",
+  "size": 70648,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant aarch64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "295371e0d3a6a11b7baa2dec4194ec8c6d649e3bdf7929423315d51f6dda4757",
+  "size": 67416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant aarch64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "596b6f8c99c4ec026859464d6309d5626d834174eacd2cfbaef60401118afaf7",
+  "size": 228408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/aarch64-gcc-O2/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant aarch64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2eeb01eb088f3fd2941391f24340a4c68907484b161f3f833771ab453c207900",
+  "size": 198600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/armv7-gcc-O2/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/armv7-gcc-O2/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant armv7-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "42e93d0ce2efaaab3b9bcff304aad759558b0c841fb8a5989b4cc8a753d8d88e",
+  "size": 8104,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/armv7-gcc-O2/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/armv7-gcc-O2/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant armv7-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c3c33d63b60aa2abf235c8e858d403fdbe5590f409b0f4e78da57e771dc01aeb",
+  "size": 5468,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/armv7-gcc-O2/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/armv7-gcc-O2/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant armv7-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "04927a97a63008b4c0f339eefba777d0e31eb3f5d2925b84af27dda8919caedf",
+  "size": 107300,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/armv7-gcc-O2/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/armv7-gcc-O2/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant armv7-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2487b6ca6fc04bd74b15d9b91d30f9cd53174affae828db9d2b7fcbc484dc8ff",
+  "size": 83368,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/i386-gcc-O2/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/i386-gcc-O2/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant i386-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fde06a90e435467a7d5f2ca10da36f67191879410f242c0f3bcf6e9aa78ad749",
+  "size": 15144,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/i386-gcc-O2/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/i386-gcc-O2/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant i386-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "83ff3434b701480ad99fefffa72b630dd0d5e0ef8960c752997f52e207eae77f",
+  "size": 13600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/i386-gcc-O2/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/i386-gcc-O2/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant i386-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "db94324c3c024e69a18f491690e95a77e81741689a28654a20d844fea1baebf8",
+  "size": 181004,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/i386-gcc-O2/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/i386-gcc-O2/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant i386-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1d74e787b7c57e258be542553463a0616f36345ebaaf5a3f7a3d227640cd618d",
+  "size": 165228,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2d5cb42783750e127946417840800c5024d8c9d4503bdcfc3cdb789ab4b7222b",
+  "size": 16184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "04b4d58dd40f395984be4d19fd6185e2578a7f00526192e18a27fcc417d11cd7",
+  "size": 14432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "96a5c08bb70359cab6ac8dca26eba0ebf7b3cba26eb93829f64cbf8b52b8f125",
+  "size": 136720,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5e7162e1e840ac2a883d53f910bcf2fdf0987aba958b2b2d57162b465381daf7",
+  "size": 117112,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O3/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O3/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2d5cb42783750e127946417840800c5024d8c9d4503bdcfc3cdb789ab4b7222b",
+  "size": 16184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O3/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O3/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O3, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "04b4d58dd40f395984be4d19fd6185e2578a7f00526192e18a27fcc417d11cd7",
+  "size": 14432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O3/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O3/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d57ebae8a52ce37d9c220a6c7bcdbafa9b19db891c7e6cdf14c3c5ce1099d80e",
+  "size": 144912,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O3/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O3/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "69df3076b1c72eac0ab466b41493d9c93780500550bc13af37d936e62e58a3d2",
+  "size": 125304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-Os/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-Os/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e422eeeed49c33c2873e5310b0412e5999da0cbc8c9850875b6b895665bf248",
+  "size": 16184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-Os/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-Os/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-Os, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e58e87f285cd12ece5f64a0dbed780aca5beb93f4ad232363fca2ea19a7d46cc",
+  "size": 14432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-Os/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-Os/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "74babddff8aa9c18a6bfdde8bdc3b86a231c542f4470aac92c1d06270553e574",
+  "size": 124488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-Os/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-Os/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "49f86922116eb281c317d8bf6d5eafbd15af86d13bd19675e065af626b6d9072",
+  "size": 104832,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8225b50b06ad726d3016b5fcdfa9a7026404dc56d6d3434970b420d50b6c323d",
+  "size": 16584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "49184604bbbcc8180b43c72f53f70eb46e934fbd7ace96a28563a9c984de7de9",
+  "size": 14616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac29b88bc248571f1c44d2c0d8f18d58b817bea089da5c7de0ba97b1a4273c4b",
+  "size": 186304,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8092a551ac5e04ac8ac8794532dfe89be194f45093e59ddda6153cdec0c2afc",
+  "size": 166200,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4c5a2826e88f5739c05d546e9533fccfc443522b6f6323592ace866dd1a59a55",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "68f9f6785d25f0231b9dc8d35f8b3ec47be02db9b2809ebce492a62c0aa40a8d",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "65d265f36f003d216cc678c3f77a4a3c9054215ed39af36e28d060857128accb",
+  "size": 165248,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "14097a8f326838acb3650c104f05345687396167fe67b19df40a0971545de572",
+  "size": 145576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2-lto/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2-lto/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2-lto, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5a8a8321ad0db1ff24e98b758573b833afa51a938715ae1130567e65a2dc9c3f",
+  "size": 16176,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2-lto/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2-lto/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2-lto, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "44ed44b510a6a149f265017a8aa0486309ad600dc33cb4a52ab0d0bd47e54b9b",
+  "size": 14392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2-lto/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2-lto/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2-lto, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8c9013611a73ccc1933b60bd6c9fbf440097794ff51e0f6fe248ad6caadcd2e1",
+  "size": 157456,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2-lto/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2-lto/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2-lto, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d6df6cb7367efcc9d53c2726af86b1ff9fc50836efb8300de1ed621d1117bb73",
+  "size": 149640,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4c5a2826e88f5739c05d546e9533fccfc443522b6f6323592ace866dd1a59a55",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "68f9f6785d25f0231b9dc8d35f8b3ec47be02db9b2809ebce492a62c0aa40a8d",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b207243c6076d31553464ffdb5094096cf1c0632a967c44c14bc5dc6cb2f420",
+  "size": 185728,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "30320e6e71c3f3568d85f364d07baa61cc53f76198d01e15d235f3d8748ba1ab",
+  "size": 166056,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/dsa_2048.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/dsa_2048.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3aabc073b1626941546a26a584db4cc05b6259d35ff7f28c4496009b147d5a91",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/dsa_2048.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/dsa_2048.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "31bff45fa9a0f90d04f7fc0b8b950a833910f52e8aec7b860c8c02bdc2d73a4f",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/dsa_2048.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/dsa_2048.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26e1665203adc2cdf0b9c719ed18b69ba7fcafc834b8242ac245835dd3839c4e",
+  "size": 124240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/dsa_2048.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/dsa_2048.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "74d49e48b109ca6a0d135dc262a85757404d463c548dd012ed6eca28c40687bf",
+  "size": 104616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_aes128+ecb_aes256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fdaa10266809ede280cb4f658db65678f05ce2e06035e435be9601d93cb5fa46",
+  "size": 16344,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_aes128+ecb_aes256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "202164bcd4202d70856f819d3e12a83753e276fb0cf35f5529e954a8f9e8f397",
+  "size": 14616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_aes128+ecb_aes256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "64895449c3e102318b8f27f0451a05eb1cc5458371c3cc0899e94e889f75f2fe",
+  "size": 38104,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_aes128+ecb_aes256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "831183fcacf1d904c96e88c30552a2697c0341ae042e9c28e9c14f77947fa131",
+  "size": 35096,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_blowfish+ecb_camellia+ecb_cast5",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_blowfish+ecb_camellia+ecb_cast5.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_blowfish+ecb_camellia+ecb_cast5.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c44fd935d0234c3d39fb7e32ef18fa47f818279a853f68ae7733d3051ca25328",
+  "size": 16424,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_blowfish+ecb_camellia+ecb_cast5",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_blowfish+ecb_camellia+ecb_cast5.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_blowfish+ecb_camellia+ecb_cast5.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9bcb270ab0d273832e0c67dd3b6ff49b34b4443b2a555dbfee2ba3cd5aca92eb",
+  "size": 14616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_blowfish+ecb_camellia+ecb_cast5",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_blowfish+ecb_camellia+ecb_cast5.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_blowfish+ecb_camellia+ecb_cast5.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5db6977db8f15ef4086422d1ecb9b57854da075d691d54a7bb13d9aa6afb22cf",
+  "size": 59128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_blowfish+ecb_camellia+ecb_cast5",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_blowfish+ecb_camellia+ecb_cast5.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_blowfish+ecb_camellia+ecb_cast5.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "94f99773edf37fb18fc1d94a97d1c321f51c9165e2240a03015d4861197a18cc",
+  "size": 55576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/ecb_des+ecb_des3.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/ecb_des+ecb_des3.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5d0e12daf2d322eaaf14481cd0bf8a7f8393ba56be2a069befa7bd0a7dd09eee",
+  "size": 16200,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/ecb_des+ecb_des3.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/ecb_des+ecb_des3.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1c77364d4769d5e1d62dd0f357424902234a184065929b5268d05ec4ecffd1c1",
+  "size": 58616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/ecb_des+ecb_des3.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/ecb_des+ecb_des3.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92b4c597879d9a7e20910d63f299425556a7027ba4e746e85054cca84413e3c7",
+  "size": 55624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/ecb_des+ecb_des3.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/ecb_des+ecb_des3.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "edc889285566f36fbdb76cfdce39eebcde310e5a5ec2212c4ea76a433eca97e1",
+  "size": 16488,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/ecb_des+ecb_des3.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/ecb_des+ecb_des3.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7480efcc1a02154f4913eeb9e4f6284c112167238276467ac5dc7fae8166a0b7",
+  "size": 58840,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/ecb_des+ecb_des3.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/ecb_des+ecb_des3.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "336698bc48ec00199de3f2653a9c3c5effdd9d699a15de1a4904bc10be68cab6",
+  "size": 55576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_des+ecb_des3.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_des+ecb_des3.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e06ed66406ef85ee750750aa05a50c191763a29a2cf9e128e577b3894ed8d25",
+  "size": 16360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_des+ecb_des3.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_des+ecb_des3.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e4e33794fbfbc045e6d57c13e2f55169298f0bf394b2ce332fac51c47c98e498",
+  "size": 14616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_des+ecb_des3.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_des+ecb_des3.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a9c4bcd8fd48e322fafc24c3115f3db45881b8b183084bd294f22016a1674d98",
+  "size": 58712,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_des+ecb_des3.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_des+ecb_des3.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8cb27dd7809c8d41537158629dc76ec65cbaede2067a597589ccdbc0291e4a9d",
+  "size": 55576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/ecb_des+ecb_des3.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/ecb_des+ecb_des3.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2e06ed66406ef85ee750750aa05a50c191763a29a2cf9e128e577b3894ed8d25",
+  "size": 16360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/ecb_des+ecb_des3.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/ecb_des+ecb_des3.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a18f2963fa28a9ff1c4367a8db3ae757c8557d7bdad2d989dcc5a22349616f2b",
+  "size": 58792,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/ecb_des+ecb_des3.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/ecb_des+ecb_des3.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47778d2ff71f8efb4bf69cc90728c0de3092bf95fa59b6c321116f35d31fdb94",
+  "size": 55576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/ecb_des+ecb_des3.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/ecb_des+ecb_des3.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0d89416129f49e58e26a353dcaaa712ccf1010089118c8d11f515e1f537e71af",
+  "size": 16360,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/ecb_des+ecb_des3.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/ecb_des+ecb_des3.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2f661bd9ca284e5a6294bb6f5f7a621d8e83352f4c2891d12ae4180015c9e924",
+  "size": 54616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_des+ecb_des3",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/ecb_des+ecb_des3.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/ecb_des+ecb_des3.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c25750215971ba4fad0a21445a7da12bf6ec092cee3fcf70558e78c2bd4bc9aa",
+  "size": 51480,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_rc2+ecb_seed+ecb_twofish",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f950d68b2bf5b343f13fe22d2e122b5be92efa1c4e700630e2eb9806eb76eb46",
+  "size": 16416,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_rc2+ecb_seed+ecb_twofish",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d71f845fbdcb1466dbad6c9738ae76142cb02bf95b61dab5ca3c15f3a896ad35",
+  "size": 14616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_rc2+ecb_seed+ecb_twofish",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "51277b97da75dfb0e1d44863dfd2db9a823be9f32c2fdfaf2d2b13e7a090fa59",
+  "size": 38528,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecb_rc2+ecb_seed+ecb_twofish",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "34914b101af1fd25c27279e503fc501732d8ac399fcf96dd1be95d87c320f643",
+  "size": 35096,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecc_p256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecc_p256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecc_p256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e11563c6a032d36304bcdb55bdb603a12ec3c5f376abc190de7fb5957bfc351b",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecc_p256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecc_p256.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecc_p256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "489656e46892da8bf9b8707577654a63c9459ca609352ca916b86ecbc7367431",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecc_p256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecc_p256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecc_p256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb9d3944d0863dac91e0e25bf8f5efb26849b762b8840c10e2cc1b9a0514efa1",
+  "size": 147408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/ecc_p256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecc_p256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecc_p256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4c1e101b6228cacdaad4c2e2e502a1a2f2f010c41ef3b43714119f11761feceb",
+  "size": 129192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "25543bce5032a8a60eb167071b69cff671d62c5bb38219af2e5db5ae17701253",
+  "size": 16136,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_blake2b+hash_blake2s.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_blake2b+hash_blake2s.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1befed08c0de27e7daf0d87a8f98c5b0a6a4c0afcf2d81a19a1961d23af52600",
+  "size": 43040,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_blake2b+hash_blake2s.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_blake2b+hash_blake2s.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d7a11714aac0405c15cdf41cdbc32d3661aaf056f290cf8e2993589761c98bfc",
+  "size": 39208,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "afcbc48c5c263a57e5d770705f23ac0dc5041ad6e004120cb3288432cb2786af",
+  "size": 16520,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_blake2b+hash_blake2s.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_blake2b+hash_blake2s.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0d459add012c035748aa33620e7d253a75ccdb2028f5bb37e3354ea625d731bf",
+  "size": 76616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_blake2b+hash_blake2s.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_blake2b+hash_blake2s.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4c1ee34e6ac91f095c84987373fb168b2ad30bf8718d9682aea0c8d55ac98f35",
+  "size": 71960,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "06cdcde126be95f968d08374bc373bc2c8f6fa131e19669aab3269c941d51565",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_blake2b+hash_blake2s.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_blake2b+hash_blake2s.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0fc1549fd35b9eb34f1635a8da0b80cc167932f03aabc662a3cb923aabe7104f",
+  "size": 14552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_blake2b+hash_blake2s.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_blake2b+hash_blake2s.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "69a301428842fc464ac9056a64c58a6cf7500aef77f3feec0f099910e211a96f",
+  "size": 42928,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_blake2b+hash_blake2s.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_blake2b+hash_blake2s.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "34e56cd02e14a76bc7e0c4e16bdc36cc1ec07125bd54a48c7de57441c5e01071",
+  "size": 39128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "06cdcde126be95f968d08374bc373bc2c8f6fa131e19669aab3269c941d51565",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_blake2b+hash_blake2s.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_blake2b+hash_blake2s.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b2ef8e609f3f1f98b98170455e8f387b8fbc4191b8f8d684b4eeaa80bd008507",
+  "size": 42928,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_blake2b+hash_blake2s.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_blake2b+hash_blake2s.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "18fd7c7ca6ffad685bc2ce2926e7fe190aac5787868e6b87d4cbcada5ca2672f",
+  "size": 39128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_blake2b+hash_blake2s.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac513f96f3b8b434ad85867b072d01321dfc029a95b150a19cba5906a032e4a0",
+  "size": 16296,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_blake2b+hash_blake2s.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_blake2b+hash_blake2s.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7ceb90809f0a36cb3873a098f2ff86e9fe235ecb48381189253b3fdbbf52b212",
+  "size": 42840,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_blake2b+hash_blake2s",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_blake2b+hash_blake2s.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_blake2b+hash_blake2s.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "45332ac173cc7545602e4af86b6817cc0ade51c076cb1386be6774bcefd0316e",
+  "size": 39128,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_md4",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md4.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md4.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a007b0745525c8a5d2bb89a047d63022c669c7b82f59a560f21b214102e7fe4f",
+  "size": 16240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_md4",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md4.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md4.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "df6f8593f776a240799439758a8ba33abd764499ab1342fca67191cdcd0a1bdb",
+  "size": 14552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_md4",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md4.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md4.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a2848db5f287a7b299afa3296d3c7817e34c4e5ea047be49c2b93765980e60a1",
+  "size": 16944,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_md4",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md4.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md4.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7d50de9b767469500421b5f3231a55e310a8a0d8116cc4fc78237008b9660fc7",
+  "size": 14552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_md5+hash_ripemd160",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md5+hash_ripemd160.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md5+hash_ripemd160.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b1eba65f5cc7306bd7c5bdc16c52b06245aa67254e1d496f9624b99d9830b283",
+  "size": 16280,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_md5+hash_ripemd160",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md5+hash_ripemd160.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md5+hash_ripemd160.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3801d561cf1d922f0bef9017b76d32fb1dd3c31ea3d35069fad479ff6f806343",
+  "size": 14552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_md5+hash_ripemd160",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md5+hash_ripemd160.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md5+hash_ripemd160.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "95de30238b9fce9af6eb2d3b6b6711e0d5166f4acd93c9548d10c79f7cfd6f3a",
+  "size": 25424,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_md5+hash_ripemd160",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md5+hash_ripemd160.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_md5+hash_ripemd160.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "89c1bc05147c7b5fbfb16a1da91acba13cabeddf9d20a86a09590dec682a9c5c",
+  "size": 22744,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8e369267af45f8dfab57eb0454c792860c7438c02e9ea1a70d1c9ae81f6a5909",
+  "size": 16168,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "af4163c10d4fa95102b72ed6562e2e629519a7298363fbe8f7bbfb10c33dbd47",
+  "size": 25600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4ef7fc4350bc0ec20e34f4bf0e55e36794257157c70d901913eb1db380942a17",
+  "size": 22808,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e2969198e7cf8a3abe9aa291ac0c08bdff1209d64a128fe697fc19d1bb3411ba",
+  "size": 16592,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c363387aa378de37ff9931bc1bef6fdf24ccadb48a60426a33b8c6b8c3a9397",
+  "size": 50432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5fedf64b18db27ef5a62d1e30c17153dce5fa62db7fbafbc6cd9254dfe152d18",
+  "size": 47384,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "698a6a90be6e1da861e20109c7d1af0cc7a4193bfa1fe6b1a0a9e6e047082f25",
+  "size": 16328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4dca0357bb4befbc27a01b749fd3fddc3ec1660490cddb032641fc585f9d4cc8",
+  "size": 14552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c95e7441593b47e7c47151e34fc174cc83b64bc6e6cf7241bbf22843c387b931",
+  "size": 29696,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3ee39cec05c1371545eef3d34d3180a7fc6b46e28070f42d833f467f6317de93",
+  "size": 26840,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "698a6a90be6e1da861e20109c7d1af0cc7a4193bfa1fe6b1a0a9e6e047082f25",
+  "size": 16328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "31773ac075310c6809ac8cf4177b00b37a66c111faf3a8595391b0946d80a2e1",
+  "size": 29696,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5cbccd21373346cb5fa149f487ba665e9ea5367a7e1f825d2124539d751acae0",
+  "size": 26840,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6a8d6a7d2039cc5031ca5e276b5c8c6e01ea1b0344c1439db551e531cef04917",
+  "size": 16328,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_sha1+hash_sha224+hash_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c6f9d85697657232564d917b9e604603dd3c69870ef4945be1b1c028311c49e8",
+  "size": 25512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_sha1+hash_sha224+hash_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "13a5c77d7430f67c42cf84fc54c19a8c4dbad93a4259b03578838c84855befb4",
+  "size": 22744,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha384+hash_sha3_256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9b7e1003e3c4b2cb0b0d73689540c667bf51ed667f11a5fe7ab409e71085d478",
+  "size": 16288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha384+hash_sha3_256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3520e562b96b8988c30a7fa7935425e3b7f82bdad930653542421b26512b478a",
+  "size": 14552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha384+hash_sha3_256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6bfd086052f047a306df221b4a358b71415da38d0f839364bd3b6510580fe7ff",
+  "size": 34392,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha384+hash_sha3_256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha384+hash_sha3_256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6b258bb6d2bd0a93969c1a737063ccc606af2a0447cdf5244760384aae2e0721",
+  "size": 30936,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha3_512+hash_sha512+hash_tiger",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha3_512+hash_sha512+hash_tiger.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha3_512+hash_sha512+hash_tiger.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "107785dc8e5400927c4129dd182c2eb934e5f3c8ad94e17124ea7bfea39e56ec",
+  "size": 16336,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha3_512+hash_sha512+hash_tiger",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha3_512+hash_sha512+hash_tiger.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha3_512+hash_sha512+hash_tiger.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e8aa573f7897442c8d034ff56fde91954f0423939176b43f5734521837885599",
+  "size": 14552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha3_512+hash_sha512+hash_tiger",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha3_512+hash_sha512+hash_tiger.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha3_512+hash_sha512+hash_tiger.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4a59e80845316cbff4cfdeb8e62c09f5034f100f8648f0fcd082ace529775059",
+  "size": 46944,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_sha3_512+hash_sha512+hash_tiger",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha3_512+hash_sha512+hash_tiger.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha3_512+hash_sha512+hash_tiger.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d0056fd81c74100cb200802379e73acc77bd46630d812d4ed209dce286e5e1db",
+  "size": 43224,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_whirlpool.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_whirlpool.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b1ab0d0bbbebde9fbd64b051369132fffd095adb77b39d1334b9d71ea9483a4f",
+  "size": 16080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_whirlpool.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_whirlpool.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d4a9834e275b8aec6cda9caa86049fc08c86fc6cbc9c4181bd614f2917c59ceb",
+  "size": 33584,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_whirlpool.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/hash_whirlpool.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8ccf9a0ac89b42fe37674b34a88760c675aaab368eff3480f0f8488fb9e25e16",
+  "size": 31000,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_whirlpool.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_whirlpool.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6adc71d2ef3a67ba2b5b88295678736486056f4f89dcf8460c5b4b87788a8d97",
+  "size": 16432,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_whirlpool.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_whirlpool.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "204721b6ef67844f0fd4465b4026ac747c33a5d6c4a55a8ed6f3b8fc486577ce",
+  "size": 37864,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_whirlpool.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/hash_whirlpool.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "85f14669fe740a7f61fb2bef6f7a30b98487fd1fbd313145f11aac8649ee67bd",
+  "size": 35096,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "46d65e0adb9877444efbe7619ea86672759e06a3d80c5845a90629e38fdb983e",
+  "size": 16256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "20532b658e37b70a06719f6ae23e7190c80b6cfb5876c3578a4af2850a21f07b",
+  "size": 14552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c5ded4c97e5185f85bb0ca766bf8efae5a23fa53aad6dbefba262a220e7fae69",
+  "size": 33624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9987838ddf8875eca414c0a20cded85f717ccc0cea130599e62a73fa2a55a6d1",
+  "size": 30936,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_whirlpool.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_whirlpool.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "46d65e0adb9877444efbe7619ea86672759e06a3d80c5845a90629e38fdb983e",
+  "size": 16256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_whirlpool.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_whirlpool.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bd63f0dcaf9818e8bf596001db09e370e3ff6ac77f7aa585f10f3dad060a3c02",
+  "size": 33624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_whirlpool.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/hash_whirlpool.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1394b4b5cf34119cd070fc7bd758b559cbd120658628f42a36dfcf03eebb9030",
+  "size": 30936,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_whirlpool.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_whirlpool.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "351792cc4a35ff38f6f123151308f452c0d3fad7d7dfeac486eab54f7cc7ac50",
+  "size": 16256,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_whirlpool.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_whirlpool.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2dfe8d6575a57b7f6c1d94c5fdbe34b37300c397c52d398108ae1a2f0824ac10",
+  "size": 33576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_whirlpool.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/hash_whirlpool.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6fb134c02d4e59a01880427c180fb241719bfaea267c53ed49c47cf611556521",
+  "size": 30936,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hmac_sha256+pbkdf2_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aa3fbbf497e0ceccfb1aafa1a6c72234195240ff25f3e5d698744ccbada212d5",
+  "size": 16448,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hmac_sha256+pbkdf2_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d9568971759c63ea8e411053d96408f7a5cb08573e306f365fbc9a85d0b178c3",
+  "size": 14616,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hmac_sha256+pbkdf2_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9719da22984c1d0f098b67e89317009a8242c060c969daac0bf15ec140403358",
+  "size": 30192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/hmac_sha256+pbkdf2_sha256",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "80285ee7ac635c4e7bc5efc9663eb2629c0213fd45d3eb13bd3b1c8fda47cdc0",
+  "size": 26904,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa1024_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa1024_keygen.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa1024_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c2df167d35a7888ad40a9746b61affb3d45c89582baa5b77f0c80a22dea06bfe",
+  "size": 16288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa1024_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa1024_keygen.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa1024_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e83bc6ea8d8e26fda26ae325c2a0c70f5bcb18e010b38a2bdff4a6b0a69c2509",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa1024_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa1024_keygen.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa1024_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "974c9493c1d5f4679766304169ad91aae7ce9677694b9c13e701c1b954966d03",
+  "size": 139048,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa1024_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa1024_keygen.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa1024_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f38629015148b41c7a81756ae432d640582f509ea2c0a1da44f6944f091cddba",
+  "size": 121000,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/rsa2048_keygen.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/rsa2048_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e2f657cdeb2627b439d3efb5f3a983018a3b23012e4a6913484d4f020cc7d706",
+  "size": 16192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/rsa2048_keygen.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/rsa2048_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "edbad750572f51c42804b3cd5a5ea8eeaaea74981fd901413be27c3208902a10",
+  "size": 114520,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/rsa2048_keygen.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-clang-O2/rsa2048_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-clang-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "148b324344507a82cd0032190576ca616c3fca74b2a4d573ecf119184bd719ec",
+  "size": 96624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/rsa2048_keygen.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/rsa2048_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f7f7bf8de9b265c9b76de6a4ed9cbd61d97974d4e8da41dcc94193af4904ff50",
+  "size": 16600,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/rsa2048_keygen.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/rsa2048_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d166c34026d85a3378c72a1b3b0299c25146aabb6dd482eeebe9b926a0cc4155",
+  "size": 143640,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/rsa2048_keygen.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/rsa2048_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O0, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9243c75b65f649579153919d6220256c2893010e0a5902b76f4dbc0a69c8e7e2",
+  "size": 125240,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa2048_keygen.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa2048_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b00133cfa0b80b5162fbe55a550a25cabdbe6d502068324c812523b0b89b6eff",
+  "size": 16288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa2048_keygen.dyn.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa2048_keygen.dyn.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, dyn, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e52a06543ffc7f132b48abb0229adaff93da363adb68db51993b0d2ff6921a1a",
+  "size": 14472,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa2048_keygen.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa2048_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf9179fe24a69e4c3a693475adb3fcc94bedd252ed2adf30565e41954c7ec202",
+  "size": 139048,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa2048_keygen.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/rsa2048_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O2, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "992cd25dd0b2547f4db0dc76d8a345e1714c66d82f5231bff001151160d448b7",
+  "size": 121000,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/rsa2048_keygen.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/rsa2048_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b00133cfa0b80b5162fbe55a550a25cabdbe6d502068324c812523b0b89b6eff",
+  "size": 16288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/rsa2048_keygen.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/rsa2048_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0456cbf81d6a0844cb999b50af7ef8dddb6e5f132e47917a4d854a57e338b786",
+  "size": 163624,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/rsa2048_keygen.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O3/rsa2048_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-O3, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "10cb154f08a63e88f15cdc9a662094032e3e4e48969349d192b87b70cfb95581",
+  "size": 145576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/rsa2048_keygen.dyn.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/rsa2048_keygen.dyn.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, dyn, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7c5de19b9558aaadb2b5ce3a5f9177e5b735d0365efd9dd85eae2c013f47b706",
+  "size": 16288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/rsa2048_keygen.static.unstripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/rsa2048_keygen.static.unstripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, unstripped)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7d72672a98276a82f0360b2a0b4f4cb20916db8407df4e2008b72c9db676faed",
+  "size": 106232,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_programs_libtomcrypt-1.18.2",
+  "group": "app/libtomcrypt-1.18.2/rsa2048_keygen",
+  "id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/rsa2048_keygen.static.stripped",
+  "licences": [
+   "Unlicense"
+  ],
+  "path": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-Os/rsa2048_keygen.static.stripped",
+  "recipe": "generators/native/programs.py (lib libtomcrypt-1.18.2, variant x86_64-gcc-Os, static, strip --strip-all)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e91b0ed380c027a83b05c248e596048f2ce67ad5a532387b12122e797540d805",
+  "size": 88232,
+  "type": "small-app"
+ }
+]
