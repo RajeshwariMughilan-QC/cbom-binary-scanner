@@ -1,5 +1,6 @@
 """ssh-audit (jtesta) against a live sshd started from the sshd_config input (tools/ssh_live.py, WSL)."""
 import json
+import re
 from pathlib import Path
 from typing import List
 
@@ -28,8 +29,9 @@ class SshAuditAdapter(Adapter):
         return ok, "" if ok else "ssh-audit or sshd missing in WSL"
 
     def _version_string(self):
-        rc, out, err, *_ = exec_wsl(["/root/benchtools/venv/bin/ssh-audit", "-h"], 30)
-        return (out + err).splitlines()[0].strip() if (out + err).strip() else "ssh-audit ?"
+        rc, out, err, *_ = exec_wsl(["/root/benchtools/venv/bin/pip", "show", "ssh-audit"], 60)
+        m = re.search(r"Version:\s*(\S+)", out)
+        return f"ssh-audit {m.group(1) if m else '?'} + OpenSSH sshd"
 
     def command(self, input_path: Path, workdir: Path) -> List[str]:
         return ["python3", to_wsl_path(ROOT / "tools" / "ssh_live.py"), to_wsl_path(input_path)]
