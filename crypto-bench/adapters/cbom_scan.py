@@ -25,11 +25,20 @@ def scanner_python() -> Path:
     return Path("python")
 
 
+SCANNER_PATHS = ["src", "pyproject.toml"]   # what decides the scanner's behaviour
+
+
 def git_state(repo: Path) -> str:
-    """short sha plus +dirty when tracked files outside crypto-bench differ from HEAD"""
-    sha = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip() or "nogit"
-    st = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)crypto-bench"], capture_output=True, text=True).stdout.strip()
-    return sha + ("+dirty" if st else "")
+    """Identity of the scanner *code*: the git tree hash of src/ (plus pyproject.toml), and +dirty when either
+    has uncommitted changes. Deliberately not the commit sha: a commit that only touches the benchmark, docs or
+    the README must not invalidate every cached cbom-scan result."""
+    def rev(spec: str) -> str:
+        return subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", spec], capture_output=True, text=True).stdout.strip()
+    tree = rev("HEAD:src") or "nogit"
+    proj = rev("HEAD:pyproject.toml")
+    st = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "--untracked-files=no", "--", *SCANNER_PATHS],
+                        capture_output=True, text=True).stdout.strip()
+    return f"src.{tree}" + (f".{proj}" if proj else "") + ("+dirty" if st else "")
 
 
 def _props(comp: Dict[str, Any]) -> Dict[str, str]:
