@@ -25,9 +25,11 @@ class CveBinToolAdapter(Adapter):
     licence = "GPL-3.0"
 
     def available(self):
-        rc, out, err, *_ = exec_wsl(["bash", "-c", f"test -x {BIN} && ls /root/.cache/cve-bin-tool/cve.db 2>&1"], 60)
-        ok = rc == 0 and "cve.db" in out and "No such" not in out
-        return ok, "" if ok else "cve-bin-tool installed but its database could not be created offline (needs a data-source download); see tools/install_cvebin.sh"
+        from .base import ROOT
+        rc, out, err, *_ = exec_wsl(["python3", to_wsl_path(ROOT / "tools" / "cvedb_count.py")], 60)
+        n = int(out.split("ENTRIES")[-1].split()[0]) if "ENTRIES" in out else -1
+        ok = n > 0
+        return ok, "" if ok else "cve-bin-tool refuses to run with an empty CVE database (EmptyCache) and building one needs the multi-GB NVD download; it offers no product-detection-only mode"
 
     def _version_string(self):
         rc, out, err, *_ = exec_wsl([BIN, "--version"], 60)
