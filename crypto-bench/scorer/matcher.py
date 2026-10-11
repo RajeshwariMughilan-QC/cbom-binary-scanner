@@ -224,6 +224,8 @@ class Matcher:
             for a in also:
                 if t.algorithm == a.algorithm or (a.algorithm == a.family and t.family == a.family):
                     return True
+                if t.algorithm == t.family and t.family == a.family:      # a family-level report ("Camellia") when the library lists any member of that family
+                    return True
             return False
 
         def is_ignored_nonsec(t: Canon) -> bool:

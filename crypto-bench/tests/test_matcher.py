@@ -173,3 +173,11 @@ def test_component_of_a_listed_algorithm_is_neutral(matcher):
     assert lv(r) == ((1, 0, 0), (1, 0, 0), (1, 0, 0)) and sorted(r.ignored) == ["Curve25519", "Keccak"]
     r2 = matcher.match(gt(["SHA-256"], also_present=["SHA3-256"]), out("SHA-256", "Curve25519"))
     assert lv(r2)[1] == (1, 1, 0)           # no EC algorithm in the listing: the curve is a false positive
+
+
+def test_family_level_report_is_neutral_when_library_lists_a_member(matcher):
+    g = gt(["ChaCha20"], also_present=["Camellia-128-CBC", "ML-KEM-768"])
+    r = matcher.match(g, out("ChaCha20", "Camellia", "ML-KEM"))
+    assert lv(r) == ((1, 0, 0), (1, 0, 0), (1, 0, 0)) and sorted(r.ignored) == ["Camellia", "ML-KEM"]
+    r2 = matcher.match(g, out("ChaCha20", "ARIA"))
+    assert lv(r2)[1] == (1, 1, 0)

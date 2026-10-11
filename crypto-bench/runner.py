@@ -279,6 +279,7 @@ def main():
     bm.add_argument("--cbom-scan-path", default=""); bm.add_argument("--scanner-ref", default="", help="git ref of the scanner repo to test (checked out as a worktree)")
     bm.add_argument("--label", default=""); bm.add_argument("--det-sample", type=int, default=40, help="inputs per tool run twice for the determinism check")
     bm.add_argument("--no-caps", action="store_true", help="do not cap slow tools (capa) to a stratified subset"); bm.add_argument("--non-security", default="include", choices=["include", "exclude"])
+    rs = sub.add_parser("rescore", help="re-score a stored run (re-normalises raw output; no tool is re-run) and rewrite its report"); rs.add_argument("run", nargs="?", default="latest"); rs.add_argument("--non-security", default="include", choices=["include", "exclude"])
     cp = sub.add_parser("compare", help="delta table between two runs"); cp.add_argument("run_a"); cp.add_argument("run_b"); cp.add_argument("--tool", default="cbom-scan"); cp.add_argument("--limit", type=int, default=25)
     a = sub.add_parser("all"); a.add_argument("--tools", default="all")
     args = ap.parse_args()
@@ -292,6 +293,10 @@ def main():
         import benchmark
         rd = benchmark.run_benchmark(args)
         benchmark.score_and_report(rd, args.non_security)
+    elif args.cmd == "rescore":
+        import benchmark
+        rdp = latest_run() if args.run == "latest" else (Path(args.run) if Path(args.run).exists() else ROOT / "results" / args.run)
+        benchmark.score_and_report(rdp, args.non_security)
     elif args.cmd == "compare":
         from scorer.compare import compare
         def resolve(x):
