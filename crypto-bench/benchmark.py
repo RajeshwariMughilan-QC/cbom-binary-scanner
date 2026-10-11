@@ -198,9 +198,21 @@ def run_benchmark(args) -> Path:
     sem = {a.name: threading.Semaphore(args.jobs if not TOOL_LIMITS.get(a.name, (0, 0))[1] else min(args.jobs, TOOL_LIMITS[a.name][1])) for a in usable}
     counters = {"cached": 0, "ran": 0, "err": 0, "done": 0}
     lock = threading.Lock()
+    # Several input ids can share one sha256 (identical bytes), so two workers can target the same cache
+    # file at once; on Windows the concurrent replace/link then fails with WinError 5/32/2. One lock per
+    # (tool, sha256) makes the second worker wait and take the cached result instead.
+    key_locks: dict = {}
+
+    def key_lock(key):
+        with lock:
+            return key_locks.setdefault(key, threading.Lock())
 
     def work(t):
         a, g, fp, det = t
+        with key_lock((a.name, g.sha256)):
+            return _work(a, g, fp, det)
+
+    def _work(a, g, fp, det):
         cpath = cache_root / a.name / fp / (g.sha256 + ".raw.json")
         link = rd / a.name / (safe(g.input_id) + ".raw.json")
         timeout = args.timeout or TOOL_LIMITS.get(a.name, (a.default_timeout, 0))[0]
