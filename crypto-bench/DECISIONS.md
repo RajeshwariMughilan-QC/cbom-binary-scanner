@@ -100,3 +100,17 @@ and summarised in the report README section.
   custom implementation is checked against a reference implementation at generation time and failures are not emitted.
 * **Archives**: no container engine: OCI layouts and docker-save tars are written by script (blobs, manifests, whiteouts).  `.msi` is not produced.  The `.apk`
   (Alpine) is unsigned.  Deleted-layer content is a decoy (merged filesystem is the truth).
+
+## D11  Automation and caching (`python runner.py benchmark`)
+Results are cached per (adapter name + version string + size limit + categories, input sha256) in `results/cache/`; the cbom-scan version string carries the scanner git sha and a
+`+dirty` flag (tracked changes outside `crypto-bench/`), so a scanner change invalidates exactly cbom-scan's cache. `--scanner-ref` checks a git ref out as a worktree and points the adapter at it
+through `PYTHONPATH`. capa is capped at 400 stratified inputs per run (about 40 s per binary) unless `--no-caps`; testssl.sh at 30. The determinism check runs 40 inputs per tool twice (`--det-sample`).
+Scoring never re-runs tools: `runner.py rescore <run>` re-normalises stored raw output, so adapter-mapping or matcher fixes can be re-scored for free.
+
+## D12  Scorer refinements made after the smoke run (rules, not ground truth)
+A family-level report ("Camellia", "ML-KEM") is neutral when `also_present` lists any member of that family; components (curves, Keccak) are neutral when the library lists the algorithm that contains them.
+
+## D13  Tools that cannot be scored here, and why
+MobSF needs a server (Docker engine is not running).  cve-bin-tool aborts with `EmptyCache` without a multi-GB NVD database.  CryptoGuard 04.05.03 runs on JRE 8 but throws a NullPointerException on every
+jar this benchmark produces.  syft and cve-bin-tool report libraries only, so their algorithm precision/recall is meaningless: read the library/version table.  CryptoAnalysis reports rule violations, so its
+recall on correct usage is structurally low.  ssh-audit/sslyze/testssl.sh run in a live lane (loopback sshd/nginx started from the input config); configs the local OpenSSH/OpenSSL reject are recorded as tool errors.
