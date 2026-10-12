@@ -1,6 +1,7 @@
 """cbom-scan (our scanner) - CycloneDX 1.7 CBOM output."""
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -129,4 +130,44 @@ class CbomScanAdapter(Adapter):
                 if alg:
                     p = {"key_bits": int(rp["size"])} if str(rp.get("size", "")).isdigit() else {}
                     out.findings.append(ToolFinding(name=alg, params=p))
+            for w in weakness_ids(props.get("cbom:protocol_weaknesses", "")):
+                if w not in out.weaknesses:
+                    out.weaknesses.append(w)
         return out
+
+
+_PROTO_WEAK = {"SSLV3": "sslv3-enabled", "TLSV1.0": "tls-1.0-enabled", "TLSV1": "tls-1.0-enabled", "TLSV1.1": "tls-1.1-enabled"}
+
+
+def weakness_ids(value: str) -> List[str]:
+    """The scanner's `cbom:protocol_weaknesses` items (`kind:name (reason)`, separated by `;` or newlines) as benchmark
+    weakness ids. Only items the scanner itself flagged are translated; nothing is inferred from other fields.
+    SSH names go through the same table the ssh-audit adapter uses, so both tools are judged alike."""
+    from .sshnames import ssh_to_vocab
+    out: List[str] = []
+    for item in re.split(r";\s*|\n", value or ""):
+        m = re.match(r"\s*([a-z-]+):(\S+)", item)
+        if not m:
+            continue
+        kind, name = m.group(1), m.group(2)
+        if kind in ("ssh-enc", "ssh-kex", "ssh-mac", "ssh-key"):
+            r = ssh_to_vocab(name)
+            if r and r[2]:
+                out.append(r[2])
+        elif kind == "protocol" and name.upper() in _PROTO_WEAK:
+            out.append(_PROTO_WEAK[name.upper()])
+        elif kind == "cipher":
+            u = name.upper()
+            if "RC4" in u:
+                out.append("weak-cipher-rc4")
+            if "DES-CBC3" in u or "3DES" in u or "DES-EDE" in u:
+                out.append("weak-cipher-3des")
+            elif re.search(r"(^|-)DES-CBC-", u + "-"):
+                out.append("weak-cipher-des")
+            if "NULL" in u:
+                out.append("weak-cipher-null")
+            if u.startswith("EXP"):
+                out.append("weak-cipher-export")
+        elif kind == "ssh-private-key" and name == "unencrypted":
+            out.append("private-key-unencrypted")
+    return out

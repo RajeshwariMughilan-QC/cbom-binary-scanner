@@ -174,6 +174,22 @@ class Vocabulary:
                     return [self.canon_from_record(hashes[0]), self.canon_from_record(pks[0], e)]
             if self._lookup(a) and b.lower() in ("mgf1", "mgf1padding"):
                 return [self.canon_from_record(self._lookup(a))]
+        # signature scheme as two dash-joined parts, hash and public-key algorithm in either order
+        # (Go crypto/x509 names such as SHA256-RSA, ECDSA-SHA384, SHA256-RSAPSS)
+        m = re.fullmatch(r"([A-Za-z0-9/]+)-([A-Za-z0-9/]+)", name)
+        if m:
+            a, b = m.group(1), m.group(2)
+            pss = b.upper().endswith("PSS") or a.upper().endswith("PSS")
+            ra = self._lookup(a[:-3] if a.upper().endswith("RSAPSS") else a)
+            rb = self._lookup(b[:-3] if b.upper().endswith("RSAPSS") else b)
+            if ra and rb:
+                hashes = [r for r in (ra, rb) if self.records[r]["primitive"] == "hash"]
+                pks = [r for r in (ra, rb) if self.records[r]["primitive"] in ("pke", "signature")]
+                if len(hashes) == 1 and len(pks) == 1:
+                    e2: Dict[str, Any] = {}
+                    if self.records[pks[0]]["family"] == "RSA":
+                        e2["padding"] = "PSS" if pss else "PKCS1"
+                    return [self.canon_from_record(hashes[0]), self.canon_from_record(pks[0], e2)]
         # dash/underscore tokens: longest known prefix then classify the tail
         toks = [t for t in re.split(r"[-_ :/]+", name) if t]
         for cut in range(len(toks), 0, -1):

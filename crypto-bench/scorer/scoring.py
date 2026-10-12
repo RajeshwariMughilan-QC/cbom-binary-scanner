@@ -66,7 +66,11 @@ def outcome_for(adapter, gt: GroundTruthRecord, run_dir: Path, matcher: Matcher,
     p = run_dir / adapter.name / (safe(gt.input_id) + ".raw.json")
     if not p.exists():
         return None
-    rd = json.loads(p.read_text(encoding="utf-8"))
+    try:
+        rd = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        # a damaged stored result is that tool's error on that input, never a reason to lose the whole report
+        return InputOutcome(gt.input_id, "error", message=f"stored raw result unreadable: {e}"[:200])
     raw = RawResult(**{k: v for k, v in rd.items() if k in RawResult.__dataclass_fields__})
     nd = bool(rd.get("extra", {}).get("nondeterministic"))
     if raw.skipped:
@@ -75,7 +79,11 @@ def outcome_for(adapter, gt: GroundTruthRecord, run_dir: Path, matcher: Matcher,
         return InputOutcome(gt.input_id, "timeout", duration_s=raw.duration_s, peak_rss_kb=raw.peak_rss_kb, nondeterministic=nd)
     if raw.error:
         return InputOutcome(gt.input_id, "error", duration_s=raw.duration_s, peak_rss_kb=raw.peak_rss_kb, message=raw.error[:200], nondeterministic=nd)
-    out = adapter.normalise(raw, vocab)
+    try:
+        out = adapter.normalise(raw, vocab)
+    except Exception as e:      # the tool printed something its adapter cannot read: an adapter/tool error, counted, not fatal
+        return InputOutcome(gt.input_id, "error", duration_s=raw.duration_s, peak_rss_kb=raw.peak_rss_kb,
+                            message=f"output not readable by the {adapter.name} adapter: {type(e).__name__}: {e}"[:200], nondeterministic=nd)
     m = matcher.match(gt, out)
     (run_dir / adapter.name / (safe(gt.input_id) + ".norm.json")).write_text(json.dumps(tool_output_to_json(out), indent=1), encoding="utf-8")
     return InputOutcome(gt.input_id, "ok", match=m, duration_s=raw.duration_s, peak_rss_kb=raw.peak_rss_kb, nondeterministic=nd)
@@ -138,6 +146,12 @@ def score_run(base: Path, run_dir: Path, adapters: List[Any], vocab: Vocabulary,
             "by_split": {k: aggregate(v) for k, v in sorted(by_split.items())},
             "by_tag": {k: aggregate(v) for k, v in sorted(by_tag.items()) if k in HARD_TAGS},
         }
+        if not getattr(ad, "reports_algorithms", True):
+            # library/SBOM tools never name algorithms: their algorithm-level recall is not measurable, not zero
+            tool["reports_algorithms"] = False
+            for agg in [tool["overall"]] + [a for k in ("by_category", "by_type", "by_split", "by_tag") for a in tool[k].values()]:
+                for lvl in ("family", "algorithm", "parameters"):
+                    agg[lvl] = {"precision": None, "recall": None, "f1": None, "tp": 0, "fp": 0, "fn": 0}
         result["tools"][ad.name] = tool
         # coverage matrix row: for every category: how many inputs exist, how many the tool claims, how many it processed
         row = {}

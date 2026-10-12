@@ -13,6 +13,7 @@ TOOLS = "/root/benchtools"
 class SyftAdapter(Adapter):
     name = "syft"
     categories = ["library-version"]
+    reports_algorithms = False
     env = "wsl"
     accepts = ("native-elf", "small-app", "container", "firmware", "jvm", "android", "python", "dotnet", "go", "rust")
     description = "Anchore syft SBOM generator (binary classifiers identify library name+version)"

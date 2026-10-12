@@ -112,7 +112,9 @@ def exec_wsl(argv: List[str], timeout_s: int, env: Optional[Dict[str, str]] = No
     """Run inside WSL through tools/measure.py, which reports wall time and peak RSS of the child on its last stderr line."""
     helper = to_wsl_path(ROOT / "tools" / "measure.py")
     envs = [f"{k}={v}" for k, v in (env or {}).items()]
-    cmd = ["wsl", "-d", WSL_DISTRO, "-u", "root", "--", "python3", helper, str(timeout_s)] + (["env"] + envs if envs else []) + argv
+    # --exec, not "--": with "--" wsl.exe hands the joined arguments to a shell first, which expands `$var`
+    # and `$$` before an inner `bash -c` script ever sees them (CryptoAnalysis lost --reportPath that way).
+    cmd = ["wsl", "-d", WSL_DISTRO, "-u", "root", "--exec", "python3", helper, str(timeout_s)] + (["env"] + envs if envs else []) + argv
     t0 = time.time()
     try:
         r = subprocess.run(cmd, capture_output=True, timeout=timeout_s + 60)
@@ -137,6 +139,7 @@ class Adapter(ABC):
     accepts: Tuple[str, ...] = ()     # input types (ground-truth `type`) the tool processes at all; empty = all
     default_timeout: int = 120
     max_parallel: int = 0          # 0 = as many as --jobs
+    reports_algorithms: bool = True   # False for SBOM/library tools: algorithm-level metrics are not applicable
     description: str = ""
     homepage: str = ""
     licence: str = ""

@@ -92,3 +92,45 @@ def test_ssh_and_tls_name_tables():
 def test_usage_is_never_invented(vocab):
     out = YaraFindcryptAdapter().normalise(raw(json.dumps(["SHA256_Constants"])), vocab)
     assert all(f.usage is None for f in out.findings)
+
+
+# ---- fixes after the first full run (2026-10-12) ----
+def test_cbom_scan_weaknesses_are_translated_from_the_scanners_own_flags():
+    from adapters.cbom_scan import weakness_ids
+    assert weakness_ids("protocol:TLSv1.0 (RFC 8996); cipher:DES-CBC3-SHA (Sweet32); cipher:RC4-MD5 (RFC 7465)") ==         ["tls-1.0-enabled", "weak-cipher-3des", "weak-cipher-rc4"]
+    assert weakness_ids("ssh-kex:diffie-hellman-group1-sha1 (x); ssh-key:ssh-dss (y); ssh-private-key:unencrypted (z)") ==         ["weak-kex-dh-lt-2048", "ssh-dsa-hostkey", "private-key-unencrypted"]
+    assert weakness_ids("using broken MD5 hash algorithm [ssh-audit FAIL_MD5])") == []      # reason fragments are not flags
+    assert weakness_ids("") == []
+
+
+def test_cbom_scan_normalise_reads_protocol_weaknesses():
+    doc = {"components": [{"name": "TLS", "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "tls", "version": "1.0"}},
+                           "properties": [{"name": "cbom:protocol_weaknesses", "value": "protocol:TLSv1.0 (RFC 8996)"}]}]}
+    out = CbomScanAdapter().normalise(raw(json.dumps(doc)), None)
+    assert out.weaknesses == ["tls-1.0-enabled"]
+
+
+@pytest.mark.parametrize("desc,expected", [("RawDES sbox1 [32.le.256]", "DES"), ("RIJNDAEL1_DS [..33]", "AES"), ("TWOFISH1_DS [..40]", "Twofish"),
+                                           ("WHIRILPOOL_DS [64.le.64]", "Whirlpool"), ("SMS4 sbox [..256]", "SM4")])
+def test_signsrch_db_label_conventions_resolve(desc, expected):
+    from scorer.vocabulary import Vocabulary
+    v = Vocabulary()
+    hit = next(c for c in candidates(desc) if v.resolve(c))
+    assert v.resolve(hit)[0].family == expected
+
+
+def test_signsrch_generic_labels_stay_unmapped():
+    from scorer.vocabulary import Vocabulary
+    v = Vocabulary()
+    assert not any(v.resolve(c) for c in candidates("padding used in hashing algorithms (0x80 0 ... 0) [..64]"))
+
+
+def test_yara_vendor_prefixed_rule_resolves():
+    from scorer.vocabulary import Vocabulary
+    v = Vocabulary()
+    assert next(c for c in clean("OpenSSL_DSA") if v.resolve(c)) == "DSA"
+
+
+def test_library_tools_are_not_scored_on_algorithms():
+    from adapters.syft import SyftAdapter
+    assert SyftAdapter.reports_algorithms is False and CbomScanAdapter.reports_algorithms is True

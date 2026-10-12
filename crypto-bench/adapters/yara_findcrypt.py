@@ -28,6 +28,7 @@ def clean(rule: str) -> List[str]:
         cands.append(base)
     toks = [t for t in re.split(r"[_\-]+", rule) if t]
     cands += ["-".join(toks[:i]) for i in range(len(toks) - 1, 0, -1)]
+    cands += toks[1:]                                   # vendor-prefixed rules: OpenSSL_DSA -> DSA
     return cands
 
 

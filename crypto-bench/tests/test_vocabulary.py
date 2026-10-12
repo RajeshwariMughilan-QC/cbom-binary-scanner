@@ -76,3 +76,16 @@ def test_vocabulary_covers_spec_section4(vocab):
     CTR-DRBG HMAC-DRBG Hash-DRBG getrandom BCryptGenRandom SecureRandom TLS-1.0 TLS-1.1 TLS-1.2 TLS-1.3 SSLv3 SSH-2 DTLS""".split()
     missing = [n for n in names if not vocab.resolve(n)]
     assert not missing, missing
+
+
+def test_dash_joined_signature_scheme_names_resolve_to_hash_and_key_algorithm():
+    v = Vocabulary()
+    assert [(c.id, dict(c.params)) for c in v.resolve("SHA256-RSA")] == [("SHA-256", {}), ("RSA", {"padding": "PKCS1"})]
+    assert [c.id for c in v.resolve("ECDSA-SHA384")] == ["SHA-384", "ECDSA"]
+    assert [(c.id, dict(c.params)) for c in v.resolve("SHA256-RSAPSS")][1] == ("RSA", {"padding": "PSS"})
+
+
+def test_rfc_group_names_resolve_to_their_groups():
+    v = Vocabulary()
+    assert v.resolve("ffdhe2048")[0].id == "DH-ffdhe2048"
+    assert v.resolve("modp-group-14")[0].id == "DH-modp2048"     # RFC 3526 group 14 = 2048-bit MODP

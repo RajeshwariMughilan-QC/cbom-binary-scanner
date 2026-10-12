@@ -1273,7 +1273,8 @@ algorithms:
   algorithm: SM4
   primitive: block-cipher
   kind: crypto
-  aliases: []
+  aliases:
+  - SMS4
 - id: SM4-ECB
   family: SM4
   algorithm: SM4
@@ -1862,6 +1863,7 @@ algorithms:
   - GOST94
   - gostr3411-94
   - md_gost94
+  - gostr3411
 - id: Tiger
   family: Tiger
   algorithm: Tiger
@@ -1893,7 +1895,8 @@ algorithms:
   algorithm: BLAKE2
   primitive: hash
   kind: crypto
-  aliases: []
+  aliases:
+  - blake2-compression
 - id: RIPEMD
   family: RIPEMD
   algorithm: RIPEMD
@@ -2720,6 +2723,7 @@ algorithms:
   aliases:
   - RFC7919-2048
   - ffdhe2048-group
+  - ffdhe2048
 - id: DH-ffdhe3072
   family: DH
   algorithm: DH
@@ -2731,6 +2735,7 @@ algorithms:
   aliases:
   - RFC7919-3072
   - ffdhe3072-group
+  - ffdhe3072
 - id: DH-ffdhe4096
   family: DH
   algorithm: DH
@@ -2742,6 +2747,7 @@ algorithms:
   aliases:
   - RFC7919-4096
   - ffdhe4096-group
+  - ffdhe4096
 - id: DH-ffdhe6144
   family: DH
   algorithm: DH
@@ -2753,6 +2759,7 @@ algorithms:
   aliases:
   - RFC7919-6144
   - ffdhe6144-group
+  - ffdhe6144
 - id: DH-ffdhe8192
   family: DH
   algorithm: DH
@@ -2764,6 +2771,7 @@ algorithms:
   aliases:
   - RFC7919-8192
   - ffdhe8192-group
+  - ffdhe8192
 - id: DH-modp768
   family: DH
   algorithm: DH
@@ -2776,6 +2784,8 @@ algorithms:
   - MODP-768
   - RFC3526-768
   - oakley-group-768
+  - modp-group-1
+  - MODP-group-1
 - id: DH-modp1024
   family: DH
   algorithm: DH
@@ -2788,6 +2798,8 @@ algorithms:
   - MODP-1024
   - RFC3526-1024
   - oakley-group-1024
+  - modp-group-2
+  - MODP-group-2
 - id: DH-modp1536
   family: DH
   algorithm: DH
@@ -2800,6 +2812,8 @@ algorithms:
   - MODP-1536
   - RFC3526-1536
   - oakley-group-1536
+  - modp-group-5
+  - MODP-group-5
 - id: DH-modp2048
   family: DH
   algorithm: DH
@@ -2812,6 +2826,9 @@ algorithms:
   - MODP-2048
   - RFC3526-2048
   - oakley-group-2048
+  - modp-group-14
+  - MODP-group-14
+  - modp14
 - id: DH-modp3072
   family: DH
   algorithm: DH
@@ -2824,6 +2841,9 @@ algorithms:
   - MODP-3072
   - RFC3526-3072
   - oakley-group-3072
+  - modp-group-15
+  - MODP-group-15
+  - modp15
 - id: DH-modp4096
   family: DH
   algorithm: DH
@@ -2836,6 +2856,9 @@ algorithms:
   - MODP-4096
   - RFC3526-4096
   - oakley-group-4096
+  - modp-group-16
+  - MODP-group-16
+  - modp16
 - id: DH-modp6144
   family: DH
   algorithm: DH
@@ -2848,6 +2871,9 @@ algorithms:
   - MODP-6144
   - RFC3526-6144
   - oakley-group-6144
+  - modp-group-17
+  - MODP-group-17
+  - modp17
 - id: DH-modp8192
   family: DH
   algorithm: DH
@@ -2860,6 +2886,9 @@ algorithms:
   - MODP-8192
   - RFC3526-8192
   - oakley-group-8192
+  - modp-group-18
+  - MODP-group-18
+  - modp18
 - id: ElGamal
   family: ElGamal
   algorithm: ElGamal
@@ -3562,6 +3591,7 @@ algorithms:
   aliases:
   - FN-DSA
   - FN-DSA-Falcon
+  - falconpadded
 - id: Falcon-512
   family: Falcon
   algorithm: Falcon-512
@@ -3624,6 +3654,9 @@ algorithms:
   - mceliece348864
   - mceliece6688128
   - ClassicMcEliece
+  - mceliece460896
+  - mceliece6960119
+  - mceliece8192128
 - id: XMSS
   family: XMSS
   algorithm: XMSS
@@ -4009,3 +4042,374 @@ algorithms:
   - lookup-table
   - random-table
   - crc-table
+- id: RIPEMD-320
+  family: RIPEMD
+  algorithm: RIPEMD-320
+  primitive: hash
+  kind: crypto
+  aliases:
+  - RIPEMD320
+- id: Keccak-224
+  family: SHA-3
+  algorithm: Keccak-224
+  primitive: hash
+  kind: crypto
+  aliases:
+  - keccak224
+- id: Keccak-384
+  family: SHA-3
+  algorithm: Keccak-384
+  primitive: hash
+  kind: crypto
+  aliases:
+  - keccak384
+- id: Keccak-512
+  family: SHA-3
+  algorithm: Keccak-512
+  primitive: hash
+  kind: crypto
+  aliases:
+  - keccak512
+- id: SHAKE
+  family: SHA-3
+  algorithm: SHAKE
+  primitive: hash
+  kind: crypto
+  aliases: []
+- id: DESX
+  family: DESX
+  algorithm: DESX
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - DES-X
+- id: RC5
+  family: RC5
+  algorithm: RC5
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - RC5-32
+- id: RC6
+  family: RC6
+  algorithm: RC6
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: Skipjack
+  family: Skipjack
+  algorithm: Skipjack
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: TEA
+  family: TEA
+  algorithm: TEA
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - Tiny-Encryption-Algorithm
+- id: XTEA
+  family: XTEA
+  algorithm: XTEA
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - XTEA-ECB
+- id: Noekeon
+  family: Noekeon
+  algorithm: Noekeon
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - NOEKEON-ECB
+- id: Anubis
+  family: Anubis
+  algorithm: Anubis
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: Khazad
+  family: Khazad
+  algorithm: Khazad
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: KASUMI
+  family: KASUMI
+  algorithm: KASUMI
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - KASUMI-ECB
+- id: MULTI2
+  family: MULTI2
+  algorithm: MULTI2
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: SAFER
+  family: SAFER
+  algorithm: SAFER
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - SAFER+
+  - SAFER-K64
+  - SAFER-SK128
+- id: CAST6
+  family: CAST6
+  algorithm: CAST6
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - CAST-256
+- id: LEA
+  family: LEA
+  algorithm: LEA
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: Threefish
+  family: Threefish
+  algorithm: Threefish
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: SHACAL-2
+  family: SHACAL-2
+  algorithm: SHACAL-2
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - shacal2
+- id: Lucifer
+  family: Lucifer
+  algorithm: Lucifer
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: Crypton
+  family: Crypton
+  algorithm: Crypton
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: HC-128
+  family: HC-128
+  algorithm: HC-128
+  primitive: stream-cipher
+  kind: crypto
+  aliases:
+  - hc128
+- id: HC-256
+  family: HC-256
+  algorithm: HC-256
+  primitive: stream-cipher
+  kind: crypto
+  aliases:
+  - hc256
+- id: SOBER-128
+  family: SOBER-128
+  algorithm: SOBER-128
+  primitive: stream-cipher
+  kind: crypto
+  aliases:
+  - sober128
+- id: Sosemanuk
+  family: Sosemanuk
+  algorithm: Sosemanuk
+  primitive: stream-cipher
+  kind: crypto
+  aliases: []
+- id: A5/2
+  family: A5/2
+  algorithm: A5/2
+  primitive: stream-cipher
+  kind: crypto
+  aliases:
+  - A5-2
+- id: A5/1
+  family: A5/1
+  algorithm: A5/1
+  primitive: stream-cipher
+  kind: crypto
+  aliases:
+  - A5-1
+- id: HAVAL
+  family: HAVAL
+  algorithm: HAVAL
+  primitive: hash
+  kind: crypto
+  aliases:
+  - Haval
+- id: MD6
+  family: MD6
+  algorithm: MD6
+  primitive: hash
+  kind: crypto
+  aliases: []
+- id: XCBC-MAC
+  family: XCBC-MAC
+  algorithm: XCBC-MAC
+  primitive: mac
+  kind: crypto
+  aliases:
+  - xcbc
+  - AES-XCBC-MAC
+  - AES-XCBC
+- id: PMAC
+  family: PMAC
+  algorithm: PMAC
+  primitive: mac
+  kind: crypto
+  aliases:
+  - pmac
+- id: Pelican-MAC
+  family: Pelican-MAC
+  algorithm: Pelican-MAC
+  primitive: mac
+  kind: crypto
+  aliases:
+  - pelican
+- id: UMAC
+  family: UMAC
+  algorithm: UMAC
+  primitive: mac
+  kind: crypto
+  aliases:
+  - umac
+- id: KASUMI-f9
+  family: KASUMI-f9
+  algorithm: KASUMI-f9
+  primitive: mac
+  kind: crypto
+  aliases:
+  - f9-mac
+  - f9
+- id: PBMAC1
+  family: PBMAC1
+  algorithm: PBMAC1
+  primitive: mac
+  kind: crypto
+  aliases:
+  - pbmac1
+- id: PKCS12-KDF
+  family: PKCS12-KDF
+  algorithm: PKCS12-KDF
+  primitive: kdf
+  kind: crypto
+  aliases:
+  - pkcs12-kdf
+  - PKCS12KDF
+- id: SSH-KDF
+  family: SSH-KDF
+  algorithm: SSH-KDF
+  primitive: kdf
+  kind: crypto
+  aliases:
+  - ssh-kdf
+- id: Balloon
+  family: Balloon
+  algorithm: Balloon
+  primitive: kdf
+  kind: crypto
+  aliases:
+  - balloon
+- id: PBES1
+  family: PBES1
+  algorithm: PBES1
+  primitive: kdf
+  kind: crypto
+  aliases:
+  - pbes1
+- id: OpenSSL-PBKDF
+  family: OpenSSL-PBKDF
+  algorithm: OpenSSL-PBKDF
+  primitive: kdf
+  kind: crypto
+  aliases:
+  - OpenSSLPBKDF
+  - EVP_BytesToKey
+- id: HPKE
+  family: HPKE
+  algorithm: HPKE
+  primitive: pke
+  kind: crypto
+  aliases:
+  - hpke
+- id: SRP
+  family: SRP
+  algorithm: SRP
+  primitive: key-agree
+  kind: crypto
+  aliases:
+  - srp
+  - SRP-6a
+- id: secp192k1
+  family: EC-curve
+  algorithm: secp192k1
+  primitive: curve
+  kind: crypto
+  aliases:
+  - K-192
+- id: secp224k1
+  family: EC-curve
+  algorithm: secp224k1
+  primitive: curve
+  kind: crypto
+  aliases:
+  - K-224
+- id: brainpoolP160r1
+  family: EC-curve
+  algorithm: brainpoolP160r1
+  primitive: curve
+  kind: crypto
+  aliases: []
+- id: brainpoolP192r1
+  family: EC-curve
+  algorithm: brainpoolP192r1
+  primitive: curve
+  kind: crypto
+  aliases: []
+- id: brainpoolP224r1
+  family: EC-curve
+  algorithm: brainpoolP224r1
+  primitive: curve
+  kind: crypto
+  aliases: []
+- id: brainpoolP320r1
+  family: EC-curve
+  algorithm: brainpoolP320r1
+  primitive: curve
+  kind: crypto
+  aliases: []
+- id: FRP256v1
+  family: EC-curve
+  algorithm: FRP256v1
+  primitive: curve
+  kind: crypto
+  aliases:
+  - frp256v1
+- id: MAYO
+  family: MAYO
+  algorithm: MAYO
+  primitive: signature
+  kind: crypto
+  aliases:
+  - mayo
+- id: CROSS
+  family: CROSS
+  algorithm: CROSS
+  primitive: signature
+  kind: crypto
+  aliases:
+  - crossrsdp
+  - crossrsdpg
+- id: LMOTS
+  family: LMOTS
+  algorithm: LMOTS
+  primitive: signature
+  kind: crypto
+  aliases:
+  - lmots

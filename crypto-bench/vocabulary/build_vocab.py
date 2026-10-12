@@ -231,6 +231,48 @@ for n, al in [("CRC32", ["CRC-32", "crc32c", "CRC-32C", "crc32_table", "crc32b"]
     rec(n, "non-crypto-hash", "checksum", al, kind="noncrypto")
 rec("math-table", "math-table", "table", ["sine-table", "lookup-table", "random-table", "crc-table"], kind="noncrypto")
 
+# ---- additions after the first full run (2026-10-12): standard algorithm names that tools reported and the tables
+# lacked. Spelled from the defining standards, not copied from any tool's rule set; every tool benefits equally.
+R["SM4"]["aliases"] += ["SMS4"]                                      # SMS4 = the original name of SM4 (GB/T 32907)
+R["DH-ffdhe2048"]["aliases"] += ["ffdhe2048"]                        # RFC 7919 group names
+R["DH-ffdhe3072"]["aliases"] += ["ffdhe3072"]
+R["DH-ffdhe4096"]["aliases"] += ["ffdhe4096"]
+R["DH-ffdhe6144"]["aliases"] += ["ffdhe6144"]
+R["DH-ffdhe8192"]["aliases"] += ["ffdhe8192"]
+for grp, bits in [(1, 768), (2, 1024), (5, 1536), (14, 2048), (15, 3072), (16, 4096), (17, 6144), (18, 8192)]:   # RFC 2409 / RFC 3526 group numbers
+    R[f"DH-modp{bits}"]["aliases"] += [f"modp-group-{grp}", f"MODP-group-{grp}", f"modp{grp}"] if grp not in (1, 2, 5) else [f"modp-group-{grp}", f"MODP-group-{grp}"]
+R["GOST-R-34.11-94"]["aliases"] += ["gostr3411"]
+rec("RIPEMD-320", "RIPEMD", "hash", ["RIPEMD320"])
+for n in (224, 384, 512):                                            # original Keccak (pre-FIPS 202 padding)
+    rec(f"Keccak-{n}", "SHA-3", "hash", [f"keccak{n}"])
+rec("SHAKE", "SHA-3", "hash", [])
+R["BLAKE2"]["aliases"] += ["blake2-compression"]
+for fam, al in [("DESX", ["DES-X"]), ("RC5", ["RC5-32"]), ("RC6", []), ("Skipjack", []), ("TEA", ["Tiny-Encryption-Algorithm"]),
+                ("XTEA", ["XTEA-ECB"]), ("Noekeon", ["NOEKEON-ECB"]), ("Anubis", []), ("Khazad", []), ("KASUMI", ["KASUMI-ECB"]),
+                ("MULTI2", []), ("SAFER", ["SAFER+", "SAFER-K64", "SAFER-SK128"]), ("CAST6", ["CAST-256"]), ("LEA", []),
+                ("Threefish", []), ("SHACAL-2", ["shacal2"]), ("Lucifer", []), ("Crypton", [])]:
+    rec(fam, fam, "block-cipher", al)
+for fam, al in [("HC-128", ["hc128"]), ("HC-256", ["hc256"]), ("SOBER-128", ["sober128"]), ("Sosemanuk", []), ("A5/2", ["A5-2"]), ("A5/1", ["A5-1"])]:
+    rec(fam, fam, "stream-cipher", al)
+for n, al in [("HAVAL", ["Haval"]), ("MD6", [])]:
+    rec(n, n, "hash", al)
+for n, al in [("XCBC-MAC", ["xcbc", "AES-XCBC-MAC", "AES-XCBC"]), ("PMAC", ["pmac"]), ("Pelican-MAC", ["pelican"]), ("UMAC", ["umac"]),
+              ("KASUMI-f9", ["f9-mac", "f9"]), ("PBMAC1", ["pbmac1"])]:
+    rec(n, n, "mac", al)
+for n, al in [("PKCS12-KDF", ["pkcs12-kdf", "PKCS12KDF"]), ("SSH-KDF", ["ssh-kdf"]), ("Balloon", ["balloon"]), ("PBES1", ["pbes1"]),
+              ("OpenSSL-PBKDF", ["OpenSSLPBKDF", "EVP_BytesToKey"])]:
+    rec(n, n, "kdf", al)
+rec("HPKE", "HPKE", "pke", ["hpke"])                                # RFC 9180
+rec("SRP", "SRP", "key-agree", ["srp", "SRP-6a"])                    # RFC 2945 / 5054
+for c, al in [("secp192k1", ["K-192"]), ("secp224k1", ["K-224"]), ("brainpoolP160r1", []), ("brainpoolP192r1", []),
+              ("brainpoolP224r1", []), ("brainpoolP320r1", []), ("FRP256v1", ["frp256v1"])]:
+    rec(c, "EC-curve", "curve", al)
+for n, al in [("MAYO", ["mayo"]), ("CROSS", ["crossrsdp", "crossrsdpg"]), ("LMOTS", ["lmots"])]:
+    rec(n, n, "signature", al)
+R["Falcon"]["aliases"] += ["falconpadded"]
+for n in ("mceliece460896", "mceliece6960119", "mceliece8192128"):
+    R["Classic-McEliece"]["aliases"] += [n]
+
 seen = {}
 for r in R.values():
     for n in [r["id"]] + r["aliases"]:

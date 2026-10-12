@@ -17,6 +17,7 @@ BIN = "/root/benchtools/venv/bin/cve-bin-tool"
 class CveBinToolAdapter(Adapter):
     name = "cve-bin-tool"
     categories = ["library-version"]
+    reports_algorithms = False
     env = "wsl"
     accepts = ("native-elf", "small-app", "negative", "container", "firmware")
     max_bytes = 64 * 1024 * 1024

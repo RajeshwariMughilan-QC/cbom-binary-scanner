@@ -11,9 +11,15 @@ TOOLS = "/root/benchtools/signsrch"
 LINE = re.compile(r"^\s*([0-9a-fA-F]{8})\s+(\d+)\s+(.+?)\s*$")
 
 
+# signsrch's own spellings of names the vocabulary knows (label conventions of its signature DB, not algorithm knowledge)
+SPELLING = {"whirilpool": "Whirlpool", "gost": "GOST28147-89"}
+
+
 def candidates(desc: str) -> List[str]:
     """spellings to try for one signature description, most specific first"""
     d = re.sub(r"\[[^\]]*\]", "", desc).strip()
+    d = re.sub(r"_DS\b", "", d)                        # DB-entry suffix:  RIJNDAEL1_DS, TWOFISH1_DS
+    d = re.sub(r"\bRaw(?=[A-Z])", "", d)               # RawDES -> DES
     d = re.sub(r"\b(constant|constants|table|tables|sbox|s-box|box|init|initialization|vector|polynomial|key|schedule|big endian|little endian|rcon|round|permutation|"
                r"first|second|third|\d+ bits?|bits?)\b", " ", d, flags=re.I)
     toks = [t for t in re.split(r"[\s,/()_:;]+", d) if t]
@@ -21,6 +27,9 @@ def candidates(desc: str) -> List[str]:
     for i in range(len(toks), 0, -1):
         out.append("-".join(toks[:i]))
     out += toks
+    # numbered DB entries (RIJNDAEL1, DES2, TEA1): the digit is an entry index, tried only after the literal token
+    out += [re.sub(r"(?<=[A-Za-z]{3})\d$", "", t) for t in toks if re.search(r"[A-Za-z]{3}\d$", t)]
+    out += [SPELLING[t.lower()] for t in toks + [re.sub(r"\d$", "", t) for t in toks] if t.lower() in SPELLING]
     return out
 
 

@@ -195,7 +195,15 @@ def run_benchmark(args) -> Path:
     (rd / "inputs.json").write_text(json.dumps(sorted(gts)), encoding="utf-8")
     total = len(tasks)
     log(f"run {run_id}: {total} (tool,input) pairs over {len(usable)} tools; jobs {args.jobs}; sample {args.sample or 'all'}; splits {splits}")
-    sem = {a.name: threading.Semaphore(args.jobs if not TOOL_LIMITS.get(a.name, (0, 0))[1] else min(args.jobs, TOOL_LIMITS[a.name][1])) for a in usable}
+    # Scheduling: one worker pool per tool, sized to that tool's parallelism cap, plus one global slot pool of
+    # --jobs for actual tool executions. A slow tool (capa) can then only fill its own pool and never holds the
+    # workers other tools need (before, every --jobs worker could sit waiting for a capa slot).
+    limit = {a.name: (args.jobs if not TOOL_LIMITS.get(a.name, (0, 0))[1] else min(args.jobs, TOOL_LIMITS[a.name][1])) for a in usable}
+    slots = threading.Semaphore(args.jobs)
+    running: Dict[str, int] = {a.name: 0 for a in usable}
+    left: Dict[str, int] = {a.name: 0 for a in usable}
+    for t in tasks:
+        left[t[0].name] += 1
     counters = {"cached": 0, "ran": 0, "err": 0, "done": 0}
     lock = threading.Lock()
     # Several input ids can share one sha256 (identical bytes), so two workers can target the same cache
@@ -219,19 +227,15 @@ def run_benchmark(args) -> Path:
         if cpath.exists() and (not det or json.loads(cpath.read_text(encoding="utf-8")).get("extra", {}).get("det_checked")):
             kind = "cached"
         else:
-            with sem[a.name]:
-                wd = ROOT / "build" / "work" / a.name / safe(g.input_id)
-                raw = a.run(ROOT / "inputs" / g.input_id, wd, timeout)
-                d = raw.to_json()
-                if det:
-                    raw2 = a.run(ROOT / "inputs" / g.input_id, wd, timeout)
-                    v = Vocabulary()
-                    from scorer.scoring import tool_output_to_json
-                    n1 = json.dumps(tool_output_to_json(a.normalise(raw, v)), sort_keys=True) if raw.ok else (raw.error or raw.skipped or "x")
-                    n2 = json.dumps(tool_output_to_json(a.normalise(raw2, v)), sort_keys=True) if raw2.ok else (raw2.error or raw2.skipped or "x")
-                    d["extra"].update(nondeterministic=n1 != n2, stdout_differs=raw.stdout != raw2.stdout, det_checked=True, second_run_s=raw2.duration_s)
-                shutil.rmtree(wd, ignore_errors=True)
-                tmp = cpath.with_suffix(".tmp")
+            with slots:
+                with lock:
+                    running[a.name] += 1
+                try:
+                    d = _execute(a, g, det, timeout)
+                finally:
+                    with lock:
+                        running[a.name] -= 1
+                tmp = cpath.with_name(cpath.name + f".{threading.get_ident()}.tmp")
                 tmp.write_text(json.dumps(d), encoding="utf-8")
                 os.replace(tmp, cpath)
             kind = "ran"
@@ -244,11 +248,27 @@ def run_benchmark(args) -> Path:
         with lock:
             counters[kind] += 1
             counters["done"] += 1
+            left[a.name] -= 1
         return a.name, g.input_id
 
+    def _execute(a, g, det, timeout):
+        wd = ROOT / "build" / "work" / a.name / safe(g.input_id)
+        raw = a.run(ROOT / "inputs" / g.input_id, wd, timeout)
+        d = raw.to_json()
+        if det:
+            raw2 = a.run(ROOT / "inputs" / g.input_id, wd, timeout)
+            v = Vocabulary()
+            from scorer.scoring import tool_output_to_json
+            n1 = json.dumps(tool_output_to_json(a.normalise(raw, v)), sort_keys=True) if raw.ok else (raw.error or raw.skipped or "x")
+            n2 = json.dumps(tool_output_to_json(a.normalise(raw2, v)), sort_keys=True) if raw2.ok else (raw2.error or raw2.skipped or "x")
+            d["extra"].update(nondeterministic=n1 != n2, stdout_differs=raw.stdout != raw2.stdout, det_checked=True, second_run_s=raw2.duration_s)
+        shutil.rmtree(wd, ignore_errors=True)
+        return d
+
     last = [time.time()]
-    with cf.ThreadPoolExecutor(args.jobs) as ex:
-        futs = [ex.submit(work, t) for t in tasks]
+    pools = {a.name: cf.ThreadPoolExecutor(limit[a.name], thread_name_prefix=a.name) for a in usable}
+    try:
+        futs = [pools[t[0].name].submit(work, t) for t in tasks]
         for fut in cf.as_completed(futs):
             try:
                 fut.result()
@@ -262,7 +282,13 @@ def run_benchmark(args) -> Path:
                 el = time.time() - t_start
                 rate = counters["ran"] / el if el else 0
                 eta = (total - counters["done"]) / rate if rate > 0 else 0
-                log(f"  [{counters['done']}/{total}] ran {counters['ran']} cached {counters['cached']} task-errors {counters['err']}  elapsed {el:.0f}s  eta {eta:.0f}s")
+                with lock:
+                    busy = ", ".join(f"{k} {v} ({left[k]} left)" for k, v in running.items() if v)
+                log(f"  [{counters['done']}/{total}] ran {counters['ran']} cached {counters['cached']} task-errors {counters['err']}  elapsed {el:.0f}s  eta {eta:.0f}s"
+                    + (f"  | running: {busy}" if busy else ""))
+    finally:
+        for p_ in pools.values():
+            p_.shutdown(wait=True, cancel_futures=True)
     meta = {"run_id": run_id, "label": args.label or "", "command": " ".join(sys.argv), "tools": pre["tools"], "splits": splits, "categories": args.categories or "", "sample": args.sample or 0,
             "jobs": args.jobs, "timeout_override": args.timeout, "det_sample": args.det_sample, "started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t_start)), "wall_s": round(time.time() - t_start),
             "host": "Windows 11 + WSL2 Ubuntu 24.04", "build": build, "preflight": {k: v for k, v in pre.items() if k != "tools"}, **scanner, "counters": counters, "tool_caps": capped}

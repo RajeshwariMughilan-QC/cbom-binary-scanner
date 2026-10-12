@@ -4,6 +4,8 @@ usage: ssh_live.py <sshd_config>"""
 import json, os, re, shutil, subprocess, sys, tempfile, time
 cfg = open(sys.argv[1]).read()
 d = tempfile.mkdtemp(prefix="sshlive")
+# sshd's privilege-separation directory lives on tmpfs, so every WSL restart removes it
+os.makedirs("/run/sshd", mode=0o755, exist_ok=True)
 out = {"sshd_test": None, "audit": None, "error": None}
 try:
     keys = []
