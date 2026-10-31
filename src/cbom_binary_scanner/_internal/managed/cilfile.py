@@ -1,19 +1,11 @@
-"""CIL instruction-stream disassembly and call-target resolution — the
-.NET analog of `classfile.py`. Consumes `dotnet_metadata.py`'s already-
-parsed MethodDef/MemberRef rows and `#US` heap (that module's job,
-mirroring `classfile.py`'s own constant-pool resolution) and turns each
-method's raw IL bytes into a linear `Insn` stream, resolving
-`call`/`callvirt`/`newobj` operand tokens into a `CilMemberRef` and
-`ldstr` operands into literal strings up front — so `cil_flow.py`'s
-simulator never touches raw bytes or metadata tokens directly, the same
-separation of concerns `flow.py`/`classfile.py` already established for
-the JVM side.
+"""CIL disassembly and call-target resolution, the .NET counterpart of `classfile.py`.
 
-Like `classfile.py`, this never raises on hostile input: an unresolvable
-call target (a token pointing nowhere, or a `MethodSpec`/generic
-instantiation — out of scope, see the .NET IL phase's ADR) or a truncated
-instruction stream simply stops disassembly of that method early, the
-same "stop rather than guess" discipline used throughout this project.
+Turns each method's IL into an `Insn` list, using `dotnet_metadata.py`'s rows
+and `#US` heap to resolve `call`/`callvirt`/`newobj` targets and `ldstr` strings,
+so `cil_flow.py` never handles raw bytes or tokens.
+
+Never raises: unresolvable targets (including generic `MethodSpec`s) or a
+truncated stream stop that method's disassembly.
 """
 
 from __future__ import annotations
@@ -155,10 +147,9 @@ _RETHROW = 0xFE1A
 def _branch_info(
     opcode: int, opcode_len: int, code: bytes, offset: int, length: int
 ) -> tuple[tuple[int, ...], bool]:
-    """(absolute branch targets, whether control cannot fall through) for one instruction.
+    """`(branch targets, cannot fall through)` for one instruction.
 
-    A CIL branch offset is relative to the end of the instruction. Targets outside the
-    method body are dropped rather than followed."""
+    Offsets are relative to the instruction's end; targets outside the body are dropped."""
     end = offset + length
     size = len(code)
     operand_pos = offset + opcode_len
@@ -263,8 +254,7 @@ def _decode(
 def build_cil_method(
     data: bytes, metadata: DotNetMetadata, decl: CilMethodDecl
 ) -> CilMethod | None:
-    """`None` if `decl` has no body (abstract/extern/P-Invoke, or a header
-    that failed to parse) — nothing for `cil_flow.py` to simulate."""
+    """Disassemble `decl`'s body; `None` if it has none (abstract, extern, P/Invoke, bad header)."""
     if decl.il is None:
         return None
     return CilMethod(

@@ -1,13 +1,13 @@
-"""Algorithm attribution from a symbol name — shared by the build-time corpus
-harvest (`scripts/harvest_symbols.py`) and scan-time attribution of a target's
-own symbol table (`native/symbol_table.py`), so the two cannot drift.
+"""Algorithm attribution from symbol names.
 
-Moved here from the harvest script in W1b P2 (docs/plans/w1b-general-attribution.md).
-The rules — word tokens rather than substrings, corroboration for words that are
-also English, schemes over base algorithms, constructions over primitives, cipher
-modes past key sizes — are the ones W1 measured (docs/research/0004 and the
-roadmap's W1 log). Their vocabulary is now `x1/vocabulary_generated.py`, compiled
-from CycloneDX, OpenSSL, BouncyCastle and liboqs, on top of the W1 token list.
+Shared by the build-time harvest (`scripts/harvest_symbols.py`) and
+scan-time attribution (`native/symbol_table.py`), so they cannot drift
+(W1b P2, docs/plans/w1b-general-attribution.md).
+
+Rules measured in W1 (dossier 0004): word tokens, not substrings;
+corroboration for English words; schemes over base algorithms; constructions
+over primitives; cipher modes after key sizes. Vocabulary:
+`x1/vocabulary_generated.py` (CycloneDX, OpenSSL, BouncyCastle, liboqs).
 """
 
 from __future__ import annotations
@@ -94,13 +94,10 @@ _NEEDS_MODE = frozenset({"seed", "idea"})
 
 
 def _tokenize(symbol: str) -> set[str]:
-    """Split a symbol into its name parts.
+    """Split a symbol into name parts on underscores, digit boundaries and camelCase.
 
-    Substring matching is not good enough and the corpus says so loudly:
-    `EVP_CIPHER_get0_description` contains "des", and a substring rule
-    attributed 59 such symbols to DES. Splitting on underscores, digit
-    boundaries and camelCase humps drops every one of them while keeping
-    `EVP_des_ede3_cbc` and `mbedtls_des_setkey_enc`.
+    Substrings are not enough: `EVP_CIPHER_get0_description` contains "des"
+    (59 false DES symbols). Tokens keep `EVP_des_ede3_cbc` and drop those.
     """
     parts = re.split(_SPLIT, symbol)
     tokens = {part.lower() for part in parts if part}
@@ -129,22 +126,14 @@ def _has_adjacent_mode(parts: list[str], token: str) -> bool:
 
 
 def matched_algorithms(symbol: str) -> tuple[str, ...]:
-    """Every algorithm this symbol names, most-significant first.
+    """Every algorithm this symbol names, most significant first.
 
-    Returning the set rather than one token is the point: `EVP_hpke_hkdf_sha256`
-    names two algorithms and reporting only one loses real information. Three
-    rules, each of which fixes a measured defect (dossier 0004):
-
-    - **A token that is a proper substring of another match is dropped.** `dsa`
-      is a substring of `ml_dsa`, and the old first-match-wins rule reported
-      every `EVP_pkey_ml_dsa_44` as classical DSA — a post-quantum signature
-      attributed to the quantum-vulnerable algorithm it exists to replace.
-    - **Common words need corroboration.** See `_NEEDS_MODE`.
-    - **Order is by position in the symbol, not by position in a hand-written
-      list.** These APIs name the primary algorithm first and its parameters
-      after (`crypto_kdf_hkdf_sha256_extract`, `EVP_aead_aes_128_ctr_hmac_sha256`),
-      so the earliest match is the subject. The old list order attributed all
-      24 HKDF symbols in the corpus to their hash.
+    `EVP_hpke_hkdf_sha256` names two. Rules (dossier 0004):
+    - Drop a token that is a substring of another match (`dsa` in `ml_dsa`,
+      which once reported ML-DSA as classical DSA).
+    - Common words need corroboration (see `_NEEDS_MODE`).
+    - Order by position in the symbol: the primary algorithm comes first
+      (`crypto_kdf_hkdf_sha256_extract`).
     """
     tokens = _tokenize(symbol)
     matched = [token for token in _ALGORITHM_TOKENS if token in tokens]
@@ -176,11 +165,7 @@ def matched_algorithms(symbol: str) -> tuple[str, ...]:
 
 
 def algorithm_of(symbol: str) -> str | None:
-    """The single most significant algorithm a symbol names, or ``None``.
-
-    Kept for callers that want one answer; `matched_algorithms` is the honest
-    one when a symbol names a construction and its parameters both.
-    """
+    """The most significant algorithm a symbol names, or `None`. See `matched_algorithms`."""
     matched = matched_algorithms(symbol)
     return matched[0] if matched else None
 
@@ -392,8 +377,7 @@ _MODE_REF = {"cfb1": "cfb", "cfb8": "cfb", "cfb64": "cfb", "ofb64": "ofb", "wrap
 
 
 def _w1_matched(symbol: str) -> list[str]:
-    """`matched_algorithms` over the extended vocabulary, with the same three
-    rules (word tokens, corroboration, substring-of-another-match dropped)."""
+    """`matched_algorithms` over the extended vocabulary, with the same three rules."""
     tokens = _tokenize(symbol)
     matched = [token for token in _ALL_TOKENS if token in tokens]
     parts = _ordered_parts(symbol)
@@ -410,8 +394,9 @@ def _w1_matched(symbol: str) -> list[str]:
 
 
 def _beside(parts: list[str], token: str, words: frozenset[str]) -> bool:
-    """A corroborating word just before `token` or within the next three
-    parts — LibTomCrypt puts a parameter between them (`safer_k64_desc`)."""
+    """True if a corroborating word is just before `token` or within the next three parts.
+
+    LibTomCrypt puts a parameter in between (`safer_k64_desc`)."""
     for index, part in enumerate(parts):
         # `f9` tokenizes as f, 9: a token may span two adjacent parts
         width = 1 if part == token else 2 if "".join(parts[index : index + 2]) == token else 0
@@ -447,9 +432,9 @@ def _in_context(word: str, parts: list[str], symbol: str = "") -> bool:
 
 
 def _bare_sha(parts: list[str]) -> bool:
-    """`sha` with no digest size after it (wc_InitSha, wc_ShaUpdate). The
-    tokenizer does not split digit->letter, so `wc_Sha256FinalRaw` arrives as
-    sha, 256finalraw: a following part that starts with a digit is a size."""
+    """True for `sha` with no digest size after it (`wc_InitSha`, `wc_ShaUpdate`).
+
+    A following part starting with a digit is a size (`wc_Sha256FinalRaw`)."""
     return any(
         p == "sha" and (i + 1 == len(parts) or not parts[i + 1][:1].isdigit())
         for i, p in enumerate(parts)
@@ -462,8 +447,7 @@ def _followed_by(parts: list[str], token: str, nxt: str) -> bool:
 
 
 def _mode_after(parts: list[str], token: str) -> str | None:
-    """A cipher mode following `token`, skipping key-size parts:
-    `aes_128_cbc` and `Camellia_256_GCM` both name the mode."""
+    """Cipher mode after `token`, skipping key sizes (`aes_128_cbc`, `Camellia_256_GCM`)."""
     for index, part in enumerate(parts):
         if part != token:
             continue
@@ -480,8 +464,7 @@ def _mode_after(parts: list[str], token: str) -> str | None:
 
 @functools.lru_cache(maxsize=65536)  # pure; a scan sees the same names repeatedly
 def registry_ref_of(symbol: str, library: str = "") -> str | None:
-    """The canonical algorithm a symbol names (its primary algorithm, with a
-    cipher mode when one follows the cipher), or None."""
+    """Canonical algorithm a symbol names (with cipher mode if one follows), or `None`."""
     if _NOISE.match(symbol):
         return None
     # The shared tokenizer splits letter->digit but not digit->letter, so
@@ -549,12 +532,10 @@ def registry_ref_of(symbol: str, library: str = "") -> str | None:
 
 
 def _is_bare_name(marker: str, ref: str) -> bool:
-    """`MD5`, `SHA_256`, `Twofish`: a marker that is nothing but the
-    algorithm's own name. As a symbol it is real (OpenSSL exports `MD5()`,
-    Botan has a `Twofish` class), but the scanner matches identifier-shaped
-    strings anywhere in a file, and a bare name also appears in help text,
-    name tables and protocol strings that prove nothing. A manual analyst
-    rates name-only evidence "weak"; it does not belong in a symbol table."""
+    """True if the marker is only an algorithm name (`MD5`, `SHA_256`, `Twofish`).
+
+    Such names also appear in help text and name tables, so they are weak
+    evidence and are excluded."""
 
     def canon(text: str) -> str:
         return re.sub(r"[^a-z0-9]", "", text.lower())
@@ -563,11 +544,10 @@ def _is_bare_name(marker: str, ref: str) -> bool:
 
 
 def attribute_symbol_table(names: Iterable[str]) -> list[tuple[str, str]]:
-    """(algorithm, marker) for each name in a binary's own symbol tables that
-    the rules attribute — scan-time attribution (W1b P3). C++ names contribute
-    their Itanium components, as the harvest's do; names the exact attribution
-    table already covers are the caller's to skip. Bare algorithm names are
-    excluded here exactly as in the harvest, and for the same reason."""
+    """`(algorithm, marker)` for each attributable name in a binary's symbol tables (W1b P3).
+
+    C++ names contribute their Itanium components. Bare algorithm names are
+    excluded. The caller skips names the exact table already covers."""
     from cbom_binary_scanner._internal.native.api_markers import itanium_markers
     from cbom_binary_scanner._internal.x1.compiled import AMBIGUOUS_SYMBOLS, SYMBOL_ATTRIBUTION
 
@@ -592,13 +572,11 @@ _GCC_CLONE = re.compile(r"\.(?:isra|part|constprop|cold|lto_priv|localalias)(?:\
 
 
 def _c_name(name: str) -> str | None:
-    """The C or C++ name a symbol-table entry stands for, or None.
+    """The C/C++ name a symbol entry stands for, or `None` for Go symbols.
 
-    Go symbols (`internal/chacha8rand.block`, `runtime.aeshash`) are the Go
-    package mapping's to attribute, from curated package paths — every Go
-    binary carries the runtime's ChaCha8 generator, which is not a crypto
-    asset the program chose. GCC's local clones keep their function's name
-    before a suffix (`aes_init_key.isra.0`)."""
+    Go names are attributed by the Go package mapping instead (every Go binary
+    has runtime ChaCha8, which is not a chosen crypto asset). Go names contain a
+    dot; C names only via GCC clone suffixes (`aes_init_key.isra.0`), which are stripped."""
     if "/" in name:
         return None
     if "." in name:

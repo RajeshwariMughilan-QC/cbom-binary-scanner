@@ -1,10 +1,7 @@
-"""N3c against hand-encoded instructions (every operand form and architecture
-the module decodes) and against real compiled binaries.
+"""N3c tests on hand-encoded instructions (all forms and architectures) and real binaries.
 
-The synthetic objects are genuine ELF relocatable files from `_elf_builder`;
-each `.text` section is one function scope (the `functions.py` fallback for
-object files), which is what lets a test put words in one function or split
-them across two.
+Synthetic objects come from `_elf_builder`; each `.text` is one function
+scope, so tests can place words in one function or two.
 """
 
 from __future__ import annotations
@@ -65,8 +62,7 @@ def _refs(data: bytes) -> set[str]:
 
 
 def test_md5_from_immediates_and_from_displacements() -> None:
-    """Compilers emit MD5's sine words both ways; capa needs two features
-    (`number:` and `offset:`) for the same reason."""
+    """MD5 is found from immediates and from displacements."""
     assert _refs(_object(b"".join(_add_eax(w) for w in _MD5[:12]))) == {"md5"}
     assert _refs(_object(b"".join(_lea_disp(w) for w in _MD5[:12]))) == {"md5"}
 
@@ -85,10 +81,26 @@ def test_sha512_round_constants_from_movabs() -> None:
     assert _refs(_object(b"".join(_movabs(k) for k in _SHA512_K[:16]))) == {"sha-512"}
 
 
+_SIGMA = d.compute_salsa20_constant_words(d.SALSA20_SIGMA)
+
+
+def test_the_salsa20_family_constant_as_four_immediates() -> None:
+    assert _refs(_object(b"".join(_add_eax(w) for w in _SIGMA))) == {"salsa20-family"}
+
+
+def test_the_salsa20_family_constant_as_two_packed_immediates() -> None:
+    """The Salsa20 constant as two `movabs` immediates (gccgo -Os ChaCha20)."""
+    packed = (_SIGMA[0] | _SIGMA[1] << 32, _SIGMA[2] | _SIGMA[3] << 32)
+    assert _refs(_object(b"".join(_movabs(v) for v in packed))) == {"salsa20-family"}
+
+
+def test_three_salsa20_words_are_not_enough() -> None:
+    """Each word alone is four ASCII letters; only all four are the constant."""
+    assert _refs(_object(b"".join(_add_eax(w) for w in _SIGMA[:3]))) == set()
+
+
 def test_sha512_initial_value_names_nothing_and_never_reads_as_sha256() -> None:
-    """Shared with BLAKE2b, and its high halves are SHA-256's IV — the two
-    misattributions width-exact matching and distinguishing-only rules exist
-    to prevent."""
+    """SHA-512's IV names nothing (shared with BLAKE2b) and never reads as SHA-256."""
     assert _refs(_object(b"".join(_movabs(w) for w in _SHA512_IV))) == set()
 
 
@@ -128,8 +140,7 @@ def _a64_movk(rd: int, imm: int, hw: int, wide: bool) -> bytes:
 
 
 def test_aarch64_movz_movk_sequences_are_reassembled() -> None:
-    """On AArch64 a 32-bit constant is two 16-bit halves in two instructions —
-    never contiguous bytes, so no byte search can see it."""
+    """AArch64 `MOVZ`/`MOVK` pairs are reassembled into 32-bit constants."""
     code = b"".join(
         _a64_movz(1, w & 0xFFFF, 0, False) + _a64_movk(1, w >> 16, 1, False) for w in _MD5[:12]
     )
@@ -172,8 +183,7 @@ def test_malformed_and_unsupported_inputs_yield_nothing() -> None:
     ],
 )
 def test_real_stripped_executables(name: str, expected: set[str]) -> None:
-    """Held-out builds (docs/research/0006): stripped, compiled outside this
-    repo's corpus. Each MD5/SHA-1 here was invisible to N3."""
+    """Held-out stripped executables (docs/research/0006): MD5/SHA-1 found that N3 missed."""
     path = _HELDOUT / name
     if not path.exists():
         pytest.skip(f"held-out binary {name} not present")

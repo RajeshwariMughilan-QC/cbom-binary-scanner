@@ -1,0 +1,58 @@
+% Extended abstract (Springer LNCS). Benchmark numbers: run_20261019_192116_release2-gtv3, answer key v3.
+% Real-world numbers: crypto-bench/realworld (DECISIONS D20, D23). Audit: DECISIONS D21.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Finding the Cryptography Inside Compiled Software: Why One Signal Is Not Enough for Post-Quantum Inventories}
+\titlerunning{Finding the Cryptography Inside Compiled Software}
+
+\author{Rajeshwari Mughilan\orcidID{0009-0001-7461-3091}}
+\authorrunning{R. Mughilan}
+\institute{QClairVoyance\\
+\email{rajeshwari@qclairvoyance.in}}
+
+\maketitle
+
+\begin{abstract}
+Post-quantum migration begins with an inventory of every quantum-vulnerable public-key algorithm in use, and most of the software to be inventoried arrives compiled: vendor executables, packages, container images and mobile apps. How software is built decides what it reveals: dynamic linking leaves an algorithm's name without its parameters, static linking buries the algorithm a program uses among everything its library ships, and stripping removes names but not constants. We present a static scanner that reads six kinds of evidence across native, managed and configuration artefacts and reconciles them into a CycloneDX CBOM that records its evidence and what it could not analyse. On a 6,062-artefact benchmark whose answer key comes from the build itself and was audited blind, it recovers 75\% of algorithms in native code where signature scanners recover 15\% and 23\%, at higher precision, and it is the only tool covering all 16 input categories. On 216 Debian packages selected before any scan, it finds cryptography in 155 where signature scanners find it in 90 to 92, and all 15 of its uncorroborated claims in a blind random sample were correct, against 2 and 1 of 15.
+\keywords{Post-quantum cryptography \and CBOM \and Binary analysis \and Cryptographic inventory \and Benchmarking}
+\end{abstract}
+
+\section{The Build Decides What an Inventory Sees}
+A Cryptographic Bill of Materials (CBOM)~\cite{cdx} is the first deliverable of post-quantum migration: quantum-vulnerable public-key algorithms must be listed, with their key sizes and curves, before they are retired~\cite{nist8547}. For software without source, that list has to come from the binary, and each build choice erases a different part of it. Three OpenSSL programs using ECDSA on P-521, Diffie--Hellman and AES show it: dynamically linked, each exposes one import naming the algorithm but not the curve or group; statically linked, all three yield an identical inventory, because each carries the same 177 library items whether it calls them or not. Function-level identifiers~\cite{wherescrypto,bincrypto} answer a narrower question at per-function cost, and GPT-5.4, the strongest of eight frontier models in CREBench, scores 64 out of 100 on cryptographic reverse engineering against a human expert's 92~\cite{crebench}. What is missing is a whole-artefact inventory that combines every kind of evidence the build leaves, says what it could not see, and is measured against an answer key no tool helped write.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_v6.pdf}
+\caption{Algorithm-level recall per tool and input category on the benchmark (answer key v3). $\cdot$: category not claimed by the tool.}
+\label{fig:matrix}
+\end{figure}
+
+\section{What We Built}
+\textbf{Scanner.} The scanner unpacks archives, packages, container layers, APKs and UPX-packed executables and reads every file six ways: \emph{names} (imports, symbols, Go metadata), \emph{constant tables} derived from each constant's mathematical definition and generated in every memory layout real libraries use, \emph{instruction constants}, \emph{managed bytecode} with objects tracked across calls so a key size set in one call attaches to the algorithm requested in another, \emph{certificates and configuration} parsed with each format's semantics, and \emph{library composition}. A correlator merges the evidence, links managed code to the native library it calls, and by construction never names a specific algorithm when the evidence supports only a family. The CycloneDX output carries each asset's evidence and records what could not be analysed, so ``not analysed'' never reads as ``no crypto''.
+
+\textbf{Benchmark.} 6,062 artefacts of 16 kinds and 28,013 expected findings over 366 algorithms: C programs against 14 libraries across four architectures, two compilers, four optimisation levels, linking and stripping; Go, Rust, JVM, Android, .NET, Python and PE binaries; keys, certificates and configurations; 1,057 decoys. Every answer comes from the generated source, the library's own build-time listing, linker maps or the command that created the key; a test rejects any label that cites a tool. A blind audit of 962 items by an independent model without access to any tool output found 5.4\% wrong or missing, about 0.7\% outside one generator fault. Nine tools run unmodified and are scored only on categories they claim.
+
+\textbf{Real-world corpus.} 216 Debian 13 packages chosen by a rule fixed before any scan (popular users of cryptographic libraries, Go and Rust packages, 16 cryptographic libraries, 40 random packages); claims made by one tool only were verified blind.
+
+\section{Results}
+On the benchmark (Fig.~\ref{fig:matrix}) the scanner is the only tool with results across all 16 categories; every other tool covers one to five. Where a static tool competes, it leads: three to five times the native recall of FindCrypt and signsrch~\cite{findcrypt} at higher precision (0.57 against 0.45 and 0.40), twice CryptoAnalysis on Java bytecode, and ahead of CBOMkit-theia on every artefact type. Live-server scanners do better on the few configurations they could start (4 to 11). The scanner also recovers parameters, which decide what must be migrated and when: 0.53 recall with key size, curve, mode or padding right, against at most 0.20; stripping costs only five points of recall. On the 205 Debian packages with binaries it reports cryptography in 155 and 95 algorithm families, against 90 to 92 packages and 12 to 43 families for signature scanners. The tools rarely agree, so we verified instead of voting: every sampled claim only our scanner made was correct, while 13 of FindCrypt's 15 and 14 of signsrch's 15 were look-alike constants or names; among 30 random packages it reports cryptography in only 4, so breadth does not come from over-reporting. The open problem is precision on statically linked code (0.27): the inventory is right about what each file contains but cannot yet say which algorithms the program calls, and no evaluated tool can.
+
+\section{Takeaways}
+\emph{Inventory owners:} read statically linked findings as ``in the file'', not ``in use'', and require records of what was not analysed. \emph{Tool authors:} report algorithms with parameters, not table names, and put the evidence in the CBOM. \emph{Benchmark builders:} take labels from the build, audit them blind, score only claimed categories~\cite{masc,sok}, and verify real-world claims instead of counting them.
+
+\begin{thebibliography}{9}
+\bibitem{cdx} OWASP CycloneDX: Specification v1.7, \url{https://cyclonedx.org} (2025)
+\bibitem{nist8547} Moody, D., et al.: Transition to Post-Quantum Cryptography Standards. NIST IR 8547 ipd (2024)
+\bibitem{wherescrypto} Meijer, C., Moonsamy, V., Wetzels, J.: Where's Crypto? In: USENIX Security (2021)
+\bibitem{bincrypto} Hu, Y., et al.: Binary cryptographic function identification via similarity analysis. In: OOPSLA (2025)
+\bibitem{crebench} Chen, B., et al.: CREBench: LLMs in cryptographic binary reverse engineering. arXiv:2604.03750 (2026)
+\bibitem{findcrypt} Polymorf: findcrypt-yara; Auriemma, L.: signsrch 0.1.7 (tools)
+\bibitem{masc} Ami, A.S., et al.: Why crypto-detectors fail. In: IEEE S\&P (2022)
+\bibitem{sok} van der Kouwe, E., et al.: SoK: Benchmarking flaws. In: EuroS\&P (2019)
+\end{thebibliography}
+\end{document}

@@ -1,16 +1,8 @@
-"""OpenSSL config (`openssl.cnf`-shaped file) TLS min/max-protocol and
-cipher-list parsing (M4 Stage 2). Real, cited directive names — confirmed
-against OpenSSL's own upstream documentation (fetched and read this session,
-not paraphrased): `doc/man3/SSL_CONF_cmd.pod` — "B<MinProtocol> ... sets the
-minimum supported SSL, TLS or DTLS version" / "B<MaxProtocol> ... sets the
-maximum ..." / "B<CipherString> Sets the ciphersuite list for (D)TLSv1.2 and
-below" / "B<Ciphersuites> Sets the available ciphersuites for (D)TLSv1.3 ...
-a colon-separated list" — and `doc/man5/config.pod`'s own worked example of
-a named section (`[tls_system_default]`) setting `MinProtocol`. Real-world
-deployments use varying section names (`[ssl_sect]`, `[system_default_sect]`,
-a custom name) interchangeably, so this scans every INI section for the four
-directives rather than hardcoding one name. INI-style — `configparser` is
-sufficient, no new parsing library needed.
+"""OpenSSL config (`openssl.cnf`) parser for TLS protocol range and ciphers (M4 Stage 2).
+
+Directives (from OpenSSL's `SSL_CONF_cmd.pod`): `MinProtocol`, `MaxProtocol`,
+`CipherString` (TLS 1.2 and below), `Ciphersuites` (TLS 1.3).
+Section names vary in practice, so every INI section is scanned.
 """
 
 from __future__ import annotations
@@ -27,12 +19,9 @@ _RELEVANT_KEYS = (_MIN_PROTOCOL_KEY, _MAX_PROTOCOL_KEY, _CIPHER_STRING_KEY, _CIP
 
 
 def parse_openssl_config(text: str) -> tuple[ProtocolConfig, ...]:
-    """One `ProtocolConfig` per INI section that sets any of `MinProtocol`/
-    `MaxProtocol`/`CipherString`/`Ciphersuites` (`configparser` lower-cases
-    option names by default, matched against here case-insensitively for
-    that reason). Never raises on malformed INI — an unparseable file
-    yields an empty tuple; the caller's content-sniff already confirmed this
-    file plausibly matched before this was even called."""
+    """One `ProtocolConfig` per section that sets any of the four directives.
+
+    Option names are matched case-insensitively. Malformed INI returns an empty tuple."""
     parser = configparser.ConfigParser(strict=False)
     try:
         parser.read_string(text)

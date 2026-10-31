@@ -1,7 +1,4 @@
-"""Tests for the `DynamicEvent` -> `EvidenceRecord` bridge, including the
-vertical slice: a dynamic event going all the way through the *real*
-correlator (M7) and coming out as a `CryptographicAsset`.
-"""
+"""Tests for `DynamicEvent` -> `EvidenceRecord`, including through the real correlator."""
 
 from __future__ import annotations
 
@@ -158,9 +155,7 @@ def test_dynamic_evidence_flows_through_the_real_correlator() -> None:
 
 
 def test_runtime_observed_outranks_a_weaker_static_finding_for_one_algorithm() -> None:
-    """Architecture doc §10, rule 1 — no correlator special-casing needed:
-    `RUNTIME_OBSERVED` scores VERY_HIGH in the confidence table and collapse
-    escalates by max, so the merged asset lands at VERY_HIGH."""
+    """A runtime observation lifts the merged asset to VERY_HIGH (§10 rule 1)."""
     from cbom_binary_scanner._internal.evidence import Location, build_algorithm_evidence
 
     static_record = build_algorithm_evidence(

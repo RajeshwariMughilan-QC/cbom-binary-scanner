@@ -92,3 +92,41 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   private keys with cipher/KDF/rounds from the plaintext header, PEM DSA and key algorithms;
   sshd/ssh_config weaknesses carry their Match/Host scope. Literals checked against OpenSSH's
   vendored PROTOCOL.key and sshkey.c.
+- [0015 — gccgo binaries and optimisation levels](0015-gccgo-and-optimisation-levels.md) —
+  one program built 19 ways (gc -N -l/default/-s -w; gccgo -O0..-Os, LTO, stripped, libgo.so).
+  gccgo names decoded per GCC names.cc and read through the Go package map, packages from
+  `.go_export` and `..import`; GODEBUG settings only where the governed code is linked;
+  modes only where Go binds them to a cipher; FIPS DES S-boxes gated on 470 NIST vectors.
+  gccgo 5/15 -> 15/15, libgo.so 0/15 -> 13/15, three false positives removed.
+- [0016 — One binary-image model, LIEF primary, own reader as fallback](0016-binary-image-model-and-lief.md) —
+  six ELF and four PE readers folded into one model (`native/binary_image.py`); LIEF 1.0.0
+  (Apache-2.0) reads first, the own reader where LIEF fails or contradicts the header. The
+  own reader gained PT_DYNAMIC, SHN_XINDEX, SHF_COMPRESSED, REL implicit addends, PE
+  delay-load imports and forwarded exports; the two agree field for field on 1,444 images.
+- [0017 — .NET single-file bundles and independent cross-checks](0017-bundles-and-independent-cross-checks.md) —
+  bundles read per dotnet/runtime's writer and host (manifest 1.0/2.0/6.0, DEFLATE); the
+  apphost stands in for the whole file. dnfile agrees with the metadata reader on 815,971 rows
+  of 402 assemblies; GoReSym on every function, version and module of 35 Go binaries (ours adds
+  inlined names). Fixed: UTF-8 Go names, pre-1.18 pointer buildinfo, x86 PC-relative xrefs
+  (733 of 13,515 were right; now agrees with objdump on 105,005 pairs).
+- [0018 — Call-graph reachability: Capstone against Ghidra](0018-call-graph-reachability-capstone-vs-ghidra.md) —
+  ten Go binaries (stripped, PE, arm64, Go 1.22/1.24), scored against coverage-build execution.
+  The two engines agree on 1,162 of 1,168 package decisions; Capstone over `pclntab` takes
+  6–13 s, Ghidra 42–584 s. Sound needs `init` roots and itab/funcval edges (code edges alone:
+  15 real misses); two FIPS-mode rules lift correctly-labelled linked-only packages from 24 to
+  51 of 99 with none missed. Stored closures (`sync.Pool.New`) and inlined callees are next.
+- [0019 — Go call-site parameters](0019-go-call-site-parameters.md) — PQCA's Go rules
+  (Apache-2.0, 98) validated against Go's API listing, 22 gaps closed (TLS groups, signature
+  hashes, crypto.Signer, stdlib SHA-3); Ghidra 12.2 facts script + rules, scored on 32 Go
+  binaries (1.24/1.25, amd64/arm64/Windows/stripped): 87% exact, 3% candidates, 0 wrong, 10%
+  missed; run-time values never invented. Optional `--ghidra` in the scanner.
+- [0020 — C call-site parameters, OpenSSL](0020-c-openssl-call-site-parameters.md) — OpenSSL
+  1.1.1w / 3.5.0 headers and the QuantShield KB (pinned) generate C rules; macros become rules on
+  the ctrl function they expand to, with `when` conditions; same Ghidra engine as 0019. 89/95
+  KB decision points have a rule (6 explained); 60-binary corpus (1.1.1w/3.5.0, -O0/-O2,
+  stripped, aarch64): 364/364 exact, 0 wrong; 17 real programs: 49% of read arguments valued.
+- [0021 — Windows call-site parameters](0021-windows-cng-capi-schannel-call-site-parameters.md) — CNG,
+  CryptoAPI, Schannel from mingw-w64's public-domain headers (+ windows-rs strings): IAT calls,
+  wide strings, structs passed by pointer (SCHANNEL_CRED 32/64-bit layouts), rules split by pointer
+  size after a 64-bit parameter. 23 KB decision points: 17 read, 6 explained, 0 missing; 20 PE
+  files: 126/128 exact, 0 wrong; 17 System32 programs: 61% of read arguments valued.

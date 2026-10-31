@@ -1,8 +1,6 @@
-"""`native/symbol_rules.py`: attribution of a symbol name to an algorithm, as
-the harvest and (from W1b P3) scan-time attribution both use it.
+"""Tests for `symbol_rules.py` attribution with the generated vocabulary.
 
-The W1 behaviour is pinned in tests/scripts/test_reference_recall.py through
-the harvest script; these cover what the generated vocabulary added."""
+W1 behaviour is pinned via the harvest in `tests/scripts/test_reference_recall.py`."""
 
 from __future__ import annotations
 

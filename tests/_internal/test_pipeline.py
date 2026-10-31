@@ -1,7 +1,7 @@
-"""End-to-end pipeline tests against real files where they exist (the
-Phase 3 ELF fixture, the real UPX-packed fixture, real corpus libraries)
-and hand-built ones only where nothing real is available (protected
-binaries — see protector.py's own caveat)."""
+"""End-to-end pipeline tests on real files where available.
+
+Real: the ELF fixture, the UPX fixture, corpus libraries. Hand-built only
+for protected binaries (see `protector.py`)."""
 
 from __future__ import annotations
 
@@ -111,15 +111,8 @@ _MANAGED_FIXTURES = Path(__file__).parent.parent / "fixtures" / "managed"
 
 
 def test_real_jvm_jar_produces_real_crypto_evidence_end_to_end(tmp_path: Path) -> None:
-    """The same real bytecode shapes individually verified against
-    CryptoUsage.class in test_resolver.py/test_reflection.py, now confirmed
-    to survive being produced through the actual public scan() entry point,
-    with cross-class resolution working across two separately-extracted
-    `.class` files from the same jar (CryptoUsage.class calls
-    getAlgorithmName() in the same class, and the inner AESMappings class
-    ships alongside it) — plus the native-delegation link (nativeEncrypt +
-    System.loadLibrary("nativecrypto"), no bundled .so in this jar) reported
-    honestly rather than silently."""
+    """A real jar through `scan()`: call sites resolve across classes, and the
+    native delegation (no bundled `.so`) is reported."""
     java_classes = _MANAGED_FIXTURES / "java_classes"
     archive = tmp_path / "app.jar"
     with zipfile.ZipFile(archive, "w") as zf:
@@ -152,17 +145,11 @@ def test_real_jvm_jar_produces_real_crypto_evidence_end_to_end(tmp_path: Path) -
 def test_native_delegation_bridge_links_jvm_and_native_evidence_end_to_end(
     tmp_path: Path,
 ) -> None:
-    """Real cross-module bridge (correlator rule 4): a jar bundling
-    CryptoUsage.class (declares `nativeEncrypt` + `System.loadLibrary(
-    "nativecrypto")`) alongside the real corpus `libsodium.a`, renamed to
-    the expected `libnativecrypto.so` — routing is by magic bytes, so the
-    archive member's given name doesn't need to match its real format, only
-    what `System.loadLibrary`'s resolved name maps to on disk. Confirms the
-    whole chain end to end: the delegation resolves (not "library not
-    found"), the bundled library's real AES-NI evidence is produced, and
-    the correlator actually links the two sides via
-    `corroborating_evidence_ids` — not just that both got scanned
-    independently."""
+    """JVM native delegation links to the bundled library's evidence (rule 4).
+
+    The jar bundles `CryptoUsage.class` and the corpus `libsodium.a` renamed to
+    `libnativecrypto.so` (routing is by content). The delegation resolves and
+    `corroborating_evidence_ids` links the two sides."""
     java_classes = _MANAGED_FIXTURES / "java_classes"
     archive = tmp_path / "app.jar"
     with zipfile.ZipFile(archive, "w") as zf:
@@ -192,14 +179,7 @@ def test_real_dotnet_assembly_produces_real_crypto_evidence_end_to_end() -> None
 
 
 def test_real_dotnet_il_resolver_finds_name_driven_crypto_end_to_end() -> None:
-    """The .NET IL phase's own real fixture (see
-    test_dotnet_metadata.py's `CIL_FIXTURE` docstring): unlike
-    CryptoUsage.dll above (declaration-only — CryptoConfig is referenced
-    but never called with a resolvable argument), CryptoIl.dll's
-    `CryptoConfig.CreateFromName(...)` call sites are real, resolvable
-    method bodies — confirming the CIL disassembler + stack simulator +
-    resolver chain survives the actual public `scan()` entry point, not
-    just direct calls to `analyze_cil_methods()`."""
+    """`CryptoIl.dll`'s `CryptoConfig.CreateFromName(...)` calls resolve through `scan()`."""
     result = _scan(_MANAGED_FIXTURES / "dotnet_dll" / "CryptoIl.dll")
     algorithm_names = {hypothesis_name(e.hypothesis) for e in result.evidence}
     assert {"AES", "DES", "TripleDES", "SHA256"} <= algorithm_names
@@ -236,10 +216,7 @@ def test_scan_result_to_dict_round_trips_through_json() -> None:
     reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
 )
 def test_real_corpus_libsodium_produces_real_crypto_evidence_end_to_end() -> None:
-    """The same evidence individually verified in Phase 3/4 (AES-NI, GHASH,
-    the Curve25519 prime), now confirmed to survive being produced through
-    the actual public scan() entry point rather than calling each analyzer
-    module directly."""
+    """libsodium's AES-NI, GHASH and Curve25519 evidence comes through `scan()`."""
     result = _scan(_CORPUS_LIBSODIUM)
     names = {hypothesis_name(e.hypothesis) for e in result.evidence}
     assert "AES" in names
@@ -255,14 +232,7 @@ def test_real_corpus_libsodium_produces_real_crypto_evidence_end_to_end() -> Non
     reason="Phase 0 corpus not built locally — run `make corpus` first",
 )
 def test_real_corpus_wolfssl_populates_provided_by_version_end_to_end() -> None:
-    """`ProvidedBy.version` carries real third-party version data for the
-    first time (grep-confirmed: `dotnet_metadata.py`'s one pre-existing
-    `ProvidedBy(...)` call site always leaves `version` at its `""`
-    default). The real, pinned wolfSSL v5.7.4-stable fixture is exactly at
-    wolfSSL's real FIPS-203 ML-KEM cutover, so scanning it end to end
-    through the public `scan()` entry point produces a real "ML-KEM
-    provided by wolfSSL 5.7.4" LIBRARY_DECLARED finding, not a hand-built
-    one."""
+    """wolfSSL 5.7.4 gives "ML-KEM provided by wolfSSL 5.7.4" with `ProvidedBy.version` set."""
     result = _scan(_CORPUS_WOLFSSL)
 
     assert any(c.flag is CoverageFlag.LIBRARY_FINGERPRINT_RESOLVED for c in result.coverage)
@@ -282,16 +252,9 @@ _REAL_BC_MANIFEST = (
 
 
 def test_bouncycastle_jar_manifest_is_fingerprinted_end_to_end(tmp_path: Path) -> None:
-    """The JVM side of M5: a jar bundling the real, pinned
-    ``bcprov-jdk18on-1.78.1.jar``'s own ``META-INF/MANIFEST.MF`` (see
-    ``jvm_manifest.py``'s own test for how this fixture was obtained and
-    verified) alongside an unrelated real `.class` file. Confirms
-    `_find_manifest_sibling`/`analyze_composition` are actually reached
-    through the public `scan()` entry point, not just unit-tested in
-    isolation — the real manifest resolves `Bundle-Version: 1.78.1`, giving
-    a real `LIBRARY_FINGERPRINT_RESOLVED` flag (BouncyCastle's own
-    `capability_cutovers` stays empty this phase, so no LIBRARY_DECLARED
-    algorithm evidence is expected — see library_profiles.py)."""
+    """A jar with the BouncyCastle 1.78.1 manifest gives `LIBRARY_FINGERPRINT_RESOLVED`.
+
+    No algorithm evidence is expected (BouncyCastle has no cutovers yet)."""
     java_classes = _MANAGED_FIXTURES / "java_classes"
     archive = tmp_path / "app.jar"
     with zipfile.ZipFile(archive, "w") as zf:
@@ -304,10 +267,7 @@ def test_bouncycastle_jar_manifest_is_fingerprinted_end_to_end(tmp_path: Path) -
 
 
 def test_symbol_only_native_fixture_flags_version_unknown_not_resolved(tmp_path: Path) -> None:
-    """A synthetic ELF containing a real OpenSSL symbol name but no version
-    banner at all -- the honestly-weaker `LIBRARY_PRESENCE_VERSION_UNKNOWN`
-    flag fires instead of `LIBRARY_FINGERPRINT_RESOLVED`, mirroring N2/N3's
-    own tiered-honesty pattern."""
+    """An OpenSSL symbol with no banner gives `LIBRARY_PRESENCE_VERSION_UNKNOWN`."""
     native = tmp_path / "libexample.so"
     # NUL-delimited, as in a real string table: symbols match as whole names.
     native.write_bytes(b"\x7fELF" + b"padding" * 4 + b"\x00EVP_EncryptUpdate\x00" + b"padding" * 4)
@@ -357,12 +317,7 @@ _REAL_DEX = Path(__file__).parent.parent / "fixtures" / "native" / "classes.dex"
 def test_real_dex_inside_an_apk_produces_real_crypto_evidence_end_to_end(
     tmp_path: Path,
 ) -> None:
-    """Gap-closure roadmap Phase 1: the same real bytecode shapes
-    individually verified in test_dex_resolver.py against real Dalvik
-    bytecode (compiled from the same CryptoUsage.java source the JVM
-    resolver's own tests use, via `javac`+`d8`), now confirmed to survive
-    being produced through the actual public scan() entry point. An APK is
-    just a zip — no APK-specific extraction logic exists or is needed."""
+    """Real DEX inside an APK (a zip) gives crypto evidence through `scan()`."""
     archive = tmp_path / "app.apk"
     with zipfile.ZipFile(archive, "w") as zf:
         zf.write(_REAL_DEX, "classes.dex")
@@ -384,13 +339,7 @@ def test_real_dex_inside_an_apk_produces_real_crypto_evidence_end_to_end(
 def test_dex_native_delegation_bridge_links_dex_and_native_evidence_end_to_end(
     tmp_path: Path,
 ) -> None:
-    """The DEX analogue of
-    test_native_delegation_bridge_links_jvm_and_native_evidence_end_to_end:
-    CryptoUsage's `nativeEncrypt` + `System.loadLibrary("nativecrypto")`
-    (now compiled to real Dalvik bytecode) alongside the real corpus
-    `libsodium.a`, renamed to the expected `libnativecrypto.so` — confirms
-    the managed-to-native bridge (correlator rule 4) works identically for
-    the DEX side without any correlator changes, exactly as designed."""
+    """DEX native delegation links to the bundled library's evidence (rule 4)."""
     archive = tmp_path / "app.apk"
     with zipfile.ZipFile(archive, "w") as zf:
         zf.write(_REAL_DEX, "classes.dex")
@@ -407,11 +356,7 @@ def test_dex_native_delegation_bridge_links_dex_and_native_evidence_end_to_end(
 def test_dex_degrades_honestly_when_androguard_is_missing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Same optional-dependency degrade pattern as
-    test_rpm_degrades_honestly_when_rpmfile_is_missing: a `classes.dex` is
-    still routed and recognized, but analysis honestly reports
-    ANDROID_LIB_MISSING rather than crashing or silently finding nothing
-    when the `android` extra isn't installed."""
+    """Without androguard, `classes.dex` gets `ANDROID_LIB_MISSING`."""
     import importlib.util
 
     real_find_spec = importlib.util.find_spec
@@ -441,10 +386,7 @@ _ARTIFACT_CONFIG_FIXTURES = Path(__file__).parent.parent / "fixtures" / "artifac
 def test_real_cert_and_keystore_directory_produces_material_assets_end_to_end(
     tmp_path: Path,
 ) -> None:
-    """The first end-to-end scan whose `ScanResult.assets` contains real
-    certificate/related-crypto-material assets, not just algorithm ones —
-    a zip bundling the real self-signed certificate fixture and the real
-    (password-protected) PKCS12 keystore fixture."""
+    """A zip with a certificate and a PKCS12 keystore gives certificate and key assets."""
     archive = tmp_path / "certs.zip"
     with zipfile.ZipFile(archive, "w") as zf:
         zf.write(_ARTIFACT_CONFIG_FIXTURES / "self_signed_cert.pem", "cert.pem")
@@ -473,15 +415,9 @@ _MANAGED_CRYPTO_USAGE_CLASS = (
 def test_java_security_disabled_algorithm_downgrades_a_contradicted_usage_claim(
     tmp_path: Path,
 ) -> None:
-    """End-to-end correlator rule 3: a real `java.security` excerpt
-    disabling RC4 (among others — see `java_security_excerpt.txt`), bundled
-    in the same archive as the real `CryptoUsage.class` fixture (whose
-    `chainedGetter` method independently resolves to a real
-    `Cipher.getInstance("RC4")` call-site finding — see
-    `test_resolver.py`). Compares against an otherwise-identical scan with
-    no policy file present to confirm the RC4 asset's confidence is
-    downgraded specifically *because of* the contradiction, not for any
-    other reason."""
+    """A `java.security` that disables RC4 downgrades the RC4 call-site asset (rule 3).
+
+    Compared with the same scan without the policy file."""
     from cbom_binary_scanner._internal.evidence import SpecificAlgorithm
 
     with_policy = tmp_path / "app_with_policy.jar"

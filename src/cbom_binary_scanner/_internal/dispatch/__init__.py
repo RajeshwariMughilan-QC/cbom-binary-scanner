@@ -1,4 +1,3 @@
-"""M1 — format dispatch: identify a file by content, route to the analyzer(s)
-that should process it. Never a single choice — see router.py."""
+"""M1: format dispatch. Identify a file by content and route it to one or more analyzers."""
 
 from __future__ import annotations

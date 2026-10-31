@@ -1,29 +1,22 @@
-"""OpenSSH `sshd_config` / `ssh_config` (M4, dossier 0009): the algorithm lists, `Protocol`,
-`Include`, and a verdict on every named algorithm.
+"""OpenSSH `sshd_config` / `ssh_config` parser (M4, dossier 0009).
 
-The directives that name algorithms are `KexAlgorithms`, `Ciphers`, `MACs`,
-`HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms` (once `PubkeyAcceptedKeyTypes`),
-`HostbasedAcceptedAlgorithms`, `CASignatureAlgorithms` and `GSSAPIKexAlgorithms`. A list may
-begin with `+` (append to OpenSSH's default), `-` (remove from it) or `^` (put first), and
-may contain `*` / `?` wildcards. So:
+Reads algorithm lists (`KexAlgorithms`, `Ciphers`, `MACs`, `HostKeyAlgorithms`,
+`PubkeyAcceptedAlgorithms`, `HostbasedAcceptedAlgorithms`, `CASignatureAlgorithms`,
+`GSSAPIKexAlgorithms`), `Protocol` and `Include`.
 
-- an unprefixed list *is* the enabled set; a `+` list names algorithms that are enabled in
-  addition to a default this file does not state; a `^` list is enabled too;
-- a `-` list is **disabled**, recorded as such and never reported as in use;
-- a wildcard is expanded against the algorithm names ssh-audit and the IANA registries know
-  (`3des*` selects `3des-cbc`), and an expansion that finds nothing is kept as written.
+List prefixes:
+- none, `+`, `^`: enabled;
+- `-`: disabled, never reported as in use.
+Wildcards are expanded against known names; no match keeps the text as written.
 
-**Verdicts are sourced.** A name is flagged when ssh-audit's database records a failure for it
-that this module counts (a broken hash, cipher or too-small modulus; the subjective ones
--- "suspected back-door", "unproven" -- are not counted), when the IANA key-exchange registry
-annotates it `SHOULD NOT` / `MUST NOT` (RFC 9142), or when the IANA encryption registry marks
-it HISTORIC (RFC 8758). Each flag carries its source. `Protocol 1` is flagged citing the
-OpenSSH 7.5 release notes, which announced removal of SSH protocol 1 support.
+An algorithm is flagged weak, with its source, when:
+- ssh-audit records a failure (broken hash/cipher, small modulus; not the subjective ones);
+- the IANA KEX registry says SHOULD NOT / MUST NOT (RFC 9142);
+- the IANA encryption registry says HISTORIC (RFC 8758).
+`Protocol 1` is flagged citing the OpenSSH 7.5 release notes.
 
-Every algorithm the file names anywhere is part of what it configures, but a name set inside a
-`Match` or `Host` block applies only there, so each weakness it carries names that scope
-(`[Match User legacy]`); `Host *` and `Match all` are global. A block runs to the next
-`Match`/`Host` line or the end of its file, so one in an included file does not leak back.
+Settings inside `Match`/`Host` blocks are tagged with that scope
+(`Host *` and `Match all` are global). A block ends at its file's end.
 """
 
 from __future__ import annotations
@@ -132,9 +125,9 @@ def weaknesses_of(section: str, name: str) -> list[str]:
 
 
 def algorithms_of(section: str, name: str) -> tuple[str, ...]:
-    """The algorithms a registered SSH name denotes, by the naming rules of RFC 4253, 4344,
-    5656, 8332, 8731 and OpenSSH's PROTOCOL file. A name matching no rule yields nothing: the
-    scanner reports no algorithm it cannot derive from the name."""
+    """Algorithms an SSH name denotes (RFC 4253/4344/5656/8332/8731, OpenSSH PROTOCOL).
+
+    Unknown names yield nothing."""
     base = re.sub(r"-cert-v01@openssh\.com$", "", name)
     base = re.sub(r"^sk-", "", base)
     base = re.sub(r"@openssh\.com$", "", base)

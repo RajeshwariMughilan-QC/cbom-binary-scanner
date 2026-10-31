@@ -1,0 +1,200 @@
+"""Call-site parameter rules: which function denotes which algorithm, and where its parameters are.
+
+A rule is knowledge about a library API, independent of any binary and of the engine that
+reads the binary: `crypto/rsa.GenerateKey` is RSA key generation and its second argument is the
+key size in bits. The engine (Ghidra, `params/ghidra/`) only reports facts -- every call with the
+values each argument can take; `params/apply.py` turns facts into parameters with these rules.
+
+Rules live in TOML files beside this module, one schema for all of them:
+
+- `go_rules_pqca.toml` -- GENERATED from PQCA/sonar-cryptography's Go rules
+  (`vendor/sonar-cryptography-go-rules`, Apache-2.0) by `scripts/generate_go_param_rules.py`.
+  Never edited by hand; a rule there is changed by overriding it.
+- `go_rules.toml` -- written here: what PQCA's set lacks (dossier 0019) and corrections to it.
+  A rule with `extends = "<id>"` adds its params, struct fields and implied values to that rule
+  (the usual case: PQCA names the API, we add an argument it does not read); `replaces = "<id>"`
+  takes that rule's place entirely; `disabled = true` with `replaces` withdraws one.
+
+C (dossier 0020), the same schema:
+
+- `c_rules_openssl.toml` -- GENERATED from OpenSSL 1.1.1w / 3.5.0 headers by
+  `scripts/generate_c_param_rules.py`: a macro API is a rule on the function it expands to,
+  with `when` conditions on the expansion's constant arguments.
+- `c_rules.toml` -- written here; `when` names header constants, resolved at load.
+
+Every Go rule is validated against Go's own API listing (`vendor/go-crypto-api`) by
+`params/validate.py`: the function must exist, the argument position must exist, and its Go
+type must suit the decoder.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+# What a parameter is, in the scanner's vocabulary (evidence.CryptoParameters and its
+# extensions). A rule naming anything else is rejected by the loader.
+FIELDS = frozenset(
+    {
+        "key_size",  # with unit: bits or bytes
+        "curve",
+        "hash_algorithm",
+        "mode",
+        "padding",
+        "salt_size",
+        "iterations",
+        "output_size",
+        "nonce_size",
+        "tag_size",
+        "tls_groups",
+        "tls_versions",
+        "cipher_suites",
+        "algorithm",  # an argument that names the algorithm: EVP_CIPHER_fetch(NULL, "AES-256-GCM")
+    }
+)
+
+UNITS = frozenset({"", "bits", "bytes"})
+
+# How a recovered argument value becomes the field (params/decode.py implements each).
+DECODERS = frozenset(
+    {
+        "int",  # the value itself
+        "slice_len",  # a Go slice argument: its length
+        "crypto_hash",  # a crypto.Hash number -> hash name (5 -> SHA-256)
+        "hash_func",  # a hash constructor passed as a value (sha256.New) -> hash name
+        "curve_value",  # an elliptic.Curve / ecdh.Curve value -> curve name
+        "tls_curve_ids",  # a []tls.CurveID -> group names (4588 -> X25519MLKEM768)
+        "tls_version",  # a TLS version number -> TLS 1.x
+        "tls_cipher_suites",  # a []uint16 of suite IDs -> suite names
+        # C (dossier 0020); tables in c_constants_generated.py
+        "c_size",  # a C length (bits or bytes): positive only; 0 means "not given here"
+        "algorithm_func",  # what a factory returned (EVP_aes_256_gcm()) -> its rule's algorithm
+        "openssl_nid",  # an OpenSSL NID -> the object's name (672 -> SHA-256)
+        "openssl_nid_curve",  # an OpenSSL NID that is a curve (415 -> P-256)
+        "openssl_pkey_id",  # an EVP_PKEY_* type (6 -> RSA)
+        "openssl_rsa_padding",  # an RSA_*_PADDING number (4 -> OAEP)
+        "openssl_pss_saltlen",  # a PSS salt length in bytes, or RSA_PSS_SALTLEN_* (-1 -> digest)
+        "openssl_tls_version",  # TLS1_2_VERSION (0x0303) -> TLS 1.2, DTLS too
+        "openssl_name",  # an algorithm name string (EVP_CIPHER_fetch, EVP_get_digestbyname)
+        "openssl_curve_name",  # a curve or group name string (EVP_EC_gen("P-384"))
+        "openssl_cipher_list",  # an OpenSSL cipher string -> suite names, else the string itself
+        "openssl_groups_list",  # "X25519:P-256" -> group names
+        # Windows (dossier 0021); tables in win_constants_generated.py
+        "mem_u32",  # a pointer to a DWORD the caller filled (BCryptSetProperty KeyLength)
+        "cng_algorithm",  # a CNG identifier (L"SHA256") -> algorithm (SHA-256)
+        "cng_curve",  # a CNG identifier that fixes the curve (L"ECDSA_P384") -> P-384
+        "cng_chaining_mode",  # L"ChainingModeGCM" -> GCM
+        "cng_curve_name",  # an ECCCurveName property value (L"nistP384") -> P-384
+        "cng_blob",  # a key-blob type (L"RSAPUBLICBLOB") -> the key's algorithm
+        "capi_alg_id",  # a CryptoAPI ALG_ID (CALG_AES_256) -> algorithm
+        "capi_key_bits",  # CryptGenKey flags: the key size in the upper 16 bits
+        "capi_mode_ptr",  # a pointer to a CRYPT_MODE_* DWORD (CryptSetKeyParam KP_MODE)
+        "capi_alg_id_ptr",  # a pointer to a struct starting with an ALG_ID (HMAC_INFO)
+        "schannel_protocols",  # a pointer to an SCHANNEL_CRED -> the protocols it enables
+    }
+)
+
+# What the call does to the algorithm (CycloneDX cryptoFunctions, lower case).
+OPERATIONS = frozenset(
+    {
+        "keygen",
+        "encrypt",
+        "decrypt",
+        "sign",
+        "verify",
+        "encapsulate",
+        "decapsulate",
+        "key-agreement",
+        "derive",
+        "digest",
+        "mac",
+        "generate",  # random bytes
+        "config",  # a protocol configuration, not an operation
+        "",
+    }
+)
+
+
+@dataclass(frozen=True)
+class ParamSpec:
+    """One argument that carries a parameter.
+
+    `arg` is the position in the Go function's own signature, 1-based; 0 is a method's
+    receiver. A generic function's hidden dictionary argument is not counted (apply.py skips it).
+    """
+
+    arg: int
+    field: str
+    decode: str = "int"
+    unit: str = ""
+
+
+@dataclass(frozen=True)
+class StructFieldSpec:
+    """One field of a configuration struct that carries a parameter (`tls.Config.MinVersion`)."""
+
+    name: str
+    field: str
+    decode: str
+
+
+@dataclass(frozen=True)
+class Link:
+    """An argument whose value is another rule's result (`rsa.SignPSS`'s key is a `GenerateKey`).
+
+    Informational: it says where a parameter that is not at this call may be found."""
+
+    arg: int
+    rules: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Condition:
+    """A rule applies only where argument `arg` is this constant: the rule for one macro over
+    a shared ctrl function (`EVP_PKEY_CTX_ctrl(ctx, EVP_PKEY_RSA, ..., <ctrl code>, bits, NULL)`).
+
+    The argument must have exactly this one value; a call whose value is unknown or one of
+    several does not match, so a condition never attributes a call to the wrong macro."""
+
+    arg: int
+    value: int | str
+
+
+@dataclass(frozen=True)
+class Rule:
+    """One API, one meaning.
+
+    `symbols` are Go linker names (`crypto/rsa.GenerateKey`, `crypto/ecdh.(*PrivateKey).ECDH`).
+    `symbol_globs` match implementations of an interface method, whose concrete types are
+    unexported (`crypto/ecdh.(*).GenerateKey` matches `crypto/ecdh.(*x25519Curve).GenerateKey`).
+    `struct` names a configuration type instead of a function: its fields are read where a value
+    of that type is built. `since` is the first Go release with the API, from the API listing.
+    """
+
+    id: str
+    origin: str
+    algorithm: str = ""
+    kind: str = ""
+    operation: str = ""
+    symbols: tuple[str, ...] = ()
+    symbol_globs: tuple[str, ...] = ()
+    # Unexported functions a thin exported wrapper inlines into (`ed25519.Sign` -> `ed25519.sign`):
+    # what a binary calls once Go has inlined the wrapper. Not in Go's API, so not validated
+    # against it; release-specific, so each one says why in `note`.
+    unexported_symbols: tuple[str, ...] = ()
+    struct: str = ""
+    implies: tuple[
+        tuple[str, str], ...
+    ] = ()  # (field, value) the call states by itself: GCM, P-256
+    params: tuple[ParamSpec, ...] = ()
+    struct_fields: tuple[StructFieldSpec, ...] = ()
+    links: tuple[Link, ...] = ()
+    when: tuple[Condition, ...] = ()
+    # Only for code with this pointer size (4: 32-bit, 8: 64-bit); 0: any. A call's arguments
+    # after a 64-bit parameter are misplaced by Ghidra in 32-bit stdcall code (dossier 0021).
+    pointer_size: int = 0
+    context_kind: str = ""  # PQCA's context tag (RSA, ECDH, KEM, TLS ...), kept for review
+    extends: str = ""  # add this rule's params/fields/implies to the rule with that id
+    replaces: str = ""
+    disabled: bool = False
+    note: str = ""
+    since: str = ""

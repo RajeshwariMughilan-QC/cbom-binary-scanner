@@ -1,0 +1,23 @@
+pkg crypto/ed25519, const PrivateKeySize = 64
+pkg crypto/ed25519, const PrivateKeySize ideal-int
+pkg crypto/ed25519, const PublicKeySize = 32
+pkg crypto/ed25519, const PublicKeySize ideal-int
+pkg crypto/ed25519, const SeedSize = 32
+pkg crypto/ed25519, const SeedSize ideal-int
+pkg crypto/ed25519, const SignatureSize = 64
+pkg crypto/ed25519, const SignatureSize ideal-int
+pkg crypto/ed25519, func GenerateKey(io.Reader) (PublicKey, PrivateKey, error)
+pkg crypto/ed25519, func NewKeyFromSeed([]uint8) PrivateKey
+pkg crypto/ed25519, func Sign(PrivateKey, []uint8) []uint8
+pkg crypto/ed25519, func Verify(PublicKey, []uint8, []uint8) bool
+pkg crypto/ed25519, method (PrivateKey) Public() crypto.PublicKey
+pkg crypto/ed25519, method (PrivateKey) Seed() []uint8
+pkg crypto/ed25519, method (PrivateKey) Sign(io.Reader, []uint8, crypto.SignerOpts) ([]uint8, error)
+pkg crypto/ed25519, type PrivateKey []uint8
+pkg crypto/ed25519, type PublicKey []uint8
+pkg crypto/tls, const Ed25519 = 2055
+pkg crypto/tls, const Ed25519 SignatureScheme
+pkg crypto/x509, const Ed25519 = 4
+pkg crypto/x509, const Ed25519 PublicKeyAlgorithm
+pkg crypto/x509, const PureEd25519 = 16
+pkg crypto/x509, const PureEd25519 SignatureAlgorithm

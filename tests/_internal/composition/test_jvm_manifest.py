@@ -1,17 +1,8 @@
-"""``find_bouncycastle_version`` against the real, pinned
-``bcprov-jdk18on-1.78.1.jar``'s real ``META-INF/MANIFEST.MF`` bytes.
+"""Tests for `find_bouncycastle_version` on `bcprov-jdk18on-1.78.1.jar`'s manifest.
 
-The fixture (``tests/fixtures/managed/bcprov_jdk18on_1.78.1_MANIFEST.MF``)
-is the manifest extracted directly from the real jar downloaded from Maven
-Central this session
-(``https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.78.1/
-bcprov-jdk18on-1.78.1.jar``, sha256
-``add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7``) — not
-copied from the plan's citation without re-checking: this session's own
-extraction confirmed ``Bundle-Version: 1.78.1`` is present and
-``Implementation-Version`` is absent, matching the plan's claim. Only the
-manifest bytes are committed as a fixture (~750 KB of real text), not the
-whole ~8 MB jar."""
+The fixture `bcprov_jdk18on_1.78.1_MANIFEST.MF` is extracted from the Maven
+Central jar (sha256 `add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7`).
+It has `Bundle-Version: 1.78.1` and no `Implementation-Version`."""
 
 from __future__ import annotations
 

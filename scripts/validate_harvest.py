@@ -1,13 +1,8 @@
-"""Leave-one-library-out validation of the W1 symbol harvest (P5 of W1 in
-`docs/plans/coverage-leadership-roadmap.md`).
+"""Leave-one-library-out validation of the W1 symbol harvest (W1 P5).
 
-A harvested table could score well on the reference simply because each
-library's own symbols are in it. This holds one library out at a time —
-its symbols and, for OpenSSL, its upstream manifest — rebuilds the
-attribution table from the other libraries plus the rules, and re-measures
-that library's reference recall. The held-out number is what the approach
-achieves on a library it has never seen; the gap to the full number is how
-much of the full score is memorisation.
+Holds out one library (and, for OpenSSL, its manifest), rebuilds the table
+from the rest, and re-measures that library's recall. The gap to the full
+score is how much is memorisation.
 
     python scripts/validate_harvest.py
 """

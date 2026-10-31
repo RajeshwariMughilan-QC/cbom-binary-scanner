@@ -1,11 +1,7 @@
-"""Phase 1 exit-gate tests for the evidence schema.
+"""Evidence schema tests (Phase 1).
 
-The load-bearing test here is representability: every coverage flag and
-every evidence-basis tier QDrishti's binary scanner emits today
-(docs/decisions/0002-requirements-audit-of-qdrishti.md) must be constructible
-in the new schema and survive a JSON round trip with no data loss. This is
-the literal "verify this explicitly" instruction from the integration
-contract — not a nice-to-have.
+Key test: every QDrishti coverage flag and evidence tier (ADR 0002) can be
+built and survives a JSON round trip.
 """
 
 from __future__ import annotations
@@ -91,8 +87,7 @@ def test_family_only_tier_constructs_a_family_record() -> None:
 
 
 def test_provider_internal_demotion_fields_are_representable() -> None:
-    """QDrishti's provider/consumer demotion (resolver.py) sets
-    provider_internal / observed_provider — must round-trip losslessly."""
+    """`provider_internal` and `observed_provider` round-trip."""
     record = build_algorithm_evidence(
         evidence_id="ev-3",
         artifact_path="bcprov.jar",
@@ -114,8 +109,7 @@ def test_provider_internal_demotion_fields_are_representable() -> None:
 
 
 def test_provided_by_fields_are_representable() -> None:
-    """QDrishti's 'library-declared' presence findings carry provided_by_*
-    fields (scanner.py native lens) — must be representable as ProvidedBy."""
+    """`provided_by_*` fields are representable as `ProvidedBy`."""
     record = build_algorithm_evidence(
         evidence_id="ev-4",
         artifact_path="libssl.so",
@@ -154,8 +148,7 @@ def test_known_limitations_carries_coverage_flags_on_a_finding() -> None:
 
 
 def test_every_coverage_flag_is_classified_as_exactly_one_of_gap_or_informational() -> None:
-    """A CBOM's completeness verdict reads this classification, so a new flag
-    that is neither would silently count as informational."""
+    """Every coverage flag is either a gap or informational, never neither."""
     from cbom_binary_scanner._internal.evidence import (
         COVERAGE_GAPS,
         COVERAGE_INFORMATIONAL,

@@ -1,29 +1,12 @@
-"""PKCS12 (`.p12`/`.pfx`) and JKS (`.jks`) keystore parsing (M4 Stage 1) —
-`cryptography.hazmat.primitives.serialization.pkcs12` for the former, `pyjks`
-for the latter (both behind the `certs` optional extra, degrading the same
-way `ingest/extract.py`'s `rpmfile`/`pycdlib` do).
+"""PKCS12 (`.p12`/`.pfx`) and JKS keystore parsing (M4 Stage 1).
 
-**Never a hardcoded empty-password attempt against untrusted input.** Every
-real `.p12`/`.jks` this project has generated or downloaded is
-password-protected — a keystore is, definitionally, the thing a password
-protects. This pipeline has no interactive password-prompt mechanism (it is
-a static, unattended scanner), so the production call site
-(`scanner.py`/`pipeline.py`) always calls these with `password=None` — which
-is not "no attempt was made because the password was unknown", it is the
-honest statement "we do not have a password to try", degrading to
-`CoverageFlag.KEYSTORE_PASSWORD_REQUIRED` rather than guessing one. Tests
-call these functions directly with a real, known password (the one used to
-build the fixture) to prove the parsing logic itself is correct.
+Uses `cryptography` and `pyjks` from the optional `certs` extra.
 
-**Amended 2026-09-30: published defaults are tried, and success is a
-finding.** Trying a vendor's *documented* default is not guessing a secret:
-`changeit` is the JDK's published default store password (keytool
-documentation; the password of the JDK's own `cacerts`), and PKCS #12 permits
-an empty password, which many exporters write. A store that opens with one of
-`DOCUMENTED_DEFAULT_PASSWORDS` is protected by a public value, which the
-scanner reports as `CoverageFlag.KEYSTORE_DEFAULT_PASSWORD`. Nothing beyond
-that list is ever attempted; any other store still ends in
-`KEYSTORE_PASSWORD_REQUIRED`.
+Passwords: the scanner has no password. It tries only published defaults
+(`DOCUMENTED_DEFAULT_PASSWORDS`: empty, and the JDK's `changeit`).
+- Opens with a default: reported as `KEYSTORE_DEFAULT_PASSWORD`.
+- Otherwise: `KEYSTORE_PASSWORD_REQUIRED`.
+Tests pass the fixture's real password to check parsing.
 """
 
 from __future__ import annotations
@@ -66,10 +49,9 @@ def pyjks_available() -> bool:
 
 
 def parse_pkcs12(data: bytes, password: str | None = None) -> tuple[_KeystoreItem, ...]:
-    """Returns every certificate and the private key (if present) from a
-    PKCS12 archive. Empty (never raises) when `cryptography` is missing, no
-    password was supplied, or the supplied password fails to open the
-    archive."""
+    """Certificates and private key from a PKCS12 archive.
+
+    Empty if `cryptography` is missing, no password is given, or the password is wrong."""
     if not cryptography_available() or password is None:
         return ()
 
@@ -107,13 +89,10 @@ def parse_pkcs12(data: bytes, password: str | None = None) -> tuple[_KeystoreIte
 
 
 def parse_jks(data: bytes, password: str | None = None) -> tuple[_KeystoreItem, ...]:
-    """Returns every trusted certificate, private-key entry (with its own
-    certificate chain), and secret-key entry from a JKS/JCEKS keystore.
-    Empty (never raises) when `pyjks` is missing, no password was supplied,
-    or the supplied password fails the store's own integrity check. A
-    private/secret key entry that the store password alone couldn't decrypt
-    (a per-entry password distinct from the store password) is skipped, not
-    guessed at — `pyjks` itself reports this via `entry.is_decrypted()`."""
+    """Trusted certificates, private keys (with chains) and secret keys from a JKS/JCEKS store.
+
+    Empty if `pyjks` is missing, no password is given, or the password is wrong.
+    Entries with their own separate password are skipped."""
     if not pyjks_available() or password is None:
         return ()
 
@@ -157,9 +136,7 @@ def parse_jks(data: bytes, password: str | None = None) -> tuple[_KeystoreItem, 
 
 
 def _jks_private_key_size(pkey_pkcs8_der: bytes) -> int | None:
-    """Best-effort key-size read from a JKS entry's decrypted PKCS8 private
-    key bytes — `None` (never guessed) if `cryptography` is unavailable or
-    the bytes don't parse as a recognized private key type."""
+    """Key size of a decrypted PKCS8 key from a JKS entry, or `None`."""
     if not cryptography_available():
         return None
     from cryptography.exceptions import UnsupportedAlgorithm

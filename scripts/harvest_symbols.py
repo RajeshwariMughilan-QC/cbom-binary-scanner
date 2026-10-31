@@ -1,36 +1,15 @@
-"""Harvests crypto symbols from the corpus and labels them by source agreement.
+"""Harvest crypto symbols from the corpus and label them by source agreement (Phase C).
 
-Phase C of `docs/plans/x1-knowledge-base-expansion.md`, scoped by
-`docs/plans/phase-c-d-research-dossier.md`.
+Profiles carried ~2 hand-written symbols each; the corpus (static archives,
+read via `native/ar_archive.py`) has many more. Each symbol is labelled:
+- `confirmed`: in an upstream export manifest and in a built artifact.
+- `documented_not_observed`: manifest only.
+- `observed_undocumented`: corpus only (often better, version-specific fingerprints).
 
-**The problem this addresses.** `x1/profiles.py` carries ~2 symbols per
-profile, overwhelmingly OpenSSL and PQClean spellings, because they were
-hand-written. The corpus has always held the ground truth — every library
-built at four optimisation levels by two compilers — and nothing could read
-it, since `native/elf.py` parses `.dynsym` and a static archive's members
-have `.symtab`. `native/ar_archive.py` closes that.
+Only OpenSSL publishes a manifest, so other libraries' symbols are always
+`observed_undocumented`.
 
-**Three sources, per the plan's Tier 4 policy**, and every emitted symbol
-carries which of them agreed:
-
-- `confirmed` — in an upstream export manifest **and** observed in a built
-  artifact. The strongest claim available.
-- `documented_not_observed` — in the manifest only. Real, and useful against
-  an unstripped dynamic target, but invisible in the builds we analyse.
-- `observed_undocumented` — in the corpus only. Often the *better*
-  fingerprint, being internal and therefore version-specific, and the
-  category a manifest-only harvest would never produce.
-
-Only OpenSSL publishes a manifest among the corpus libraries, so only
-OpenSSL symbols can carry the first two labels. That asymmetry is reported
-rather than smoothed over: mbedTLS, wolfSSL, libsodium and BoringSSL
-symbols are `observed_undocumented` by construction, not by discovery, and
-reading them as "undocumented" in the pejorative sense would be wrong.
-
-**This script proposes; it does not write.** Attribution of a symbol to an
-algorithm is a per-library naming heuristic, and the plan is explicit that a
-wrong rule must be traceable rather than mysterious. Output is a report a
-person reads before adding anything to a profile.
+This script only reports; a person reviews before anything is added to a profile.
 
     python scripts/harvest_symbols.py                 # summary
     python scripts/harvest_symbols.py --profile aes   # candidates for one profile
@@ -102,13 +81,7 @@ def corpus_symbols() -> dict[str, set[str]]:
 
 
 def manifest_symbols() -> set[str]:
-    """OpenSSL's published exports, from the tagged snapshot.
-
-    The tagged file, not the `master` one: `master` renumbers every entry's
-    introducing version, which is irrelevant to membership but is the trap
-    recorded in the expansion plan, and reading the same file both places
-    keeps the two uses consistent.
-    """
+    """OpenSSL's exported symbols, from the tagged snapshot (`master` renumbers versions)."""
     if not MANIFEST_ROOT.is_dir():
         return set()
     snapshots = sorted(p for p in MANIFEST_ROOT.iterdir() if p.is_dir())
@@ -153,16 +126,10 @@ def label(symbol: str, library: str, observed: bool, documented: bool) -> str:
 
 
 def in_public_prefix(symbol: str, library: str) -> bool:
-    """Whether a symbol sits under the library's main public-API prefix.
+    """True if a symbol is under the library's main public prefix. Reported, not enforced.
 
-    Reported, not enforced. It used to gate `is_crypto_shaped`, and measuring
-    that showed it discarding ~1,500 genuine symbols across two libraries:
-    1,129 in OpenSSL and 381 in BoringSSL, a sample of which is
-    `RC2_ofb64_encrypt`, `SHA1_Update`, `DES_set_key_unchecked`,
-    `PKCS5_PBKDF2_HMAC_SHA1` — the entire classic low-level API, plus
-    BoringSSL's whole `MLDSA*_`/`MLKEM*_` post-quantum surface. A library with
-    more than one naming convention loses whole families to an allow-list, and
-    requiring an algorithm token as a *word* is already the strong filter.
+    As a filter it dropped ~1,500 real symbols (1,129 OpenSSL, 381 BoringSSL),
+    e.g. `RC2_ofb64_encrypt`, `SHA1_Update` and BoringSSL's `MLDSA*_`/`MLKEM*_`.
     See docs/research/0004-attribution-rule-validation.md.
     """
     prefixes = [p for lib, p in _LIBRARY_PREFIXES if lib == library]
@@ -190,8 +157,7 @@ GENERATED = REPO_ROOT / "src" / "cbom_binary_scanner" / "_internal" / "x1" / "sy
 
 
 def shared_object_exports() -> dict[str, set[str]]:
-    """library -> names its shared objects export (`.dynsym`: a stripped `.so`
-    keeps exactly these, and they are what a consumer binary imports)."""
+    """library -> names its shared objects export (`.dynsym`, kept in stripped `.so` files)."""
     import lief
 
     lief.logging.disable()
@@ -208,8 +174,7 @@ def shared_object_exports() -> dict[str, set[str]]:
 
 
 def _candidate_markers(symbol: str) -> list[str]:
-    """What the scanner can match for this symbol: the name itself, or for
-    an Itanium-mangled C++ name, its source-name components."""
+    """Markers for a symbol: the name, or an Itanium-mangled name's components."""
     if symbol.startswith("_Z"):
         from cbom_binary_scanner._internal.native.api_markers import itanium_markers
 
@@ -218,9 +183,9 @@ def _candidate_markers(symbol: str) -> list[str]:
 
 
 def harvest_table(exclude: str | None = None) -> list[tuple[str, str, str, str]]:
-    """(marker, registry_ref, libraries, label) for every attributable marker
-    observed in the corpus or documented by OpenSSL. A marker attributed to
-    two different algorithms anywhere is dropped (refuse to over-specify)."""
+    """`(marker, registry_ref, libraries, label)` per attributable marker.
+
+    Markers attributed to two different algorithms are dropped."""
     observed = corpus_symbols()
     for library, names in shared_object_exports().items():
         observed.setdefault(library, set()).update(names)

@@ -1,19 +1,15 @@
-"""Apache httpd `mod_ssl` configuration (M4, dossier 0009): `SSLProtocol`, `SSLCipherSuite`,
-`SSLOpenSSLConfCmd` (curves, groups, DH parameters), `Include` / `IncludeOptional`.
+"""Apache httpd `mod_ssl` config parser (M4, dossier 0009).
 
-Apache's file is line oriented, with `\\` continuing a line, directive names that are
-case-insensitive, and `<Section args> ... </Section>` containers. Settings made at the global
-level apply to every `<VirtualHost>` that does not make them itself, so findings are emitted
-per virtual host with its effective settings (and as one group when there is no virtual host).
-`<IfModule>`, `<IfDefine>`, `<Directory>` and the like are descended into: a `mod_ssl` setting
-in an `<IfModule mod_ssl.c>` is the common case, and which condition holds at run time is not
-known from the file, so the setting is reported.
+Directives: `SSLProtocol`, `SSLCipherSuite`, `SSLOpenSSLConfCmd`, `Include`, `IncludeOptional`.
 
-**`SSLProtocol` semantics** are those of mod_ssl's own parser, confirmed against the httpd 2.4
-manual: `all` is `+SSLv3 +TLSv1 +TLSv1.1 +TLSv1.2 +TLSv1.3`, `+x` adds, `-x` removes, and a
-bare `x` (no sign) states the set exactly. So `SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1` is
-TLS 1.2 and 1.3, and a bare `SSLProtocol TLSv1` is TLS 1.0 alone. An absent directive says
-nothing: httpd's default has changed between releases.
+- Line oriented; `\\` continues a line; directive names are case-insensitive.
+- Global settings apply to every `<VirtualHost>` that does not override them,
+  so findings are emitted per virtual host with its effective settings.
+- `<IfModule>`, `<IfDefine>`, `<Directory>` etc. are descended into; their
+  runtime condition is unknown, so their settings are reported.
+
+`SSLProtocol` follows mod_ssl: `all` = SSLv3..TLSv1.3, `+x` adds, `-x` removes,
+bare `x` sets exactly. An absent directive is not reported (the default varies by release).
 """
 
 from __future__ import annotations

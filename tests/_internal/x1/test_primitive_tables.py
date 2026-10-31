@@ -1,16 +1,9 @@
 """Known-answer tests for `x1/primitive_tables_generated.py` (dossier 0007).
 
-Each constant table is used here to *run the algorithm* it identifies and the
-output is compared with an independent implementation: an RC2 key schedule built
-from PITABLE has to reproduce pycryptodomex, SEED built from the SS-boxes has to
-reproduce `cryptography`, and so on. A wrong byte anywhere changes the output, so
-these tests are stronger than comparing the table with a second copy of itself.
-
-Where no independent implementation exists in the environment (ARIA, GOST,
-Streebog/Kuznyechik) the generator's two-source check is the evidence instead:
-the specification text and a compiled build must agree byte for byte, and
-`test_generated_file_is_current` pins that the checked-in file is what the
-generator produces.
+Each table runs its algorithm and the output is compared with an independent
+implementation (e.g. RC2 vs. pycryptodomex, SEED vs. `cryptography`).
+Without one (ARIA, GOST, Streebog/Kuznyechik), the generator's two-source
+check applies, and `test_generated_file_is_current` pins the file.
 """
 
 from __future__ import annotations

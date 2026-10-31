@@ -1,21 +1,7 @@
-"""Real-PE fixtures for the import-table parser, on two tiers.
+"""PE import-table tests on real binaries.
 
-`CryptoIl.dll` is a tracked-in-git real PE, so it exercises the full parse
-path — DOS header, PE header, data directories, import descriptor, RVA-to-
-file-offset translation, hint/name resolution — on *every* platform,
-including Linux CI. Its import table is small (one DLL, one function), which
-is enough to prove the walk works but not that it scales.
-
-python.exe (this interpreter's own executable) is the complex, production
-counterpart: dozens of imports across several DLLs, zero setup cost. It is
-necessarily Windows-only, and is guarded as such — on Linux `sys.executable`
-is an ELF, `parse_pe_imports` correctly returns empty, and the assertions
-below would fail on a platform difference rather than on the behaviour under
-test. That guard was missing until a full Linux run surfaced it: the module
-docstring already said "wherever tests run on Windows", but nothing enforced
-it, so both tests failed on the project's own declared CI platform
-(`ubuntu-latest`). The `CryptoIl.dll` tier exists so that guard doesn't
-leave Linux with no real-PE coverage at all.
+- `CryptoIl.dll` (tracked): full parse path on every platform; one import.
+- `python.exe`: many imports across DLLs; Windows only (on Linux it is ELF).
 """
 
 from __future__ import annotations
@@ -25,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from cbom_binary_scanner._internal.native.pe_imports import parse_pe_imports
+from cbom_binary_scanner._internal.native.binary_image import ImageFormat, read_image
 
 PYTHON_EXE = Path(sys.executable)
 # Tracked in git (unlike corpus/build/, which is .gitignored and absent on a
@@ -33,6 +19,15 @@ PYTHON_EXE = Path(sys.executable)
 _REAL_PE = (
     Path(__file__).parent.parent.parent / "fixtures" / "managed" / "dotnet_dll" / "CryptoIl.dll"
 )
+
+
+def _imports(data: bytes) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """(linked DLLs, imported names) of a PE; empty for anything else."""
+    image = read_image(data)
+    if image is None or image.format is not ImageFormat.PE:
+        return (), ()
+    return image.needed_libraries, image.imported_names
+
 
 _WINDOWS_ONLY = pytest.mark.skipif(
     sys.platform != "win32",
@@ -45,28 +40,50 @@ def test_real_tracked_pe_import_table_is_walked_on_any_platform() -> None:
     # bootstrap stub. One DLL, one function — verified against the real
     # fixture, not assumed — which is exactly enough to prove the descriptor
     # walk and RVA translation work end to end.
-    result = parse_pe_imports(_REAL_PE.read_bytes())
-    assert result.linked_dlls == ("mscoree.dll",)
-    assert result.imported_functions == ("_CorDllMain",)
+    dlls, functions = _imports(_REAL_PE.read_bytes())
+    assert dlls == ("mscoree.dll",)
+    assert functions == ("_CorDllMain",)
+
+
+def _corrupt(name: bytes) -> bytes:
+    data = bytearray(_REAL_PE.read_bytes())
+    at = data.index(name + b"\x00")
+    data[at] = 0x01  # a control byte where the ASCII name should start
+    return bytes(data)
+
+
+def test_a_damaged_import_name_is_dropped_not_reported_as_junk() -> None:
+    """Non-ASCII import names are dropped (a damaged apphost once gave 365 junk imports)."""
+    dlls, functions = _imports(_corrupt(b"_CorDllMain"))
+
+    assert dlls == ("mscoree.dll",)
+    assert functions == ()
+
+
+def test_a_descriptor_without_a_valid_dll_name_is_skipped_whole() -> None:
+    dlls, functions = _imports(_corrupt(b"mscoree.dll"))
+
+    assert dlls == ()
+    assert functions == ()  # its thunks are not trusted either
 
 
 @_WINDOWS_ONLY
 def test_real_python_exe_links_kernel32() -> None:
-    result = parse_pe_imports(PYTHON_EXE.read_bytes())
-    assert any(dll.lower() == "kernel32.dll" for dll in result.linked_dlls)
+    dlls, _ = _imports(PYTHON_EXE.read_bytes())
+    assert any(dll.lower() == "kernel32.dll" for dll in dlls)
 
 
 @_WINDOWS_ONLY
 def test_real_python_exe_imports_known_kernel32_functions() -> None:
-    result = parse_pe_imports(PYTHON_EXE.read_bytes())
-    assert "GetCommandLineW" in result.imported_functions
-    assert "GetCurrentProcess" in result.imported_functions
+    _, functions = _imports(PYTHON_EXE.read_bytes())
+    assert "GetCommandLineW" in functions
+    assert "GetCurrentProcess" in functions
 
 
 def test_non_pe_bytes_yield_empty_result() -> None:
-    result = parse_pe_imports(b"not a pe file")
-    assert result.linked_dlls == ()
-    assert result.imported_functions == ()
+    dlls, functions = _imports(b"not a pe file")
+    assert dlls == ()
+    assert functions == ()
 
 
 def test_pe_with_no_import_directory_yields_empty_result() -> None:
@@ -76,6 +93,6 @@ def test_pe_with_no_import_directory_yields_empty_result() -> None:
     from tests._internal.dispatch.test_pe import _build_pe
 
     data = _build_pe(pe_plus=False, with_clr=True, ilonly=True)
-    result = parse_pe_imports(data)
-    assert result.linked_dlls == ()
-    assert result.imported_functions == ()
+    dlls, functions = _imports(data)
+    assert dlls == ()
+    assert functions == ()

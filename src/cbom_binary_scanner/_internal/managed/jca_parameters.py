@@ -1,23 +1,16 @@
-"""Which JCA calls carry a key size, a curve or an algorithm, and which argument.
+"""Which JCA calls carry a key size, curve or algorithm, and in which argument.
 
-The algorithm name is not where the security parameters are. `KeyPairGenerator.
-getInstance("RSA")` says RSA; whether it is RSA-1024 or RSA-4096 is a *different
-call*, `initialize(int)`, on the object the first one returned. Likewise a curve
-rides in `new ECGenParameterSpec("secp256r1")` handed to `initialize`, and a
-symmetric key size in `KeyGenerator.init(256)` or in the length of the array given to
-`new SecretKeySpec(...)`.
+Parameters are often in a separate call from the algorithm:
+`KeyPairGenerator.getInstance("RSA")` then `initialize(2048)`;
+`new ECGenParameterSpec("secp256r1")`; `KeyGenerator.init(256)`;
+the array length passed to `new SecretKeySpec(...)`.
 
-This module is the table of those relationships, and nothing else: it holds no
-instruction decoding, so the JVM (`resolver.py`) and Dalvik (`dex_resolver.py`)
-walkers share it and cannot drift apart on what a call means. Owners are JVM internal
-names (`java/security/KeyPairGenerator`); the DEX walker converts its type descriptors
-into that spelling before asking.
+This is only the table, shared by the JVM (`resolver.py`) and Dalvik
+(`dex_resolver.py`) walkers. Owners use JVM internal names
+(`java/security/KeyPairGenerator`).
 
-The reference for *which argument carries what* is the JDK's own API (java.security,
-javax.crypto, java.security.spec, javax.crypto.spec); GitHub CodeQL's Java crypto
-models (MIT) were read as a cross-check on which constructors matter. Nothing here is
-a guess about an overload: a call shape not listed contributes nothing, so an
-unrecognised overload costs a missing parameter, never a wrong one.
+Source: the JDK API; cross-checked with CodeQL's Java crypto models (MIT).
+Unlisted overloads contribute nothing: a missing parameter, never a wrong one.
 """
 
 from __future__ import annotations

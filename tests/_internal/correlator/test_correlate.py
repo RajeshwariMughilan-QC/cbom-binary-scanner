@@ -1,7 +1,4 @@
-"""Integration test for `correlate()` — collapse, decompose, link, and
-constrain composed together against one realistic evidence list, confirming
-the pipeline order (collapse -> decompose -> link -> constrain) produces
-the right final asset set, not just that each stage works in isolation."""
+"""Integration test for `correlate()`: collapse, decompose, link and constrain together."""
 
 from __future__ import annotations
 
@@ -115,10 +112,7 @@ def test_native_delegation_resolved_flag_produces_a_cross_module_link() -> None:
 
 
 def test_default_correlate_call_needs_no_fingerprints_argument() -> None:
-    """`correlate()`'s new third parameter defaults to `()` so every
-    existing two-argument call site (pipeline.py's own JVM-group path when
-    fingerprints haven't been collected yet, and every pre-M5 test) keeps
-    working unchanged."""
+    """`fingerprints` defaults to `()`, so two-argument calls still work."""
     evidence = (
         build_algorithm_evidence(
             evidence_id="e1",
@@ -137,10 +131,7 @@ def test_default_correlate_call_needs_no_fingerprints_argument() -> None:
 
 
 def test_correlate_wires_rule_1_constrain_after_the_other_three_rules() -> None:
-    """A resolved fingerprint proving the library predates ML-KEM
-    downgrades the matching asset's confidence through the full
-    `correlate()` pipeline, not just `constrain_by_library_capability` in
-    isolation."""
+    """A fingerprint predating ML-KEM downgrades the asset through the full `correlate()`."""
     evidence = (
         build_algorithm_evidence(
             evidence_id="e1",

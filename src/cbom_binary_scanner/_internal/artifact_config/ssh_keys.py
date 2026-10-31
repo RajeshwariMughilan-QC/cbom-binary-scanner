@@ -1,9 +1,8 @@
-"""OpenSSH key files (dossier 0014): public keys in `.pub`, `authorized_keys` and
-`known_hosts`, and openssh-key-v1 private keys, with key type, size, and for a private key
-its cipher and KDF.
+"""OpenSSH key files (dossier 0014).
 
-Every format literal here is asserted by the tests to occur in the vendored
-`openssh-key-format` snapshot (PROTOCOL.key, sshkey.c).
+Public keys in `.pub`, `authorized_keys`, `known_hosts`; openssh-key-v1 private keys.
+Reports key type and size, and for private keys the cipher and KDF.
+Tests check every format literal against the vendored `openssh-key-format` snapshot.
 """
 
 from __future__ import annotations

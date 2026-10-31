@@ -1,12 +1,9 @@
-"""The S-box/SHA-256-hash values themselves are derived algebraically in
-x1/derivations.py (never hand-typed), attached to the AES_256/SHA_256
-detection profiles as FixedByteMarkers, and generated into YARA rules here
-(constants.py is now a generator, not a hand-maintained rule source — see
-its module docstring). These tests spot-check the derivation against
-independently-known published reference points (not by re-deriving the same
-way derivations.py does, which would just test itself), confirm the
-generated YARA rules actually find them in a buffer, and confirm a real one
-in the Phase 0 corpus's own SHA-256 implementation when available.
+"""N3 YARA rule tests.
+
+The constants are derived in `x1/derivations.py` and turned into rules by
+`constants.py`. Tests check them against published reference values (not
+re-derived), check the rules match in a buffer, and check a real hit in the
+corpus SHA-256 code when available.
 """
 
 from __future__ import annotations
@@ -57,11 +54,7 @@ def test_sha256_initial_hash_matches_fips180_4_published_values() -> None:
 
 
 def test_scan_finds_aes_sbox_embedded_in_larger_buffer() -> None:
-    """Attributed to `aes`, not `aes-256-gcm`: AES-128, AES-192 and AES-256
-    share one S-box byte for byte, so the constant proves the cipher and says
-    nothing about key size or mode. It was attributed to `aes-256-gcm` until
-    the legacy-algorithm pass added the sized profiles and made the
-    over-specification obvious."""
+    """The AES S-box is attributed to `aes` (all key sizes share it), not `aes-256-gcm`."""
     data = b"padding-before" + _AES_SBOX + b"padding-after"
     hits = scan_constants(data)
     assert any(h.registry_ref == "aes" and h.marker_name == "sbox" for h in hits)
@@ -81,8 +74,7 @@ def test_scan_finds_nothing_in_unrelated_data() -> None:
 
 
 def test_every_profile_fixed_byte_marker_has_a_generated_rule() -> None:
-    """Proves the generator pattern: adding a FixedByteMarker to any profile
-    is sufficient for it to be scanned for — no separate registration step."""
+    """Every `FixedByteMarker` gets a generated rule with no extra registration."""
     expected = {
         (profile.registry_ref, marker.name)
         for profile in ALL_PROFILES
@@ -107,10 +99,7 @@ def test_every_profile_fixed_byte_marker_has_a_generated_rule() -> None:
     reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
 )
 def test_real_corpus_libsodium_contains_sha256_initial_hash() -> None:
-    """libsodium's own crypto_hash/sha256 implementation embeds the literal
-    initial hash constants — a genuine real-world N3 hit, not a synthetic
-    one. (Its AES implementation is bitsliced/hardware-only, so no S-box hit
-    is expected — consistent with the documented N3 ceiling, not a bug.)"""
+    """libsodium's SHA-256 contains the initial hash (its AES has no S-box table)."""
     hits = scan_constants(_CORPUS_LIBSODIUM.read_bytes())
     assert any(h.registry_ref == "sha-256" and h.marker_name == "initial_hash" for h in hits)
 
@@ -120,17 +109,14 @@ def test_real_corpus_libsodium_contains_sha256_initial_hash() -> None:
     reason="Phase 0 corpus not built locally (needs the full `make corpus` run)",
 )
 def test_real_corpus_openssl_contains_phase3_fixed_byte_markers() -> None:
-    """Gap-closure roadmap Phase 3: real corpus hits for SHA-384/SHA-512's
-    algebraically-derived initial hashes and ChaCha20-Poly1305's RFC 8439
-    constant — directly checked before writing this test. SHA-1's marker
-    intentionally excluded here — confirmed NOT to hit in this fixture; see
-    profiles.py's SHA_1 sources tuple for that honestly-documented negative
-    result (its OID still round-trips, in test_oid_scanner.py)."""
+    """OpenSSL contains the SHA-384/512 initial hashes and the Salsa20/ChaCha constant.
+
+    SHA-1's marker does not hit in this fixture (see `profiles.py` SHA_1 sources)."""
     hits = scan_constants(_CORPUS_OPENSSL.read_bytes())
     found = {(h.registry_ref, h.marker_name) for h in hits}
     assert ("sha-384", "initial_hash") in found
     assert ("sha-512", "initial_hash") in found
-    assert ("chacha20-poly1305", "constant") in found
+    assert ("salsa20-family", "sigma") in found
 
 
 def _marker(registry_ref: str, name: str) -> bytes:
@@ -142,10 +128,7 @@ _PAD = b"\x00" * 64
 
 
 def test_blake2_only_binary_is_not_reported_as_sha2() -> None:
-    """RFC 7693 2.6: BLAKE2b's IV is SHA-512's and BLAKE2s's is SHA-256's.
-
-    A file with the BLAKE2 message schedule and the shared IV but no SHA-2 round
-    constants is BLAKE2, and the IV match must not name a SHA-2 hash."""
+    """A BLAKE2-only file is not reported as SHA-2 (they share IVs, RFC 7693 §2.6)."""
     data = (
         _marker("blake2-compression", "sigma")
         + _PAD

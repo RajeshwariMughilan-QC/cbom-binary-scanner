@@ -1,8 +1,6 @@
-"""Every representation is checked by reconstructing the original value
-from the produced bytes via an independently-written recombination routine
-(not by calling materializer.py's own functions), or against a value
-computed a different way — never a tautological "does it equal itself" check.
-"""
+"""Materializer tests.
+
+Each layout is decoded by independent code or compared with independently computed values."""
 
 from __future__ import annotations
 
@@ -57,9 +55,7 @@ def test_montgomery_form_recovers_original_value_after_dividing_out_r() -> None:
 
 
 def test_montgomery_form_of_the_modulus_itself_is_never_the_literal_modulus() -> None:
-    """The whole point of Montgomery form (handoff doc §7.5): the literal
-    prime never appears in memory. A materializer that just re-emitted the
-    plain value would defeat the purpose."""
+    """Montgomery form never contains the literal modulus."""
     modulus = CURVE25519_PRIME
     encoded = to_montgomery_le64_limbs(modulus, modulus, num_limbs=4)
     assert encoded != to_le_limbs(modulus, 64, 4)

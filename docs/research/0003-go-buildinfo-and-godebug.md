@@ -197,3 +197,10 @@ not a Go-parser one.
 embedded product version and `CGO_ENABLED` hints at a linked native crypto library, but
 neither is an algorithm claim, and harvesting them is how a crypto scanner becomes a
 general build-metadata dumper.
+
+### Amended by 0015
+
+A weak-enabling setting is reachable only where the code it governs is linked: the toolchain
+stamps `tls3des=1` from the `go.mod` directive into a program that never handshakes and has no
+3DES. Each table entry now names that code (`governs`), and a setting without it stays in the
+coverage detail. See [0015](0015-gccgo-and-optimisation-levels.md).

@@ -1,10 +1,8 @@
-"""Tests against a real .NET assembly (tests/fixtures/managed/dotnet_dll/
-CryptoUsage.dll — compiled with `dotnet build -c Release`, SDK 8.0.400, from
-a small C# class referencing `SHA256`, `Aes`, and `CryptoConfig`; see
-`dotnet_metadata.py`'s module docstring). The parser's TypeRef/TypeDef
-output was independently cross-checked against
-`System.Reflection.Metadata.PEReader` (the real BCL metadata reader) reading
-the same DLL — both report the identical 20 TypeRefs / 2 TypeDefs.
+""".NET metadata tests on `tests/fixtures/managed/dotnet_dll/CryptoUsage.dll`.
+
+Built with `dotnet build -c Release` (SDK 8.0.400) from a class using
+`SHA256`, `Aes` and `CryptoConfig`. `System.Reflection.Metadata` reports the
+same 20 TypeRefs and 2 TypeDefs.
 """
 
 from __future__ import annotations
@@ -102,12 +100,12 @@ def test_corrupted_cor20_metadata_rva_degrades_honestly() -> None:
     real = bytearray(FIXTURE.read_bytes())
     # Find the COR20 header via the same path parse_dotnet_metadata uses,
     # then corrupt the MetaData RVA field to point somewhere absurd.
-    from cbom_binary_scanner._internal.dispatch.pe_structure import parse_pe_headers, rva_to_offset
+    from cbom_binary_scanner._internal.native.binary_image import read_image
 
-    headers = parse_pe_headers(bytes(real))
-    assert headers is not None
-    clr_rva, _clr_size = headers.data_directories[14]
-    cor20_offset = rva_to_offset(clr_rva, headers.sections)
+    image = read_image(bytes(real))
+    assert image is not None
+    clr_rva, _clr_size = image.data_directories[14]
+    cor20_offset = image.rva_to_offset(clr_rva)
     assert cor20_offset is not None
     real[cor20_offset + 8 : cor20_offset + 12] = (0xFFFFFFF0).to_bytes(4, "little")
     assert parse_dotnet_metadata(bytes(real)) is None

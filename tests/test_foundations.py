@@ -14,19 +14,12 @@ from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 
 
 def test_public_surface_is_exactly_scan_observe_and_emit_cbom() -> None:
-    """This is the mechanical check that nothing *else* got exposed by
-    accident. The public surface is deliberately three entry points:
-    `scan()` (raw analysis -> `ScanResult`), `emit_cbom()` (M8 —
-    `ScanResult` -> an actual CycloneDX/internal CBOM document, the real
-    deliverable everything upstream of M8 was building toward), and
-    `observe()` (M6 — runtime observation of a caller-named workload,
-    usable on its own as well as through `scan(dynamic=...)`), plus the
-    typed dataclasses each one's signature needs.
+    """The public API is exactly `scan()`, `emit_cbom()`, `observe()` and their types.
 
-    `observe` and its four types were added when M6 became end-to-end. Any
-    further growth of this set should be as deliberate as that was — an
-    entry point a caller genuinely needs, not an internal type that leaked
-    out because it was convenient to import."""
+    - `scan()`: analysis -> `ScanResult`.
+    - `emit_cbom()`: `ScanResult` -> CycloneDX/internal CBOM (M8).
+    - `observe()`: runtime observation (M6), alone or via `scan(dynamic=...)`.
+    Add to this set only on purpose."""
     assert set(cbom_binary_scanner.__all__) == {
         "scan",
         "ScanResult",

@@ -1,15 +1,8 @@
-"""`parse_x509_certificate` against two real fixtures: a locally
-self-signed test certificate (generated via `openssl req`, confirmed
-available on this development machine — see the module docstring below for
-which path was actually used) and a real, current Let's Encrypt R10
-intermediate certificate (downloaded from letsencrypt.org and committed as
-`tests/fixtures/artifact_config/lets_encrypt_r10_intermediate.pem`).
+"""Tests for `parse_x509_certificate`.
 
-Every field asserted below was independently cross-checked against
-`openssl x509 -text -noout` output for the same real fixture at the time
-this test was written (subject/issuer DN, serial number, validity dates,
-signature algorithm, key size) — the same "validate against real ground
-truth" discipline as everywhere else in this project.
+Fixtures: a self-signed certificate made with `openssl req`, and the Let's
+Encrypt R10 intermediate (`lets_encrypt_r10_intermediate.pem`). Expected
+values were checked against `openssl x509 -text -noout`.
 """
 
 from __future__ import annotations
@@ -27,13 +20,10 @@ _LETS_ENCRYPT_INTERMEDIATE = _FIXTURES / "lets_encrypt_r10_intermediate.pem"
 
 
 def test_self_signed_certificate_parses_real_fields() -> None:
-    """`self_signed_cert.pem` was generated on this machine via:
-    `openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days
-    3650 -nodes -subj "/CN=test.example.com/O=TestOrg"` — cross-checked
-    against `openssl x509 -in cert.pem -noout -subject -issuer -serial
-    -dates` at generation time, which reported the same subject/issuer DN,
-    validity window, and (via `-noout -text`) `sha256WithRSAEncryption`/
-    2048-bit RSA."""
+    """Fields of `self_signed_cert.pem`.
+
+    Generated with: `openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem
+    -days 3650 -nodes -subj "/CN=test.example.com/O=TestOrg"` (sha256WithRSA, 2048-bit)."""
     data = _SELF_SIGNED_CERT.read_bytes()
     cert = parse_x509_certificate(data)
     assert cert is not None
@@ -49,11 +39,7 @@ def test_self_signed_certificate_parses_real_fields() -> None:
 
 
 def test_real_lets_encrypt_intermediate_is_not_self_signed() -> None:
-    """A real, current Let's Encrypt R10 intermediate certificate
-    (downloaded this session from https://letsencrypt.org/certs/2024/r10.pem,
-    freely redistributable) — its issuer is ISRG Root X1, not itself, so
-    `self_signed` must be `False`, the real "has a CA chain" case the
-    self-signed test fixture above doesn't exercise."""
+    """The R10 intermediate is issued by ISRG Root X1, so `self_signed` is False."""
     data = _LETS_ENCRYPT_INTERMEDIATE.read_bytes()
     cert = parse_x509_certificate(data)
     assert cert is not None
@@ -65,11 +51,7 @@ def test_real_lets_encrypt_intermediate_is_not_self_signed() -> None:
 
 
 def test_der_fallback_parses_the_same_certificate() -> None:
-    """Re-encodes the real PEM fixture's DER payload and confirms the DER
-    fallback path (no `-----BEGIN CERTIFICATE-----` marker) parses
-    identically — proves the PEM/DER dispatch inside `parse_x509_certificate`
-    itself, not just the PEM-marker-present path every other test here
-    exercises."""
+    """The DER encoding (no PEM marker) parses the same as the PEM fixture."""
     from cryptography import x509
     from cryptography.hazmat.primitives.serialization import Encoding
 
@@ -88,10 +70,7 @@ def test_malformed_certificate_bytes_return_none_not_an_exception() -> None:
 
 
 def test_find_standalone_pem_keys_reports_the_real_private_key() -> None:
-    """The self-signed fixture's own private key (generated alongside the
-    cert by the same real `openssl req` invocation, but not committed as a
-    fixture on its own — reconstructed here in-memory) is found and sized
-    correctly by the standalone-PEM-key scanner."""
+    """The fixture's private key is found and sized by the standalone-PEM-key scanner."""
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.hazmat.primitives.serialization import (
         Encoding,
@@ -119,10 +98,7 @@ def test_find_standalone_pem_keys_reports_the_real_private_key() -> None:
 
 
 def test_encrypted_private_key_is_reported_with_unknown_size() -> None:
-    """An encrypted PEM private key is a real, honest gap: its size can't
-    be read without a password (never guessed, never a hardcoded empty-
-    password attempt against untrusted input), so it's still reported —
-    with `size_bits=None` — rather than silently dropped."""
+    """An encrypted PEM key is reported with `size_bits=None`, not dropped."""
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.hazmat.primitives.serialization import (
         BestAvailableEncryption,

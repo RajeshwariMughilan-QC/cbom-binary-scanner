@@ -1,7 +1,4 @@
-"""Hand-built byte patterns give deterministic, always-available coverage of
-the opcode-matching logic itself. The real-corpus test is additional
-confirmation against actual compiled code and is skipped (not failed) when
-the Phase 0 corpus hasn't been built locally — see corpus/README.md."""
+"""Hardware-instruction tests: hand-built patterns, plus a corpus test (skipped without it)."""
 
 from __future__ import annotations
 
@@ -78,9 +75,7 @@ def test_vex_prefix_at_end_of_buffer_does_not_crash() -> None:
     reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
 )
 def test_real_corpus_libsodium_contains_aes_ni_and_pclmulqdq() -> None:
-    """Confirmed via objdump against the real artifact: gcc -maes -mpclmul
-    on this AVX-capable build emits VEX-encoded instructions — this is the
-    exact case that caught the legacy-only matcher's false negative."""
+    """libsodium contains VEX-encoded AES-NI and PCLMULQDQ (`gcc -maes -mpclmul` with AVX)."""
     hint = detect_hardware_crypto(_CORPUS_LIBSODIUM.read_bytes())
     assert hint.aes_ni is True
     assert hint.pclmulqdq is True

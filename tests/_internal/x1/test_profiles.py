@@ -1,10 +1,4 @@
-"""Verifies the 10 starter profiles' constants against independent
-mathematical checks — primality, curve-equation membership, safe-prime
-structure — rather than trusting the transcription. These are exactly the
-checks that were actually run (manually) while writing profiles.py; they're
-captured here as permanent regression tests so a future edit to a constant
-can't silently reintroduce a transcription error.
-"""
+"""Profile constants checked mathematically: primality, curve membership, safe-prime structure."""
 
 from __future__ import annotations
 
@@ -28,6 +22,7 @@ from cbom_binary_scanner._internal.x1.profiles import (
     ML_KEM_768_QINV,
     ML_KEM_768_R,
     ML_KEM_1024,
+    SALSA20_FAMILY,
     SECP256K1_PRIME,
     SECP256R1_B,
     SECP256R1_PRIME,
@@ -83,8 +78,7 @@ def test_secp256r1_prime_is_prime_and_correct_bit_length() -> None:
 
 
 def test_secp256r1_b_satisfies_the_curve_equation_at_the_generator_point() -> None:
-    """y^2 = x^3 - 3x + b (mod p) — confirms b is consistent with the
-    published generator point, not just independently transcribed."""
+    """secp256r1 `b` fits the generator: y^2 = x^3 - 3x + b (mod p)."""
     lhs = (_P256_GENERATOR_Y * _P256_GENERATOR_Y) % SECP256R1_PRIME
     rhs = (_P256_GENERATOR_X**3 - 3 * _P256_GENERATOR_X + SECP256R1_B) % SECP256R1_PRIME
     assert lhs == rhs
@@ -101,10 +95,7 @@ def test_secp256k1_prime_is_prime_and_correct_bit_length() -> None:
 
 
 def test_dh_group14_prime_is_prime_with_safe_prime_structure() -> None:
-    """RFC 3526 MODP groups are safe primes: p = 2q + 1 with q also prime.
-    Both holding is a strong integrity check on the 2048-bit transcription —
-    a random 2048-bit odd number has a vanishingly small chance of both it
-    and (p-1)/2 being prime by coincidence."""
+    """The MODP-14 prime is a safe prime (p = 2q + 1, q prime) (RFC 3526)."""
     assert DH_MODP_GROUP14_PRIME.bit_length() == 2048
     assert _is_probable_prime(DH_MODP_GROUP14_PRIME)
     q = (DH_MODP_GROUP14_PRIME - 1) // 2
@@ -143,17 +134,9 @@ def test_all_profiles_cite_at_least_one_source() -> None:
 
 
 def test_every_profile_carries_at_least_one_thing_to_detect_it_by() -> None:
-    """A profile no scanner can ever fire on is dead weight that still reads
-    as coverage.
+    """Every profile has at least one detection route: OID, symbol, marker or constant.
 
-    Originally written as "an OID or a symbol", which was the whole set of
-    detectable signals at the time. It is not any more: the `ml-kem` and
-    `ml-dsa` family profiles carry an NTT zeta table and nothing else, on
-    purpose — every real symbol and OID in those schemes names a specific
-    parameter set, while the table is shared by all three and so may not
-    claim one. Widened to the actual question rather than relaxed: a marker
-    or a big-integer constant is a detection route too, and N3/N3b are the
-    tiers that use them.
+    `ml-kem` and `ml-dsa` family profiles have only an NTT table, on purpose.
     """
     for profile in ALL_PROFILES:
         detectable = (
@@ -199,9 +182,7 @@ def test_x448_a24_matches_rfc_7748_section_5_constant() -> None:
 
 
 def test_ed448_d_is_minus_39081_mod_p() -> None:
-    """RFC 8032 §5.2: d = -39081 mod p — the same 39081 magnitude as X448's
-    a24, by the RFC's birational-equivalence construction between the
-    Montgomery and Edwards forms of the same underlying curve."""
+    """Ed448 `d = -39081 mod p` (RFC 8032 §5.2)."""
     assert (CURVE448_PRIME - ED448_D) % CURVE448_PRIME == 39081
 
 
@@ -213,11 +194,9 @@ def test_dh_group16_prime_is_prime_with_safe_prime_structure_and_right_bit_lengt
 
 
 def test_dh_group16_prime_matches_openssls_own_closed_form_construction() -> None:
-    """OpenSSL's crypto/bn/bn_dh.c cites this prime as
-    2^4096 - 2^4032 - 1 + 2^64 * (floor(2^3966 * pi) + 240904) — an
-    independent, from-scratch recomputation (own Chudnovsky-algorithm pi,
-    not any library's pi constant) must land on the exact same integer the
-    hand-transcribed hex in profiles.py encodes."""
+    """MODP-16 prime = 2^4096 - 2^4032 - 1 + 2^64 * (floor(2^3966 * pi) + 240904).
+
+    Computed here with our own Chudnovsky pi (OpenSSL `bn_dh.c` closed form)."""
     from decimal import Decimal, getcontext
 
     def compute_pi(extra_digits: int) -> Decimal:
@@ -243,9 +222,15 @@ def test_dh_group16_prime_matches_openssls_own_closed_form_construction() -> Non
     assert recomputed == DH_MODP_GROUP16_PRIME
 
 
-def test_chacha20_poly1305_constant_decodes_to_the_rfc_8439_ascii_string() -> None:
-    marker = CHACHA20_POLY1305.fixed_byte_markers[0]
-    assert marker.value == b"expand 32-byte k"
+def test_the_salsa20_family_constant_decodes_to_the_rfc_8439_words() -> None:
+    """The Salsa20/ChaCha constant decodes to RFC 8439 §2.3's words; the AEAD has no own marker."""
+    markers = {m.name: m.value for m in SALSA20_FAMILY.fixed_byte_markers}
+    words = (0x61707865, 0x3320646E, 0x79622D32, 0x6B206574)
+
+    assert markers["sigma"] == b"".join(w.to_bytes(4, "little") for w in words)
+    assert markers["tau"] == b"expand 16-byte k"
+    assert CHACHA20_POLY1305.fixed_byte_markers == ()
+    assert "chacha20-poly1305" in SALSA20_FAMILY.component_of
 
 
 def test_sha1_profile_marker_matches_the_derivations_module_constant() -> None:
@@ -257,10 +242,7 @@ def test_sha384_and_sha512_profiles_use_distinct_initial_hash_markers() -> None:
 
 
 def test_ml_kem_512_and_1024_reuse_ml_kem_768s_verified_scalars() -> None:
-    """FIPS 203's q/qinv/R are shared across every ML-KEM parameter set —
-    a real math fact, not a shortcut, but still worth a regression test so
-    an accidental future divergence (e.g. a copy-paste typo introducing a
-    different q for one parameter set) is caught immediately."""
+    """ML-KEM-512/1024 share ML-KEM-768's q, qinv and R."""
     for profile in (ML_KEM_512, ML_KEM_1024):
         constants = {c.name: c.value for c in profile.big_integer_constants}
         assert constants["q"] == ML_KEM_768_Q
@@ -276,8 +258,7 @@ def test_ml_dsa_44_and_87_reuse_ml_dsa_65s_verified_scalars() -> None:
 
 
 def test_new_profiles_have_distinct_oids_from_their_related_existing_profile() -> None:
-    """RSA-PSS/RSA-OAEP must not accidentally share plain RSA's OID; the new
-    ML-KEM/ML-DSA parameter sets must not accidentally share 768/65's."""
+    """RSA-PSS/OAEP and new ML-KEM/ML-DSA sizes have OIDs distinct from their relatives."""
     by_ref = {p.registry_ref: p for p in ALL_PROFILES}
     assert by_ref["rsa-pss"].oids != by_ref["rsa"].oids
     assert by_ref["rsa-oaep"].oids != by_ref["rsa"].oids
@@ -288,9 +269,7 @@ def test_new_profiles_have_distinct_oids_from_their_related_existing_profile() -
 
 
 def test_slh_dsa_has_no_big_integer_constants() -> None:
-    """Hash-based signature scheme, no field prime to cite — an empty tuple
-    here is the correct, precedented shape (RSA's profile already
-    establishes it), not a gap."""
+    """SLH-DSA has no big-integer constants (hash-based, like RSA's empty tuple)."""
     assert SLH_DSA_SHA2_128S.big_integer_constants == ()
 
 

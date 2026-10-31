@@ -1,7 +1,7 @@
-"""tests/fixtures/native/packed_upx_ls is a real system /bin/ls (from the
-corpus Docker image) packed with a real `upx --best`, confirmed compressed
-138216 -> 59112 bytes. libexample_elf_x86_64.so is the real unpacked ELF
-fixture from test_elf.py, reused here as a negative control."""
+"""Packer tests.
+
+`packed_upx_ls` is `/bin/ls` from the corpus image packed with `upx --best`
+(138,216 -> 59,112 bytes). `libexample_elf_x86_64.so` is the negative control."""
 
 from __future__ import annotations
 

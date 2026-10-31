@@ -1,23 +1,13 @@
 #!/usr/bin/env python3
-"""Generates `x1/network_policy_generated.py` from the vendored TLS and SSH policy sources.
+"""Generate `x1/network_policy_generated.py` from vendored TLS/SSH policy sources (dossier 0009).
 
-Dossier: `docs/research/0009-server-config-surfaces.md`.
-
-The package never reads `vendor/` (zero import-time I/O is a stated invariant), so every
-fact the configuration parsers need from a vendored source is compiled into this module:
-
-- **Mozilla server-side TLS guidelines** (`vendor/mozilla-server-side-tls`, MPL-2.0,
-  vendored unmodified): the minimum Diffie-Hellman parameter size and the TLS versions each
-  configuration level permits. The weak-DH threshold is Mozilla's `dh_param_size`, not a
-  number chosen here, and a test asserts none of the versions this scanner calls weak is
-  permitted at any Mozilla level.
-- **ssh-audit's algorithm database** (`vendor/ssh-audit-kexdb`, MIT): for every SSH
-  key-exchange, host-key, cipher and MAC name, the failures it records. Parsed as text; the
-  file is never executed.
-- **The IANA SSH registries** (`vendor/iana-ssh-parameters`): the set of registered names per
-  category and the key-exchange registry's `OK to Implement` status. A name in the
-  classification tables that neither registry nor ssh-audit knows is a typo, and the test
-  suite fails on it.
+The package never reads `vendor/` at runtime, so needed facts are compiled here:
+- Mozilla server-side TLS guidelines (MPL-2.0): minimum DH size
+  (`dh_param_size`) and allowed TLS versions per level.
+- ssh-audit's algorithm database (MIT): recorded failures per SSH algorithm
+  name. Parsed as text, never executed.
+- IANA SSH registries: registered names per category, and the KEX
+  `OK to Implement` status. Unknown names in classification tables fail tests.
 
     python scripts/generate_network_policy.py            # write
     python scripts/generate_network_policy.py --check    # CI staleness gate
@@ -73,10 +63,9 @@ def mozilla() -> tuple[str, int, dict[str, tuple[str, ...]]]:
 
 
 def ssh_audit() -> tuple[dict[str, str], dict[str, dict[str, tuple[str, ...]]]]:
-    """(failure constant -> its text, section -> name -> failure constants).
+    """`(failure constant -> text, section -> name -> failure constants)`.
 
-    Every name in the database is recorded, with an empty tuple when it has no failure, so
-    "ssh-audit knows this name" and "ssh-audit fails this name" are separate facts."""
+    Every known name is recorded, with `()` if it has no failures."""
     text = (_latest("ssh-audit-kexdb") / "ssh2_kexdb.py.txt").read_text(encoding="utf-8")
     failure_text = dict(re.findall(r"^\s+(FAIL_[A-Z0-9_]+) = '([^']*)'\s*$", text, re.MULTILINE))
     start = text.index("MASTER_DB:")

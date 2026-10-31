@@ -1,0 +1,204 @@
+"""Attach call-site parameters (`ScanResult.parameters`, the `--ghidra` pass) to components.
+
+The unit is the **call site**: one crypto call (`crypto/rsa.GenerateKey` in `main.op` at
+`004ab36d`) with every parameter established for it --
+
+    {"api": "crypto/rsa.GenerateKey", "operation": "keygen", "algorithm": "RSA",
+     "caller": "main.op", "address": "004ab36d", "file": "...", "rule": "pqca.go.rsa.generate_key",
+     "parameters": {"key_size": {"values": [4096], "unit": "bits", "exact": true,
+                                 "source": "argument"}}}
+
+Each call site goes to the one component that is the same asset, best match first: the same name
+after normalising (`RSA-OAEP` call -> `rsa-oaep`), then a component more specific than the call
+(`AES` call -> `AES-256-GCM`), then a call more specific than the component (`RSA-OAEP` -> `rsa`);
+among equals, the first component. A call that states only a curve or a mode
+(`elliptic.P384()`, `cipher.NewGCM`) matches by that value, under the usual aliases (P-384 is
+secp384r1). A call site that matches nothing is kept at document level, never dropped.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+
+from cbom_binary_scanner._internal.params.report import ParameterReport
+
+CallSite = dict[str, object]
+
+# One curve, several names: Go's, SEC 2's, and the X25519 / Curve25519 pair.
+_CURVE_ALIASES = (
+    {"P224", "SECP224R1"},
+    {"P256", "SECP256R1", "PRIME256V1"},
+    {"P384", "SECP384R1"},
+    {"P521", "SECP521R1"},
+    {"X25519", "CURVE25519"},
+)
+_BY_VALUE = ("curve", "mode")
+# Primitives whose key size is the algorithm's parameter set (RSA-4096, AES-256) -- not, say, a
+# KDF's output length.
+_KEYED = frozenset(
+    {"pke", "signature", "block-cipher", "ae", "stream-cipher", "kem", "key-agree", "mac"}
+)
+
+
+def _norm(name: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", name.upper())
+
+
+def _names_for(value: str) -> set[str]:
+    v = _norm(value)
+    return next((group for group in _CURVE_ALIASES if v in group), {v})
+
+
+_DESCRIBES = {
+    "key_size": "size of the key",
+    "curve": "elliptic curve of the key",
+    "mode": "block cipher mode",
+    "padding": "padding scheme",
+    "salt_size": "size of the salt",
+    "iterations": "iteration count",
+    "output_size": "size of the derived output",
+    "nonce_size": "size of the nonce",
+    "tag_size": "size of the authentication tag",
+    "tls_groups": "TLS key-exchange groups offered",
+    "tls_versions": "TLS protocol version bound",
+    "cipher_suites": "TLS cipher suites allowed",
+    "algorithm": "algorithm named by an argument (candidates)",
+}
+
+
+def describes(field: str, algorithm: str, operation: str) -> str:
+    """What a parameter is, in words: a hash in particular means different things per call."""
+    if field == "iterations" and algorithm.lower() == "scrypt":
+        return "scrypt cost N"
+    if field != "hash_algorithm":
+        return _DESCRIBES.get(field, field)
+    if "OAEP" in algorithm.upper():
+        return "hash used inside the OAEP padding (not the key)"
+    if operation in ("sign", "verify"):
+        return "hash of the signed message"
+    if operation == "derive":
+        return "hash the key derivation uses"
+    if "HMAC" in algorithm.upper():
+        return "hash inside the HMAC"
+    return "hash algorithm"
+
+
+def call_sites(reports: Sequence[ParameterReport]) -> list[CallSite]:
+    """The findings of every report, one entry per call (or config value)."""
+    sites: dict[tuple[str, ...], CallSite] = {}
+    for report in reports:
+        for f in report.findings:
+            key = (report.file, f.rule_id, f.symbol, f.caller, f.address)
+            site = sites.setdefault(
+                key,
+                {
+                    "api": f.symbol,
+                    "operation": f.operation,
+                    "algorithm": f.algorithm,
+                    "caller": f.caller,
+                    "address": f.address,
+                    "file": report.file,
+                    "rule": f.rule_id,
+                    "parameters": {},
+                },
+            )
+            if f.field == "algorithm" and (f.source == "symbol" or f.exact):
+                continue  # the site's own `algorithm`; several candidates are listed below
+            parameters = site["parameters"]
+            assert isinstance(parameters, dict)
+            parameters[f.field] = {
+                "describes": describes(f.field, f.algorithm, f.operation),
+                "values": list(f.values),
+                "unit": f.unit,
+                "exact": f.exact,
+                "source": f.source,
+            }
+    return list(sites.values())
+
+
+def _rank(site: CallSite, component_name: str) -> int:
+    c = _norm(component_name)
+    a = _norm(str(site["algorithm"]))
+    if not c:
+        return 0
+    if a:
+        return 3 if a == c else 2 if c.startswith(a) else 1 if a.startswith(c) else 0
+    parameters = site["parameters"]
+    assert isinstance(parameters, dict)
+    for field in _BY_VALUE:
+        values = parameters.get(field, {}).get("values", [])
+        if any(c in _names_for(str(v)) for v in values):
+            return 3
+    return 0
+
+
+def assign(
+    sites: Sequence[CallSite], component_names: Sequence[str]
+) -> tuple[dict[int, list[CallSite]], list[CallSite]]:
+    """Component index -> its call sites; and the call sites no component matches."""
+    by_component: dict[int, list[CallSite]] = {}
+    unmatched: list[CallSite] = []
+    for site in sites:
+        ranks = [_rank(site, name) for name in component_names]
+        best = max(ranks, default=0)
+        if best == 0:
+            unmatched.append(site)
+        else:
+            by_component.setdefault(ranks.index(best), []).append(site)
+    return by_component, unmatched
+
+
+def _text(parameter: dict[str, object]) -> str:
+    values = parameter["values"]
+    assert isinstance(values, list)
+    text = " | ".join(str(v) for v in values) + (
+        f" {parameter['unit']}" if parameter["unit"] else ""
+    )
+    return text if parameter["exact"] else f"{text} (candidates)"
+
+
+def summary(sites: Sequence[CallSite]) -> tuple[tuple[str, str], ...]:
+    """Each parameter field once, with every distinct value across the component's call sites:
+    `(("key_size", "4096 bits"), ("padding", "OAEP"), ("hash_algorithm", "SHA-224 | SHA-256"))`."""
+    out: dict[str, list[str]] = {}
+    for site in sites:
+        parameters = site["parameters"]
+        assert isinstance(parameters, dict)
+        for field, parameter in parameters.items():
+            text = _text(parameter)
+            if text not in out.setdefault(field, []):
+                out[field].append(text)
+    return tuple((field, "; ".join(texts)) for field, texts in out.items())
+
+
+def promoted(sites: Sequence[CallSite], primitive: str | None) -> dict[str, str]:
+    """Component fields a call site settles: one exact value across all of them."""
+    exact: dict[str, set[str]] = {}
+    for site in sites:
+        parameters = site["parameters"]
+        assert isinstance(parameters, dict)
+        for field, p in parameters.items():
+            if field not in ("key_size", "padding", "curve", "mode"):
+                continue
+            if not p["exact"]:
+                exact.setdefault(field, set()).add("<several>")
+                continue
+            (value,) = p["values"]
+            if field == "key_size":
+                value = value * 8 if p["unit"] == "bytes" and isinstance(value, int) else value
+            exact.setdefault(field, set()).add(str(value))
+    out = {f: next(iter(v)) for f, v in exact.items() if len(v) == 1 and "<several>" not in v}
+    if "key_size" in out and primitive not in _KEYED:
+        del out["key_size"]
+    return out
+
+
+def called_from(sites: Sequence[CallSite]) -> str | None:
+    """A crypto call found in code that is not the crypto library's own is direct evidence the
+    algorithm is called: the usage basis naming where, or None when there is no such call."""
+    calls = sorted({f"{s['api']} in {s['caller']}" for s in sites if s.get("caller")})
+    if not calls:
+        return None
+    shown = ", ".join(calls[:3]) + (f" and {len(calls) - 3} more" if len(calls) > 3 else "")
+    return f"called: Ghidra found the call {shown}"

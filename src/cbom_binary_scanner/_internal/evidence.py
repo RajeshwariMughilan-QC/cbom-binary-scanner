@@ -1,22 +1,13 @@
-"""The evidence schema — the typed contract every producer module (Phases 2-5)
-emits into and the correlator (Phase 6) consumes from.
+"""Evidence schema: what producer modules emit and the correlator consumes.
 
-Design constraints this module exists to satisfy (see docs/evidence-schema.md
-for the full reference and docs/decisions/0002-requirements-audit-of-qdrishti.md
-for the requirements this is a superset of):
+Reference: docs/evidence-schema.md; requirements: ADR 0002.
 
-- No ``dict[str, Any]`` at any boundary — every shape here is a frozen
-  dataclass with an explicit ``to_dict()``, never ``dataclasses.asdict``
-  reflection, so a field rename can't silently change the wire shape.
-- Every coverage/honesty flag QDrishti's binary scanner emits today
-  (``CoverageFlag``) and every evidence-basis tier it ranks
-  (``FamilyOnlyTier`` / ``SpecificAlgorithmTier``) must be constructible here.
-- "Refuse to over-specify" (architecture doc §7, Tier N5) is enforced at the
-  type level: ``FamilyOnlyTier`` and ``SpecificAlgorithmTier`` are distinct
-  enum types, and only ``build_family_evidence`` / ``build_algorithm_evidence``
-  construct records — a family-restricted tier passed to the
-  algorithm-claiming builder is a ``mypy --strict`` failure, not a runtime
-  check (see ``tests/typing/fixtures/family_only_violation.py``).
+- No `dict[str, Any]` at boundaries: frozen dataclasses with explicit `to_dict()`.
+- Every QDrishti coverage flag and evidence tier is representable.
+- "Refuse to over-specify" is a type rule: `FamilyOnlyTier` and
+  `SpecificAlgorithmTier` are separate enums, and passing a family tier to
+  `build_algorithm_evidence` fails `mypy --strict`
+  (see `tests/typing/fixtures/family_only_violation.py`).
 """
 
 from __future__ import annotations
@@ -26,10 +17,10 @@ from enum import Enum
 
 
 class CoverageFlag(Enum):
-    """Every honesty/coverage signal QDrishti's binary scanner emits today,
-    carried forward 1:1 so nothing it can currently say becomes unsayable
-    here. New flags are new members, not free strings — see
-    docs/evidence-schema.md for "how to add a new coverage flag".
+    """Coverage signals: what the scan could not see or chose not to claim.
+
+    Carries every QDrishti flag. Add new flags as members, not strings
+    (see docs/evidence-schema.md).
     """
 
     BINARY_ARTIFACT = "binaryArtifact"
@@ -37,6 +28,14 @@ class CoverageFlag(Enum):
     GO_USAGE_NOT_ANALYZED = "goUsageNotAnalyzed"
     GO_BUILDINFO_STRIPPED = "goBuildInfoStripped"
     GO_STDLIB_FINGERPRINTS = "goStdlibFingerprints"
+    # A Go package whose path reads as crypto (`.../sm2`, `.../kyber768`) but that no table maps:
+    # crypto is there, which algorithm is not known (native/go_pclntab.py's safety net).
+    GO_UNRECOGNIZED_CRYPTO_PACKAGE = "goUnrecognizedCryptoPackage"
+    # Call-site parameters (key sizes, curves, hashes, TLS groups) need the optional Ghidra pass
+    # (`--ghidra`, params/). Informational when it was not asked for; a gap when it was and
+    # could not run (Ghidra missing, timed out, failed) -- the detail says which.
+    PARAMETERS_NOT_ANALYZED = "parametersNotAnalyzed"
+    PARAMETER_ANALYSIS_FAILED = "parameterAnalysisFailed"
     # DEPRECATED — no producer emits this any more, and nothing should start.
     # It recorded the M1-era state where `classes.dex` was recognized but had
     # no analyzer. Gap-closure roadmap Phase 1 built one
@@ -79,6 +78,7 @@ class CoverageFlag(Enum):
     DEB_PACKAGE = "debPackage"
     ISO_IMAGE = "isoImage"
     RPM_PACKAGE = "rpmPackage"
+    DOTNET_SINGLE_FILE_BUNDLE = "dotnetSingleFileBundle"
     # Added during the gap-closure pass (protector stop-policy + packer
     # unpack-and-rescan, see _internal/pipeline.py) — not in QDrishti's
     # original flag set, but the same honesty-contract pattern.
@@ -168,6 +168,11 @@ class CoverageFlag(Enum):
     # compiler emits MD5/SHA-1/SHA-2 initial values and round constants — did
     # not run on native code. Contiguous-table constants (N3) still did.
     DISASM_LIB_MISSING = "disasmLibMissing"
+    # Dossier 0016: LIEF, the primary ELF/PE reader, could not read this image
+    # (or read it as something its header says it is not), so the scanner's own
+    # reader did. The detail carries LIEF's reason. Not a gap — the image was
+    # read — but a fact about the input: its structure is damaged or unusual.
+    NATIVE_READER_FALLBACK = "nativeReaderFallback"
     # Phase 9 (M6 dynamic analysis, docs/decisions/0009-m6-dynamic-analysis-kickoff.md).
     # The feasibility gate (M6.0) skipped this target outright — e.g. a bare
     # `.so`/`.dll` with nothing to call it, or firmware needing unknown
@@ -250,6 +255,8 @@ COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
     {
         CoverageFlag.TRUNCATED,
         CoverageFlag.GO_BUILDINFO_STRIPPED,
+        CoverageFlag.GO_UNRECOGNIZED_CRYPTO_PACKAGE,
+        CoverageFlag.PARAMETER_ANALYSIS_FAILED,
         CoverageFlag.DEX_USAGE_NOT_ANALYZED,
         CoverageFlag.PACKER,
         CoverageFlag.OBFUSCATION,
@@ -295,6 +302,8 @@ COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.BINARY_ARTIFACT,
         CoverageFlag.GO_USAGE_NOT_ANALYZED,
         CoverageFlag.GO_STDLIB_FINGERPRINTS,
+        CoverageFlag.PARAMETERS_NOT_ANALYZED,
+        CoverageFlag.NATIVE_READER_FALLBACK,
         CoverageFlag.NATIVE_PRESENCE,
         CoverageFlag.NATIVE_USAGE_NOT_ANALYZED,
         CoverageFlag.LINKED_CRYPTO_LIBRARIES,
@@ -310,6 +319,7 @@ COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.DEB_PACKAGE,
         CoverageFlag.ISO_IMAGE,
         CoverageFlag.RPM_PACKAGE,
+        CoverageFlag.DOTNET_SINGLE_FILE_BUNDLE,
         CoverageFlag.MANAGED_NO_CRYPTO_RESOLVED,
         CoverageFlag.NATIVE_DELEGATION_RESOLVED,
         CoverageFlag.LIBRARY_FINGERPRINT_RESOLVED,
@@ -323,9 +333,7 @@ COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
 
 @dataclass(frozen=True)
 class CoverageRecord:
-    """A single coverage flag firing, with an optional human-readable detail
-    (QDrishti's flags sometimes carry a value, e.g. a comma-joined library
-    list, or a truncated error message — ``detail`` preserves that)."""
+    """One coverage flag, with optional `detail` (e.g. a library list or error message)."""
 
     flag: CoverageFlag
     detail: str | None = None
@@ -335,13 +343,9 @@ class CoverageRecord:
 
 
 class FamilyOnlyTier(Enum):
-    """Producer tiers whose output is schema-restricted to a family-level
-    hypothesis, never a specific algorithm name.
+    """Tiers that may claim only an algorithm family, never a specific algorithm.
 
-    Currently just N5 (architecture doc §7, Tier N5): CAST/ARIA/SM4 reliably
-    misidentify as AES under structural matching alone (a published,
-    documented failure mode — see cbom-scanner-development-context.md §3),
-    so this tier may never claim a specific algorithm, by construction.
+    Currently N5: structural matching confuses CAST/ARIA/SM4 with AES.
     """
 
     N5_STRUCTURAL = "n5_structural"
@@ -356,14 +360,12 @@ class FamilyOnlyTier(Enum):
 
 
 class SpecificAlgorithmTier(Enum):
-    """Producer tiers permitted to claim a specific algorithm.
+    """Tiers that may claim a specific algorithm.
 
-    The first six preserve QDrishti's evidence-basis ranking exactly
-    (docs/decisions/0002-requirements-audit-of-qdrishti.md):
-    call-site(4) > declaration+usage(3) > declaration+textual-reference(2) >
-    declaration-only(1), plus library-declared and reached-via-abstraction
-    held outside that rank order. The rest are native tiers (architecture
-    doc §7) and the dynamic tier (§10), for later phases to use.
+    The first six keep QDrishti's ranking (ADR 0002): call-site (4) >
+    declaration+usage (3) > declaration+textual-reference (2) > declaration-only (1),
+    plus library-declared and reached-via-abstraction outside the ranking.
+    The rest are native tiers (§7) and the dynamic tier (§10).
     """
 
     # Managed-code (JVM/.NET) evidence bases.
@@ -385,13 +387,8 @@ class SpecificAlgorithmTier(Enum):
 
 
 class MaterialTier(Enum):
-    """M4 (`_internal/artifact_config/`)'s producer tier — a distinct enum
-    from `SpecificAlgorithmTier` on purpose: a parsed certificate's expiry
-    date, a keystore entry's key size, or a policy file's disabled-protocol
-    directive is a fact read directly off the artifact, not a ranked
-    algorithm-evidence-basis inference the way N2/N3/call-site tiers are.
-    Only one member exists (`M4_MATERIAL`) — every M4 producer shares it, per
-    the plan's "a new, single ProducerTier member" design."""
+    """M4's tier: facts read directly off an artifact (certificate expiry, key size,
+    policy directives), not ranked inferences. One member, `M4_MATERIAL`."""
 
     M4_MATERIAL = "m4_material"
 
@@ -400,15 +397,10 @@ ProducerTier = FamilyOnlyTier | SpecificAlgorithmTier | MaterialTier
 
 
 class EvidenceType(Enum):
-    """The coarse category a piece of evidence belongs to — deliberately just
-    the three values the correlator's own rules (architecture doc §11) are
-    stated in terms of, not a duplicate of ``ProducerTier``'s finer grain:
+    """Coarse evidence category used by the correlator rules.
 
-    - ``runtime-observed`` outranks every static evidence type, always.
-    - ``ml-heuristic`` may never be the sole basis for a finding (prototype
-      bias — cbom-scanner-development-context.md §3/§5); it is not currently
-      produced by any built module and exists so that invariant is
-      expressible once one is.
+    - `runtime-observed` outranks every static type.
+    - `ml-heuristic` may never be the only basis for a finding (not produced yet).
     """
 
     STATIC = "static"
@@ -417,9 +409,7 @@ class EvidenceType(Enum):
 
 
 class Confidence(Enum):
-    """A confidence level from the Phase 1 transparent rule table
-    (``confidence.py``) — never a raw float. Ordered so comparison operators
-    (via ``ORDER.index``) work for "escalate/downgrade" correlator logic."""
+    """Confidence level from `confidence.py`'s table. Ordered for escalate/downgrade."""
 
     NONE = "none"
     LOW = "low"
@@ -438,8 +428,7 @@ CONFIDENCE_ORDER: tuple[Confidence, ...] = (
 
 
 class InvokedStatus(Enum):
-    """Dynamic-analysis observation status (architecture doc §10). Never used
-    to downgrade a static finding — ``UNOBSERVED`` is annotation only."""
+    """Dynamic observation status. `UNOBSERVED` annotates only; it never downgrades."""
 
     OBSERVED = "observed"
     UNOBSERVED = "unobserved"
@@ -463,10 +452,10 @@ class Reachability:
 
 @dataclass(frozen=True)
 class Location:
-    """Where a finding was made. Fields are all optional and independently
-    meaningful depending on producer: ``file``/``line`` for bytecode and
-    source, ``offset`` for archive-relative byte offsets, ``function``/
-    ``address`` for native/disassembled code."""
+    """Where a finding was made. All fields optional.
+
+    `file`/`line` for bytecode and source, `offset` for byte offsets,
+    `function`/`address` for native code."""
 
     file: str | None = None
     line: int | None = None
@@ -523,9 +512,7 @@ class CryptoParameters:
 
 @dataclass(frozen=True)
 class ProvidedBy:
-    """QDrishti's "library-declared" provenance fields (``provided_by_*``) —
-    which library/ecosystem/version makes this algorithm available, as
-    distinct from whether the artifact actually calls it."""
+    """Which library/ecosystem/version provides an algorithm (not whether it is called)."""
 
     name: str
     ecosystem: str
@@ -545,9 +532,7 @@ class ProvidedBy:
 
 @dataclass(frozen=True)
 class AlgorithmFamily:
-    """A family-level hypothesis — e.g. "SPN-like block cipher, 128-bit
-    block" — used when evidence supports only this much (architecture §7,
-    Tier N5) and asserting more would be dishonest."""
+    """Family-level hypothesis, e.g. "SPN-like block cipher, 128-bit block" (tier N5)."""
 
     name: str
     block_size_bits: int | None = None
@@ -558,9 +543,7 @@ class AlgorithmFamily:
 
 @dataclass(frozen=True)
 class SpecificAlgorithm:
-    """A specific algorithm hypothesis, ideally referencing a canonical ID
-    from the CycloneDX Cryptography Registry (Phase 4) rather than a free
-    string, though the registry integration lands later."""
+    """Specific-algorithm hypothesis, ideally named by a CycloneDX registry ID."""
 
     name: str
     registry_ref: str | None = None
@@ -571,18 +554,11 @@ class SpecificAlgorithm:
 
 @dataclass(frozen=True)
 class CertificateMaterial:
-    """An X.509 certificate claim (M4) — fields chosen directly from the
-    real, vendored CycloneDX 1.7 schema's `certificateProperties`
-    (`tests/fixtures/cyclonedx/bom-1.7.schema.json`, read before this was
-    designed, not assumed): `subjectName`/`issuerName`/`notValidBefore`/
-    `notValidAfter` map 1:1; `serial_number` maps to `serialNumber` (a real
-    1.6->1.7 schema addition — 1.6's `certificateProperties` has no
-    `serialNumber` field at all, so the 1.6 CycloneDX adapter omits it).
-    `signature_algorithm`/`key_algorithm`/`key_size_bits`/`self_signed` have
-    no dedicated schema field (the schema's own `signatureAlgorithmRef` is a
-    deprecated bom-ref, not a plain string) — the CBOM emitter carries them
-    as `cbom:`-prefixed custom properties, the same extension convention
-    already used for migration advice."""
+    """X.509 certificate claim (M4), fields from CycloneDX 1.7 `certificateProperties`.
+
+    `subject_name`, `issuer_name`, validity dates and `serial_number` map directly
+    (`serialNumber` is 1.7 only). Signature/key algorithm, key size and
+    self-signed have no schema field and are written as `cbom:` properties."""
 
     subject_name: str
     issuer_name: str
@@ -611,14 +587,11 @@ class CertificateMaterial:
 
 @dataclass(frozen=True)
 class RelatedCryptoMaterial:
-    """A keystore/standalone-key claim (M4) — `material_type` mirrors the
-    real, vendored CycloneDX schema's `relatedCryptoMaterialType` enum
-    exactly (`private-key`/`public-key`/`secret-key`/... — 18 values plus
-    `unknown`), but a parser built by this phase only ever produces the
-    subset it can actually determine from a keystore entry or a standalone
-    PEM block (`private-key`/`public-key`/`secret-key`) — never `unknown` as
-    a default, since that's the schema's own honest-gap value, used only
-    when a keystore entry's type genuinely can't be determined."""
+    """Keystore or standalone key claim (M4).
+
+    `material_type` uses CycloneDX's `relatedCryptoMaterialType` values; parsers
+    produce `private-key`, `public-key` or `secret-key`, and `unknown` only when
+    the type cannot be determined."""
 
     material_type: str
     size_bits: int | None = None
@@ -635,11 +608,7 @@ class RelatedCryptoMaterial:
 
 @dataclass(frozen=True)
 class ProtocolConfig:
-    """A TLS/protocol-config claim (M4) — `protocol_type` mirrors the real
-    `protocolProperties.type` enum (`tls`/`ssh`/`ipsec`/... — this phase only
-    ever emits `"tls"`, the one config surface (java.security, OpenSSL
-    config, Android Network Security Config, Spring Boot `server.ssl.*`)
-    this phase actually parses)."""
+    """TLS/protocol config claim (M4). `protocol_type` follows CycloneDX; currently `tls`."""
 
     protocol_type: str
     version: str | None = None  # e.g. "1.0", "1.2", "1.3"
@@ -695,13 +664,10 @@ Hypothesis = (
 
 
 def hypothesis_name(hypothesis: Hypothesis) -> str:
-    """The name-equivalent for any `Hypothesis` variant — `AlgorithmFamily`/
-    `SpecificAlgorithm.name` for the original two, and the natural
-    name-equivalent field for each of M4's three additions
-    (`CertificateMaterial.subject_name`, `RelatedCryptoMaterial.material_type`,
-    `ProtocolConfig.protocol_type`). The one place this mapping lives —
-    `correlator/collapse.py`, `correlator/decompose.py`, and `cbom/compiler.py`
-    all call this rather than re-deriving their own copy."""
+    """Display name of any `Hypothesis`.
+
+    `name` for algorithms; `subject_name`, `material_type` or `protocol_type` for
+    M4 types. Used by the correlator and the CBOM compiler."""
     if isinstance(hypothesis, CertificateMaterial):
         return hypothesis.subject_name
     if isinstance(hypothesis, RelatedCryptoMaterial):
@@ -728,14 +694,11 @@ def hypothesis_name(hypothesis: Hypothesis) -> str:
 
 @dataclass(frozen=True)
 class EvidenceRecord:
-    """A single piece of evidence about cryptography in an artifact.
+    """One piece of evidence about cryptography in an artifact.
 
-    Do not construct this directly from producer code — use
-    :func:`build_family_evidence` or :func:`build_algorithm_evidence`, which
-    tie ``producer_tier`` and ``hypothesis`` together correctly at the type
-    level. Direct construction stays available for the correlator (Phase 6),
-    which legitimately needs to build derived records (e.g. a downgraded
-    copy of an existing one), and for tests.
+    Producers must use `build_family_evidence` or `build_algorithm_evidence`,
+    which type-check tier against hypothesis. Direct construction is for the
+    correlator and tests.
     """
 
     evidence_id: str
@@ -828,10 +791,7 @@ def build_family_evidence(
     observed_provider: str | None = None,
     provided_by: ProvidedBy | None = None,
 ) -> EvidenceRecord:
-    """The only way family-restricted producer code (currently just N5) can
-    construct an ``EvidenceRecord`` — ``producer_tier`` is typed
-    ``FamilyOnlyTier``, so passing a ``SpecificAlgorithmTier`` here is a
-    ``mypy --strict`` error, not a runtime check."""
+    """Build a family-level record. `producer_tier` is `FamilyOnlyTier` (checked by mypy)."""
     return EvidenceRecord(
         evidence_id=evidence_id,
         artifact_path=artifact_path,
@@ -887,10 +847,9 @@ def build_algorithm_evidence(
     observed_provider: str | None = None,
     provided_by: ProvidedBy | None = None,
 ) -> EvidenceRecord:
-    """Construction path for tiers permitted to name a specific algorithm.
-    ``producer_tier`` is typed ``SpecificAlgorithmTier`` — the family-only
-    tier (N5) is a distinct enum type and cannot be passed here; see
-    ``tests/typing/fixtures/family_only_violation.py``."""
+    """Build a specific-algorithm record. `producer_tier` is `SpecificAlgorithmTier`.
+
+    A `FamilyOnlyTier` is a type error (see `tests/typing/fixtures/family_only_violation.py`)."""
     return EvidenceRecord(
         evidence_id=evidence_id,
         artifact_path=artifact_path,
@@ -945,10 +904,7 @@ def build_certificate_evidence(
     observed_provider: str | None = None,
     provided_by: ProvidedBy | None = None,
 ) -> EvidenceRecord:
-    """M4's construction path for a parsed X.509 certificate — `producer_tier`
-    is typed `MaterialTier`, mirroring `build_family_evidence`/
-    `build_algorithm_evidence`'s "typed builder ties tier and hypothesis
-    together" shape."""
+    """Build an X.509 certificate record (M4, `MaterialTier`)."""
     return EvidenceRecord(
         evidence_id=evidence_id,
         artifact_path=artifact_path,
@@ -1003,8 +959,7 @@ def build_related_material_evidence(
     observed_provider: str | None = None,
     provided_by: ProvidedBy | None = None,
 ) -> EvidenceRecord:
-    """M4's construction path for a keystore entry / standalone key —
-    `producer_tier` is typed `MaterialTier`."""
+    """Build a keystore entry or standalone key record (M4, `MaterialTier`)."""
     return EvidenceRecord(
         evidence_id=evidence_id,
         artifact_path=artifact_path,
@@ -1060,25 +1015,14 @@ def build_protocol_evidence(
     observed_provider: str | None = None,
     provided_by: ProvidedBy | None = None,
 ) -> EvidenceRecord:
-    """Construction path for a TLS/protocol-config claim, from either of the
-    two producers that can legitimately make one:
+    """Build a TLS/protocol record from either producer:
 
-    - **M4** (`_internal/artifact_config/`) — a *configured* protocol claim
-      read off an artifact (`java.security` disabled algorithms, OpenSSL
-      config, Android Network Security Config, Spring Boot `server.ssl.*`).
+    - M4: configured protocol read from a file.
       `MaterialTier.M4_MATERIAL` + `EvidenceType.STATIC`.
-    - **M6** (`_internal/dynamic/`) — a *negotiated* protocol claim observed
-      at runtime, which per the architecture doc (§10) is the clearest
-      dynamic-exclusive fact there is: the negotiated suite/version does not
-      exist until two systems actually talk.
+    - M6: protocol negotiated at runtime.
       `SpecificAlgorithmTier.RUNTIME_OBSERVED` + `EvidenceType.RUNTIME_OBSERVED`.
 
-    `evidence_type` is therefore an explicit parameter here (matching
-    `build_algorithm_evidence`, which has always had one) rather than
-    hardcoded `STATIC` as it was while M4 was the only producer. The
-    configured-vs-negotiated distinction the merged M6 plan insists on stays
-    visible in the output through exactly this pair of fields, not through
-    two separate hypothesis types.
+    The tier/type pair keeps configured and negotiated apart.
     """
     return EvidenceRecord(
         evidence_id=evidence_id,

@@ -1,9 +1,6 @@
-"""Phase L3 in the emitted document — which functions use a constant.
+"""Phase L3 output: which functions use a constant.
 
-`occurrences[].symbol` says where a finding *is*. For a constant table that is
-the table's own name, which is not the actionable half: `DES_SPtrans` is not a
-caller. CycloneDX has no field for "used by", checked against the vendored
-schema, so it travels as a `cbom:` property under the convention ADR 0006 set.
+CycloneDX has no "used by" field, so it is a `cbom:` property (ADR 0006).
 """
 
 from __future__ import annotations
@@ -82,9 +79,7 @@ def test_the_using_functions_reach_the_emitted_document(version: str) -> None:
 
 
 def test_users_are_unioned_across_a_collapsed_components_occurrences() -> None:
-    """One S-box found at several offsets is one component. Every function
-    that reaches it belongs in the answer, and none may be dropped because a
-    different occurrence was processed first."""
+    """Users from every occurrence of a collapsed component are merged."""
     records = (
         _record("e1", ("DES_encrypt1",)),
         _record("e2", ("DES_encrypt2",)),
@@ -97,8 +92,7 @@ def test_users_are_unioned_across_a_collapsed_components_occurrences() -> None:
 
 
 def test_a_constant_nothing_references_carries_no_property() -> None:
-    """Absent, not empty. A table no code points at is a dead-data candidate,
-    and an empty string would read as a claim about its users."""
+    """An unreferenced constant has no property at all (not an empty one)."""
     document = _document((_record("e1", ()),), "1.7")
 
     assert "cbom:referenced_by" not in _properties(document)

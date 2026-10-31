@@ -1,18 +1,10 @@
-"""Packer detection (architecture doc §4/M0 Step 2): UPX only, for now.
+"""Packer detection (architecture doc §4): UPX only.
 
-UPX is compression, not obfuscation, and reversible (``upx -d``) — detecting
-it matters because packed code defeats every other N-tier lens until
-unpacked. This module only detects; actual decompression is M0's job
-(architecture doc §4), not built yet (tracked in docs/ingestion.md's
-backlog alongside ISO/RPM/.deb).
+Packed code hides everything from the other native tiers. This module only
+detects; `unpack.py` decompresses.
 
-**PyArmor and MPRESS detection are not implemented here.** QDrishti has
-detectors for both (confirmed by the requirements audit — a dedicated
-regression test exists for a past MPRESS false positive), but this project
-doesn't have QDrishti's actual detection logic to reference, and inventing
-a new heuristic without a verified false-positive-free fixture to test it
-against would contradict this project's own honesty standard more than
-leaving the gap documented. Backlog item, not a silent one.
+PyArmor and MPRESS are not detected: without QDrishti's logic or a verified
+fixture, a new heuristic risks false positives. Tracked in the backlog.
 """
 
 from __future__ import annotations

@@ -1,19 +1,12 @@
-"""Synthetic buffer tests for the scan mechanics, plus real corpus artifacts
-where confirmed: OpenSSL's libcrypto.a embeds DER-encoded OIDs for RSA,
-Curve25519, Ed25519, secp256r1, and SHA-256 (5 profiles at once); BoringSSL's
-embeds SHA-256's. Both confirmed directly before writing these tests.
+"""OID scanner tests: synthetic buffers plus real corpus libraries.
 
-`tests/fixtures/native/libcrypto_openssl_3_5_8_x86_64.a` is a separate real
-fixture, checked in — not one of `corpus/build`'s ephemeral (gitignored)
-outputs — because `SLH_DSA_SHA2_128S` needed real evidence from an OpenSSL
-build new enough to include SLH-DSA (added in 3.5.0), and `corpus/build`'s
-own `openssl` recipe is pinned to 3.3.2. Built by cloning tag
-`openssl-3.5.8` and running `./Configure linux-x86_64 no-shared no-tests
--DCFLAGS="-O2" && make build_libs` inside an `ubuntu:24.04` container — the
-exact same `Configure`/`make build_libs` invocation `corpus/recipes.py`'s
-own `openssl` recipe uses, just a newer pinned tag, done as a one-off
-rather than a corpus-wide recipe change since this is needed by exactly one
-profile's test."""
+OpenSSL's libcrypto.a has OIDs for RSA, Curve25519, Ed25519, secp256r1 and
+SHA-256; BoringSSL has SHA-256's.
+
+`tests/fixtures/native/libcrypto_openssl_3_5_8_x86_64.a` is checked in for
+SLH-DSA (added in 3.5.0; the corpus pins 3.3.2). Built from tag
+`openssl-3.5.8` in `ubuntu:24.04` with `./Configure linux-x86_64 no-shared
+no-tests -DCFLAGS="-O2" && make build_libs` (same as `corpus/recipes.py`)."""
 
 from __future__ import annotations
 
@@ -90,11 +83,7 @@ def test_real_corpus_boringssl_contains_sha256_oid() -> None:
     reason="Phase 0 corpus not built locally (needs the full `make corpus` run)",
 )
 def test_real_corpus_openssl_contains_phase3_profile_oids() -> None:
-    """Gap-closure roadmap Phase 3: confirms real corpus round-trip hits for
-    the new profiles' OIDs — directly checked before writing this test, not
-    assumed. SHA-1's OID hits here even though its FixedByteMarker
-    ('initial_hash') does not — see profiles.py's SHA_1 sources tuple for
-    that honestly-documented negative result."""
+    """OpenSSL contains the Phase 3 profile OIDs, including SHA-1's."""
     data = _CORPUS_OPENSSL.read_bytes()
     hits = scan_oids(data, index_for_profiles(ALL_PROFILES))
     refs = {h.registry_ref for h in hits}
@@ -102,12 +91,7 @@ def test_real_corpus_openssl_contains_phase3_profile_oids() -> None:
 
 
 def test_real_openssl_3_5_8_contains_slh_dsa_sha2_128s_oid() -> None:
-    """SLH-DSA follow-up (Phase 3): corpus/build/openssl's own fixture is
-    pinned to 3.3.2, which predates OpenSSL's SLH-DSA support (added in
-    3.5.0) — so this uses a separate, purpose-built real fixture instead
-    (see this module's docstring for exactly how it was built). Always
-    runs (no skipif) since the fixture is checked in, not a `corpus/build`
-    ephemeral output."""
+    """OpenSSL 3.5.8 contains the SLH-DSA-SHA2-128s OID (checked-in fixture, always runs)."""
     data = _OPENSSL_3_5_8.read_bytes()
     hits = scan_oids(data, index_for_profiles(ALL_PROFILES))
     refs = {h.registry_ref for h in hits}

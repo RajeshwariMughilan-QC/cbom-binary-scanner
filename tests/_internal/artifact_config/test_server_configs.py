@@ -1,10 +1,9 @@
-"""nginx, Apache httpd, HAProxy and OpenSSH configuration parsing (M4, dossier 0009).
+"""Tests for nginx, Apache, HAProxy and OpenSSH config parsing (M4, dossier 0009).
 
-The fixtures under `tests/fixtures/artifact_config/server/` are the benchmark shapes the
-roadmap's W4 gate names: an nginx.conf with RC4-MD5 and DES-CBC3-SHA and TLS 1.0/1.1, an
-sshd_config with `ssh-rsa` and `diffie-hellman-group1-sha1`. Includes are exercised against
-real directory trees in `tmp_path`, including the hostile ones (a `..` out of the root, a
-symlink out of the root, a cycle, a missing file).
+Fixtures in `tests/fixtures/artifact_config/server/` match the W4 gate: nginx with
+RC4-MD5, DES-CBC3-SHA and TLS 1.0/1.1; sshd with `ssh-rsa` and
+`diffie-hellman-group1-sha1`. Includes are tested in `tmp_path`, including
+`..` escapes, symlink escapes, cycles and missing files.
 """
 
 from __future__ import annotations
@@ -104,8 +103,7 @@ def test_benchmark_nginx_broken_suites_are_named_with_their_reason() -> None:
 
 
 def test_benchmark_nginx_exclusions_are_disabled_not_enabled() -> None:
-    """`HIGH:!aNULL:!MD5` turns MD5 and aNULL *off*; reading `!MD5` as "MD5 is configured"
-    would report the opposite of the file."""
+    """`!aNULL` and `!MD5` are recorded as disabled, not enabled."""
     policy = next(p for p in _protocols(_benchmark_nginx()) if "RC4-MD5" in p.cipher_suites)
     assert policy.disabled_features == ("aNULL", "MD5")
     assert "MD5" not in policy.cipher_suites and "!MD5" not in policy.cipher_suites
@@ -119,8 +117,7 @@ def test_benchmark_nginx_curve_and_weak_dh_from_the_dhparam_file() -> None:
 
 
 def test_the_included_strong_server_is_not_flagged() -> None:
-    """`conf.d/strong.conf` is spliced into `http`; its server has its own protocols, suites and
-    a 2048-bit dhparam, and none of the first server's weaknesses leak into it."""
+    """The included `conf.d/strong.conf` server has its own settings and inherits no weaknesses."""
     findings = _benchmark_nginx()
     strong = next(
         p for p in _protocols(findings) if "ECDHE-ECDSA-AES256-GCM-SHA384" in p.cipher_suites
@@ -411,8 +408,7 @@ def test_algorithms_of_never_raises_and_stays_in_its_vocabulary() -> None:
 
 
 def test_prohibited_protocols_are_permitted_at_no_mozilla_level() -> None:
-    """Two independent sources for the same set: the IETF prohibitions the scanner cites, and
-    the TLS versions Mozilla's guidelines permit at any level."""
+    """The IETF-prohibited versions are also not allowed at any Mozilla guideline level."""
     permitted = {
         normalize_tls_version(v) for versions in MOZILLA_TLS_VERSIONS.values() for v in versions
     }
@@ -622,8 +618,8 @@ def test_context_for_peels_the_member_path_off_the_local_path(tmp_path: Path) ->
 
 
 def test_an_image_layer_is_scanned_end_to_end_into_a_cbom(tmp_path: Path) -> None:
-    """A zip standing for a container layer: the included file and the dhparam file are found
-    inside it, every suite is decomposed into algorithms, and the weaknesses reach the CBOM."""
+    """A zip standing for a container layer: includes and dhparam are found, suites are
+    decomposed, and weaknesses reach the CBOM."""
     layer = tmp_path / "layer.zip"
     with zipfile.ZipFile(layer, "w") as zf:
         zf.write(SERVER / "nginx" / "nginx.conf", "etc/nginx/nginx.conf")

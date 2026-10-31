@@ -1,9 +1,8 @@
-"""Shared helper for validating emitted CBOM output against the real,
-vendored CycloneDX JSON schemas (`tests/fixtures/cyclonedx/`) — the same
-"validate against real ground truth" discipline used elsewhere in this
-project (`javap`, `System.Reflection.Metadata`), applied here to the output
-boundary instead of an input parser. Not itself a test module (leading
-underscore keeps pytest from collecting it)."""
+"""Helper: validate CBOM output against the vendored CycloneDX schemas.
+
+Schemas live in `tests/fixtures/cyclonedx/`.
+
+Not a test module (leading underscore)."""
 
 from __future__ import annotations
 
@@ -34,7 +33,5 @@ def _validator(spec_version: Literal["1.6", "1.7"]) -> jsonschema.Draft7Validato
 def assert_valid_cyclonedx(
     document: dict[str, object], spec_version: Literal["1.6", "1.7"]
 ) -> None:
-    """Raises `jsonschema.exceptions.ValidationError` (via `.validate()`,
-    not the swallow-everything `.is_valid()`) so a real schema violation
-    fails the test with the actual mismatch, not just `assert False`."""
+    """Validate `document`; raises `ValidationError` with the actual mismatch."""
     _validator(spec_version).validate(document)

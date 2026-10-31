@@ -1,13 +1,7 @@
-"""Phase D tests: `scan(dynamic=...)` — the wiring that makes M6 end-to-end.
+"""`scan(dynamic=...)` tests (Phase D).
 
-Kept out of `test_pipeline.py`, which is large and entirely static; what is
-being checked here is a different question — that an opt-in pass joins the
-static one without disturbing it, and that its own account of itself
-reaches `ScanResult`.
-
-Portable: the sandbox and collector are injected through a
-`CollectorRegistry` and a fake `SandboxRunner`, so nothing launches a
-process. The real eBPF path is verified separately, on Linux.
+Checks that the opt-in pass joins the static one without changing it and
+reports itself on `ScanResult`. Portable: sandbox and collector are injected.
 """
 
 from __future__ import annotations
@@ -91,8 +85,7 @@ def _aes_event() -> DynamicEvent:
 
 
 def _unmappable_event() -> DynamicEvent:
-    """An operation with neither a resolved algorithm nor protocol
-    parameters — real, but not a claim about any named asset."""
+    """An event with no algorithm and no protocol parameters."""
     return DynamicEvent(
         event_id="e3",
         artifact_sha256="",
@@ -122,8 +115,7 @@ class _FakeSandbox:
         del target
 
     def resume(self, target: AttachTarget) -> None:
-        """A no-op here, as it is for both real process orchestrators:
-        this fake's `launch` returns a target that is already running."""
+        """No-op: this fake's `launch` returns a running target."""
 
     def release(self, target: AttachTarget) -> None:
         del target
@@ -180,10 +172,7 @@ def _patch_observe(
 
 
 def test_a_static_scan_is_unchanged_when_dynamic_is_not_requested(tmp_path: Path) -> None:
-    """The opt-in property, checked rather than asserted: the same artifact
-    scanned without `dynamic` produces the same result it always did, and
-    `ScanResult.dynamic` is `None` — not an empty summary, which would claim
-    an analysis that was never asked for."""
+    """Without `dynamic`, results are unchanged and `ScanResult.dynamic` is `None`."""
     artifact = _elf(tmp_path / "client")
 
     result = _scan(artifact, None)
@@ -224,8 +213,7 @@ def test_observed_tls_becomes_runtime_evidence_in_the_scan_result(
 def test_runtime_evidence_reaches_the_correlated_assets(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The end of the chain: an observation is not just recorded, it becomes
-    a correlated asset — which is what makes it reach a CBOM."""
+    """Runtime evidence becomes a correlated asset."""
     artifact = _elf(tmp_path / "client")
     _patch_observe(monkeypatch, events=[_aes_event()])
 
@@ -268,9 +256,7 @@ def test_a_host_that_cannot_run_dynamic_analysis_still_returns_a_full_static_sca
 def test_a_container_without_a_named_target_refuses_rather_than_choosing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Picking "the interesting binary" out of an archive would be the
-    scanner deciding what to execute — the one thing the caller-supplied
-    design rules out."""
+    """A container with no named target is refused; the scanner never picks one."""
     import zipfile
 
     inner = tmp_path / "payload"
@@ -373,15 +359,7 @@ def test_the_public_scan_entry_point_accepts_boolean_dynamic_flag(
 def test_a_failed_workload_reaches_the_scan_result_as_partial_coverage(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The acceptance test ADR 0009 asked for, at the level it asked for it.
-
-    A workload that launched and then failed produces no events. The danger
-    is not the empty result — it is an empty result that carries no flag,
-    because a `ScanResult` with zero runtime evidence and zero dynamic
-    coverage flags reads as "we looked and there was nothing there". Here the
-    scan must say, on the result itself, that the workload did not exit
-    cleanly.
-    """
+    """A failed workload is flagged as partial coverage on the `ScanResult` (ADR 0009)."""
     artifact = _elf(tmp_path / "client")
     _patch_observe(monkeypatch, exit_code=1)
 
@@ -398,8 +376,7 @@ def test_a_failed_workload_reaches_the_scan_result_as_partial_coverage(
 def test_a_failed_workload_that_still_observed_events_is_flagged_too(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Events do not cancel the gap: the workload still failed partway, so
-    what it did *not* reach remains unknown and the coverage stays partial."""
+    """A failed workload is flagged even if it observed events."""
     artifact = _elf(tmp_path / "client")
     _patch_observe(monkeypatch, events=[_tls_event()], exit_code=1)
 

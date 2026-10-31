@@ -1,7 +1,4 @@
-"""Tests against the real `CryptoIl.dll` fixture — end-to-end
-`analyze_cil_methods()` evidence/coverage output for every shape the
-.NET IL phase's plan called for, mirroring `test_resolver.py`'s own
-real-fixture-driven structure for the JVM side."""
+"""`analyze_cil_methods()` tests on `CryptoIl.dll`, mirroring `test_resolver.py`."""
 
 from __future__ import annotations
 

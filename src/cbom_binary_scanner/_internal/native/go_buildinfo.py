@@ -1,43 +1,26 @@
-"""Go ``buildinfo``: exact dependency versions, and the crypto policy a binary
-was built with (see ``docs/research/0003-go-buildinfo-and-godebug.md``).
+"""Go `buildinfo`: dependency versions and build crypto policy (dossier 0003).
 
-Every Go binary embeds the output of ``go version -m``: the toolchain version,
-the main module, each dependency with its exact version, and the build
-settings. Two things in there are evidence nothing else in the scanner can
-produce.
+Every Go binary embeds `go version -m` output: toolchain, main module,
+dependencies with versions, and build settings.
 
-**Exact dependency versions.** M5's composition fingerprinting has to *infer* a
-version from banner strings and symbol sets, which is why
-``LIBRARY_PRESENCE_VERSION_UNKNOWN`` exists. Here the artifact simply states
-it: ``github.com/cespare/xxhash/v2 v2.3.0``. Measured on ``kubectl.exe``: 83
-dependencies.
+- Exact dependency versions, where M5 can only infer them
+  (`kubectl.exe`: 83 dependencies).
+- `DefaultGODEBUG` crypto defaults. E.g. `docker.exe` has `tlsmlkem=0`
+  (no PQ key exchange), 3DES and RSA key exchange re-enabled, TLS 1.0 as
+  server, small RSA keys allowed. These are facts read from the artifact.
 
-**The crypto defaults the build disabled.** ``DefaultGODEBUG`` records the
-compatibility settings compiled in. Decoded against Go's own ``godebug.md``,
-``docker.exe`` ships with post-quantum key exchange **off** (``tlsmlkem=0``),
-3DES and RSA key exchange **restored**, TLS 1.0 accepted as a server, and
-sub-1024-bit RSA keys allowed. For a migration-assurance product that is close
-to the ideal finding, and it is a fact read off the artifact rather than
-inferred from constants — the same confidence class as M4's parsed certificate
-fields.
+Polarity is per setting (`tls3des=1` weakens; `x509rsacrt=0` weakens), so
+`_GODEBUG_SETTINGS` is keyed by name and cites the Go release for each default.
 
-**Polarity is per-setting, never per-digit.** ``tls3des=1`` weakens;
-``x509rsacrt=0`` also weakens; ``x509usepolicies=0`` weakens. Reading the digit
-without the table inverts the meaning of every setting whose secure default is
-``1``. Hence :data:`_GODEBUG_SETTINGS`, keyed on name, each entry citing the Go
-release that changed the default.
-
-**What the finding actually says.** The toolchain sets these defaults from the
-main module's ``go`` directive in ``go.mod``, so the honest claim is "this
-build's defaults were pinned to older, weaker behaviour" — usually an old ``go``
-directive rather than a deliberate re-enable. The evidence is the same either
-way; the wording must not editorialise about intent.
+These defaults usually come from an old `go` directive in `go.mod`, so
+findings state the setting, not intent.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from typing import Literal
 
 _MAGIC = b"\xff Go buildinf:"
 # The magic is 16-byte aligned. This is load-bearing, not cosmetic: the byte
@@ -62,12 +45,11 @@ _MAX_STRING_LENGTH = 16 * 1024 * 1024
 
 
 class GoBuildInfoEncoding(Enum):
-    """How the version and module strings are stored.
+    """How version and module strings are stored.
 
-    ``POINTER`` (Go < 1.18) holds *virtual addresses* of the two strings, so
-    following them needs ELF program headers or PE sections to map an address
-    to a file offset. Out of scope — see the module dossier — which makes a
-    pointer-encoded binary a reported gap rather than a silent nil.
+    `POINTER` (Go < 1.18) stores virtual addresses, mapped through ELF segments
+    or PE sections as Go's `debug/buildinfo` does. If unmappable (Mach-O, bad
+    header), the record says so.
     """
 
     INLINE = "inline"
@@ -82,12 +64,9 @@ class GoDebugImpact(Enum):
 
 
 class GoDebugSurface(Enum):
-    """How a setting should be reported.
+    """How a setting is reported, declared per setting.
 
-    Declared per setting rather than inferred from the name, because the
-    inference is wrong often enough to matter: `tlsmlkem=0` says an algorithm
-    is *absent*, so emitting an `ml-kem` asset for it would invert the finding,
-    while `tls3des=1` says one is *present*.
+    `tlsmlkem=0` means an algorithm is absent; `tls3des=1` means one is present.
     """
 
     TLS_CONFIG = "tls_config"
@@ -95,8 +74,10 @@ class GoDebugSurface(Enum):
     `java.security` and `openssl.cnf`, from a different surface."""
 
     WEAK_ALGORITHM = "weak_algorithm"
-    """Re-enables a weak algorithm, so the algorithm really is reachable —
-    an algorithm-presence claim, and an asset in its own right.
+    """Re-enables a weak algorithm. Where the code the setting governs is
+    linked, the algorithm really is reachable — an algorithm-presence claim,
+    and an asset in its own right; where it is not, the setting is policy with
+    nothing to apply to, and stays a note.
 
     Only ever the *enabling* direction. A setting that switches a strong
     algorithm off (`tlsmlkem=0`) is an absence claim and stays TLS_CONFIG;
@@ -137,12 +118,22 @@ class _GoDebugSetting:
     """Release that removes the escape hatch, where Go has announced one. A
     migration deadline, not just a weakness."""
 
+    governs: tuple[str, ...] = ()
+    """The standard-library code the setting changes the behaviour of — any one
+    linked makes the setting live. A setting is stamped from the ``go.mod``
+    directive whether or not that code was linked: a program that only builds a
+    ``tls.Config`` still carries ``tls3des=1``, with no 3DES in it. Names are
+    the functions that consult the setting or implement what it re-enables, in
+    the Go source of every release the entry spans."""
+
 
 # Only crypto-relevant settings. The GODEBUG namespace is large and mostly
 # unrelated (`asynctimerchan`, `httpmuxgo121`, `winsymlink`), and an
 # unrecognised setting is ignored rather than guessed at.
 #
 # Every entry is from `doc/godebug.md`. Do not add one from inference.
+# `governs` names come from the `godebug.New` setting's readers in
+# src/crypto (verified in go1.23.12 and go1.26.8 where the setting exists).
 _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
     "tlsmlkem": _GoDebugSetting(
         secure_value="1",
@@ -150,6 +141,7 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         changed_in="go1.24",
         surface=GoDebugSurface.DISABLED_ALGORITHM,
         algorithm="ml-kem",
+        governs=("crypto/tls.defaultCurvePreferences",),  # defaults.go
     ),
     "tlskyber": _GoDebugSetting(
         secure_value="1",
@@ -158,6 +150,7 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         surface=GoDebugSurface.DISABLED_ALGORITHM,
         algorithm="ml-kem",
         removed_in="go1.24",
+        governs=("crypto/tls.defaultCurvePreferences",),  # defaults.go
     ),
     "tls3des": _GoDebugSetting(
         secure_value="0",
@@ -166,6 +159,8 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         surface=GoDebugSurface.WEAK_ALGORITHM,
         algorithm="3des",
         removed_in="go1.27",
+        # cipher_suites.go: the 3DES suites' cipher, des.NewTripleDESCipher.
+        governs=("crypto/tls.cipher3DES",),
     ),
     "tlsrsakex": _GoDebugSetting(
         secure_value="0",
@@ -174,6 +169,7 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         surface=GoDebugSurface.WEAK_ALGORITHM,
         algorithm="rsa",
         removed_in="go1.27",
+        governs=("crypto/tls.rsaKeyAgreement",),  # key_agreement.go
     ),
     "tls10server": _GoDebugSetting(
         secure_value="0",
@@ -182,6 +178,7 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         surface=GoDebugSurface.TLS_CONFIG,
         tls_version="1.0",
         removed_in="go1.27",
+        governs=("crypto/tls.Conn.readClientHello",),  # handshake_server.go
     ),
     "tlsunsafeekm": _GoDebugSetting(
         secure_value="0",
@@ -189,6 +186,7 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         changed_in="go1.22",
         surface=GoDebugSurface.TLS_CONFIG,
         removed_in="go1.27",
+        governs=("crypto/tls.Conn.connectionStateLocked",),  # conn.go
     ),
     "tlssha1": _GoDebugSetting(
         secure_value="0",
@@ -196,6 +194,11 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         changed_in="go1.25",
         surface=GoDebugSurface.WEAK_ALGORITHM,
         algorithm="sha-1",
+        governs=(  # handshake_client.go, handshake_server.go, key_agreement.go
+            "crypto/tls.clientHandshakeState.doFullHandshake",
+            "crypto/tls.serverHandshakeState.doFullHandshake",
+            "crypto/tls.ecdheKeyAgreement.generateServerKeyExchange",
+        ),
     ),
     "rsa1024min": _GoDebugSetting(
         secure_value="1",
@@ -203,6 +206,8 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         changed_in="go1.24",
         surface=GoDebugSurface.WEAK_ALGORITHM,
         algorithm="rsa",
+        # rsa.go checkKeySize, which every key operation in the package runs.
+        governs=("crypto/rsa",),
     ),
     "x509sha1": _GoDebugSetting(
         secure_value="0",
@@ -211,6 +216,7 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         surface=GoDebugSurface.WEAK_ALGORITHM,
         algorithm="sha-1",
         removed_in="go1.24",
+        governs=("crypto/x509.checkSignature",),  # x509.go
     ),
     "x509negativeserial": _GoDebugSetting(
         secure_value="0",
@@ -233,6 +239,7 @@ _GODEBUG_SETTINGS: dict[str, _GoDebugSetting] = {
         changed_in="go1.25",
         surface=GoDebugSurface.WEAK_ALGORITHM,
         algorithm="sha-1",
+        governs=("crypto/x509.CreateCertificate",),  # x509.go
     ),
     "randseednop": _GoDebugSetting(
         secure_value="1",
@@ -278,12 +285,9 @@ class GoModule:
 
     @property
     def is_crypto(self) -> bool:
-        """Whether this module is a cryptographic dependency.
+        """True if this module is a known crypto dependency (allow-list, not a name match).
 
-        A allow-list rather than a keyword match: `github.com/…/cryptorand`
-        is a random-number helper and `…/encrypted-config` is configuration
-        handling, and neither is a crypto library. Guessing from the name
-        would put both in the CBOM.
+        Name matching would include e.g. `.../cryptorand` and `.../encrypted-config`.
         """
         return any(self.path.startswith(prefix) for prefix in _CRYPTO_MODULE_PREFIXES)
 
@@ -301,6 +305,7 @@ class GoDebugFinding:
     surface: GoDebugSurface
     algorithm: str | None
     tls_version: str | None
+    governs: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -339,6 +344,37 @@ def _read_uvarint(data: bytes, position: int) -> tuple[int, int] | None:
     return None
 
 
+def _read_pointer_strings(
+    data: bytes, offset: int, ptr_size: int, little_endian: bool
+) -> tuple[bytes, bytes] | None:
+    """Version and module strings from a pointer-encoded header (as Go's `readString`).
+
+    At 16 and 16 + ptr_size are addresses of two Go string headers (data, length)."""
+    from cbom_binary_scanner._internal.native.binary_image import read_image
+
+    image = read_image(data)
+    if image is None:
+        return None
+    order: Literal["little", "big"] = "little" if little_endian else "big"
+
+    def word(at: int) -> int:
+        return int.from_bytes(data[at : at + ptr_size], order)
+
+    def string_at(address: int) -> bytes | None:
+        header = image.address_to_offset(address, 2 * ptr_size)
+        if header is None:
+            return None
+        start, length = word(header), word(header + ptr_size)
+        at = image.address_to_offset(start, length) if length else None
+        return None if at is None else data[at : at + length]
+
+    version = string_at(word(offset + 16))
+    modules = string_at(word(offset + 16 + ptr_size))
+    if not version:
+        return None
+    return version, modules or b""
+
+
 def _read_inline_string(data: bytes, position: int) -> tuple[bytes, int] | None:
     header = _read_uvarint(data, position)
     if header is None:
@@ -350,11 +386,9 @@ def _read_inline_string(data: bytes, position: int) -> tuple[bytes, int] | None:
 
 
 def _find_magic(data: bytes) -> int:
-    """First **16-byte-aligned** occurrence of the magic, or -1.
+    """Offset of the first 16-byte-aligned magic, or -1.
 
-    Alignment is the filter that makes a 14-byte needle safe: the literal
-    appears in Go's own compiler test data, and the stdlib reader skips
-    unaligned hits and keeps searching rather than failing.
+    Alignment filters the copy in Go's own test data, as the stdlib reader does.
     """
     position = 0
     while True:
@@ -367,9 +401,7 @@ def _find_magic(data: bytes) -> int:
 
 
 def _strip_sentinels(module_data: bytes) -> bytes | None:
-    """Remove ``cmd/go``'s 16-byte wrappers, validating exactly as the stdlib
-    does. A block that fails this check was not written by the module loader,
-    so we refuse it rather than parsing whatever is there."""
+    """Remove `cmd/go`'s 16-byte wrappers, validated as the stdlib does; reject otherwise."""
     if len(module_data) < _MIN_SENTINELLED_LENGTH:
         return None
     if module_data[-_SENTINEL_WIDTH - 1 : -_SENTINEL_WIDTH] != b"\n":
@@ -378,14 +410,11 @@ def _strip_sentinels(module_data: bytes) -> bytes | None:
 
 
 def _parse_modules(block: str) -> tuple[GoModule | None, tuple[GoModule, ...]]:
-    """`go version -m`'s tab-separated lines.
+    """Parse `go version -m` lines.
 
-    Shapes that matter: ``path\\t<import path>``, ``mod\\t<path>\\t<version>``
-    for the main module, ``dep\\t<path>\\t<version>`` per dependency, and
-    ``=>\\t...`` continuation lines for a replaced module. A replacement names
-    what is *actually linked in*, so it supersedes the ``dep`` line it follows
-    — reporting the replaced-away version would name a dependency the binary
-    does not contain.
+    `path\\t<import path>`, `mod\\t<path>\\t<version>` (main), `dep\\t<path>\\t<version>`,
+    and `=>\\t...` replacements. A replacement supersedes the `dep` line before it,
+    because it is what is actually linked.
     """
     main_module: GoModule | None = None
     dependencies: list[GoModule] = []
@@ -404,12 +433,10 @@ def _parse_modules(block: str) -> tuple[GoModule | None, tuple[GoModule, ...]]:
 
 
 def _parse_godebug(block: str) -> tuple[tuple[GoDebugFinding, ...], str | None]:
-    """Decode ``DefaultGODEBUG`` against the cited table.
+    """Decode `DefaultGODEBUG` against the table.
 
-    Returns only settings that differ from the secure default, plus the
-    ``fips140`` mode when it is on. Unrecognised settings are dropped: the
-    namespace is mostly unrelated to crypto, and inventing a meaning for one is
-    how a wrong finding gets shipped with confidence.
+    Returns settings that differ from the secure default, plus `fips140` if on.
+    Unknown settings are dropped.
     """
     findings: list[GoDebugFinding] = []
     fips_mode: str | None = None
@@ -444,6 +471,7 @@ def _parse_godebug(block: str) -> tuple[tuple[GoDebugFinding, ...], str | None]:
                     surface=setting.surface,
                     algorithm=setting.algorithm,
                     tls_version=setting.tls_version,
+                    governs=setting.governs,
                 )
             )
 
@@ -452,12 +480,10 @@ def _parse_godebug(block: str) -> tuple[tuple[GoDebugFinding, ...], str | None]:
 
 
 def read_build_info(data: bytes) -> GoBuildInfo | None:
-    """Parse the embedded ``go version -m`` blob, or ``None`` if absent.
+    """Parse the embedded `go version -m` data, or `None` if absent.
 
-    A pointer-encoded (Go < 1.18) binary returns a record with ``toolchain``
-    and ``dependencies`` empty and ``dependencies_recorded`` false — the
-    encoding is reported so the caller can raise an honest coverage flag
-    instead of treating an unreadable build as one with nothing in it.
+    A Go < 1.18 binary with unmappable addresses returns empty `toolchain` and
+    `dependencies` and `dependencies_recorded=False`, so the caller can flag it.
     """
     offset = _find_magic(data)
     if offset < 0 or offset + _HEADER_SIZE > len(data):
@@ -469,28 +495,35 @@ def read_build_info(data: bytes) -> GoBuildInfo | None:
         return None
 
     little_endian = not flags & _FLAG_BIG_ENDIAN
-    if not flags & _FLAG_VERSION_INLINE:
-        return GoBuildInfo(
-            offset=offset,
-            encoding=GoBuildInfoEncoding.POINTER,
-            ptr_size=ptr_size,
-            little_endian=little_endian,
-            toolchain=None,
-            main_module=None,
-            dependencies=(),
-            godebug=(),
-            fips_mode=None,
-            dependencies_recorded=False,
-        )
-
-    version_read = _read_inline_string(data, offset + _HEADER_SIZE)
-    if version_read is None:
-        return None
-    raw_version, next_position = version_read
-    module_read = _read_inline_string(data, next_position)
-    if module_read is None:
-        return None
-    raw_modules, _ = module_read
+    encoding = GoBuildInfoEncoding.INLINE
+    if flags & _FLAG_VERSION_INLINE:
+        version_read = _read_inline_string(data, offset + _HEADER_SIZE)
+        if version_read is None:
+            return None
+        raw_version, next_position = version_read
+        module_read = _read_inline_string(data, next_position)
+        if module_read is None:
+            return None
+        raw_modules, _ = module_read
+    else:
+        encoding = GoBuildInfoEncoding.POINTER
+        strings = _read_pointer_strings(data, offset, ptr_size, little_endian)
+        if strings is None:
+            # Addresses this reader cannot map (a format the image model does
+            # not read, or a damaged header): the gap is reported, not hidden.
+            return GoBuildInfo(
+                offset=offset,
+                encoding=encoding,
+                ptr_size=ptr_size,
+                little_endian=little_endian,
+                toolchain=None,
+                main_module=None,
+                dependencies=(),
+                godebug=(),
+                fips_mode=None,
+                dependencies_recorded=False,
+            )
+        raw_version, raw_modules = strings
 
     stripped = _strip_sentinels(raw_modules)
     block = "" if stripped is None else stripped.decode("utf-8", "replace")
@@ -499,7 +532,7 @@ def read_build_info(data: bytes) -> GoBuildInfo | None:
 
     return GoBuildInfo(
         offset=offset,
-        encoding=GoBuildInfoEncoding.INLINE,
+        encoding=encoding,
         ptr_size=ptr_size,
         little_endian=little_endian,
         toolchain=raw_version.decode("ascii", "replace") or None,

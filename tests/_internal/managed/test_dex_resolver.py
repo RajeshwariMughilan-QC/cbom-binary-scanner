@@ -1,8 +1,6 @@
-"""DEX resolver tests against a real compiled fixture
-(tests/fixtures/native/classes.dex — real Dalvik bytecode, compiled from
-the exact CryptoUsage.java source test_resolver.py's own JVM tests use, via
-`javac`+`d8`; see dex_resolver.py's module docstring for how androguard's
-own capabilities were verified before writing this module)."""
+"""DEX resolver tests on `tests/fixtures/native/classes.dex`.
+
+Built from the same `CryptoUsage.java` as the JVM tests, with `javac` + `d8`."""
 
 from __future__ import annotations
 
@@ -33,8 +31,7 @@ def test_androguard_available_reflects_real_installation() -> None:
 
 
 def test_direct_adjacency_resolves_to_aes() -> None:
-    """directCall(): `Cipher.getInstance("AES/CBC/PKCS5Padding")` —
-    const-string immediately precedes the invoke-static."""
+    """`directCall()`: `const-string` right before `Cipher.getInstance` resolves."""
     result = _analyze()
     hits = [
         e
@@ -47,10 +44,7 @@ def test_direct_adjacency_resolves_to_aes() -> None:
 
 
 def test_static_final_field_indirection_resolves_to_des() -> None:
-    """fieldIndirection(): `Cipher.getInstance(ALGO_CONST)` where
-    ALGO_CONST is `private static final String = "DES/ECB/NoPadding"` — d8
-    constant-folds this into a direct const-string, so it resolves via the
-    same direct-adjacency path as directCall(), not a separate mechanism."""
+    """`fieldIndirection()`: d8 folds the `static final` into a `const-string`."""
     result = _analyze()
     hits = [e for e in result.evidence if e.location.function == "fieldIndirection"]
     assert len(hits) == 1
@@ -58,10 +52,7 @@ def test_static_final_field_indirection_resolves_to_des() -> None:
 
 
 def test_divergent_branch_reports_both_candidates() -> None:
-    """divergentBranch(useGcm): both `"AES/GCM/NoPadding"` and
-    `"AES/CBC/PKCS5Padding"` are written to the same register on mutually
-    exclusive paths, both read once at the join point — both candidates
-    must be reported, never one guessed over the other."""
+    """`divergentBranch()`: both branch values are reported."""
     result = _analyze()
     hits = [e for e in result.evidence if e.location.function == "divergentBranch"]
     assert len(hits) == 2
@@ -70,10 +61,7 @@ def test_divergent_branch_reports_both_candidates() -> None:
 
 
 def test_chained_getter_resolves_via_one_hop_cross_method_chase() -> None:
-    """chainedGetter(): `Cipher.getInstance(getAlgorithmName())` where
-    `getAlgorithmName()` is a same-class zero-arg method returning the
-    literal `"RC4"` — requires one level of the bounded cross-method
-    chain resolver, not direct adjacency."""
+    """`chainedGetter()`: one hop through `getAlgorithmName()` resolves to `"RC4"`."""
     result = _analyze()
     hits = [e for e in result.evidence if e.location.function == "chainedGetter"]
     assert len(hits) == 1
@@ -81,9 +69,7 @@ def test_chained_getter_resolves_via_one_hop_cross_method_chase() -> None:
 
 
 def test_unresolvable_reflective_load_emits_low_confidence_family_finding() -> None:
-    """reflectiveLookup(name): `Class.forName(name)` where `name` is a
-    method parameter, never resolvable statically — must emit a low-
-    confidence, family-only finding, never silence and never a guess."""
+    """`reflectiveLookup(name)`: an unresolvable `Class.forName` gives a low family-only finding."""
     result = _analyze()
     reflection_target = "reflective class load (target unresolved)"
     hits = [e for e in result.evidence if hypothesis_name(e.hypothesis) == reflection_target]
@@ -92,9 +78,7 @@ def test_unresolvable_reflective_load_emits_low_confidence_family_finding() -> N
 
 
 def test_native_delegation_detected_with_resolved_library_name() -> None:
-    """nativeEncrypt() is declared `native`, and the static initializer
-    calls `System.loadLibrary("nativecrypto")` — both in the same class,
-    the shape this module (and its JVM equivalent) detects."""
+    """`nativeEncrypt()` plus `System.loadLibrary("nativecrypto")` is detected."""
     result = _analyze()
     assert len(result.native_delegations) == 1
     delegation = result.native_delegations[0]
@@ -105,19 +89,13 @@ def test_native_delegation_detected_with_resolved_library_name() -> None:
 
 
 def test_plain_object_and_println_produce_no_spurious_evidence() -> None:
-    """plainObject() (`new Object()`) and AESMappings.register()'s
-    `System.out.println("AES")` must not be mistaken for crypto call sites
-    or resolvable getter chains — confirms the resolver only reacts to the
-    specific method-reference shapes it's built for, not any call at all."""
+    """`new Object()` and `println("AES")` produce no evidence."""
     result = _analyze()
     assert not any(e.location.function in ("plainObject", "register") for e in result.evidence)
 
 
 def test_analyzing_multiple_dex_blobs_shares_one_analysis() -> None:
-    """Passing the same DEX bytes twice (standing in for a multidex APK's
-    classes.dex + classes2.dex) must not crash or double-count — both are
-    loaded into one shared androguard Analysis by design (see the module
-    docstring's multidex reasoning)."""
+    """Two DEX blobs share one `Analysis` without errors or double counting."""
     data = CRYPTO_USAGE_DEX.read_bytes()
     result = analyze_dex_group([data, data], "app.apk", ("app.apk",))
     direct_call_hits = [e for e in result.evidence if e.location.function == "directCall"]

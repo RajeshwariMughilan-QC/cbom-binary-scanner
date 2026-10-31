@@ -1,5 +1,6 @@
-"""`x1/network_policy_generated.py` (dossier 0009): it is what the vendored sources say, and
-the SSH classification tables in `artifact_config/ssh_config.py` name only registered things."""
+"""Tests for `x1/network_policy_generated.py` (dossier 0009).
+
+It matches the vendored sources, and `ssh_config.py` classifies only registered names."""
 
 from __future__ import annotations
 
@@ -60,9 +61,7 @@ def test_the_flagged_names_of_the_roadmap_gate_are_in_both_sources() -> None:
 
 
 def test_ssh_algorithm_names_the_parser_maps_are_registered_names() -> None:
-    """Every name that `algorithms_of` can map for the registry's own entries is itself a
-    registered name; the rules are patterns, and this is what stops a pattern from claiming
-    a name nobody registered."""
+    """Every name `algorithms_of` maps for registry entries is itself registered."""
     for section in ("kex", "key", "enc", "mac"):
         known = set(policy.SSH_ALGORITHMS[section]) | set(policy.IANA_SSH_NAMES[section])
         mapped = [n for n in known if ssh_config.algorithms_of(section, n)]

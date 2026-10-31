@@ -1,9 +1,7 @@
-"""Reflection detector tests against the real CryptoUsage.class fixture's
-`reflectiveLookup(String name)` (`return Class.forName(name);` — `name` is a
-method parameter, never locally assigned, so genuinely unresolvable), plus
-hand-built ParsedClass/ParsedMethod/Insn fixtures for the resolvable literal
-case and the three-argument overload — neither of which CryptoUsage.java
-happens to exercise.
+"""Reflection tests on `CryptoUsage.class`'s `reflectiveLookup(String name)`.
+
+`name` is a parameter, so it is unresolvable. Hand-built cases cover a
+resolvable literal and the three-argument overload.
 """
 
 from __future__ import annotations

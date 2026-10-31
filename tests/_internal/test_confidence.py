@@ -1,10 +1,4 @@
-"""Exhaustive tests over the confidence rule table (confidence.py).
-
-The table is small enough (14 tiers x 3 corroboration buckets = 42 entries)
-that exhaustive coverage is the right bar, not sampling — every combination
-is tested individually below rather than via a handful of representative
-cases, so a future edit that silently drops an entry fails loudly.
-"""
+"""Exhaustive tests of the confidence table (14 tiers x 3 corroboration buckets)."""
 
 from __future__ import annotations
 
@@ -59,22 +53,19 @@ def test_more_corroboration_never_decreases_confidence(tier: ProducerTier) -> No
 
 
 def test_library_declared_never_escalates_with_corroboration() -> None:
-    """QDrishti excludes library-declared from scoring entirely ('WEAKEST
-    tier') — it must stay at its floor regardless of corroboration count."""
+    """LIBRARY_DECLARED never escalates."""
     tier = SpecificAlgorithmTier.LIBRARY_DECLARED
     assert score(tier, 0) == score(tier, 1) == score(tier, 2) == Confidence.LOW
 
 
 def test_runtime_observed_is_always_top_confidence() -> None:
-    """'An observed execution with observed arguments beats any inference'
-    — architecture doc §10. No corroboration is needed to reach the ceiling."""
+    """RUNTIME_OBSERVED is always VERY_HIGH (architecture doc §10)."""
     tier = SpecificAlgorithmTier.RUNTIME_OBSERVED
     assert score(tier, 0) == score(tier, 1) == score(tier, 2) == Confidence.VERY_HIGH
 
 
 def test_n6_behavioral_never_reaches_very_high() -> None:
-    """Measured ~83% clean-recall ceiling (handoff §3) — never claim more
-    than measured, even fully corroborated."""
+    """N6 never reaches VERY_HIGH (~83% recall ceiling)."""
     tier = SpecificAlgorithmTier.N6_BEHAVIORAL
     assert score(tier, 0) != Confidence.VERY_HIGH
     assert score(tier, 1) != Confidence.VERY_HIGH
@@ -82,8 +73,7 @@ def test_n6_behavioral_never_reaches_very_high() -> None:
 
 
 def test_n4_heuristic_never_stands_alone() -> None:
-    """Architecture §7 tier table: N4 'Can stand alone? No' — uncorroborated
-    confidence must stay at the floor."""
+    """N4 alone stays at the floor."""
     assert score(SpecificAlgorithmTier.N4_HEURISTIC, 0) == Confidence.LOW
 
 

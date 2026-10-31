@@ -1,13 +1,9 @@
-"""Real fixture: tests/fixtures/managed/java_classes/CryptoUsage*.class were
-compiled from tests/fixtures/managed/java_src/CryptoUsage.java with
-`javac -encoding UTF-8` inside the project's Docker build environment
-(openjdk-17-jdk), then disassembled with `javap -p -c -constants` to confirm
-the exact bytecode shapes these tests assert against — a direct `ldc`
-adjacent to `invokestatic`, javac's inlining of a compile-time-constant
-`static final` field at its use site, a divergent `if`/`else` branch feeding
-a shared local slot, and a chained-getter call. See
-docs/decisions/0004-managed-code-resolver-evidence.md for the real
-BouncyCastle jar findings that additionally grounded this design.
+"""`classfile.py` tests on `tests/fixtures/managed/java_classes/CryptoUsage*.class`.
+
+Compiled from `java_src/CryptoUsage.java` with `javac -encoding UTF-8`
+(openjdk-17) and checked with `javap -p -c -constants`. Covers: `ldc` before
+`invokestatic`, inlined `static final` constants, an `if`/`else` feeding one
+local, and a chained getter. Background: ADR 0004.
 """
 
 from __future__ import annotations

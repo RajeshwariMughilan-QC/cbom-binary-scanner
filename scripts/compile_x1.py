@@ -1,52 +1,22 @@
-"""Compiles `x1/compiled.py` — the knowledge base's scan-facing tables.
+"""Compile `x1/compiled.py`, the knowledge base's scan tables (Phase 4).
 
-Phase 4 of `docs/plans/x1-knowledge-base-expansion.md`: "one authoring action
--> every downstream artifact". Phases 0-3 vendored and verified a large body
-of identity and parameter data (1,348 OIDs, 194 curves) and then stopped at
-the module boundary — nothing in `src/` imported either generated module, so
-the scanners still saw only the 39 hand-authored profiles. This script is the
-join.
+Joins three sources into the tables the scanners use (before this, they
+saw only the hand-authored profiles):
+1. `x1/profiles.py`: hand-authored; always wins for identities it claims.
+2. `x1/curves_generated.py`: std-curves; adds curve constants profiles lack
+   (closing the secp384r1/secp521r1 `b` gap); scans PRIMARY tier only.
+3. `x1/identity_generated.py`: OpenSSL `objects.txt`; adds unclaimed OIDs
+   from cryptographic arcs.
 
-What it fuses, and the precedence between the tiers:
+Rules for tier 3 OIDs:
+- Arc membership: only arcs allocated to crypto algorithms (`_CRYPTO_ARCS`, cited).
+- Leaf only: an OID that prefixes another is an arc node, not an algorithm.
+- Minimum length: `_MIN_OID_CONTENT_BYTES`, in TLV terms. 3 content bytes is
+  a 5-byte match (~1 chance hit per 10^12 bytes). A content-only floor of 5
+  once dropped every `1.3.101` OID (Ed25519, Ed448, X25519, X448).
 
-1. `x1/profiles.py` — hand-authored, corpus-confirmed. Always wins: a profile
-   is the single source of truth for any identity it claims.
-2. `x1/curves_generated.py` — std-curves parameters. Supplies the curve
-   constants a profile does *not* already carry (this is what finally closes
-   the documented `secp384r1`/`secp521r1` `b`-coefficient gap), and scans the
-   PRIMARY tier only, per `CurveScanTier`'s own measured rationale.
-3. `x1/identity_generated.py` — OpenSSL `objects.txt`. Supplies OIDs under
-   registered *cryptographic* arcs that no profile claims.
-
-Three rules keep tier 3 from turning the OID scanner into a noise generator,
-and each is structural rather than a matter of taste:
-
-- **Arc membership.** An OID is admitted only from an arc a standards body
-  allocated to cryptographic algorithms (`_CRYPTO_ARCS` below, each cited).
-  `objects.txt` is mostly X.500 attributes, PKIX extensions and policy
-  identifiers; `commonName` in a certificate is not a crypto finding.
-- **Leaf only.** An OID that is a strict dotted prefix of another entry is an
-  arc node, not an algorithm — `2.16.840.1.101.3.4` is "nistAlgorithms", and
-  its DER bytes are a prefix of every NIST algorithm OID's, so scanning it
-  would fire on all of them under a meaningless name.
-- **Minimum length.** Entries below `_MIN_OID_CONTENT_BYTES` content octets
-  are not scanned. The bound that matters is the length of the *whole* TLV
-  match, not of the content: a match must reproduce the tag and the length
-  octet too, so 3 content octets is a 5-byte exact match, or one chance
-  occurrence per ~10^12 bytes of random data. An earlier draft of this
-  script set the floor at 5 content octets by reasoning about content
-  alone, and silently dropped Ed25519, Ed448, X25519 and X448 — every one
-  of the `1.3.101` arc's OIDs encodes to exactly 3 content octets. The
-  corpus test caught it; the threshold is stated in TLV terms now so the
-  same mistake cannot be made by inspection.
-
-And one rule that applies to every tier — the existing refuse-to-over-specify
-guard, extended from symbols to OIDs: an OID two profiles claim may not make a
-specific-algorithm claim. This is not hypothetical. `modp-group-14` and
-`modp-group-16` both carry `1.2.840.113549.1.3.1` (`dhKeyAgreement`), which
-names the *scheme*, not the group — so before this script, a binary embedding
-that OID was reported as specifically MODP-14 *and* specifically MODP-16.
-Now it resolves to the family both profiles share.
+For every tier: an OID claimed by two profiles resolves to their shared
+family (e.g. `dhKeyAgreement` in both MODP-14 and MODP-16).
 
     python scripts/compile_x1.py            # regenerate
     python scripts/compile_x1.py --check    # fail if stale
@@ -132,10 +102,7 @@ _FORM_TO_FAMILY = {
 def _profile_for_curve(curve: StandardCurve) -> DetectionProfile | None:
     """The hand-authored profile that already owns this curve, if any.
 
-    Matched on OID first (exact and unambiguous) and on name/alias second,
-    so that a curve the catalog knows by three names does not enter the
-    scan set a second time under a different `registry_ref` and get
-    reported twice for one finding.
+    Matched by OID first, then name/alias, so a curve is not scanned twice.
     """
     curve_oids = set(curve.oids)
     names = {n.lower() for n in (curve.name, *curve.aliases)}
@@ -148,8 +115,7 @@ def _profile_for_curve(curve: StandardCurve) -> DetectionProfile | None:
 
 
 def build_curve_scan_profiles() -> tuple[tuple[DetectionProfile, ...], dict[str, int]]:
-    """PRIMARY-tier curves as scannable profiles, carrying only the
-    parameters the existing hand-authored profiles do not already scan."""
+    """PRIMARY-tier curves as scan profiles, with only parameters no hand-authored profile scans."""
     compiled: list[DetectionProfile] = []
     stats = {"curves": 0, "constants": 0, "reused_refs": 0, "new_refs": 0}
     for curve in sorted(ALL_STANDARD_CURVES, key=lambda c: c.name):
@@ -184,11 +150,9 @@ def build_curve_scan_profiles() -> tuple[tuple[DetectionProfile, ...], dict[str,
 
 
 def build_oid_index() -> tuple[dict[bytes, tuple[str, str, str]], dict[str, int]]:
-    """DER content octets -> (dotted oid, registry_ref, source).
+    """DER content bytes -> (dotted OID, registry_ref, source).
 
-    Claims are collected per OID across all three tiers first, then resolved,
-    so a collision is visible at resolution time rather than decided by
-    whichever tier happened to be iterated last.
+    All claims are collected first and then resolved, so collisions are visible.
     """
     claims: dict[str, list[tuple[str, str, str]]] = defaultdict(list)  # oid -> (ref, family, src)
 
@@ -242,16 +206,9 @@ def build_oid_index() -> tuple[dict[bytes, tuple[str, str, str]], dict[str, int]
 
 
 def _registry_ref_for(short_name: str) -> str:
-    """OpenSSL's short name, normalised into this project's ref vocabulary.
+    """OpenSSL short name as a registry ref, with a leading `id-` dropped.
 
-    The only transformation is dropping a leading `id-`, which is an ASN.1
-    naming convention meaning "object identifier for" rather than part of
-    the algorithm's name. Keeping it would put two spellings of the same
-    algorithm into the output: the hand-authored profile for FIPS 205's
-    128s parameter set is `slh-dsa-sha2-128s`, and its eleven siblings
-    would have arrived from `objects.txt` as `id-slh-dsa-sha2-128f` and so
-    on — one family reported under two naming schemes, which the CBOM
-    emitter would then have no way to reconcile.
+    Keeps one spelling per family (e.g. `slh-dsa-sha2-128f`, not `id-slh-dsa-sha2-128f`).
     """
     name = short_name.lower()
     return name[3:] if name.startswith("id-") else name
@@ -265,12 +222,9 @@ def _matching_arc(oid: str) -> str | None:
 
 
 def build_symbol_index() -> tuple[dict[str, str], frozenset[str], dict[str, int]]:
-    """Symbol -> registry_ref, with the multiply-claimed set excluded.
+    """Symbol -> registry_ref, excluding symbols claimed by several profiles.
 
-    `native/api_markers.py` computes this at import time today. Moving it
-    here changes nothing about the rule — a symbol two profiles list is
-    still excluded — but makes the excluded set *reviewable in a diff*
-    instead of a runtime property nobody can see.
+    Precompiled so the excluded set is visible in a diff.
     """
     owners: dict[str, set[str]] = defaultdict(set)
     for profile in ALL_PROFILES:

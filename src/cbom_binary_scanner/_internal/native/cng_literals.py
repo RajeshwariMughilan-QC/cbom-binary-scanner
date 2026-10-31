@@ -1,11 +1,10 @@
 """Windows CNG algorithm-identifier literals (dossier 0013, W6).
 
-`BCryptOpenAlgorithmProvider(&h, BCRYPT_AES_ALGORITHM, ...)` passes ``L"AES"``,
-stored UTF-16LE. The literal values come from `x1/hooks_generated.py`, which is
-generated from the vendored windows-rs bindings; nothing here restates them.
+E.g. `BCryptOpenAlgorithmProvider(&h, BCRYPT_AES_ALGORITHM, ...)` passes
+`L"AES"` (UTF-16LE). Values come from `x1/hooks_generated.py` (from windows-rs).
 
-A literal counts only as a whole wide string (wide NUL on both sides) and only
-in a file that also references a CNG entry point that consumes it.
+A literal counts only as a whole wide string, in a file that also references
+a CNG function that takes it.
 """
 
 from __future__ import annotations

@@ -1,19 +1,13 @@
-"""The hard secret-removal boundary between an untrusted collector agent and
-everything downstream.
+"""Secret-removal boundary between untrusted collector agents and everything else.
 
-A Frida script, an eBPF perf-event reader, or a CLR profiler DLL runs
-in-process with (or attached to) the target — it is untrusted input in
-exactly the sense a parsed file is: hostile until checked. This module is
-the one place raw agent output gets validated before it is allowed to become
-a `schema.DynamicEvent`. No collector's normalization code may skip this.
+Agents (Frida scripts, eBPF readers, CLR profiler) run with the target, so
+their output is untrusted. Raw agent output must pass this module before it
+becomes a `schema.DynamicEvent`.
 
-What "safe metadata" means (merged plan, "never collect" list): algorithm
-name, size, curve/group, mode, padding, provider, call site, workload
-identity. Never: private/public/secret key bytes, plaintext, ciphertext,
-IV/nonce bytes, passwords, tokens, full certificate bodies, or arbitrary
-memory. This module enforces that structurally — by field-name denial and a
-length cap — rather than by asking every collector to remember to redact
-its own output correctly.
+Allowed: algorithm name, size, curve/group, mode, padding, provider, call
+site, workload identity. Never: key bytes, plaintext, ciphertext, IV/nonce,
+passwords, tokens, full certificates, raw memory. Enforced by field-name
+denial and a length cap, not by trusting each collector.
 """
 
 from __future__ import annotations
@@ -65,24 +59,16 @@ MAX_METADATA_STRING_LENGTH = 256
 
 
 class SecretMaterialRejected(Exception):
-    """Raised when a raw agent event is rejected by the redaction boundary.
+    """A raw agent event was rejected.
 
-    The message names the *shape* of the violation (field name, or "value
-    too long at <path>") and never includes the offending value itself —
-    the whole point of this boundary is that suspected secret material must
-    not propagate any further, including into a log line or a traceback.
+    The message names the violation (field name or path), never the value.
     """
 
 
 def validate_raw_agent_event(raw: dict[str, object], *, _path: str = "") -> None:
-    """Walk a raw agent event and raise `SecretMaterialRejected` if it
-    contains a forbidden field name or a blob-shaped value at any nesting
-    depth. Call this before constructing a `schema.DynamicEvent` from
-    collector output — never construct one directly from agent JSON.
+    """Raise `SecretMaterialRejected` if the event has a forbidden field or an over-long value.
 
-    Recurses into nested dicts and lists so a collector can't smuggle a
-    forbidden field inside a nested structure; every other value type is
-    checked only for the length cap.
+    Recurses into dicts and lists. Call before building a `DynamicEvent` from agent output.
     """
     for key, value in raw.items():
         field_path = f"{_path}.{key}" if _path else key

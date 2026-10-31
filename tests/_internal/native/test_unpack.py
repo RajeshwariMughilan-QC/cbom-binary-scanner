@@ -1,9 +1,6 @@
-"""Real UPX round-trip against the Phase 3 fixture — skipped (not failed)
-on hosts without `upx` on PATH, same pattern as ISO/RPM optional-dependency
-tests. See unpack.py's module docstring: this exact round-trip (packed
-59112 bytes -> unpacked 138216 bytes, valid ELF, real needed-library names
-recovered via parse_elf) was verified inside the corpus Docker image, where
-`upx-ucl` is installed, before this test file was written.
+"""UPX round-trip on the `packed_upx_ls` fixture; skipped without `upx` on PATH.
+
+Verified in the corpus image (`upx-ucl`): 59,112 -> 138,216 bytes, valid ELF.
 """
 
 from __future__ import annotations
@@ -14,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from cbom_binary_scanner._internal.evidence import CoverageFlag
-from cbom_binary_scanner._internal.native.elf import parse_elf
+from cbom_binary_scanner._internal.native.binary_image import read_image
 from cbom_binary_scanner._internal.native.unpack import unpack_upx
 
 FIXTURE = Path(__file__).parent.parent.parent / "fixtures" / "native" / "packed_upx_ls"
@@ -53,5 +50,6 @@ def test_real_upx_unpack_restores_a_valid_elf(tmp_path: Path) -> None:
     assert unpacked_bytes[:4] == b"\x7fELF"
     assert len(unpacked_bytes) > FIXTURE.stat().st_size  # decompressed is larger than packed
 
-    info = parse_elf(unpacked_bytes)
-    assert "libc.so.6" in info.needed_libraries
+    image = read_image(unpacked_bytes)
+    assert image is not None
+    assert "libc.so.6" in image.needed_libraries

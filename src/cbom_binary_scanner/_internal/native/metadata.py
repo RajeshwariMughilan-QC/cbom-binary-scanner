@@ -1,31 +1,19 @@
-"""N2 orchestrator: turns the raw signals from elf.py / pe_imports.py /
-hardware.py / api_markers.py into typed :class:`EvidenceRecord`\\ s and
-:class:`CoverageRecord`\\ s, following QDrishti's proven pattern of always
-flagging a native-lens result as presence-only (``NATIVE_PRESENCE`` +
-``NATIVE_USAGE_NOT_ANALYZED``) — this lens sees linked libraries, imports,
-and instruction bytes at rest, never execution.
+"""N2 orchestrator: image model, hardware and API-marker signals -> evidence and coverage records.
 
-**Scope of what becomes an `EvidenceRecord` vs. what stays a coverage flag,
-and why:** `N2_METADATA` is a `SpecificAlgorithmTier` member (architecture
-doc §7 rates N2 "very high precision"), so every `EvidenceRecord` this
-module builds must honestly name *one* algorithm. Hardware instructions
-genuinely support that (AES-NI implies AES). API markers now resolve via
-`api_markers.py`'s profile-derived map — a symbol unique to one profile
-(`RSA_generate_key_ex` -> the `rsa` profile) becomes algorithm evidence
-named after that profile's `registry_ref`; a symbol claimed by no single
-profile, or one of the explicitly-ambiguous families (`BIGNUM_MODEXP`:
-handoff doc §7.4, "almost nothing but asymmetric crypto calls modexp",
-true, but not *which* asymmetric algorithm), is named honestly as such
-(`"asymmetric (unspecified — modexp API only)"`) rather than guessed or
-silently dropped — refusing to over-specify (architecture §7, the same
-principle N5 is schema-restricted for) applies here too, just expressed as
-data (which family a marker belongs to) rather than the type system, since
-the type-level guard only distinguishes family-vs-specific, not
-specific-but-uncertain-which-one.
+Every result is flagged presence-only (`NATIVE_PRESENCE` +
+`NATIVE_USAGE_NOT_ANALYZED`): this lens sees libraries, imports and
+instruction bytes, not execution.
+
+`N2_METADATA` is a specific-algorithm tier, so each record names one algorithm:
+- Hardware instructions: e.g. AES-NI -> AES.
+- API markers unique to one profile: that profile's `registry_ref`.
+- Ambiguous markers (e.g. `BIGNUM_MODEXP`): named as such, e.g.
+  "asymmetric (unspecified — modexp API only)", never guessed.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from cbom_binary_scanner._internal.confidence import score
@@ -40,19 +28,47 @@ from cbom_binary_scanner._internal.evidence import (
     build_algorithm_evidence,
 )
 from cbom_binary_scanner._internal.native.api_markers import ApiFamily, find_api_markers
+from cbom_binary_scanner._internal.native.ar_archive import archive_members, is_archive
+from cbom_binary_scanner._internal.native.binary_image import BinaryImage, read_image
 from cbom_binary_scanner._internal.native.cng_literals import find_cng_algorithms
-from cbom_binary_scanner._internal.native.elf import parse_elf
-from cbom_binary_scanner._internal.native.hardware import detect_hardware_crypto
+from cbom_binary_scanner._internal.native.hardware import (
+    densest_instruction_offset,
+    detect_hardware_crypto,
+)
 from cbom_binary_scanner._internal.native.macho import (
     MachOInfo,
     lief_available,
     looks_like_macho,
     parse_macho,
 )
-from cbom_binary_scanner._internal.native.pe_imports import parse_pe_imports
-from cbom_binary_scanner._internal.native.placement import executable_bytes
+from cbom_binary_scanner._internal.native.placement import all_sections, executable_bytes
 from cbom_binary_scanner._internal.native.symbol_rules import attribute_symbol_table
 from cbom_binary_scanner._internal.native.symbol_table import symbol_table
+
+
+def name_offset(data: bytes, name: str) -> int | None:
+    """Offset of the first whole-name occurrence of `name` in `data`.
+
+    Not bordered by letters or digits (`aes_encrypt` is not in `vpaes_encrypt`);
+    underscores are allowed, as in `api_markers`. This is where the name is
+    stored (import/string table or literal), not a call site.
+    """
+    match = re.search(
+        rb"(?<![A-Za-z0-9])" + re.escape(name.encode("ascii", "ignore")) + rb"(?![A-Za-z0-9])", data
+    )
+    if match is not None:
+        return match.start()
+    # A C++ name is length-prefixed inside its mangling (`3AES`), which the
+    # boundary rule above refuses; any occurrence is then the best there is.
+    index = data.find(name.encode("ascii", "ignore"))
+    return None if index < 0 else index
+
+
+def cng_literal_offset(data: bytes, identifier: str) -> int | None:
+    """Start of a CNG algorithm identifier's UTF-16 literal, matched as in `cng_literals`."""
+    index = data.find(b"\x00\x00" + identifier.encode("utf-16-le") + b"\x00\x00")
+    return None if index < 0 else index + 2
+
 
 _CRYPTO_LIBRARY_NAME_MARKERS = (
     "ssl",
@@ -85,11 +101,28 @@ def _next_id(counter: list[int]) -> str:
     return f"n2-{counter[0]}"
 
 
+def _fallback_detail(data: bytes, image: BinaryImage | None) -> str | None:
+    """Which images (or archive members) the primary reader failed on, and why."""
+    if image is not None:
+        return image.fallback_reason
+    if not is_archive(data):
+        return None
+    reasons = [
+        member_image.fallback_reason
+        for member in archive_members(data)
+        if not member.is_special
+        and (member_image := read_image(data, member.start, member.size)) is not None
+        and member_image.fallback_reason
+    ]
+    if not reasons:
+        return None
+    return f"{len(reasons)} archive member(s) read by the fallback reader; first: {reasons[0]}"
+
+
 def analyze_native_metadata(
     data: bytes, artifact_path: str, containment_chain: tuple[str, ...]
 ) -> NativeMetadataResult:
     id_counter = [0]
-    location = Location()
     evidence: list[EvidenceRecord] = []
     coverage: list[CoverageRecord] = [
         CoverageRecord(CoverageFlag.NATIVE_PRESENCE),
@@ -98,27 +131,35 @@ def analyze_native_metadata(
 
     # One record per (algorithm, channel): a library naming RSA in 223 symbols
     # is one finding with its first symbol and a count, not 223 records.
-    found: dict[tuple[str, str], tuple[str, str, int]] = {}
+    # The offset is the first hit's -- where that name or instruction sits in
+    # the file -- and the pipeline places it (section, address, function).
+    found: dict[tuple[str, str], tuple[str, str, int, int | None]] = {}
 
-    def emit(algorithm_name: str, operation: str, detection_method: str) -> None:
+    def emit(
+        algorithm_name: str, operation: str, detection_method: str, offset: int | None
+    ) -> None:
         key = (algorithm_name, detection_method.split(":", 1)[0])
         first = found.get(key)
         found[key] = (
-            (operation, detection_method, 1) if first is None else (*first[:2], first[2] + 1)
+            (operation, detection_method, 1, offset)
+            if first is None
+            else (first[0], first[1], first[2] + 1, first[3])
         )
 
     def flush() -> None:
-        for (algorithm_name, _channel), (operation, method, count) in found.items():
+        for (algorithm_name, _channel), (operation, method, count, offset) in found.items():
             detection_method = method if count == 1 else f"{method} (+{count - 1} more)"
-            record(algorithm_name, operation, detection_method)
+            record(algorithm_name, operation, detection_method, offset)
 
-    def record(algorithm_name: str, operation: str, detection_method: str) -> None:
+    def record(
+        algorithm_name: str, operation: str, detection_method: str, offset: int | None
+    ) -> None:
         evidence.append(
             build_algorithm_evidence(
                 evidence_id=_next_id(id_counter),
                 artifact_path=artifact_path,
                 containment_chain=containment_chain,
-                location=location,
+                location=Location(offset=offset),
                 algorithm=SpecificAlgorithm(name=algorithm_name),
                 evidence_type=EvidenceType.STATIC,
                 producer_module="M3",
@@ -129,8 +170,10 @@ def analyze_native_metadata(
             )
         )
 
-    elf_info = parse_elf(data)
-    pe_info = parse_pe_imports(data)
+    image = read_image(data)
+    fallback = _fallback_detail(data, image)
+    if fallback:
+        coverage.append(CoverageRecord(CoverageFlag.NATIVE_READER_FALLBACK, detail=fallback))
     macho_info = MachOInfo((), ())
     if looks_like_macho(data):
         if lief_available():
@@ -139,12 +182,11 @@ def analyze_native_metadata(
             coverage.append(
                 CoverageRecord(
                     CoverageFlag.MACHO_LIB_MISSING,
-                    detail="lief not installed — install the 'macho' extra to analyze Mach-O",
+                    detail="lief not installed — a required dependency; reinstall the package",
                 )
             )
     linked_libraries = (
-        *elf_info.needed_libraries,
-        *pe_info.linked_dlls,
+        *(() if image is None else image.needed_libraries),
         *macho_info.needed_libraries,
     )
     crypto_libraries = [
@@ -161,13 +203,28 @@ def analyze_native_metadata(
     # Authenticode blob or appended data are coincidence. Formats whose
     # sections can't be read fall back to the whole file, still thresholded.
     code = executable_bytes(data)
+    code_regions = [
+        (s.file_offset, data[s.file_offset : s.file_offset + s.size])
+        for s in all_sections(data)
+        if s.executable and s.occupies_file
+    ] or [(0, data)]
     hw = detect_hardware_crypto(
         data if code is None else code, min_x86_hits=_MIN_HARDWARE_INSTRUCTION_HITS
     )
     if hw.aes_ni:
-        emit("AES", "hardware-accelerated block cipher", "hardware-instruction:aes-ni")
+        emit(
+            "AES",
+            "hardware-accelerated block cipher",
+            "hardware-instruction:aes-ni",
+            densest_instruction_offset(code_regions, "aes-ni"),
+        )
     if hw.sha_extensions:
-        emit("SHA-256", "hardware-accelerated hash", "hardware-instruction:sha-ext")
+        emit(
+            "SHA-256",
+            "hardware-accelerated hash",
+            "hardware-instruction:sha-ext",
+            densest_instruction_offset(code_regions, "sha-ext"),
+        )
     # PCLMULQDQ is GHASH's instruction and equally CRC32/CRC64 folding's
     # (zlib, coreutils `cksum`). Only alongside AES-NI is GCM the likely reading.
     if hw.pclmulqdq and hw.aes_ni:
@@ -175,16 +232,32 @@ def analyze_native_metadata(
             "GHASH",
             "hardware-accelerated GCM-mode authentication",
             "hardware-instruction:pclmulqdq",
+            densest_instruction_offset(code_regions, "pclmulqdq"),
         )
     if hw.arm_crypto_extension:
-        emit("AES", "hardware-accelerated block cipher", "hardware-instruction:armv8-crypto")
+        emit(
+            "AES",
+            "hardware-accelerated block cipher",
+            "hardware-instruction:armv8-crypto",
+            densest_instruction_offset(code_regions, "armv8-crypto"),
+        )
 
     seen_ambiguous = False
     for hit in find_api_markers(data):
         if hit.registry_ref is not None:
-            emit(hit.registry_ref, "symbol reference", f"api-symbol:{hit.marker}")
+            emit(
+                hit.registry_ref,
+                "symbol reference",
+                f"api-symbol:{hit.marker}",
+                name_offset(data, hit.marker),
+            )
         elif hit.family is ApiFamily.BIGNUM_MODEXP and not seen_ambiguous:
-            emit(_AMBIGUOUS_ASYMMETRIC_NAME, "modular exponentiation", f"api-symbol:{hit.marker}")
+            emit(
+                _AMBIGUOUS_ASYMMETRIC_NAME,
+                "modular exponentiation",
+                f"api-symbol:{hit.marker}",
+                name_offset(data, hit.marker),
+            )
             seen_ambiguous = True
         elif hit.family in (
             ApiFamily.WINDOWS_CNG,
@@ -197,7 +270,12 @@ def analyze_native_metadata(
 
     # W6: CNG algorithm-identifier literals beside a CNG entry point (dossier 0013).
     for algorithm_name, identifier in find_cng_algorithms(data):
-        emit(algorithm_name, "CNG algorithm provider", f"cng-literal:{identifier}")
+        emit(
+            algorithm_name,
+            "CNG algorithm provider",
+            f"cng-literal:{identifier}",
+            cng_literal_offset(data, identifier),
+        )
 
     # W1b: the rules over the binary's own symbol tables, for algorithms the
     # exact table above did not already name. A name it attributed is never
@@ -205,7 +283,12 @@ def analyze_native_metadata(
     already = {name for name, _channel in found}
     for algorithm_name, marker in attribute_symbol_table(symbol_table(data).names):
         if algorithm_name not in already:
-            emit(algorithm_name, "symbol reference", f"symbol-rule:{marker}")
+            emit(
+                algorithm_name,
+                "symbol reference",
+                f"symbol-rule:{marker}",
+                name_offset(data, marker),
+            )
     flush()
 
     if not evidence and not crypto_libraries:

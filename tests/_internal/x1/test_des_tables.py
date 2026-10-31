@@ -1,32 +1,32 @@
-"""Gate for the DES constant: is the vendored table genuinely DES, and does
-it actually appear in binaries?
+"""DES table tests: is it really DES, and does it appear in binaries?
 
-This constant is unusual for this project in two ways, and both are tested
-here rather than trusted:
+1. Not derivable: the table comes from OpenSSL's `spr.h`. A DES built here
+   from FIPS 46-3 (checked with known answers) confirms it is the S-boxes
+   composed with P.
+2. Implementation-specific: a match proves an OpenSSL-family DES core, not just "DES".
 
-1. **It is not derivable.** DES's S-boxes are arbitrary fixed tables, so the
-   value comes from OpenSSL's published `spr.h` rather than from a formula.
-   The corroboration therefore runs the other way: a DES implementation is
-   built here from FIPS 46-3's tables, proven correct against published
-   known-answer vectors, and then used to check that OpenSSL's preprocessed
-   table really is the S-box composed with the P permutation.
-2. **It is implementation-specific.** The published FIPS 46-3 S-boxes appear
-   in no real artifact; what implementations embed is the composed table. So
-   a match proves "an OpenSSL-family DES core", and the tests below pin that
-   narrower claim rather than letting it drift into "DES".
+`DES_SBOXES_FIPS46_3` (Go's `const.go` layout) is generated only after
+passing NIST SP 800-17 known answers; here it also matches the independent
+transcription, and the gate catches any one wrong entry of 512.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import pathlib
+import sys
+from typing import Any
 
 import pytest
 
 from cbom_binary_scanner._internal.x1.des_tables_generated import (
+    DES_SBOXES_FIPS46_3,
     DES_SPTRANS_OPENSSL_LE,
     SOURCE,
 )
 from cbom_binary_scanner._internal.x1.profiles import ALL_PROFILES
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 # FIPS 46-3's eight S-boxes and the P permutation. Transcribed — the only such
 # transcription in the knowledge base — and immediately proven correct by the
@@ -182,9 +182,7 @@ def _des_encrypt(block: int, key: int) -> int:
 def test_the_transcribed_des_tables_pass_published_known_answer_tests(
     key: int, plaintext: int, ciphertext: int
 ) -> None:
-    """The transcription gate. These tables are the one place in the knowledge
-    base where constants were typed rather than derived, so they are proven by
-    behaviour before anything is built on them."""
+    """The hand-typed FIPS 46-3 tables pass published known-answer tests."""
     assert _des_encrypt(plaintext, key) == ciphertext
 
 
@@ -197,8 +195,7 @@ def _sptrans_tables() -> list[list[int]]:
 
 
 def _p_placed_outputs(box: int) -> set[int]:
-    """The 16 possible 32-bit words an S-box can contribute: its 4-bit output
-    placed at the box's position, then permuted by P."""
+    """The 16 words an S-box can contribute: its output at its position, permuted by P."""
     values = set()
     for value in range(16):
         bits = [0] * 32
@@ -215,15 +212,9 @@ def test_the_vendored_table_is_the_right_size_and_shape() -> None:
 
 
 def test_three_of_the_eight_tables_corroborate_against_fips_46_3() -> None:
-    """Partial corroboration, stated as exactly that.
+    """Three of OpenSSL's eight tables match the P-placed S-box outputs (under a rotation).
 
-    Three of OpenSSL's eight tables are the P-placed S-box outputs under a
-    fixed rotation, which independently confirms both the transcription above
-    and the composed table's provenance. The other five use OpenSSL's own
-    index and word packing, which this project has not reproduced — so this
-    test pins what *is* corroborated rather than implying all of it is. If a
-    future pass works out the remaining packing, this number goes up and the
-    assertion should be tightened with it.
+    The other five use packing not reproduced here. Tighten if that changes.
     """
     tables = _sptrans_tables()
     corroborated = []
@@ -253,14 +244,54 @@ def test_the_des_profile_ships_the_table_and_says_what_a_hit_proves() -> None:
     assert "mbedtls" in joined  # the measured non-match is part of the claim
 
 
+def test_the_generated_fips_sboxes_match_the_independent_transcription() -> None:
+    """Go's `const.go` tables match the independent transcription byte for byte."""
+    assert bytes(value for box in _S_BOXES for value in box) == DES_SBOXES_FIPS46_3
+
+
+def _generator() -> Any:
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    path = REPO_ROOT / "scripts" / "generate_des_tables.py"
+    spec = importlib.util.spec_from_file_location("generate_des_tables_under_test", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_generator_gate_catches_a_wrong_value_in_any_sbox_entry() -> None:
+    """The generator's NIST ECB gate catches a change to any of the 512 S-box entries."""
+    gen = _generator()
+    tables = gen.parse_go_tables((gen.latest_snapshot(gen.GO_ROOT) / "const.go").read_text())
+    kat = gen.latest_snapshot(gen.KAT_ROOT)
+    vectors = [
+        vector
+        for name in gen._KAT_FILES
+        for vector in gen.parse_known_answers((kat / name).read_text(encoding="utf-8"))
+    ]
+    gen.verify_known_answers(tables, vectors)  # the genuine tables pass
+
+    for index in range(len(tables["sBoxes"])):
+        mutated = {name: list(values) for name, values in tables.items()}
+        mutated["sBoxes"][index] ^= 1
+        with pytest.raises(SystemExit):
+            gen.verify_known_answers(mutated, vectors)
+
+
+def test_the_des_profile_ships_the_fips_sboxes() -> None:
+    profile = next(p for p in ALL_PROFILES if p.registry_ref == "des")
+    marker = next(m for m in profile.fixed_byte_markers if m.name == "sbox_fips46_3")
+    assert marker.value == DES_SBOXES_FIPS46_3
+    assert len(DES_SBOXES_FIPS46_3) == 8 * 4 * 16
+
+
 @pytest.mark.skipif(
     not list(pathlib.Path("corpus/build").glob("*/*/libcrypto.a")),
     reason="requires the built evaluation corpus (make corpus)",
 )
 def test_the_table_is_actually_present_in_a_real_openssl_build() -> None:
-    """The claim this constant exists to support, checked against a real
-    artifact rather than asserted. Skips cleanly when the corpus has not been
-    built, so CI without it reports a skip instead of a false pass."""
+    """The table is in a real OpenSSL build (skipped without the corpus)."""
     artifacts = sorted(pathlib.Path("corpus/build/openssl").rglob("libcrypto.a"))
     assert artifacts, "openssl corpus artifacts missing"
 

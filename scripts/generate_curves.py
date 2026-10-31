@@ -1,25 +1,15 @@
-"""Generates `x1/curves_generated.py` from the vendored std-curves snapshot.
+"""Generate `x1/curves_generated.py` from the vendored std-curves snapshot (Phase 2).
 
-Phase 2 of `docs/plans/x1-knowledge-base-expansion.md`. Run by hand after a
-new snapshot lands; the generated module is checked in, so nobody needs to
-run this to review a change or to build the package.
+Run after a new snapshot; the output is checked in.
 
     python scripts/generate_curves.py            # regenerate
     python scripts/generate_curves.py --check    # fail if the file is stale
 
-What it does beyond transcription:
-
-- **Deduplicates by parameters, not by name.** P-256, secp256r1 and
-  prime256v1 are one curve with one parameter set; the upstream database
-  lists them separately because three bodies published them. Merging them
-  keeps every standard name as an alias and both OIDs, while scanning the
-  parameters once.
-- **Picks a canonical name deterministically** (NIST > SECG > X9.62 >
-  Brainpool > everything else, then alphabetically), so regenerating from an
-  unchanged snapshot produces a byte-identical file.
-- **Assigns a scan tier.** See `schema.CurveScanTier`: cost is linear in
-  patterns and measured, so only curves real software deploys are scanned by
-  default.
+- Deduplicates by parameters (P-256 = secp256r1 = prime256v1), keeping all
+  names and OIDs.
+- Picks a canonical name deterministically (NIST > SECG > X9.62 > Brainpool
+  > others, then alphabetical).
+- Assigns a scan tier (see `schema.CurveScanTier`).
 """
 
 from __future__ import annotations
@@ -120,10 +110,9 @@ def latest_snapshot() -> Path:
 
 
 def parse_int(raw: object) -> int | None:
-    """std-curves stores integers as hex strings, sometimes signed, sometimes
-    wrapped in `{"raw": ...}`, and extension/tower fields store coefficient
-    *vectors* instead. `None` means "not a plain integer" — the caller turns
-    that into `IDENTITY_ONLY` rather than guessing a value."""
+    """Parse a std-curves integer (hex, maybe signed or `{"raw": ...}`); `None` if not plain.
+
+    The caller treats `None` as `IDENTITY_ONLY`."""
     value = raw.get("raw") if isinstance(raw, dict) else raw
     if isinstance(value, int):
         return value
@@ -141,10 +130,7 @@ def parse_int(raw: object) -> int | None:
 
 
 def _identity_key(curve: dict[str, object], parameters: dict[str, int | None]) -> str:
-    """Two entries describe the same curve when their field, parameters and
-    generator agree. Built as a string so unparsable pieces (extension-field
-    coefficient vectors) still participate rather than collapsing distinct
-    curves together."""
+    """Key for "same curve": field, parameters and generator (as a string, so unparsable parts count)."""
     field = curve.get("field")
     if isinstance(field, dict) and field.get("type") == "Prime":
         # Compare the modulus numerically, never as text. Categories disagree
@@ -339,14 +325,9 @@ def _render_tuple(values: tuple[str, ...]) -> str:
 
 
 def ruff_format(source: str) -> str:
-    """Runs the rendered module through `ruff format` before it is written.
+    """Format the generated module with `ruff format` so `--check` and `make format` agree.
 
-    Without this the generator and the formatter disagree permanently: `make
-    format` reflows the generated file, and `--check` then reports it stale
-    on a snapshot that never changed. Formatting here makes the generated
-    output a fixed point of both tools. If ruff is unavailable the raw
-    rendering is returned — the file is still valid Python, and CI's own
-    format check is what would catch the difference.
+    If ruff is missing, the unformatted (valid) text is returned.
     """
     try:
         completed = subprocess.run(  # noqa: S603 — fixed argv, no shell, developer tool

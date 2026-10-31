@@ -1,9 +1,7 @@
-"""`cbom-wizard` — scan by answering a few questions, get a readable report.
+"""`cbom-wizard`: answer a few questions, get a readable report.
 
-Asks what to scan (a file, or a folder whose files are each scanned), whether
-the report should be detailed, and whether to also save CycloneDX CBOM JSON.
-Every question has a default (press Enter). The same choices can be given as
-flags, which skips the questions:
+Asks what to scan (a file or folder), how detailed the report should be,
+and whether to save CycloneDX JSON. Enter accepts the default. Flags skip the questions:
 
     cbom-wizard                                  # interactive
     cbom-wizard app.jar                          # defaults, no questions

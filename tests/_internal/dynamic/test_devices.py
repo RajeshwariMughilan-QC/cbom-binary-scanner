@@ -1,15 +1,8 @@
-"""Phase F3 gate: the device transport and spawn-gating.
+"""Device transport and spawn-gating tests (Phase F3).
 
-Everything above the `FridaDevice` seam is tested with a fake on every
-platform. Two live tests use the *local* frida device — spawn-gating is not
-an Android-only feature, and the local device speaks the same API, so the
-mechanism is genuinely exercised here rather than only described.
-
-**What these tests deliberately do not claim.** No Android phone or emulator
-is available to this suite, so the USB leg is covered only by the fake. The
-shared code is the same, but "a real device accepted this spawn" is not
-something asserted anywhere below, and `docs/plans/m6-frida-collector.md`
-says so in the same words.
+Everything above `FridaDevice` uses a fake. Two live tests use the local
+frida device. No Android device is available, so the USB path is covered
+only by the fake (also stated in docs/plans/m6-frida-collector.md).
 """
 
 from __future__ import annotations
@@ -96,8 +89,7 @@ def _spec(*launch: str) -> WorkloadSpec:
 
 
 def test_launch_spawns_gated_and_does_not_resume() -> None:
-    """The entire point: the target exists but has executed nothing, so a
-    collector attaching next cannot miss anything it does."""
+    """`launch` spawns gated and does not resume."""
     device = _FakeDevice()
     runner = FridaDeviceRunner(device)
 
@@ -108,9 +100,7 @@ def test_launch_spawns_gated_and_does_not_resume() -> None:
 
 
 def test_the_target_carries_the_device_it_belongs_to() -> None:
-    """A pid on a phone and a pid on this host are both just integers.
-    Without the device id a collector would attach to whichever local
-    process happened to share the number and report it as the target."""
+    """The `AttachTarget` carries its device id."""
     runner = FridaDeviceRunner(_FakeDevice())
 
     target = runner.launch(_spec())
@@ -130,8 +120,7 @@ def test_resume_releases_the_target_exactly_once() -> None:
 
 
 def test_resume_does_not_raise_for_a_target_that_already_exited() -> None:
-    """`runner.py` calls `resume` on every path that reached attach,
-    including one where the target died during it."""
+    """`resume` does not raise for an exited target."""
 
     class _DeadDevice(_FakeDevice):
         def resume(self, pid: int) -> None:
@@ -143,9 +132,7 @@ def test_resume_does_not_raise_for_a_target_that_already_exited() -> None:
 
 
 def test_a_spawn_failure_becomes_an_oserror_naming_the_program() -> None:
-    """`observe._run_one` turns `OSError` into a coverage record. A frida
-    exception type escaping instead would not be caught there, and the run
-    would fail with a traceback rather than an explanation."""
+    """A spawn failure raises `OSError` naming the program (not a frida exception)."""
     device = _FakeDevice(spawn_error=RuntimeError("unable to find executable"))
     runner = FridaDeviceRunner(device)
 
@@ -170,8 +157,7 @@ def test_poll_returns_none_for_a_target_this_runner_does_not_hold() -> None:
 
 
 def test_a_device_that_cannot_be_enumerated_is_assumed_live() -> None:
-    """Reporting a running target as exited ends the run early and loses
-    everything it had not yet produced — the worse of the two errors."""
+    """If processes cannot be listed, the target is assumed alive (ending early is worse)."""
 
     class _OpaqueDevice(_FakeDevice):
         def enumerate_processes(self) -> list[_FakeProcess]:
@@ -223,9 +209,7 @@ needs_frida = pytest.mark.skipif(
 
 @needs_frida
 def test_the_local_device_opens() -> None:
-    """Spawn-gating is not Android-only: the local device provides it for
-    ordinary desktop targets, which is what makes this phase verifiable
-    without hardware."""
+    """The local frida device opens (spawn-gating works without a phone)."""
     device = open_device(DeviceRequest(kind=DeviceKind.LOCAL))
 
     assert device.id == "local"
@@ -239,9 +223,7 @@ def test_an_unknown_device_id_is_refused_rather_than_hanging() -> None:
 
 @needs_frida
 def test_a_gated_target_really_does_not_run_until_resumed(tmp_path: object) -> None:
-    """The guarantee, measured rather than asserted from the API's
-    documentation: a program whose only job is to write a file has not
-    written it while gated, and has once resumed."""
+    """A gated program does not write its file until resumed."""
     from pathlib import Path
 
     assert isinstance(tmp_path, Path)
@@ -304,10 +286,7 @@ class _FakeJobApi:
 
 
 def test_the_job_is_applied_while_the_target_is_still_gated() -> None:
-    """The ordering that makes both guarantees possible at once: frida holds
-    the target at its entry point, so the job is attached before it has run a
-    single instruction — and therefore before it could spawn anything that
-    would escape the job."""
+    """The job is attached while the target is still gated."""
     device = _FakeDevice()
     api = _FakeJobApi()
     runner = ConstrainedDeviceRunner(device, constraints=WindowsJobConstraints(api), policy=_POLICY)
@@ -323,8 +302,7 @@ def test_the_job_is_applied_while_the_target_is_still_gated() -> None:
 
 
 def test_a_target_that_cannot_be_constrained_is_killed_rather_than_resumed() -> None:
-    """An unconstrained target is not the fallback. It is still gated at this
-    point, so killing it means it never executed at all."""
+    """A target that cannot be constrained is killed while still gated."""
     device = _FakeDevice()
     api = _FakeJobApi(fail_on_assign=True)
     runner = ConstrainedDeviceRunner(device, constraints=WindowsJobConstraints(api), policy=_POLICY)
@@ -338,9 +316,7 @@ def test_a_target_that_cannot_be_constrained_is_killed_rather_than_resumed() -> 
 
 
 def test_kill_tree_here_really_is_a_tree_unlike_the_plain_device_runner() -> None:
-    """`FridaDeviceRunner` can only kill the target; the job holds every
-    descendant, and the target was constrained before it could spawn one
-    outside it."""
+    """With a job, `kill_tree` kills all descendants."""
     device = _FakeDevice()
     api = _FakeJobApi()
     runner = ConstrainedDeviceRunner(device, constraints=WindowsJobConstraints(api), policy=_POLICY)
@@ -384,8 +360,7 @@ def test_poll_delegates_to_the_device_runner() -> None:
 
 
 class _FakeConstraints:
-    """A `ProcessConstraints` that records rather than constrains, so the
-    composition's *ordering* is testable on any platform."""
+    """A `ProcessConstraints` that records calls, to test ordering on any platform."""
 
     supports_process_tree_kill = True
 
@@ -409,9 +384,7 @@ class _FakeConstraints:
 
 
 def test_the_target_is_constrained_while_still_gated() -> None:
-    """The sequence that yields both guarantees: spawn gated, constrain
-    while frozen, then resume. Constraining after resume would leave a
-    window in which an unbounded target runs."""
+    """Order is spawn gated, constrain, then resume."""
     device = _FakeDevice()
     constraints = _FakeConstraints()
     runner = ConstrainedDeviceRunner(device, constraints=constraints, policy=_POLICY)
@@ -427,8 +400,7 @@ def test_the_target_is_constrained_while_still_gated() -> None:
 
 
 def test_a_target_that_cannot_be_constrained_is_killed_not_resumed() -> None:
-    """Running someone else's binary without a ceiling is not a fallback.
-    It is still gated here, so killing it means it never executed at all."""
+    """A target that cannot be constrained is killed, not resumed."""
     device = _FakeDevice()
     runner = ConstrainedDeviceRunner(
         device, constraints=_FakeConstraints(fail=True), policy=_POLICY
@@ -471,9 +443,7 @@ def test_constrained_poll_delegates_to_the_device() -> None:
 
 
 def test_an_unknown_platform_has_no_constraints_and_says_so() -> None:
-    """`None` is the honest answer for a host where neither mechanism
-    exists; `observe()` turns it into a coverage record rather than
-    pretending limits were applied."""
+    """An unknown platform has no constraints (`None`)."""
     assert constraints_for("haiku") is None or os.name == "posix"
 
 
@@ -481,8 +451,7 @@ def test_an_unknown_platform_has_no_constraints_and_says_so() -> None:
 
 
 def test_parent_of_a_pid_that_does_not_exist_is_none() -> None:
-    """Portable: on Windows there is no `/proc` at all, which must read as
-    "unknown parent" rather than raising."""
+    """`parent_of` a missing pid is `None` (also on Windows, with no `/proc`)."""
     assert PosixProcessConstraints.parent_of(0x7FFFFFFF) is None
 
 
@@ -495,14 +464,9 @@ posix_only = pytest.mark.skipif(os.name != "posix", reason="prlimit and /proc ar
 
 @posix_only
 def test_prlimit_applies_to_a_process_that_already_exists() -> None:
-    """The mechanism that removed the gating-versus-limits trade-off:
-    `setrlimit` applies at `fork` time and so cannot reach a process frida
-    already spawned, but `prlimit` works on an existing pid.
+    """`prlimit` limits an already-running child.
 
-    Applied to a *child*, deliberately, not to the test runner: lowering a
-    limit is permitted while raising it back needs `CAP_SYS_RESOURCE`, so a
-    test that constrained its own process could not undo it and would leave
-    every later test running under a ceiling it never asked for.
+    Applied to a child, not the test runner, because a lowered limit cannot be raised again.
     """
     import resource
 
@@ -529,9 +493,7 @@ def test_prlimit_applies_to_a_process_that_already_exists() -> None:
 
 @posix_only
 def test_descendants_finds_a_real_child() -> None:
-    """`killpg` is unavailable here — `setpgid` on a frida-gated target
-    fails with `EPERM` because it has already `exec`ed — so descendants are
-    found by reading `/proc`. This is that read, against a real child."""
+    """The `/proc` walk finds a real child process."""
     child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
     try:
         deadline = time.monotonic() + 10
@@ -556,9 +518,7 @@ def test_kill_tree_is_idempotent_on_a_pid_already_gone() -> None:
 
 
 def test_liveness_of_a_non_local_device_never_consults_this_kernel() -> None:
-    """A pid on a phone is not a pid on this host. Consulting local `/proc`
-    for it would let an unrelated local process of the same number answer —
-    reporting a remote target as alive or dead essentially at random."""
+    """Liveness of a remote device's pid never checks local `/proc`."""
     device = _FakeDevice()  # id == "fake-device", i.e. not local
     runner = FridaDeviceRunner(device)
     target = runner.launch(_spec())
@@ -572,9 +532,7 @@ def test_liveness_of_a_non_local_device_never_consults_this_kernel() -> None:
 
 @posix_only
 def test_a_zombie_counts_as_exited() -> None:
-    """The target is a child of this process and nothing here reaps it, so
-    it lingers in `/proc` after exiting. A bare existence check would never
-    report the run as finished."""
+    """A zombie child counts as exited."""
     from cbom_binary_scanner._internal.dynamic.devices import _posix_liveness
 
     child = subprocess.Popen([sys.executable, "-c", "pass"])

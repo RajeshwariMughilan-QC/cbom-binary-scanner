@@ -1,18 +1,9 @@
-"""Phase L2 on Mach-O — a different format problem, not a port of the ELF one.
+"""Phase L2 on Mach-O: offset -> function name.
 
-An ELF symbol carries `st_size`, so containment is exact. Mach-O's `nlist`
-has **no size field at all**, so bounding a symbol by the next one would be
-nearest-preceding under another name — which `symbols.py` refuses everywhere
-else, for the reason D14 made concrete.
-
-`LC_FUNCTION_STARTS` resolves it for code: the linker emits every function's
-exact start so a debugger can recover boundaries without guessing, which
-makes the extent derived rather than inferred. Data symbols have no
-equivalent, so they match their own address and nothing more — a narrower
-claim, and the honest one.
-
-Run against the two real `.dylib` fixtures, cross-compiled with clang+lld
-(see `test_macho.py`), not against anything synthesised here.
+`nlist` has no size field, so bounding a symbol by the next one would be
+nearest-preceding guessing. `LC_FUNCTION_STARTS` gives exact function
+starts, so code extents are derived. Data symbols match only their own
+address. Uses the real dylib fixtures from `test_macho.py`.
 """
 
 from __future__ import annotations
@@ -28,7 +19,7 @@ _FIXTURES = Path(__file__).parent.parent.parent / "fixtures" / "native"
 _CRYPTO = _FIXTURES / "libcryptofixture.dylib"
 _HELPER = _FIXTURES / "libhelpercrypto.dylib"
 
-_needs_lief = pytest.mark.skipif(not lief_available(), reason="the `macho` extra is absent")
+_needs_lief = pytest.mark.skipif(not lief_available(), reason="lief is not installed")
 
 
 def test_mach_o_magics_are_recognised_and_others_are_not() -> None:
@@ -53,8 +44,7 @@ def test_a_function_resolves_by_address_in_a_real_dylib() -> None:
 
 @_needs_lief
 def test_function_extents_come_from_LC_FUNCTION_STARTS() -> None:
-    """The whole point: a function covers a range, not just its entry point,
-    and that range is read from the load command rather than guessed."""
+    """Function extents come from `LC_FUNCTION_STARTS`, not guessing."""
     data = _CRYPTO.read_bytes()
     index = build_symbol_index(data)
 
@@ -83,8 +73,7 @@ def test_a_second_dylib_resolves_independently() -> None:
 
 @_needs_lief
 def test_imported_symbols_are_not_treated_as_locations() -> None:
-    """`_CCCryptorCreate` is undefined here — it names a dependency, not a
-    place in this binary, and reporting it as a location would be wrong."""
+    """Undefined imports (`_CCCryptorCreate`) are not locations."""
     data = _CRYPTO.read_bytes()
     index = build_symbol_index(data)
 

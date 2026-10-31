@@ -1,6 +1,4 @@
-"""oid_to_der is checked against the exact DER byte sequences already cited
-in cbom-scanner-development-context.md §7.4 — independent, pre-existing
-values from a different context, not re-derived here."""
+"""`oid_to_der` tests against the DER bytes cited in cbom-scanner-development-context.md §7.4."""
 
 from __future__ import annotations
 

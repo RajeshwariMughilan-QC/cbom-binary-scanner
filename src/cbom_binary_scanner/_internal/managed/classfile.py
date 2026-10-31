@@ -1,21 +1,12 @@
-"""JVM `.class` file parsing (JVM Specification §4) — constant pool, fields
-(with `ConstantValue` attributes), and method bytecode, disassembled far
-enough to support the cross-class resolver (`resolver.py`).
+"""JVM `.class` parser (JVM Spec §4): constant pool, fields, method bytecode.
 
-This is not a general-purpose bytecode disassembler. It produces a flat
-`Insn` stream per method covering exactly the instructions the resolver
-needs (`ldc`, `getstatic`, the four `invoke*` forms, `astore`/`aload`,
-`new`, `areturn`, plus the integer constants/locals and `invokedynamic` string
-concatenation recipes that carry key sizes and algorithm names) and folds everything
-else into a generic `other`/`other_local_store` instruction — enough to correctly track byte offsets
-(via `jvm_opcodes.py`'s complete length table) and to know when a local
-variable slot has been overwritten by something the resolver can't
-interpret, without attempting to represent every JVM instruction.
+Produces an `Insn` list per method with the instructions the resolver needs
+(`ldc`, `getstatic`, `invoke*`, `astore`/`aload`, `new`, `areturn`, int
+constants/locals, `invokedynamic` string concatenation). Everything else
+becomes `other`/`other_local_store`, which is enough to keep offsets right
+and know when a local slot was overwritten.
 
-**All input is hostile by this project's own standard.** Every parse
-returns `None`/an empty result on malformed input rather than raising —
-never a crash, matching `native/elf.py` and `dispatch/pe_structure.py`'s
-established pattern for untrusted binary formats.
+Malformed input returns `None` or an empty result, never raises.
 """
 
 from __future__ import annotations
@@ -61,10 +52,7 @@ class _RawConstant:
 
 @dataclass(frozen=True)
 class MemberRef:
-    """A resolved Fieldref/Methodref/InterfaceMethodref: which class it
-    belongs to and its name — enough for the resolver to match against
-    known JCA factory methods or to look up a field/method elsewhere in
-    the same artifact."""
+    """A resolved field or method reference: owning class and name."""
 
     owner_internal_name: str  # e.g. "javax/crypto/Cipher"
     member_name: str
@@ -145,8 +133,7 @@ class ParsedClass:
 
 
 class _Cursor:
-    """Bounds-checked big-endian reader — every read raises `_Truncated`
-    instead of indexing past the end, caught once at the top of `parse_class`."""
+    """Bounds-checked big-endian reader; raises `_Truncated`, caught in `parse_class`."""
 
     __slots__ = ("data", "pos")
 
@@ -248,8 +235,7 @@ _DESCRIPTOR_PARAM = re.compile(r"\[*(?:[BCDFIJSZ]|L[^;]*;)")
 def _parse_bootstrap_methods(
     cursor: _Cursor, utf8: dict[int, str]
 ) -> list[tuple[int, tuple[int, ...]]]:
-    """The class-level `BootstrapMethods` attribute: (method handle index, argument
-    constant indices) per bootstrap method. Empty when the class has none."""
+    """`BootstrapMethods` entries: (method handle index, argument indices). Empty if absent."""
     found: list[tuple[int, tuple[int, ...]]] = []
     for _ in range(cursor.u2()):
         name = utf8.get(cursor.u2(), "")
@@ -270,9 +256,9 @@ def _concat_recipes(
     string_values: dict[int, str],
     int_values: dict[int, int],
 ) -> dict[int, str | None]:
-    """bootstrap index -> the finished concatenation recipe, or `None` when the
-    bootstrap is `makeConcat` (no recipe: every argument, in order) — absent from the
-    result for any other bootstrap method."""
+    """Bootstrap index -> string-concat recipe.
+
+    `None` for `makeConcat` (all arguments in order); other bootstraps are omitted."""
     recipes: dict[int, str | None] = {}
     for index, (handle, args) in enumerate(bootstraps):
         entry = raw_pool.get(handle)
@@ -618,10 +604,9 @@ _RETURNS = frozenset(range(0xAC, 0xB2)) | {op.ATHROW}  # ireturn..return, athrow
 
 
 def _branch_info(opcode: int, code: bytes, offset: int) -> tuple[tuple[int, ...], bool]:
-    """(absolute jump targets, whether control cannot fall through) for one instruction.
+    """`(jump targets, cannot fall through)` for one instruction.
 
-    Operand bounds were already checked by `jvm_opcodes.instruction_length`, which the
-    caller consulted first; a target outside the method is dropped rather than followed.
+    Operands are already bounds-checked; targets outside the method are dropped.
     """
     size = len(code)
     if opcode in _CONDITIONAL_BRANCHES:

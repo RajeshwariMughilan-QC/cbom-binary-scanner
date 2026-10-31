@@ -1,40 +1,20 @@
-"""N3b — the limb-aware bignum scanner (architecture doc §7, Tier N3b).
+"""N3b: limb-aware big-integer constant scanner (architecture doc §7).
 
-Scans raw bytes for every materialized representation of every profile's
-big-integer constants — YARA (N3) handles the cheap exact-byte-table cases
-(AES S-box, SHA-256 constants); this is "the rest": asymmetric/curve
-constants whose storage layout varies by implementation.
+YARA (N3) covers exact byte tables (AES S-box, SHA-256 constants). This
+covers asymmetric and curve constants, whose layout varies by implementation.
 
-**A real-world nuance worth stating plainly, found while testing this
-against the Phase 0 corpus:** ``LE64_LIMBS`` and ``LE32_LIMBS`` reduce to
-the *same bytes* as a flat little-endian encoding whenever the value's byte
-length already divides evenly into both limb widths (confirmed: Curve25519's
-prime hits both representations at the identical offset in
-``corpus/build/libsodium/gcc-O2/libsodium.a``). They only diverge from a
-flat encoding — and from each other — when an implementation stores the
-value in an *over-allocated* limb count (e.g. a 255-bit prime in five
-64-bit limbs, with the top limb padded), which real multi-precision
-libraries do for alignment/register-count reasons.
+`LE64_LIMBS` and `LE32_LIMBS` equal flat little-endian when the byte length
+divides both limb sizes (e.g. Curve25519's prime in libsodium). They differ
+only for over-allocated limbs (top limb padded).
 
-**Over-allocated scanning was measured and deliberately not shipped.** This
-was an open item for several phases, so it was settled the way this project
-settles constant questions — against the corpus rather than by reasoning.
-Padding every constant up to the next one and two extra limbs at both 32-
-and 64-bit widths yields 237 additional patterns, of which 60 genuinely
-occur in real artifacts: mbedTLS stores the brainpool and P-192/P-224
-parameters over-allocated, BoringSSL and libsodium store Curve25519's order
-that way, and OpenSSL does it for P-224's prime. So the phenomenon is real
-and the representation is right.
-
-It still adds **zero new algorithm identities across all 81 corpus
-artifacts**, because every over-allocated copy sits in the same binary as a
-tightly-packed one for the same curve — the padded layout is an additional
-occurrence of a finding already made, not a finding. The cost would be a
-~60% increase in N3b scan time for no change in what is detected, so it is
-not on the default path. Worth revisiting only for an artifact class that
-stores constants *exclusively* over-allocated, which none in the corpus
-does. Only `LE64_LIMBS` was ever worth considering: of 114 padded matches,
-113 were LE64 and one was big-endian.
+Over-allocated scanning was measured and not shipped:
+- 237 extra patterns; 60 occur in the corpus (mbedTLS brainpool/P-192/P-224,
+  BoringSSL and libsodium Curve25519 order, OpenSSL P-224 prime).
+- Zero new algorithms across all 81 corpus artifacts: each padded copy sits
+  beside a packed one.
+- About 60% more N3b scan time.
+Revisit only for artifacts that store constants exclusively over-allocated.
+(113 of 114 padded matches were LE64.)
 """
 
 from __future__ import annotations
@@ -144,22 +124,11 @@ def _find_all(data: bytes, pattern: bytes) -> list[int]:
 def _pattern_table(
     profiles: tuple[DetectionProfile, ...],
 ) -> tuple[tuple[bytes, tuple[tuple[str, str, Representation, bool], ...]], ...]:
-    """Distinct byte pattern -> every claim that pattern satisfies.
+    """Distinct byte pattern -> every claim it satisfies.
 
-    Two savings, both measured rather than assumed on a 10 MiB buffer with
-    the compiled curve set loaded:
-
-    - **Search each distinct pattern once.** 422 (profile, constant,
-      representation) claims collapse to 292 distinct byte strings, because
-      of exactly the equivalence this module's docstring documents:
-      ``LE64_LIMBS`` and ``LE32_LIMBS`` *are* a flat little-endian encoding
-      whenever the byte length divides evenly into both limb widths. Search
-      cost falls by ~31% and not one hit is lost — a pattern that matches
-      still reports every claim that produced it, so the emitted evidence
-      is byte-for-byte what it was before.
-    - **Build the table once per profile set, not once per file.** A scan
-      of a thousand-file archive was re-materializing every constant a
-      thousand times. Cheap per call (~1 ms) and pure waste at scale.
+    - Each distinct pattern is searched once: 422 claims collapse to 292
+      patterns (limb layouts often equal flat LE), ~31% faster, same output.
+    - Built once per profile set, not per file.
     """
     claims: dict[bytes, list[tuple[str, str, Representation, bool]]] = {}
     for profile in profiles:

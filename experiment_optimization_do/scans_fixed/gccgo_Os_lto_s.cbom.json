@@ -1,0 +1,272 @@
+{
+ "file": "gccgo_Os_lto_s",
+ "scanned_seconds": 4.7,
+ "findings": [
+  {
+   "name": "AES",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "family": "AES",
+   "primitive": "block-cipher",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.data"
+   ]
+  },
+  {
+   "name": "curve25519",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "key-agree",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "sha-384",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "locations": [
+    "gccgo_Os_lto_s!.data",
+    "gccgo_Os_lto_s!.rodata",
+    "gccgo_Os_lto_s!.text"
+   ]
+  },
+  {
+   "name": "sha-512-224",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "locations": [
+    "gccgo_Os_lto_s!.data",
+    "gccgo_Os_lto_s!.rodata",
+    "gccgo_Os_lto_s!.text"
+   ]
+  },
+  {
+   "name": "sha-512-256",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "locations": [
+    "gccgo_Os_lto_s!.data",
+    "gccgo_Os_lto_s!.rodata",
+    "gccgo_Os_lto_s!.text"
+   ]
+  },
+  {
+   "name": "sha-512",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.data",
+    "gccgo_Os_lto_s!.rodata"
+   ]
+  },
+  {
+   "name": "des",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "family": "DES",
+   "primitive": "block-cipher",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.rodata"
+   ]
+  },
+  {
+   "name": "ed25519",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "primitive": "signature",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.rodata"
+   ]
+  },
+  {
+   "name": "p-224",
+   "type": "algorithm",
+   "confidence": "medium",
+   "primitive": "key-agree",
+   "locations": [
+    "gccgo_Os_lto_s!.rodata"
+   ]
+  },
+  {
+   "name": "secp384r1",
+   "type": "algorithm",
+   "confidence": "medium",
+   "primitive": "key-agree",
+   "locations": [
+    "gccgo_Os_lto_s!.rodata"
+   ]
+  },
+  {
+   "name": "secp521r1",
+   "type": "algorithm",
+   "confidence": "medium",
+   "primitive": "key-agree",
+   "locations": [
+    "gccgo_Os_lto_s!.rodata"
+   ]
+  },
+  {
+   "name": "md5",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "family": "MD5",
+   "primitive": "hash",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.rodata",
+    "gccgo_Os_lto_s!.text"
+   ]
+  },
+  {
+   "name": "sha-1",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "family": "SHA-1",
+   "primitive": "hash",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.text"
+   ]
+  },
+  {
+   "name": "poly1305",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "family": "Poly1305",
+   "primitive": "mac",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.text"
+   ]
+  },
+  {
+   "name": "dsa",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "DSA",
+   "primitive": "signature",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "ecdsa",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "ECDSA",
+   "primitive": "signature",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "hmac",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "mac",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "csprng",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "drbg",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "rc4",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "RC4",
+   "primitive": "stream-cipher",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "rsa",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "pke",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "sha-256",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.data"
+   ]
+  },
+  {
+   "name": "tls",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "other",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "x.509",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "other",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  },
+  {
+   "name": "chacha20",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "primitive": "stream-cipher",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.text"
+   ]
+  },
+  {
+   "name": "chacha20-poly1305",
+   "type": "algorithm",
+   "confidence": "very_high",
+   "primitive": "ae",
+   "locations": [
+    "gccgo_Os_lto_s",
+    "gccgo_Os_lto_s!.text"
+   ]
+  },
+  {
+   "name": "hkdf",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "HKDF",
+   "primitive": "kdf",
+   "locations": [
+    "gccgo_Os_lto_s"
+   ]
+  }
+ ]
+}

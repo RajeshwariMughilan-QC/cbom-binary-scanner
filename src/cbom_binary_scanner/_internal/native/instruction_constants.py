@@ -1,51 +1,36 @@
-"""N3c — algorithms identified from constants carried *in instructions*.
+"""N3c: identify algorithms from constants inside instructions.
 
-N3 (`constants.py`) finds a constant only as one contiguous byte table. A
-compiler rarely leaves a hash's initial values or round constants that way: it
-emits them as instruction operands, one word per instruction. Measured on the
-corpus, MD5's 64-word sine table occurs contiguously in 0 of 52 stripped
-archives while every one of its words is present in the code — so stripped MD5,
-SHA-1, SHA-224/384/512-t, RIPEMD-160, SipHash and Poly1305 were invisible. See
-docs/research/0006-instruction-constant-identification.md for the prior art
-(capa's function-scoped `number:`/`offset:` rules, findcrypt's YARA) this
-follows, and where it deliberately goes further.
+N3 finds constants only as contiguous byte tables, but compilers emit them as
+instruction operands. MD5's 64-word table is contiguous in 0 of 52 stripped
+corpus archives, so stripped MD5, SHA-1, SHA-224/384/512-t, RIPEMD-160,
+SipHash and Poly1305 were missed. Prior art (capa, findcrypt):
+docs/research/0006-instruction-constant-identification.md.
 
 How it works:
-
-- **Operand values, decoded.** Capstone disassembles each function and every
-  immediate *and* memory displacement is collected — compilers fold MD5's
-  additive constants into `lea r, [r + r + disp32]`, a displacement (capa's
-  `offset:` feature). On Arm, where a 32-bit constant is never contiguous
-  bytes, `MOVZ/MOVK/MOVN` (AArch64) and `MOVW/MOVT` (Arm32) are reassembled per
-  register and PC-relative literal-pool loads are read from the pool.
-- **Function scope.** Rules are evaluated per function (`functions.py`: unwind
-  tables, falling back to one scope per executable section), as capa's are, so
-  constants scattered across unrelated code never add up to a match.
-- **Width-exact values.** A 32-bit rule matches only operands that are 32-bit
-  quantities; a 64-bit rule only genuinely 64-bit ones. Otherwise SHA-512's
-  initial value, whose high halves *are* SHA-256's initial value, would report
-  SHA-256 on every SHA-512 build. On 32-bit targets a 64-bit word counts when
-  both of its halves occur in the same function.
-- **Distinguishing words only.** Each rule is built from constants one
-  algorithm alone uses; shared ones (the MD-family initial values, SHA-512's
-  and BLAKE2b's identical initial values, SHA-256's and BLAKE2s's) name nothing
-  here.
-- **An exact prefilter on x86.** An x86 operand value is stored little-endian
-  inside the instruction, so a function whose bytes do not contain enough of a
-  rule's words cannot match and is never disassembled. Arm is always decoded.
+- Operand values: Capstone collects immediates and memory displacements
+  (MD5 constants end up in `lea` displacements). On Arm, `MOVZ/MOVK/MOVN`
+  and `MOVW/MOVT` pairs are reassembled and literal-pool loads are read.
+- Function scope: rules apply per function (`functions.py`), as in capa.
+- Exact widths: 32-bit rules match only 32-bit operands, 64-bit only 64-bit,
+  since SHA-512's IV contains SHA-256's. On 32-bit targets a 64-bit word
+  counts if both halves appear in one function.
+- Distinguishing words only: constants shared between algorithms (MD-family
+  IVs, SHA-512/BLAKE2b, SHA-256/BLAKE2s) are not used.
+- x86 prefilter: functions whose bytes lack enough rule words are not
+  disassembled. Arm is always decoded.
 """
 
 from __future__ import annotations
 
 import bisect
 import importlib.util
-import struct
 from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
 
-from cbom_binary_scanner._internal.native.ar_archive import is_archive
-from cbom_binary_scanner._internal.native.functions import FunctionScope, function_scopes
+from cbom_binary_scanner._internal.native.ar_archive import archive_members, is_archive
+from cbom_binary_scanner._internal.native.binary_image import ImageFormat, read_image
+from cbom_binary_scanner._internal.native.functions import FunctionScope, code_scopes
 from cbom_binary_scanner._internal.x1 import derivations as d
 
 _M32 = 0xFFFFFFFF
@@ -57,8 +42,7 @@ _MAX_SCOPE_BYTES = 1 << 20
 
 @dataclass(frozen=True)
 class OperandRule:
-    """`registry_ref` is named when at least `min_distinct` of `words` occur as
-    operand values inside one function and none of `vetoed` do."""
+    """Names `registry_ref` if `min_distinct` of `words`, and no `vetoed`, occur in one function."""
 
     name: str
     registry_ref: str
@@ -89,12 +73,12 @@ def _words(raw: bytes, width: int) -> frozenset[int]:
 
 @cache
 def operand_rules() -> tuple[OperandRule, ...]:
-    """Thresholds are quorums, not exact counts: a real implementation carries
-    every word, but one split across helper functions, or with a word folded
-    into a different operand form, still carries most of them."""
+    """The rules. Thresholds are quorums, so implementations split across helpers still match."""
     _, ripemd_right = d.compute_ripemd160_round_constants()
     ripemd_exclusive = frozenset(w for w in ripemd_right if w) | {0xA953FD4E}
     poly_halves, poly_limbs = d.compute_poly1305_clamp_words()
+    salsa_sigma = d.compute_salsa20_constant_words(d.SALSA20_SIGMA)
+    salsa_tau = d.compute_salsa20_constant_words(d.SALSA20_TAU)
     return (
         # MD5's sine table: 64 words no other algorithm uses (RFC 1321 §3.4).
         OperandRule("md5-sine-table", "md5", _words(d.compute_md5_t_table(), 32), 32, 12),
@@ -159,6 +143,25 @@ def operand_rules() -> tuple[OperandRule, ...]:
         # with this exact shape has no other known use.
         OperandRule("poly1305-clamp-64", "poly1305", frozenset(poly_halves), 64, 1),
         OperandRule("poly1305-clamp-26bit-limbs", "poly1305", frozenset(poly_limbs), 32, 4),
+        # The Salsa20/ChaCha block constants as the state's first words — the
+        # form `-Os` leaves them in, where `-O2` keeps a 16-byte table that
+        # N3 matches. All four words: each alone is just four ASCII letters.
+        OperandRule(
+            "salsa20-family-sigma",
+            "salsa20-family",
+            frozenset(salsa_sigma),
+            32,
+            4,
+            packed=_packed_pairs(salsa_sigma),
+        ),
+        OperandRule(
+            "salsa20-family-tau",
+            "salsa20-family",
+            frozenset(salsa_tau),
+            32,
+            4,
+            packed=_packed_pairs(salsa_tau),
+        ),
     )
 
 
@@ -195,55 +198,37 @@ _PE_MACHINES = {
 _MACHO_CPUS = {0x01000007: ("x64", 64), 0x0100000C: ("arm64", 64), 7: ("x86", 32)}
 
 
-def _arch_of(image: bytes) -> tuple[_Arch, ...]:
-    """Every decoding mode worth trying for one image; empty when unsupported.
-    Arm32 ELF code may be Arm or Thumb and a stripped file does not say which,
-    so both are decoded — a rule's quorum is what a misdecoded stream would
-    have to satisfy by chance."""
-    try:
-        if image[:4] == b"\x7fELF" and len(image) >= 20:
-            endian = "<" if image[5] == 1 else ">"
-            (machine,) = struct.unpack_from(endian + "H", image, 18)
-            if image[5] != 1:
-                return ()  # big-endian targets: no decoder wired yet
-            found = _ELF_MACHINES.get(machine)
-            if found is None:
-                return ()
-            if found[0] == "arm":
-                return (_Arch("arm", 32), _Arch("thumb", 32))
-            return (_Arch(*found),)
-        if image[:2] == b"MZ" and len(image) >= 0x40:
-            (pe_offset,) = struct.unpack_from("<I", image, 0x3C)
-            if image[pe_offset : pe_offset + 4] != b"PE\x00\x00":
-                return ()
-            (machine,) = struct.unpack_from("<H", image, pe_offset + 4)
-            found = _PE_MACHINES.get(machine)
-            return (_Arch(*found),) if found else ()
-        if image[:4] in (b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe") and len(image) >= 8:
-            (cpu,) = struct.unpack_from("<I", image, 4)
-            found = _MACHO_CPUS.get(cpu)
-            return (_Arch(*found),) if found else ()
-    except struct.error:
-        return ()
+def _arch_of(data: bytes, base: int = 0, size: int | None = None) -> tuple[_Arch, ...]:
+    """Decoding modes to try for the image at `base`; empty if unsupported.
+
+    Arm32 code may be Arm or Thumb, so both are tried; quorums make chance matches unlikely."""
+    image = read_image(data, base, size)
+    if image is not None and image.format is ImageFormat.ELF:
+        if not image.little_endian:
+            return ()  # big-endian targets: no decoder wired yet
+        found = _ELF_MACHINES.get(image.machine)
+        if found is None:
+            return ()
+        if found[0] == "arm":
+            return (_Arch("arm", 32), _Arch("thumb", 32))
+        return (_Arch(*found),)
+    if image is not None:
+        found = _PE_MACHINES.get(image.machine)
+        return (_Arch(*found),) if found else ()
+    head = data[base : base + 8]
+    if head[:4] in (b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe") and len(head) == 8:
+        found = _MACHO_CPUS.get(int.from_bytes(head[4:8], "little"))
+        return (_Arch(*found),) if found else ()
     return ()
 
 
 def _arch_regions(data: bytes) -> list[tuple[int, int, tuple[_Arch, ...]]]:
-    """`(start, end, modes)` over `data`: one region, or one per archive member,
-    since a static library's members each carry their own ELF header."""
+    """`(start, end, modes)` over `data`: one region, or one per archive member."""
     if not is_archive(data):
         return [(0, len(data), _arch_of(data))]
-    regions = []
-    cursor = 8
-    while cursor + 60 <= len(data):
-        raw_size = data[cursor + 48 : cursor + 58].decode("ascii", "replace").strip()
-        if not raw_size.isdigit():
-            break
-        size = int(raw_size)
-        body = cursor + 60
-        regions.append((body, body + size, _arch_of(data[body : body + size])))
-        cursor = body + size + (size % 2)
-    return regions
+    return [
+        (m.start, m.start + m.size, _arch_of(data, m.start, m.size)) for m in archive_members(data)
+    ]
 
 
 # --- Operand extraction --------------------------------------------------------
@@ -251,8 +236,7 @@ def _arch_regions(data: bytes) -> list[tuple[int, int, tuple[_Arch, ...]]]:
 
 @dataclass
 class _Operands:
-    """Operand values seen in one function, by width, with where each first
-    appeared."""
+    """Operand values seen in one function, by width, with first-seen positions."""
 
     w32: dict[int, int]
     w64: dict[int, int]
@@ -415,8 +399,7 @@ def _operands_of(data: bytes, scope: FunctionScope, arch: _Arch) -> _Operands:
 
 @cache
 def _prefilter_patterns() -> tuple[tuple[bytes, int], ...]:
-    """(little-endian pattern, rule index) for every rule word. A 64-bit word
-    also contributes its two halves, which is how a 32-bit build carries it."""
+    """`(LE pattern, rule index)` per rule word, plus both halves of 64-bit words."""
     patterns: list[tuple[bytes, int]] = []
     for index, rule in enumerate(operand_rules()):
         for word in rule.words:
@@ -433,8 +416,7 @@ def _prefilter_patterns() -> tuple[tuple[bytes, int], ...]:
 
 
 def _candidate_scopes(data: bytes, scopes: tuple[FunctionScope, ...]) -> set[int]:
-    """Indices of scopes holding, as raw bytes, at least a quorum of some
-    rule's words (counting a 64-bit word once either way it is carried)."""
+    """Indexes of scopes whose raw bytes hold a quorum of some rule's words."""
     starts = [s.start for s in scopes]
     counts: dict[tuple[int, int], set[bytes]] = {}
     rules = operand_rules()
@@ -481,10 +463,35 @@ def _match(scope: FunctionScope, operands: _Operands) -> Iterator[InstructionCon
         )
 
 
+# A scope too large to decode at once is cut into windows this size, overlapping
+# so that a function up to `_WINDOW_OVERLAP` lies whole inside one. Small windows
+# also let the x86 prefilter skip the code that holds no rule words.
+_WINDOW_BYTES = 32 << 10
+_WINDOW_OVERLAP = 16 << 10
+
+
+def _windowed(scopes: tuple[FunctionScope, ...]) -> tuple[FunctionScope, ...]:
+    """Scopes larger than `_MAX_SCOPE_BYTES` cut into overlapping windows.
+
+    Only a whole section, or code no unwind entry covers, is that large: a Go
+    binary's `.text` (no `.eh_frame`) is tens of MiB, and decoding just its first
+    MiB missed MD5 and SHA-1 past it. Windows keep every byte decoded."""
+    out: list[FunctionScope] = []
+    step = _WINDOW_BYTES - _WINDOW_OVERLAP
+    for scope in scopes:
+        if scope.end - scope.start <= _MAX_SCOPE_BYTES:
+            out.append(scope)
+            continue
+        for start in range(scope.start, scope.end - _WINDOW_OVERLAP, step):
+            out.append(FunctionScope(start, min(start + _WINDOW_BYTES, scope.end), scope.source))
+    return tuple(out)
+
+
 def scan_instruction_constants(data: bytes) -> tuple[InstructionConstantHit, ...]:
-    """Every rule satisfied inside one function of `data`. Requires the
-    optional `capstone` dependency — check `capstone_available()` first."""
-    scopes = function_scopes(data)
+    """Every rule satisfied inside one function of `data`.
+
+    Requires optional `capstone`; check `capstone_available()` first."""
+    scopes = _windowed(code_scopes(data))
     if not scopes:
         return ()
     regions = _arch_regions(data)

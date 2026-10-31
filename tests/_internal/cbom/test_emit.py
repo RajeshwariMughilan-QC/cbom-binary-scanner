@@ -1,6 +1,4 @@
-"""`emit_cbom()` end-to-end against a real scan, through the top-level
-public `cbom_binary_scanner` package surface (not just the internal
-`_internal.cbom` modules directly)."""
+"""End-to-end `emit_cbom()` tests on a real scan, through the public package."""
 
 from __future__ import annotations
 
@@ -86,8 +84,7 @@ def _components_by_name(output: dict[str, object]) -> dict[str, dict[str, object
 
 
 def test_rsa_key_sizes_are_distinct_components_with_a_parameter_set(tmp_path: Path) -> None:
-    """RSA-1024 and RSA-4096 used to be one `RSA` asset: the key size lives in a
-    different call (`initialize`) from the algorithm name (`getInstance`)."""
+    """RSA-1024 and RSA-4096 are separate components, each with its parameter set."""
     import zipfile
 
     archive = tmp_path / "params.jar"

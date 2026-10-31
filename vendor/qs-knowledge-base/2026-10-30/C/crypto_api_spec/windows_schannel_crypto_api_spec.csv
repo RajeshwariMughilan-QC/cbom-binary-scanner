@@ -1,0 +1,10 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg,direction_arg,output_arg
+windows_schannel,sspi.h,AcquireCredentialsHandle,decision_point,tls,,"gets TLS credentials when its 2nd argument is UNISP_NAME / SCHANNEL_NAME; the protocols, algorithms and flags are in the SCHANNEL_CRED / SCH_CREDENTIALS struct of its 5th argument",TLS,function_name,,,
+windows_schannel,sspi.h,AcquireCredentialsHandleA,decision_point,tls,,"gets TLS credentials when its 2nd argument is UNISP_NAME / SCHANNEL_NAME; the protocols, algorithms and flags are in the SCHANNEL_CRED / SCH_CREDENTIALS struct of its 5th argument",TLS,function_name,,,
+windows_schannel,sspi.h,AcquireCredentialsHandleW,decision_point,tls,,"gets TLS credentials when its 2nd argument is UNISP_NAME / SCHANNEL_NAME; the protocols, algorithms and flags are in the SCHANNEL_CRED / SCH_CREDENTIALS struct of its 5th argument",TLS,function_name,,,
+windows_schannel,sspi.h,InitializeSecurityContext,decision_point,tls,,the client side of a Schannel TLS handshake on the credentials in its 1st argument,TLS,function_name,1,,
+windows_schannel,sspi.h,InitializeSecurityContextA,decision_point,tls,,the client side of a Schannel TLS handshake on the credentials in its 1st argument,TLS,function_name,1,,
+windows_schannel,sspi.h,InitializeSecurityContextW,decision_point,tls,,the client side of a Schannel TLS handshake on the credentials in its 1st argument,TLS,function_name,1,,
+windows_schannel,sspi.h,AcceptSecurityContext,decision_point,tls,,the server side of a Schannel TLS handshake on the credentials in its 1st argument,TLS,function_name,1,,
+windows_schannel,sspi.h,EncryptMessage,event,,encrypt,encrypts a TLS record on an established Schannel context,,,1,,
+windows_schannel,sspi.h,DecryptMessage,event,,decrypt,decrypts a TLS record on an established Schannel context,,,1,,

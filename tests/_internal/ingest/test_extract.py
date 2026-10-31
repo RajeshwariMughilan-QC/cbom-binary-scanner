@@ -1,8 +1,6 @@
-"""Extraction tests use real zip/tar files built with stdlib zipfile/tarfile
-at test time — genuine archive bytes, not mocked streams. Budget limits are
-exercised by deliberately setting them low against real (small) archives
-rather than constructing an actual multi-gigabyte bomb, which is the
-standard way to unit-test a bound without paying its cost."""
+"""Extraction tests on real zip/tar files built at test time.
+
+Limits are tested by setting them low, not by building real bombs."""
 
 from __future__ import annotations
 
@@ -21,10 +19,7 @@ from cbom_binary_scanner._internal.ingest.extract import ExtractLimits, extract_
 
 
 def _hide_module(monkeypatch: pytest.MonkeyPatch, missing_name: str) -> None:
-    """Makes `importlib.util.find_spec(missing_name)` report "not
-    installed" without actually uninstalling anything — the same technique
-    `native/test_unpack.py` uses for a missing `upx` binary (there via
-    `shutil.which`), applied to a missing optional Python package instead."""
+    """Make `find_spec(missing_name)` report "not installed" without uninstalling it."""
     real_find_spec = importlib.util.find_spec
 
     def fake_find_spec(name: str, *args: object, **kwargs: object) -> ModuleSpec | None:
@@ -99,10 +94,7 @@ def test_non_archive_leaf_file_is_recorded_as_itself(tmp_path: Path) -> None:
 def test_member_name_never_becomes_a_filesystem_path_zip_slip_is_structurally_moot(
     tmp_path: Path,
 ) -> None:
-    """A malicious entry name (../../etc/whatever) is recorded verbatim in
-    the containment chain for visibility, but never used to build a real
-    path — so there is nothing to "escape". Confirms every written file
-    stays inside out_dir regardless of the entry name."""
+    """A `../../` member name is kept in the chain but every file stays inside `out_dir`."""
     archive = tmp_path / "evil.zip"
     _make_zip(archive, {"../../../etc/passwd": b"pwned?"})
     out_dir = tmp_path / "out"
@@ -183,12 +175,10 @@ def test_bad_zip_flags_extract_error_without_raising(tmp_path: Path) -> None:
 
 
 def _zip_with_bad_first_member(path: Path, patch: str) -> None:
-    """A real two-member zip whose *first* member is made unreadable by
-    patching its headers the way real-world archives arrive: the
-    encrypted-flag bit (WinZip/ZipCrypto), an unsupported compression method
-    (99 = WinZip AES), or a corrupt deflate stream. The second member stays
-    intact so the test can tell "skipped one member" from "abandoned the
-    archive"."""
+    """Two-member zip whose first member is unreadable.
+
+    Patched to be encrypted (ZipCrypto), use method 99 (WinZip AES), or have a
+    corrupt deflate stream. The second member is intact."""
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("bad.class", b"x" * 4096)
         zf.writestr("good.class", b"good-bytes")
@@ -264,9 +254,7 @@ def test_truncated_compressed_tar_keeps_what_was_read_and_flags_the_rest(
 def test_environment_failures_and_bugs_are_not_disguised_as_bad_input(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, error: BaseException, kind: str
 ) -> None:
-    """Only *input* problems become an EXTRACT_ERROR flag. A full disk, or a
-    RecursionError (a RuntimeError subclass, but a bug), must still surface —
-    a coverage flag would report a broken scanner as an odd archive."""
+    """Disk-full errors and bugs (`RecursionError`) raise; only bad input is EXTRACT_ERROR."""
     from cbom_binary_scanner._internal.ingest import extract
 
     def fail(*_args: object, **_kwargs: object) -> Path:
@@ -387,11 +375,7 @@ def test_zstd_deb_degrades_honestly_when_zstandard_is_missing(
 
 
 def test_real_static_library_still_routes_as_a_leaf_not_a_deb(tmp_path: Path) -> None:
-    """Regression guard: a genuine ar archive (a real static library) must
-    never be mistaken for a .deb — its first member is never named
-    'debian-binary'. Confirms extract_recursive leaves it as a single leaf
-    file (unextracted), exactly as before this phase, so router.py's
-    existing _AR_MAGIC -> NATIVE routing is completely unaffected."""
+    """A real `.a` (no `debian-binary` member) stays a single unextracted leaf."""
     out_dir = tmp_path / "out"
     out_dir.mkdir()
 
@@ -524,10 +508,7 @@ def test_appx_manifest_tags_app_package(tmp_path: Path) -> None:
 
 
 def _make_ar(entries: dict[str, bytes]) -> bytes:
-    """A hand-built ar archive — a structural edge case (a malformed member
-    size) no real `dpkg-deb` would naturally produce, so hand-built bytes
-    are the right tool here, same allowance this project's test strategy
-    uses throughout (e.g. classfile.py's malformed-constant-pool tests)."""
+    """Hand-built `ar` archive, for malformed cases `dpkg-deb` would not produce."""
     body = b"!<arch>\n"
     for name, data in entries.items():
         header = name.ljust(16)[:16].encode("ascii")
@@ -677,8 +658,7 @@ def _tar_bytes(members: dict[str, bytes]) -> bytes:
 
 
 def _docker_save(path: Path, layers: list[tuple[str, dict[str, bytes]]]) -> None:
-    """A `docker save` archive: one `<id>/layer.tar` per layer plus the
-    manifest whose "Layers" list is the only source of layer order."""
+    """A `docker save` archive: `<id>/layer.tar` per layer, plus a manifest of layer order."""
     members = {
         "manifest.json": json.dumps(
             [{"Config": "config.json", "Layers": [name for name, _ in layers]}]

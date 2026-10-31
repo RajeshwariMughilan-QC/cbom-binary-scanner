@@ -1,27 +1,18 @@
 #!/usr/bin/env python3
-"""Builds the evaluation corpus: real compiled crypto-library artifacts across
-compilers and optimisation levels, plus Kotlin fixtures, plus a manifest
-recording exactly what was built and its hash.
+"""Build the evaluation corpus: crypto libraries across compilers and optimisation levels.
 
-Runs inside the container built from corpus/Dockerfile — see corpus/README.md
-for how to invoke it. This script builds developer-controlled artifacts from
-pinned recipes (corpus/recipes.py); it is deliberately outside the scanner
-package's own "no shell=True" rule, which governs code that parses
-attacker-controlled input, not build tooling that runs fixed, reviewed
-commands against pinned upstream sources.
+Also builds the Kotlin fixtures and writes a manifest with each artifact's
+hash. Runs inside the corpus/Dockerfile container (see corpus/README.md).
+Build tooling with fixed commands, so the scanner's no-`shell=True` rule does
+not apply.
 
 Usage (inside the container):
     build_corpus.py --libraries libsodium mbedtls --compilers gcc \
                      --opt-levels O0 O2 --out /corpus/build
 
-(--opt-levels values are given without the leading '-' — argparse would
-otherwise mistake "-O2" for a flag; it's re-added internally.)
-
-A default invocation with no arguments builds every library x compiler x
-opt-level combination, stripped and unstripped — this is the full-matrix
-build and is expected to take a long time (OpenSSL and BoringSSL dominate).
-See docs/decisions/0003-engineering-standards.md for why this is scoped to
-CI/dedicated runs rather than routine interactive use.
+`--opt-levels` takes values without the leading `-` (argparse would read
+"-O2" as a flag). No arguments builds the full matrix, which takes a long
+time (see ADR 0003).
 """
 
 from __future__ import annotations
@@ -70,12 +61,10 @@ def _looks_like_commit_sha(ref: str) -> bool:
 
 
 def _clone(recipe: LibraryRecipe, dest: Path) -> None:
-    """`git clone --branch <ref>` only works for a real branch/tag name — a
-    commit SHA (used when a library has no stable release tags, e.g.
-    BoringSSL) needs a plain `init` + `fetch <sha>` + `checkout FETCH_HEAD`
-    instead. Confirmed necessary against boringssl.googlesource.com's Gerrit
-    backend: `--branch <sha>` fails outright ("Remote branch ... not found"),
-    while `git fetch --depth 1 origin <sha>` succeeds."""
+    """Clone `url` at `ref` (branch, tag, or commit SHA).
+
+    `--branch` does not accept a SHA (needed for BoringSSL), so commits use
+    `init` + `fetch <sha>` + `checkout FETCH_HEAD`."""
     if _looks_like_commit_sha(recipe.ref):
         dest.mkdir(parents=True, exist_ok=True)
         _run("git init -q", dest)

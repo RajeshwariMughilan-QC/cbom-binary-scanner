@@ -1,23 +1,11 @@
-"""Generates `x1/capa_constants_generated.py` from vendored capa rules.
+"""Generate `x1/capa_constants_generated.py` from vendored capa rules (Phase D).
 
-Phase D of `docs/plans/x1-knowledge-base-expansion.md`, scoped by
-`docs/plans/phase-c-d-research-dossier.md`.
+39 of capa's 51 crypto rules use instruction features (an N4 tier not built
+here); only rules with `bytes:` tables are usable (N3 `FixedByteMarker`).
 
-**Most of capa is not importable here, and that is a measurement, not a
-guess.** Of 51 rules in capa's crypto namespaces, 39 are written against
-instruction mnemonics, immediate values and basic-block structure — features
-belonging to the N4 tier this project has not built. Only the rules carrying
-`bytes:` tables have a consumer today (N3, via `FixedByteMarker`).
-
-**Every table here was then checked against real binaries before it shipped**,
-which is this project's standing rule for constants and which changed what
-gets emitted: of the seven vendored rules carrying byte tables, three have
-tables that occur in the corpus and four do not. Skipjack's FTable,
-Sosemanuk's `mul_a`, Twofish's Q-tables and the RSA key-blob header appear in
-**none** of the 81 corpus artifacts, so they are not emitted — a correct
-constant that no build contains is a false negative wearing a clean scan.
-
-What is emitted, with where it was found:
+Each table was checked against the 81 corpus artifacts. Skipjack's FTable,
+Sosemanuk's `mul_a`, Twofish's Q-tables and the RSA key-blob header appear
+in none, so they are not emitted. Emitted:
 
 | Rule | Table | Bytes | Found in |
 |---|---|--:|---|
@@ -26,12 +14,8 @@ What is emitted, with where it was found:
 | camellia | `sigma1`..`sigma6` | 8 each | OpenSSL |
 | des | `SP1`..`SP8` | 256 each | mbedTLS |
 
-The DES set is the interesting one. This project already measured that FIPS
-46-3's published S-boxes appear in 0 of 84 artifacts, shipped OpenSSL's
-P-composed `DES_SPtrans` instead, and recorded that "mbedTLS keeps its own
-SB1..SB8 and does not match ... so its DES is found through symbols". These
-are those tables. The documented negative is closed by an independent source
-rather than by re-deriving anything.
+The DES tables are mbedTLS's own SB1..SB8, which closes the gap where
+mbedTLS DES was found only through symbols.
 
     python scripts/generate_capa_constants.py            # regenerate
     python scripts/generate_capa_constants.py --check    # fail if stale

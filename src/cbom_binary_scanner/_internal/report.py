@@ -1,8 +1,6 @@
-"""A plain-text report of one or more scans, for a person rather than a tool.
+"""Plain-text report of one or more scans, for people.
 
-Rendered from the same `CbomDocument` the CycloneDX output is built from, so
-the report and the CBOM cannot disagree: every finding, its risk, why the
-scanner believes it, where it was found, and what the scan could not see.
+Built from the same `CbomDocument` as the CycloneDX output, so they always agree.
 """
 
 from __future__ import annotations

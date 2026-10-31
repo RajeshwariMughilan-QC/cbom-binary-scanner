@@ -1,26 +1,14 @@
-"""Resolving `include` directives for the server-configuration parsers, without leaving the
-scan.
+"""Resolve `include` directives in server configs without reading outside the scan root.
 
-A server configuration is rarely one file: `nginx.conf` includes `conf.d/*.conf` and
-`mime.types`, Apache's `httpd.conf` includes `extra/httpd-ssl.conf` and `conf.d/*.conf`, and
-the TLS settings are as likely to be in the included file as in the including one. Reading
-them is necessary; reading *anything the file names* is not safe. An `include
-/etc/shadow;` or `include ../../../../home/x/.ssh/config;` in an extracted container layer
-must not make the scanner read a file outside what it was asked to scan.
+TLS settings often live in included files, but an include such as `/etc/shadow`
+or `../../.ssh/config` must not be followed out of the scanned tree. Rules:
 
-So every include is resolved against a scan root, and only files that lie inside it are
-read:
-
-- An absolute path is taken relative to the root, as if the root were `/` (a scanned image's
-  `/etc/nginx/conf.d/*.conf` is `<root>/etc/nginx/conf.d/*.conf`).
-- A relative path is taken relative to the including file's directory.
-- The result is resolved (symlinks followed) and must still be inside the resolved root; a
-  symlink that leads out is refused, and so is a `..` that climbs out.
-- Globs are expanded within one directory level, in sorted order.
-- Bounded: a depth limit, a file-count limit, a per-file size limit and a total-bytes limit,
-  and a cycle (`a` includes `b` includes `a`) is cut at the second visit. When a limit or a
-  refusal stops an include, `IncludeContext.problems` says so, and the parser turns that into
-  a coverage flag rather than silence.
+- Absolute paths are relative to the scan root; relative paths to the including file.
+- Paths are resolved (symlinks too) and must stay inside the root.
+- Globs expand one directory level, sorted.
+- Depth, file count, per-file size and total size are bounded; cycles are cut.
+- Every refusal or limit hit is recorded in `IncludeContext.problems`
+  and becomes a coverage flag.
 """
 
 from __future__ import annotations
@@ -38,8 +26,7 @@ MAX_TOTAL_BYTES = 8 << 20
 
 @dataclass
 class _State:
-    """Counters and the active-file set, shared by a scan's contexts so the limits are per
-    scan, not per file."""
+    """Counters and active files shared across a scan, so limits apply per scan."""
 
     problems: list[str] = field(default_factory=list)
     files_read: int = 0
@@ -68,11 +55,9 @@ class IncludeContext:
         return IncludeContext(self.root, directory, self.state)
 
     def expand(self, pattern: str, *, optional: bool = False) -> list[tuple[Path, bytes]]:
-        """The (path, content) of every readable file the include pattern names, inside the root.
+        """`(path, content)` of each readable file matching the include pattern inside the root.
 
-        `optional` is for data files a setting points at (a `dhparam` file), as opposed to an
-        `include` whose absence is a hole in the inventory: a missing optional file is simply
-        not read, and not reported as unresolved."""
+        With `optional=True` (e.g. a `dhparam` file) a missing file is not reported."""
         if not pattern or "\x00" in pattern or len(pattern) > 1024:
             self._note(f"include pattern refused: {pattern[:80]!r}")
             return []
@@ -137,13 +122,10 @@ class IncludeContext:
 
 
 def context_for(local_path: Path, containment_last: str) -> IncludeContext | None:
-    """The include context for a file extracted at `local_path`, whose path inside its
-    immediately containing archive or directory is `containment_last`.
+    """Include context for a file extracted at `local_path`.
 
-    The root is `local_path` with that member path peeled off: for an image layer extracted to
-    `<tmp>/layer/`, a member `etc/nginx/nginx.conf` has root `<tmp>/layer`. A file with no
-    directory part (a lone config scanned by itself) has its own directory as the root, so
-    only siblings can be included."""
+    The root is `local_path` minus `containment_last` (its path inside the archive).
+    A lone file uses its own directory as root."""
     parts = [p for p in containment_last.replace("\\", "/").split("/") if p and p != "."]
     if not parts:
         return None

@@ -1,13 +1,7 @@
-"""The command-line entry point.
+"""`cbom-scan` CLI tests.
 
-Until this existed the package was importable and not runnable, so "how do I
-scan a file" had no answer that did not involve writing Python and knowing
-that `scan` wants a logger and a temp-directory factory injected.
-
-The behaviours worth pinning are the ones a script will depend on: the
-document goes to stdout and diagnostics to stderr, so redirecting stdout
-yields something `jq` can read; finding no cryptography is a result and exits
-0; and an unreadable artifact exits 2.
+Checks what scripts rely on: the document goes to stdout and diagnostics to
+stderr; no crypto found exits 0; an unreadable artifact exits 2.
 """
 
 from __future__ import annotations
@@ -23,8 +17,7 @@ _JVM_FIXTURE = Path(__file__).parent.parent / "fixtures" / "jvm"
 
 
 def _an_artifact(tmp_path: Path) -> Path:
-    """Something real enough to scan. Content is deliberately uninteresting —
-    these tests are about the wrapper, not about detection."""
+    """A small file to scan; content does not matter here."""
     artifact = tmp_path / "sample.bin"
     artifact.write_bytes(b"\x7fELF" + b"\x00" * 512 + b"AES_set_encrypt_key\x00")
     return artifact
@@ -42,9 +35,7 @@ def test_a_missing_artifact_exits_two_and_says_so(
 def test_finding_no_cryptography_is_a_result_not_a_failure(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Exit 2 is reserved for "could not read the artifact". A clean scan that
-    finds nothing is the scanner working, and a CI pipeline must be able to
-    tell those apart."""
+    """Finding no cryptography exits 0 (2 is only for unreadable input)."""
     empty = tmp_path / "empty.bin"
     empty.write_bytes(b"\x00" * 64)
 
@@ -67,8 +58,7 @@ def test_each_cyclonedx_version_is_selectable(
 def test_the_internal_format_is_available(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """The version-independent document carries evidence the CycloneDX shapes
-    have no field for, so it has to be reachable from the command line."""
+    """`--format internal` is available."""
     code = main([str(_an_artifact(tmp_path)), "--format", "internal", "--quiet"])
 
     assert code == 0
@@ -90,8 +80,7 @@ def test_the_summary_is_human_readable_and_not_json(
 def test_the_summary_reports_coverage_flags(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """A summary that lists what was found and stays silent about what could
-    not be analysed is the one dishonest thing this output could do."""
+    """The summary lists coverage flags."""
     code = main([str(_an_artifact(tmp_path)), "--format", "summary", "--quiet"])
 
     assert code == 0
@@ -113,9 +102,7 @@ def test_output_can_be_written_to_a_file(
 def test_serial_and_timestamp_make_output_reproducible(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Two runs of the same artifact must be byte-identical when the caller
-    pins the two fields that would otherwise vary, or the output cannot be
-    diffed in CI."""
+    """Pinned serial and timestamp give byte-identical output."""
     artifact = _an_artifact(tmp_path)
     fixed = [
         "--serial-number",
@@ -137,8 +124,7 @@ def test_serial_and_timestamp_make_output_reproducible(
 def test_diagnostics_go_to_stderr_so_stdout_stays_parseable(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Without --quiet the scanner logs progress. That must not land in the
-    document."""
+    """Progress logs go to stderr, not into the document."""
     code = main([str(_an_artifact(tmp_path))])
 
     captured = capsys.readouterr()

@@ -22,8 +22,7 @@ def _be(value: int, width: int) -> bytes:
 
 
 def test_a_structured_prime_alone_is_not_a_curve() -> None:
-    """The Curve25519 prime is 7F FF..FF ED: two informative bytes in 32. Fill,
-    padding and resources contain such runs; on its own it identifies nothing."""
+    """The Curve25519 prime alone (mostly FF bytes) does not identify a curve."""
     prime = CURVE25519.big_integer_constants[0].value
     assert scan_bignum_constants(b"padding-before" + _be(prime, 32) + b"after", _SCANNED) == ()
 
@@ -54,8 +53,7 @@ def test_a_structured_prime_is_reported_beside_an_informative_parameter() -> Non
 
 
 def test_pkcs1_padding_and_ff_fill_are_not_secp521r1() -> None:
-    """Measured false positives: P-521's prime is 0x01 then 65 bytes of FF —
-    exactly a PKCS#1 v1.5 signature pad, and a run of FF fill."""
+    """PKCS#1 padding and FF fill are not reported as P-521."""
     pkcs1_pad = b"\x00\x01" + b"\xff" * 202 + b"\x00"
     fill = b"\xff" * 4096 + (1).to_bytes(8, "little")
     for data in (pkcs1_pad, fill):
@@ -67,9 +65,7 @@ def test_finds_no_hits_in_unrelated_data() -> None:
 
 
 def test_rsa_profile_with_no_big_integer_constants_produces_no_hits() -> None:
-    """RSA's modulus is per-key, not a fixed constant — nothing to scan for
-    here (its DigestInfo prefix is a fixed-byte marker, handled separately,
-    not by this module)."""
+    """RSA has no fixed big-integer constant, so no hits."""
     assert scan_bignum_constants(b"anything at all", (RSA,)) == ()
 
 
@@ -78,11 +74,7 @@ def test_rsa_profile_with_no_big_integer_constants_produces_no_hits() -> None:
     reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
 )
 def test_real_corpus_libsodium_contains_the_curve25519_prime() -> None:
-    """Confirmed independently before writing this test: libsodium's
-    scalarmult implementation embeds the literal field prime as a flat
-    little-endian byte array (LE64_LIMBS and LE32_LIMBS coincide here since
-    the value is tightly packed at 32 bytes — see the module docstring in
-    bignum_scanner.py for why that's expected, not a bug)."""
+    """libsodium contains the Curve25519 prime as flat little-endian bytes."""
     data = _CORPUS_LIBSODIUM.read_bytes()
     hits = scan_bignum_constants(data, _SCANNED)
     assert any(
@@ -98,21 +90,12 @@ def test_real_corpus_libsodium_contains_the_curve25519_prime() -> None:
     reason="Phase 0 corpus not built locally (needs the full `make corpus` run)",
 )
 def test_real_corpus_openssl_contains_phase3_profile_bignum_constants() -> None:
-    """Real corpus round-trip for the long constants — and, since the width
-    floor, the absence of the short ones.
+    """OpenSSL 3.3.2 contains the long constants and none of the short ones.
 
-    **This test previously asserted the opposite and was wrong.** It required
-    `ml-kem-512/1024`, `ml-dsa-44/87` and `x448` to hit in this build, on the
-    stated grounds that they "reuse the same already corpus-confirmed
-    q/qinv/R and q/zeta scalars". That reasoning confuses *these bytes occur*
-    with *this algorithm is present*: OpenSSL 3.3.2 contains **no** ML-KEM or
-    ML-DSA at all — they arrived in 3.5, and a symbol scan of this very
-    archive finds zero `mlkem`/`kyber` names among 8,075. The scalars are only
-    two and three bytes wide, so they matched ~430 times each by chance, once
-    inside `sha1_multi_block_avx2`. See `_MIN_FINGERPRINT_BYTES` and D14.
-
-    `x448` is the same story: its 56-byte prime `p` is genuinely absent, and
-    the only thing that ever matched was the two-byte `a24`.
+    This used to expect ML-KEM, ML-DSA and X448 hits, but OpenSSL 3.3.2 has no
+    ML-KEM/ML-DSA (added in 3.5). Those hits came from 2-3 byte scalars matching
+    by chance (~430 times each). See `_MIN_FINGERPRINT_BYTES` and D14.
+    X448's 56-byte prime is also absent.
     """
     data = _CORPUS_OPENSSL.read_bytes()
     hits = scan_bignum_constants(data, _SCANNED)

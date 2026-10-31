@@ -1,26 +1,18 @@
 #!/usr/bin/env python3
-"""Downloads the four pinned `.deb` packages in `corpus/deb_fixtures.py`
-(Botan, LibTomCrypt, GnuTLS, NSS — real, official, pre-built Linux packages,
-not compiled by this project), verifies each against its pinned SHA-256, and
-extracts the one real shared-library member each package carries into
-`corpus/build/<name>/system-package/<file>.so`, recording what was extracted
-in `corpus/build/deb_fixtures_manifest.json`.
+"""Download, verify and extract the pinned `.deb` packages from `corpus/deb_fixtures.py`.
 
-This is a small, self-contained `.deb`/`ar`/`tar` reader rather than a call
-into this project's own `_internal/ingest/extract.py` — that module is built
-around the full recursive-extraction pipeline (temp directories, dedup,
-containment chains, byte-budget limits for *untrusted* input); this script
-handles exactly four pinned, hash-verified, developer-controlled files, the
-same "outside the scanner package's own no-shell=True rule" carve-out
-`build_corpus.py`'s own docstring already claims for build tooling.
+Each package (Botan, LibTomCrypt, GnuTLS, NSS) is checked against its
+SHA-256, and its shared library is extracted to
+`corpus/build/<name>/system-package/<file>.so`, recorded in
+`corpus/build/deb_fixtures_manifest.json`.
+
+Uses a small built-in `.deb`/`ar`/`tar` reader, not the scanner's extractor
+(these are four pinned, verified files).
 
 Usage:
     python corpus/scripts/fetch_deb_fixtures.py [--out corpus/build]
 
-Requires network access (downloads from deb.debian.org / archive.ubuntu.com)
-and either the `zstandard` Python package or a `zstd` binary on PATH (only
-LibTomCrypt's package uses zstd-compressed data; the other three use xz,
-handled by the standard library's `lzma` module).
+Needs network, and `zstandard` or a `zstd` binary (for LibTomCrypt only).
 """
 
 from __future__ import annotations
@@ -59,9 +51,7 @@ def _sha256(data: bytes) -> str:
 
 
 def _parse_ar(data: bytes) -> dict[str, bytes]:
-    """Minimal `ar` (common/BSD variant, as Debian's `dpkg-deb` writes)
-    reader: global magic, then a sequence of 60-byte member headers each
-    followed by that many content bytes, 2-byte-aligned."""
+    """Minimal `ar` reader: magic, then 60-byte member headers and 2-byte-aligned contents."""
     if data[:8] != b"!<arch>\n":
         msg = "not an ar archive (missing '!<arch>\\n' magic)"
         raise ValueError(msg)
@@ -134,9 +124,7 @@ def _control_symbols(members: dict[str, bytes]) -> bytes | None:
 
 
 def _from_snapshot(url: str) -> bytes:
-    """A pinned Debian package that has left the live pool (superseded by a newer
-    upload) is still on snapshot.debian.org. Look its file hash up by binary
-    package name and filename; the caller's SHA-256 pin still decides."""
+    """Find a superseded package on snapshot.debian.org; the SHA-256 pin still decides."""
     filename = url.rsplit("/", 1)[1]
     binary = filename.split("_", 1)[0]
     api = "https://snapshot.debian.org/mr/binary/"

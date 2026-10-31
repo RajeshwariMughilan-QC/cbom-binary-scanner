@@ -1,27 +1,16 @@
-"""The canonical dynamic-analysis event contract (Phase 1 of the merged M6
-plan — see docs/spikes/0001-ecapture-fork-spike.md for the feasibility
-evidence this schema is designed against).
+"""Dynamic-analysis event schema (M6; feasibility: docs/spikes/0001-ecapture-fork-spike.md).
 
-Every collector (eBPF/eCapture, Frida, the CLR profiler, ...) normalizes its
-raw observations into :class:`DynamicEvent` before anything downstream ever
-sees them. Same "no ``dict[str, Any]`` at any boundary" discipline as
-``evidence.py``: every shape here is a frozen dataclass with an explicit
-``to_dict()``, and enums stand in for what would otherwise be free strings.
+Every collector normalises observations into `DynamicEvent`. As in
+`evidence.py`: frozen dataclasses with explicit `to_dict()`, enums instead
+of free strings.
 
-Design rules this schema enforces at the type level, not by convention:
-
-- ``operation`` is mandatory on every event — a collector that can't
-  determine even the operation kind has nothing worth reporting.
-- ``algorithm`` is optional *only* because some APIs (e.g. a PKCS#11
-  provider that won't disclose its mechanism) genuinely cannot expose it —
-  never omitted because a collector didn't bother resolving it.
-- Every field in :class:`DynamicParameters` is nullable and is populated
-  only from a value the target library/runtime itself reported (e.g.
-  ``EVP_CIPHER_get_nid`` -> ``OBJ_nid2sn``) — never inferred or guessed.
-- Nothing here can carry key material, plaintext, ciphertext, or other
-  secret bytes — there is no field shaped to hold one. The untrusted-input
-  boundary this schema sits behind is enforced separately, in ``redact.py``,
-  before a raw agent event ever reaches these constructors.
+Rules:
+- `operation` is required on every event.
+- `algorithm` is optional only when the API cannot expose it (e.g. some PKCS#11).
+- `DynamicParameters` fields come only from values the library reported
+  (e.g. `EVP_CIPHER_get_nid` -> `OBJ_nid2sn`), never inferred.
+- No field can hold key material or other secret bytes; `redact.py`
+  validates raw agent output first.
 """
 
 from __future__ import annotations
@@ -33,8 +22,7 @@ from cbom_binary_scanner._internal.evidence import InvokedStatus
 
 
 class Operation(Enum):
-    """What kind of cryptographic operation an event reports. Mandatory on
-    every `DynamicEvent` — see module docstring."""
+    """Kind of crypto operation an event reports. Required on every event."""
 
     ENCRYPT = "encrypt"
     DECRYPT = "decrypt"
@@ -50,10 +38,7 @@ class Operation(Enum):
 
 
 class RuntimeKind(Enum):
-    """Which runtime produced an event — determines which collector family
-    (`ports.Collector`) was responsible, per the merged plan's collector
-    matrix (eBPF/Frida for native, Frida's Java bridge for JVM/Android, the
-    CLR profiler for .NET)."""
+    """Runtime that produced an event (native, JVM/Android, .NET); decides the collector."""
 
     NATIVE = "native"
     JVM = "jvm"
@@ -62,12 +47,10 @@ class RuntimeKind(Enum):
 
 
 class CollectorFamily(Enum):
-    """Which collector implementation produced an event. Distinct from
-    `RuntimeKind`: native targets can be served by either `EBPF` or `FRIDA`
-    (see docs/spikes/0001-ecapture-fork-spike.md — eBPF stays primary on
-    Linux for its static-linking offset resolution, Frida is the fallback
-    and the Windows/macOS/Android path). Coverage records carry this per
-    hook so "which collector actually fired" is never ambiguous."""
+    """Collector that produced an event.
+
+    Native targets can use `EBPF` (primary on Linux, handles static linking) or
+    `FRIDA` (Windows/macOS/Android). Recorded per hook in coverage."""
 
     EBPF = "ebpf"
     FRIDA = "frida"
@@ -77,15 +60,9 @@ class CollectorFamily(Enum):
 
 @dataclass(frozen=True)
 class RuntimeLocation:
-    """Where an event originated — the dynamic-analysis analogue of
-    `evidence.Location`, kept as a separate type because the fields a live
-    process can report (a resolved module hash, a stack-hash identity) don't
-    overlap cleanly with the static-analysis shape (`file`/`line`/`offset`).
+    """Where an event originated in the process (runtime counterpart of `evidence.Location`).
 
-    ``stack_id`` is a stable hash of the call stack at the probe site, not
-    the raw stack itself — enough to deduplicate and to correlate against a
-    static call-site (e.g. the JNI correlation chain in Phase 4 of the
-    merged plan), never a memory dump.
+    `stack_id` is a stable hash of the call stack, never the stack itself.
     """
 
     function: str | None = None
@@ -106,13 +83,10 @@ class RuntimeLocation:
 
 @dataclass(frozen=True)
 class DynamicParameters:
-    """Runtime-observed operation parameters. Every field nullable, populated
-    only from a value the library/runtime itself reported — see module
-    docstring. Deliberately richer than `evidence.CryptoParameters` (adds
-    `group`, `tls_version`, `cipher_suite`, `provider`, `kdf_name`, all
-    dynamic-exclusive facts per the architecture doc's six-capability
-    boundary) — mapping the subset that survives into an `EvidenceRecord`'s
-    `CryptoParameters` is `normalize.py`'s job (Phase 1, not yet built)."""
+    """Runtime operation parameters, all nullable and library-reported.
+
+    Adds `group`, `tls_version`, `cipher_suite`, `provider` and `kdf_name` to
+    `evidence.CryptoParameters`; `normalize.py` maps the overlap."""
 
     key_size_bits: int | None = None
     curve: str | None = None
@@ -145,14 +119,10 @@ _DEFAULT_PARAMETERS = DynamicParameters()
 
 @dataclass(frozen=True)
 class DynamicEvent:
-    """One validated, safe-to-persist runtime observation.
+    """One validated runtime observation, safe to persist.
 
-    Never construct this directly from a raw agent payload — a collector's
-    normalization code must pass the raw dict through
-    `redact.validate_raw_agent_event` first (agent events are untrusted
-    input; see `redact.py`'s module docstring). This type is the boundary
-    *after* that check has already passed, which is why it has no field
-    shaped to hold key material, plaintext, or ciphertext at all.
+    Build only after `redact.validate_raw_agent_event`. Has no field for key
+    material, plaintext or ciphertext.
     """
 
     event_id: str
@@ -169,10 +139,7 @@ class DynamicEvent:
     occurrence_count: int = 1
 
     def dedup_key(self) -> tuple[object, ...]:
-        """`(process, module, location, operation, parameters)` — collectors
-        deduplicate repeated identical observations into one event with a
-        rising `occurrence_count` rather than emitting unlimited duplicates
-        (merged plan, Phase 1 validation rules)."""
+        """`(process, module, location, operation, parameters)`, used to fold repeats."""
         return (
             self.process_id,
             self.location.module_path,
@@ -202,20 +169,11 @@ class DynamicEvent:
 
 @dataclass(frozen=True)
 class WorkloadSpec:
-    """How to exercise a target so dynamic analysis has something to
-    observe (merged plan, Phase 6 — declared in Phase 1 since `plan.py` and
-    the orchestrator both need the shape early).
+    """How to exercise a target so there is something to observe.
 
-    ``peer`` defaults to ``"stub-tls"`` for server-role targets — restoring
-    the original architecture's fake-TLS-peer component (M6.7): a server
-    binary with nothing to talk to stalls mid-handshake and the single most
-    valuable TLS finding (the negotiated suite/version) is lost. A workload
-    author can override with an explicit launch spec (``"custom:..."``) or
-    opt out entirely (``"none"``).
-
-    Every collection field is a tuple, never a list or dict, matching
-    `evidence.py`'s convention — keeps the dataclass genuinely immutable and
-    hashable, not just structurally frozen.
+    `peer` defaults to `"stub-tls"` for servers, so a handshake completes and the
+    negotiated suite is seen. Use `"custom:..."` to override or `"none"` to opt out.
+    Collections are tuples, keeping the dataclass immutable and hashable.
     """
 
     workload_id: str

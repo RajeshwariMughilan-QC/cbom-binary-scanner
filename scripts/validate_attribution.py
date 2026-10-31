@@ -1,32 +1,14 @@
 #!/usr/bin/env python3
-"""Validates `harvest_symbols.py`'s attribution rules against the corpus.
+"""Validate `harvest_symbols.py`'s attribution rules against the corpus.
 
-**The gap this closes.** Phase C's acceptance gate asks for the attribution
-rules to be "validated against a held-out corpus slice". They cannot be, as
-written: every library with built artifacts (boringssl, libsodium, mbedtls,
-openssl, wolfssl) is a library the rules were authored against, and the four
-that could serve as a held-out slice — botan, gnutls, libtomcrypt, nss — have
-recipes but no builds. So the literal gate is blocked on `make corpus`.
+A true held-out check needs builds of botan, gnutls, libtomcrypt or nss,
+which do not exist yet. Without new builds, this measures:
+- Leave-one-library-out: vocabulary from four libraries, recall on the fifth.
+- Token evidence: tokens seen in only one library, or in none (unfalsifiable).
+- Order dependence: `algorithm_of` returns the first match in list order.
+- Common-word precision: names that are ordinary English words.
 
-What *is* possible without new builds, and is what this script does:
-
-- **Leave-one-library-out.** Rebuild the token vocabulary from four libraries
-  and measure how much of the fifth it still attributes. This is a real
-  generalisation estimate — weaker than a true holdout, because the rule
-  *mechanism* was still designed with all five in view, but it directly
-  measures the leakage the gate is worried about.
-- **Token evidence breadth.** A token evidenced by exactly one library could
-  only have been written by looking at that library. A token evidenced by none
-  is unfalsifiable here: it may be wrong and nothing in the corpus would say so.
-- **Order dependence.** `algorithm_of` returns the *first* match from a
-  hand-ordered list, so a symbol naming two algorithms is attributed by list
-  position rather than by anything about the symbol.
-- **Common-word precision.** Some algorithm names are ordinary English. The
-  tokenizer already defeats substring matches (`EVP_CIPHER_get0_description`
-  no longer reads as DES), but it cannot help where the whole word collides.
-
-Exit code is non-zero when a threshold is breached, so this can gate CI once
-the numbers are where they should be.
+Exits non-zero when a threshold is breached.
 
     python scripts/validate_attribution.py            # report
     python scripts/validate_attribution.py --check    # enforce thresholds
@@ -59,11 +41,7 @@ _COMMON_WORD_TOKENS = ("seed", "idea", "cast", "dh")
 
 
 def _matched_tokens(symbol: str) -> list[str]:
-    """Every algorithm token a symbol matches, in vocabulary order.
-
-    `harvest.algorithm_of` returns only the first of these; the difference is
-    what this script measures.
-    """
+    """Every algorithm token a symbol matches, in order (`algorithm_of` returns only the first)."""
     return list(harvest.matched_algorithms(symbol))
 
 

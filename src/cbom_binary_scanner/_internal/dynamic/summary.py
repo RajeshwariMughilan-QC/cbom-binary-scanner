@@ -1,17 +1,8 @@
-"""`DynamicRunSummary` — what a dynamic pass reports *about itself* to the
-rest of a scan.
+"""`DynamicRunSummary`: what a dynamic pass reports about itself on a `ScanResult`.
 
-Separate from `DynamicCoverage` (the runner's raw per-run fact sheet) and
-from `DynamicObservation` (which also carries events, lifecycle records and
-the audit trail) because this is the only one of the three that belongs on a
-`ScanResult`: it is small, serializable, free of collector internals, and
-answers the question a CBOM consumer actually asks — *was anything observed
-at runtime, under what workload, and can I trust the answer to be complete?*
-
-Kept in its own module rather than in `observe.py` so `result.py` can import
-it without pulling in the orchestrator and the eBPF collector — a
-`ScanResult` must stay constructible anywhere, including on a host where no
-dynamic analysis could ever run.
+Smaller than `DynamicCoverage` and `DynamicObservation`; it answers "was
+anything observed, under what workload, and is it complete?". In its own
+module so `result.py` can import it without the orchestrator or collectors.
 """
 
 from __future__ import annotations
@@ -23,11 +14,10 @@ from cbom_binary_scanner._internal.dynamic.coverage import DynamicCoverage
 
 @dataclass(frozen=True)
 class DynamicRunSummary:
-    """`attempted=False` means no workload executed at all; every other field
-    then carries its neutral value and says nothing. The distinction matters
-    more than any single count: an un-run analysis and a run that observed
-    nothing are different claims, and a CBOM that blurs them is claiming
-    coverage it does not have.
+    """Summary of the dynamic pass.
+
+    `attempted=False` means nothing ran and other fields are neutral; this is
+    different from a run that observed nothing.
     """
 
     attempted: bool

@@ -1,18 +1,14 @@
-"""Generates `x1/des_tables_generated.py` from the vendored OpenSSL `spr.h`.
+"""Generate `x1/des_tables_generated.py` from two vendored DES sources.
 
-Phase 3 follow-up of `docs/plans/x1-knowledge-base-expansion.md`.
+- OpenSSL `DES_SPtrans` (`vendor/openssl-des-spr`, Apache-2.0): S-boxes
+  combined with P, 8 x 64 words. Found in OpenSSL/BoringSSL builds; the plain
+  S-boxes appeared in none of 84 corpus artifacts.
+- FIPS 46-3 S-boxes (`vendor/go-crypto-des`, BSD-3-Clause): Go keeps them as
+  published, so every Go binary that links DES carries these 512 bytes.
 
-Why this table rather than FIPS 46-3's: measured across all 84 Phase 0 corpus
-artifacts, DES's *published* S-boxes appear in none of them. Implementations
-embed a preprocessed table that folds the S-box lookup together with the P
-permutation, and OpenSSL publishes exactly that table (`DES_SPtrans`,
-8 x 64 32-bit words) under Apache-2.0. Its bytes appear verbatim,
-little-endian, in both OpenSSL and BoringSSL builds.
-
-So this is a deliberately *implementation-specific* marker, and it is named
-that way. A hit proves an OpenSSL-family DES implementation is present — a
-true and useful statement — not "DES per FIPS 46-3", which no constant in any
-real binary would support.
+Before writing, DES is run on Go's tables against every NIST SP 800-17 ECB
+known answer (`vendor/nist-cavp-tdes-kat`). That suite touches every S-box
+entry, so any wrong entry fails (tests/_internal/x1/test_des_tables.py checks this).
 
     python scripts/generate_des_tables.py            # regenerate
     python scripts/generate_des_tables.py --check    # fail if stale
@@ -27,21 +23,45 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-VENDOR_ROOT = REPO_ROOT / "vendor" / "openssl-des-spr"
+OPENSSL_ROOT = REPO_ROOT / "vendor" / "openssl-des-spr"
+GO_ROOT = REPO_ROOT / "vendor" / "go-crypto-des"
 OUTPUT = REPO_ROOT / "src" / "cbom_binary_scanner" / "_internal" / "x1" / "des_tables_generated.py"
 
 _TABLE_COUNT = 8
 _ENTRIES_PER_TABLE = 64
 _WORD_PATTERN = re.compile(r"0x([0-9a-fA-F]{8})")
 
+# Every table const.go must yield, with its entry count (FIPS 46-3 sizes).
+_GO_TABLES = {
+    "initialPermutation": 64,
+    "finalPermutation": 64,
+    "expansionFunction": 48,
+    "permutationFunction": 32,
+    "permutedChoice1": 56,
+    "permutedChoice2": 48,
+    "sBoxes": 8 * 4 * 16,
+    "ksRotations": 16,
+}
 
-def latest_snapshot() -> Path:
-    if not VENDOR_ROOT.is_dir():
-        msg = f"no vendored snapshot under {VENDOR_ROOT}; run scripts/vendor_fetch.py"
+KAT_ROOT = REPO_ROOT / "vendor" / "nist-cavp-tdes-kat"
+# NIST SP 800-17's ECB known-answer sets, as CAVP distributes them.
+_KAT_FILES = (
+    "TECBvartext.rsp",
+    "TECBvarkey.rsp",
+    "TECBpermop.rsp",
+    "TECBinvperm.rsp",
+    "TECBsubtab.rsp",
+)
+_KAT_FIELD = re.compile(r"^(KEYs|KEY1|KEY2|KEY3|PLAINTEXT|CIPHERTEXT) = ([0-9a-fA-F]{16})$")
+
+
+def latest_snapshot(root: Path) -> Path:
+    if not root.is_dir():
+        msg = f"no vendored snapshot under {root}; run scripts/vendor_fetch.py"
         raise SystemExit(msg)
-    dated = sorted(p for p in VENDOR_ROOT.iterdir() if p.is_dir())
+    dated = sorted(p for p in root.iterdir() if p.is_dir())
     if not dated:
-        msg = f"no dated snapshot under {VENDOR_ROOT}"
+        msg = f"no dated snapshot under {root}"
         raise SystemExit(msg)
     return dated[-1]
 
@@ -60,38 +80,131 @@ def parse_sptrans(text: str) -> list[list[int]]:
     ]
 
 
-def render(tables: list[list[int]], snapshot: Path) -> str:
-    label = f"vendor/openssl-des-spr/{snapshot.name}"
-    blob = b"".join(word.to_bytes(4, "little") for table in tables for word in table)
+def parse_go_tables(text: str) -> dict[str, list[int]]:
+    """Each `var name = [..]T{ ... }` table in const.go, flattened; comments removed first."""
+    code = re.sub(r"//[^\n]*", "", text)
+    tables = {}
+    for name, size in _GO_TABLES.items():
+        match = re.search(rf"\bvar {name} = [^{{]*\{{", code)
+        if match is None:
+            msg = f"const.go has no table {name}"
+            raise SystemExit(msg)
+        depth, end = 1, match.end()
+        while depth:
+            depth += {"{": 1, "}": -1}.get(code[end], 0)
+            end += 1
+        values = [int(v) for v in re.findall(r"\d+", code[match.end() : end])]
+        if len(values) != size:
+            msg = f"expected {size} entries in {name}, parsed {len(values)}"
+            raise SystemExit(msg)
+        tables[name] = values
+    return tables
+
+
+def _permute(block: int, table: list[int]) -> int:
+    """Go's `permuteBlock`: entry n picks source bit n (from the LSB); output fills from the MSB."""
+    out = 0
+    for position, bit in enumerate(table):
+        out |= ((block >> bit) & 1) << (len(table) - 1 - position)
+    return out
+
+
+def des_encrypt(tables: dict[str, list[int]], key: int, block: int) -> int:
+    """Full FIPS 46-3 DES over the vendored tables, so any wrong entry changes the output."""
+    sboxes = tables["sBoxes"]
+    cd = _permute(key, tables["permutedChoice1"])
+    c, d = cd >> 28, cd & 0xFFFFFFF
+    subkeys = []
+    for shift in tables["ksRotations"]:
+        c = ((c << shift) | (c >> (28 - shift))) & 0xFFFFFFF
+        d = ((d << shift) | (d >> (28 - shift))) & 0xFFFFFFF
+        subkeys.append(_permute((c << 28) | d, tables["permutedChoice2"]))
+
+    permuted = _permute(block, tables["initialPermutation"])
+    left, right = permuted >> 32, permuted & 0xFFFFFFFF
+    for subkey in subkeys:
+        mixed = _permute(right, tables["expansionFunction"]) ^ subkey
+        substituted = 0
+        for box in range(8):
+            six = (mixed >> (42 - 6 * box)) & 0x3F
+            row = ((six >> 4) & 0b10) | (six & 1)
+            column = (six >> 1) & 0xF
+            substituted = (substituted << 4) | sboxes[box * 64 + row * 16 + column]
+        left, right = right, left ^ _permute(substituted, tables["permutationFunction"])
+    return _permute((right << 32) | left, tables["finalPermutation"])
+
+
+def parse_known_answers(text: str) -> list[tuple[int, int, int]]:
+    """`(key, plaintext, ciphertext)` for each single-DES record in a CAVP `.rsp` file.
+
+    Single DES means `KEYs`, or `KEY1`-`KEY3` all equal. Decrypt records count too."""
+    vectors, record = [], {}
+    for line in [*text.splitlines(), ""]:
+        match = _KAT_FIELD.match(line.strip())
+        if match:
+            record[match.group(1)] = int(match.group(2), 16)
+            continue
+        if line.strip():
+            continue
+        keys = {record[k] for k in ("KEYs", "KEY1", "KEY2", "KEY3") if k in record}
+        if len(keys) == 1 and "PLAINTEXT" in record and "CIPHERTEXT" in record:
+            vectors.append((keys.pop(), record["PLAINTEXT"], record["CIPHERTEXT"]))
+        record = {}
+    return vectors
+
+
+def verify_known_answers(tables: dict[str, list[int]], vectors: list[tuple[int, int, int]]) -> None:
+    for key, plaintext, expected in vectors:
+        got = des_encrypt(tables, key, plaintext)
+        if got != expected:
+            msg = (
+                f"vendored DES tables fail NIST SP 800-17: key {key:016X} plaintext "
+                f"{plaintext:016X} gave {got:016X}, expected {expected:016X}"
+            )
+            raise SystemExit(msg)
+
+
+def _hex_lines(name: str, blob: bytes) -> list[str]:
+    lines = [f"{name}: bytes = bytes.fromhex("]
+    hex_text = blob.hex()
+    for start in range(0, len(hex_text), 96):
+        lines.append(f'    "{hex_text[start : start + 96]}"')
+    lines.append(")")
+    return lines
+
+
+def render(sptrans: list[list[int]], openssl: Path, sboxes: list[int], go: Path) -> str:
+    openssl_label = f"vendor/openssl-des-spr/{openssl.name}/spr.h"
+    go_label = f"vendor/go-crypto-des/{go.name}/const.go"
+    sptrans_blob = b"".join(word.to_bytes(4, "little") for table in sptrans for word in table)
     lines = [
-        '"""OpenSSL\'s preprocessed DES tables — GENERATED, do not edit by hand.',
+        '"""DES constants as implementations store them — GENERATED, do not edit by hand.',
         "",
-        f"Source: {label}/spr.h (OpenSSL, Apache-2.0), regenerated by",
-        "`scripts/generate_des_tables.py`.",
+        "Regenerated by `scripts/generate_des_tables.py` from two vendored sources.",
         "",
-        "`DES_SPTRANS_OPENSSL_LE` is the 8 x 64 x 32-bit `DES_SPtrans` table as it",
-        "is actually stored in a compiled little-endian binary: 2,048 bytes.",
-        "Little-endian specifically, because that is the only order found in real",
-        "artifacts — the same storage-order trap MD5's T-table has.",
+        "`DES_SPTRANS_OPENSSL_LE` is OpenSSL's 8 x 64 x 32-bit `DES_SPtrans` table",
+        f"({openssl_label}, Apache-2.0) as stored in a compiled little-endian binary:",
+        "2,048 bytes. It folds the S-boxes together with the P permutation, so a match",
+        "proves an OpenSSL-family DES core (verified present in OpenSSL and BoringSSL",
+        "builds) — a narrower and more honest claim than 'DES'.",
         "",
-        "This is an implementation-specific constant by necessity, not by choice:",
-        "DES's published FIPS 46-3 S-boxes appear in 0 of 84 corpus artifacts,",
-        "because implementations embed the S-box composed with the P permutation",
-        "instead. A match therefore proves an OpenSSL-family DES core (verified",
-        "present in OpenSSL and BoringSSL builds), which is a narrower and more",
-        "honest claim than 'DES'.",
+        "`DES_SBOXES_FIPS46_3` is FIPS 46-3's eight S-boxes in the standard's own",
+        "layout — box, row, column, one byte per entry: 512 bytes. Taken from Go's",
+        f"crypto/des ({go_label}, BSD-3-Clause), which keeps them as published,",
+        "and verified by running DES on that file's tables against NIST SP 800-17",
+        "known answers before this file was written.",
         '"""',
         "",
         "from __future__ import annotations",
         "",
-        f'SOURCE = "{label}/spr.h"',
+        f'SOURCE = "{openssl_label}"',
+        f'FIPS_SBOX_SOURCE = "{go_label}"',
         "",
-        "DES_SPTRANS_OPENSSL_LE: bytes = bytes.fromhex(",
+        *_hex_lines("DES_SPTRANS_OPENSSL_LE", sptrans_blob),
+        "",
+        *_hex_lines("DES_SBOXES_FIPS46_3", bytes(sboxes)),
+        "",
     ]
-    hex_text = blob.hex()
-    for start in range(0, len(hex_text), 96):
-        lines.append(f'    "{hex_text[start : start + 96]}"')
-    lines.extend([")", ""])
     return "\n".join(lines)
 
 
@@ -113,9 +226,18 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--check", action="store_true", help="verify the file is up to date")
     args = parser.parse_args(argv)
 
-    snapshot = latest_snapshot()
-    tables = parse_sptrans((snapshot / "spr.h").read_text(encoding="utf-8", errors="replace"))
-    rendered = ruff_format(render(tables, snapshot))
+    openssl = latest_snapshot(OPENSSL_ROOT)
+    sptrans = parse_sptrans((openssl / "spr.h").read_text(encoding="utf-8", errors="replace"))
+    go = latest_snapshot(GO_ROOT)
+    tables = parse_go_tables((go / "const.go").read_text(encoding="utf-8"))
+    kat = latest_snapshot(KAT_ROOT)
+    vectors = [
+        vector
+        for name in _KAT_FILES
+        for vector in parse_known_answers((kat / name).read_text(encoding="utf-8"))
+    ]
+    verify_known_answers(tables, vectors)
+    rendered = ruff_format(render(sptrans, openssl, tables["sBoxes"], go))
 
     if args.check:
         current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else ""
@@ -126,7 +248,10 @@ def main(argv: list[str]) -> int:
         return 0
 
     OUTPUT.write_text(rendered, encoding="utf-8", newline="\n")
-    print(f"wrote {OUTPUT.relative_to(REPO_ROOT)}: {_TABLE_COUNT} tables, 2048 bytes")
+    print(
+        f"wrote {OUTPUT.relative_to(REPO_ROOT)}: DES_SPtrans 2048 bytes, "
+        f"FIPS 46-3 S-boxes 512 bytes ({len(vectors)} NIST SP 800-17 known answers pass)"
+    )
     return 0
 
 

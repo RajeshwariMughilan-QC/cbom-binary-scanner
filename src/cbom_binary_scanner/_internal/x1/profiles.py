@@ -1,16 +1,11 @@
-"""The starter detection profiles (architecture doc §17's "first three
-engineering tasks"; handoff doc §8 priority #1). Originally 10; `SHA_256`
-was added during the gap-closure pass so N3's YARA rules could be generated
-from profile data instead of hardcoded separately (see native/constants.py).
+"""Starter detection profiles (architecture doc §17).
 
-Every big-integer constant below is either a direct algebraic expression
-(``2**255 - 19``) or computed by a short, checked-in derivation function —
-never a hex literal transcribed from memory. Where a constant could not be
-independently verified within this pass (secp384r1's `b` coefficient; the
-ML-KEM/ML-DSA NTT zeta *tables*, as opposed to their scalar parameters),
-it is omitted rather than risk shipping something silently wrong — see
-docs/x1-knowledge-base.md's "verification standard" section and the
-coverage-backlog note at the bottom of this file.
+`SHA_256` was added so N3's YARA rules come from profile data.
+
+Big-integer constants are algebraic expressions (`2**255 - 19`) or computed
+by derivation functions, never transcribed hex. Constants not yet verified
+(secp384r1 `b`; ML-KEM/ML-DSA zeta tables) are omitted; see
+docs/x1-knowledge-base.md and the backlog note at the end of this file.
 """
 
 from __future__ import annotations
@@ -40,6 +35,8 @@ from cbom_binary_scanner._internal.x1.cipher_tables_generated import (
     SM4_SBOX,
 )
 from cbom_binary_scanner._internal.x1.derivations import (
+    SALSA20_SIGMA,
+    SALSA20_TAU,
     SHA1_INITIAL_HASH,
     compute_aes_sbox,
     compute_keccak_round_constants,
@@ -54,7 +51,10 @@ from cbom_binary_scanner._internal.x1.derivations import (
     compute_sha512_round_constants,
     compute_sha512t_initial_words,
 )
-from cbom_binary_scanner._internal.x1.des_tables_generated import DES_SPTRANS_OPENSSL_LE
+from cbom_binary_scanner._internal.x1.des_tables_generated import (
+    DES_SBOXES_FIPS46_3,
+    DES_SPTRANS_OPENSSL_LE,
+)
 from cbom_binary_scanner._internal.x1.primitive_tables_generated import (
     ARIA_KEY_CONSTANTS_BE,
     ARIA_KEY_CONSTANTS_WORDS_LE,
@@ -662,6 +662,7 @@ SHA256_COMPRESSION = DetectionProfile(
         "Corpus round-trip (little-endian): present in OpenSSL 3.3.2, mbedTLS, "
         "wolfSSL, libsodium (stripped and unstripped) and Botan 2.19.5",
     ),
+    component_of=("sha-224", "sha-256"),  # FIPS 180-4 sections 6.2, 6.3
 )
 
 SHA512_COMPRESSION = DetectionProfile(
@@ -680,6 +681,8 @@ SHA512_COMPRESSION = DetectionProfile(
         "mbedTLS, wolfSSL, libsodium (stripped and unstripped) and the Go 1.23 "
         "toolchain",
     ),
+    # FIPS 180-4 sections 6.4-6.7.
+    component_of=("sha-384", "sha-512", "sha-512/224", "sha-512/256"),
 )
 
 CHACHA20_POLY1305 = DetectionProfile(
@@ -701,23 +704,55 @@ CHACHA20_POLY1305 = DetectionProfile(
     # leaving this empty is the honest choice, not an invented value.
     oids=(),
     big_integer_constants=(),
-    fixed_byte_markers=(
-        # RFC 8439 §2.3 — the four constant words that initialize every
-        # ChaCha20 block, which decode to this exact ASCII string (verified
-        # byte-for-byte, not assumed from the hex alone).
-        FixedByteMarker("constant", b"expand 32-byte k"),
-    ),
+    # No marker of its own: the block-function constant is SALSA20_FAMILY's —
+    # it proves the ChaCha/Salsa20 core and says nothing about Poly1305.
+    fixed_byte_markers=(),
     # Symbols extended by the Phase C corpus harvest (scripts/harvest_symbol
     sources=(
         "Symbols extended by the Phase C corpus harvest "
         "(scripts/harvest_symbols.py): every added name was observed in a "
         "real built artifact before being claimed, and its source-agreement "
         "label is recorded in that harvest's output",
-        "RFC 8439 §2.3 (block-function constant, real ASCII bytes verified "
-        "by decoding the RFC's own four hex words)",
         "IANA AEAD-parameters registry confirms no ASN.1 OID exists for "
         "this construction (numeric ID 29 there is a different, non-OID "
         "numbering scheme) — oids intentionally left empty",
+    ),
+)
+
+SALSA20_FAMILY = DetectionProfile(
+    registry_ref="salsa20-family",
+    family="arx-stream-cipher-core",
+    # The weakest member a constant match could be: Salsa20/ChaCha with a
+    # 128-bit key (the `expand 16-byte k` variant), still beyond Grover.
+    quantum_risk=QuantumRisk.RESISTANT_HIGH,
+    symbols=(),
+    oids=(),
+    big_integer_constants=(),
+    # The words every Salsa20 and ChaCha block starts from: sigma for a 32-byte
+    # key, tau for a 16-byte one. ChaCha is defined as a Salsa20 variant and
+    # keeps both, so a match proves the family core and no particular member —
+    # whether ChaCha or Salsa20, raw or inside an AEAD.
+    fixed_byte_markers=(
+        FixedByteMarker("sigma", SALSA20_SIGMA),
+        FixedByteMarker("tau", SALSA20_TAU),
+    ),
+    sources=(
+        "D. J. Bernstein, 'Salsa20 specification' (2005), section 10, the "
+        "Salsa20 expansion function: sigma = 'expand 32-byte k', tau = "
+        "'expand 16-byte k'",
+        "D. J. Bernstein, 'ChaCha, a variant of Salsa20' (2008), section 2: "
+        "ChaCha keeps Salsa20's constants",
+        "RFC 8439 section 2.3: the four constant words 0x61707865 0x3320646e "
+        "0x79622d32 0x6b206574, which decode to the sigma bytes",
+    ),
+    component_of=(
+        "salsa20",
+        "xsalsa20",
+        "xsalsa20-poly1305",
+        "chacha20",
+        "xchacha20",
+        "chacha20-poly1305",
+        "xchacha20-poly1305",
     ),
 )
 
@@ -1027,6 +1062,23 @@ KECCAK_F1600 = DetectionProfile(
         "Deliberately permutation-level: SHA3-224/256/384/512, SHAKE128 and "
         "SHAKE256 share these constants byte for byte, so a match proves "
         "Keccak-f[1600] and nothing finer",
+        "NIST SP 800-185: cSHAKE and KMAC are built on the same permutation",
+    ),
+    # FIPS 202 sections 6.1-6.2 and SP 800-185; `sha-3` and `shake` are the
+    # family names producers use when they cannot see the output length.
+    component_of=(
+        "sha3-224",
+        "sha3-256",
+        "sha3-384",
+        "sha3-512",
+        "sha-3",
+        "shake128",
+        "shake256",
+        "shake",
+        "cshake128",
+        "cshake256",
+        "kmac128",
+        "kmac256",
     ),
 )
 
@@ -1126,12 +1178,15 @@ DES = DetectionProfile(
     ),
     oids=(),  # DES OIDs name modes (des-cbc, des-ede3-cbc), not the bare core
     big_integer_constants=(),
-    # An implementation-specific marker, deliberately. DES's published FIPS 46-3
-    # S-boxes appear in 0 of 84 corpus artifacts: implementations embed the
-    # S-box composed with the P permutation instead. OpenSSL publishes exactly
-    # that composed table (`DES_SPtrans`) under Apache-2.0, and its 2,048 bytes
-    # were found verbatim in both OpenSSL and BoringSSL builds. A hit therefore
-    # proves an OpenSSL-family DES core — narrower than "DES", and true.
+    # Implementation-specific markers, deliberately: what a binary holds is
+    # whatever table its DES core computes from. C cores embed the S-box
+    # composed with the P permutation, and OpenSSL publishes exactly that
+    # composed table (`DES_SPtrans`) under Apache-2.0; its 2,048 bytes were
+    # found verbatim in both OpenSSL and BoringSSL builds, so a hit proves an
+    # OpenSSL-family DES core. Go's crypto/des is the other shape: it keeps
+    # FIPS 46-3's S-boxes as published and builds its fast table at init, so
+    # every gc or gccgo binary linking DES holds those 512 bytes (none of the
+    # 84 C-only corpus artifacts did).
     # Two implementation families, named separately on purpose: a hit says
     # *whose* DES core is present, which is a stronger and more useful claim
     # than a bare "DES". The mbedTLS tables close a negative this profile
@@ -1140,6 +1195,7 @@ DES = DetectionProfile(
     # Imported from capa (Apache-2.0) rather than re-derived, and confirmed
     # in the corpus's own mbedTLS builds before being added.
     fixed_byte_markers=(
+        FixedByteMarker("sbox_fips46_3", DES_SBOXES_FIPS46_3),
         FixedByteMarker("sptrans_openssl", DES_SPTRANS_OPENSSL_LE),
         FixedByteMarker("sp1_mbedtls", ENCRYPT_DATA_USING_DES_SP1),
         FixedByteMarker("sp2_mbedtls", ENCRYPT_DATA_USING_DES_SP2),
@@ -1160,7 +1216,12 @@ DES = DetectionProfile(
         "x1/des_tables_generated.py — never hand-transcribed",
         "Measured 2026-09-09: the 2,048-byte table appears verbatim and "
         "little-endian in OpenSSL and BoringSSL corpus builds; DES's raw "
-        "FIPS 46-3 S-boxes appear in none of the 84 artifacts",
+        "FIPS 46-3 S-boxes appear in none of those 84 C artifacts",
+        "FIPS 46-3 S-boxes from Go's crypto/des const.go (BSD-3-Clause), "
+        "generated into x1/des_tables_generated.py only after DES on that "
+        "file's tables passes all 470 NIST SP 800-17 ECB known answers (CAVP "
+        "KAT_TDES); measured present in gccgo 13 static builds linking "
+        "crypto/tls (2026-10-23, experiment_optimization_do)",
         "Partially corroborated against FIPS 46-3: 3 of the 8 tables reproduce "
         "the P-placed S-box outputs under a fixed rotation, computed in the "
         "tests from S-boxes independently verified by DES known-answer tests. "
@@ -1883,6 +1944,7 @@ BLAKE2_COMPRESSION = DetectionProfile(
         "RFC 7693 section 2.7, parsed; BLAKE2b/2s built on it reproduce hashlib",
         "Present in libsodium, BoringSSL, aws-lc, Botan and LibTomCrypt builds",
     ),
+    component_of=("blake2b", "blake2s"),  # RFC 7693 sections 2.1, 3.2
 )
 
 
@@ -1935,6 +1997,7 @@ ALL_PROFILES: tuple[DetectionProfile, ...] = (
     SHA256_COMPRESSION,
     SHA512_COMPRESSION,
     CHACHA20_POLY1305,
+    SALSA20_FAMILY,
     ML_KEM_768,
     ML_KEM_512,
     ML_KEM_1024,

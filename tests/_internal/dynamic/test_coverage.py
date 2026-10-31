@@ -1,5 +1,4 @@
-"""Tests for dynamic-run coverage recording and its mapping onto the shared
-`evidence.CoverageFlag` vocabulary."""
+"""Tests for dynamic-run coverage and its mapping to `evidence.CoverageFlag`."""
 
 from __future__ import annotations
 

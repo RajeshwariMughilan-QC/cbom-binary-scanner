@@ -1,22 +1,12 @@
-"""`observe()` — the opt-in entry point that runs a validated plan and hands
-back everything the run produced.
+"""`observe()`: run a validated plan and return everything it produced.
 
-Composition only: `plan.build_plan` decides *whether and what*,
-`runner.DefaultWorkloadRunner` does the lifecycle, `coverage.coverage_flags_for`
-turns run facts into the honesty-contract records the rest of the pipeline
-already speaks. This module's own job is the seam between them, plus the two
-things neither of those can own — choosing collector implementations, and
-guaranteeing that a run which never happened is reported as such.
+Glue only: `plan.build_plan` decides whether and what, `runner.DefaultWorkloadRunner`
+runs the lifecycle, `coverage.coverage_flags_for` produces coverage records.
+This module picks collectors and guarantees a run that never happened is
+reported: every early return carries a `CoverageRecord` (unprivileged host,
+refused plan, unregistered collector, failed launch).
 
-That guarantee is the module's reason to exist. Every early return here
-carries a `CoverageRecord` explaining itself: an unprivileged host, a
-refused plan, a collector family nobody registered, a workload that would
-not start. `DynamicObservation` with no events and no coverage is not a
-shape this function can produce.
-
-Collector choice goes through `CollectorRegistry` rather than a branch on
-`CollectorFamily`, so adding Frida or the CLR profiler is a registration —
-`observe()` and `runner.py` do not learn a new name.
+Collectors come from `CollectorRegistry`, so adding one is a registration.
 """
 
 from __future__ import annotations
@@ -74,10 +64,7 @@ CollectorFactory = Callable[[HostCapabilities], Collector]
 
 
 class CollectorRegistry:
-    """Maps a `CollectorFamily` to something that can build one, given the
-    host. The host argument is what lets a factory close over
-    host-discovered facts (the eCapture binary path, a Frida server port)
-    without `observe()` knowing which facts which collector needs."""
+    """Map `CollectorFamily` -> factory taking the host (so factories can use host facts)."""
 
     def __init__(self, factories: Mapping[CollectorFamily, CollectorFactory] | None = None):
         self._factories: dict[CollectorFamily, CollectorFactory] = dict(factories or {})
@@ -87,13 +74,10 @@ class CollectorRegistry:
 
     @classmethod
     def default(cls) -> CollectorRegistry:
-        """eBPF and Frida. A family absent here is refused by name at
-        `build`, never silently substituted with another implementation that
-        would observe different things and report them under the same
-        coverage record — which is also why registering Frida does not make
-        it a fallback for a failed eBPF attach. A caller asks for the
-        collectors it wants; `plan.py` says whether this host can honestly
-        run them."""
+        """Registry with eBPF and Frida.
+
+        Unregistered families are refused by name, never substituted. Frida is not
+        a fallback for a failed eBPF attach."""
         return cls(
             {
                 CollectorFamily.EBPF: _build_ebpf_collector,
@@ -104,10 +88,9 @@ class CollectorRegistry:
     def build(
         self, families: tuple[CollectorFamily, ...], host: HostCapabilities
     ) -> tuple[tuple[Collector, ...], tuple[CoverageRecord, ...]]:
-        """Returns `(collectors, refusals)`. A family with no factory, or a
-        factory that cannot build on this host, is a refusal — the run
-        proceeds with whichever collectors *did* build, exactly as
-        `runner.py` proceeds past a collector that failed to attach."""
+        """Build collectors: `(collectors, refusals)`.
+
+        Families that cannot be built are refused; the run continues with the rest."""
         collectors: list[Collector] = []
         refusals: list[CoverageRecord] = []
         for family in families:
@@ -140,12 +123,7 @@ def _build_ebpf_collector(host: HostCapabilities) -> Collector:
 
 
 def _sandbox_for(host: HostCapabilities, request: ObservationRequest) -> SandboxRunner:
-    """The sandbox implementation this host can actually provide.
-
-    Built only after `build_plan` has found the run runnable, which is what
-    guarantees one of these applies — a host with neither sandbox was
-    refused before reaching here, by `plan._check_host`.
-    """
+    """The sandbox this host provides. Only called after `build_plan` accepted the run."""
     policy = _policy_for(request)
     if host.posix_sandbox:
         return PosixProcessOrchestrator(policy)
@@ -155,17 +133,11 @@ def _sandbox_for(host: HostCapabilities, request: ObservationRequest) -> Sandbox
 def _device_sandbox_for(
     host: HostCapabilities, request: ObservationRequest
 ) -> tuple[SandboxRunner | None, tuple[CoverageRecord, ...]]:
-    """A spawn-gating runner, plus whatever that choice costs.
+    """A spawn-gating runner and any coverage cost of using it.
 
-    Returns `(None, refusals)` when the device cannot be opened — a phone
-    that is not plugged in, a missing frida-server — so a device run that
-    cannot happen is a coverage record rather than an exception.
-
-    A **local** device is this host, so its processes can be constrained
-    after the fact — a job object on Windows, `prlimit(2)` on POSIX — and
-    gating costs nothing. A process on a phone cannot be constrained from
-    here, and that is the one remaining case where it does; the record says
-    which limits are absent rather than leaving it to be inferred.
+    Returns `(None, refusals)` if the device cannot be opened. A local device is
+    constrained after spawn (job object / `prlimit`); a phone cannot be, and the
+    record says which limits are missing.
     """
     assert request.device is not None
     try:
@@ -195,12 +167,9 @@ def _device_sandbox_for(
 
 
 def _build_frida_collector(host: HostCapabilities) -> Collector:
-    """Needs nothing from the host but the package itself — no binary path,
-    no privilege. `plan._check_frida_host` has already refused the run if
-    frida is missing; this repeats the check because a caller can inject a
-    registry and bypass the plan, and a factory that trusted its caller
-    would produce a collector that fails at attach instead of a refusal
-    naming the cause."""
+    """Build the Frida collector.
+
+    Re-checks that frida is installed, since an injected registry can bypass the plan."""
     if not host.frida_available:
         msg = "the optional 'frida' package is not installed"
         raise ValueError(msg)
@@ -214,12 +183,10 @@ def _build_frida_collector(host: HostCapabilities) -> Collector:
 
 
 def _read_java_bridge(host: HostCapabilities) -> str | None:
-    """The operator's compiled `frida-java-bridge` bundle, if they named one.
+    """The operator's compiled `frida-java-bridge`, if named.
 
-    Unreadable is treated as absent rather than fatal: the agent already
-    reports a missing bridge as `DYNAMIC_JAVA_BRIDGE_UNAVAILABLE`, and
-    failing the whole run over it would lose the native observations that do
-    not need it.
+    Unreadable counts as absent; the agent reports `DYNAMIC_JAVA_BRIDGE_UNAVAILABLE`
+    and native observations still run.
     """
     if host.frida_java_bridge is None:
         return None
@@ -231,12 +198,10 @@ def _read_java_bridge(host: HostCapabilities) -> str | None:
 
 @dataclass(frozen=True)
 class DynamicObservation:
-    """One `observe()` call's complete output.
+    """Complete output of one `observe()` call.
 
-    `run is None` means no workload was executed — the plan was refused, no
-    collector could be built, or the launch itself failed. `coverage` always
-    says which, so the difference between "ran and saw nothing" and "never
-    ran" is never left to the reader's inference.
+    `run is None` means nothing ran (refused, no collector, launch failed);
+    `coverage` always says why.
     """
 
     events: tuple[DynamicEvent, ...]
@@ -248,9 +213,7 @@ class DynamicObservation:
 
     @property
     def attempted(self) -> bool:
-        """Whether a workload actually ran. Distinct from `bool(events)`: a
-        run that attached cleanly and observed nothing is still a run, and
-        its silence is evidence in a way a refusal's silence is not."""
+        """True if a workload actually ran (even if it observed nothing)."""
         return self.run is not None
 
     def to_dict(self) -> dict[str, object]:
@@ -277,20 +240,13 @@ def observe(
 ) -> DynamicObservation:
     """Run `request` against `artifact_path` and report what was observed.
 
-    `sandbox_root` bounds what may be launched (see `plan.build_plan`).
-    `artifact_sha256` is hashed from the artifact when omitted — the caller
-    can pass one it already computed rather than re-reading the file.
-    `evidence` is the static pass's records, used only to decide whether a
-    missing shared object means static linking.
+    - `sandbox_root`: bounds what may be launched (see `plan.build_plan`).
+    - `artifact_sha256`: computed if omitted.
+    - `evidence`: static records, used to tell static linking from a missing library.
+    - `host`, `registry`, `sandbox`: injectable; a POSIX orchestrator is never
+      built on a host that cannot run one.
 
-    `host`, `registry` and `sandbox` are injected rather than constructed
-    unconditionally, following this package's existing "caller owns policy"
-    convention (`scan`'s `logger`/`temp_dir_factory`) — and because a real
-    `PosixProcessOrchestrator` must not be built on a host that has already
-    been found incapable of running one.
-
-    Never raises for an un-runnable target: that is a `DynamicObservation`
-    whose `coverage` says why.
+    Never raises for an un-runnable target; `coverage` says why.
     """
     resolved_host = host if host is not None else HostCapabilities.detect()
     sha256 = artifact_sha256 if artifact_sha256 is not None else hash_file(str(artifact_path))
@@ -367,13 +323,9 @@ def observe(
 
 
 def _java_bridge_flags(collectors: tuple[Collector, ...]) -> tuple[CoverageRecord, ...]:
-    """Turn "the agent found no reachable Java VM" into a coverage record.
+    """Coverage record when the agent found no reachable Java VM.
 
-    Read by attribute rather than through `ports.Collector`, deliberately:
-    this is a fact only a collector with a Java bridge can have, and widening
-    the protocol so every implementation must answer a question only one of
-    them can would be worse than the `getattr` — the CLR profiler and the
-    eBPF collector have no honest answer to give.
+    Read with `getattr`, since only Java-bridge collectors have this fact.
     """
     records: list[CoverageRecord] = []
     for collector in collectors:
@@ -391,18 +343,10 @@ def _java_bridge_flags(collectors: tuple[Collector, ...]) -> tuple[CoverageRecor
 
 
 def _workload_failure_flags(run: DynamicCoverage) -> tuple[CoverageRecord, ...]:
-    """The integration half of `coverage.coverage_flags_for`.
+    """Flag a workload that launched and then failed as partial coverage (ADR 0009).
 
-    That function reports only gaps in the run's *mechanics* and leaves
-    `workload_succeeded` as a bare fact for its caller — correct there, and
-    asserted on purpose by its own tests. This is the caller, and the place
-    ADR 0009's open acceptance criterion names: a workload that launched and
-    then failed exercised an unknown fraction of its crypto paths, so its
-    silence is partial coverage, not absence. Left unflagged it would reach a
-    CBOM as "observed, nothing found".
-
-    A truncated run is already explained by `DYNAMIC_TIMEOUT_TRUNCATED`, and
-    is not re-flagged here — one outcome, one flag.
+    Otherwise it would reach the CBOM as "observed, nothing found". Timeouts are
+    already flagged `DYNAMIC_TIMEOUT_TRUNCATED` and are not flagged again.
     """
     if run.workload_succeeded or run.truncated:
         return ()
@@ -423,13 +367,9 @@ def _run_one(
     artifact_sha256: str,
     coverage: list[CoverageRecord],
 ) -> WorkloadRunResult | None:
-    """One workload, with launch failure turned into a coverage record.
+    """Run one workload; a launch `OSError` becomes a coverage record.
 
-    A launch that fails (`OSError` — the executable disappeared between
-    planning and running, an exec-format error the magic bytes didn't catch)
-    happens before any collector attached and before the runner's own
-    cleanup can engage, so it is caught here rather than inside the runner,
-    where there would be no target to clean up.
+    Caught here because it happens before any collector or cleanup exists.
     """
     runner = DefaultWorkloadRunner(
         sandbox,
@@ -450,19 +390,14 @@ def _run_one(
 
 
 def _policy_for(request: ObservationRequest) -> SandboxPolicy:
-    """The caller's policy, or the conservative default with its wall-clock
-    budget aligned to the request's own timeout — a default policy whose
-    budget contradicted the request would silently cap it."""
+    """The caller's policy, or the default with its budget set to the request's timeout."""
     if request.policy is not None:
         return request.policy
     return replace(DEFAULT_POLICY, wall_clock_timeout_seconds=float(request.timeout_seconds))
 
 
 def _refusals_of(plan: DynamicPlan) -> tuple[CoverageRecord, ...]:
-    """A refused plan always explains itself. The fallback record exists so
-    that a future check which forgets to append a reason still cannot
-    produce a silently empty coverage list — the one outcome this module
-    promises is impossible."""
+    """A refused plan's reasons, with a fallback record so the list is never empty."""
     if plan.refusals:
         return plan.refusals
     return (

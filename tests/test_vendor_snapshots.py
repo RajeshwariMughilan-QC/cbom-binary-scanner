@@ -1,23 +1,16 @@
-"""Phase 0 gate: vendored snapshots are intact and the package never fetches.
+"""Vendored snapshot tests (Phase 0), offline.
 
-Two properties, both offline:
+1. Every file in every `vendor/**/MANIFEST.toml` still has its recorded SHA-256.
+2. Every manifest has a licence and a source URL.
 
-1. Every file listed in every `vendor/**/MANIFEST.toml` still hashes to the
-   SHA-256 the manifest records. A snapshot is a *claim* about upstream bytes
-   at a date; without this the claim rots silently — someone edits a vendored
-   file to "fix" something and the provenance is a lie from then on.
-2. No manifest is missing a licence or a source URL. The plan's licence
-   exclusions (GPLv2 rule sets) are enforced by review, and review needs the
-   licence written where it is visible.
-
-`scripts/vendor_fetch.py` is deliberately *not* imported here: it is the only
-code in the repository that opens a socket, and the test suite must run with
-the network unplugged.
+`scripts/vendor_fetch.py` is not imported: it is the only code that uses
+the network, and tests must run offline.
 """
 
 from __future__ import annotations
 
 import hashlib
+import re
 import tomllib
 from pathlib import Path
 
@@ -63,7 +56,13 @@ _PERMITTED_LICENCE_MARKERS = (
     "MPL-2.0",
     "ISC",
     "BSD",
+    # The company's own earlier work (the QuantShield source-scanner knowledge base, dossier
+    # 0020): its own material, vendored only where its rows describe a permitted library's API.
+    "QClairVoyance internal",
 )
+
+# A private source is read from a clone at one commit: `git:<repo>@<40-hex commit>:<path>`.
+_PINNED_GIT = re.compile(r"^git:.+@[0-9a-f]{40}:.+$")
 
 
 def _manifests() -> list[Path]:
@@ -71,8 +70,7 @@ def _manifests() -> list[Path]:
 
 
 def test_at_least_one_snapshot_is_vendored() -> None:
-    """Guards the failure mode where `vendor/` is emptied or excluded from a
-    checkout and every test below then passes vacuously."""
+    """At least one snapshot exists, so the tests below are not vacuous."""
     assert _manifests(), f"no vendored snapshots found under {VENDOR_ROOT}"
 
 
@@ -105,4 +103,6 @@ def test_every_snapshot_records_provenance_and_a_permitted_licence(manifest_path
         "list — see docs/plans/x1-knowledge-base-expansion.md §Licensing constraint"
     )
     for entry in manifest["file"]:
-        assert entry["url"].startswith("https://"), f"{entry['path']} has no https source URL"
+        assert entry["url"].startswith("https://") or _PINNED_GIT.match(entry["url"]), (
+            f"{entry['path']} has neither an https source URL nor a pinned git commit"
+        )

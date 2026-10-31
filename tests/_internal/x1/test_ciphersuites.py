@@ -1,10 +1,7 @@
-"""Gates on the vendored TLS cipher-suite decomposition (Phase D).
+"""Cipher-suite decomposition tests (Phase D).
 
-The import earns its place only if it answers questions the existing tables
-cannot, so these tests are written against those questions rather than
-against the table's shape: does an OpenSSL config spelling resolve, does a
-TLS 1.3 suite stop claiming a key exchange it does not name, and does a
-string the table has never seen stay silent instead of being parsed.
+Do OpenSSL spellings resolve? Do TLS 1.3 suites omit key exchange? Do
+unknown strings stay unparsed?
 """
 
 from __future__ import annotations
@@ -24,11 +21,7 @@ def test_the_table_is_populated() -> None:
 
 
 def test_every_suite_agrees_with_the_iana_registry_on_its_code_point() -> None:
-    """Two independent sources: IANA registers the code point, and the
-    vendored table is assembled from implementation documentation. Agreement
-    across the whole overlap is what makes the decomposition trustworthy —
-    a table that disagreed on the part we *can* check would not be worth
-    believing on the part we cannot."""
+    """Every suite's code point matches the IANA registry."""
     iana = {s.name: s.value.replace(" ", "").lower() for s in TLS_CIPHER_SUITES}
     checked = 0
     for suite in ALL_CIPHER_SUITES:
@@ -41,8 +34,7 @@ def test_every_suite_agrees_with_the_iana_registry_on_its_code_point() -> None:
 
 
 def test_an_openssl_config_spelling_resolves_to_the_same_suite() -> None:
-    """The reason this import exists at all. An `openssl.cnf` never contains
-    an IANA name, so M4 could read a `ciphers` line and match nothing."""
+    """OpenSSL spellings (used in `openssl.cnf`) resolve to the same suite."""
     iana = lookup("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")
     openssl = lookup("ECDHE-RSA-AES128-GCM-SHA256")
     assert iana is not None
@@ -60,27 +52,20 @@ def test_a_suite_decomposes_into_its_four_algorithms_with_roles() -> None:
 
 
 def test_a_tls13_suite_names_only_what_it_actually_names() -> None:
-    """TLS 1.3 negotiates key exchange and authentication independently of
-    the suite. Reporting them as unknown would be a different and equally
-    wrong claim: the suite does not fail to say, it has nothing to say."""
+    """TLS 1.3 suites name only cipher and hash."""
     parts = {a.role for a in decompose("TLS_AES_256_GCM_SHA384")}
     assert parts == {"encryption", "hash"}
 
 
 def test_tls_spells_hmac_sha1_as_plain_sha() -> None:
-    """RFC 5246 §A.5 — `TLS_RSA_WITH_AES_128_CBC_SHA` uses HMAC-SHA1. Left
-    verbatim it would put a component named "SHA" in the inventory, ambiguous
-    in exactly the dimension a CBOM exists to pin down, and it would hide
-    that a deprecated hash is in the configuration."""
+    """TLS `_SHA` means HMAC-SHA1 (RFC 5246 §A.5), reported as SHA-1."""
     parts = {a.role: a.name for a in decompose("TLS_RSA_WITH_3DES_EDE_CBC_SHA")}
     assert parts["hash"] == "SHA-1"
     assert parts["encryption"] == "3DES-EDE-CBC"
 
 
 def test_a_null_cipher_yields_no_encryption_algorithm() -> None:
-    """A NULL cipher is the absence of encryption. Emitting "NULL" as a
-    component would put a non-algorithm in the inventory as though somebody
-    had chosen it."""
+    """A NULL cipher yields no encryption algorithm."""
     parts = {a.role: a.name for a in decompose("TLS_RSA_WITH_NULL_MD5")}
     assert "encryption" not in parts
     assert parts["hash"] == "MD5"
@@ -91,18 +76,13 @@ def test_a_null_cipher_yields_no_encryption_algorithm() -> None:
     ["nonsense", "", "   ", "SSLv3, RC4, DES, MD5withRSA", "TLS_NOT_A_REAL_SUITE"],
 )
 def test_an_unrecognised_string_is_silent_rather_than_parsed(value: str) -> None:
-    """Load-bearing beyond the usual reason: a `java.security` ProtocolConfig
-    carries *disabled-algorithm directives*, not suite names. A parser
-    willing to guess would turn a policy prohibition into evidence that the
-    algorithm is in use — exactly backwards."""
+    """Unknown strings yield nothing (`java.security` entries are prohibitions)."""
     assert decompose(value) == ()
     assert lookup(value) is None
 
 
 def test_no_name_resolves_to_two_different_suites() -> None:
-    """The index is built with collisions dropped rather than resolved; this
-    asserts that rule held, so a lookup can never silently pick one of two
-    meanings."""
+    """No name maps to two suites (collisions are dropped)."""
     for name, suite in SUITES_BY_NAME.items():
         assert name in (suite.name, suite.openssl_name, suite.gnutls_name, *suite.openssl_aliases)
 
@@ -117,9 +97,9 @@ def test_decomposition_never_invents_a_role() -> None:
 
 
 def test_openssl_names_the_sonar_table_leaves_blank_come_from_openssls_own_headers() -> None:
-    """RC4-MD5 is OpenSSL's spelling of TLS_RSA_WITH_RC4_128_MD5; the vendored sonar table has
-    no OpenSSL name for it (187 of 348 are blank), so an nginx.conf saying `RC4-MD5`
-    decomposed to nothing until ssl3.h / tls1.h were read."""
+    """OpenSSL names missing from the sonar table (187 of 348) come from `ssl3.h`/`tls1.h`.
+
+    E.g. `RC4-MD5` = TLS_RSA_WITH_RC4_128_MD5."""
     suite = lookup("RC4-MD5")
     assert suite is not None and suite.name == "TLS_RSA_WITH_RC4_128_MD5"
     assert [(a.role, a.name) for a in decompose("RC4-MD5")] == [

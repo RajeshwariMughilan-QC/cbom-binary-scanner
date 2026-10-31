@@ -1,5 +1,4 @@
-"""The frozen W0 benchmark: its inputs list, its ground truth, and the
-scoring rules that turn them into recall, junk and false attributions."""
+"""Tests for the frozen W0 benchmark: inputs, ground truth and scoring."""
 
 from __future__ import annotations
 

@@ -1,36 +1,27 @@
-"""Bounded recursive extraction for zip-family, tar-family, `ar` (`.deb`),
-RPM, and ISO 9660 archives.
+"""Bounded recursive archive extraction.
 
-Covers jar/war/ear/aar/zip/apk/appx/msix/nupkg (all zip containers under the
-hood), tar/tar.gz/tgz, `.deb` (a Unix `ar` archive holding
-`control.tar.*`/`data.tar.*` members, `.zst`-compressed members included),
-`.rpm` (via the optional `rpmfile` dependency), and ISO 9660 images (via the
-optional `pycdlib` dependency). RPM/ISO degrade to a named `CoverageFlag`
-(`RPM_LIB_MISSING`/`ISO_LIB_MISSING`) when their optional dependency isn't
-installed — never a crash, the same pattern `native/unpack.py` uses for a
-missing `upx` binary. A container image (`docker save` or OCI layout) is
-presented as the filesystem it runs with: layer order is read from the
-image's own metadata, whiteouts remove lower-layer paths, and whatever was
-deleted or replaced is counted in `LAYER_CONTENT_SUPPRESSED` rather than
-dropped silently (see `_apply_image_layers`).
+Formats:
+- zip family: jar, war, ear, aar, zip, apk, appx, msix, nupkg;
+- tar, tar.gz, tgz, `.zst`;
+- `.deb` (`ar`);
+- `.rpm` (optional `rpmfile`, else `RPM_LIB_MISSING`);
+- ISO 9660 (optional `pycdlib`, else `ISO_LIB_MISSING`);
+- container images (`docker save`, OCI): layers applied in order with
+  whiteouts; hidden content is counted in `LAYER_CONTENT_SUPPRESSED`.
 
-Every limit is a named constant, passed explicitly, never hidden inside the
-function. Hitting one is a :class:`CoverageFlag.TRUNCATED` on the result,
-never a silent stop and never an unbounded read — declared sizes are
-checked *before* decompression, not after (including the zstd streaming
-decompressor, which is read in bounded chunks specifically so a small
-malicious `.zst` can't expand unboundedly in memory), and archive member
-names are never used to construct filesystem paths (the classic zip-slip
-vector is structurally unreachable here, not merely validated against,
-since nothing ever builds a path from attacker-controlled member-name text
-— see ``_write_member``).
+Safety:
+- Every limit is explicit; hitting one sets `CoverageFlag.TRUNCATED`.
+- Sizes are checked before decompression; zstd is read in bounded chunks.
+- Member names never become filesystem paths (`_write_member`), so zip-slip is impossible.
 """
 
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
 import lzma
+import mmap
 import re
 import shutil
 import subprocess
@@ -43,6 +34,11 @@ from typing import IO
 
 from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord
 from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+from cbom_binary_scanner._internal.ingest.dotnet_bundle import (
+    BundleEntry,
+    entry_bytes,
+    read_bundle,
+)
 
 _ZIP_MAGIC = b"PK\x03\x04"
 _ZIP_EMPTY_MAGIC = b"PK\x05\x06"  # an empty zip archive's local-file-header-less magic
@@ -56,6 +52,8 @@ _ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
 _ISO_MAGIC = b"CD001"
 _ISO_MAGIC_OFFSET = 32769  # Primary Volume Descriptor, sector 16 * 2048-byte sectors + 1
 _ISO_MIN_READ_SIZE = _ISO_MAGIC_OFFSET + len(_ISO_MAGIC)
+# Thin Mach-O, both byte orders, 32- and 64-bit: what a .NET apphost for macOS is.
+_MACHO_MAGICS = (b"\xfe\xed\xfa\xce", b"\xce\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xcf\xfa\xed\xfe")
 _NUSPEC_SUFFIX = ".nuspec"
 _APPX_MANIFEST = "AppxManifest.xml"
 _DOCKER_MANIFEST = "manifest.json"
@@ -65,11 +63,7 @@ _UNBLOB_SNIFF_BYTES = 512  # enough to tell text from binary; every magic check 
 
 @dataclass(frozen=True)
 class ExtractLimits:
-    """Named, explicit bounds — no parser in this module reads without one.
-    Defaults are a sanity baseline informed by QDrishti's proven-in-production
-    values (docs/decisions/0002-requirements-audit-of-qdrishti.md), not
-    copied blindly — independently reasonable for a single scan's working set.
-    """
+    """Explicit extraction bounds. Defaults are informed by QDrishti's (ADR 0002)."""
 
     max_total_bytes: int = 2 * 1024**3  # 2 GiB
     max_entry_bytes: int = 128 * 1024**2  # 128 MiB
@@ -92,9 +86,7 @@ class ExtractionResult:
 
 @dataclass
 class _Budget:
-    """Mutable extraction-wide counters, threaded through the recursion by
-    reference — not global state (it's constructed fresh per top-level call
-    to :func:`extract_recursive` and never escapes it)."""
+    """Mutable counters for one `extract_recursive` call, passed through the recursion."""
 
     limits: ExtractLimits
     total_bytes: int = 0
@@ -115,8 +107,7 @@ class _Budget:
         return out_dir / f"{self.next_id:08d}.bin"
 
     def charge(self, size: int) -> bool:
-        """Returns False (and flags TRUNCATED) if this entry would blow the
-        total-bytes or file-count budget — checked before any read happens."""
+        """Reserve budget for one entry. Returns False and flags TRUNCATED if over a limit."""
         if self.file_count + 1 > self.limits.max_files:
             self.coverage.append(
                 CoverageRecord(CoverageFlag.TRUNCATED, detail="max_files limit reached")
@@ -175,11 +166,7 @@ def _looks_like_deb(archive_path: Path) -> bool:
 def _write_member(
     data_stream: IO[bytes], budget: _Budget, out_dir: Path, declared_size: int
 ) -> Path:
-    """Writes an archive member's bytes to a budget-allocated, counter-named
-    file — never to a path derived from the member's own name. This is what
-    makes zip-slip structurally unreachable rather than merely guarded
-    against: there is no code path in this module that turns untrusted
-    archive-member-name text into a filesystem path component."""
+    """Write a member's bytes to a counter-named file, never a name-derived path (no zip-slip)."""
     target = budget.allocate_name(out_dir)
     remaining = declared_size
     with target.open("wb") as out:
@@ -208,11 +195,10 @@ _DECODE_ERRORS: tuple[type[BaseException], ...] = (
 
 
 def _is_decode_error(exc: BaseException) -> bool:
-    """Whether `exc` is an archive's content being unreadable, as opposed to a
-    bug or an environment failure. `RecursionError` is a `RuntimeError` but a
-    bug; an `OSError` carrying an errno (disk full, permission denied) is the
-    environment. bz2/gzip report a corrupt stream as an `OSError` with no
-    errno, and that one is input."""
+    """True if `exc` means the archive content is unreadable (not a bug or environment error).
+
+    `RecursionError` is a bug; an `OSError` with an errno is the environment;
+    a bz2/gzip `OSError` with no errno is corrupt input."""
     if isinstance(exc, RecursionError):
         return False
     if isinstance(exc, OSError):
@@ -281,8 +267,14 @@ def _extract_zip(
                         )
                     )
                     continue
-                results.append(ExtractedFile(member_chain, written, info.file_size))
-                results.extend(_maybe_recurse(written, member_chain, budget, out_dir, depth + 1))
+                results.extend(
+                    _member_and_contents(
+                        ExtractedFile(member_chain, written, info.file_size),
+                        budget,
+                        out_dir,
+                        depth + 1,
+                    )
+                )
     except zipfile.BadZipFile:
         budget.coverage.append(CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="bad zip archive"))
         return results
@@ -322,8 +314,14 @@ def _extract_tar(
                     continue
                 with stream:
                     written = _write_member(stream, budget, out_dir, member.size)
-                results.append(ExtractedFile(member_chain, written, member.size))
-                results.extend(_maybe_recurse(written, member_chain, budget, out_dir, depth + 1))
+                results.extend(
+                    _member_and_contents(
+                        ExtractedFile(member_chain, written, member.size),
+                        budget,
+                        out_dir,
+                        depth + 1,
+                    )
+                )
     except tarfile.TarError:
         budget.coverage.append(CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="bad tar archive"))
         return results
@@ -361,8 +359,7 @@ _SUPPRESSED_EXAMPLES_SHOWN = 5
 
 
 def _layer_path(member: str) -> str:
-    """A tar member name as the path it occupies: forward slashes, no
-    leading `./` or `/`."""
+    """Normalise a tar member name: forward slashes, no leading `./` or `/`."""
     path = member.replace("\\", "/")
     while path.startswith("./"):
         path = path[2:]
@@ -388,8 +385,7 @@ def _blob_member(digest: object) -> str | None:
 def _image_layer_order(
     members: dict[str, ExtractedFile], budget: _Budget, image: str
 ) -> list[str] | None:
-    """Layer member paths bottom-to-top, or None when this is not an image
-    whose layer order can be established."""
+    """Layer paths bottom-to-top, or `None` if this is not an image with a known layer order."""
     manifest = members.get(_DOCKER_MANIFEST)
     if manifest is not None:
         doc = _read_json(manifest.local_path)
@@ -520,9 +516,9 @@ def _merge_image_layers(
 
 
 def _apply_image_layers(files: list[ExtractedFile], budget: _Budget) -> list[ExtractedFile]:
-    """Presents every container image found anywhere in the extraction as the
-    filesystem it runs with. An archive that merely contains `.wh.*` files but
-    carries no image metadata is left untouched."""
+    """Present each container image as its runtime filesystem.
+
+    Archives with `.wh.*` files but no image metadata are left alone."""
     candidates = {
         ef.containment.parts[:-1]
         for ef in files
@@ -541,10 +537,7 @@ def _extract_ar(
     out_dir: Path,
     depth: int,
 ) -> list[ExtractedFile]:
-    """Only ever called for an `ar` archive already confirmed `.deb`-shaped
-    (`_looks_like_deb`) — a genuine static library (`.a`) never reaches
-    here, so `router.py`'s existing `_AR_MAGIC` -> NATIVE routing for real
-    static libraries is completely unaffected."""
+    """Extract a `.deb`-shaped `ar` archive. Static libraries (`.a`) never reach here."""
     results: list[ExtractedFile] = []
     try:
         with archive_path.open("rb") as f:
@@ -586,8 +579,11 @@ def _extract_ar(
                 written = _write_member(f, budget, out_dir, size)
                 if size % 2 == 1:
                     f.read(1)  # ar members are padded to an even byte boundary
-                results.append(ExtractedFile(member_chain, written, size))
-                results.extend(_maybe_recurse(written, member_chain, budget, out_dir, depth + 1))
+                results.extend(
+                    _member_and_contents(
+                        ExtractedFile(member_chain, written, size), budget, out_dir, depth + 1
+                    )
+                )
     except OSError:
         budget.coverage.append(CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="bad ar archive"))
         return results
@@ -603,12 +599,7 @@ def _extract_zstd_tar(
     out_dir: Path,
     depth: int,
 ) -> list[ExtractedFile]:
-    """A zstd-compressed tar (`.deb`'s `control.tar.zst`/`data.tar.zst`, or
-    any standalone `.tar.zst` encountered during recursion) — decompressed
-    in bounded chunks specifically so a small malicious `.zst` can't expand
-    unboundedly before its declared/discovered size is ever checked (the
-    same "validate before decompressing" principle every other extractor
-    here follows via `budget.charge`)."""
+    """Extract a zstd tar, decompressing in bounded chunks so it cannot expand unchecked."""
     if importlib.util.find_spec("zstandard") is None:
         budget.coverage.append(
             CoverageRecord(CoverageFlag.DEB_ZSTD_UNSUPPORTED, detail=chain.render())
@@ -681,8 +672,14 @@ def _extract_rpm(
                     continue
                 member_chain = chain.descend(member.name)
                 written = _write_member(stream, budget, out_dir, member.size)
-                results.append(ExtractedFile(member_chain, written, member.size))
-                results.extend(_maybe_recurse(written, member_chain, budget, out_dir, depth + 1))
+                results.extend(
+                    _member_and_contents(
+                        ExtractedFile(member_chain, written, member.size),
+                        budget,
+                        out_dir,
+                        depth + 1,
+                    )
+                )
     except Exception:
         budget.coverage.append(CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="bad rpm archive"))
         return results
@@ -734,8 +731,11 @@ def _extract_iso(
                 member_chain = chain.descend(iso_path.lstrip("/"))
                 with iso.open_file_from_iso(iso_path=iso_path) as stream:
                     written = _write_member(stream, budget, out_dir, size)
-                results.append(ExtractedFile(member_chain, written, size))
-                results.extend(_maybe_recurse(written, member_chain, budget, out_dir, depth + 1))
+                results.extend(
+                    _member_and_contents(
+                        ExtractedFile(member_chain, written, size), budget, out_dir, depth + 1
+                    )
+                )
     except Exception:
         budget.coverage.append(CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="bad iso image"))
         return results
@@ -768,9 +768,9 @@ _TEXT_CONTROL_BYTES_ALLOWED = frozenset(b"\t\n\r\f")
 
 
 def _is_unblob_candidate(head: bytes) -> bool:
-    """unblob's handlers target binary containers (filesystems, firmware,
-    compressed streams). Text (configs, PEM, manifests) and formats analysed
-    directly are not candidates."""
+    """True for binary containers unblob handles (filesystems, firmware, compressed streams).
+
+    Text and formats analysed directly are not candidates."""
     if not head or head.startswith(_DIRECTLY_ANALYSED_MAGICS):
         return False
     return any(b < 0x20 and b not in _TEXT_CONTROL_BYTES_ALLOWED for b in head)
@@ -838,12 +838,15 @@ def _extract_unblob(
             member_chain = chain.descend(rel_path)
             with p.open("rb") as stream:
                 written = _write_member(stream, budget, out_dir, size)
-            results.append(ExtractedFile(member_chain, written, size))
             # unblob already extracts recursively; running it again over its
             # own output would re-carve the same bytes.
             results.extend(
-                _maybe_recurse(
-                    written, member_chain, budget, out_dir, depth + 1, allow_unblob=False
+                _member_and_contents(
+                    ExtractedFile(member_chain, written, size),
+                    budget,
+                    out_dir,
+                    depth + 1,
+                    allow_unblob=False,
                 )
             )
     except Exception:
@@ -862,6 +865,101 @@ def _extract_unblob(
             # nothing was extracted, so without this a firmware image that
             # yielded one carved file would never be scanned itself.
             results.insert(0, ExtractedFile(chain, archive_path, archive_path.stat().st_size))
+    return results
+
+
+def _member_and_contents(
+    member: ExtractedFile,
+    budget: _Budget,
+    out_dir: Path,
+    depth: int,
+    *,
+    allow_unblob: bool = True,
+) -> list[ExtractedFile]:
+    """A member, then its contents.
+
+    If the member is itself a program container (a .NET bundle), its program part
+    stands for the member, so the whole file is not analysed twice."""
+    contents = _maybe_recurse(
+        member.local_path, member.containment, budget, out_dir, depth, allow_unblob=allow_unblob
+    )
+    if any(c.containment == member.containment for c in contents):
+        return contents
+    return [member, *contents]
+
+
+def _looks_like_executable(head: bytes) -> bool:
+    return head[:2] == b"MZ" or head[:4] == b"\x7fELF" or head[:4] in _MACHO_MAGICS
+
+
+def _extract_dotnet_bundle(
+    path: Path,
+    chain: ContainmentChain,
+    budget: _Budget,
+    out_dir: Path,
+    depth: int,
+) -> list[ExtractedFile]:
+    """The apphost bytes and every file listed in the bundle manifest (dossier 0017)."""
+    results: list[ExtractedFile] = []
+    try:
+        with path.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as image:
+            manifest = read_bundle(image)
+            if manifest is None:
+                return results
+            # The apphost (no entry) under the bundle's own chain, then each file.
+            parts: list[tuple[ContainmentChain, int, BundleEntry | None]] = [
+                (chain, manifest.apphost_size, None),
+                *((chain.descend(e.path), e.size, e) for e in manifest.entries),
+            ]
+            unreadable = 0
+            for part_chain, size, entry in parts:
+                if not budget.charge(size):
+                    return results
+                if size > budget.limits.max_entry_bytes:
+                    budget.coverage.append(
+                        CoverageRecord(
+                            CoverageFlag.TRUNCATED,
+                            detail=f"entry exceeds max_entry_bytes: {part_chain.render()}",
+                        )
+                    )
+                    continue
+                content = (
+                    image[: manifest.apphost_size] if entry is None else entry_bytes(image, entry)
+                )
+                if content is None:
+                    unreadable += 1
+                    continue
+                written = _write_member(io.BytesIO(content), budget, out_dir, size)
+                if entry is None:
+                    results.append(ExtractedFile(chain, written, size))
+                else:
+                    results.extend(
+                        _member_and_contents(
+                            ExtractedFile(part_chain, written, size), budget, out_dir, depth + 1
+                        )
+                    )
+    except (OSError, ValueError):  # ValueError: mmap of an empty file
+        budget.coverage.append(
+            CoverageRecord(CoverageFlag.EXTRACT_ERROR, detail="bad .NET single-file bundle")
+        )
+        return results
+    if unreadable:
+        budget.coverage.append(
+            CoverageRecord(
+                CoverageFlag.EXTRACT_ERROR,
+                detail=f"{unreadable} bundled file(s) did not decompress to their declared size",
+            )
+        )
+    compressed = sum(1 for e in manifest.entries if e.compressed_size)
+    budget.coverage.append(
+        CoverageRecord(
+            CoverageFlag.DOTNET_SINGLE_FILE_BUNDLE,
+            detail=(
+                f"bundle {manifest.major_version}.{manifest.minor_version}, "
+                f"{len(manifest.entries)} files ({compressed} compressed)"
+            ),
+        )
+    )
     return results
 
 
@@ -899,7 +997,12 @@ def _maybe_recurse(
         return _extract_rpm(path, chain, budget, out_dir, depth)
     if path.stat().st_size >= _ISO_MIN_READ_SIZE and _looks_like_iso(path):
         return _extract_iso(path, chain, budget, out_dir, depth)
-    if tarfile.is_tarfile(path):
+    if _looks_like_executable(head):
+        # An executable is never a tar, and its payload, if any, is a bundle.
+        bundled = _extract_dotnet_bundle(path, chain, budget, out_dir, depth)
+        if bundled:
+            return bundled
+    elif tarfile.is_tarfile(path):
         return _extract_tar(path, chain, budget, out_dir, depth)
     if allow_unblob and _is_unblob_candidate(head) and budget.unblob_enabled():
         return _extract_unblob(path, chain, budget, out_dir, depth)
@@ -912,11 +1015,9 @@ def extract_recursive(
     out_dir: Path,
     limits: ExtractLimits | None = None,
 ) -> ExtractionResult:
-    """Extracts ``root_path`` (and every nested zip/tar archive within it,
-    depth- and size-bounded) into ``out_dir``. ``out_dir`` must already
-    exist and be writable — callers get it from the injected
-    ``TempDirFactory`` (see ``_internal/ports.py``), never from a fixed path
-    this module picks itself.
+    """Extract `root_path` and all nested archives into `out_dir`, within limits.
+
+    `out_dir` must exist; callers get it from the injected `TempDirFactory`.
     """
     budget = _Budget(limits or ExtractLimits())
     chain = ContainmentChain.root(root_name)

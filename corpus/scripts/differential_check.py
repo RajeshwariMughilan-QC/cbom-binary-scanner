@@ -1,57 +1,22 @@
 #!/usr/bin/env python3
-"""Development-time differential-testing harness for M4 (`_internal/
-artifact_config/`) — NOT a runtime dependency, NOT part of the package, NOT
-part of the pytest gate (mirrors `build_corpus.py`'s own CI/dedicated-run
-scope — see docs/decisions/0003-engineering-standards.md). Runs this
-project's own `scan()` over a real fixture directory (certs, keystores,
-config files), separately invokes the real `cbomkit-theia` binary and the
-real `cdxgen` CLI if either is available in this environment, and prints a
-concrete diff of what each tool found that the others didn't (subject name,
-expiry, algorithm, keystore entry type — component-level, not byte-level).
+"""Compare M4 results with cdxgen and cbomkit-theia on a fixture directory.
 
-**Real ground truth found this session, not assumed:**
+Development tool only: not part of the package or the pytest gate (ADR 0003).
+Runs our `scan()`, then `cdxgen` and `cbomkit-theia` if available, and prints
+what each found that the others did not (component level).
 
-- `cdxgen` (github.com/CycloneDX/cdxgen) IS runnable in this Windows
-  environment with no Docker at all — `npx --yes @cyclonedx/cdxgen --help`
-  succeeded directly (version 12.8.4 resolved and ran). Its real
-  crypto-detection flag is `--include-crypto` (confirmed via `--help`
-  output), not "`--profile cryptography-bom`" as an earlier, unverified
-  guess had it — `--profile` is a separate option with a fixed enum of
-  values (`appsec`/`research`/`operational`/... ) that doesn't include
-  anything crypto-named at all. A real run against a directory containing
-  only this project's own cert/PKCS12/JKS fixtures (no package manifest,
-  no source code) produced **no cryptographic-asset components at all** —
-  confirmed by inspecting its own JSON output. This is a genuine
-  architecture-mismatch finding, not a tooling failure: `cdxgen --include-
-  crypto` detects crypto *library dependencies* declared in a project
-  manifest (Maven/npm/PyPI/etc.), the same "software composition" shape
-  cve-bin-tool and this project's own M5 both target — it does not parse
-  loose X.509/PKCS12/JKS files sitting in a directory the way M4 does.
-- `cbomkit-theia` (github.com/cbomkit/cbomkit-theia — renamed from `PQCA/
-  cbomkit-theia` at some point; the old org path 404s, confirmed via the
-  GitHub API's redirect) has **no binary release assets at all** as of its
-  latest tag (`v1.1.2`, published 2026-05-13 — confirmed via `curl -sL
-  https://api.github.com/repos/PQCA/cbomkit-theia/releases/latest`, whose
-  `assets` array is empty for every platform, Windows included). Docker
-  Desktop's CLI is installed in this environment, but its daemon is not
-  running here (`docker info` fails to connect to
-  `dockerDesktopLinuxEngine`) — so neither the "build from source" nor the
-  "run via Docker" path is available in this environment today. This
-  script still calls it (see `_run_cbomkit_theia` below) so a future run
-  somewhere with a running Docker daemon (or a Go toolchain to build the
-  binary) exercises it for real, but **this session's own invocation was
-  not executed against a running binary** — only `cdxgen`'s real run
-  produced real output, honestly reported as "zero crypto-asset
-  components", not fabricated.
+Findings:
+- `cdxgen` runs via `npx` (12.8.4). Its crypto flag is `--include-crypto`.
+  On loose cert/PKCS12/JKS files it reports no crypto assets: it detects
+  crypto library dependencies in project manifests, not crypto files.
+- `cbomkit-theia` (now github.com/cbomkit/cbomkit-theia) has no release
+  binaries as of v1.1.2, and Docker was not running here, so it was not
+  executed. The script still calls it when available.
 
 Usage:
     python corpus/scripts/differential_check.py <fixture_dir> [--out-dir DIR]
 
-Requires network access the first time `npx` resolves `@cyclonedx/cdxgen`
-(cached afterward), and optionally a `cbomkit-theia` binary on PATH or a
-running Docker daemon (`docker run ghcr.io/cbomkit/cbomkit-theia ...`).
-Neither is guaranteed available in every environment, mirroring
-`fetch_deb_fixtures.py`'s own network-dependency carve-out.
+Needs network on first `npx` run; optionally a `cbomkit-theia` binary or Docker.
 """
 
 from __future__ import annotations
@@ -79,9 +44,7 @@ _TIMESTAMP = "2026-01-01T00:00:00Z"
 
 @dataclass(frozen=True)
 class ComponentSummary:
-    """A coarse, tool-agnostic view of one cryptographic-asset-shaped
-    component — just enough to diff across three very differently-shaped
-    real outputs, not a full re-parse of any of them."""
+    """A coarse, tool-independent view of one crypto component, for diffing."""
 
     name: str
     asset_type: str | None
@@ -122,12 +85,7 @@ def _summaries_from_cyclonedx(document: dict[str, object]) -> list[ComponentSumm
 
 
 def run_this_project(fixture_dir: Path) -> list[ComponentSummary]:
-    """Scans every file directly inside `fixture_dir` (not recursively —
-    this harness compares against a flat fixture directory, unlike the
-    package's own recursive-archive extraction) with this project's own
-    `scan()`, one file at a time (there is no "scan a directory" entry
-    point — see `cbom_binary_scanner.scan()`'s own docstring), and unions
-    every resulting CBOM component."""
+    """Scan each file directly in `fixture_dir` (not recursive) and union the components."""
     summaries: list[ComponentSummary] = []
     for path in sorted(fixture_dir.iterdir()):
         if not path.is_file():
@@ -142,8 +100,7 @@ def run_this_project(fixture_dir: Path) -> list[ComponentSummary]:
 
 
 def _run_cdxgen(fixture_dir: Path, out_dir: Path) -> list[ComponentSummary] | None:
-    """Real invocation — confirmed runnable via `npx` with no Docker. Its
-    real crypto flag is `--include-crypto` (see module docstring)."""
+    """Run cdxgen via `npx` with `--include-crypto`."""
     npx = shutil.which("npx")
     if npx is None:
         _LOGGER.warning("cdxgen skipped: no `npx` on PATH")
@@ -177,9 +134,7 @@ def _run_cdxgen(fixture_dir: Path, out_dir: Path) -> list[ComponentSummary] | No
 
 
 def _run_cbomkit_theia(fixture_dir: Path, out_dir: Path) -> list[ComponentSummary] | None:
-    """Real invocation — only actually runs if a `cbomkit-theia` binary is
-    on PATH (this session's own environment has neither a binary release
-    nor a running Docker daemon — see module docstring)."""
+    """Run `cbomkit-theia` if it is on PATH."""
     binary = shutil.which("cbomkit-theia")
     if binary is None:
         _LOGGER.warning(

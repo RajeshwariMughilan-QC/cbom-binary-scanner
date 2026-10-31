@@ -1,22 +1,8 @@
-"""Pinned real-package fixtures for the four crypto libraries `corpus/recipes.py`
-doesn't build from source this phase (Botan, LibTomCrypt, GnuTLS, NSS — see
-`docs/decisions/0007-composition-fingerprinting-scope.md`).
+"""Pinned Debian/Ubuntu packages for Botan, LibTomCrypt, GnuTLS and NSS (ADR 0007).
 
-These are official, pre-built Debian/Ubuntu binary packages, not built by this
-project's own Docker pipeline — a *different*, still-real provenance shape:
-`recipes.py`'s artifacts are "we compiled this from pinned source"; these are
-"a Linux distribution's own build, pinned by exact package filename and the
-`.deb` file's own SHA-256". Both are real, ground-truth compiled machine code;
-neither is a hand-built byte string. Used because Botan/LibTomCrypt/GnuTLS/NSS
-either weren't attempted via Docker this phase (time budget) or have a heavier
-dependency chain (GnuTLS needs nettle/gmp, NSS needs NSPR + its own
-`build.sh`) that makes a from-source Docker build a larger undertaking than
-downloading an official, reproducibly-pinned binary.
-
-``deb_sha256`` pins the exact `.deb` file (not just a version number) so a
-re-fetch can be verified byte-for-byte against what was inspected when this
-recipe was written — the same reproducibility guarantee `LibraryRecipe.ref`
-gives a git-cloned source build, applied to a downloaded artifact instead.
+These are distribution builds, not built from source here: GnuTLS and NSS
+have heavy build dependencies. `deb_sha256` pins the exact `.deb` file so a
+re-fetch can be verified byte for byte.
 """
 
 from __future__ import annotations

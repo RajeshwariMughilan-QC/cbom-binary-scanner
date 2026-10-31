@@ -1,18 +1,11 @@
-"""Tests for Go ``pclntab`` symbol recovery (dossier 0002).
+"""Go `pclntab` recovery tests (dossier 0002).
 
-Fixtures are synthesised rather than checked in: a real Go binary is tens of
-megabytes and carries someone else's licence, and the header is simple enough
-to build exactly. ``_build_pclntab`` is written from the runtime's own
-``pcHeader`` layout, so a drift between it and the parser is a real
-disagreement about the format, not a fixture artefact.
+Fixtures are synthesised from the runtime's `pcHeader` layout (real Go
+binaries are large and third-party).
 
-The test that matters most is ``test_rejects_header_read_without_the_reserved_
-slot``. Reading the modern header without accounting for the reserved slot
-where ``textStart`` used to live yields a ``funcnameOffset`` that is really a
-virtual address. On a large binary that offset can still land inside the name
-table and produce convincing output — it passed on ``kubectl.exe`` and failed
-on ``docker.exe`` (dossier 0002). The sanity checks are the only thing standing
-between that misparse and shipped garbage, so they get a test of their own.
+Most important: `test_rejects_header_read_without_the_reserved_slot`.
+Ignoring the reserved `textStart` slot gives a bogus `funcnameOffset` that
+can still look right (it did on `kubectl.exe`).
 """
 
 from __future__ import annotations
@@ -60,14 +53,10 @@ def _build_pclntab(
     prefix: bytes = b"",
     text_start: int = _TEXT_START,
 ) -> bytes:
-    """A pcHeader, a funcnametab, a functab and its `_func` records, laid out
-    as the Go runtime does.
+    """A pcHeader, funcnametab, functab and `_func` records, laid out as the runtime does.
 
-    Only the fields this parser reads are meaningful; the rest are filled with
-    a recognisable value so that a parser reading the wrong field produces an
-    obviously wrong answer rather than a plausible one. Functions are placed
-    ``_FUNC_STRIDE`` apart so an off-by-one in the address bisect lands in a
-    neighbouring function rather than nowhere.
+    Unused fields hold an obvious value so misreads fail visibly. Functions are
+    `_FUNC_STRIDE` apart so bisect off-by-ones land in a neighbour.
     """
     endian = "<" if little_endian else ">"
     word = "Q" if ptr_size == 8 else "I"
@@ -143,8 +132,7 @@ def test_finds_the_header_and_reads_every_name() -> None:
 
 
 def test_finds_the_header_when_it_is_not_at_offset_zero() -> None:
-    """Real binaries never put it first — on PE it is not even in a named
-    section, which is why locating it is a scan and not a section lookup."""
+    """The header is found when not at offset 0."""
     data = _build_pclntab(prefix=b"\x00MZ\x90" * 4096)
 
     header = find_pclntab(data)
@@ -158,8 +146,7 @@ def test_finds_the_header_when_it_is_not_at_offset_zero() -> None:
     [(_GO116, "go1.16-1.17"), (_GO118, "go1.18-1.19"), (_GO120, "go1.20+")],
 )
 def test_reads_every_supported_format_version(magic: int, expected_version: str) -> None:
-    """go1.16/1.17 has no reserved slot; go1.18+ does. Getting this wrong
-    shifts every offset by one word."""
+    """go1.16/1.17 (no reserved slot) and go1.18+ (slot) both decode."""
     data = _build_pclntab(magic)
 
     header = find_pclntab(data)
@@ -184,13 +171,10 @@ def test_reads_both_pointer_widths_and_both_endiannesses(
 
 
 def test_rejects_header_read_without_the_reserved_slot() -> None:
-    """The dossier-0002 trap, as a regression test.
+    """A go1.20 header read without the reserved slot is refused (dossier 0002).
 
-    Decoding a go1.20 header as though it had no reserved slot reads the
-    residual ``textStart`` (0x401000) as ``funcnameOffset``. That is a virtual
-    address, not an offset, and the parser must refuse it rather than follow it
-    into arbitrary bytes. Here the buffer is padded well past 0x401000 so that
-    the bad offset is *in range* — the bounds check alone is not what saves us.
+    The buffer is padded past 0x401000 so the bad offset is in range; the
+    bounds check alone does not save us.
     """
     data = _build_pclntab(_GO120) + b"\x41" * 0x402000
 
@@ -203,8 +187,7 @@ def test_rejects_header_read_without_the_reserved_slot() -> None:
 
 
 def test_rejects_a_chance_magic_match() -> None:
-    """Four bytes is a short needle. A 40 MB binary contains many of them, so
-    the pad/minLC/ptrSize and name-table checks carry the whole claim."""
+    """A chance 4-byte magic match is rejected."""
     data = b"\x00" * 1024 + struct.pack("<I", _GO120) + b"\xde\xad\xbe\xef" * 1024
 
     assert find_pclntab(data) is None
@@ -212,8 +195,7 @@ def test_rejects_a_chance_magic_match() -> None:
 
 
 def test_rejects_a_magic_followed_by_a_binary_name_table() -> None:
-    """Pads and field widths can pass by chance; a name table that is not
-    printable ASCII cannot."""
+    """A non-printable name table is rejected."""
     data = _build_pclntab(names=tuple("\x01\x02\x03\x04\x05\x06\x07\x08" for _ in range(8)))
 
     header = find_pclntab(data)
@@ -238,20 +220,20 @@ def test_maps_packages_to_algorithms_and_counts_functions() -> None:
 
 
 def test_a_vendored_package_normalises_to_its_upstream_path() -> None:
-    """Go vendors by copying the tree under `<module>/vendor/`, so the same
-    package appears under many prefixes. One table entry must cover them all."""
+    """A vendored package maps to its upstream path."""
     hits = {hit.package: hit for hit in scan_go_symbols(_build_pclntab())}
 
     assert "golang.org/x/crypto/ssh" in hits
     assert hits["golang.org/x/crypto/ssh"].registry_ref == "ssh"
     # The recovered symbol keeps its real, vendored name — the normalisation is
     # for attribution, and must not rewrite the evidence.
-    assert hits["golang.org/x/crypto/ssh"].function.startswith("github.com/example/app/vendor/")
+    function = hits["golang.org/x/crypto/ssh"].function
+    assert function is not None
+    assert function.startswith("github.com/example/app/vendor/")
 
 
 def test_one_hit_per_package_not_per_function() -> None:
-    """548 `crypto/tls` records would drown the evidence list to say one
-    thing; the count carries the weight instead."""
+    """One hit per package, with a function count."""
     names = ("crypto/aes.encryptBlock", *(f"crypto/aes.helper{i}" for i in range(50)))
 
     hits = scan_go_symbols(_build_pclntab(names=names))
@@ -268,8 +250,7 @@ def test_a_package_prefix_is_not_matched_by_a_longer_package_name() -> None:
 
 
 def test_the_longest_matching_package_path_wins() -> None:
-    """`crypto/internal/fips140/mlkem` must not be swallowed by a shorter
-    prefix that also matches."""
+    """The longest matching package path wins."""
     names = ("crypto/internal/fips140/mlkem.Encapsulate",) * 8
 
     hits = scan_go_symbols(_build_pclntab(names=names))
@@ -280,8 +261,7 @@ def test_the_longest_matching_package_path_wins() -> None:
 
 
 def test_deprecated_and_broken_primitives_are_reported() -> None:
-    """A large part of the measured new yield (dossier 0002) is DES, RC4, MD5
-    and SHA-1 shipped in production binaries. Silence on those is the bug."""
+    """DES, RC4, MD5 and SHA-1 packages are reported."""
     names = (
         "crypto/des.cryptBlock",
         "crypto/rc4.(*Cipher).XORKeyStream",
@@ -295,8 +275,7 @@ def test_deprecated_and_broken_primitives_are_reported() -> None:
 
 
 def test_a_go_binary_with_an_unreadable_pclntab_is_still_recognised_as_go() -> None:
-    """Not a Go binary, versus a Go binary we could not read: different
-    claims, and only the second is a coverage gap."""
+    """A Go binary with an unreadable `pclntab` is still recognised as Go."""
     data = b"\x00" * 512 + b"\xff Go buildinf:" + b"\x08\x00" + b"\x00" * 512
 
     assert find_pclntab(data) is None
@@ -305,9 +284,7 @@ def test_a_go_binary_with_an_unreadable_pclntab_is_still_recognised_as_go() -> N
 
 @pytest.mark.parametrize("magic", [_GO116, _GO118, _GO120])
 def test_the_function_index_recovers_every_address_and_name(magic: int) -> None:
-    """`functab` entries are pointer-sized absolute addresses before go1.18 and
-    uint32 offsets from textStart after, and `_func`'s `nameOff` moves with
-    them. Both readings produce an index; only one produces the right one."""
+    """The function index recovers every address and name, before and after go1.18."""
     data = _build_pclntab(magic)
     header = find_pclntab(data)
     assert header is not None
@@ -339,8 +316,7 @@ def test_an_address_inside_a_function_resolves_to_it_and_not_its_neighbour() -> 
 
 
 def test_addresses_outside_the_text_segment_resolve_to_nothing() -> None:
-    """Returning the nearest function for an address in `.rodata` would put a
-    confident, wrong symbol on another producer's finding."""
+    """Addresses outside the text segment resolve to nothing."""
     data = _build_pclntab()
     header = find_pclntab(data)
     assert header is not None
@@ -353,11 +329,7 @@ def test_addresses_outside_the_text_segment_resolve_to_nothing() -> None:
 
 
 def test_an_empty_reserved_slot_degrades_to_relative_addresses() -> None:
-    """Go's source says textStart is "no longer stored". Measured across every
-    shipped release through 1.23 it still is — but when a future toolchain
-    stops, entry offsets remain valid *relative* to an unknown base. The
-    contract is that they are reported as relative rather than silently
-    presented as virtual addresses."""
+    """An empty `textStart` slot gives relative addresses, marked as such."""
     data = _build_pclntab(_GO120, text_start=0)
     header = find_pclntab(data)
     assert header is not None
@@ -373,8 +345,7 @@ def test_an_empty_reserved_slot_degrades_to_relative_addresses() -> None:
 
 
 def test_a_truncated_functab_yields_no_index_rather_than_a_partial_one() -> None:
-    """Half an index is worse than none: it would name some addresses and
-    silently misname others."""
+    """A truncated `functab` gives no index, not a partial one."""
     data = _build_pclntab()
     header = find_pclntab(data)
     assert header is not None
@@ -440,8 +411,7 @@ def test_function_level_facts_match_exact_names(name: str, key: str | None) -> N
 
 
 def test_go12_names_must_read_as_names() -> None:
-    """A table walk can succeed over the wrong bytes; control characters
-    reject it, while go1.15's UTF-8 middle dot in local type names does not."""
+    """go1.2 names with control characters are rejected; go1.15's `·` is allowed."""
     from cbom_binary_scanner._internal.native.go_pclntab import GoFunction, _names_look_real
 
     real = tuple(GoFunction(i, f"runtime.f{i}") for i in range(200))

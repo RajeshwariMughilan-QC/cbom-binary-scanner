@@ -33,8 +33,7 @@ def test_real_elf_with_no_crypto_signal_is_flagged_no_crypto_resolved() -> None:
 
 
 def test_unambiguous_rsa_marker_produces_rsa_evidence() -> None:
-    """RSA_generate_key_ex is unique to the `rsa` profile's symbols —
-    resolved via api_markers.py's profile-derived map, not a hand-typed name."""
+    """`RSA_generate_key_ex` (unique to the `rsa` profile) produces RSA evidence."""
     data = b"padding\x00" + b"RSA_generate_key_ex" + b"\x00padding"
     result = analyze_native_metadata(data, "app", ("app",))
     algorithms = {hypothesis_name(e.hypothesis) for e in result.evidence}
@@ -49,8 +48,7 @@ def test_curve25519_symbol_produces_curve25519_evidence() -> None:
 
 
 def test_symbol_shared_by_multiple_profiles_produces_no_algorithm_evidence() -> None:
-    """EC_KEY_new_by_curve_name is ambiguous among secp256r1/secp384r1/
-    secp256k1 — contributes coverage only, never a guessed curve."""
+    """`EC_KEY_new_by_curve_name` (several curves) adds coverage only, no algorithm."""
     data = b"padding\x00" + b"EC_KEY_new_by_curve_name" + b"\x00padding"
     result = analyze_native_metadata(data, "app", ("app",))
     assert result.evidence == ()
@@ -92,8 +90,7 @@ def test_hardware_aes_ni_round_sequence_produces_aes_evidence() -> None:
 
 
 def test_a_single_coincidental_aes_ni_pattern_is_not_reported() -> None:
-    """One 4-byte match is what random data produces once per few MiB —
-    measured: 18 of 20 random 4 MiB buffers "contained AES-NI" this way."""
+    """A single AES-NI match is not reported (18 of 20 random 4 MiB buffers have one)."""
     assert "AES" not in _names(b"\x90" * 64 + _VAESENC + b"\x90" * 64)
 
 
@@ -104,9 +101,7 @@ def test_pclmulqdq_without_aes_ni_is_crc_folding_not_ghash() -> None:
 
 
 def test_instructions_outside_executable_sections_are_ignored() -> None:
-    """The same bytes in .rodata (or .rsrc, or appended after the image) are
-    data. A real ELF whose .text is clean and whose .rodata holds a run of
-    AES-NI encodings must not be reported as using AES-NI."""
+    """AES-NI bytes in `.rodata` (not `.text`) are ignored."""
     from ._elf_builder import ElfObject, ar_archive
 
     in_data = ElfObject()
@@ -126,19 +121,10 @@ def test_instructions_outside_executable_sections_are_ignored() -> None:
 
 
 def test_real_macho_dylib_produces_linked_crypto_library_coverage() -> None:
-    """Gap-closure roadmap Phase 2: a real, genuinely linked Mach-O dylib
-    (tests/fixtures/native/libcryptofixture.dylib — see test_macho.py for
-    provenance) declares a real `LC_LOAD_DYLIB` dependency on
-    `@rpath/libhelpercrypto.dylib`, whose name matches
-    `_CRYPTO_LIBRARY_NAME_MARKERS`'s "crypto" substring — this is the
-    actual gap Phase 2 closes: before native/macho.py existed, Mach-O
-    binaries always got empty `needed_libraries` (elf.py/pe_imports.py both
-    silently no-op on non-matching magic), so this coverage could never
-    fire for Mach-O at all. `CCCryptorCreate` (Apple CommonCrypto, a real
-    symbol name in this fixture's undefined-symbol table) independently
-    contributes its own LINKED_CRYPTO_LIBRARIES hit too — that part already
-    worked pre-Phase-2, since api_markers.py's raw-byte scan is format-
-    agnostic; confirmed here to still work now that macho.py runs first."""
+    """A Mach-O dylib's `LC_LOAD_DYLIB` crypto dependency produces linked-library coverage.
+
+    `@rpath/libhelpercrypto.dylib` matches the "crypto" marker; `CCCryptorCreate`
+    also contributes a hit."""
     data = (FIXTURES / "libcryptofixture.dylib").read_bytes()
     result = analyze_native_metadata(data, "libcryptofixture.dylib", ("libcryptofixture.dylib",))
     details = {c.detail for c in result.coverage if c.flag is CoverageFlag.LINKED_CRYPTO_LIBRARIES}
@@ -148,10 +134,7 @@ def test_real_macho_dylib_produces_linked_crypto_library_coverage() -> None:
 
 
 def test_macho_degrades_honestly_when_lief_is_missing(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Same optional-dependency degrade pattern as dex_resolver.py's
-    androguard_available() case: a Mach-O file is still magic-byte
-    recognized, but MACHO_LIB_MISSING fires honestly instead of silently
-    reporting zero linked libraries as if that were a real finding."""
+    """Without LIEF, a Mach-O file gets `MACHO_LIB_MISSING`."""
     import importlib.util
 
     real_find_spec = importlib.util.find_spec
@@ -169,9 +152,7 @@ def test_macho_degrades_honestly_when_lief_is_missing(monkeypatch: pytest.Monkey
 
 
 def test_missing_lief_does_not_affect_non_macho_files(monkeypatch: pytest.MonkeyPatch) -> None:
-    """MACHO_LIB_MISSING must not fire on a file that isn't Mach-O-shaped in
-    the first place — a missing optional dependency for a format this file
-    isn't is not an honest gap for it."""
+    """Without LIEF, non-Mach-O files get no `MACHO_LIB_MISSING`."""
     import importlib.util
 
     real_find_spec = importlib.util.find_spec
@@ -193,11 +174,7 @@ def test_missing_lief_does_not_affect_non_macho_files(monkeypatch: pytest.Monkey
     reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
 )
 def test_real_corpus_libsodium_produces_hardware_instruction_evidence() -> None:
-    """N2 only (hardware instructions + API markers) — libsodium.a's SHA-256
-    hit is a *constant* match (N3, tested in test_constants.py), not a
-    hardware-instruction one; confirmed separately via detect_hardware_crypto
-    returning sha_extensions=False for this artifact (no SHA-NI instructions
-    were emitted for this build)."""
+    """libsodium gives N2 hardware-instruction evidence (no SHA-NI in this build)."""
     data = _CORPUS_LIBSODIUM.read_bytes()
     result = analyze_native_metadata(data, "libsodium.a", ("libsodium.a",))
     names = {hypothesis_name(e.hypothesis) for e in result.evidence}

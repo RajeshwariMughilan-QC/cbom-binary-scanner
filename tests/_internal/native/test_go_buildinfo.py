@@ -1,17 +1,13 @@
-"""Tests for Go `buildinfo` parsing (dossier 0003).
+"""Go `buildinfo` parsing tests (dossier 0003).
 
-The thing most worth testing here is not the struct decoding — it is
-**polarity**. `tls3des=1` weakens and `x509rsacrt=0` weakens; reading the digit
-instead of consulting the table inverts the meaning of every setting whose
-secure default is `1`. So the table is exercised in both directions, and the
-surfacing rule (does this setting mint an algorithm asset, or not?) is tested
-separately from the decoding.
-
-Synthetic fixtures; `test_go_buildinfo_corpus.py` runs the same parser against
-the 16 real binaries.
+The key thing is polarity: `tls3des=1` and `x509rsacrt=0` both weaken, so
+the table is tested both ways, and surfacing is tested separately from decoding.
+Synthetic fixtures; `test_go_buildinfo_corpus.py` uses real binaries.
 """
 
 from __future__ import annotations
+
+from pathlib import Path
 
 import pytest
 
@@ -22,6 +18,7 @@ from cbom_binary_scanner._internal.native.go_buildinfo import (
     read_build_info,
 )
 
+_FIXTURES = Path(__file__).parent.parent.parent / "fixtures" / "native"
 _MAGIC = b"\xff Go buildinf:"
 _ALIGN = 16
 _HEADER = 32
@@ -49,11 +46,10 @@ def _build(
     misalign: bool = False,
     sentinels: bool = True,
 ) -> bytes:
-    """A buildinfo blob laid out the way cmd/link writes one.
+    """A buildinfo blob as cmd/link writes it.
 
-    The module block is wrapped in the 16-byte sentinels `cmd/go` writes and
-    which the stdlib validates before stripping — `mod[-17] == '\\n'` is part
-    of that contract, so the trailing newline is not decorative.
+    The module block has `cmd/go`'s 16-byte sentinels; the trailing newline
+    (`mod[-17] == '\\n'`) is required.
     """
     flags = (0x2 if inline else 0x0) | (0x1 if big_endian else 0x0)
     header = bytearray(_MAGIC)
@@ -107,8 +103,7 @@ def test_reads_the_main_module_and_every_dependency_with_its_version() -> None:
 
 
 def test_a_replaced_module_reports_what_is_actually_linked() -> None:
-    """A `=>` line supersedes the `dep` above it. Reporting the replaced-away
-    version would name a dependency the binary does not contain."""
+    """A `=>` replacement is reported instead of the `dep` it replaces."""
     info = read_build_info(
         _build(
             module_lines=(
@@ -152,9 +147,7 @@ def _godebug(settings: str) -> tuple[GoDebugFinding, ...]:
 def test_polarity_is_per_setting_not_per_digit(
     setting: str, weak_value: str, secure_value: str
 ) -> None:
-    """Half of these weaken at `1` and half at `0`. A parser that treated the
-    digit as the signal would be wrong about exactly half the table, and would
-    look right on any test that only used the other half."""
+    """Half the settings weaken at `1`, half at `0`."""
     weak = _godebug(f"{setting}={weak_value}")
     secure = _godebug(f"{setting}={secure_value}")
 
@@ -171,10 +164,7 @@ def test_a_setting_that_enables_a_weak_algorithm_names_that_algorithm() -> None:
 
 
 def test_a_setting_that_disables_a_strong_algorithm_is_an_absence_claim() -> None:
-    """`tlsmlkem=0` says post-quantum key exchange is OFF. Surfacing it as a
-    WEAK_ALGORITHM would mint an `ml-kem` asset and report the exact opposite
-    of what the binary does, so it gets its own surface and travels through
-    `ProtocolConfig.disabled_features`."""
+    """`tlsmlkem=0` is an absence claim (via `disabled_features`), not an `ml-kem` asset."""
     findings = {f.setting: f for f in _godebug("tlsmlkem=0,tlskyber=0")}
 
     for setting in ("tlsmlkem", "tlskyber"):
@@ -184,8 +174,7 @@ def test_a_setting_that_disables_a_strong_algorithm_is_an_absence_claim() -> Non
 
 
 def test_the_removal_release_is_carried_as_a_migration_deadline() -> None:
-    """Four of these escape hatches disappear in Go 1.27, so those builds stop
-    behaving the same way on upgrade — a deadline, not just a weakness."""
+    """Settings removed in Go 1.27 carry that release as a deadline."""
     findings = {f.setting: f for f in _godebug("tls3des=1,tlsrsakex=1,tlsmlkem=0")}
 
     assert findings["tls3des"].removed_in == "go1.27"
@@ -194,8 +183,7 @@ def test_the_removal_release_is_carried_as_a_migration_deadline() -> None:
 
 
 def test_unrecognised_settings_are_ignored_rather_than_guessed_at() -> None:
-    """The GODEBUG namespace is large and mostly unrelated to crypto. Inventing
-    a meaning for an unknown key is how a confident wrong finding ships."""
+    """Unknown GODEBUG settings are ignored."""
     assert _godebug("asynctimerchan=1,httpmuxgo121=1,winsymlink=0,madeupsetting=0") == ()
 
 
@@ -209,10 +197,31 @@ def test_fips_mode_is_reported_when_on_and_ignored_when_off() -> None:
     assert off.fips_mode is None
 
 
-def test_the_pointer_encoding_is_reported_not_silently_empty() -> None:
-    """Pre-1.18 stores virtual addresses of the strings; resolving them needs
-    ELF/PE section parsing, which is out of scope. The contract is that the
-    caller can tell "unreadable" from "nothing in it"."""
+@pytest.mark.parametrize(
+    ("fixture", "ptr_size", "little_endian"),
+    [("go115_ptrinfo_linux_mips", 4, False), ("go115_ptrinfo_windows_amd64.exe", 8, True)],
+)
+def test_the_pointer_encoding_is_followed_through_the_image(
+    fixture: str, ptr_size: int, little_endian: bool
+) -> None:
+    """Pre-1.18 pointer encoding is followed through ELF segments or PE sections.
+
+    Fixture: Go 1.15.15, `-trimpath -ldflags="-s -w -buildid="`, from
+    `tests/fixtures/native/go115_ptrinfo_src`; gives go1.15.15 and example.com/ptrinfo."""
+    info = read_build_info((_FIXTURES / fixture).read_bytes())
+
+    assert info is not None
+    assert info.encoding is GoBuildInfoEncoding.POINTER
+    assert (info.ptr_size, info.little_endian) == (ptr_size, little_endian)
+    assert info.toolchain == "go1.15.15"
+    assert info.main_module is not None
+    assert (info.main_module.path, info.main_module.version) == ("example.com/ptrinfo", "(devel)")
+    assert info.dependencies == ()
+    assert info.dependencies_recorded is True
+
+
+def test_an_unmappable_pointer_encoding_is_reported_not_silently_empty() -> None:
+    """Unmappable pointers give an empty record that says so."""
     info = read_build_info(_build(inline=False))
 
     assert info is not None
@@ -223,8 +232,7 @@ def test_the_pointer_encoding_is_reported_not_silently_empty() -> None:
 
 
 def test_a_vendored_build_records_zero_dependencies_and_says_so() -> None:
-    """Zero dependencies is a real answer, not a parse failure. Collapsing the
-    two would turn a vendored build into a coverage gap."""
+    """A vendored build reports zero dependencies as a real answer."""
     info = read_build_info(_build(module_lines=("build\t-buildmode=exe",)))
 
     assert info is not None
@@ -233,16 +241,12 @@ def test_a_vendored_build_records_zero_dependencies_and_says_so() -> None:
 
 
 def test_an_unaligned_magic_is_not_accepted() -> None:
-    """The magic is 14 bytes and appears in Go's own compiler test data; the
-    16-byte alignment is what makes the search safe, and the stdlib skips
-    unaligned hits for the same reason."""
+    """An unaligned magic is ignored (the magic also appears in Go test data)."""
     assert read_build_info(_build(misalign=True)) is None
 
 
 def test_a_module_block_without_the_sentinels_is_refused() -> None:
-    """The wrappers are written by cmd/go. A block failing that check was not
-    written by the module loader, so parsing whatever is there would be
-    reading someone else's bytes as dependency data."""
+    """A module block without `cmd/go` sentinels is refused."""
     info = read_build_info(_build(module_lines=("dep\tx\tv1",), sentinels=False))
 
     assert info is not None
@@ -262,9 +266,7 @@ def test_a_truncated_blob_yields_nothing_rather_than_partial_data() -> None:
 
 
 def test_only_crypto_modules_are_flagged_as_crypto_dependencies() -> None:
-    """A Go build lists every dependency and most are not crypto. Emitting
-    all 83 of a real kubectl's as crypto assets would turn a CBOM into an
-    SBOM and bury the findings that matter."""
+    """Only crypto modules are flagged (kubectl has 83 dependencies)."""
     info = read_build_info(
         _build(
             module_lines=(
@@ -286,8 +288,7 @@ def test_only_crypto_modules_are_flagged_as_crypto_dependencies() -> None:
 
 
 def test_a_crypto_sounding_name_is_not_enough() -> None:
-    """An allow-list, not a keyword match: a random-number helper and a
-    config loader both contain the word and neither is a crypto library."""
+    """A crypto-sounding name is not enough (allow-list, not keyword match)."""
     info = read_build_info(
         _build(
             module_lines=(

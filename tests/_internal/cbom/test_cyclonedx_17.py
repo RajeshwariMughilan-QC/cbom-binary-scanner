@@ -1,10 +1,7 @@
-"""Every emitted document here is validated against the real, vendored
-CycloneDX 1.7 schema. Includes a negative-control test using a real,
-naturally-occurring case (RSA) where the IR's `algorithm_family` value
-("RSA") is genuinely *not* in the real registry enum (which only has
-`RSAES-OAEP`/`RSAES-PKCS1`/`RSASSA-PKCS1`/`RSASSA-PSS`, no bare "RSA") —
-confirming the adapter omits it rather than emitting an invalid enum
-value, still passing schema validation either way."""
+"""CycloneDX 1.7 adapter tests; every document is validated against the vendored schema.
+
+Includes RSA as a negative control: bare "RSA" is not in the family enum, so
+`algorithmFamily` is omitted and the document still validates."""
 
 from __future__ import annotations
 
@@ -266,9 +263,7 @@ def _base_component(**overrides: object) -> CbomComponent:
 
 
 def test_certificate_properties_emit_real_schema_fields_including_serial_number_1_7() -> None:
-    """Unlike 1.6, 1.7's real certificateProperties DOES carry a
-    serialNumber field — a genuine 1.6->1.7 schema addition confirmed
-    against the vendored 1.7 schema, checked here, not paraphrased."""
+    """1.7 certificate properties include `serialNumber`."""
     component = _base_component(
         name="CN=test.example.com",
         asset_type="certificate",
@@ -332,12 +327,7 @@ def test_protocol_properties_emit_real_schema_fields_1_7() -> None:
 
 
 def test_certificate_with_no_populated_fields_still_validates() -> None:
-    """A real gap this project's own honesty discipline exists to surface:
-    a certificate hypothesis with only the two required fields
-    (subject/issuer name) set, everything else `None` — confirms the
-    adapter never emits an empty-but-present certificateProperties object
-    in a way the schema would reject, and never crashes on an all-None
-    optional-field certificate."""
+    """A certificate with only subject and issuer still validates and does not crash."""
     component = _base_component(name="CN=minimal", asset_type="certificate")
     doc = CbomDocument(components=(component,))
     output = to_cyclonedx_1_7(doc, serial_number=_SERIAL, timestamp=_TIMESTAMP)
@@ -348,12 +338,7 @@ def test_certificate_with_no_populated_fields_still_validates() -> None:
 
 
 def test_occurrence_evidence_type_and_producer_module_survive_into_additional_context_1_7() -> None:
-    """Merging findings with the same hypothesis into one asset
-    (`collapse.py`) must never make it impossible to tell which occurrence
-    was static vs. dynamically observed, or which module found it — see
-    `ir.py::CbomOccurrence`'s docstring. `additionalContext` is the real
-    schema's own free-text extension field for this (confirmed against
-    `bom-1.7.schema.json` directly, not assumed)."""
+    """`evidence_type` and `producer_module` reach each occurrence's `additionalContext` (1.7)."""
     from cbom_binary_scanner._internal.cbom.ir import CbomOccurrence
 
     component = _base_component(

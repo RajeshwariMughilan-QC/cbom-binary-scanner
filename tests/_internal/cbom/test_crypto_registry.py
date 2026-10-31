@@ -214,8 +214,7 @@ def test_oid_for_new_profiles_matches_x1_profiles() -> None:
 
 
 def test_oid_for_chacha20_poly1305_is_none_honestly() -> None:
-    """No widely-recognized ASN.1 OID exists for this AEAD construction —
-    None here is the honest answer, not a gap to silently paper over."""
+    """ChaCha20-Poly1305 has no common ASN.1 OID, so `oid_for` returns `None`."""
     assert oid_for("chacha20-poly1305") is None
 
 
@@ -227,8 +226,7 @@ def test_slh_dsa_sha2_128s_is_category_one() -> None:
 
 
 def test_bare_slhdsa_still_has_no_parameter_set_level() -> None:
-    """The bare 'SLH-DSA' entry must stay level-empty even after adding the
-    128s parameter-set entry — they're distinct keys, not aliases."""
+    """Bare `SLH-DSA` has no level; the 128s entry is a separate key."""
     entry = lookup("SLH-DSA")
     assert entry is not None
     assert entry.nist_quantum_security_level is None

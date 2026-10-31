@@ -1,25 +1,15 @@
-"""Compiles the algorithm-name vocabulary that symbol attribution reads.
+"""Compile the algorithm-name vocabulary used by symbol attribution (W1b P1, dossier 0005).
 
-W1b P1 (docs/plans/w1b-general-attribution.md; dossier 0005). The rules in
-`native/symbol_rules.py` recognise an algorithm in a symbol name by its name
-tokens. Those tokens used to be a hand-typed list; this script derives them
-from five vendored sources instead, and records for every token which source
-named it and how it was tied to an algorithm.
+Tokens come from five vendored sources; each records its source and how it
+was linked to an algorithm. Strongest evidence first:
+1. `profile`: the token is a detection profile's name.
+2. `oid`: a source pairs the name with a profile's OID (e.g. BouncyCastle
+   `OID.1.2.840.113549.3.7 -> DESEDE`, so DESEDE = `3des`).
+3. `cyclonedx`: the name is exactly a CycloneDX family pattern head.
+4. `standalone`: a real algorithm with no profile or family (Threefish,
+   DSTU 7624, HQC).
 
-Resolution, strongest evidence first — a name is never mapped by guesswork:
-
-1. ``profile``    the token *is* an existing detection profile's name;
-2. ``oid``        a source pairs the name with an OID that a profile owns
-                  (BouncyCastle's `OID.1.2.840.113549.3.7 -> DESEDE`, OpenSSL's
-                  objects.txt) — this is how DESEDE becomes `3des`;
-3. ``cyclonedx``  the name *is* a CycloneDX family's pattern head (exactly —
-                  `desede` beginning with `des` does not make it DES);
-4. ``standalone`` a real algorithm no profile or family covers (Threefish,
-                  DSTU 7624, HQC), named after the source that registers it.
-
-Only *simple* names contribute (`TWOFISH`, `GOST28147`, `ML-KEM-768`): a
-composite such as `ECIESWITHSHA256ANDAES-CBC` is a combination of tokens the
-vocabulary already holds, not a token.
+Only simple names are tokens; composites like `ECIESWITHSHA256ANDAES-CBC` are not.
 
     python scripts/generate_vocabulary.py           # regenerate
     python scripts/generate_vocabulary.py --check   # verify (CI)
@@ -66,8 +56,9 @@ def _compact(name: str) -> str:
 
 
 def _base(name: str, number_is_identity: bool) -> str:
-    """`ARIA-128` -> aria; `SHA-224` -> sha224; `ML-KEM-768` -> mlkem when
-    the number is a parameter set, `sntrup761` kept whole (no separator)."""
+    """Base token of a name: `ARIA-128` -> aria, `SHA-224` -> sha224, `ML-KEM-768` -> mlkem.
+
+    A number with no separator stays (`sntrup761`)."""
     parts = name.split("-")
     while len(parts) > 1 and not number_is_identity and parts[-1].isdigit():
         parts.pop()
@@ -78,9 +69,9 @@ def _base(name: str, number_is_identity: bool) -> str:
 
 
 def _profile_refs() -> tuple[set[str], dict[str, str]]:
-    """Profile names, and OID -> the name the scanner already reports for that
-    OID (profile first, then the compiled OID index), so a symbol finding and
-    an OID finding for one algorithm carry the same name."""
+    """Profile names, and OID -> the name the scanner already reports for it.
+
+    Symbol and OID findings for one algorithm then share a name."""
     from cbom_binary_scanner._internal.x1.compiled import OID_SCAN_INDEX
 
     refs = {p.registry_ref for p in ALL_PROFILES}
@@ -93,8 +84,7 @@ def _profile_refs() -> tuple[set[str], dict[str, str]]:
 
 
 def _cyclonedx_heads() -> list[tuple[str, str, str]]:
-    """(name, family, primitive) for each pattern head, alternations expanded
-    in the head only (`SHA-(224|256)` -> SHA-224, SHA-256)."""
+    """`(name, family, primitive)` per pattern head; head alternations (`SHA-(224|256)`) expanded."""
     heads: list[tuple[str, str, str]] = []
     for family in ALGORITHM_FAMILY_DEFS:
         for variant in family.variants:
@@ -254,9 +244,9 @@ _CONSTRUCTION_SUFFIXES = frozenset(
 def _drop_composites(
     rows: list[tuple[str, str, str, set[str]]],
 ) -> list[tuple[str, str, str, set[str]]]:
-    """`aescmac`, `desedemac64`, `blake2b160hmac`: a known token followed by a
-    construction word or another known token is a combination, not a word —
-    symbol names spell it as two parts the rules already join."""
+    """Drop tokens that are a known token plus a construction word or another token.
+
+    E.g. `aescmac`, `desedemac64`, `blake2b160hmac`."""
     tokens = {row[0] for row in rows}
     kept = []
     for row in rows:
@@ -274,9 +264,7 @@ def _drop_composites(
 def _drop_ambiguous_aliases(
     rows: list[tuple[str, str, str, set[str]]],
 ) -> list[tuple[str, str, str, set[str]]]:
-    """BouncyCastle aliases `SHA` to SHA-1; as a token it would claim every
-    `sha` in every symbol (`sha` + 256 included). An alias that is a strict
-    prefix of a token naming something else is dropped."""
+    """Drop aliases that prefix another token (e.g. BouncyCastle's `SHA` for SHA-1)."""
     refs = {row[0]: row[1] for row in rows}
     kept = []
     for row in rows:
@@ -295,9 +283,9 @@ def _distinctive(token: str) -> bool:
 
 
 def _label(name: str, number_is_identity: bool) -> str:
-    """A pattern head as a registry name in the scanner's own style: lower
-    case, hyphens kept, key sizes dropped (`SHA-224` -> sha-224, `ARIA-128` ->
-    aria, `ML-KEM-768` -> ml-kem-768)."""
+    """A pattern head as a registry name: lower case, hyphens kept, key sizes dropped.
+
+    `SHA-224` -> sha-224, `ARIA-128` -> aria, `ML-KEM-768` -> ml-kem-768."""
     parts = name.split("-")
     while len(parts) > 1 and not number_is_identity and parts[-1].isdigit():
         parts.pop()

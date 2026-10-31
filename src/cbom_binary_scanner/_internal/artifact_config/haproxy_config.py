@@ -1,23 +1,14 @@
-"""HAProxy configuration (M4, dossier 0009): the `ssl-default-bind-*` family in `global` and
-`defaults`, per-`bind` overrides (`ciphers`, `ciphersuites`, `curves`, `ssl-min-ver`,
-`ssl-max-ver`, `no-sslv3` ... `force-tlsv12`), `ssl-dh-param-file` and
-`tune.ssl.default-dh-param`.
+"""HAProxy config parser (M4, dossier 0009).
 
-HAProxy has no `include`; its sections are introduced by a keyword at the start of a line
-(`global`, `defaults`, `frontend`, `backend`, `listen`) and its directives are indented
-lines. Only a `bind` carrying the `ssl` keyword terminates TLS, so only those produce
-findings, each with the defaults it inherits and the options it overrides.
+Reads `ssl-default-bind-*` in `global`/`defaults`, per-`bind` overrides
+(`ciphers`, `ciphersuites`, `curves`, `ssl-min-ver`, `ssl-max-ver`, `no-*`, `force-*`),
+`ssl-dh-param-file` and `tune.ssl.default-dh-param`.
 
-**Diffie-Hellman size.** `tune.ssl.default-dh-param` is a *maximum* (the HAProxy manual:
-the final size "will not exceed this maximum value"), so a value below the 2048-bit
-minimum proves the parameters are weak and a larger one proves nothing; only the first
-is reported.
-
-**What is claimed about protocols.** `ssl-min-ver`/`ssl-max-ver` and `force-*` state a
-range, so the versions inside the range (less any `no-*`) are reported as enabled. A bare
-`no-sslv3` or `no-tlsv10` states only what is *off*; it is recorded as a disabled feature and
-does not make every other version "enabled", because HAProxy's own default minimum depends on
-the release and the TLS library.
+- Sections start with `global`, `defaults`, `frontend`, `backend` or `listen`. No includes.
+- Only a `bind ... ssl` produces findings, with inherited defaults applied.
+- `tune.ssl.default-dh-param` is a maximum, so only values below 2048 are reported.
+- `ssl-min-ver`/`ssl-max-ver`/`force-*` give a range: versions in it are enabled.
+  A lone `no-*` only marks a version disabled; it enables nothing else.
 """
 
 from __future__ import annotations

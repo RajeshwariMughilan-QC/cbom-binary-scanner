@@ -1,37 +1,20 @@
 #!/usr/bin/env python3
-"""Fetches real Go-compiled binaries covering every `pclntab` format version.
+"""Fetch real Go binaries covering every `pclntab` format version.
 
-Kept separate from `build_corpus.py` for the same reason
-`build_kotlin_fixtures.py` is: the corpus recipe model is a
-compiler x optimisation-level matrix over C libraries built from pinned
-source, and Go's axis is neither of those. What matters for
-`native/go_pclntab.py` is the **toolchain version**, because the `pcHeader`
-layout changed at 1.2, 1.16, 1.18 and 1.20 — an axis `LibraryRecipe` has no
-way to express.
+The `pcHeader` layout changed at Go 1.2, 1.16, 1.18 and 1.20, and from 1.26
+`textStart` is empty, so the axis that matters is the toolchain version.
 
-**Why the toolchain itself rather than a program we compile.** Building a
-crypto-using Go program for seven toolchain versions needs seven Go
-toolchains and a container each. But the Go distribution's own `go` and
-`gofmt` binaries *are* Go binaries, each compiled by the very version that
-ships it — so downloading the release tarball yields ground truth for that
-version's `pclntab` format directly, with no build step, no Docker, and no Go
-toolchain on the host. `go` additionally links a large part of the standard
-crypto library (module checksum verification, GOSUMDB, TLS to the proxy), so
-it doubles as a package-attribution fixture: 18 crypto packages recovered
-from the 1.16 build, `crypto/dsa` among them.
+Uses each release's own `go` and `gofmt` binaries (built by that release),
+so no Go toolchain or Docker is needed. `go` also links much of the crypto
+library (e.g. 18 crypto packages in 1.16, including `crypto/dsa`).
 
-**Verification.** Every tarball is checked against the SHA-256 published by
-`https://go.dev/dl/?mode=json`, recorded below at the time of writing and
-re-confirmed against the real downloads. A mismatch aborts rather than
-warning — an unverified toolchain binary is not ground truth.
+Each tarball is checked against the SHA-256 from go.dev/dl; a mismatch aborts.
 
-Output lands in `corpus/build/go/` (gitignored, like the rest of
-`corpus/build`). Tests that consume it skip when it is absent, so a clean
-checkout still passes; run this to make them run for real.
+Output goes to gitignored `corpus/build/go/`; tests using it skip when absent.
 
     python3 corpus/scripts/fetch_go_fixtures.py [out_dir]
 
-~816 MB of downloads, ~40 MB retained.
+About 1.1 GB downloaded, 186 MB kept (2026-10-23, 11 releases).
 """
 
 from __future__ import annotations
@@ -109,6 +92,36 @@ RELEASES: tuple[GoRelease, ...] = (
         sha256="6924efde5de86fe277676e929dc9917d466efa02fb934197bc2eba35d5680971",
         pclntab_format="go1.20+",
         note="A later 0xFFFFFFF1 build, to catch drift within the branch.",
+    ),
+    # Every release since, so a format change lands as a failing fixture the
+    # release it happens rather than whenever someone next adds one. Checksums
+    # from https://go.dev/dl/?mode=json&include=all, read 2026-10-23.
+    GoRelease(
+        version="go1.24.13",
+        sha256="1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730",
+        pclntab_format="go1.20+",
+        note=(
+            "First release with crypto/internal/fips140: the standard library's "
+            "algorithms moved packages, which the name mapping has to follow."
+        ),
+    ),
+    GoRelease(
+        version="go1.25.14",
+        sha256="a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712",
+        pclntab_format="go1.20+",
+        note="0xFFFFFFF1 still; a drift check within the branch.",
+    ),
+    GoRelease(
+        version="go1.26.10",
+        sha256="ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5",
+        pclntab_format="go1.20+",
+        note="The toolchain crypto-bench builds its newest Go programs with.",
+    ),
+    GoRelease(
+        version="go1.27.3",
+        sha256="65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40",
+        pclntab_format="go1.20+",
+        note="The current stable release at the time of writing.",
     ),
 )
 

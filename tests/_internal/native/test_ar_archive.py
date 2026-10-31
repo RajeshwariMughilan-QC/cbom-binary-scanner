@@ -1,10 +1,4 @@
-"""Gates on the static-archive symbol reader (Phase C).
-
-This is the piece that made the corpus readable as ground truth: the corpus
-is built as `.a` archives, and `native/elf.py` reads `.dynsym`, which the
-object files inside an archive do not have. So the tests worth writing are
-about the two recovery routes and about not lying when neither works.
-"""
+"""Static-archive symbol reader tests (Phase C): both recovery routes, and honest failure."""
 
 from __future__ import annotations
 
@@ -14,7 +8,9 @@ from pathlib import Path
 import pytest
 
 from cbom_binary_scanner._internal.native.ar_archive import (
+    archive_members,
     is_archive,
+    member_at,
     read_symbols,
 )
 
@@ -62,10 +58,48 @@ def test_the_archive_index_is_preferred_when_present() -> None:
     assert result.source == "archive-index"
 
 
+def test_a_sym64_index_is_read_with_eight_byte_words() -> None:
+    """A `/SYM64/` index is read with 8-byte words."""
+    body = struct.pack(">Q", 2) + struct.pack(">QQ", 0, 0) + b"crypto_one\x00crypto_two\x00"
+    result = read_symbols(_archive(_member("/SYM64/", body)))
+    assert result.names == ("crypto_one", "crypto_two")
+    assert result.source == "archive-index"
+
+
+def test_gnu_long_names_resolve_through_the_long_name_table() -> None:
+    table = b"a_member_name_longer_than_sixteen.o/\nanother_long_member_name.o/\n"
+    data = _archive(_member("//", table), _member("/37", bytes(4)), _member("/0", bytes(6)))
+    members = archive_members(data)
+    assert [m.name for m in members] == [
+        "//",
+        "another_long_member_name.o",
+        "a_member_name_longer_than_sixteen.o",
+    ]
+    assert members[0].is_special and not members[1].is_special
+
+
+def test_bsd_names_are_stored_before_the_content() -> None:
+    """BSD `#1/<n>`: the name is the first n bytes; the object follows."""
+    name = b"aes_core_with_long_name.o\x00\x00\x00"
+    data = _archive(_member(f"#1/{len(name)}", name + b"OBJECT"))
+    (member,) = archive_members(data)
+    assert (member.name, data[member.start : member.start + member.size]) == (
+        "aes_core_with_long_name.o",
+        b"OBJECT",
+    )
+    assert member_at(data, member.start + 2) == member
+    assert member_at(data, member.start - 1) is None  # inside the name, not the object
+
+
+def test_a_bsd_symbol_index_is_not_an_object() -> None:
+    for name in (b"__.SYMDEF SORTED\x00\x00\x00\x00", b"__.SYMDEF_64\x00\x00\x00\x00"):
+        data = _archive(_member(f"#1/{len(name)}", name + bytes(8)))
+        (member,) = archive_members(data)
+        assert member.is_special
+
+
 def test_an_index_declaring_more_names_than_it_holds_does_not_invent_any() -> None:
-    """A truncated or hand-edited index must not be read past its own
-    contents — inventing a symbol would put a detection in the knowledge
-    base that no binary contains."""
+    """An index claiming more names than it holds invents none."""
     body = struct.pack(">I", 5) + struct.pack(">I", 0) * 5 + b"only_one\x00"
     result = read_symbols(_archive(_member("/", body)))
     assert result.names == ("only_one",)
@@ -77,10 +111,7 @@ def test_a_truncated_member_stops_the_walk_instead_of_raising() -> None:
 
 
 def test_an_archive_without_an_index_falls_back_rather_than_reporting_nothing() -> None:
-    """`ar q` and a `ranlib`-less build both produce indexless archives. A
-    reader that treated that as "no symbols" would report such a library as
-    containing no crypto — a false negative that reads exactly like a clean
-    scan."""
+    """An archive without an index falls back to `.symtab`, not "no symbols"."""
     result = read_symbols(_archive(_member("payload.o", b"\x7fELF" + b"\x00" * 60)))
     # No parsable ELF here, so the sweep finds nothing — but it is reported
     # as having found nothing, not as having used the index.
@@ -106,10 +137,7 @@ def test_a_real_corpus_archive_yields_its_symbols() -> None:
     reason="Phase 0 corpus not built locally (needs the full `make corpus` run)",
 )
 def test_a_stripped_archive_yields_nothing_and_says_so() -> None:
-    """Stripping removes the archive index and `.symtab` alike. That is not a
-    reader bug and not an empty library — it is the exact case the constant
-    markers in `profiles.py` exist to reach, and the harvest excludes
-    stripped artifacts for this reason."""
+    """A stripped archive yields no symbols and says so."""
     result = read_symbols(_MBEDTLS_STRIPPED.read_bytes())
     assert result.names == ()
     assert result.source == "none"

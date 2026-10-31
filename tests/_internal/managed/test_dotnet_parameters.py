@@ -1,9 +1,7 @@
-"""Key sizes, curves, modes and method attribution for .NET, on real compiler output.
+""".NET key sizes, curves, modes and method attribution on real compiler output.
 
 `tests/fixtures/managed/dotnet_dll/ParamUsage.dll` is `dotnet_src/ParamUsage.cs` built with
-the .NET 8.0.400 SDK (`dotnet build -c Release`). The .NET 10 post-quantum types cannot be
-compiled with that SDK, so their handling is tested on hand-built IL below, and is labelled
-as such.
+SDK 8.0.400. .NET 10 PQC types need a newer SDK, so they use hand-built IL (labelled).
 """
 
 from __future__ import annotations

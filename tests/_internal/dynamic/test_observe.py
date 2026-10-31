@@ -1,11 +1,8 @@
-"""Phase C tests: `observe()`'s composition and, above all, its promise that
-a run which never happened says so.
+"""`observe()` tests: a run that never happened is reported as such.
 
-Portable — the sandbox and the collectors are injected, so nothing here
-launches a process or needs a kernel. The one thing these tests care about
-that the Phase A/B tests cannot show is the *seam*: that a refusal from the
-planner, a missing collector implementation, and a workload that will not
-start all arrive as coverage rather than as an empty result or an exception.
+Portable (sandbox and collectors are injected). Planner refusals, missing
+collectors and failed launches all arrive as coverage, not an empty result
+or exception.
 """
 
 from __future__ import annotations
@@ -101,8 +98,7 @@ class _FakeSandbox:
         self.killed.append(target.process_id)
 
     def resume(self, target: AttachTarget) -> None:
-        """A no-op here, as it is for both real process orchestrators:
-        this fake's `launch` returns a target that is already running."""
+        """No-op: this fake's `launch` returns a running target."""
 
     def release(self, target: AttachTarget) -> None:
         self.released.append(target.process_id)
@@ -164,8 +160,7 @@ def test_a_successful_run_reports_events_and_a_run_record(tmp_path: Path) -> Non
 
 
 def test_a_clean_run_that_observed_nothing_is_still_an_attempted_run(tmp_path: Path) -> None:
-    """The distinction the whole module exists for: silence from a run that
-    happened is evidence; silence from a run that never started is not."""
+    """A run that observed nothing is still `attempted`."""
     observation = _observe(tmp_path)
 
     assert observation.events == ()
@@ -174,14 +169,7 @@ def test_a_clean_run_that_observed_nothing_is_still_an_attempted_run(tmp_path: P
 
 
 def test_a_failed_workload_is_flagged_as_partial_coverage(tmp_path: Path) -> None:
-    """ADR 0009's open acceptance criterion, closed.
-
-    A workload that launched and then exited non-zero may never have reached
-    the code its crypto lives in. Without a flag, its zero events are
-    indistinguishable from a clean run that genuinely used no cryptography —
-    "observed, nothing found" — which is precisely the claim this scanner is
-    not allowed to make by omission.
-    """
+    """A workload that exits non-zero is flagged as partial coverage (ADR 0009)."""
     observation = _observe(tmp_path, sandbox=_FakeSandbox(exit_code=1))
 
     assert observation.attempted is True
@@ -224,9 +212,7 @@ def test_an_unregistered_collector_family_is_refused_by_name(tmp_path: Path) -> 
 
 
 def test_a_collector_that_cannot_be_built_on_this_host_is_refused(tmp_path: Path) -> None:
-    """The default registry's eBPF factory needs `$ECAPTURE_BINARY`. A host
-    without one is a refusal naming the reason, not a crash inside the
-    collector's constructor."""
+    """Without `$ECAPTURE_BINARY`, the eBPF collector is refused with a reason."""
     registry = CollectorRegistry.default()
     hostless = HostCapabilities(
         posix_sandbox=True, privileged=True, ecapture_binary=None, platform="linux"
@@ -246,8 +232,7 @@ def test_the_default_registry_builds_the_ebpf_collector_when_the_host_can(tmp_pa
 
 
 def test_a_registered_family_can_be_added_without_touching_observe(tmp_path: Path) -> None:
-    """The extension point Frida and the CLR profiler will use: registration,
-    not a new branch in `observe()`."""
+    """A new collector family is added by registration only."""
     registry = CollectorRegistry()
     frida_like = _FakeCollector([_event()])
     registry.register(CollectorFamily.FRIDA, lambda _host: frida_like)
@@ -285,8 +270,7 @@ class _NeverExitingSandbox(_FakeSandbox):
 
 
 def test_run_coverage_flags_reach_the_observation(tmp_path: Path) -> None:
-    """A truncated run's flag comes from `coverage_flags_for`, not from a
-    second interpretation of the same facts in this module."""
+    """A truncated run's flag comes from `coverage_flags_for`."""
     observation = _observe(
         tmp_path,
         request=ObservationRequest(launch=(ARTIFACT_PLACEHOLDER,), timeout_seconds=0),
@@ -299,8 +283,7 @@ def test_run_coverage_flags_reach_the_observation(tmp_path: Path) -> None:
 
 
 def test_planner_refusals_survive_alongside_run_coverage(tmp_path: Path) -> None:
-    """An advisory refusal (static linking) must not be dropped just because
-    the run went ahead — it is part of the same coverage story."""
+    """Advisory refusals are kept alongside run coverage."""
     lib_free = tmp_path
     observation = observe(
         ObservationRequest(launch=(ARTIFACT_PLACEHOLDER,), collectors=(CollectorFamily.FRIDA,)),
@@ -325,8 +308,7 @@ def test_planner_refusals_survive_alongside_run_coverage(tmp_path: Path) -> None
 
 
 def test_an_explicit_policy_is_used_verbatim(tmp_path: Path) -> None:
-    """A caller-supplied policy is never quietly rewritten; only the default
-    one is aligned to the request's timeout."""
+    """A caller's policy is used unchanged."""
     policy = SandboxPolicy(
         cpu_seconds=5,
         memory_bytes=64 * 1024 * 1024,
@@ -346,9 +328,7 @@ def test_the_default_policy_follows_the_requested_timeout(tmp_path: Path) -> Non
 
 
 def test_a_refusal_without_a_stated_reason_still_produces_coverage() -> None:
-    """Defensive: a future check that suppresses a plan without appending a
-    reason must not yield an empty coverage list — the one outcome
-    `observe()` promises cannot happen."""
+    """A refusal with no reason still produces a coverage record."""
     silent = DynamicPlan(specs=(), module_hint=None, refusals=())
 
     records = _refusals_of(silent)

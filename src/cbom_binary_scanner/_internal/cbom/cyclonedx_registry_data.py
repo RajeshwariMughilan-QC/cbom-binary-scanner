@@ -1,22 +1,10 @@
-"""The CycloneDX Cryptography Registry's algorithm-family and elliptic-curve
-name enumerations — vendored verbatim as a static snapshot, matching X1's
-own "consume, don't rebuild" stance for the same registry (see
-`docs/x1-knowledge-base.md`), extended here to "don't live-fetch it at
-runtime" either (this package has zero import-time side effects, same as
-everywhere else in this project).
+"""Vendored CycloneDX Cryptography Registry enums.
 
-Extracted directly from the official schema
-(`github.com/CycloneDX/specification`, `schema/cryptography-defs.schema.json`,
-`master` branch — the file `cyclonedx_17.py` also references for its own
-$ref path), definitions `algorithmFamiliesEnum` (93 values) and
-`ellipticCurvesEnum` (246 values), sorted for a stable diff if ever
-re-vendored from a newer schema revision. Used only to gate what
-`cyclonedx_17.py` is allowed to write into `algorithmProperties.
-algorithmFamily`/`ellipticCurve` — CycloneDX's schema sets
-`additionalProperties: false` plus a strict enum on both fields, so writing
-a value outside these sets would fail `cyclonedx validate` outright; a
-value the IR carries that isn't in either set is omitted from the 1.7
-output, never emitted invalid.
+Source: `CycloneDX/specification`, `schema/cryptography-defs.schema.json`:
+`algorithmFamiliesEnum` (93 values) and `ellipticCurvesEnum` (246), sorted.
+
+`cyclonedx_17.py` writes `algorithmFamily`/`ellipticCurve` only if the value is
+in these sets; anything else would fail schema validation.
 """
 
 from __future__ import annotations

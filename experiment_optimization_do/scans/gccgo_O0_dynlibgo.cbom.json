@@ -1,0 +1,15 @@
+{
+ "file": "gccgo_O0_dynlibgo",
+ "scanned_seconds": 1.3,
+ "findings": [
+  {
+   "name": "chacha20-poly1305",
+   "type": "algorithm",
+   "confidence": "medium",
+   "primitive": "ae",
+   "locations": [
+    "gccgo_O0_dynlibgo!.data"
+   ]
+  }
+ ]
+}

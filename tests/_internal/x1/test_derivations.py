@@ -1,9 +1,4 @@
-"""Every derived constant is checked against an independently-published
-reference value, not just that the derivation runs — the same discipline
-`test_profiles.py`/`test_materializer.py` already apply. FIPS 180-4's own
-published SHA-256/384/512 initial hash values (RFC 3174 §6.1 for SHA-1)
-are the independent source these tests compare against.
-"""
+"""Derived constants checked against published values (FIPS 180-4; RFC 3174 §6.1 for SHA-1)."""
 
 from __future__ import annotations
 
@@ -52,10 +47,7 @@ _SHA1_IV_WORDS_BE = (0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0)
 
 
 def _words_be(data: bytes, word_bytes: int) -> tuple[int, ...]:
-    """Recombines the little-endian-stored word bytes back into big-endian
-    integers, independently of how `derivations.py` produced them — proves
-    the *value* is right, not just that decoding your own encoding is a
-    no-op."""
+    """Recombine little-endian word bytes into integers, independently of `derivations.py`."""
     return tuple(
         int.from_bytes(data[i : i + word_bytes], "little") for i in range(0, len(data), word_bytes)
     )
@@ -78,17 +70,12 @@ def test_sha1_initial_hash_matches_published_fips_180_4_values() -> None:
 
 
 def test_sha512_and_sha384_use_genuinely_different_initial_hashes() -> None:
-    """SHA-384 is not just truncated SHA-512 — they use different IVs by
-    design (anti length-extension cross-attack), so this must never
-    accidentally collapse to the same bytes."""
+    """SHA-384 and SHA-512 have different IVs."""
     assert compute_sha384_initial_hash() != compute_sha512_initial_hash()[:48]
 
 
 def test_sha512_shares_sha256s_primes_visible_in_the_upper_32_bits() -> None:
-    """SHA-512 uses the *same* first-eight-primes fractional square roots as
-    SHA-256, just 64 bits of fraction instead of 32 — so the upper 32 bits
-    of each SHA-512 IV word must equal the corresponding SHA-256 IV word
-    exactly. A real, citable cross-check, not a coincidence to assume."""
+    """The upper 32 bits of each SHA-512 IV word equal the SHA-256 IV word."""
     sha256_words = _words_be(compute_sha256_initial_hash(), 4)
     sha512_words = _words_be(compute_sha512_initial_hash(), 8)
     for w256, w512 in zip(sha256_words, sha512_words, strict=True):

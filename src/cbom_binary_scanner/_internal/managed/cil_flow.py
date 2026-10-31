@@ -1,28 +1,15 @@
-"""Shared bounded value-flow tracking for CIL (.NET IL) bytecode — the
-.NET analog of `flow.py`, built the same way for the same reason: a real
-per-opcode operand-stack simulation (`cil_opcodes.py`'s push/pop table)
-locates a call's Nth argument correctly regardless of how the *other*
-arguments were constructed, rather than guessing from a fixed
-instruction offset.
+"""Bounded value-flow tracking for CIL (.NET IL), the .NET counterpart of `flow.py`.
 
-CIL tokens reference metadata rows directly (a `call`/`callvirt` operand
-names an exact MethodDef or MemberRef row) — unlike the JVM constant pool,
-there's no need to re-resolve a `(owner, name, descriptor)` triple back to
-a method by name, so the chain resolver below is keyed simply by
-`(method_rid, depth)`.
+Simulates the operand stack per opcode (`cil_opcodes.py`) to find a call's
+Nth argument however the other arguments were built.
 
-**What this still cannot do, honestly** — carried forward unchanged from
-`flow.py`, by direct instruction (see the .NET IL phase's design
-discussion): branches (`br`/`brtrue`/`brfalse`/`switch`/comparison
-branches) are not modeled as real control flow — instructions are walked
-in flat program order, so a value merge that happens *directly on the
-operand stack* across a branch resolves to whichever literal was last
-pushed, not both. The local-slot case (`BranchMerged` in the real CIL
-fixture: `string algo; if (x) algo = "AES"; else algo = "TripleDES";`)
-*is* correctly handled, the same way `flow.py` handles it for locals:
-argument- and local-variable slots persist independently of the operand
-stack. Fixing the stack-resident case is real, separate, evidence-gated
-future work (a proper CFG/basic-block construction), out of scope here.
+CIL call operands name metadata rows directly, so the chain resolver is keyed
+by `(method_rid, depth)`.
+
+Limitation (as in `flow.py`): branches are walked in program order, so a
+value merged on the stack across a branch resolves to the last literal only.
+Merges through locals (`if (x) algo = "AES"; else algo = "TripleDES";`) are
+handled. A real CFG would fix the stack case.
 """
 
 from __future__ import annotations
@@ -84,8 +71,7 @@ def _union(a: StackEntry, b: StackEntry) -> StackEntry:
 
 
 def _merge_stacks(current: list[StackEntry], incoming: list[StackEntry]) -> list[StackEntry]:
-    """The operand stack where two paths join; unequal depth means the simulation already
-    desynced, so keep `current`."""
+    """Operand stack at a join. Unequal depth means the simulation desynced, so keep `current`."""
     if len(current) != len(incoming):
         return current
     return [_union(a, b) for a, b in zip(current, incoming, strict=True)]
@@ -101,11 +87,9 @@ def find_argument_candidates(
 def find_argument_entry(
     stack_before_call: list[StackEntry], argument_count: int, argument_index: int
 ) -> StackEntry:
-    """`stack_before_call` is the operand stack immediately before a call
-    with `argument_count` arguments executes (top of stack last).
-    Arguments occupy the top `argument_count` entries in left-to-right
-    source order — `argument_index=0` is the first argument, matching
-    real CIL evaluation order (identical convention to `flow.py`'s)."""
+    """Stack entry for argument `argument_index` of a call taking `argument_count` arguments.
+
+    `stack_before_call` has the top last; arguments are the top entries in source order."""
     if argument_index < 0 or argument_index >= argument_count:
         return _OPAQUE
     if len(stack_before_call) < argument_count:
@@ -114,11 +98,7 @@ def find_argument_entry(
 
 
 def _apply_stack_shape_op(stack: list[StackEntry], opcode: int) -> bool:
-    """CIL's only stack-*reordering* opcodes: `dup` and `pop` — a much
-    smaller family than the JVM's, since CIL routes most of what the JVM
-    does with stack tricks through its separate argument/local slot
-    arrays instead. Returns `False` on underflow (malformed/hostile
-    input, or the simulation has already desynced)."""
+    """Apply `dup` or `pop`, CIL's only reordering opcodes. False on underflow."""
     if opcode == op.POP:
         if len(stack) < 1:
             return False
@@ -141,28 +121,19 @@ def simulate(
     literal_calls: Mapping[tuple[str, str], str | None] | None = None,
     name_getter_owners: frozenset[str] = frozenset(),
 ) -> Iterator[tuple[int, Insn, list[StackEntry]]]:
-    """Yields `(idx, insn, stack_before)` for every instruction —
-    `stack_before` is the operand stack's tracked content immediately
-    before `instructions[idx]` executes (top of stack last). Argument and
-    local-variable slots are tracked in two separate tables (CIL, unlike
-    the JVM, keeps a distinct slot array for each) so a `starg` can never
-    be mistaken for a `stloc` writing the same numeric slot, or vice
-    versa.
+    """Yield `(idx, insn, stack_before)` for each instruction (top of stack last).
 
-    Stops (the generator simply ends) at the first instruction whose
-    stack effect can't be determined — an unresolved call target
-    (`insn.member is None`), a genuine stack underflow, or an
-    unrecognized opcode — never proceeding on state it can no longer
-    trust. Everything already yielded before that point remains valid.
+    Argument and local slots are tracked separately, as CIL keeps them apart.
+    Stops at the first instruction whose effect is unknown (unresolved call,
+    underflow, unknown opcode); earlier yields stay valid.
 
-    `tag_calls` / `tag_new` track *objects* (see `flow.simulate`, which this mirrors): a
-    call in `tag_calls` pushes a token naming instruction N as the object's origin (the
-    flag says the result inherits its receiver's identity instead), as does a `newobj` of
-    a type in `tag_new`. `literal_calls` makes a call's result a known string: a fixed
-    one (`ECCurve.NamedCurves.nistP256` -> "nistP256") or, with `None`, its first
-    argument passed through (`ECCurve.CreateFromFriendlyName("nistP256")`). Constant
-    `int`s, `byte[]` lengths and forward branches (a join merges both arms) are always
-    modelled.
+    Object tracking (as in `flow.simulate`):
+    - `tag_calls` / `tag_new`: calls and `newobj` types whose result is tagged
+      with its creating instruction (the flag says it inherits the receiver's tag).
+    - `literal_calls`: calls whose result is a known string: fixed
+      (`ECCurve.NamedCurves.nistP256` -> "nistP256"), or with `None` the first argument
+      (`ECCurve.CreateFromFriendlyName("nistP256")`).
+    Constant `int`s, `byte[]` lengths and forward branches are always modelled.
     """
     stack: list[StackEntry] = []
     arg_candidates: dict[int, list[str]] = {}
@@ -298,15 +269,11 @@ def return_literal_candidates(method: CilMethod, resolve_chain: ResolveChain) ->
 
 
 def make_chain_resolver(methods_by_rid: dict[int, CilMethod]) -> ResolveChain:
-    """A bounded (`MAX_RESOLUTION_DEPTH`-hop), memoized, cycle-guarded
-    resolver for "what literal return value(s) does calling this method
-    produce" — spanning every method captured from the same assembly.
+    """Bounded, memoized, cycle-guarded resolver for a method's literal return values.
 
-    Memoized on `(method_rid, depth)`, not just `method_rid`, for the same
-    reason as `flow.py`'s JVM resolver: a resolution computed with a
-    larger remaining depth budget must never be reused for a call that
-    should have been depth-constrained, or the bound is silently
-    bypassed.
+    Spans every method of one assembly, up to `MAX_RESOLUTION_DEPTH` hops.
+    Memoized on `(method_rid, depth)` so a result computed with more depth is
+    never reused where less is allowed.
     """
     memo: dict[tuple[int, int], tuple[str, ...]] = {}
     visiting: set[int] = set()

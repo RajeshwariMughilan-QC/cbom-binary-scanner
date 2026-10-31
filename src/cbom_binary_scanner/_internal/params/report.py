@@ -1,0 +1,111 @@
+"""One binary's call-site parameters, as the scan reports them (`ScanResult.parameters`).
+
+Built from a Ghidra run (`ghidra_runner.py`) and the rules (`apply.py`): every parameter with
+how it was established, every crypto call no rule interprets, and the run's own outcome --
+so a binary with no parameters says whether that is because there were none or because
+the run did not happen.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from dataclasses import dataclass
+
+from cbom_binary_scanner._internal.params.apply import (
+    ParamFinding,
+    UnclassifiedCall,
+    apply_rules,
+    unclassified_calls,
+)
+from cbom_binary_scanner._internal.params.c_api import is_c_crypto_api, normalise
+from cbom_binary_scanner._internal.params.ghidra_runner import GhidraRun
+from cbom_binary_scanner._internal.params.rules import load_rules
+
+
+@dataclass(frozen=True)
+class ParameterReport:
+    file: str  # the file within the artifact (containment chain, joined)
+    engine: str  # "ghidra"
+    status: str  # GhidraRun.status
+    detail: str
+    seconds: float
+    cached: bool
+    go_release: str  # `go1.24`, from build info: selects Go's TLS defaults
+    findings: tuple[ParamFinding, ...] = ()
+    unclassified: tuple[UnclassifiedCall, ...] = ()
+    language: str = "go"  # whose rules were applied: params/rules.py RULE_FILES
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "file": self.file,
+            "language": self.language,
+            "engine": self.engine,
+            "status": self.status,
+            "detail": self.detail,
+            "seconds": round(self.seconds, 1),
+            "cached": self.cached,
+            "go_release": self.go_release,
+            "findings": [dataclasses.asdict(f) | {"exact": f.exact} for f in self.findings],
+            "unclassified_calls": [dataclasses.asdict(u) for u in self.unclassified],
+        }
+
+
+def _c_names(fact: dict[str, object]) -> dict[str, object]:
+    """A C fact with the callee and function-valued arguments in their C spelling (Mach-O's
+    leading `_`, an ELF symbol version), so rules match whatever the binary format wrote."""
+    out = dict(fact)
+    if isinstance(fact.get("callee"), str):
+        out["callee"] = normalise(str(fact["callee"]))
+    args = fact.get("args")
+    if isinstance(args, list):
+        out["args"] = [
+            [{k: normalise(v) if k in ("fn", "sym") and isinstance(v, str) else v
+              for k, v in value.items()} for value in arg]
+            for arg in args
+        ]  # fmt: skip
+    return out
+
+
+def go_release(toolchain: str | None) -> str:
+    """`go1.24.7` -> `go1.24`; unknown -> empty (no default is then claimed)."""
+    if not toolchain or not toolchain.startswith("go1."):
+        return ""
+    return ".".join(toolchain.split(".")[:2])
+
+
+def build_report(
+    file: str, run: GhidraRun, toolchain: str | None, language: str = "go"
+) -> ParameterReport:
+    """`language` picks the rules: `go` (with `toolchain`, the binary's Go release) or `c`."""
+    release = go_release(toolchain) if language == "go" else ""
+    if run.status != "ok":
+        return ParameterReport(
+            file, "ghidra", run.status, run.detail, run.seconds, run.cached, release,
+            language=language,
+        )  # fmt: skip
+    rules = load_rules(language)
+    if language == "c":
+        facts = tuple(_c_names(fact) for fact in run.facts)
+        return ParameterReport(
+            file,
+            "ghidra",
+            run.status,
+            run.detail,
+            run.seconds,
+            run.cached,
+            release,
+            tuple(apply_rules(facts, rules)),
+            tuple(unclassified_calls(facts, rules, is_c_crypto_api)),
+            language,
+        )
+    return ParameterReport(
+        file,
+        "ghidra",
+        run.status,
+        run.detail,
+        run.seconds,
+        run.cached,
+        release,
+        tuple(apply_rules(run.facts, rules, release)),
+        tuple(unclassified_calls(run.facts, rules)),
+    )

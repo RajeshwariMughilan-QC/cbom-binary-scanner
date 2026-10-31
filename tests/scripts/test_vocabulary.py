@@ -1,6 +1,7 @@
-"""The generated algorithm vocabulary (W1b P1): every token is sourced, tied to
-an algorithm by evidence rather than resemblance, and free of the composite and
-ambiguous entries that would cost precision once rules run at scan time."""
+"""Generated vocabulary tests (W1b P1).
+
+Every token is sourced, tied to an algorithm by evidence, and free of
+composite or ambiguous entries."""
 
 from __future__ import annotations
 

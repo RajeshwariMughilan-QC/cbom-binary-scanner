@@ -1,12 +1,7 @@
-"""Resolver tests against the real compiled fixtures
-(tests/fixtures/managed/java_classes/CryptoUsage*.class — see
-test_classfile.py's module docstring for how they were produced), plus one
-synthetic cross-class fixture (hand-assembled ParsedClass/ParsedMethod/Insn
-values — cross-class getter chains spanning two distinct classes aren't
-present in CryptoUsage.java, so this is the structural edge case the real
-compiler wouldn't naturally produce for us, per the plan's test-strategy
-allowance) to prove `_make_chain_resolver` genuinely crosses class
-boundaries and respects its depth bound and cycle guard.
+"""Resolver tests on `CryptoUsage*.class` (see `test_classfile.py`) plus one hand-built case.
+
+The hand-built two-class chain tests that `_make_chain_resolver` crosses
+classes and honours its depth bound and cycle guard.
 """
 
 from __future__ import annotations
@@ -502,9 +497,7 @@ def test_invokedynamic_call_site_is_decoded_with_its_descriptor() -> None:
 
 
 def test_crypto_after_a_string_concatenation_or_lambda_is_still_found() -> None:
-    """javac 9+ compiles `"a" + b` and every lambda to invokedynamic. The
-    simulator used to stop at it, silently losing every later call in the
-    method — here AES/CBC and MD5, with no coverage flag to say so."""
+    """Calls after an `invokedynamic` (string concat, lambda) are still found."""
     result = analyze_managed_classes(_load(INDY_CRYPTO), "IndyCrypto.jar", ())
     by_function = {(e.location.function, hypothesis_name(e.hypothesis)) for e in result.evidence}
     assert ("afterConcat", "AES") in by_function

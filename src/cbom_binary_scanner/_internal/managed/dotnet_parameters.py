@@ -1,20 +1,14 @@
-""".NET counterpart of `jca_parameters.py`: which BCL calls create a crypto object, and
-which argument or setter carries its key size, curve, mode, padding or hash.
+""".NET counterpart of `jca_parameters.py`: BCL calls that create and configure crypto.
 
-In .NET the algorithm is usually a *type*, not a string: `RSA.Create(1024)` and
-`new RSACng(4096)` name RSA by the class and put the security level in an argument, and
-`aes.KeySize = 256` is a property setter on the object `Aes.Create()` returned. A
-declaration-only scan (`dotnet_metadata.py`) sees that the assembly references `RSA`; it
-cannot see 1024 against 4096, nor which method asked.
+In .NET the algorithm is usually a type: `RSA.Create(1024)` and
+`new RSACng(4096)` give the key size as an argument; `aes.KeySize = 256` is a
+setter on `Aes.Create()`'s result. `dotnet_metadata.py` sees only the type reference.
 
-Types are matched by simple name *and* namespace (`System.Security.Cryptography`), because
-a TypeRef's name alone would match an application's own class called `RSA`. The one
-exception is the nested types whose TypeRef carries no namespace (`ECCurve.NamedCurves`),
-which the resolver keys by their own simple name.
-
-Reference: dotnet/runtime's public API for System.Security.Cryptography (MIT), read for the
-overloads and for the `CipherMode` / `PaddingMode` enumerator values below. Nothing here
-guesses an overload: a call shape that is not listed contributes nothing.
+- Types match on name and namespace (`System.Security.Cryptography`) so an
+  app's own `RSA` class does not match. Nested types with no namespace
+  (`ECCurve.NamedCurves`) match on name.
+- Overloads and `CipherMode`/`PaddingMode` values are from dotnet/runtime's
+  public API (MIT). Unlisted call shapes contribute nothing.
 """
 
 from __future__ import annotations
@@ -131,8 +125,10 @@ def operation_for(algorithm: str, *, constructed: bool) -> str:
 
 
 def pqc_algorithm_name(property_name: str) -> str | None:
-    """`MLKem768` -> `ML-KEM-768`, `MLDsa65` -> `ML-DSA-65`, `SlhDsaSha2_128s` ->
-    `SLH-DSA-SHA2-128s`. `None` for a property that is not one of those shapes."""
+    """PQC property name -> algorithm name, or `None`.
+
+    `MLKem768` -> `ML-KEM-768`, `MLDsa65` -> `ML-DSA-65`,
+    `SlhDsaSha2_128s` -> `SLH-DSA-SHA2-128s`."""
     match = _PQC_NAME.match(property_name)
     if match is None:
         return None

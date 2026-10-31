@@ -1,9 +1,8 @@
-"""Key sizes and curves on real `d8` output (DEX), against the same cases as the JVM.
+"""Key sizes and curves on real `d8` DEX output, same cases as the JVM tests.
 
 `tests/fixtures/native/param_classes.dex` is `java_src/android/ParamUsageAndroid.java`
-compiled with `javac --release 8` and `d8 --min-api 21` (build-tools 35.0.0). d8 reuses
-registers heavily, which is why this needs a real dataflow and not an accumulator: the
-`twoGenerators` case would otherwise give both generators both sizes.
+built with `javac --release 8` and `d8 --min-api 21` (build-tools 35.0.0).
+d8 reuses registers, so `twoGenerators` needs real dataflow.
 """
 
 from __future__ import annotations

@@ -1,42 +1,17 @@
-"""Phase F2 — the Windows sandbox host, and the second `ports.SandboxRunner`.
+"""Windows sandbox host (Phase F2), the second `ports.SandboxRunner`.
 
-`orchestrator.py` is named `PosixProcessOrchestrator` for a reason its own
-docstring states: a Windows *target* needs a Windows *host*, and that is a
-separate implementation. This is it. Until it existed, no collector —
-including Frida, which runs perfectly well on Windows — could observe a
-Windows target, because nothing could launch one under sandbox policy.
+Without it, no collector could observe a Windows target.
 
-**Job Objects are the whole mechanism.** POSIX gets its kill-tree guarantee
-from `setsid` + `killpg`: the child becomes a process-group leader and one
-signal reaches every descendant. Windows has no process groups in that
-sense — a killed parent leaves its children running. A Job Object is the
-equivalent primitive: every process the target spawns is in the job by
-inheritance, `TerminateJobObject` ends all of them at once, and
-`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` means even a crashed scanner does not
-leave a sandboxed tree alive.
+- Job Objects replace POSIX process groups: every child inherits the job,
+  `TerminateJobObject` kills all, and `KILL_ON_JOB_CLOSE` cleans up even if
+  the scanner crashes.
+- The target starts suspended, is assigned to the job, then resumed, so it
+  cannot spawn anything outside the job first.
+- Output goes to `DEVNULL`: it can never block and never enters this
+  process (it may hold secrets).
 
-**The assignment race, and why the target starts suspended.** Assigning a
-process to a job *after* it has begun running leaves a window in which it
-can spawn a grandchild outside the job — which would then survive
-`TerminateJobObject` and quietly break the one guarantee Phase 0's
-acceptance gate exists to provide. So the target is created suspended,
-assigned, and only then resumed. The window is closed by construction
-rather than made small and hoped about.
-
-**Output goes to `DEVNULL`, not a drained pipe.** The POSIX orchestrator
-pipes stdout/stderr and discards what it reads, purely to stop a chatty
-workload from blocking on a full pipe — a bug that path actually hit. Here
-the same end is reached by never creating the pipe: the bytes are discarded
-by the OS, the writer can never block, and the workload's output (which may
-contain key material, and is outside `redact.py`'s guarantees) never enters
-this process at all. Strictly safer than draining, and one fewer failure
-mode than the POSIX path carries.
-
-Testability follows `collectors/frida_native.py`'s pattern: every Win32 call
-sits behind the injected `JobApi` seam, so the lifecycle — launch ordering,
-kill-then-release, idempotent cleanup, limit translation — is exercisable
-with a fake on any OS and stays in the portable coverage aggregate. Only
-`Win32JobApi` itself is Windows-only.
+All Win32 calls go through the injectable `JobApi`, so the lifecycle is
+tested on any OS; only `Win32JobApi` is Windows-only.
 """
 
 from __future__ import annotations
@@ -61,21 +36,14 @@ _RELEASE_REAP_TIMEOUT_SECONDS = 5
 
 
 class JobApi(Protocol):
-    """The Win32 surface this orchestrator needs, and nothing more.
-
-    A protocol rather than direct `ctypes` calls so the orchestration logic
-    above it is testable without Windows — the same reasoning that keeps
-    `runner.py` portable while the collectors underneath it are not.
-    """
+    """The Win32 calls this orchestrator needs. A protocol so the logic is testable off Windows."""
 
     def create_job(self, policy: SandboxPolicy) -> int:
-        """Create a job object with `policy`'s limits applied, returning an
-        opaque handle. Raises `OSError` on failure."""
+        """Create a job with `policy`'s limits; return its handle. Raises `OSError`."""
         ...
 
     def assign(self, job: int, process_id: int) -> None:
-        """Put a process into a job. Raises `OSError` on failure — a target
-        that could not be assigned is not sandboxed, and must not be run."""
+        """Put a process in a job. Raises `OSError`; an unassigned target must not run."""
         ...
 
     def resume(self, process_id: int) -> None:
@@ -83,13 +51,11 @@ class JobApi(Protocol):
         ...
 
     def terminate_job(self, job: int) -> None:
-        """Kill every process in the job. Must be idempotent and must not
-        raise on a job whose processes have already exited."""
+        """Kill every process in the job. Idempotent; never raises if already exited."""
         ...
 
     def active_process_count(self, job: int) -> int:
-        """How many processes remain in the job — the direct way to prove a
-        kill got the whole tree, not just the parent."""
+        """Number of processes left in the job."""
         ...
 
     def close_job(self, job: int) -> None:
@@ -98,13 +64,9 @@ class JobApi(Protocol):
 
 
 class WindowsProcessOrchestrator:
-    """Launches a `WorkloadSpec` inside a Job Object and guarantees the whole
-    tree dies with it. Implements `ports.SandboxRunner` structurally.
+    """Launch a `WorkloadSpec` in a Job Object; the whole tree dies with it.
 
-    Mirrors `PosixProcessOrchestrator`'s shape exactly — including keeping
-    live handles internally rather than returning them, so `launch(spec) ->
-    AttachTarget` matches the protocol rather than being a superset a
-    generic caller could not use.
+    Implements `ports.SandboxRunner` with the same shape as `PosixProcessOrchestrator`.
     """
 
     def __init__(self, policy: SandboxPolicy, *, job_api: JobApi | None = None) -> None:
@@ -116,10 +78,7 @@ class WindowsProcessOrchestrator:
     def launch(self, spec: WorkloadSpec) -> AttachTarget:
         """Create the job, start the target suspended, assign it, resume it.
 
-        That order is the sandbox guarantee: a target that ran even briefly
-        before assignment could have spawned a descendant outside the job.
-        If assignment fails the process is killed rather than resumed —
-        running an unsandboxed workload is never the fallback.
+        If assignment fails, the process is killed, never resumed unsandboxed.
         """
         job = self._job_api.create_job(self._policy)
         try:
@@ -154,36 +113,19 @@ class WindowsProcessOrchestrator:
         return AttachTarget(process_id=process.pid, runtime=spec.runtime)
 
     def poll(self, target: AttachTarget) -> int | None:
-        """`ports.SandboxRunner.poll`. No draining step, because there is no
-        pipe to drain — the protocol requires that a chatty workload cannot
-        block, and `DEVNULL` satisfies it at the OS level.
-
-        `None` for a target this orchestrator no longer holds, which is what
-        makes calling it after `release` safe rather than an error.
-        """
+        """Exit code, or `None` while running (or after `release`). Output goes to `DEVNULL`."""
         process = self._processes.get(target.process_id)
         if process is None:
             return None
         return process.poll()
 
     def resume(self, target: AttachTarget) -> None:
-        """`ports.SandboxRunner.resume` — deliberately a no-op.
-
-        This orchestrator's `launch` returns a process that is already
-        running, so there is nothing held back to release. Implemented
-        explicitly rather than omitted so the protocol is satisfied by
-        intent rather than by a caller remembering to check.
-        """
+        """No-op: `launch` returns an already-running process."""
 
     def release(self, target: AttachTarget) -> None:
-        """Drop the handles and reap the child. Idempotent.
+        """Drop handles and reap the child. Idempotent. Call after `kill_tree`.
 
-        Call after `kill_tree`, never before — same ordering rule as the
-        POSIX orchestrator, for the same reason: reaping a still-live target
-        blocks for the full timeout waiting for an exit that is not coming.
-        Closing the job handle last is deliberate: with
-        `KILL_ON_JOB_CLOSE` set, that close is itself a backstop kill for
-        anything `kill_tree` somehow missed.
+        The job handle is closed last; with `KILL_ON_JOB_CLOSE` that is a backstop kill.
         """
         process = self._processes.pop(target.process_id, None)
         if process is not None:
@@ -197,18 +139,14 @@ class WindowsProcessOrchestrator:
             self._job_api.close_job(job)
 
     def kill_tree(self, target: AttachTarget) -> None:
-        """Terminate every process in the target's job — the direct Windows
-        equivalent of `killpg`, and safe on an already-exited target."""
+        """Terminate every process in the job. Safe on an exited target."""
         job = self._jobs.get(target.process_id)
         if job is None:
             return
         self._job_api.terminate_job(job)
 
     def is_tree_alive(self, target: AttachTarget) -> bool:
-        """Whether any process remains in the job. The parallel of the POSIX
-        orchestrator's method of the same name, and the thing an acceptance
-        test asserts on to prove a kill reached descendants rather than just
-        the parent."""
+        """True if any process remains in the job."""
         job = self._jobs.get(target.process_id)
         if job is None:
             return False
@@ -218,13 +156,9 @@ class WindowsProcessOrchestrator:
 class _BasicLimits(ctypes.Structure):
     """`JOBOBJECT_BASIC_LIMIT_INFORMATION`.
 
-    Declared with plain `ctypes` scalars rather than `ctypes.wintypes`
-    aliases on purpose: importing `wintypes` fails outright on a non-Windows
-    host, which would make this module unimportable — and therefore
-    untypecheckable and untestable — everywhere the project's own `mypy`
-    configuration runs (`platform = "linux"`). `DWORD` is `c_uint32`,
-    `SIZE_T`/`ULONG_PTR` are `c_size_t`, `LARGE_INTEGER` is `c_int64`; the
-    layout is identical, and only the name is lost.
+    Uses plain `ctypes` types, not `ctypes.wintypes`, which fails to import off
+    Windows (mypy runs with `platform = "linux"`). DWORD = `c_uint32`,
+    SIZE_T/ULONG_PTR = `c_size_t`, LARGE_INTEGER = `c_int64`.
     """
 
     _fields_ = (
@@ -241,8 +175,7 @@ class _BasicLimits(ctypes.Structure):
 
 
 class _IoCounters(ctypes.Structure):
-    """`IO_COUNTERS` — never read, but part of the extended-limit layout, so
-    its size has to be right or every field after it is misaligned."""
+    """`IO_COUNTERS`. Unused, but needed for the extended-limit struct layout."""
 
     _fields_ = tuple(
         (name, ctypes.c_uint64)
@@ -271,8 +204,7 @@ class _ExtendedLimits(ctypes.Structure):
 
 
 class _BasicAccounting(ctypes.Structure):
-    """`JOBOBJECT_BASIC_ACCOUNTING_INFORMATION` — `ActiveProcesses` is the
-    only field read, and it is what proves a kill reached the whole tree."""
+    """`JOBOBJECT_BASIC_ACCOUNTING_INFORMATION`; only `ActiveProcesses` is read."""
 
     _fields_ = (
         ("TotalUserTime", ctypes.c_int64),
@@ -320,14 +252,7 @@ _RESUME_THREAD_FAILED = 0xFFFFFFFF
 
 
 class Win32JobApi:
-    """The real `JobApi`, via `ctypes`. Windows-only, and the only part of
-    this module that is.
-
-    No new dependency: `ctypes` is stdlib, and the Job Object calls plus the
-    thread-resume dance are a small, stable, documented surface —
-    considerably less machinery than a third-party process-control package
-    would add for the same result.
-    """
+    """`JobApi` via `ctypes` (stdlib). The only Windows-only part of this module."""
 
     _kernel32: Any
     _last_error: Any
@@ -396,11 +321,7 @@ class Win32JobApi:
     def resume(self, process_id: int) -> None:
         """Resume every thread of a suspended process.
 
-        Python's `subprocess` closes the thread handle `CreateProcess`
-        returns, so there is nothing to resume directly — the threads have to
-        be found. A process created with `CREATE_SUSPENDED` has exactly one,
-        but the loop does not assume that: resuming none of them would hang
-        the run, and there is no cost to being general.
+        `subprocess` closes the thread handle, so threads are enumerated.
         """
         snapshot = self._kernel32.CreateToolhelp32Snapshot(_TH32CS_SNAPTHREAD, 0)
         if snapshot == _INVALID_HANDLE_VALUE:

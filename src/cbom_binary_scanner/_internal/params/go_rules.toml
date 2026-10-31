@@ -1,0 +1,402 @@
+# Go call-site parameter rules written for this scanner (schema: params/schema.py).
+#
+# PQCA's generated set (go_rules_pqca.toml) names most of Go's crypto API. Dossier 0019 lists
+# what it does not read; each rule below closes one of those gaps and says which.
+#
+#   extends  = "<id>"  add params / struct fields / implied values to a PQCA rule
+#   replaces = "<id>"  take that rule's place (with disabled = true: withdraw it)
+#
+# `arg` counts the Go signature's own parameters from 1 (0 = method receiver); every rule is
+# checked against Go's API listing by tests/_internal/params/test_rules.py.
+
+# --- Arguments PQCA declares but does not read ------------------------------------------------
+
+[[rule]]
+id = "qcv.go.rsa.sign_pkcs1v15.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.rsa.sign_pkcs1v15"
+note = "the signature's hash: SignPKCS1v15(random, priv, hash crypto.Hash, hashed)"
+[[rule.param]]
+arg = 3
+field = "hash_algorithm"
+decode = "crypto_hash"
+
+[[rule]]
+id = "qcv.go.rsa.verify_pkcs1v15.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.rsa.verify_pkcs1v15"
+note = "VerifyPKCS1v15(pub, hash crypto.Hash, hashed, sig)"
+[[rule.param]]
+arg = 2
+field = "hash_algorithm"
+decode = "crypto_hash"
+
+[[rule]]
+id = "qcv.go.rsa.sign_pss.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.rsa.sign_pss"
+note = "SignPSS(rand, priv, hash crypto.Hash, digest, opts)"
+implies = { padding = "PSS" }
+[[rule.param]]
+arg = 3
+field = "hash_algorithm"
+decode = "crypto_hash"
+
+[[rule]]
+id = "qcv.go.rsa.verify_pss.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.rsa.verify_pss"
+note = "VerifyPSS(pub, hash crypto.Hash, digest, sig, opts)"
+implies = { padding = "PSS" }
+[[rule.param]]
+arg = 2
+field = "hash_algorithm"
+decode = "crypto_hash"
+
+[[rule]]
+id = "qcv.go.rsa.encrypt_oaep.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.rsa.encrypt_oaep"
+note = "EncryptOAEP(hash hash.Hash, random, pub, msg, label): the hash is a constructed object"
+implies = { padding = "OAEP" }
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+
+[[rule]]
+id = "qcv.go.rsa.decrypt_oaep.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.rsa.decrypt_oaep"
+implies = { padding = "OAEP" }
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+
+[[rule]]
+id = "qcv.go.rsa.pkcs1v15.padding"
+origin = "qclairvoyance"
+extends = "pqca.go.rsa.encrypt_pkcs1v15"
+implies = { padding = "PKCS1v15" }
+
+[[rule]]
+id = "qcv.go.ecdsa.generate_key.curve"
+origin = "qclairvoyance"
+extends = "pqca.go.ecdsa.generate_key"
+note = "GenerateKey(c elliptic.Curve, rand): PQCA links the curve to the elliptic rules; read it here"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "curve_value"
+
+[[rule]]
+id = "qcv.go.ecdh.generate_key.curve"
+origin = "qclairvoyance"
+extends = "pqca.go.ecdh.generate_key"
+note = "the receiver is the curve; in a binary the method is the curve's own (x25519Curve, nistCurve[P256])"
+[[rule.param]]
+arg = 0
+field = "curve"
+decode = "curve_value"
+
+[[rule]]
+id = "qcv.go.hmac.new.params"
+origin = "qclairvoyance"
+extends = "pqca.go.hmac.new"
+note = "New(h func() hash.Hash, key []byte)"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+[[rule.param]]
+arg = 2
+field = "key_size"
+unit = "bytes"
+decode = "slice_len"
+
+[[rule]]
+id = "qcv.go.pbkdf2.key_stdlib.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.pbkdf2.key_stdlib"
+note = "Key[H](h func() H, password, salt, iter, keyLength)"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+
+[[rule]]
+id = "qcv.go.pbkdf2.key_legacy.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.pbkdf2.key_legacy"
+note = "x/crypto Key(password, salt, iter, keyLen, h func() hash.Hash)"
+[[rule.param]]
+arg = 5
+field = "hash_algorithm"
+decode = "hash_func"
+
+[[rule]]
+id = "qcv.go.hkdf.extract.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.hkdf.extract"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+
+[[rule]]
+id = "qcv.go.hkdf.expand.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.hkdf.expand"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+
+[[rule]]
+id = "qcv.go.hkdf.new.hash"
+origin = "qclairvoyance"
+extends = "pqca.go.hkdf.new"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+
+[[rule]]
+id = "qcv.go.tls.config.groups"
+origin = "qclairvoyance"
+extends = "pqca.go.tls.config"
+note = "key exchange groups: the setting that selects X25519MLKEM768; unset means the Go version's default"
+[[rule.struct_field]]
+name = "CurvePreferences"
+field = "tls_groups"
+decode = "tls_curve_ids"
+
+# --- APIs PQCA does not cover ------------------------------------------------------------------
+
+[[rule]]
+id = "qcv.go.hkdf.key"
+origin = "qclairvoyance"
+algorithm = "HKDF"
+kind = "kdf"
+operation = "derive"
+symbols = ["crypto/hkdf.Key"]
+note = "Go 1.24's one-call HKDF: Key[H](h func() H, secret, salt []byte, info string, keyLength int)"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+[[rule.param]]
+arg = 3
+field = "salt_size"
+unit = "bytes"
+decode = "slice_len"
+[[rule.param]]
+arg = 5
+field = "output_size"
+unit = "bytes"
+decode = "int"
+
+[[rule]]
+id = "qcv.go.rsa.generate_multi_prime_key"
+origin = "qclairvoyance"
+algorithm = "RSA"
+kind = "key"
+operation = "keygen"
+symbols = ["crypto/rsa.GenerateMultiPrimeKey"]
+[[rule.param]]
+arg = 3
+field = "key_size"
+unit = "bits"
+decode = "int"
+
+[[rule]]
+id = "qcv.go.rsa.private_key.sign"
+origin = "qclairvoyance"
+algorithm = "RSA"
+kind = "signature"
+operation = "sign"
+symbols = ["crypto/rsa.(*PrivateKey).Sign"]
+note = "crypto.Signer, how tls and x509 sign: opts is a crypto.Hash (PKCS#1 v1.5) or *PSSOptions"
+[[rule.param]]
+arg = 3
+field = "hash_algorithm"
+decode = "crypto_hash"
+
+[[rule]]
+id = "qcv.go.rsa.private_key.decrypt"
+origin = "qclairvoyance"
+algorithm = "RSA"
+kind = "cipher"
+operation = "decrypt"
+symbols = ["crypto/rsa.(*PrivateKey).Decrypt"]
+
+[[rule]]
+id = "qcv.go.ecdsa.private_key.sign"
+origin = "qclairvoyance"
+algorithm = "ECDSA"
+kind = "signature"
+operation = "sign"
+symbols = ["crypto/ecdsa.(*PrivateKey).Sign"]
+[[rule.param]]
+arg = 3
+field = "hash_algorithm"
+decode = "crypto_hash"
+
+[[rule]]
+id = "qcv.go.ed25519.private_key.sign"
+origin = "qclairvoyance"
+algorithm = "Ed25519"
+kind = "signature"
+operation = "sign"
+symbols = ["crypto/ed25519.PrivateKey.Sign"]
+
+[[rule]]
+id = "qcv.go.ecdh.private_key.ecdh"
+origin = "qclairvoyance"
+algorithm = "ECDH"
+kind = "key-agreement"
+operation = "key-agreement"
+symbols = ["crypto/ecdh.(*PrivateKey).ECDH"]
+note = "the key agreement itself; the curve is the private key's, set where the key was made"
+
+[[rule]]
+id = "qcv.go.crypto.hash.new"
+origin = "qclairvoyance"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto.Hash.New"]
+note = "crypto.SHA256.New(): the receiver is the hash"
+[[rule.param]]
+arg = 0
+field = "hash_algorithm"
+decode = "crypto_hash"
+
+[[rule]]
+id = "qcv.go.sha512.new512_224"
+origin = "qclairvoyance"
+algorithm = "SHA-512/224"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto/sha512.New512_224", "crypto/sha512.Sum512_224"]
+
+[[rule]]
+id = "qcv.go.sha512.new512_256"
+origin = "qclairvoyance"
+algorithm = "SHA-512/256"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto/sha512.New512_256", "crypto/sha512.Sum512_256"]
+
+[[rule]]
+id = "qcv.go.sha3.224"
+origin = "qclairvoyance"
+algorithm = "SHA3-224"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto/sha3.New224", "crypto/sha3.Sum224"]
+note = "crypto/sha3 joined the standard library in Go 1.24; PQCA covers only golang.org/x/crypto/sha3"
+
+[[rule]]
+id = "qcv.go.sha3.256"
+origin = "qclairvoyance"
+algorithm = "SHA3-256"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto/sha3.New256", "crypto/sha3.Sum256"]
+
+[[rule]]
+id = "qcv.go.sha3.384"
+origin = "qclairvoyance"
+algorithm = "SHA3-384"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto/sha3.New384", "crypto/sha3.Sum384"]
+
+[[rule]]
+id = "qcv.go.sha3.512"
+origin = "qclairvoyance"
+algorithm = "SHA3-512"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto/sha3.New512", "crypto/sha3.Sum512"]
+
+[[rule]]
+id = "qcv.go.sha3.shake128"
+origin = "qclairvoyance"
+algorithm = "SHAKE128"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto/sha3.NewSHAKE128", "crypto/sha3.SumSHAKE128", "crypto/sha3.NewCSHAKE128"]
+
+[[rule]]
+id = "qcv.go.sha3.shake256"
+origin = "qclairvoyance"
+algorithm = "SHAKE256"
+kind = "digest"
+operation = "digest"
+symbols = ["crypto/sha3.NewSHAKE256", "crypto/sha3.SumSHAKE256", "crypto/sha3.NewCSHAKE256"]
+
+[[rule]]
+id = "qcv.go.tls.quic"
+origin = "qclairvoyance"
+algorithm = "TLS"
+kind = "protocol"
+operation = "config"
+symbols = ["crypto/tls.QUICClient", "crypto/tls.QUICServer"]
+implies = { tls_versions = "TLS 1.3" }
+note = "QUIC (HTTP/3) always runs TLS 1.3; the groups come from QUICConfig.TLSConfig"
+
+[[rule]]
+id = "qcv.go.tls.load_key_pair"
+origin = "qclairvoyance"
+algorithm = "TLS"
+kind = "protocol"
+operation = "config"
+symbols = ["crypto/tls.LoadX509KeyPair", "crypto/tls.X509KeyPair"]
+note = "the server key's algorithm and size are the certificate's, read at run time: see the certificate file"
+
+[[rule]]
+id = "qcv.go.x509.parse_pkcs1_private_key"
+origin = "qclairvoyance"
+algorithm = "RSA"
+kind = "key"
+symbols = ["crypto/x509.ParsePKCS1PrivateKey", "crypto/x509.ParsePKCS1PublicKey"]
+note = "an RSA key loaded at run time: its size is the key file's"
+
+[[rule]]
+id = "qcv.go.x509.parse_ec_private_key"
+origin = "qclairvoyance"
+algorithm = "ECDSA"
+kind = "key"
+symbols = ["crypto/x509.ParseECPrivateKey"]
+note = "an EC key loaded at run time: its curve is the key file's"
+
+[[rule]]
+id = "qcv.go.x509.create_certificate"
+origin = "qclairvoyance"
+kind = "signature"
+operation = "sign"
+symbols = ["crypto/x509.CreateCertificate"]
+note = "signs with the parent's key; the algorithm follows the key unless Certificate.SignatureAlgorithm is set"
+
+[[rule]]
+id = "qcv.go.elliptic.generate_key"
+origin = "qclairvoyance"
+kind = "key"
+operation = "keygen"
+symbols = ["crypto/elliptic.GenerateKey"]
+note = "deprecated since Go 1.21, still in use"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "curve_value"
+
+# --- Wrappers Go inlines ----------------------------------------------------------------------
+
+[[rule]]
+id = "qcv.go.ed25519.sign.inlined"
+origin = "qclairvoyance"
+extends = "pqca.go.ed25519.sign"
+unexported_symbols = ["crypto/ed25519.sign"]
+note = "Go 1.24-1.25 inline Sign into sign(signature, privateKey, message, domPrefixPure, \"\"): a binary calls sign"

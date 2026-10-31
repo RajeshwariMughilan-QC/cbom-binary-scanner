@@ -1,10 +1,7 @@
-"""The containment graph — where a file sits inside nested archives/images.
+"""Containment chain: where a file sits inside nested archives and images.
 
-Modelled as a typed chain rather than a string assembled ad hoc per format
-A first-class type lets the correlator (Phase 6) query provenance — e.g.
-"find the specific .so this Java native-delegation task refers to, in the
-same containment chain" (architecture doc §11, correlation rule 4) — without
-parsing a string back apart.
+A typed chain, not an ad hoc string, so the correlator can query provenance
+(e.g. find the `.so` a Java native method refers to) without re-parsing.
 """
 
 from __future__ import annotations
@@ -14,11 +11,10 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class ContainmentChain:
-    """An ordered sequence of names from the top-level input artifact down to
-    a specific file — e.g. ``("app.jar", "BOOT-INF/lib/bcprov.jar",
-    "org/.../AESEngine.class")`` renders as
-    ``app.jar!/BOOT-INF/lib/bcprov.jar!/org/.../AESEngine.class``, matching
-    the architecture doc's own containment-chain example (§4)."""
+    """Names from the top-level artifact down to one file.
+
+    `("app.jar", "BOOT-INF/lib/bcprov.jar", "org/.../AESEngine.class")` renders as
+    `app.jar!/BOOT-INF/lib/bcprov.jar!/org/.../AESEngine.class`."""
 
     parts: tuple[str, ...]
 

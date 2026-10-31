@@ -1,15 +1,10 @@
-"""Fetches upstream knowledge-base snapshots into `vendor/<source>/<date>/`.
+"""Fetch upstream knowledge-base snapshots into `vendor/<source>/<date>/`.
 
-Run by hand, never by the package and never by the test suite — see
-`docs/plans/x1-knowledge-base-expansion.md` §"Invariants". The scanner reads
-vendored bytes only; nothing in `src/` may reach the network, at import time
-or at any other time.
+Run by hand only. The package and tests never use the network.
 
-Each snapshot directory gets a `MANIFEST.toml` recording, per file, the exact
-URL it came from, the fetch date, its SHA-256, and the upstream licence. Two
-things depend on that manifest: `tests/test_vendor_snapshots.py`, which
-verifies the bytes still hash to what the manifest claims (offline), and the
-`snapshot-drift` CI job, which re-fetches and reports when upstream has moved.
+Each snapshot gets a `MANIFEST.toml` with each file's URL, fetch date,
+SHA-256 and licence. `tests/test_vendor_snapshots.py` checks the hashes
+offline; the `snapshot-drift` CI job re-fetches and reports upstream changes.
 
 Usage:
     python scripts/vendor_fetch.py                 # fetch every source
@@ -21,10 +16,13 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
+import os
 import subprocess
 import sys
 import tempfile
 import urllib.request
+import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -109,13 +107,7 @@ _CAPA_IMPORTABLE_RULES: tuple[tuple[str, str], ...] = (
 
 @dataclass(frozen=True)
 class Source:
-    """One upstream knowledge-base source.
-
-    `license_note` is recorded per source because the licence governs what we
-    may do with the *content*, not just the file: the plan's exclusion list
-    (GPLv2 rule sets) is enforced by nobody adding them here, so every entry
-    states its licence where a reviewer will see it.
-    """
+    """One upstream source. `license_note` is shown for review (GPLv2 rule sets are excluded)."""
 
     name: str
     license_note: str
@@ -126,12 +118,9 @@ class Source:
 
 @dataclass(frozen=True)
 class DerivedFile:
-    """A snapshot file computed from a pinned upstream input rather than copied.
+    """A snapshot file derived from a pinned upstream input (e.g. a provider jar).
 
-    For inputs too large or too opaque to vendor as-is (a provider jar), the
-    snapshot holds a reviewable text derivation and the manifest pins the
-    input's own SHA-256 next to the output's, so the derivation is
-    reproducible and the upstream bytes are still identified exactly.
+    The manifest records both the input's and the output's SHA-256.
     """
 
     path: str
@@ -182,6 +171,130 @@ def _dump_jca_provider(provider_class: str) -> Callable[[bytes], bytes]:
         return completed.stdout.replace(b"\r\n", b"\n")
 
     return derive
+
+
+def _zip_member(member: str) -> Callable[[bytes], bytes]:
+    """One file out of an upstream zip, byte for byte (line endings normalised)."""
+
+    def derive(archive: bytes) -> bytes:
+        with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+            return zipped.read(member).replace(b"\r\n", b"\n")
+
+    return derive
+
+
+def _lines_starting(prefix: str) -> Callable[[bytes], bytes]:
+    """The upstream text's lines that start with `prefix`, in order (line endings normalised)."""
+
+    def derive(text: bytes) -> bytes:
+        lines = text.replace(b"\r\n", b"\n").split(b"\n")
+        return b"".join(line + b"\n" for line in lines if line.startswith(prefix.encode()))
+
+    return derive
+
+
+# PQCA/sonar-cryptography's Go detection rules, pinned to one commit so a
+# re-fetch is reproducible (the repository's main moves). Dossier 0019 validated
+# this commit against Go's own API listings.
+_SONAR_CRYPTO_COMMIT = "bee9964351f4d6245e30ca1c6f252684e354951a"
+_SONAR_GO_RULES = (
+    "GoCryptoAES",
+    "GoCryptoCipherModes",
+    "GoCryptoDES",
+    "GoCryptoDSA",
+    "GoCryptoECDH",
+    "GoCryptoECDSA",
+    "GoCryptoEd25519",
+    "GoCryptoElliptic",
+    "GoCryptoHKDF",
+    "GoCryptoHMAC",
+    "GoCryptoHash",
+    "GoCryptoMD5",
+    "GoCryptoMLKEM",
+    "GoCryptoPBKDF2",
+    "GoCryptoRC4",
+    "GoCryptoRSA",
+    "GoCryptoRand",
+    "GoCryptoSHA1",
+    "GoCryptoSHA256",
+    "GoCryptoSHA3",
+    "GoCryptoSHA512",
+    "GoCryptoTLS",
+)
+_SONAR_GO_RULES_URL = (
+    f"https://raw.githubusercontent.com/PQCA/sonar-cryptography/{_SONAR_CRYPTO_COMMIT}/"
+    "go/src/main/java/com/ibm/plugin/rules/detection/gocrypto/{name}.java"
+)
+
+# Go's public API, one file per release (api/go1.txt is Go 1.0; each later file
+# lists only what that release added). Filtered to the crypto packages: the full
+# go1.txt alone is ~1.7 MB of unrelated API.
+_GO_API_TAG = "go1.25.3"
+_GO_API_RELEASES = ("go1", *(f"go1.{minor}" for minor in range(1, 26)))
+# The Go versions whose crypto constants and TLS defaults the decoders are built from.
+_GO_SOURCE_TAGS = ("go1.24.6", "go1.25.3")
+_GO_SOURCE_FILES = (
+    "crypto/crypto.go",
+    "crypto/tls/common.go",
+    "crypto/tls/cipher_suites.go",
+    "crypto/tls/defaults.go",
+)
+
+
+# OpenSSL's public headers at the releases the C parameter rules cover (dossier 0020): 1.1.1w,
+# the last 1.1 release (where EVP_PKEY_CTX_set_rsa_keygen_bits and friends are macros over
+# EVP_PKEY_CTX_ctrl), and 3.5.0 (LTS; most of them real functions). obj_mac.h holds the NID
+# numbers a binary passes (415, not NID_X9_62_prime256v1); the others hold the ctrl codes,
+# EVP_PKEY ids, padding numbers and TLS version numbers, and say which names are macros.
+_OPENSSL_HEADER_TAGS = {"1.1.1w": "OpenSSL_1_1_1w", "3.5.0": "openssl-3.5.0"}
+_OPENSSL_HEADERS = (
+    "obj_mac.h", "evp.h", "aes.h", "rsa.h", "ec.h", "dh.h", "dsa.h", "kdf.h", "hmac.h",
+    "tls1.h", "ssl3.h", "dtls1.h",
+)  # fmt: skip
+
+
+def _openssl_header_files() -> tuple[tuple[str, str], ...]:
+    out = []
+    for version, tag in _OPENSSL_HEADER_TAGS.items():
+        base = f"https://raw.githubusercontent.com/openssl/openssl/{tag}/include/openssl/"
+        ssl = "ssl.h" if version.startswith("1.") else "ssl.h.in"  # 3.x generates ssl.h
+        out += [(f"{version}/{name}", base + name) for name in (*_OPENSSL_HEADERS, ssl)]
+    return tuple(out)
+
+
+# The QuantShield source-scanner knowledge base (the user's own earlier work, a private
+# repository): per-library crypto API specs with each API's role, argument-position tables
+# checked against real headers, TLS group aliases. Read with `git show` at one commit, so the
+# snapshot is reproducible; $QS_KB_REPO points at a clone (default: the author's checkout).
+_QS_KB_COMMIT = "cd86e31c9edf63af440a522db5497bb0a5df9b8b"
+_QS_KB_REPO = os.environ.get("QS_KB_REPO", "E:/QuantShield-Code-Scanner")
+# Only what a generator reads, each with its licence checked in the workstream's dossier: rows
+# derived from GPL / LGPL library headers (wolfSSL, GnuTLS, libgcrypt, Nettle, the kernel) stay
+# out of the tree. W1 (dossier 0020): OpenSSL's API roles and the TLS group-name aliases.
+_QS_KB_FILES = (
+    "C/crypto_api_spec/openssl_crypto_api_spec.csv",
+    "common/tls_groups.csv",
+    # W2 (dossier 0021): derived from mingw-w64's public-domain headers (the KB's NOTES.md).
+    "C/crypto_api_spec/windows_cng_crypto_api_spec.csv",
+    "C/crypto_api_spec/windows_cryptoapi_crypto_api_spec.csv",
+    "C/crypto_api_spec/windows_schannel_crypto_api_spec.csv",
+)
+
+# mingw-w64's Windows SDK headers for the W2 rules (dossier 0021): the CALG_* compositions,
+# BCRYPT_* / NCRYPT_* identifier strings, SP_PROT_* bits, SCHANNEL_CRED's fields. Each of these
+# files states it "has no copyright assigned and is placed in the Public Domain".
+_MINGW_TAG = "v12.0.0"
+_MINGW_HEADERS = ("wincrypt.h", "bcrypt.h", "ncrypt.h", "schannel.h", "sspi.h")
+
+
+def _qs_kb_url(path: str) -> str:
+    return f"git:{_QS_KB_REPO}@{_QS_KB_COMMIT}:joern-scanner/knowledge_base/{path}"
+
+
+_CAVP_TDES_KAT = (
+    "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/"
+    "documents/des/KAT_TDES.zip"
+)
 
 
 SOURCES: tuple[Source, ...] = (
@@ -310,6 +423,114 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="go-crypto-des",
+        license_note="BSD-3-Clause (The Go Authors)",
+        why=(
+            "Tier 3 constants for DES in the standard's own layout: Go's crypto/des keeps "
+            "FIPS 46-3's S-boxes as `sBoxes [8][4][16]uint8`, and every Go binary that links "
+            "DES (gc or gccgo) carries those 512 bytes — the form OpenSSL's composed table "
+            "does not cover. const.go also holds the permutations and key schedule, so the "
+            "generator can run DES on the vendored tables against NIST known answers before "
+            "trusting the S-boxes. Pinned to a release tag, not master."
+        ),
+        files=(
+            (
+                "const.go",
+                "https://raw.githubusercontent.com/golang/go/go1.23.12/src/crypto/des/const.go",
+            ),
+            ("LICENSE", "https://raw.githubusercontent.com/golang/go/go1.23.12/LICENSE"),
+        ),
+    ),
+    Source(
+        name="lief-licence",
+        license_note="Apache-2.0 (LIEF, Quarkslab)",
+        why=(
+            "The licence of the binary-format library the scanner requires (native/"
+            "image_lief.py, dossier 0016), recorded from the project's own LICENSE at the "
+            "pinned release rather than from PyPI metadata — the wheel ships no LICENSE file."
+        ),
+        files=(("LICENSE", "https://raw.githubusercontent.com/lief-project/LIEF/1.0.0/LICENSE"),),
+    ),
+    Source(
+        name="dotnet-runtime-bundle",
+        license_note="MIT (.NET Foundation and Contributors)",
+        why=(
+            "The .NET single-file bundle format as dotnet/runtime writes it (HostModel's "
+            "Bundler/Manifest/FileEntry/FileType and HostWriter, which holds the placeholder "
+            "and signature) and as its host reads it (corehost bundle header/file_entry and "
+            "apphost bundle_marker). ingest/dotnet_bundle.py follows these, dossier 0017. "
+            "Pinned to v8.0.8, the runtime the fixtures were published against."
+        ),
+        files=tuple(
+            (
+                path.rsplit("/", 1)[-1],
+                f"https://raw.githubusercontent.com/dotnet/runtime/v8.0.8/{path}",
+            )
+            for path in (
+                "src/installer/managed/Microsoft.NET.HostModel/Bundle/Bundler.cs",
+                "src/installer/managed/Microsoft.NET.HostModel/Bundle/Manifest.cs",
+                "src/installer/managed/Microsoft.NET.HostModel/Bundle/FileEntry.cs",
+                "src/installer/managed/Microsoft.NET.HostModel/Bundle/FileType.cs",
+                "src/installer/managed/Microsoft.NET.HostModel/AppHost/HostWriter.cs",
+                "src/native/corehost/bundle/header.h",
+                "src/native/corehost/bundle/header.cpp",
+                "src/native/corehost/bundle/file_entry.h",
+                "src/native/corehost/bundle/file_entry.cpp",
+                "src/native/corehost/apphost/bundle_marker.cpp",
+                "LICENSE.TXT",
+            )
+        ),
+    ),
+    Source(
+        name="dnfile-licence",
+        license_note="MIT (MalwareFrank)",
+        why=(
+            "The licence of dnfile, the independent .NET metadata parser the test suite "
+            "reads assemblies with to cross-check managed/dotnet_metadata.py (dossier 0017). "
+            "A test dependency only; pinned to the release the cross-check was measured with."
+        ),
+        files=(
+            ("LICENSE", "https://raw.githubusercontent.com/malwarefrank/dnfile/v0.18.0/LICENSE"),
+        ),
+    ),
+    Source(
+        name="goresym-licence",
+        license_note="MIT (Mandiant)",
+        why=(
+            "The licence of GoReSym, the independent Go symbol recovery tool the Go "
+            "cross-check script runs against the pclntab/buildinfo readers (dossier 0017). "
+            "Run as a separate program, never linked or redistributed."
+        ),
+        files=(("LICENSE", "https://raw.githubusercontent.com/mandiant/GoReSym/v3.4.1/LICENSE"),),
+    ),
+    Source(
+        name="nist-cavp-tdes-kat",
+        license_note="US-government works, public domain (17 U.S.C. 105)",
+        why=(
+            "The NIST SP 800-17 known-answer tests in NIST's machine-readable form: the "
+            "variable-plaintext, variable-key, permutation, inverse-permutation and "
+            "substitution-table sets for ECB. Keyed with KEY1 = KEY2 = KEY3, TDEA is single "
+            "DES, so these check the vendored DES tables entry by entry — the substitution "
+            "set exists to reach every S-box entry. The scanned SP 800-17 PDF's OCR is not "
+            "reliable enough to read vectors from."
+        ),
+        derived=tuple(
+            DerivedFile(
+                path=name,
+                url=_CAVP_TDES_KAT,
+                derive=_zip_member(f"KAT_TDES/{name}"),
+                method=f"scripts/vendor_fetch.py:_zip_member (KAT_TDES/{name})",
+            )
+            for name in (
+                "TECBvartext.rsp",
+                "TECBvarkey.rsp",
+                "TECBpermop.rsp",
+                "TECBinvperm.rsp",
+                "TECBsubtab.rsp",
+            )
+        ),
+    ),
+    Source(
         name="iana-tls-parameters",
         license_note=(
             "IANA registry data, public domain per RFC 8126 / IANA terms "
@@ -404,6 +625,59 @@ SOURCES: tuple[Source, ...] = (
                 "LICENSE.txt",
                 "https://raw.githubusercontent.com/PQCA/sonar-cryptography/main/LICENSE.txt",
             ),
+        ),
+    ),
+    Source(
+        name="sonar-cryptography-go-rules",
+        license_note="Apache-2.0 (PQCA/sonar-cryptography)",
+        why=(
+            "Call-site parameter rules for Go binaries (dossier 0019): which Go crypto "
+            "function denotes which algorithm, and which argument carries its key size, "
+            "salt, iteration count, cipher suites or TLS versions. The 22 Go detection-rule "
+            "classes are vendored as written, at one pinned commit; "
+            "scripts/generate_go_param_rules.py converts them to the scanner's rule format, "
+            "keeping each rule's origin. They are written for Go source (SonarQube's AST), "
+            "so only the knowledge is reused, not the engine."
+        ),
+        files=(
+            *((f"{name}.java", _SONAR_GO_RULES_URL.format(name=name)) for name in _SONAR_GO_RULES),
+            (
+                "LICENSE.txt",
+                f"https://raw.githubusercontent.com/PQCA/sonar-cryptography/{_SONAR_CRYPTO_COMMIT}/LICENSE.txt",
+            ),
+        ),
+    ),
+    Source(
+        name="go-crypto-api",
+        license_note="BSD-3-Clause (The Go Authors)",
+        why=(
+            "Ground truth for Go parameter rules (dossier 0019). api/go1*.txt is Go's own "
+            "record of every public function, per release: a rule naming a function that "
+            "is not there is a typo or a removed API, caught offline. The crypto and TLS "
+            "sources give the numbers a binary carries -- crypto.Hash (5 = SHA-256), TLS "
+            "CurveID (4588 = X25519MLKEM768), versions, cipher-suite IDs -- and each "
+            "version's default TLS groups, so a config that sets none is still known. "
+            "Pinned to release tags."
+        ),
+        files=(
+            *(
+                (
+                    f"{tag}/{path.replace('/', '_')}",
+                    f"https://raw.githubusercontent.com/golang/go/{tag}/src/{path}",
+                )
+                for tag in _GO_SOURCE_TAGS
+                for path in _GO_SOURCE_FILES
+            ),
+            ("LICENSE", f"https://raw.githubusercontent.com/golang/go/{_GO_API_TAG}/LICENSE"),
+        ),
+        derived=tuple(
+            DerivedFile(
+                path=f"api/{release}.crypto.txt",
+                url=f"https://raw.githubusercontent.com/golang/go/{_GO_API_TAG}/api/{release}.txt",
+                derive=_lines_starting("pkg crypto"),
+                method="scripts/vendor_fetch.py:_lines_starting('pkg crypto')",
+            )
+            for release in _GO_API_RELEASES
         ),
     ),
     Source(
@@ -763,6 +1037,69 @@ SOURCES: tuple[Source, ...] = (
             ),
         ),
     ),
+    Source(
+        name="openssl-api-headers",
+        license_note=(
+            "OpenSSL 1.1.1w: OpenSSL + SSLeay dual licence (LICENSE); OpenSSL 3.5.0: Apache-2.0"
+        ),
+        why=(
+            "Dossier 0020: the numbers behind OpenSSL's names, per release -- NIDs (obj_mac.h), "
+            "EVP_PKEY ids, ctrl codes, RSA padding and TLS version numbers -- and which APIs "
+            "are macros (over EVP_PKEY_CTX_ctrl / SSL_CTX_ctrl) in which release. Read by "
+            "scripts/generate_c_param_rules.py; the scanner never parses headers."
+        ),
+        files=(
+            *_openssl_header_files(),
+            (
+                "1.1.1w/LICENSE",
+                "https://raw.githubusercontent.com/openssl/openssl/OpenSSL_1_1_1w/LICENSE",
+            ),
+            (
+                "3.5.0/LICENSE.txt",
+                "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/LICENSE.txt",
+            ),
+        ),
+    ),
+    Source(
+        name="mingw-w64-crypto-headers",
+        license_note="public domain (each header: 'placed in the Public Domain'; DISCLAIMER.PD)",
+        why=(
+            "Dossier 0021: the numbers and strings behind the Windows crypto API -- CALG_* "
+            "(composed of ALG_CLASS/TYPE/SID), BCRYPT_*_ALGORITHM and chaining-mode strings, "
+            "NCRYPT property names, SP_PROT_* protocol bits, SCHANNEL_CRED's fields -- and the "
+            "functions' C signatures. Read by scripts/generate_win_param_rules.py."
+        ),
+        files=(
+            *(
+                (
+                    name,
+                    f"https://raw.githubusercontent.com/mingw-w64/mingw-w64/{_MINGW_TAG}/"
+                    f"mingw-w64-headers/include/{name}",
+                )
+                for name in _MINGW_HEADERS
+            ),
+            (
+                "DISCLAIMER.PD",
+                f"https://raw.githubusercontent.com/mingw-w64/mingw-w64/{_MINGW_TAG}/DISCLAIMER.PD",
+            ),
+        ),
+    ),
+    Source(
+        name="qs-knowledge-base",
+        license_note=(
+            "QClairVoyance internal (QuantShield-Code-Scanner, the company's own work); the "
+            "OpenSSL rows describe the Apache-2.0 OpenSSL API, the Windows rows mingw-w64's "
+            "public-domain headers -- see dossiers 0020, 0021"
+        ),
+        why=(
+            "Dossier 0020: the source-scanner knowledge base at commit "
+            f"{_QS_KB_COMMIT[:12]} -- which C APIs choose an algorithm or parameter "
+            "(role decision_point), argument positions of IVs, salts and KDF costs checked "
+            "against real headers, TLS group aliases. The denominator of the API-coverage "
+            "measure and an input to scripts/generate_c_param_rules.py."
+        ),
+        files=tuple((path, _qs_kb_url(path)) for path in _QS_KB_FILES),
+    ),
 )
 
 
@@ -771,6 +1108,17 @@ def sha256_of(data: bytes) -> str:
 
 
 def fetch(url: str) -> bytes:
+    """An https URL, or `git:<repository>@<commit>:<path>`: one file of a local clone at a
+    pinned commit (for sources that are not public)."""
+    if url.startswith("git:"):
+        repository, _, rest = url[4:].rpartition("@")
+        commit, _, path = rest.partition(":")
+        shown: bytes = subprocess.run(  # noqa: S603 — fixed argv, vendor-time developer tool
+            ["git", "-C", repository, "show", f"{commit}:{path}"],  # noqa: S607
+            capture_output=True,
+            check=True,
+        ).stdout
+        return shown.replace(b"\r\n", b"\n")
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:  # noqa: S310
         payload: bytes = response.read()
@@ -832,9 +1180,9 @@ def write_manifest(
 
 
 def fetch_source(source: Source, date: str, *, check_only: bool) -> int:
-    """Returns the number of files whose bytes differ from the newest existing
-    snapshot — 0 meaning upstream has not moved. `--check` reports that count
-    without writing, which is what the drift job runs."""
+    """Number of files that differ from the newest snapshot (0 = no upstream change).
+
+    With `--check` nothing is written (used by the drift job)."""
     previous = latest_snapshot(source)
     target = snapshot_dir(source, date)
     digests: dict[str, str] = {}

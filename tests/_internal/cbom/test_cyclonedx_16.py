@@ -1,6 +1,4 @@
-"""Every emitted document here is validated against the real, vendored
-CycloneDX 1.6 schema (`_schema_validation.assert_valid_cyclonedx`) — not
-just structurally spot-checked."""
+"""CycloneDX 1.6 adapter tests; every document is validated against the vendored schema."""
 
 from __future__ import annotations
 
@@ -137,12 +135,7 @@ def test_fully_populated_component_maps_every_field() -> None:
 
 
 def test_occurrence_evidence_type_and_producer_module_survive_into_additional_context() -> None:
-    """Merging findings with the same hypothesis into one asset
-    (`collapse.py`) must never make it impossible to tell which occurrence
-    was static vs. dynamically observed, or which module found it — see
-    `ir.py::CbomOccurrence`'s docstring. `additionalContext` is the real
-    schema's own free-text extension field for this (confirmed against
-    `bom-1.6.schema.json` directly, not assumed)."""
+    """`evidence_type` and `producer_module` reach each occurrence's `additionalContext`."""
     from cbom_binary_scanner._internal.cbom.ir import CbomComponent, CbomDocument, CbomOccurrence
 
     component = CbomComponent(

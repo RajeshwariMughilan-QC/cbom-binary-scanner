@@ -1,14 +1,8 @@
-"""Real-binary tests for Go `buildinfo` (dossier 0003).
+"""Go `buildinfo` tests on real binaries (dossier 0003).
 
-Same fixtures as `test_go_pclntab_corpus.py` — the Go distribution's own
-binaries from `corpus/scripts/fetch_go_fixtures.py`, checksum-verified, plus
-whatever the encoding boundary at Go 1.18 does to them. Skips on a clean
-checkout.
-
-The synthetic tests prove the parser agrees with the format as documented.
-These prove it agrees with what seven real toolchains actually emit — which is
-where the encoding split (pointer before 1.18, inline after) shows up, and
-that split is invisible to a fixture we wrote ourselves.
+Same fixtures as `test_go_pclntab_corpus.py` (`fetch_go_fixtures.py`,
+checksum-verified); skipped on a clean checkout. They cover the pointer
+(pre-1.18) vs. inline encoding split that synthetic fixtures cannot.
 """
 
 from __future__ import annotations
@@ -57,7 +51,8 @@ def test_every_binary_reports_the_encoding_its_release_uses(entry: dict[str, obj
     assert info is not None, "every Go binary embeds buildinfo"
     if _is_pointer(entry):
         assert info.encoding is GoBuildInfoEncoding.POINTER
-        assert info.toolchain is None
+        # A GOROOT command built before 1.18 carries no module block; Go's
+        # own reader returns an empty one for it too.
         assert info.dependencies_recorded is False
     else:
         assert info.encoding is GoBuildInfoEncoding.INLINE
@@ -65,16 +60,11 @@ def test_every_binary_reports_the_encoding_its_release_uses(entry: dict[str, obj
 
 
 @pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
-@pytest.mark.parametrize(
-    "entry", [e for e in _ENTRIES if not _is_pointer(e)], ids=lambda e: str(e["path"])
-)
+@pytest.mark.parametrize("entry", _ENTRIES, ids=_IDS)
 def test_the_toolchain_version_matches_the_release_that_built_it(
     entry: dict[str, object],
 ) -> None:
-    """The strongest available end-to-end check: these binaries ship *inside*
-    the release tarball, so the version they report must be the version we
-    downloaded. A misparsed varint or a wrong header size would not survive
-    this."""
+    """Each binary reports the version of the release tarball it shipped in."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
 
     info = read_build_info(data)
@@ -86,9 +76,7 @@ def test_the_toolchain_version_matches_the_release_that_built_it(
 @pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
 @pytest.mark.parametrize("entry", _ENTRIES, ids=_IDS)
 def test_godebug_findings_are_all_from_the_known_table(entry: dict[str, object]) -> None:
-    """Real `DefaultGODEBUG` strings carry a dozen unrelated settings
-    (`asynctimerchan`, `httpmuxgo121`, `winsymlink`). None of them may leak
-    into findings, and every finding must carry its citation."""
+    """Only known, cited GODEBUG settings become findings."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
     info = read_build_info(data)
     assert info is not None
@@ -101,10 +89,7 @@ def test_godebug_findings_are_all_from_the_known_table(entry: dict[str, object])
 
 @pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
 def test_a_modern_toolchain_binary_reports_its_pinned_weak_defaults() -> None:
-    """The Go 1.23 toolchain is itself built with an older `go` directive, so
-    it ships with 3DES and RSA key exchange restored — a real, reproducible
-    instance of the finding this module exists to make, in a binary anyone can
-    download and check."""
+    """The Go 1.23 toolchain reports its re-enabled 3DES and RSA key exchange."""
     matching = [e for e in _ENTRIES if e["go_version"] == "go1.23.4" and e["binary"] == "go"]
     if not matching:
         pytest.skip("go1.23.4 fixture absent")

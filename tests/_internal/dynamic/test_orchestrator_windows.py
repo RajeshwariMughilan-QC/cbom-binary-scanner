@@ -1,15 +1,9 @@
-"""Phase F2 gate: the Windows sandbox host.
+"""Windows sandbox tests (Phase F2).
 
-Split deliberately in two. Most of the lifecycle — kill-then-release
-ordering, idempotent cleanup, what `poll` says about a released target — is
-plain logic over the injected `JobApi`, and is tested on every platform.
-
-`launch()` is not, and cannot be: `subprocess.Popen(creationflags=...)`
-raises outright on POSIX, and the suspended start is the whole reason the
-assignment race is closed rather than merely narrow. Those tests are
-Windows-only, and the fake `JobApi` under them records the *order* of calls,
-because the ordering is the guarantee: a target assigned after it began
-running could already have spawned a descendant outside the job.
+Most of the lifecycle (kill-then-release, idempotent cleanup, `poll` after
+`release`) runs on every platform with a fake `JobApi`.
+`launch()` tests are Windows-only (`creationflags` fails on POSIX); the fake
+records call order, because the order is the guarantee.
 """
 
 from __future__ import annotations
@@ -35,8 +29,7 @@ _POLICY = SandboxPolicy(
 
 
 class _FakeJobApi:
-    """Records every call in order. The order is the sandbox guarantee, so
-    it is what the tests assert on — not merely that each call happened."""
+    """Records every call in order; tests assert on the order."""
 
     def __init__(self, *, fail_on: str | None = None) -> None:
         self.calls: list[str] = []
@@ -94,8 +87,7 @@ def _spec(*launch: str) -> WorkloadSpec:
 
 
 def test_kill_tree_terminates_the_job_not_just_the_process() -> None:
-    """Windows has no process groups: killing the parent leaves its children
-    running. The job is the only thing that reaches the whole tree."""
+    """`kill_tree` terminates the job (Windows has no process groups)."""
     api = _FakeJobApi()
     orchestrator = WindowsProcessOrchestrator(_POLICY, job_api=api)
     target = AttachTarget(process_id=4321, runtime=RuntimeKind.NATIVE)
@@ -107,8 +99,7 @@ def test_kill_tree_terminates_the_job_not_just_the_process() -> None:
 
 
 def test_kill_tree_on_an_unknown_target_is_a_no_op() -> None:
-    """Cleanup runs in a `finally` on every path, including one where launch
-    never happened."""
+    """`kill_tree` on an unknown target is a no-op."""
     api = _FakeJobApi()
     orchestrator = WindowsProcessOrchestrator(_POLICY, job_api=api)
 
@@ -141,8 +132,7 @@ def test_release_is_idempotent() -> None:
 
 
 def test_poll_returns_none_for_a_target_this_orchestrator_does_not_hold() -> None:
-    """What makes calling `poll` after `release` safe rather than an error —
-    the same contract `PosixProcessOrchestrator.poll` documents."""
+    """`poll` returns `None` for a target not held (e.g. after `release`)."""
     orchestrator = WindowsProcessOrchestrator(_POLICY, job_api=_FakeJobApi())
 
     assert orchestrator.poll(AttachTarget(process_id=1, runtime=RuntimeKind.NATIVE)) is None
@@ -176,10 +166,7 @@ windows_only = pytest.mark.skipif(
 
 @windows_only
 def test_launch_creates_the_job_before_the_process_and_assigns_before_resuming() -> None:
-    """The ordering *is* the guarantee. A process resumed before assignment
-    could spawn a descendant outside the job, and that descendant would
-    survive `TerminateJobObject` — silently breaking the one property Phase
-    0's acceptance gate exists to provide."""
+    """Order: create job, create process suspended, assign, resume."""
     api = _FakeJobApi()
     orchestrator = WindowsProcessOrchestrator(_POLICY, job_api=api)
 
@@ -194,8 +181,7 @@ def test_launch_creates_the_job_before_the_process_and_assigns_before_resuming()
 
 @windows_only
 def test_a_target_that_cannot_be_assigned_is_killed_rather_than_resumed() -> None:
-    """Running an unsandboxed workload is never the fallback: a target
-    outside the job has no memory, CPU or process limit at all."""
+    """A target that cannot be assigned to the job is killed, not resumed."""
     api = _FakeJobApi(fail_on="assign")
     orchestrator = WindowsProcessOrchestrator(_POLICY, job_api=api)
 
@@ -208,8 +194,7 @@ def test_a_target_that_cannot_be_assigned_is_killed_rather_than_resumed() -> Non
 
 @windows_only
 def test_a_launch_that_never_starts_still_closes_the_job() -> None:
-    """A job handle leaked on every failed launch would accumulate for the
-    life of the scanner process."""
+    """A failed launch still closes its job handle."""
     api = _FakeJobApi()
     orchestrator = WindowsProcessOrchestrator(_POLICY, job_api=api)
 
@@ -221,18 +206,13 @@ def test_a_launch_that_never_starts_still_closes_the_job() -> None:
 
 @windows_only
 def test_the_target_is_created_suspended() -> None:
-    """Guards the flag itself: `CREATE_SUSPENDED` is a raw constant because
-    `subprocess` exposes no name for it, so nothing else would catch it
-    being changed to a different value."""
+    """The `CREATE_SUSPENDED` flag value is correct (`subprocess` has no name for it)."""
     assert CREATE_SUSPENDED == 0x00000004
 
 
 @windows_only
 def test_poll_reports_a_real_exit_code() -> None:
-    """Uses the *real* `JobApi`, necessarily: the fake records `resume`
-    without performing it, so a target launched under it stays suspended
-    forever and never produces an exit code at all. Worth stating, because
-    it is the one place the fake cannot stand in for Windows."""
+    """`poll` returns a real exit code (needs the real `JobApi`; the fake never resumes)."""
     from cbom_binary_scanner._internal.dynamic.orchestrator_windows import Win32JobApi
 
     orchestrator = WindowsProcessOrchestrator(_POLICY, job_api=Win32JobApi())
@@ -252,9 +232,7 @@ def test_poll_reports_a_real_exit_code() -> None:
 
 @windows_only
 def test_kill_tree_reaches_a_grandchild_the_target_spawned(tmp_path: object) -> None:
-    """The acceptance gate, against the real Win32 API rather than the fake:
-    a plain `process.kill()` on Windows leaves the grandchild running, and
-    the Job Object is what makes this pass."""
+    """With the real Win32 API, `kill_tree` also kills a grandchild."""
     from pathlib import Path
 
     from cbom_binary_scanner._internal.dynamic.orchestrator_windows import Win32JobApi

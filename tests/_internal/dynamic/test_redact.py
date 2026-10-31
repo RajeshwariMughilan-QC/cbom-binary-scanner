@@ -1,9 +1,7 @@
-"""Tests for the untrusted-agent-event redaction boundary.
+"""Redaction boundary tests.
 
-The load-bearing property: no raw agent payload shaped like real secret
-material gets past `validate_raw_agent_event`, regardless of the field name
-chosen or how deeply it's nested — and legitimate metadata-shaped payloads
-pass through untouched.
+Secret-shaped payloads are rejected at any field name or depth;
+metadata-shaped payloads pass unchanged.
 """
 
 from __future__ import annotations

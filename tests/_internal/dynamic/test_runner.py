@@ -1,11 +1,7 @@
-"""Phase A tests: the collector lifecycle, exercised entirely through the
-`ports.py` protocols with fakes.
+"""Collector lifecycle tests (Phase A), using fakes through the `ports.py` protocols.
 
-Portable on purpose — no `resource`, no `os.setsid`, no eBPF, so unlike
-`test_orchestrator.py` these run on every host including Windows. The whole
-point of `runner.py` taking its sandbox and collectors through protocols is
-that attach failures, agent crashes, deduplication, drop counting,
-truncation and cleanup ordering are testable without a Linux kernel.
+Portable: attach failures, crashes, dedup, drop counting, truncation and
+cleanup order are tested without Linux.
 """
 
 from __future__ import annotations
@@ -55,8 +51,7 @@ def _event(
     occurrence_count: int = 1,
     event_id: str = "e1",
 ) -> DynamicEvent:
-    """A collector-shaped event: `artifact_sha256`/`workload_id` blank, the
-    way `collectors/ebpf_native.py` actually emits them."""
+    """An event as a collector emits it (artifact and workload ids blank)."""
     return DynamicEvent(
         event_id=event_id,
         artifact_sha256="",
@@ -72,9 +67,7 @@ def _event(
 
 
 class _FakeSandbox:
-    """Structurally a `ports.SandboxRunner`. `exit_after_polls=None` means
-    the target never exits on its own, which is how the truncation path is
-    reached without waiting on a real clock."""
+    """Fake `SandboxRunner`. `exit_after_polls=None` never exits, to test truncation."""
 
     def __init__(self, *, exit_after_polls: int | None = 1, return_code: int = 0) -> None:
         self.resumed: list[int] = []
@@ -100,9 +93,7 @@ class _FakeSandbox:
         self.killed.append(target.process_id)
 
     def resume(self, target: AttachTarget) -> None:
-        """Recorded, not ignored: the ordering of resume relative to
-        attach is the spawn-gating guarantee, and a fake that silently
-        accepted it could not prove the runner gets it right."""
+        """Record the resume, so tests can check its ordering."""
         self.resumed.append(target.process_id)
 
     def release(self, target: AttachTarget) -> None:
@@ -110,8 +101,7 @@ class _FakeSandbox:
 
 
 class _FakeCollector:
-    """Yields one scripted batch of events per `poll_events` call, then
-    nothing. Records what it was attached to and whether it was detached."""
+    """Returns one scripted batch per `poll_events` call; records attach and detach."""
 
     def __init__(
         self,
@@ -326,15 +316,7 @@ def test_lifecycle_sequence_of_a_normal_run() -> None:
 
 
 def test_the_target_is_resumed_only_after_every_collector_has_attached() -> None:
-    """The spawn-gating guarantee, asserted on ordering rather than on the
-    call happening at all.
-
-    With a gated sandbox the window between launch and resume is the only
-    time the target cannot run unobserved, so resuming even one collector
-    early reopens exactly the race the gate exists to close — measured on
-    Windows in phase F2, where a CNG provider opened in that window left
-    every later operation permanently unnameable.
-    """
+    """A gated target is resumed only after all collectors attach."""
     sandbox = _FakeSandbox()
     order: list[str] = []
 
@@ -357,10 +339,7 @@ def test_the_target_is_resumed_only_after_every_collector_has_attached() -> None
 
 
 def test_a_gated_target_is_resumed_even_when_every_collector_failed_to_attach() -> None:
-    """Otherwise an attach failure becomes a timeout: the target stays held
-    at its entry point until the wall-clock budget kills it, and the run
-    reports truncation instead of the attach failure that actually
-    happened."""
+    """A gated target is resumed even if every attach failed (otherwise it times out)."""
     sandbox = _FakeSandbox()
 
     class _RefusingCollector(_FakeCollector):

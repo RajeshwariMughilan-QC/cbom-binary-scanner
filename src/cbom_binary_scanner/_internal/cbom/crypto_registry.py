@@ -1,31 +1,16 @@
-"""The name -> quantum-risk-classification table M8 builds on (architecture
-doc §12's risk table, refined against NIST's own published PQC security
-strength categories — the same page CycloneDX's own
-`nistQuantumSecurityLevel` schema field description links to):
-Category 1 ~ AES-128 exhaustive key search, 2 ~ SHA-256/SHA3-256 collision
-search, 3 ~ AES-192, 4 ~ SHA-384/SHA3-384, 5 ~ AES-256. Every entry below
-cites which of these (or which classical-break fact) grounds its number —
-never an invented value.
+"""Algorithm name -> quantum-risk classification table for M8.
 
-**Not the same thing as `x1/schema.py`'s `QuantumRisk` enum.** That enum is
-a deliberately *coarse* 5-bucket ordinal (0/1/2/4/5, with a gap at 3) used
-internally by X1 for "worse than" comparisons — it collapses real NIST
-category 3 and 4 findings into the same `RESISTANT` bucket (see
-`x1/profiles.py`'s `ML_KEM_768`/`ML_DSA_65`, both real category-3 algorithms
-tagged `QuantumRisk.RESISTANT`). CycloneDX's `nistQuantumSecurityLevel`
-wants the actual category number, so this table keeps its own precise,
-individually-cited integers rather than reusing that coarser bucket. Where
-an `x1` `DetectionProfile` already carries a real OID for a name this table
-also covers, the OID is reused (never re-derived) — `x1` remains the single
-source of truth for OIDs.
+Levels are NIST PQC security categories (as used by CycloneDX
+`nistQuantumSecurityLevel`):
+1 = AES-128 key search, 2 = SHA-256 collision, 3 = AES-192,
+4 = SHA-384 collision, 5 = AES-256. Every entry cites its basis.
 
-**The design rule this table exists to enforce**: a name with no entry
-returns `None` from `lookup()` — never a guessed classification. A bare
-name whose parameter set (key size, output size) genuinely isn't knowable
-from the name alone (`"AES"`, `"Rijndael"`) gets
-`nist_quantum_security_level=None` in its entry, on purpose — the
-architecture doc's own rule: "when we could not resolve the parameters, we
-leave the field empty rather than guessing."
+This is finer than `x1/schema.py`'s `QuantumRisk`, which buckets categories
+3 and 4 together. OIDs are reused from `x1` profiles, never re-derived.
+
+Rules:
+- Unknown names: `lookup()` returns `None`.
+- Names whose parameters are unknown (`AES`, `Rijndael`) have no level.
 """
 
 from __future__ import annotations
@@ -47,9 +32,7 @@ class RegistryEntry:
 
 
 def _x1_oid(*names: str) -> str | None:
-    """Reuses an already-verified OID from an `x1` `DetectionProfile` whose
-    `registry_ref` or `family` matches one of `names` — never re-derives an
-    OID `x1` already owns."""
+    """OID from the `x1` profile whose `registry_ref` or `family` matches one of `names`."""
     for profile in ALL_PROFILES:
         if profile.registry_ref in names or profile.family in names:
             return profile.oids[0] if profile.oids else None
@@ -643,22 +626,19 @@ _OID_OVERRIDES: dict[str, str | None] = {
 }
 
 
-def _normalize(name: str) -> str:
-    """Case/hyphen/space/dot/slash-insensitive lookup key — `"SHA-256"`,
-    `"SHA256"`, and `"sha 256"` must all reach the same entry, matching how
-    JCA/BCL algorithm-name strings vary in punctuation for the same
-    algorithm without this project's resolvers normalizing them upstream."""
+def name_key(name: str) -> str:
+    """Normalised name key, ignoring case, `-`, space, `.` and `/`.
+
+    `SHA-256`, `SHA256` and `sha 256` give the same key. The correlator also
+    groups assets by it, so `sha-512/224` and `sha-512-224` are one asset."""
     return "".join(ch for ch in name.upper() if ch.isalnum())
 
 
 def lookup(name: str) -> RegistryEntry | None:
-    """Returns `None` for a name with no table entry — never guesses a
-    classification for an algorithm this table doesn't recognize."""
-    return _REGISTRY.get(_normalize(name))
+    """Registry entry for `name`, or `None` if unknown."""
+    return _REGISTRY.get(name_key(name))
 
 
 def oid_for(name: str) -> str | None:
-    """A real OID reused from `x1`'s already-verified `DetectionProfile`
-    data, when this table's entry for `name` has one — `None` otherwise
-    (never invented, never re-derived)."""
-    return _OID_OVERRIDES.get(_normalize(name))
+    """OID for `name` taken from `x1` profiles, or `None`."""
+    return _OID_OVERRIDES.get(name_key(name))

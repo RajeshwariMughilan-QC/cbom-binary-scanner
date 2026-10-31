@@ -1,8 +1,4 @@
-"""Tests for `collapse.py` (rules 5 + 2). Uses `build_algorithm_evidence`/
-`build_family_evidence` to construct real, type-correct `EvidenceRecord`s —
-the same construction path every producer module uses — rather than
-hand-rolling `EvidenceRecord` directly.
-"""
+"""Tests for `collapse.py` (rules 5 and 2), using the real evidence builders."""
 
 from __future__ import annotations
 
@@ -136,35 +132,11 @@ def test_family_and_specific_hypotheses_with_the_same_name_never_collapse() -> N
 
 
 def test_operationally_unrelated_rsa_call_sites_collapse_and_lose_location() -> None:
-    """The real collision case: two *genuinely unrelated* real-world RSA
-    call sites (one encrypting user data in one class, an entirely
-    different method in a different class validating a license signature)
-    both produce `SpecificAlgorithm(name="RSA")` at `CALL_SITE` — same
-    type, same name, by construction (collapse.py's key is exactly
-    `(type(hypothesis), hypothesis_name)`, nothing else). This measures
-    what the roadmap's "correlation groups too coarsely" concern actually
-    does today: it collapses them into one asset, and none of the two
-    distinct `Location`/`operation`/`containment_chain` values that
-    distinguished them survives into the `CryptographicAsset` itself —
-    only bare evidence_id strings do. Recovering "where did occurrence N
-    come from" requires a manual join back into the original evidence
-    list by ID; `collapse.py` does not do this automatically and nothing
-    downstream in `correlate.py` restores it either (confirmed: collapse
-    runs first, before decompose/link/constrain/contradict).
+    """Two unrelated RSA call sites collapse into one asset that keeps only evidence ids.
 
-    This is a real, measured effect, not a hypothetical — but per
-    architecture doc §11 rule 5's own explicit intent ("one algorithm used
-    in fifty places is one asset with fifty occurrences, not fifty
-    assets"), a single merged RSA asset is the *documented, wanted*
-    behavior for repeat/parallel occurrences of one algorithm. The gap
-    this measurement actually surfaces is narrower than "the grouping key
-    is wrong": it's that `occurrences` alone can't tell a consumer
-    whether N occurrences are the same call site rescanned, N genuinely
-    parallel uses of one algorithm, or N operationally-unrelated uses that
-    happen to share a name — that distinction is only recoverable by a
-    consumer willing to dereference every occurrence ID against the
-    original `ScanResult.evidence` list, which this test demonstrates
-    directly rather than assuming."""
+    This is the intended rule 5 behaviour ("one algorithm in fifty places is
+    one asset"). Locations are recovered by looking the ids up in
+    `ScanResult.evidence` (see `test_compiler.py`)."""
     user_data_encryption = build_algorithm_evidence(
         evidence_id="e1",
         artifact_path="app.jar",
@@ -215,19 +187,10 @@ def test_operationally_unrelated_rsa_call_sites_collapse_and_lose_location() -> 
 
 
 def test_certificate_rsa_key_and_call_site_rsa_never_share_a_collapse_key() -> None:
-    """Disproves the roadmap's own illustrative example ('a JVM jar with
-    both a TLS certificate's RSA key and an unrelated RSA-based
-    data-encryption call site') as a literal collapse.py collision: a
-    parsed X.509 certificate's RSA key becomes a whole `CertificateMaterial`
-    hypothesis (name = the cert's subject DN, per `hypothesis_name`'s own
-    per-type dispatch — never `"RSA"`), while a `Cipher.getInstance("RSA/...")`
-    call site becomes a `SpecificAlgorithm(name="RSA")` hypothesis. These
-    are different Python types, so `collapse.py`'s
-    `(type(hypothesis), hypothesis_name)` key can never put them in the
-    same bucket regardless of any name coincidence — confirmed here
-    directly rather than assumed, per this project's own measure-first
-    discipline. The real collision case this project's grouping key can
-    produce is measured separately above."""
+    """A certificate's RSA key and an RSA call site never collapse together.
+
+    The certificate is a `CertificateMaterial` named by its subject, not a
+    `SpecificAlgorithm("RSA")`, so the keys differ by type."""
     certificate_evidence = build_certificate_evidence(
         evidence_id="cert1",
         artifact_path="app.jar",

@@ -1,29 +1,17 @@
-"""The collector lifecycle — the `ports.WorkloadRunner` implementation that
-turns a launched sandbox process plus a set of attached collectors into
-validated events and an honest `DynamicCoverage` fact sheet.
+"""`ports.WorkloadRunner` implementation: attach collectors to a sandboxed process.
 
-This is the piece M6 was missing: `orchestrator.py` could launch and kill a
-process, and `collectors/ebpf_native.py` could produce events, but nothing
-attached one to the other, stamped the workload/artifact identity a
-collector cannot know, or reported what the run actually covered. Its
-`instrumentation_version` of `"orchestrator-only (no collector attached)"`
-is exactly the gap this module closes.
+Attaches collectors, stamps workload and artifact identity on events,
+deduplicates, and reports coverage in `DynamicCoverage`.
 
-Deliberately **portable**, unlike `orchestrator.py` and the eBPF collector:
-it touches the sandbox and the collectors only through the `ports.py`
-protocols, so the whole lifecycle — attach failures, agent crashes,
-deduplication, drop counting, truncation, cleanup ordering — is exercisable
-with fakes on any OS. Only the real eBPF path underneath it is Linux-only.
-It therefore stays in the portable coverage aggregate and must not be added
-to `pyproject.toml`'s or `.coveragerc.dynamic`'s module lists.
+Portable: uses only `ports.py` protocols, so the lifecycle is tested with
+fakes on any OS. Keep it out of the Linux-only coverage lists
+(`pyproject.toml`, `.coveragerc.dynamic`).
 
-Failure policy, stated once here because it is the module's whole character:
-a run degrades, it does not abort. A collector that fails to attach is
-recorded as an attach failure and the run continues with the rest; a
-collector that raises mid-poll is recorded as a crashed agent and dropped
-from the poll set, but the events it already produced are kept and the
-remaining collectors keep running. Every one of those outcomes reaches the
-caller as a `DynamicCoverage` fact, never as a silently shorter event list.
+A run degrades, never aborts:
+- a collector that fails to attach is recorded; the rest continue;
+- a collector that raises mid-poll is recorded as crashed and dropped, but
+  its earlier events are kept.
+Every outcome appears in `DynamicCoverage`.
 """
 
 from __future__ import annotations
@@ -62,14 +50,10 @@ INSTRUMENTATION_VERSION = "DefaultWorkloadRunner/1"
 
 
 class _DedupIndex:
-    """Capacity-bounded, keyed index over `DynamicEvent.dedup_key()`, folding
-    repeats into a rising `occurrence_count`.
+    """Bounded index over `DynamicEvent.dedup_key()`; repeats raise `occurrence_count`.
 
-    Not `orchestrator.BoundedEventChannel`, deliberately: that is a queue,
-    so a chatty repeated observation would consume capacity and evict
-    genuinely distinct ones — the opposite of what a coverage record should
-    preserve. Same honesty contract though (drop, never block or grow
-    unbounded; count what was dropped), applied to a keyed structure.
+    Not a queue: repeated events must not evict distinct ones. Drops (and
+    counts) when full; never blocks or grows.
     """
 
     def __init__(self, capacity: int) -> None:
@@ -97,8 +81,7 @@ class _DedupIndex:
         self._events[key] = event
 
     def events(self) -> tuple[DynamicEvent, ...]:
-        """First-seen order (dict insertion order) — reproducible across
-        runs of the same workload, which matters for diffing two scans."""
+        """Events in first-seen order (reproducible across runs)."""
         return tuple(self._events.values())
 
     @property
@@ -107,19 +90,15 @@ class _DedupIndex:
 
     @property
     def observation_count(self) -> int:
-        """Total observations including repeats, distinct from
-        `len(events())` — `DynamicCoverage.event_count` reports this one."""
+        """Total observations including repeats (reported as `DynamicCoverage.event_count`)."""
         return sum(event.occurrence_count for event in self._events.values())
 
 
 @dataclass(frozen=True)
 class WorkloadRunResult:
-    """Everything one run produced. `run()` returns only the events, to match
-    `ports.WorkloadRunner` exactly; `run_workload()` returns this, because
-    coverage, lifecycle and audit are facts the caller needs and a
-    protocol-shaped return would drop on the floor. Same "protocol-exact
-    method plus a richer sibling" split `PosixProcessOrchestrator` already
-    uses for `launch`/`run_workload`."""
+    """Everything one run produced: events, coverage, lifecycle and audit.
+
+    `run()` returns only events (the protocol); `run_workload()` returns this."""
 
     events: tuple[DynamicEvent, ...]
     coverage: DynamicCoverage
@@ -129,10 +108,7 @@ class WorkloadRunResult:
 
 @dataclass
 class _RunState:
-    """Mutable bookkeeping for one run. Local to `run_workload`, never
-    instance state — a `DefaultWorkloadRunner` is reusable across runs, and
-    leaking one run's attach failures into the next would be a silent
-    correctness bug in exactly the records that exist to be trusted."""
+    """Mutable state for one run; local to `run_workload` so runs never share it."""
 
     index: _DedupIndex
     attached: list[Collector]
@@ -143,12 +119,9 @@ class _RunState:
 
 
 class DefaultWorkloadRunner:
-    """Implements `ports.WorkloadRunner` structurally.
+    """`ports.WorkloadRunner` implementation, built per target by `observe()`.
 
-    `artifact_sha256` and `module_hint` are constructor arguments rather than
-    per-run ones because they describe the target being observed, which is
-    fixed for the lifetime of one plan entry — the runner is constructed per
-    target by `observe()`, not shared across artifacts.
+    `artifact_sha256` and `module_hint` describe that target.
     """
 
     def __init__(
@@ -171,9 +144,7 @@ class DefaultWorkloadRunner:
         self._instrumentation_version = instrumentation_version
 
     def run(self, spec: WorkloadSpec, collectors: Sequence[Collector]) -> Sequence[DynamicEvent]:
-        """`ports.WorkloadRunner.run`. Prefer `run_workload` — this shape
-        discards the coverage record, and "no events" without it is exactly
-        the un-interpretable answer M6.10 exists to prevent."""
+        """Protocol method returning events only. Prefer `run_workload`, which keeps coverage."""
         return self.run_workload(spec, collectors).events
 
     def run_workload(
@@ -247,10 +218,7 @@ class DefaultWorkloadRunner:
         spec: WorkloadSpec,
         state: _RunState,
     ) -> None:
-        """Attach each collector independently. A failure is recorded and
-        skipped, never propagated — one collector unable to attach (no
-        privilege, no matching offset table, target already exited) must not
-        cost the run whatever the others could still observe."""
+        """Attach each collector; failures are recorded and skipped, never raised."""
         hinted = replace(target, runtime=spec.runtime, module_hint=self._module_hint)
         for collector in collectors:
             try:
@@ -275,9 +243,9 @@ class DefaultWorkloadRunner:
         state: _RunState,
         started_at: float,
     ) -> tuple[int | None, bool]:
-        """Returns `(return_code, truncated)`. Collectors are polled before
-        the exit check on every cycle, so events produced in the same cycle
-        the target exits in are not lost to the loop's own ordering."""
+        """Poll until exit or budget. Returns `(return_code, truncated)`.
+
+        Collectors are polled before the exit check, so final events are not lost."""
         deadline = started_at + spec.timeout_seconds
         while True:
             self._collect_once(state, spec.workload_id)
@@ -298,11 +266,9 @@ class DefaultWorkloadRunner:
             time.sleep(self._poll_interval_seconds)
 
     def _collect_once(self, state: _RunState, workload_id: str) -> None:
-        """Drain every attached collector once, stamping and folding what
-        comes back. A collector raising anything at all here is treated as a
-        crashed agent: it is dropped from the poll set (a crashed agent
-        polled repeatedly would spam the lifecycle log with one failure) and
-        flagged, while its already-collected events stay."""
+        """Drain each collector once, stamping and deduplicating events.
+
+        A collector that raises is flagged as crashed and dropped; its earlier events stay."""
         crashed: list[Collector] = []
         for collector in state.attached:
             try:
@@ -323,19 +289,13 @@ class DefaultWorkloadRunner:
             state.attached.remove(collector)
 
     def _stamp(self, event: DynamicEvent, workload_id: str) -> DynamicEvent:
-        """Fill in the workload/artifact identity a `Collector` structurally
-        cannot know — it sees a PID, not which artifact of which scan that
-        PID belongs to. `collectors/ebpf_native.py` leaves both blank and
-        documents that this step is responsible for them."""
+        """Fill in workload and artifact identity (a collector sees only a PID)."""
         return replace(event, artifact_sha256=self._artifact_sha256, workload_id=workload_id)
 
     def _cleanup(self, target: AttachTarget, state: _RunState) -> None:
-        """Detach every collector, then kill the whole tree, then release the
-        handle — in that order, and on every path including an exception.
-        Detaching first gives a collector the chance to remove its probes
-        from a still-live process; a collector that raises on detach is
-        suppressed rather than allowed to skip the kill, because leaving a
-        sandboxed process alive is the worse failure."""
+        """Detach collectors, kill the tree, release the handle, in that order, on every path.
+
+        Detach errors are suppressed so the kill always happens."""
         for collector in state.attached:
             with contextlib.suppress(Exception):
                 collector.detach()
@@ -353,16 +313,10 @@ class DefaultWorkloadRunner:
         return_code: int | None,
         duration_seconds: float,
     ) -> DynamicCoverage:
-        """Every field here is derived from something the run actually
-        produced. Two are deliberately narrower than their names suggest,
-        and are documented rather than filled with a guess:
+        """`DynamicCoverage` from what the run produced.
 
-        - `modules_loaded` is the set of modules that appeared *in observed
-          events*, not the target's full loaded-module list (which would
-          need a `/proc` read this portable module has no business doing).
-        - `hook_families_loaded` stays empty: the `Collector` protocol
-          reports no per-hook granularity, so anything here would be
-          `collectors_attached` under a second name.
+        - `modules_loaded`: modules seen in events only, not the full module list.
+        - `hook_families_loaded`: empty; the protocol has no per-hook detail.
         """
         return DynamicCoverage(
             workload_id=spec.workload_id,

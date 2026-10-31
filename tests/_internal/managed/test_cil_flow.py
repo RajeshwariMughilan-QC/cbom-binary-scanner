@@ -1,12 +1,9 @@
-"""Direct tests for the CIL operand-stack simulator (`cil_flow.py`) —
-`dup`/`pop`, the `castclass`/`box`/`unbox.any` passthroughs, underflow
-handling, and depth-bound/cycle-guard behavior via hand-built `Insn`
-sequences; plus real end-to-end resolution against the `CryptoIl.dll`
-fixture (the same shapes `test_cilfile.py` already verified disassemble
-correctly), covering every case the .NET IL phase's plan called for: a
-direct literal, a compiler-folded const, a branch merged through a local
-slot, a same-assembly cross-method chain, a bare-parameter passthrough
-that stays honestly unresolved, and a chain deeper than the 3-hop budget.
+"""Tests for the CIL stack simulator (`cil_flow.py`).
+
+Hand-built sequences cover `dup`/`pop`, `castclass`/`box`/`unbox.any`,
+underflow, depth bound and cycle guard. `CryptoIl.dll` covers a direct
+literal, a folded const, a branch merged through a local, a cross-method
+chain, an unresolved parameter, and a chain past the 3-hop limit.
 """
 
 from __future__ import annotations

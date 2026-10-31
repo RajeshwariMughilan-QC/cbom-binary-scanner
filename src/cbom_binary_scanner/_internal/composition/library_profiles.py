@@ -1,48 +1,18 @@
-"""Hand-curated crypto-library fingerprint profiles (M5), mirroring
-``x1/profiles.py``'s ``DetectionProfile`` pattern: every table entry cites
-its own source, nothing is guessed, and gaps are left empty rather than
-papered over.
+"""Crypto-library fingerprint profiles for M5. Every entry cites its source.
 
-**Build vs. integrate.** ``cve-bin-tool`` was investigated and rejected
-(GPL-3.0-or-later, CLI-only, no stable Python API, requires system binaries,
-defaults to a live network CVE-DB fetch, and its checkers cover almost
-nothing cryptography-relevant) — see
-docs/decisions/0007-composition-fingerprinting-scope.md. Its regexes were
-used only as a pointer to *which* library had a viable signal, then
-re-derived clean-room from each library's own real source/headers, so
-nothing GPL-derived enters this codebase.
+`cve-bin-tool` was rejected (GPL-3.0, no stable API; see ADR 0007).
+Its regexes only hinted which libraries to look at; signals were
+re-derived from each library's own source.
 
-**Two real signal shapes, not one** (confirmed from primary source, not
-assumed uniform):
+Two signal shapes:
+- Full banner: name and version in one string (OpenSSL, mbedTLS, Botan,
+  LibTomCrypt, BoringSSL). A `version_patterns` match is enough.
+- Bare semver: wolfSSL, libsodium, GnuTLS, NSS. A plain `X.Y.Z` proves
+  nothing alone, so `bare_version=True` requires a `symbols` hit too.
 
-- **Full banners** — the library name and version are compiled into one
-  literal (OpenSSL, mbedTLS, Botan, LibTomCrypt, and BoringSSL's own
-  name-only banner) — a match on ``version_patterns`` alone is
-  attributable to that library, no corroboration needed.
-- **Bare semver** — wolfSSL, libsodium, GnuTLS, NSS. Their version macro
-  (``LIBWOLFSSL_VERSION_STRING``, ``SODIUM_VERSION_STRING``,
-  ``GNUTLS_VERSION``, ``NSS_VERSION``) is a bare ``X.Y.Z`` string with no
-  library-name text baked in, so a version-pattern match by itself proves
-  nothing — it needs a corroborating ``symbols`` hit in the same scan
-  window (``bare_version=True`` marks these five profiles for
-  ``scanner.py``).
-
-**BoringSSL's discriminator, corrected against real ground truth.** The
-original candidate discriminator, the C preprocessor macro
-``OPENSSL_IS_BORINGSSL`` (``include/openssl/is_boringssl.h``), is used only
-in ``#ifdef`` guards — it is never emitted as a linker symbol or string, so
-it cannot appear in a compiled binary's byte stream at all. Confirmed
-directly against this project's own real corpus fixture
-(``corpus/build/boringssl/gcc-O0/libcrypto.a``): grepping for the macro name
-found nothing, while the literal ``BoringSSL`` (part of the library's own
-``OpenSSL_version()``-style version-info string table: ``"BoringSSL\\0
-compiler: n/a\\0built on: n/a\\0platform: n/a\\0..."``) is genuinely
-present. The compound sentence originally cited for this table
-(``"OpenSSL 1.1.1 (compatible; BoringSSL)"``) was NOT found in this real
-build either — it may exist in other BoringSSL build configurations, so it
-stays as an additional candidate pattern, but the discriminator this
-codebase actually relies on is the bare ``BoringSSL`` name literal, which
-*is* independently confirmed present.
+BoringSSL: the `OPENSSL_IS_BORINGSSL` macro never reaches the binary.
+The literal `BoringSSL` (from its version-info strings) does, as checked on
+`corpus/build/boringssl/gcc-O0/libcrypto.a`, so that is the discriminator.
 """
 
 from __future__ import annotations
@@ -53,9 +23,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class CapabilityCutover:
-    """One "as of this version, this library gained these algorithms" fact
-    — a hand-citable engineering event, not a guess. ``version_floor`` is
-    the first version (inclusive) that has ``algorithms_added``."""
+    """Algorithms a library gained at `version_floor` (inclusive)."""
 
     version_floor: tuple[int, int, int]
     algorithms_added: tuple[str, ...]

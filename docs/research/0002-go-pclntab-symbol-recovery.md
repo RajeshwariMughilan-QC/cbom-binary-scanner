@@ -295,3 +295,9 @@ for the release where this changes; when it fails, the degraded path stops being
   evidence records today; this is the mechanism that changes that for Go artifacts.
 
 Still out of scope, unchanged: `moduledata` and type recovery, and the go1.2 header format.
+
+## Amended by 0015
+
+`pclntab` is gc's name table; gccgo writes none. Its names are mangled ELF symbols and its
+package list is `.go_export`, and both now reach the same package mapping through
+`read_go_names`. See [0015](0015-gccgo-and-optimisation-levels.md).

@@ -1,24 +1,8 @@
-"""A minimal, real ELF64 relocatable object, built in memory.
+"""Build minimal ELF64 relocatable objects in memory.
 
-**Why this exists, and why it is not a contradiction of dossier 0002.** That
-dossier argued a self-built fixture only tests what you already believe, and
-the `textStart` bug proved it. That is right about *correctness*, and it is
-why `placement`, `symbols` and `xrefs` are all verified against real corpus
-archives.
-
-It is not a complete testing strategy, and the coverage gate said so: CI has
-no corpus, so corpus-only tests contribute nothing there. Measured on a
-corpus-free run, `xrefs.py` sat at 22%, `placement.py` at 50% and `symbols.py`
-at 56% — the relocation walk, the archive-member chain and the containment
-rules were exercised by nothing that a fresh clone can run.
-
-So both kinds are needed, and they answer different questions. The corpus says
-*we agree with what real compilers emit*. This says *every branch still does
-what it claims*, on any machine, in seconds.
-
-Deliberately hand-written rather than produced by a toolchain: a builder that
-shells out to `gcc` would make the tests need a compiler, which is the same
-availability problem as needing a corpus.
+Corpus tests show we match real compilers; these show every branch works,
+on any machine. CI has no corpus, where `xrefs.py` was at 22% coverage,
+`placement.py` 50% and `symbols.py` 56%. Hand-written so tests need no compiler.
 """
 
 from __future__ import annotations
@@ -56,8 +40,7 @@ _EM_X86_64 = 62
 
 @dataclass
 class Sym:
-    """One symbol-table entry. ``section`` is an index into the section list
-    the builder assembles, so a test names sections rather than numbers."""
+    """One symbol. `section` indexes the builder's section list."""
 
     name: str
     section: str
@@ -68,10 +51,7 @@ class Sym:
 
 @dataclass
 class Rela:
-    """One relocation. Exactly one of ``symbol`` or ``section`` is set —
-    the two shapes a compiler actually emits, and the pair `xrefs.py` has to
-    handle: a global datum is named directly, a file-local one is reached as
-    its containing section plus an offset."""
+    """One relocation: exactly one of `symbol` (global data) or `section` (local data + offset)."""
 
     offset: int
     symbol: str | None = None
@@ -112,8 +92,7 @@ class ElfObject:
         self.add(".rodata", _SHT_PROGBITS, flags=_SHF_ALLOC, data=data, addr=addr)
 
     def bss(self, size: int, *, addr: int = 0) -> None:
-        """A section with a size and an address but no bytes in the file —
-        `placement` must never resolve an offset into one."""
+        """A section with size and address but no file bytes (never a placement target)."""
         self.sections.append(
             Section(".bss", _SHT_NOBITS, _SHF_ALLOC | _SHF_WRITE, b"\x00" * size, addr)
         )
@@ -268,12 +247,7 @@ class ElfObject:
 
 
 def ar_archive(members: list[tuple[str, bytes]]) -> bytes:
-    """Wrap objects in a `ar` archive, the shape a static library really has.
-
-    Members are 2-byte aligned and the header's size field is fixed-width
-    ASCII — both of which the member-chain walk in `placement` depends on, and
-    neither of which is exercised by a bare ELF.
-    """
+    """Wrap objects in an `ar` archive (2-byte aligned members, fixed-width ASCII sizes)."""
     out = b"!<arch>\n"
     for name, data in members:
         header = (
@@ -292,12 +266,10 @@ def ar_archive(members: list[tuple[str, bytes]]) -> bytes:
 
 
 def simple_object(*, addr: int = 0, elf_type: int = _ET_REL) -> ElfObject:
-    """The fixture most tests want: two functions, two data tables, and one
-    relocation of each shape.
+    """Two functions, two data tables, and one relocation of each shape.
 
-    `SBOX` is global and referenced by name; `local_table` stands in for a
-    file-local `static`, reached as `.rodata` plus an addend — the case that
-    was worth 24x the coverage of the other when `xrefs` learned to resolve it.
+    `SBOX` is global and referenced by name; `local_table` is a file-local
+    `static`, reached as `.rodata` plus an addend.
     """
     obj = ElfObject(elf_type=elf_type)
     obj.text(b"\x90" * 0x40, addr=addr)
@@ -324,16 +296,10 @@ def pe_image(
     ),
     pe32_plus: bool = True,
 ) -> bytes:
-    """A minimal PE image, enough for section-table parsing.
+    """Minimal PE image for section-table parsing.
 
-    `placement.py` reads PE section headers to map a file offset to a virtual
-    address, and that path had no test at all: the corpus is ELF archives, and
-    the only PE artifacts on hand were 40 MB Go binaries that cannot be
-    checked in. Each tuple is (name, virtual address RVA, raw pointer, raw
-    size).
-
-    `pe32_plus` selects PE32+ (ImageBase as u64) versus PE32 (u32) — a real
-    branch in the reader, and one a single fixture cannot cover.
+    Each tuple is (name, RVA, raw pointer, raw size). `pe32_plus` picks PE32+
+    (u64 ImageBase) or PE32 (u32).
     """
     optional_size = 0xF0 if pe32_plus else 0xE0
     table_offset = 0x80 + 24 + optional_size

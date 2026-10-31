@@ -1,63 +1,24 @@
-"""Gap-closure roadmap Phase 1 — the Android DEX (Dalvik bytecode) crypto
-call-site resolver, reflection detector, and native-delegation detector.
+"""Android DEX crypto call-site, reflection and native-delegation detection.
 
-Built on `androguard` (Apache-2.0, in-process; see
-docs/roadmap-v2-gap-closure.md Part 2) for DEX parsing and instruction
-decoding — not a hand-rolled Dalvik opcode/flow engine mirroring `flow.py`.
-That choice was verified, not assumed: a real fixture (`CryptoUsage.java`,
-the exact source `managed/resolver.py`'s own tests use, compiled via
-`javac`+`d8` into real Dalvik bytecode) was analyzed with androguard before
-writing this module, to see what it resolves on its own:
+Uses `androguard` (Apache-2.0) for DEX parsing (see docs/roadmap-v2-gap-closure.md).
+Checked on `CryptoUsage.java` compiled with `javac` + `d8`:
+- Direct `const-string` before `getInstance`: read from decoded instructions.
+- Static final fields: `d8` folds them into `const-string`, so same as above.
+- Divergent branches and chained getters: androguard does not resolve these;
+  this module adds a small register accumulator.
 
-- **Direct adjacency** (`const-string` immediately preceding a
-  `getInstance`-style `invoke-static`) — trivially available from
-  androguard's decoded instructions.
-- **Static-final-field indirection** — `d8` itself constant-folds
-  `Cipher.getInstance(SOME_STATIC_FINAL)` into a direct `const-string` at
-  compile time. This shape collapses into direct adjacency for free; no
-  separate field-resolution step exists or is needed here.
-- **Divergent branches into a shared register** and **chained getters** —
-  confirmed NOT resolved by androguard itself (its bundled decompiler
-  leaves the call argument as an unresolved local/method-call in its
-  pseudocode for both shapes). This module adds a small, linear
-  register-candidate accumulator on top of androguard's decoded
-  instructions for these two cases — not a full CFG/opcode engine.
+Why a linear pass handles branches: both arms' `const-string` writes come
+before the join in program order. Accumulating every write per register
+(never overwriting) collects both values, as `flow.py`'s `slot_candidates` does.
 
-**Why a linear accumulator is sufficient for divergent branches, with no
-real control-flow graph.** `javac`/`d8` compile `if (x) { v = "A"; } else {
-v = "B"; }` as two register-writing instructions that both execute, in
-textual program order, *before* the single join-point read of `v` —
-regardless of which branch actually runs at execution time. Accumulating
-every `const-string` write into its target register's candidate list,
-never overwriting, and reading that list at the point of use therefore
-collects both `"A"` and `"B"` from one linear pass with no basic-block
-graph needed. This is the exact same trick `flow.py`'s `slot_candidates`
-already uses for the JVM side (see its module docstring) — translated to a
-register machine where there is no separate stack/local-slot distinction
-to begin with.
+Chained getters are followed up to `_MAX_RESOLUTION_DEPTH` hops (memoized,
+cycle-guarded) via `Analysis.get_method_analysis_by_name`; one shared
+`Analysis` covers multidex.
 
-**Chained getters** (the argument is a same-class zero-arg method's return
-value) resolve via a bounded (`_MAX_RESOLUTION_DEPTH`-hop), memoized,
-cycle-guarded chase into the callee's own accumulated return-register
-candidates — the direct Dalvik analogue of `flow.py`'s
-`make_chain_resolver`, using androguard's `Analysis.get_method_analysis_by_name`
-for the cross-class/cross-dex lookup (a multi-`classes.dex` APK's classes
-all resolve through one shared `Analysis`, so this also correctly handles
-multidex without special-casing it).
+`Class.forName` and `System.loadLibrary`/`System.load` use the same accumulator.
 
-Reflective loads (`Class.forName`) and native delegation
-(`System.loadLibrary`/`System.load`) reuse this exact same register
-accumulator and are detected the same way `reflection.py`/
-`native_delegation.py` detect their JVM equivalents, against Dalvik
-instructions instead of JVM bytecode.
-
-**Optional dependency.** `androguard` (the `android` extra) is not always
-installed. Callers must check :func:`androguard_available` first and emit
-`CoverageFlag.ANDROID_LIB_MISSING` rather than calling
-:func:`analyze_dex_group` — mirrors `ingest/extract.py`'s
-`importlib.util.find_spec("rpmfile")` degrade pattern for the same reason,
-and this module never imports `androguard` at module scope so importing it
-never fails just because the extra isn't installed.
+`androguard` is optional (`android` extra) and imported lazily. Check
+`androguard_available()` first; if missing, emit `ANDROID_LIB_MISSING`.
 """
 
 from __future__ import annotations
@@ -129,8 +90,7 @@ def androguard_available() -> bool:
 
 
 def _parse_target(target: str) -> tuple[str, str, str]:
-    """`"Lowner;->name(Ldesc;)Lret;"` -> `("Lowner;", "name",
-    "(Ldesc;)Lret;")`."""
+    """`"Lowner;->name(Ldesc;)Lret;"` -> `("Lowner;", "name", "(Ldesc;)Lret;")`."""
     owner, rest = target.split("->", 1)
     name, desc = rest.split("(", 1)
     return owner, name, "(" + desc
@@ -170,14 +130,11 @@ _JCA_COMPOSITE_RE = re.compile(r"^(\w+?)with(\w+)$")
 
 
 def _is_recognized_jca_value(value: str) -> bool:
-    """Whether a string *assembled by concatenation* names real cryptography.
+    """True if a concatenated string names real cryptography.
 
-    The walker's registers accumulate every value ever written to them (see
-    the module docstring), so concatenating two registers yields their
-    cartesian product — on real d8 output that produced "AESAES", "DESAES"
-    and "RSARSA" next to the genuine "AES/CBC/PKCS5Padding". A literal
-    const-string is reported as-is; only synthesized values must pass this
-    check, and one that fails leaves the call site unresolved, never guessed.
+    Accumulated registers make concatenation a cartesian product (d8 output gave
+    "AESAES" and "DESAES" beside "AES/CBC/PKCS5Padding"). Literals are reported
+    as-is; synthesized values must pass this check or the site stays unresolved.
     """
     parts = value.split("/")
     if len(parts) > 3 or not all(parts):
@@ -233,10 +190,7 @@ def _walk_method(
     method_analysis: MethodAnalysis,
     resolve_chain: ResolveChain,
 ) -> _MethodWalkResult:
-    """One linear pass over a single Dalvik method's instructions — see the
-    module docstring for why a linear register-candidate accumulator,
-    without a real control-flow graph, is sufficient for every shape this
-    module resolves."""
+    """One linear pass over a Dalvik method (see module docstring for why this suffices)."""
     result = _MethodWalkResult([], [], [], [])
     method = method_analysis.get_method()
     code = method.get_code()
@@ -433,12 +387,10 @@ def analyze_dex_group(
     artifact_path: str,
     containment_chain: tuple[str, ...],
 ) -> DexResolverResult:
-    """Resolve Android crypto call sites across every `classes.dex`/
-    `classesN.dex` file from the same immediate containing archive (an APK's
-    multidex files, most commonly), loaded into one shared androguard
-    `Analysis` so cross-dex resolution works exactly like same-dex
-    resolution — androguard's own design, not something this module builds
-    itself. Callers must have already checked :func:`androguard_available`.
+    """Resolve crypto call sites across all `classes*.dex` from one archive.
+
+    All files share one androguard `Analysis`, so cross-dex calls resolve.
+    Call `androguard_available()` first.
     """
     # Imported here, not at module scope, so this module remains importable
     # even when the optional `androguard` dependency isn't installed — see

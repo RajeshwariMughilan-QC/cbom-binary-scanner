@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\caption{Capabilities of related approaches. \cmark{} supported; \pmark{} partial; \xmark{} not supported. ``CBOM output'' means a whole-artefact inventory in a standard CBOM format.}\label{tab:related}
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Approach & Names & Tables & Instr.\ consts & Managed & Certs / configs & Library ID & Function semantics & CBOM output \\
+\midrule
+signsrch, FindCrypt~\cite{signsrch,findcrypt} & \xmark & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+capa~\cite{capa} & \cmark & \pmark & \cmark & \xmark & \xmark & \xmark & \pmark & \xmark \\
+Aligot, CryptoHunt~\cite{calvet2012,xu2017cryptohunt} & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \cmark & \xmark \\
+Where's Crypto?~\cite{meijer2021} & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \cmark & \xmark \\
+BinCrypto~\cite{hu2025bincrypto} & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark & \cmark & \xmark \\
+CryptoGuard, CryptoAnalysis~\cite{rahaman2019cryptoguard,cryptoanalysis} & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark & \xmark & \xmark \\
+CBOMkit-theia~\cite{cbomkit} & \xmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark & \cmark \\
+Syft, OSSPolice~\cite{syft,duan2017osspolice} & \xmark & \xmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark \\
+\sys (this work) & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \xmark & \cmark \\
+\bottomrule
+\end{tabular}}
+\end{table*}

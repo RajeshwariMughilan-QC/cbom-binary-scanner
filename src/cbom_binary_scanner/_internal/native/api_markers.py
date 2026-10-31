@@ -1,24 +1,11 @@
-"""OS crypto API / PKCS#11 / OpenSSL provider string markers (architecture
-doc §7, Tier N2).
+"""Crypto API symbol markers: OS crypto APIs, PKCS#11, OpenSSL (architecture doc §7, tier N2).
 
-**Symbols that uniquely identify one detection profile are read directly
-from ``x1/profiles.py``**, not hand-maintained here — see
-``_build_profile_symbol_map``. A symbol claimed by more than one profile
-(e.g. ``EC_KEY_new_by_curve_name``, which every Weierstrass-curve profile
-lists — it's a generic entry point, not curve-specific) is *not* resolved to
-any single profile; it falls through to the generic-marker table below
-instead. This is "refuse to over-specify" applied to symbol matching, the
-same principle the type-level family/specific guard (Phase 1) enforces for
-hypotheses generally — just not something the type system can catch here,
-since it depends on the *data* (how many profiles list a symbol), not the
-type.
-
-The remaining table (``_GENERIC_MARKERS``) is for markers that are
-cheap, high-precision, and real, but don't name one specific algorithm even
-in principle — a Windows CNG call, a PKCS#11 operation, or a bignum modexp
-(handoff doc §7.4: "almost nothing but asymmetric crypto calls modexp",
-true, but it doesn't say *which* asymmetric algorithm). A starter set, not
-an exhaustive API surface.
+- Symbols that belong to exactly one `x1/profiles.py` profile name that
+  algorithm (`_build_profile_symbol_map`).
+- Symbols listed by several profiles (e.g. `EC_KEY_new_by_curve_name`) name
+  no single algorithm; they fall through to `_GENERIC_MARKERS`.
+- `_GENERIC_MARKERS`: precise markers that name no specific algorithm
+  (Windows CNG calls, PKCS#11 operations, bignum modexp). A starter set.
 """
 
 from __future__ import annotations
@@ -29,6 +16,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum
 
+from cbom_binary_scanner._internal.native.placement import image_bytes
 from cbom_binary_scanner._internal.x1.compiled import SYMBOL_ATTRIBUTION
 from cbom_binary_scanner._internal.x1.schema import DetectionProfile
 
@@ -99,17 +87,10 @@ _GENERIC_MARKERS: dict[ApiFamily, tuple[str, ...]] = {
 
 
 def _build_profile_symbol_map(profiles: tuple[DetectionProfile, ...]) -> dict[str, str]:
-    """symbol -> registry_ref, but only for symbols exactly one profile
-    claims — a symbol two or more profiles list (e.g. a generic curve API
-    entry point) can't honestly be resolved to a single algorithm.
+    """symbol -> registry_ref for symbols claimed by exactly one profile.
 
-    The shipped map is compiled (`x1/compiled.py`) rather than computed
-    here at import time, so that the *excluded* set is visible in a diff:
-    adding a profile that silently makes an existing symbol ambiguous is a
-    real regression in attribution, and it should show up in review rather
-    than only as a detection that quietly stopped naming its algorithm.
-    This function stays as the definition of the rule, and a test asserts
-    the compiled table matches what it computes over `ALL_PROFILES`.
+    This defines the rule. The shipped map is precompiled in `x1/compiled.py`
+    so a newly ambiguous symbol shows up in review; a test checks the two agree.
     """
     claims: dict[str, list[str]] = {}
     for profile in profiles:
@@ -140,10 +121,10 @@ _ITANIUM_PREFIXES = (b"_Z", b"__Z")  # ELF/PE, and Mach-O's extra underscore
 
 
 def _itanium_components(token: bytes) -> list[bytes]:
-    """The source names inside an Itanium-mangled C++ symbol, which encodes
-    each as `<length><name>`: `_ZN5Botan6Sodium18crypto_hash_sha256EPhPKhm`
-    -> Botan, Sodium, crypto_hash_sha256. A component is a whole name, so it
-    is matched exactly like any C symbol; nothing is matched inside one."""
+    """Source names in an Itanium-mangled symbol (`<length><name>` each).
+
+    `_ZN5Botan6Sodium18crypto_hash_sha256EPhPKhm` -> Botan, Sodium, crypto_hash_sha256.
+    Each component is matched as a whole name."""
     components = []
     i = 2
     while i < len(token):
@@ -164,12 +145,10 @@ def _itanium_components(token: bytes) -> list[bytes]:
 
 
 def itanium_markers(token: bytes) -> set[bytes]:
-    """What an Itanium-mangled name contributes: each source-name component,
-    and each adjacent pair qualified as `Outer::Inner`.
+    """Markers from an Itanium-mangled name: each component and each `Outer::Inner` pair.
 
-    The qualified pair is what lets a C++ class name be evidence: `Twofish`
-    alone is a bare algorithm name that help text and name tables also carry,
-    while `Botan::Twofish` only exists where the class does.
+    `Botan::Twofish` exists only where the class does; bare `Twofish` also
+    appears in help text.
     """
     components = _itanium_components(token)
     markers = set(components)
@@ -178,15 +157,11 @@ def itanium_markers(token: bytes) -> set[bytes]:
 
 
 def symbol_tokens(data: bytes) -> frozenset[str]:
-    """Every identifier-shaped string in `data`, plus each one with its
-    toolchain decoration removed.
+    """Every identifier-like string in `data`, plus each with toolchain decoration removed.
 
-    Matching markers against this set rather than searching for each marker
-    as a raw substring does two things. It is whole-name matching — a
-    substring search reported `aes_desc` inside `gnutls_aes_desc` and
-    `tls_init` inside `gnutls_init`. And it is one pass over the binary
-    however large the vocabulary grows, where a search per marker grew with
-    the symbol table (1.2 s for 214 symbols over a 21 MiB archive).
+    Matching against this set gives whole-name matching (a substring search
+    found `tls_init` inside `gnutls_init`) and one pass over the binary however
+    large the vocabulary (per-marker search took 1.2 s for 214 symbols on 21 MiB).
     """
     tokens: set[bytes] = set(_IDENTIFIER_RE.findall(data))
     for token in tuple(tokens):
@@ -205,18 +180,14 @@ def symbol_tokens(data: bytes) -> frozenset[str]:
 
 
 class MarkerIndex:
-    """Matches a fixed vocabulary of markers against a binary's names.
+    """Match a fixed marker vocabulary against a binary's names.
 
-    A marker matches a name that *is* the marker, or that contains it as a
-    run of whole underscore-delimited segments. Libraries namespace one API
-    inside another's names — `gnutls_hkdf_expand`, `mbedtls_rsa_gen_key`,
-    `ossl_ed25519_sign` — and the segment boundary is what separates those
-    from coincidences: `gnutls_init` is gnu+tls_init and `vpaes_encrypt` is
-    vp+aes_encrypt, so neither yields its marker.
+    A marker matches a name equal to it, or containing it as whole
+    underscore-delimited segments: `gnutls_hkdf_expand` and `ossl_ed25519_sign`
+    match, but `gnutls_init` (gnu+tls_init) does not.
 
-    Markers are indexed by first segment, so each name is walked once
-    whatever the vocabulary size (materialising every segment run instead
-    cost 5 s and 180 MiB on a 21 MiB C++ archive).
+    Indexed by first segment so each name is walked once (materialising all
+    segment runs cost 5 s and 180 MiB on a 21 MiB archive).
     """
 
     def __init__(self, markers: Iterable[str]) -> None:
@@ -248,7 +219,12 @@ _INDEX = MarkerIndex(
 
 
 def find_api_markers(data: bytes) -> tuple[ApiMarkerHit, ...]:
-    matched = _INDEX.matches(symbol_tokens(data))
+    """Markers named in the program image.
+
+    Debug info, compiler banners and gccgo export data are excluded
+    (`placement.image_bytes`). Unreadable formats are matched whole."""
+    image = image_bytes(data)
+    matched = _INDEX.matches(symbol_tokens(data if image is None else image))
     hits = [
         ApiMarkerHit(marker=symbol, registry_ref=registry_ref, family=None)
         for symbol, registry_ref in _PROFILE_SYMBOLS.items()

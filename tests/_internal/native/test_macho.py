@@ -1,35 +1,15 @@
-"""Mach-O parser tests.
+"""Mach-O parser tests on real cross-compiled dylibs.
 
-`tests/fixtures/native/libcryptofixture.dylib` and `libhelpercrypto.dylib`
-are real, genuinely compiled-and-linked Mach-O x86_64 dylibs — not hand-built
-bytes. This dev machine has neither a macOS SDK nor a native Mach-O
-toolchain (see docs/decisions/0003-engineering-standards.md's identical
-reasoning for why corpus/Dockerfile cross-compiles ELF fixtures via Docker),
-so they were cross-compiled inside an `ubuntu:24.04` container using
-`clang`+`lld` (LLVM's Mach-O-capable linker, `ld64.lld`) targeting
-`x86_64-apple-macosx11.0`:
+No macOS SDK here, so the fixtures were built in `ubuntu:24.04` with
+`clang` + `ld64.lld` for `x86_64-apple-macosx11.0`:
+- `libhelpercrypto.dylib`: `helper_noop`, built with `-nostdlib
+  -fno-stack-protector -dynamiclib -install_name @rpath/libhelpercrypto.dylib`.
+- `libcryptofixture.dylib`: declares `CCCryptorCreate` and
+  `SecRandomCopyBytes`, calls `helper_noop()`; linked with
+  `-L. -lhelpercrypto -Wl,-undefined,dynamic_lookup`.
 
-- `libhelpercrypto.dylib`: a trivial real function (`helper_noop`), linked
-  standalone with `-nostdlib -fno-stack-protector -dynamiclib
-  -install_name @rpath/libhelpercrypto.dylib` (no macOS SDK/libSystem
-  needed for a self-contained dylib with no libc calls).
-- `libcryptofixture.dylib`: declares (but never defines) `CCCryptorCreate`
-  and `SecRandomCopyBytes` — real Apple CommonCrypto/Security.framework
-  symbol names, matching `api_markers.py`'s existing `APPLE_COMMON_CRYPTO`
-  marker table — and calls `helper_noop()`. Linked against the real
-  `libhelpercrypto.dylib` above (`-L. -lhelpercrypto`, producing a genuine
-  `LC_LOAD_DYLIB` entry for `@rpath/libhelpercrypto.dylib`) with
-  `-Wl,-undefined,dynamic_lookup` for the CommonCrypto/Security symbols
-  (no macOS SDK stub library available to link against for those).
-
-**Honest limitation of this fixture**: because no macOS SDK is available,
-nothing here links against `libSystem` (Apple's libc), so this fixture
-cannot demonstrate `needed_libraries` picking up a system-framework name
-like `/usr/lib/system/libcommonCrypto.dylib` — only the real, genuinely
-linked `@rpath/libhelpercrypto.dylib` dependency. `imported_symbols`
-correctly reflects the real CommonCrypto/Security symbol names either way,
-since those come from the symbol table regardless of how (or whether) the
-providing library was linked.
+Limitation: nothing links `libSystem`, so system-framework dependencies are
+not shown; imported symbols are still correct.
 """
 
 from __future__ import annotations
@@ -46,27 +26,20 @@ FIXTURE = Path(__file__).parent.parent.parent / "fixtures" / "native" / "libcryp
 
 
 def test_lief_available_reflects_real_installation() -> None:
-    # lief is a real, installed dependency in this dev/test environment
-    # (the 'macho' extra) — confirms the check works against the real
+    # lief is a required dependency, installed in every environment —
+    # confirms the check works against the real
     # installation, not a mock.
     assert lief_available() is True
 
 
 def test_real_dylib_needed_libraries_excludes_self_id_dylib() -> None:
-    """Confirms the real, genuinely linked `@rpath/libhelpercrypto.dylib`
-    dependency is reported, and that the dylib's own self-identifying
-    LC_ID_DYLIB entry (which `binary.libraries` also yields) is excluded —
-    `needed_libraries` means "external dependency", matching
-    `ElfInfo.needed_libraries`'s DT_NEEDED semantics."""
+    """`needed_libraries` lists `@rpath/libhelpercrypto.dylib`, not the dylib's own id."""
     info = parse_macho(FIXTURE.read_bytes())
     assert info.needed_libraries == ("@rpath/libhelpercrypto.dylib",)
 
 
 def test_real_dylib_imported_symbols_include_apple_crypto_api_names() -> None:
-    """`CCCryptorCreate`/`SecRandomCopyBytes` are real, undefined (never
-    defined in this fixture) symbols the C compiler emits with a leading
-    underscore per the Mach-O/Apple C ABI — confirms real symbol-table
-    extraction, not a byte-pattern guess."""
+    """Imports include `_CCCryptorCreate` and `_SecRandomCopyBytes` (Mach-O leading underscore)."""
     info = parse_macho(FIXTURE.read_bytes())
     assert "_CCCryptorCreate" in info.imported_symbols
     assert "_SecRandomCopyBytes" in info.imported_symbols

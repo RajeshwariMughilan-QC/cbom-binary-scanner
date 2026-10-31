@@ -1,5 +1,4 @@
-"""W2 (dossier 0011): every name the scanner can emit reaches a quantum-risk
-verdict with a cited source, and the verdicts that matter are the right ones."""
+"""Every emittable name gets a sourced quantum-risk verdict, and key verdicts are correct (W2)."""
 
 from __future__ import annotations
 

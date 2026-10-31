@@ -1,11 +1,6 @@
-"""Proves the family-only/specific-algorithm type guard (evidence.py) is
-real: running mypy against the deliberately-invalid fixture must fail with
-an arg-type error on the FamilyOnlyTier/SpecificAlgorithmTier mismatch.
+"""Prove the family-only type guard works: mypy must reject the invalid fixture.
 
-This file is a *runner* of mypy, not code mypy needs to pass itself in the
-usual sense — but it lives under tests/, so the project's own `mypy` gate
-does check it, and it must pass strictly like everything else. Only the
-fixture it invokes mypy against is excluded from the main gate.
+The fixture is excluded from the main mypy gate; this runner is not.
 """
 
 from __future__ import annotations

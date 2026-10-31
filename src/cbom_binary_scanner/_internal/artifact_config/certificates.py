@@ -1,14 +1,7 @@
-"""X.509 certificate parsing (M4 Stage 1) via the `cryptography` library
-(the `certs` optional extra) — the same "optional dependency + `CoverageFlag`
-degrade" pattern `ingest/extract.py` already uses for `rpmfile`/`pycdlib`/
-`zstandard` (`importlib.util.find_spec`, checked at the call site, never at
-import time — the real `import cryptography...` statements below only ever
-execute once that check has passed).
+"""X.509 certificate and PEM key parsing (M4 Stage 1).
 
-Never raises on malformed input: a real cert-shaped blob that fails to parse
-degrades to `None` (the caller attaches `CoverageFlag.CERT_PARSE_FAILED`),
-the same "recognized, not yet analyzable" honesty pattern
-`MANAGED_CLASS_PARSE_FAILED` already established.
+Uses `cryptography` from the optional `certs` extra; availability is checked at
+call time. Malformed input returns `None` and the caller adds `CERT_PARSE_FAILED`.
 """
 
 from __future__ import annotations
@@ -34,10 +27,7 @@ def cryptography_available() -> bool:
 
 
 def _key_algorithm_and_size(public_key: object) -> tuple[str | None, int | None]:
-    """Never guesses — only the key types `cryptography` itself exposes a
-    concrete Python type for are named; anything else (a key type this
-    project hasn't seen yet) leaves both fields `None` rather than a wrong
-    guess."""
+    """Key algorithm and size for key types `cryptography` exposes; `(None, None)` otherwise."""
     from cryptography.hazmat.primitives.asymmetric import (
         dsa,
         ec,
@@ -107,10 +97,10 @@ def _certificate_from(cert: x509.Certificate) -> CertificateMaterial:
 
 
 def parse_x509_certificate(data: bytes) -> CertificateMaterial | None:
-    """Tries PEM first (via the real `-----BEGIN CERTIFICATE-----` marker),
-    falls back to DER. Returns `None` — never raises — on a missing
-    dependency or a parse failure; the caller attaches the matching
-    `CoverageFlag` (`CRYPTO_LIB_MISSING` / `CERT_PARSE_FAILED`)."""
+    """Parse a certificate as PEM, falling back to DER.
+
+    Returns `None` if `cryptography` is missing or parsing fails; the caller adds
+    `CRYPTO_LIB_MISSING` or `CERT_PARSE_FAILED`."""
     if not cryptography_available():
         return None
 
@@ -172,10 +162,7 @@ def _standalone_public_key_material(data: bytes) -> RelatedCryptoMaterial:
 
 
 def find_standalone_pem_keys(data: bytes) -> tuple[RelatedCryptoMaterial, ...]:
-    """A `-----BEGIN ... KEY-----` block found standalone (not inside a
-    keystore) — literal-marker matching, mirroring
-    `native/api_markers.find_api_markers`'s own approach. Empty when
-    `cryptography` is unavailable."""
+    """`-----BEGIN ... KEY-----` blocks outside a keystore. Empty if `cryptography` is missing."""
     if not cryptography_available():
         return ()
 
@@ -188,9 +175,9 @@ def find_standalone_pem_keys(data: bytes) -> tuple[RelatedCryptoMaterial, ...]:
 
 
 def parse_der_key(data: bytes) -> RelatedCryptoMaterial | None:
-    """A bare DER key (PKCS #8 / traditional private key, or SubjectPublicKeyInfo)
-    in a `.der`/`.cer`/`.crt` file that is not a certificate. `None` when it
-    is neither, or when `cryptography` is unavailable."""
+    """A bare DER private or public key in a non-certificate `.der`/`.cer`/`.crt` file.
+
+    Returns `None` if it is not a key or `cryptography` is missing."""
     if not cryptography_available():
         return None
     from cryptography.exceptions import UnsupportedAlgorithm
@@ -215,8 +202,7 @@ def parse_der_key(data: bytes) -> RelatedCryptoMaterial | None:
 
 
 def pem_key_algorithms(data: bytes) -> tuple[str, ...]:
-    """The algorithm of each unencrypted standalone PEM key (dossier 0014): RSA, DSA,
-    Ed25519/Ed448, or an EC key's named curve -- never a guess for anything else."""
+    """Algorithm of each unencrypted PEM key: RSA, DSA, Ed25519/Ed448 or EC curve (dossier 0014)."""
     if not cryptography_available():
         return ()
     from cryptography.exceptions import UnsupportedAlgorithm

@@ -1,0 +1,59 @@
+# C call-site parameter rules written for this scanner (schema: params/schema.py, dossier 0020).
+#
+# c_rules_openssl.toml is generated from OpenSSL's headers; the rules below cover what a
+# header cannot say by itself: ctrl calls an application writes directly (not through a macro).
+#
+# Numbers are never typed here: a `when` condition names the header constant
+# (`const = "EVP_CTRL_AEAD_SET_IVLEN"`) and the loader takes its value from
+# c_constants_generated.py, which keeps only values OpenSSL 1.1.1w and 3.5.0 agree on.
+# `arg` counts the C function's parameters from 1.
+
+# --- EVP_CIPHER_CTX_ctrl(ctx, type, arg, ptr): AEAD lengths ------------------------------------
+
+[[rule]]
+id = "qcv.c.openssl.cipher_ctx_ctrl.ivlen"
+origin = "qclairvoyance"
+symbols = ["EVP_CIPHER_CTX_ctrl"]
+when = [{ arg = 2, const = "EVP_CTRL_AEAD_SET_IVLEN" }]
+note = "the AEAD nonce length (GCM, CCM, OCB, ChaCha20-Poly1305); EVP_CTRL_GCM_SET_IVLEN is the same code"
+[[rule.param]]
+arg = 3
+field = "nonce_size"
+decode = "c_size"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.c.openssl.cipher_ctx_ctrl.set_tag"
+origin = "qclairvoyance"
+symbols = ["EVP_CIPHER_CTX_ctrl"]
+when = [{ arg = 2, const = "EVP_CTRL_AEAD_SET_TAG" }]
+note = "decryption: the expected tag and its length (CCM/OCB encryption: the tag length to produce)"
+[[rule.param]]
+arg = 3
+field = "tag_size"
+decode = "c_size"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.c.openssl.cipher_ctx_ctrl.get_tag"
+origin = "qclairvoyance"
+symbols = ["EVP_CIPHER_CTX_ctrl"]
+when = [{ arg = 2, const = "EVP_CTRL_AEAD_GET_TAG" }]
+note = "encryption: the tag read out, of this length"
+[[rule.param]]
+arg = 3
+field = "tag_size"
+decode = "c_size"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.c.openssl.cipher_ctx_ctrl.key_length"
+origin = "qclairvoyance"
+symbols = ["EVP_CIPHER_CTX_ctrl"]
+when = [{ arg = 2, const = "EVP_CTRL_SET_KEY_LENGTH" }]
+note = "what EVP_CIPHER_CTX_set_key_length does, written as a ctrl"
+[[rule.param]]
+arg = 3
+field = "key_size"
+decode = "c_size"
+unit = "bytes"

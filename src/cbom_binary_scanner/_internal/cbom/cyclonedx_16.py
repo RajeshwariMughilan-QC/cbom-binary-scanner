@@ -1,15 +1,14 @@
-"""The CycloneDX 1.6 adapter — the only place in this package that knows a
-real 1.6 field name. Verified against the actual official schema (`tests/
-fixtures/cyclonedx/bom-1.6.schema.json`, downloaded from
-`github.com/CycloneDX/specification`), not assumed: `cryptoProperties.
-assetType` is `["algorithm", "certificate", "protocol",
-"related-crypto-material"]`; `algorithmProperties.curve` is a free string in
-1.6 (no `algorithmFamily` field exists at all here — that's a 1.7 addition,
-see `cyclonedx_17.py`); `component.evidence.occurrences[]` is real and
-unaffected by the 1.6->1.7 cryptography restructuring.
+"""CycloneDX 1.6 adapter: the only place that knows 1.6 field names.
+
+Checked against `tests/fixtures/cyclonedx/bom-1.6.schema.json`:
+- `assetType`: algorithm, certificate, protocol, related-crypto-material.
+- `algorithmProperties.curve` is a free string; there is no `algorithmFamily` (1.7 only).
+- `component.evidence.occurrences[]` is the same as in 1.7.
 """
 
 from __future__ import annotations
+
+import json
 
 from cbom_binary_scanner._internal.cbom import cyclonedx_common
 from cbom_binary_scanner._internal.cbom.ir import CbomComponent, CbomDocument, CbomOccurrence
@@ -39,14 +38,10 @@ def _algorithm_properties(component: CbomComponent) -> dict[str, object]:
 
 
 def _certificate_properties(component: CbomComponent) -> dict[str, object]:
-    """1.6's `certificateProperties` has no `serialNumber` field at all
-    (a real 1.6->1.7 schema addition, confirmed against the vendored 1.6
-    schema directly, not assumed) — omitted here even when the IR carries
-    one, never emitted invalid. `signature_algorithm`/`key_algorithm`/
-    `key_size_bits`/`self_signed` have no dedicated schema field in either
-    version (the schema's own `signatureAlgorithmRef` is a deprecated
-    bom-ref, not a plain string) — carried as `cbom:`-prefixed custom
-    properties instead, see `_custom_properties`."""
+    """1.6 `certificateProperties`.
+
+    1.6 has no `serialNumber`, so it is omitted. Signature/key algorithm, key size
+    and self-signed have no schema field and go to `cbom:` properties."""
     properties: dict[str, object] = {}
     if component.certificate_subject_name is not None:
         properties["subjectName"] = component.certificate_subject_name
@@ -82,34 +77,42 @@ def _protocol_properties(component: CbomComponent) -> dict[str, object]:
 
 
 def _occurrence_additional_context(occurrence: CbomOccurrence) -> dict[str, object]:
-    """`evidence_type`/`producer_module` (see `ir.py::CbomOccurrence`'s own
-    docstring for why these matter — a merged asset must not lose the
-    ability to tell which of its occurrences were static vs. dynamically
-    observed) have no dedicated field in the real `occurrences[]` schema
-    (`additionalProperties: false` forbids inventing one), but the schema
-    does define a genuine free-text `additionalContext` field for exactly
-    this kind of extra detail — used here instead of a non-compliant
-    custom property."""
+    """Put `evidence_type` and `producer_module` into the occurrence's `additionalContext`.
+
+    The schema forbids extra occurrence fields, and these show which occurrences
+    were static vs. runtime-observed."""
     parts = []
     if occurrence.evidence_type is not None:
         parts.append(f"evidence_type={occurrence.evidence_type}")
     if occurrence.producer_module is not None:
         parts.append(f"producer_module={occurrence.producer_module}")
+    # How it was found and what it shows about use, in the same `key=value`
+    # form so a reader and a parser both get it. `address` and `section` are
+    # here because `occurrences[]` has `offset` but no field for either.
+    for key, value in (
+        ("tier", occurrence.tier),
+        ("method", occurrence.method),
+        ("confidence", occurrence.confidence),
+        ("usage", occurrence.usage),
+        ("usage_basis", occurrence.usage_basis),
+        ("section", occurrence.section),
+        ("address", None if occurrence.address is None else hex(occurrence.address)),
+        ("referenced_by", ",".join(occurrence.referenced_by) or None),
+    ):
+        if value is not None:
+            # "; " separates the pairs, so it may not appear inside a value.
+            parts.append(f"{key}={value.replace('; ', ', ')}")
     if not parts:
         return {}
     return {"additionalContext": "; ".join(parts)}
 
 
 def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
-    """Migration advice and composite-asset links have no dedicated
-    CycloneDX field — `component.properties` (a documented name/value
-    extension point, not `additionalProperties: false`-restricted the way
-    `cryptoProperties` is) is the standard, schema-legal place for this,
-    the same `"cbom:"`-prefixed custom-property convention real-world
-    CycloneDX producers use for vendor-specific data. Also the home for
-    M4's certificate fields the schema has no plain-string slot for
-    (`serialNumber` in 1.6, `signatureAlgorithm`/`keyAlgorithm`/
-    `keySizeBits`/`selfSigned` in both versions)."""
+    """`cbom:`-prefixed `component.properties` for data with no schema field.
+
+    Holds migration advice, composite-asset links and certificate fields without
+    a string slot (`serialNumber` in 1.6; signature/key algorithm, key size,
+    self-signed in both)."""
     properties: list[dict[str, str]] = [{"name": "cbom:confidence", "value": component.confidence}]
     if component.migration_replacement is not None:
         properties.append(
@@ -128,6 +131,25 @@ def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
         properties.append(
             {"name": "cbom:referenced_by", "value": ",".join(component.referenced_by)}
         )
+    # Whether the code is called or only linked, and why the confidence is
+    # what it is -- the component-level answer; each occurrence carries its own.
+    for name, value in (
+        ("cbom:usage", component.usage),
+        ("cbom:usage_basis", component.usage_basis),
+        ("cbom:confidence_basis", component.confidence_basis),
+    ):
+        if value is not None:
+            properties.append({"name": name, "value": value})
+    # The optional Ghidra pass: the parameters in one line, then one property per call site (JSON).
+    if component.parameter_summary:
+        properties.append(
+            {
+                "name": "cbom:parameter_summary",
+                "value": "; ".join(f"{k}={v}" for k, v in component.parameter_summary),
+            }
+        )
+    for site in component.call_sites:
+        properties.append({"name": "cbom:call_site", "value": json.dumps(site, sort_keys=True)})
     if component.protocol_disabled_features:
         # Verified against the vendored schema, not assumed: `protocolProperties`
         # is `additionalProperties: false` and every field it has describes what
@@ -225,8 +247,9 @@ def _component(component: CbomComponent) -> dict[str, object]:
 
 
 def to_cyclonedx_1_6(doc: CbomDocument, *, serial_number: str, timestamp: str) -> dict[str, object]:
-    """`serial_number` is a bare UUID string (this function formats the
-    required `urn:uuid:...` form itself); `timestamp` is ISO-8601."""
+    """Render a CycloneDX 1.6 document.
+
+    `serial_number` is a bare UUID (formatted as `urn:uuid:...`); `timestamp` is ISO-8601."""
     return {
         "bomFormat": "CycloneDX",
         "specVersion": _SPEC_VERSION,

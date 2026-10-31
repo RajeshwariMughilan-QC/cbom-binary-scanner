@@ -1,64 +1,93 @@
-"""Phase L3 — which function *uses* a constant, from relocations.
+"""Phase L3: which functions use a constant, from relocations.
 
-Phase L2 names the symbol a byte offset sits in. For code that is the whole
-answer; for a constant it is not. `DES_SPtrans` is a table, not a caller, and
-"this DES S-box is in `.rodata`" still does not say which routine consumes it.
-A relocation does, exactly and without disassembly: in a relocatable object
-every reference from code to a datum is recorded, with the referencing address
-and the referenced symbol.
-
-So this inverts them — symbol → the functions that reference it:
+L2 names the symbol at an offset; for a table like `DES_SPtrans` that is not
+the user. Relocations record every reference from code to data, so this
+inverts them:
 
     DES_SPtrans  <-  DES_encrypt1, DES_encrypt2, DES_ede3_cbc_encrypt
 
-**Two relocation shapes, and missing the second one loses almost everything.**
-A reference to a *global* datum names the symbol directly. A reference to a
-file-local `static` one — which is most constant tables — names the containing
-**section plus an addend**, because the local symbol is an implementation
-detail the linker need not preserve. Handling only the first shape found
-9 named users across `libcrypto.a`; resolving the second lifted that by two
-orders of magnitude.
-
-Resolving section+addend is still exact, not a guess: the addend is a precise
-offset, and the reference belongs to whichever sized symbol *contains* it. The
-containment rule from `symbols.py` applies unchanged, and where no symbol
-contains the addend — a genuinely anonymous pool such as `.rodata.cst16` — the
-reference is recorded against no symbol rather than against the nearest one.
-
-**A constant nothing references is worth reporting as such.** Static archives
-carry a lot of code that never links in, and a table with no relocation
-pointing at it is a candidate for dead data — which should not generate a
-migration ticket. `referenced_symbols` exposes that distinction.
-
-Relocation *types* are architecture-specific and deliberately not interpreted:
-the symbol index and addend live in the same fields for every ELF ABI, and
-this only needs to know *that* a reference exists, not how the linker will
-encode it. That keeps it architecture-neutral instead of x86-64-only.
+- Global data is referenced by symbol; file-local `static` data by section +
+  addend. Handling the second lifts named users ~100x on `libcrypto.a`.
+  The addend is resolved by containment (as in `symbols.py`); anonymous
+  pools resolve to no symbol.
+- Unreferenced constants may be dead data; `referenced_symbols` exposes this.
+- x86 PC-relative references from code are relative to the next instruction,
+  so the addend is offset minus the bytes to the end of the instruction.
+  Taken raw, most landed on the wrong table (733 of 13,515 correct). The
+  instruction is decoded with Capstone to find its end; without Capstone the
+  reference stays unresolved. Data-section PC-relative fields and other
+  ABIs' references use the addend directly.
 """
 
 from __future__ import annotations
 
 import bisect
-import struct
 from collections import defaultdict
 from dataclasses import dataclass, field
+from functools import cache
+from typing import Any
 
-from cbom_binary_scanner._internal.native.ar_archive import is_archive
-from cbom_binary_scanner._internal.native.placement import _archive_member_at, _sections_elf
-from cbom_binary_scanner._internal.native.symbols import (
-    Symbol,
-    _elf_header,
-    symbols_of,
+from cbom_binary_scanner._internal.native.ar_archive import archive_members, is_archive
+from cbom_binary_scanner._internal.native.binary_image import (
+    BinaryImage,
+    ImageFormat,
+    ImageKind,
+    SymbolKind,
+    read_image,
 )
+from cbom_binary_scanner._internal.native.symbols import Symbol, _containing, _located_symbols
 
-_ELF_MAGIC = b"\x7fELF"
-_STT_SECTION = 3
-_SHT_RELA = 4
-_SHT_REL = 9
-_ET_REL = 1
+# e_machine -> PC-relative relocation types: R_X86_64_PC32 and R_X86_64_PLT32
+# (x86-64 psABI), R_386_PC32 and R_386_PLT32 (Intel386 psABI).
+_EM_386, _EM_X86_64 = 3, 62
+_PC_RELATIVE = {_EM_X86_64: frozenset({2, 4}), _EM_386: frozenset({2, 4})}
 
-_RELA64_SIZE, _RELA32_SIZE = 24, 12
-_REL64_SIZE, _REL32_SIZE = 16, 8
+
+@cache
+def _decoder(machine: int) -> Any | None:
+    """Capstone decoder for `machine`, or `None` if Capstone (`disasm` extra) is missing."""
+    try:
+        import capstone
+    except ImportError:
+        return None
+    mode = capstone.CS_MODE_64 if machine == _EM_X86_64 else capstone.CS_MODE_32
+    return capstone.Cs(capstone.CS_ARCH_X86, mode)
+
+
+class _InstructionEnds:
+    """End of the instruction holding a code offset.
+
+    Each function is decoded once, linearly from its symbol (x86 compilers keep
+    data out of `.text`)."""
+
+    def __init__(self, data: bytes, image: BinaryImage) -> None:
+        self._data = data
+        self._image = image
+        self._decoded: dict[tuple[int, int], tuple[list[int], list[int]]] = {}
+
+    def end_of(self, section_index: int, function: Symbol, offset: int) -> int | None:
+        decoder = _decoder(self._image.machine)
+        if decoder is None:
+            return None
+        key = (section_index, function.value)
+        decoded = self._decoded.get(key)
+        if decoded is None:
+            section = self._image.sections[section_index]
+            size = min(function.size, section.size - function.value)
+            start = section.file_offset + function.value
+            starts, ends = [], []
+            for address, length, _mnemonic, _operands in decoder.disasm_lite(
+                self._data[start : start + max(size, 0)], function.value
+            ):
+                starts.append(address)
+                ends.append(address + length)
+            decoded = self._decoded[key] = (starts, ends)
+        starts, ends = decoded
+        index = bisect.bisect_right(starts, offset) - 1
+        # The 4-byte field must lie wholly inside one decoded instruction.
+        if index < 0 or offset + 4 > ends[index]:
+            return None
+        return ends[index]
 
 
 @dataclass
@@ -102,11 +131,9 @@ class XrefIndex:
         return self._by_start[index] if index >= 0 else None
 
     def users_of(self, offset: int, symbol_name: str) -> tuple[str, ...]:
-        """Functions in the same object that reference ``symbol_name``.
+        """Functions in the same object (the member holding `offset`) that reference `symbol_name`.
 
-        Scoped to the member containing ``offset``: the same symbol name can
-        be defined in several objects of one archive, and merging their
-        reference sets would claim a caller from a different translation unit.
+        Scoped per member, because the same name can be defined in several objects.
         """
         member = self._member_for(offset)
         if member is None:
@@ -114,12 +141,10 @@ class XrefIndex:
         return tuple(sorted(member.users.get(symbol_name, ())))
 
     def is_referenced(self, offset: int, symbol_name: str) -> bool | None:
-        """Whether anything in the object references ``symbol_name``.
+        """True if anything in the object references `symbol_name`.
 
-        ``None`` when the object carries no relocations at all — absence of
-        evidence, which must not read as evidence of absence. A linked
-        executable has had its relocations consumed, so "unreferenced" there
-        would be meaningless.
+        `None` if the object has no relocations (e.g. a linked executable), which
+        says nothing either way.
         """
         member = self._member_for(offset)
         if member is None or not member.referenced:
@@ -127,156 +152,56 @@ class XrefIndex:
         return symbol_name in member.referenced
 
 
-def _relocations(data: bytes, base: int) -> list[tuple[int, int, int, int]]:
-    """(target_section_index, r_offset, symbol_index, addend) per relocation."""
-    header = _elf_header(data, base)
-    if header is None:
-        return []
-    is64, endian, e_type, shoff, shentsize, shnum = header
-    if e_type != _ET_REL:
-        # A linked image has already consumed its relocations; what remains
-        # describes load-time fixups, not source-level references.
-        return []
-
-    out: list[tuple[int, int, int, int]] = []
-    for index in range(shnum):
-        entry = base + shoff + index * shentsize
-        if entry + shentsize > len(data):
-            break
-        try:
-            sh_type = struct.unpack_from(f"{endian}I", data, entry + 4)[0]
-            if sh_type not in (_SHT_RELA, _SHT_REL):
-                continue
-            if is64:
-                sh_offset, sh_size = struct.unpack_from(f"{endian}QQ", data, entry + 24)
-                sh_info = struct.unpack_from(f"{endian}I", data, entry + 44)[0]
-            else:
-                sh_offset, sh_size = struct.unpack_from(f"{endian}II", data, entry + 16)
-                sh_info = struct.unpack_from(f"{endian}I", data, entry + 28)[0]
-        except struct.error:
-            continue
-
-        rela = sh_type == _SHT_RELA
-        if is64:
-            size = _RELA64_SIZE if rela else _REL64_SIZE
-        else:
-            size = _RELA32_SIZE if rela else _REL32_SIZE
-
-        for position in range(base + sh_offset, min(base + sh_offset + sh_size, len(data)), size):
-            try:
-                if is64:
-                    r_offset, r_info = struct.unpack_from(f"{endian}QQ", data, position)
-                    symbol_index = r_info >> 32
-                    addend = struct.unpack_from(f"{endian}q", data, position + 16)[0] if rela else 0
-                else:
-                    r_offset, r_info = struct.unpack_from(f"{endian}II", data, position)
-                    symbol_index = r_info >> 8
-                    addend = struct.unpack_from(f"{endian}i", data, position + 8)[0] if rela else 0
-            except struct.error:
-                break
-            out.append((sh_info, r_offset, symbol_index, addend))
-    return out
-
-
-@dataclass(frozen=True)
-class _RawSymbol:
-    """A symbol-table entry kept at its table position, section symbols and
-    all. `symbols_of` filters to defined OBJECT/FUNC, which is right for
-    naming a location and wrong here: a relocation's symbol index has to be
-    resolvable even when it points at a section symbol, because that is how
-    references to file-local data are encoded."""
-
-    name: str
-    section_index: int
-    value: int
-    kind: int
-
-
-def _raw_symbols(data: bytes, base: int) -> list[_RawSymbol | None]:
-    header = _elf_header(data, base)
-    if header is None:
-        return []
-    is64, endian, _e_type, shoff, shentsize, shnum = header
-    from cbom_binary_scanner._internal.native.symbols import (
-        _SHT_SYMTAB,
-        _SYM32_SIZE,
-        _SYM64_SIZE,
-    )
-
-    for index in range(shnum):
-        entry = base + shoff + index * shentsize
-        try:
-            if struct.unpack_from(f"{endian}I", data, entry + 4)[0] != _SHT_SYMTAB:
-                continue
-            if is64:
-                sh_offset, sh_size = struct.unpack_from(f"{endian}QQ", data, entry + 24)
-                sh_link = struct.unpack_from(f"{endian}I", data, entry + 40)[0]
-            else:
-                sh_offset, sh_size = struct.unpack_from(f"{endian}II", data, entry + 16)
-                sh_link = struct.unpack_from(f"{endian}I", data, entry + 24)[0]
-            link = base + shoff + sh_link * shentsize
-            if is64:
-                str_off, str_size = struct.unpack_from(f"{endian}QQ", data, link + 24)
-            else:
-                str_off, str_size = struct.unpack_from(f"{endian}II", data, link + 16)
-        except struct.error:
-            continue
-        strings = data[base + str_off : base + str_off + str_size]
-        size = _SYM64_SIZE if is64 else _SYM32_SIZE
-        out: list[_RawSymbol | None] = []
-        for position in range(base + sh_offset, min(base + sh_offset + sh_size, len(data)), size):
-            try:
-                if is64:
-                    st_name, st_info, _o, st_shndx = struct.unpack_from(
-                        f"{endian}IBBH", data, position
-                    )
-                    st_value = struct.unpack_from(f"{endian}Q", data, position + 8)[0]
-                else:
-                    st_name, st_value = struct.unpack_from(f"{endian}II", data, position)
-                    st_info, _o, st_shndx = struct.unpack_from(f"{endian}BBH", data, position + 12)
-            except struct.error:
-                break
-            end = strings.find(b"\x00", st_name)
-            name = strings[st_name : end if end >= 0 else len(strings)].decode("utf-8", "replace")
-            out.append(
-                _RawSymbol(name=name, section_index=st_shndx, value=st_value, kind=st_info & 0xF)
-            )
-        return out
-    return []
-
-
-def _index_member(data: bytes, base: int, name: str | None) -> _MemberXrefs | None:
-    relocations = _relocations(data, base)
-    if not relocations:
+def _index_member(data: bytes, image: BinaryImage | None, name: str | None) -> _MemberXrefs | None:
+    # A linked image has already consumed its relocations; what remains
+    # describes load-time fixups, not source-level references.
+    if (
+        image is None
+        or image.format is not ImageFormat.ELF
+        or image.kind is not ImageKind.RELOCATABLE
+    ):
         return None
-    sections, _ = _sections_elf(data, base)
-    table = _raw_symbols(data, base)
-    if not sections or not table:
+    if not image.relocations or not image.sections or not image.symtab:
         return None
 
     # Functions of this object, per section, for resolving the *referencing*
     # address back to a name.
     by_section: dict[int, list[Symbol]] = defaultdict(list)
-    for symbol in symbols_of(data, base):
+    for symbol in _located_symbols(image):
         by_section[symbol.section_index].append(symbol)
     for group in by_section.values():
         group.sort(key=lambda s: s.value)
 
-    from cbom_binary_scanner._internal.native.symbols import _containing
-
-    member = _MemberXrefs(start=base, name=name)
-    for target_section, r_offset, symbol_index, addend in relocations:
-        if symbol_index >= len(table):
+    table = image.symtab
+    pc_relative = _PC_RELATIVE.get(image.machine, frozenset())
+    ends = _InstructionEnds(data, image)
+    member = _MemberXrefs(start=image.base, name=name)
+    for relocation in image.relocations:
+        if relocation.symbol_index >= len(table):
             continue
-        entry = table[symbol_index]
-        if entry is None:
-            continue
+        entry = table[relocation.symbol_index]
+        caller = _containing(by_section.get(relocation.section_index, []), relocation.offset)
 
-        if entry.kind == _STT_SECTION:
+        if entry.kind is SymbolKind.SECTION:
             # A file-local datum: the relocation names the section and an
-            # exact offset into it. Whichever sized symbol contains that
-            # offset is the referent — containment, never nearest-preceding.
-            target = _containing(by_section.get(entry.section_index, []), addend)
+            # offset into it. Whichever sized symbol contains that offset is
+            # the referent — containment, never nearest-preceding. An addend
+            # the model could not read leaves it unresolved.
+            if relocation.addend is None:
+                continue
+            offset = relocation.addend
+            if relocation.type in pc_relative and _in_code(image, relocation.section_index):
+                # Relative to the next instruction: add back the distance from
+                # the field to it, or leave the reference unresolved.
+                end = (
+                    None
+                    if caller is None
+                    else ends.end_of(relocation.section_index, caller, relocation.offset)
+                )
+                if end is None:
+                    continue
+                offset += end - relocation.offset
+            target = _containing(by_section.get(entry.section_index, []), offset)
             if target is None:
                 continue
             referenced_name = target.name
@@ -286,10 +211,13 @@ def _index_member(data: bytes, base: int, name: str | None) -> _MemberXrefs | No
             continue
 
         member.referenced.add(referenced_name)
-        caller = _containing(by_section.get(target_section, []), r_offset)
         if caller is not None and caller.is_function:
             member.users[referenced_name].add(caller.name)
     return member
+
+
+def _in_code(image: BinaryImage, section_index: int) -> bool:
+    return section_index < len(image.sections) and image.sections[section_index].executable
 
 
 def deferred_xref_index(data: bytes) -> XrefIndex:
@@ -298,36 +226,17 @@ def deferred_xref_index(data: bytes) -> XrefIndex:
 
 
 def _index_all(data: bytes) -> list[_MemberXrefs]:
-    members: list[_MemberXrefs] = []
     if is_archive(data):
-        cursor = len(b"!<arch>\n")
-        while cursor + 60 <= len(data):
-            header = data[cursor : cursor + 60]
-            try:
-                size = int(header[48:58].decode("ascii", "replace").strip() or "0")
-            except ValueError:
-                break
-            body = cursor + 60
-            member_name = header[:16].decode("ascii", "replace").strip().rstrip("/")
-            member = _index_member(data, body, member_name)
-            if member is not None:
-                members.append(member)
-            cursor = body + size + (size % 2)
-    elif data.startswith(_ELF_MAGIC):
-        member = _index_member(data, 0, None)
-        if member is not None:
-            members.append(member)
-    return members
+        indexed = [
+            _index_member(data, read_image(data, m.start, m.size), m.name)
+            for m in archive_members(data)
+            if not m.is_special
+        ]
+    else:
+        indexed = [_index_member(data, read_image(data), None)]
+    return [member for member in indexed if member is not None]
 
 
 def build_xref_index(data: bytes) -> XrefIndex:
-    """Cross-reference an artifact eagerly. Empty for anything without ELF
-    relocations, which includes every linked executable."""
+    """Build the cross-reference index. Empty without ELF relocations (e.g. linked executables)."""
     return XrefIndex(_index_all(data))
-
-
-def _member_base(data: bytes, offset: int) -> int | None:
-    if is_archive(data):
-        found = _archive_member_at(data, offset)
-        return found[1] if found else None
-    return 0 if data.startswith(_ELF_MAGIC) else None

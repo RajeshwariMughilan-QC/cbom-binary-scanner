@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
 """Rebuild the frozen benchmark's inputs and record what was built.
 
-The benchmark (W0 of `docs/plans/coverage-leadership-roadmap.md`) is three
-kinds of input:
+The benchmark (W0, docs/plans/coverage-leadership-roadmap.md) has three kinds of input:
+- corpus builds: six source-built libraries at gcc -O2, stripped and
+  unstripped (`corpus/recipes.py`, built in Docker);
+- pinned packages: Debian/Ubuntu/Alpine libraries and Go toolchain binaries,
+  SHA-256 verified (`fetch_deb_fixtures.py`, `fetch_go_fixtures.py`);
+- checked-in fixtures under `tests/fixtures/`.
 
-- **corpus builds** — the six source-built libraries at gcc -O2, unstripped
-  and stripped (`corpus/recipes.py`, pinned refs, built in Docker);
-- **pinned packages** — Debian/Ubuntu/Alpine shared libraries and Go
-  toolchain binaries, each verified against a pinned SHA-256
-  (`corpus/scripts/fetch_deb_fixtures.py`, `fetch_go_fixtures.py`);
-- **checked-in fixtures** — managed bytecode, configuration files,
-  keystores and certificates under `tests/fixtures/`.
-
-Nothing here is vendored: inputs live in the gitignored `corpus/build/`.
-This script runs the fetchers (and, with `--docker`, the corpus build), then
-writes `corpus/benchmark/inputs.json`: every input the scorecard scores,
-with its SHA-256, so a later run can tell "the scanner changed" from "the
-input changed". Source builds are not bit-reproducible across toolchain
-image rebuilds; their hashes are recorded, not enforced.
+Inputs live in gitignored `corpus/build/`. This runs the fetchers (and with
+`--docker` the corpus build), then writes `corpus/benchmark/inputs.json` with
+each input's SHA-256. Source builds are not bit-reproducible, so their hashes
+are recorded, not enforced.
 
     python corpus/benchmark/rebuild_inputs.py            # packages + Go, then record
     python corpus/benchmark/rebuild_inputs.py --docker   # also the gcc -O2 corpus builds

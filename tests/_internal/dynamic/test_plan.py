@@ -1,10 +1,7 @@
-"""Phase B tests: the validating step between caller intent and any launch.
+"""`build_plan` tests (Phase B).
 
-Portable — `build_plan` evaluates a plan without running one, so every check
-(host capability, launch containment, runtime inference, collector matrix,
-peer form, module hints) is testable on any OS. The `HostCapabilities` a
-test wants is stated outright rather than simulated, which is why that type
-is a parameter instead of something `build_plan` detects internally.
+Portable: plans are evaluated without running anything. Tests pass
+`HostCapabilities` directly instead of detecting them.
 """
 
 from __future__ import annotations
@@ -51,8 +48,7 @@ _CAPABLE_HOST = HostCapabilities(
 
 
 def _elf(path: Path) -> Path:
-    """A minimal file the content router classifies as ELF — enough for
-    runtime inference, which reads magic bytes, not a whole program."""
+    """A minimal file the router classifies as ELF."""
     path.write_bytes(b"\x7fELF\x02\x01\x01\x00" + b"\x00" * 64)
     path.chmod(0o755)
     return path
@@ -136,10 +132,7 @@ def test_workload_id_changes_with_the_command(tmp_path: Path) -> None:
 
 
 def test_a_host_with_no_sandbox_refuses_before_anything_is_resolved(tmp_path: Path) -> None:
-    """Neither sandbox implementation available. Synthetic since the Windows
-    orchestrator landed — every platform the scanner runs on now has one —
-    but the check is what stands between a future platform and a run that
-    cannot possibly work."""
+    """A host with no sandbox is refused first (synthetic: all current platforms have one)."""
     plan = build_plan(
         _request(),
         artifact_path=_elf(tmp_path / "client"),
@@ -156,9 +149,7 @@ def test_a_host_with_no_sandbox_refuses_before_anything_is_resolved(tmp_path: Pa
 
 
 def test_a_windows_host_can_run_frida_but_not_ebpf(tmp_path: Path) -> None:
-    """The F2 change, stated as the two halves it actually has: Windows now
-    has a sandbox, so a Frida request is runnable — and eBPF is refused for
-    *being eBPF on Windows*, not for the host lacking a sandbox."""
+    """Windows can run Frida; eBPF is refused because it is eBPF, not for lack of a sandbox."""
     windows = HostCapabilities(
         posix_sandbox=False,
         privileged=False,
@@ -488,8 +479,7 @@ def test_static_linking_is_not_flagged_without_openssl_evidence(tmp_path: Path) 
 
 
 def test_every_refusal_is_reported_not_just_the_first(tmp_path: Path) -> None:
-    """A caller fixing one problem should not have to re-run to discover the
-    next one — the checks are independent and all of them report."""
+    """All refusals are reported, not just the first."""
     plan = build_plan(
         _request(launch=(str(tmp_path / "missing"),), peer="nonsense"),
         artifact_path=_elf(tmp_path / "client"),
@@ -507,9 +497,7 @@ def test_every_refusal_is_reported_not_just_the_first(tmp_path: Path) -> None:
 
 
 def test_an_unreadable_artifact_refuses_instead_of_raising(tmp_path: Path) -> None:
-    """Runtime inference reads the file. A path it cannot open (here, a
-    directory) has to come back as a refusal — `build_plan` never raises at
-    a caller who asked a reasonable question badly."""
+    """An unreadable artifact (a directory) is refused, not raised."""
     unreadable = tmp_path / "adirectory"
     unreadable.mkdir()
 
@@ -528,9 +516,7 @@ def test_an_unreadable_artifact_refuses_instead_of_raising(tmp_path: Path) -> No
 def test_static_linking_also_reads_the_library_field_not_only_provided_by(
     tmp_path: Path,
 ) -> None:
-    """Two producers name a library two different ways — M5 fills
-    `provided_by`, others fill `library`. Both count, or the flag would fire
-    for some producers and silently not for others."""
+    """Static-linking detection reads both `provided_by` and `library`."""
     record = replace(_openssl_evidence(), provided_by=None, library="wolfSSL", evidence_id="E2")
 
     plan = build_plan(

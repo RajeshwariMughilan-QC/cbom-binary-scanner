@@ -1,0 +1,36 @@
+variant	compiler	flags	status	run_output	gt_exclude
+gc_N_l	go version go1.23.12 linux/amd64	-gcflags='all=-N -l' -ldflags=''	ok	39 32 138 160 32 256 true true 64 771 109	
+gc_N_l_s_w	go version go1.23.12 linux/amd64	-gcflags='all=-N -l' -ldflags='-s -w'	ok	39 32 138 160 32 256 true true 64 771 109	
+gc_default	go version go1.23.12 linux/amd64	-gcflags='' -ldflags=''	ok	39 32 138 160 32 256 true true 64 771 109	
+gc_default_s_w	go version go1.23.12 linux/amd64	-gcflags='' -ldflags='-s -w'	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O0	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O0 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O0_lto	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O0 -static-libgo -flto	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O0_lto_s	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O0 -static-libgo -flto -s	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O2	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O2 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O2_lto	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O2 -static-libgo -flto	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O2_lto_s	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O2 -static-libgo -flto -s	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O3	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O3 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O3_lto	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O3 -static-libgo -flto	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O3_lto_s	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O3 -static-libgo -flto -s	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_Os	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-Os -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_Os_lto	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-Os -static-libgo -flto	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_Os_lto_s	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-Os -static-libgo -flto -s	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O0_dynlibgo	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O0	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_O2_dynlibgo	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-O2	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo_Os_lto_gcsections_s	gccgo-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0	-Os -static-libgo -flto -ffunction-sections -fdata-sections -Wl,--gc-sections -s	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo9_O0	gccgo-9 (Ubuntu 9.5.0-6ubuntu2.1) 9.5.0	-O0 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	Ed25519
+gccgo9_O2	gccgo-9 (Ubuntu 9.5.0-6ubuntu2.1) 9.5.0	-O2 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	Ed25519
+gccgo9_O2_s	gccgo-9 (Ubuntu 9.5.0-6ubuntu2.1) 9.5.0	-O2 -static-libgo -s	ok	39 32 138 160 32 256 true true 64 771 109	Ed25519
+gccgo9_O2_dynlibgo	gccgo-9 (Ubuntu 9.5.0-6ubuntu2.1) 9.5.0	-O2	ok	39 32 138 160 32 256 true true 64 771 109	Ed25519
+gccgo10_O0	gccgo-10 (Ubuntu 10.5.0-4ubuntu2.1) 10.5.0	-O0 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo10_O2	gccgo-10 (Ubuntu 10.5.0-4ubuntu2.1) 10.5.0	-O2 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo10_O2_s	gccgo-10 (Ubuntu 10.5.0-4ubuntu2.1) 10.5.0	-O2 -static-libgo -s	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo10_O2_dynlibgo	gccgo-10 (Ubuntu 10.5.0-4ubuntu2.1) 10.5.0	-O2	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo12_O0	gccgo-12 (Ubuntu 12.4.0-2ubuntu1~24.04.1) 12.4.0	-O0 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo12_O2	gccgo-12 (Ubuntu 12.4.0-2ubuntu1~24.04.1) 12.4.0	-O2 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo12_O2_s	gccgo-12 (Ubuntu 12.4.0-2ubuntu1~24.04.1) 12.4.0	-O2 -static-libgo -s	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo12_O2_dynlibgo	gccgo-12 (Ubuntu 12.4.0-2ubuntu1~24.04.1) 12.4.0	-O2	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo14_O0	gccgo-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0	-O0 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo14_O2	gccgo-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0	-O2 -static-libgo	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo14_O2_s	gccgo-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0	-O2 -static-libgo -s	ok	39 32 138 160 32 256 true true 64 771 109	
+gccgo14_O2_dynlibgo	gccgo-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0	-O2	ok	39 32 138 160 32 256 true true 64 771 109	

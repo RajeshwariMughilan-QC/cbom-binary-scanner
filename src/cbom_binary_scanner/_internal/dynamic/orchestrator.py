@@ -1,22 +1,11 @@
-"""Phase 0 — process lifecycle, isolation limits, and the kill-tree/timeout
-guarantees every later collector runs under.
+"""POSIX sandbox host: process lifecycle, limits, kill-tree and timeout (Phase 0).
 
-This is a **POSIX/Linux sandbox host** implementation
-(:class:`PosixProcessOrchestrator`) — deliberately named, not just
-``Orchestrator``, because a Windows-*target* dynamic run (in v1 scope per
-the merged plan's collector matrix — Frida/BCrypt native hooking) still
-needs to execute on a Windows *host*, which is a separate `ports.SandboxRunner`
-implementation this module does not provide. Every target class actually
-covered by this orchestrator today — Linux native, containers, JVM/server,
-Android (emulator) — already runs on a Linux control plane, which is also
-what CI (`ubuntu-latest`) and the eCapture spike
-(docs/spikes/0001-ecapture-fork-spike.md) validated against.
+`PosixProcessOrchestrator` covers Linux native, containers, JVM/server and
+Android emulator targets on a Linux control plane (as in CI and spike 0001).
+Windows targets need `orchestrator_windows.py`.
 
-Acceptance gate this module exists to satisfy (merged plan, Phase 0):
-launch a controlled binary, kill it (and its whole process tree, not just
-the parent PID) on a wall-clock timeout, and produce an auditable coverage
-record that marks a killed run as truncated — never indistinguishable from
-one that exited cleanly on its own.
+Guarantee: launch a binary, kill its whole process tree on timeout, and
+record a killed run as truncated, distinct from a clean exit.
 """
 
 from __future__ import annotations
@@ -45,9 +34,7 @@ _DRAIN_CHUNK_BYTES = 65536
 
 
 class LifecycleEvent(Enum):
-    """Required Phase 0 lifecycle events — every real run emits a sequence
-    of these, and the acceptance-gate tests assert on the sequence, not
-    just the final outcome."""
+    """Phase 0 lifecycle events. Tests assert the sequence, not just the outcome."""
 
     DYNAMIC_STARTED = "DYNAMIC_STARTED"
     PROCESS_LAUNCHED = "PROCESS_LAUNCHED"
@@ -80,12 +67,10 @@ class LifecycleRecord:
 
 @dataclass(frozen=True)
 class SandboxPolicy:
-    """Per-run resource and isolation limits (Phase 0 / §13 security
-    controls). ``max_processes`` is enforced via ``RLIMIT_NPROC``, which the
-    kernel scopes to the *user id* the process runs as, not the process
-    tree specifically — documented here rather than overclaiming precision
-    this mechanism doesn't have; the least-privilege worker account (§13)
-    is what makes that scoping meaningful in practice.
+    """Per-run resource and isolation limits (§13).
+
+    `max_processes` uses `RLIMIT_NPROC`, which applies per user id, not per
+    tree; it is meaningful with a dedicated worker account.
     """
 
     cpu_seconds: int
@@ -97,9 +82,7 @@ class SandboxPolicy:
 
 @dataclass(frozen=True)
 class AuditRecord:
-    """Who ran what, when — §13's "audit record of who ran what artifact
-    and workload", kept as its own type rather than a log line so it has
-    the same round-trip discipline as everything else here."""
+    """Who ran which artifact and workload, and when (§13)."""
 
     workload_id: str
     artifact_sha256: str
@@ -118,8 +101,7 @@ class AuditRecord:
 
 
 def hash_file(path: str) -> str:
-    """SHA-256 of a file's contents, streamed rather than loaded whole —
-    the artifact/module hashing Phase 0 requires before any run starts."""
+    """SHA-256 of a file, streamed."""
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
@@ -128,12 +110,7 @@ def hash_file(path: str) -> str:
 
 
 class BoundedEventChannel(Generic[_T]):
-    """A fixed-capacity queue that drops rather than blocks or grows
-    unbounded when full, counting what it drops instead of losing that fact
-    silently — the honesty-contract fix this project already applied
-    elsewhere (`resolver.py`'s 4,000-call cap,
-    cbom-scanner-development-context.md §2.1) must not be re-broken here.
-    """
+    """Fixed-capacity queue that drops (and counts) when full, never blocks or grows."""
 
     def __init__(self, capacity: int) -> None:
         if capacity <= 0:
@@ -160,15 +137,10 @@ class BoundedEventChannel(Generic[_T]):
 
 
 class PosixProcessOrchestrator:
-    """Launches a `WorkloadSpec` under `SandboxPolicy` limits, on a POSIX
-    host, and guarantees the whole process group dies on timeout — not just
-    the direct child. Implements `ports.SandboxRunner` structurally.
+    """Launch a `WorkloadSpec` under `SandboxPolicy` and kill its whole process group on timeout.
 
-    Live `Popen` handles are kept internally, keyed by PID, rather than
-    returned from `launch` — so this class's `launch(spec) -> AttachTarget`
-    matches `ports.SandboxRunner` exactly (a caller holding only the
-    `AttachTarget` can still `kill_tree` it), instead of a superset shape a
-    generic `SandboxRunner`-typed caller couldn't use.
+    Implements `ports.SandboxRunner`. `Popen` handles are kept internally by
+    PID, so `launch` returns just an `AttachTarget` as the protocol requires.
     """
 
     def __init__(self, policy: SandboxPolicy) -> None:
@@ -206,12 +178,9 @@ class PosixProcessOrchestrator:
         return AttachTarget(process_id=process.pid, runtime=spec.runtime)
 
     def poll(self, target: AttachTarget) -> int | None:
-        """`ports.SandboxRunner.poll` — the non-blocking counterpart to
-        `run_workload`'s `communicate()`. Drains both pipes without blocking
-        (see `_drain_without_blocking`) and returns the exit code, or `None`
-        while the target still runs. `None` is also the answer for a target
-        this orchestrator no longer holds, which is what makes calling it
-        after `release` safe rather than an error."""
+        """Exit code, or `None` while running (or after `release`).
+
+        Drains both pipes without blocking (`_drain_without_blocking`)."""
         process = self._processes.get(target.process_id)
         if process is None:
             return None
@@ -219,28 +188,14 @@ class PosixProcessOrchestrator:
         return process.poll()
 
     def resume(self, target: AttachTarget) -> None:
-        """`ports.SandboxRunner.resume` — deliberately a no-op.
-
-        This orchestrator's `launch` returns a process that is already
-        running, so there is nothing held back to release. Implemented
-        explicitly rather than omitted so the protocol is satisfied by
-        intent rather than by a caller remembering to check.
-        """
+        """No-op: `launch` returns an already-running process."""
 
     def release(self, target: AttachTarget) -> None:
-        """`ports.SandboxRunner.release` — drop the handle and reap the
-        child. Idempotent: a target that was never launched, or already
-        released, is a no-op rather than a `KeyError`.
+        """Drop the handle and reap the child. Idempotent.
 
-        Call it **after** `kill_tree`, never before. Reaping is what this
-        method does and the `Popen` handle is the only thing able to do it,
-        so releasing a still-live target and killing it afterwards leaves a
-        zombie that `os.kill(pid, 0)` reports as alive indefinitely
-        (measured — see `test_release_kills_nothing_by_itself`). On a live
-        target it also blocks for up to `_RELEASE_REAP_TIMEOUT_SECONDS`
-        waiting for an exit that is not coming; after a kill it returns at
-        once. `runner.py`'s cleanup orders detach -> kill -> release for
-        exactly these reasons.
+        Call after `kill_tree`, never before: releasing a live target leaves a
+        zombie that looks alive, and blocks up to `_RELEASE_REAP_TIMEOUT_SECONDS`.
+        `runner.py` orders detach -> kill -> release.
         """
         process = self._processes.pop(target.process_id, None)
         if process is None:
@@ -255,12 +210,9 @@ class PosixProcessOrchestrator:
 
     @staticmethod
     def _drain_without_blocking(process: subprocess.Popen[bytes]) -> None:
-        """Read and discard whatever is buffered on stdout/stderr, without
-        blocking. The bytes are dropped on the floor deliberately — they are
-        the workload's own output, which may contain key material or
-        plaintext and is outside the collector path's redaction guarantees;
-        the drain exists to unblock the writer, never to collect. Same
-        reasoning as the `communicate()` drain in `run_workload`."""
+        """Read and discard buffered stdout/stderr without blocking.
+
+        The output may contain secrets and is outside redaction, so it is never kept."""
         for stream in (process.stdout, process.stderr):
             if stream is None:
                 continue
@@ -273,9 +225,7 @@ class PosixProcessOrchestrator:
                     pass
 
     def kill_tree(self, target: AttachTarget) -> None:
-        """Kill every process in the target's process group — safe to call
-        on an already-exited target (Phase 0 acceptance gate: cleanup must
-        be idempotent, not just effective the first time)."""
+        """Kill every process in the target's process group. Safe on an exited target."""
         try:
             pgid = os.getpgid(target.process_id)
             os.killpg(pgid, signal.SIGKILL)
@@ -283,9 +233,7 @@ class PosixProcessOrchestrator:
             pass  # already gone — cleanup must be idempotent, not an error
 
     def is_tree_alive(self, target: AttachTarget) -> bool:
-        """Whether any process remains in the target's process group —
-        the direct way to prove `kill_tree` got everything, not just the
-        parent PID, without separately enumerating descendants."""
+        """True if any process remains in the target's process group."""
         try:
             pgid = os.getpgid(target.process_id)
             os.killpg(pgid, 0)
@@ -297,12 +245,9 @@ class PosixProcessOrchestrator:
     def run_workload(
         self, spec: WorkloadSpec, *, artifact_sha256: str, launched_by: str
     ) -> tuple[DynamicCoverage, tuple[LifecycleRecord, ...], AuditRecord]:
-        """The full Phase 0 acceptance-gate flow: launch, wait up to the
-        policy's wall-clock budget, kill the whole tree and mark the run
-        truncated on timeout, and produce the `DynamicCoverage` fact sheet
-        plus the `AuditRecord` §13 requires ("who ran what artifact and
-        workload"). No collector is attached here — that's Phase 2+; this
-        method proves the substrate alone before any hook exists.
+        """Launch, wait, kill the tree on timeout; return coverage and an audit record.
+
+        No collector is attached; this tests the sandbox on its own.
         """
         started_at = time.time()
         audit = AuditRecord(

@@ -1,8 +1,6 @@
-"""The W1 recall measurement: its normalization and its reference file.
+"""Tests for the W1 recall measurement: name normalisation and the reference file.
 
-The score is only as trustworthy as the two things checked here — that the
-name normalization does what its docstring says (and nothing more), and that
-the reference inventory stays well-formed and points at real corpus paths.
+The reference inventory must stay well-formed and point at real corpus paths.
 """
 
 from __future__ import annotations
@@ -171,8 +169,7 @@ def test_per_library_non_attributions(symbol: str, library: str) -> None:
 
 
 def test_leave_one_out_merge_keeps_profile_claims_first() -> None:
-    """validate_harvest.py must rebuild attribution exactly as compile_x1
-    does: a profile's own claim survives any harvested row for the symbol."""
+    """`validate_harvest.py` merges like `compile_x1`: profile claims win over harvested rows."""
     path = REPO_ROOT / "scripts" / "validate_harvest.py"
     spec = importlib.util.spec_from_file_location("validate_harvest_under_test", path)
     assert spec is not None and spec.loader is not None

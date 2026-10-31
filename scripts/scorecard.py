@@ -1,37 +1,14 @@
-"""The detection scorecard — Phase 7 of `docs/plans/x1-knowledge-base-expansion.md`.
+"""Detection scorecard (Phase 7, docs/plans/x1-knowledge-base-expansion.md).
 
-The plan states the rule this script exists to enforce: *"Growth in catalog
-size is not growth in recall, and this plan cannot claim otherwise without
-the corpus scorecard. A phase that grows the catalog without moving recall
-is reported as such."* Phases 1-3 grew the catalog from 11 profiles to 39
-and vendored 1,348 OIDs and 194 curves without ever measuring whether any
-of it changed what the scanner finds. It could not, in fact, because none
-of it was wired in — which is exactly the kind of thing a scorecard makes
-impossible to miss.
+Rule: catalog growth is not recall growth. This measures what each tier
+finds in each corpus artifact, and how fast.
 
-**What this measures, and what it deliberately does not.** It measures what
-each detection tier actually finds in every corpus artifact, and how fast.
-It does *not* report recall against a list of what each library "should"
-detect, because no such list exists as citable ground truth — a library's
-documentation describes its API surface, not which constants survive
-`-O2` into a stripped archive, and inventing the denominator would make
-every recall number a statement about our own guesses. Precision has the
-mirror problem: proving a hit is a false positive means proving the
-algorithm is absent, which for a general-purpose crypto library is usually
-false.
+It does not report recall, because there is no citable list of what each
+library "should" yield; precision has the same problem. Instead it is a
+baseline diff, checked in: new detections show by name, and lost ones fail.
 
-So the unit of measurement is a **baseline diff**. The scorecard is checked
-in; a change that adds detections shows them by name, and a change that
-loses one fails loudly. That is a weaker claim than a recall percentage and
-a considerably more honest one — and unlike a percentage, it cannot be
-improved by widening the catalog.
-
-**Throughput is the weak number here, and deliberately secondary.** It is
-wall-clock on whatever machine ran it, so it moves with CPU contention: two
-runs of this script racing each other on the same host reported 5.0 MiB/s
-where an idle run of the identical code reported 11.1. Treat a throughput
-change as a prompt to measure again in isolation, never as a finding on its
-own. The detection diff below is the part that is reproducible.
+Throughput is secondary: it depends on machine load (5.0 vs 11.1 MiB/s for
+the same code). Re-measure in isolation before trusting a change.
 
     python scripts/scorecard.py                    # compare against the baseline
     python scripts/scorecard.py --write-baseline   # record a new baseline
@@ -90,8 +67,7 @@ class ArtifactScore:
 
 
 def score_artifact(path: Path) -> tuple[ArtifactScore, float]:
-    """Every tier's findings for one artifact, plus the wall-clock seconds
-    the four scans took together."""
+    """Every tier's findings for one artifact, plus the total wall-clock seconds."""
     data = path.read_bytes()
     library, config = path.parent.parent.name, path.parent.name
 
@@ -139,12 +115,7 @@ def collect(limit_libraries: tuple[str, ...] = ()) -> tuple[list[ArtifactScore],
 
 @dataclass(frozen=True)
 class Scorecard:
-    """One measurement run, in the shape it is checked in.
-
-    A dataclass rather than a bare dict for the reason the rest of the
-    project gives: a typo in a key would silently compare nothing against
-    nothing and report a clean diff.
-    """
+    """One measurement run, as checked in (a dataclass, so key typos cannot pass silently)."""
 
     artifacts: int
     libraries: tuple[str, ...]
@@ -203,8 +174,7 @@ def as_document(scores: list[ArtifactScore], seconds: float, size: int) -> Score
 
 
 def diff(current: Scorecard, baseline: Scorecard) -> int:
-    """Prints the delta and returns a process exit code: non-zero if any
-    artifact lost a detection it used to have."""
+    """Print the delta. Returns non-zero if any artifact lost a detection."""
     gained_total: set[str] = set()
     lost_total: set[str] = set()
     changed = 0

@@ -1,23 +1,12 @@
-"""Algebraic derivations for fixed-byte constants attached to detection
-profiles (``profiles.py``'s ``AES_256``/``SHA_256``/``SHA_1``/``SHA_384``/
-``SHA_512``).
+"""Derivations of the fixed-byte constants used by detection profiles.
 
-Moved here from ``native/constants.py`` during the gap-closure pass (see
-``docs/decisions/``) so profiles are the single source of truth for what a
-compiled binary should be scanned for — N3 (``native/constants.py``) now
-*generates* its YARA rules from profile data instead of hardcoding them.
+Profiles are the single source for what N3 scans; `native/constants.py`
+generates its YARA rules from them.
 
-**Every constant here is derived algebraically or cited to a fixed protocol
-value, never hand-transcribed from memory** — the same principle applied to
-every big-integer constant in ``profiles.py``. The AES S-box is computed
-from its actual mathematical definition (multiplicative inverse in
-GF(2^8), then the FIPS 197 affine transformation); the SHA-2-family initial
-hash words are computed as "the first N bits of the fractional parts of the
-square roots" of specific primes (FIPS 180-4 §5.3.3/§5.3.4/§5.3.5, a
-different word width and prime set per variant — see
-``_sha2_family_initial_hash``); SHA-1's initial hash is the one exception —
-FIPS 180-4 §5.3.1 defines it as five *fixed* words, not derived from a
-formula, so it is cited directly rather than computed.
+Constants are computed or cited, never transcribed:
+- AES S-box: GF(2^8) inverse + FIPS 197 affine transform.
+- SHA-2 IVs: fractional parts of square roots of primes (FIPS 180-4 §5.3.3-5.3.5).
+- SHA-1 IV: five fixed words, cited (FIPS 180-4 §5.3.1).
 """
 
 from __future__ import annotations
@@ -85,12 +74,9 @@ def compute_sha256_initial_hash() -> bytes:
 
 
 def _sha2_family_initial_hash(primes: tuple[int, ...], word_bits: int) -> bytes:
-    """Shared derivation for every SHA-2-family variant that follows FIPS
-    180-4's "first `word_bits` bits of the fractional part of sqrt(prime)"
-    construction (§5.3.3/§5.3.4/§5.3.5) — SHA-256 keeps its own standalone
-    function above (predates this one, and moving it would just be churn),
-    but SHA-384/SHA-512 share this one directly rather than duplicating the
-    fractional-square-root logic a second and third time."""
+    """SHA-2 IV: first `word_bits` bits of frac(sqrt(prime)) (FIPS 180-4 §5.3.3-5.3.5).
+
+    Used by SHA-384 and SHA-512; SHA-256 has its own older function."""
     getcontext().prec = 60
     words = []
     for prime in primes:
@@ -150,14 +136,12 @@ def _sha2_round_constants(count: int, word_bits: int) -> bytes:
 
 
 def compute_sha256_round_constants() -> bytes:
-    """K{256}: 64 words. Shared with SHA-224, which every surveyed library
-    implements on the same compression function."""
+    """SHA-256 round constants K (64 words), shared with SHA-224."""
     return _sha2_round_constants(64, 32)
 
 
 def compute_sha512_round_constants() -> bytes:
-    """K{512}: 80 words. Shared with SHA-384 and SHA-512/t, likewise
-    implemented on SHA-512's compression function."""
+    """SHA-512 round constants K (80 words), shared with SHA-384 and SHA-512/t."""
     return _sha2_round_constants(80, 64)
 
 
@@ -174,19 +158,10 @@ SHA1_INITIAL_HASH = b"".join(
 
 
 def compute_md5_t_table() -> bytes:
-    """MD5's 64 additive constants, as they sit in a compiled binary.
+    """MD5's 64 additive constants, little-endian as stored in binaries.
 
-    RFC 1321 §3.4 defines T[i] = floor(2^32 * abs(sin(i))) for i = 1..64,
-    with i in radians — so the table is *computed*, never transcribed. The
-    64 words are emitted little-endian, which is how every real
-    implementation stores them (MD5 is little-endian by definition, RFC 1321
-    §2), and is therefore the byte order a scanner will actually meet.
-
-    Double precision is sufficient here and is not a silent assumption: a
-    53-bit mantissa leaves ~21 bits of headroom over the 32 bits extracted,
-    and the whole table is verified end-to-end by running a full MD5 built
-    from it against `hashlib.md5` in the tests — a wrong constant anywhere
-    changes the digest.
+    T[i] = floor(2^32 * abs(sin(i))), i = 1..64 in radians (RFC 1321 §3.4).
+    Double precision is enough (~21 spare bits); tests check a full MD5 against `hashlib.md5`.
     """
     words = []
     for i in range(1, 65):
@@ -195,8 +170,7 @@ def compute_md5_t_table() -> bytes:
 
 
 def _keccak_rc_bit(t: int) -> int:
-    """FIPS 202 §3.2.5's `rc(t)`: an LFSR over GF(2) with the polynomial
-    x^8 + x^6 + x^5 + x^4 + 1, evaluated at step t mod 255."""
+    """FIPS 202 `rc(t)`: LFSR over GF(2) with x^8 + x^6 + x^5 + x^4 + 1, at t mod 255."""
     if t % 255 == 0:
         return 1
     register = 0x01
@@ -208,18 +182,10 @@ def _keccak_rc_bit(t: int) -> int:
 
 
 def compute_keccak_round_constants() -> bytes:
-    """The 24 round constants of Keccak-f[1600], derived from the FIPS 202
-    LFSR rather than copied from the standard's printed table.
+    """The 24 Keccak-f[1600] round constants, derived from the FIPS 202 LFSR.
 
-    These belong to the *permutation*, not to any one SHA-3 variant: SHA3-224
-    through SHA3-512, SHAKE128 and SHAKE256 all share them, and so do
-    non-NIST Keccak users. That is why they hang off a permutation-level
-    profile instead of being duplicated onto each hash — a constant match
-    proves Keccak-f[1600] is present and nothing finer.
-
-    Emitted as 24 little-endian 64-bit words: Keccak's state is defined as
-    little-endian lanes (FIPS 202 §B.1), so this is the storage order in
-    real implementations.
+    Shared by all SHA-3 and SHAKE variants, so a match proves Keccak-f[1600]
+    and nothing finer. Emitted as little-endian 64-bit words (FIPS 202 §B.1).
     """
     constants = []
     for round_index in range(24):
@@ -269,11 +235,10 @@ ML_DSA_ZETA = 1753  # primitive 512th root of unity mod q
 
 
 def compute_ml_kem_ntt_zetas() -> bytes:
-    """FIPS 203's NTT table: zeta^brv7(i) mod q, i in [0,128), u16 LE.
+    """FIPS 203 NTT table: zeta^brv7(i) mod q, i in [0,128), u16 LE.
 
-    Plain residues, *not* Montgomery form — measured, see the module note
-    above. Shared by ML-KEM-512/768/1024, which is why the marker hangs off
-    a family-level profile and may not claim a parameter set.
+    Plain residues, not Montgomery form (measured). Shared by all ML-KEM sizes,
+    so it claims the family only.
     """
     return b"".join(
         pow(ML_KEM_ZETA, _bit_reverse(i, 7), ML_KEM_Q).to_bytes(2, "little") for i in range(128)
@@ -281,11 +246,9 @@ def compute_ml_kem_ntt_zetas() -> bytes:
 
 
 def compute_ml_dsa_ntt_zetas() -> bytes:
-    """FIPS 204's NTT table: zeta^brv8(i) * 2^32 mod q, i in [0,256), u32 LE.
+    """FIPS 204 NTT table: zeta^brv8(i) * 2^32 mod q, i in [0,256), u32 LE.
 
-    Montgomery form here, unlike ML-KEM — the two schemes genuinely differ,
-    and the difference was measured rather than assumed. Shared by
-    ML-DSA-44/65/87.
+    Montgomery form, unlike ML-KEM (measured). Shared by ML-DSA-44/65/87.
     """
     montgomery = (1 << 32) % ML_DSA_Q
     return b"".join(
@@ -317,34 +280,35 @@ def _integer_root_fraction(n: int, root: int, scale_bits: int) -> int:
 
 
 def compute_sha1_round_constants() -> tuple[int, ...]:
-    """K for rounds 0-19, 20-39, 40-59, 60-79: floor(2^30 * sqrt(n)) for
-    n = 2, 3, 5, 10 (FIPS 180-4 §4.2.1 lists the values; this is their
-    origin). Verified by a full SHA-1 against `hashlib.sha1` in the tests."""
+    """SHA-1 K values: floor(2^30 * sqrt(n)) for n = 2, 3, 5, 10 (FIPS 180-4 §4.2.1).
+
+    Tests check a full SHA-1 against `hashlib.sha1`."""
     return tuple(_integer_root_fraction(n, 2, 30) for n in (2, 3, 5, 10))
 
 
 def compute_ripemd160_round_constants() -> tuple[tuple[int, ...], tuple[int, ...]]:
-    """(left line, right line). Dobbertin, Bosselaers, Preneel, RIPEMD-160
-    §3: left K = 0 and floor(2^30 * sqrt(n)), right K' = floor(2^30 * cbrt(n))
-    and 0, for n = 2, 3, 5, 7. The right line is what no other hash uses.
-    Verified by a full RIPEMD-160 against `hashlib`'s in the tests."""
+    """RIPEMD-160 `(left, right)` K values (RIPEMD-160 paper §3), n = 2, 3, 5, 7.
+
+    Left: 0 and floor(2^30 * sqrt(n)); right: floor(2^30 * cbrt(n)) and 0.
+    The right line is unique to RIPEMD-160. Tests check against `hashlib`."""
     left = (0, *(_integer_root_fraction(n, 2, 30) for n in (2, 3, 5, 7)))
     right = (*(_integer_root_fraction(n, 3, 30) for n in (2, 3, 5, 7)), 0)
     return left, right
 
 
 def compute_md_family_initial_words() -> tuple[int, ...]:
-    """MD4/MD5/SHA-1/RIPEMD's A-D and SHA-1/RIPEMD-160's E: the nibble
-    sequence 0..f laid out as bytes 01 23 45 67 89 ab cd ef fe dc ba 98 76 54
-    32 10 f0 e1 d2 c3 and read as little-endian words (RFC 1321 §3.3, FIPS
-    180-4 §5.3.1). Shared across five algorithms — evidence for none alone."""
+    """The MD4/MD5/SHA-1/RIPEMD initial words (A-D, plus E), little-endian.
+
+    Bytes `01 23 45 67 89 ab cd ef fe dc ba 98 76 54 32 10 f0 e1 d2 c3`
+    (RFC 1321 §3.3, FIPS 180-4 §5.3.1). Shared by five algorithms, so evidence for none."""
     raw = bytes.fromhex("0123456789abcdeffedcba9876543210f0e1d2c3")
     return tuple(int.from_bytes(raw[i : i + 4], "little") for i in range(0, 20, 4))
 
 
 def compute_sha224_initial_words() -> tuple[int, ...]:
-    """FIPS 180-4 §5.3.2: the second 32 bits of the fractional parts of the
-    square roots of the 9th-16th primes — the low halves of SHA-384's IV."""
+    """SHA-224 IV: second 32 bits of frac(sqrt) of primes 9-16 (FIPS 180-4 §5.3.2).
+
+    These are the low halves of SHA-384's IV."""
     sha384 = compute_sha384_initial_hash()
     return tuple(int.from_bytes(sha384[i : i + 8], "little") & 0xFFFFFFFF for i in range(0, 64, 8))
 
@@ -372,10 +336,10 @@ def _sha512_compress(state: list[int], block: bytes) -> list[int]:
 
 
 def compute_sha512t_initial_words(t: int) -> tuple[int, ...]:
-    """FIPS 180-4 §5.3.6: SHA-512 over the ASCII string "SHA-512/t", started
-    from SHA-512's IV with every word XORed with 0xa5a5a5a5a5a5a5a5. The
-    resulting digest words are SHA-512/t's IV. Verified end-to-end against
-    `hashlib`'s sha512_224 / sha512_256 in the tests."""
+    """SHA-512/t IV (FIPS 180-4 §5.3.6).
+
+    SHA-512 of "SHA-512/t", starting from SHA-512's IV XOR 0xa5a5a5a5a5a5a5a5.
+    Tests check against `hashlib` sha512_224 / sha512_256."""
     iv = compute_sha512_initial_hash()
     state = [int.from_bytes(iv[i : i + 8], "little") ^ 0xA5A5A5A5A5A5A5A5 for i in range(0, 64, 8)]
     message = f"SHA-512/{t}".encode("ascii")
@@ -386,20 +350,33 @@ def compute_sha512t_initial_words(t: int) -> tuple[int, ...]:
 
 
 def compute_siphash_initial_words() -> tuple[int, ...]:
-    """Aumasson & Bernstein, SipHash §2.1: v0..v3 are initialised from the
-    ASCII string "somepseudorandomlygeneratedbytes", eight bytes per word,
-    big-endian. Verified by a full SipHash-2-4 against the paper's Appendix A
-    vector in the tests."""
+    """SipHash v0..v3: "somepseudorandomlygeneratedbytes" as big-endian 64-bit words (paper §2.1).
+
+    Tests check SipHash-2-4 against the paper's Appendix A vector."""
     raw = b"somepseudorandomlygeneratedbytes"
     return tuple(int.from_bytes(raw[i : i + 8], "big") for i in range(0, 32, 8))
 
 
+# The Salsa20/ChaCha block constants — fixed ASCII, cited rather than derived:
+# D. J. Bernstein, "Salsa20 specification" (2005) section 10 defines sigma for a
+# 32-byte key and tau for a 16-byte one; "ChaCha, a variant of Salsa20" (2008)
+# keeps both; RFC 8439 section 2.3 writes sigma as the words 0x61707865
+# 0x3320646e 0x79622d32 0x6b206574, which these bytes decode to.
+SALSA20_SIGMA = b"expand 32-byte k"
+SALSA20_TAU = b"expand 16-byte k"
+
+
+def compute_salsa20_constant_words(constant: bytes) -> tuple[int, ...]:
+    """A Salsa20/ChaCha block constant as four little-endian 32-bit words."""
+    return tuple(int.from_bytes(constant[i : i + 4], "little") for i in range(0, 16, 4))
+
+
 def compute_poly1305_clamp_words() -> tuple[tuple[int, ...], tuple[int, ...]]:
-    """RFC 8439 §2.5.1's clamp of r, in the two shapes implementations hold it:
-    (64-bit halves, 26-bit limbs). The clamp clears the top four bits of
-    bytes 3, 7, 11, 15 and the bottom two bits of bytes 4, 8, 12. The 26-bit
-    limb masks are what 32-bit implementations (poly1305-donna-32) AND each
-    limb with. Verified by a full Poly1305 against `cryptography`'s in the tests."""
+    """Poly1305 clamp masks for r (RFC 8439 §2.5.1): `(64-bit halves, 26-bit limbs)`.
+
+    Clears the top 4 bits of bytes 3, 7, 11, 15 and the low 2 bits of bytes 4, 8, 12.
+    The 26-bit limb masks are used by 32-bit code (poly1305-donna-32).
+    Tests check against `cryptography`'s Poly1305."""
     clamp = bytearray(b"\xff" * 16)
     for i in (3, 7, 11, 15):
         clamp[i] &= 0x0F

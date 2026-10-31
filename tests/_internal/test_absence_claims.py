@@ -1,18 +1,9 @@
-"""D5/D6 — an algorithm that is deliberately *switched off* is a finding.
+"""D5/D6: a deliberately disabled algorithm is a finding.
 
-Every `Hypothesis` variant asserts that something is present. Some of the most
-decision-relevant facts are the opposite: a Go binary built with `tlsmlkem=0`
-states that post-quantum key exchange is disabled, which is exactly what a
-migration programme is asking about. Before this, that fact had two ways to go
-wrong and took both:
-
-- reported as `SpecificAlgorithm("ml-kem")`, i.e. the precise inverse; or
-- dropped, because `hypothesis_name` for a `ProtocolConfig` was just
-  `protocol_type`, so `correlator/collapse.py` merged every TLS record in a
-  scan into one `"tls"` asset and kept only the first hypothesis.
-
-These tests pin both halves: the absence survives as its own asset, and it
-reaches CycloneDX in the one schema-legal place that exists for it.
+`tlsmlkem=0` says post-quantum key exchange is off. It used to be either
+reported as `SpecificAlgorithm("ml-kem")` (the inverse) or lost, because all
+TLS `ProtocolConfig`s collapsed into one "tls" asset. These tests check the
+absence survives as its own asset and reaches CycloneDX.
 """
 
 from __future__ import annotations
@@ -70,9 +61,7 @@ def test_a_disabled_algorithm_is_not_reported_as_a_present_one() -> None:
 
 
 def test_distinct_protocol_configurations_do_not_collapse_into_one_asset() -> None:
-    """The D6 half. Three TLS facts about one artifact — a weak version
-    enabled, a weak suite restored, a strong algorithm disabled — are three
-    findings, not one, and collapsing them kept only the first."""
+    """Three different TLS facts stay three assets (D6)."""
     records = (
         _protocol_record("e1", ProtocolConfig(protocol_type="tls", version="1.0")),
         _protocol_record("e2", ProtocolConfig(protocol_type="tls", cipher_suites=("3des",))),
@@ -90,8 +79,7 @@ def test_distinct_protocol_configurations_do_not_collapse_into_one_asset() -> No
 
 
 def test_identical_configurations_still_collapse() -> None:
-    """The original rule still holds — one configuration seen twice is one
-    asset with two occurrences, not two assets."""
+    """The same configuration seen twice is one asset with two occurrences."""
     protocol = ProtocolConfig(protocol_type="tls", disabled_features=("ml-kem",))
 
     assets = collapse_occurrences(
@@ -103,10 +91,7 @@ def test_identical_configurations_still_collapse() -> None:
 
 
 def test_the_disabled_feature_survives_into_both_cyclonedx_versions() -> None:
-    """CycloneDX has no field for this, verified against the vendored schema:
-    `protocolProperties` is `additionalProperties: false` and every field it
-    has describes what a protocol supports. `component.properties` is the
-    documented extension point, per ADR 0006."""
+    """Disabled features reach both CycloneDX versions as `component.properties` (ADR 0006)."""
     result = ScanResult(
         artifact_path="app",
         evidence=(
@@ -142,10 +127,7 @@ def test_the_disabled_feature_survives_into_both_cyclonedx_versions() -> None:
 
 @pytest.mark.parametrize("version", ["1.6", "1.7"])
 def test_the_emitted_document_still_validates_against_the_real_schema(version: str) -> None:
-    """A custom property is only legal because `component.properties` is not
-    `additionalProperties: false`. That claim gets checked against the real
-    schema rather than asserted — reusing the project's existing validator so
-    this test cannot drift from how every other CBOM test validates."""
+    """The document with the custom property still validates against the schema."""
     result = ScanResult(
         artifact_path="app",
         evidence=(

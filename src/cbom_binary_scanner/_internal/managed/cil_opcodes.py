@@ -1,23 +1,11 @@
-"""CIL (Common Intermediate Language) opcode lengths and stack effects
-(ECMA-335 Partition III) — the .NET analog of `jvm_opcodes.py`.
+"""CIL opcode lengths and stack effects (ECMA-335 Partition III).
 
-CIL has two opcode spaces: a one-byte space (0x00-0xFD, 0xFF) and a
-two-byte space reached via the 0xFE prefix byte (0xFE00-0xFE1E in use).
-Both are represented here as a single `int` key: a one-byte opcode is its
-own byte value; a two-byte opcode is `0xFE00 | second_byte`, which can
-never collide with a real one-byte value (those top out at 0xFF) and
-keeps every table below a flat `dict[int, ...]` the same way the JVM
-module works, rather than needing two parallel tables everywhere.
+The .NET counterpart of `jvm_opcodes.py`. Opcodes are one `int` key:
+one-byte opcodes as-is, two-byte (0xFE prefix) as `0xFE00 | second_byte`.
 
-This table must be complete for every standard opcode CIL defines, not
-just the ones `dotnet_metadata.py`'s method-body reader produces rich
-`Insn` objects for: input IL is untrusted (a hostile or corrupted
-assembly could contain any byte value), and a wrong length for even one
-opcode desyncs every instruction after it. `switch` is the one genuinely
-variable-length opcode and is handled by a dedicated length function, not
-the flat table — the same shape as the JVM module's tableswitch/
-lookupswitch/wide handling. An unassigned/reserved opcode stops
-disassembly of that method rather than guessing a length.
+The table covers every standard opcode, because IL is untrusted and one wrong
+length desyncs the rest. `switch` (variable length) has its own function.
+Unknown opcodes stop disassembly of that method.
 """
 
 from __future__ import annotations
@@ -195,9 +183,7 @@ STACK_SHAPE_OPCODES = frozenset({DUP, POP})
 
 
 def decode_opcode(code: bytes, offset: int) -> tuple[int, int] | None:
-    """Returns `(opcode, opcode_byte_length)` — `opcode_byte_length` is 1
-    for a one-byte opcode or 2 for a two-byte (0xFE-prefixed) opcode.
-    Returns `None` if `code[offset]` is `0xFE` with no following byte."""
+    """`(opcode, byte_length)` at `offset`; `None` if a `0xFE` prefix is truncated."""
     if offset >= len(code):
         return None
     first = code[offset]
@@ -211,10 +197,7 @@ def decode_opcode(code: bytes, offset: int) -> tuple[int, int] | None:
 def instruction_length(
     opcode: int, opcode_byte_length: int, code: bytes, offset: int
 ) -> int | None:
-    """Returns the byte length of the instruction at `code[offset]`
-    (opcode byte(s) included), or `None` if `opcode` isn't a recognized
-    CIL opcode or `switch`'s operand is truncated — the caller must stop
-    disassembling rather than guess."""
+    """Byte length of the instruction at `offset`, or `None` if unknown or truncated."""
     if opcode in _FIXED_LENGTHS:
         return _FIXED_LENGTHS[opcode]
     if opcode == SWITCH:
@@ -323,27 +306,24 @@ _register_effect(1, 1, 0xFE1D)  # refanytype
 
 
 def fixed_stack_effect(opcode: int) -> tuple[int, int] | None:
-    """(pops, pushes), in logical values, for every opcode whose effect
-    doesn't depend on additional operand data. Returns `None` for
-    `VARIABLE_STACK_EFFECT_OPCODES` (call/callvirt/newobj/calli — the
-    caller has the decoded signature these need) and for `dup`/`pop`
-    (`STACK_SHAPE_OPCODES` — the simulator handles these directly)."""
+    """`(pops, pushes)` for opcodes with a fixed effect.
+
+    `None` for call/callvirt/newobj/calli (need the signature) and `dup`/`pop`
+    (handled by the simulator)."""
     return _STACK_EFFECTS.get(opcode)
 
 
 def invoke_stack_effect(
     has_this_receiver: bool, argument_count: int, pushes_result: bool
 ) -> tuple[int, int]:
-    """`has_this_receiver` is true for `callvirt` and instance `call`
-    (never for `newobj`, which constructs its own receiver, or a `static`
-    `call`). `argument_count` and `pushes_result` come from the callee's
-    decoded `MethodDefSig`/`MethodRefSig`, which only the caller (holding
-    the resolved signature) has parsed."""
+    """Stack effect of `call`/`callvirt`.
+
+    `has_this_receiver` is true for `callvirt` and instance `call`.
+    `argument_count` and `pushes_result` come from the callee's signature."""
     pops = argument_count + (1 if has_this_receiver else 0)
     return pops, 1 if pushes_result else 0
 
 
 def newobj_stack_effect(argument_count: int) -> tuple[int, int]:
-    """`newobj` pops its constructor arguments (no receiver — the new
-    object doesn't exist yet) and always pushes exactly the new instance."""
+    """`newobj`: pops constructor arguments (no receiver), pushes the new object."""
     return argument_count, 1

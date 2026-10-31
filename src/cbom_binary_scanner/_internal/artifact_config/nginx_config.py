@@ -1,25 +1,15 @@
-"""nginx configuration parsing (M4, dossier 0009): `ssl_protocols`, `ssl_ciphers`,
-`ssl_ecdh_curve`, `ssl_dhparam` and `ssl_conf_command`, with nginx's inheritance and its
-`include` directive.
+"""nginx config parser (M4, dossier 0009).
 
-nginx's grammar is small and regular — a directive is a name, arguments and either `;` or a
-`{ ... }` block; `#` starts a comment; arguments may be single- or double-quoted — so this is
-a real tokenizer and recursive-descent parser, not a line scan. That matters for the shapes a
-line scan gets wrong: a directive and its block on separate lines, several directives on one
-line, a `;` inside a quoted cipher string, an `include` splicing another file's directives
-into the middle of a `server` block.
+Directives: `ssl_protocols`, `ssl_ciphers`, `ssl_ecdh_curve`, `ssl_dhparam`,
+`ssl_conf_command`, and `include`.
 
-**Inheritance.** `ssl_*` directives set in `http` (or `stream`) apply to every `server` that
-does not set them itself; a `server` that sets one replaces it. The findings are therefore
-emitted per `server` block with its *effective* settings, and identical servers collapse into
-one finding group. A configuration with no `server` block at all (a `conf.d/ssl.conf` snippet
-holding bare directives) is reported as the one group it is.
-
-**What is not claimed.** An absent `ssl_protocols` produces no protocol finding: nginx's
-default differs between releases, and the scanner reports what the file says.
-
-**Hostile input.** Token count, nesting depth and include depth are bounded; an unterminated
-quote or block ends the parse with whatever was read, never an exception.
+- A real tokenizer and recursive-descent parser, so multi-line directives,
+  several per line, quoted `;` and mid-block includes are handled.
+- `ssl_*` in `http`/`stream` is inherited by each `server` unless overridden.
+  Findings are per `server` with effective settings; identical servers merge.
+  A file with no `server` block is one group.
+- An absent `ssl_protocols` is not reported (the default varies by release).
+- Tokens, nesting and include depth are bounded; bad input ends the parse, never raises.
 """
 
 from __future__ import annotations

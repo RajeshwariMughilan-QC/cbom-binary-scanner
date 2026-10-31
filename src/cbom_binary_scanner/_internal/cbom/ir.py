@@ -1,9 +1,7 @@
-"""The version-independent CBOM intermediate representation (architecture
-doc §12: "keep [the internal data model] independent and put a thin,
-replaceable adapter at the output boundary"). Nothing here knows a real
-CycloneDX field name — that knowledge lives only in `cyclonedx_16.py`/
-`cyclonedx_17.py`. `compiler.py` builds this from a `ScanResult`; those two
-adapter modules read it.
+"""Version-independent CBOM intermediate representation.
+
+Knows no CycloneDX field names. Built by `compiler.py`, read by
+`cyclonedx_16.py` and `cyclonedx_17.py`.
 """
 
 from __future__ import annotations
@@ -13,26 +11,13 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class CbomOccurrence:
-    """One source location a component was found at — maps directly onto
-    CycloneDX's real `component.evidence.occurrences[]` field (confirmed
-    against the actual 1.6/1.7 schema before this was designed, not
-    assumed): `location` (a rendered containment-chain path, e.g.
-    `"app.jar!/BOOT-INF/lib/bcprov.jar!/AESEngine.class"`), `line`,
-    `offset`, `symbol` (a function/method name).
+    """One place a component was found; maps to CycloneDX `evidence.occurrences[]`.
 
-    `evidence_type`/`producer_module` are carried through from the source
-    `EvidenceRecord` (see `compiler.py::_to_occurrence`) so that when
-    `collapse.py` merges multiple records with the same hypothesis into one
-    `CbomComponent`, each individual occurrence still says how it was found
-    (`"static"`/`"runtime-observed"`/`"ml-heuristic"`) and which module
-    found it (`"M2"`/`"M3"`/`"M4"`/...) — collapsing assets must never mean
-    losing the ability to tell a consumer which findings were static vs.
-    dynamically observed. CycloneDX's real `occurrences[]` schema
-    (`additionalProperties: false`) has no dedicated field for either, so
-    the CycloneDX 1.6/1.7 adapters (`cyclonedx_16.py`/`cyclonedx_17.py`)
-    pack both into the schema's genuine free-text `additionalContext`
-    field rather than inventing a non-compliant property — the internal
-    JSON view (`to_dict()` here) exposes them as normal typed fields."""
+    - `location`: containment path, e.g. `app.jar!/BOOT-INF/lib/bcprov.jar!/AESEngine.class`.
+    - `line`, `offset`, `symbol`: position and function/method name.
+    - `evidence_type`, `producer_module`: how and by which module it was found, so a
+      merged component still shows static vs. runtime findings. The CycloneDX
+      adapters write these to `additionalContext`."""
 
     location: str
     line: int | None = None
@@ -46,6 +31,18 @@ class CbomOccurrence:
     member: str | None = None
     evidence_type: str | None = None
     producer_module: str | None = None
+    # How this occurrence was found and what it says about use -- the "why"
+    # a reviewer needs to accept or reject it. No CycloneDX field holds any of
+    # these (`identity.methods[]` would, but demands a numeric confidence this
+    # scanner does not invent), so the adapters fold them into
+    # `additionalContext` alongside `evidence_type`/`producer_module`.
+    address: int | None = None
+    tier: str | None = None
+    method: str | None = None
+    confidence: str | None = None
+    usage: str | None = None
+    usage_basis: str | None = None
+    referenced_by: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -57,26 +54,23 @@ class CbomOccurrence:
             "member": self.member,
             "evidence_type": self.evidence_type,
             "producer_module": self.producer_module,
+            "address": self.address,
+            "tier": self.tier,
+            "method": self.method,
+            "confidence": self.confidence,
+            "usage": self.usage,
+            "usage_basis": self.usage_basis,
+            "referenced_by": list(self.referenced_by),
         }
 
 
 @dataclass(frozen=True)
 class CbomComponent:
-    """One cryptographic asset, ready for either CycloneDX adapter or the
-    internal JSON view. `asset_type` is `"algorithm"` / `"certificate"` /
-    `"related-crypto-material"` / `"protocol"` (M4 populates the latter
-    three, see `compiler.py`) — kept as a field, not a constant, matching
-    ADR 0006's own forward-looking design (a future M4-backed certificate/
-    protocol asset needs no IR redesign, just a new value here plus adapter
-    handling, which is exactly what M4 adds).
+    """One cryptographic asset, ready for a CycloneDX adapter or internal JSON.
 
-    The `certificate_*`/`related_material_*`/`protocol_*` fields are only
-    ever populated together as a group, mutually exclusive with the
-    `primitive`/`algorithm_family`/`curve`/... algorithm-specific group above
-    them and with each other — which group is populated is determined by
-    `asset_type`, not enforced at the type level (a single flat dataclass,
-    matching this file's existing style, rather than a tagged union that
-    would ripple through every adapter's field access)."""
+    `asset_type` is `algorithm`, `certificate`, `related-crypto-material` or `protocol`.
+    It decides which field group is filled: algorithm fields, `certificate_*`,
+    `related_material_*` or `protocol_*`. The groups are mutually exclusive."""
 
     bom_ref: str
     name: str
@@ -127,6 +121,18 @@ class CbomComponent:
     # itself and *used by* something else, and there is no field for the
     # second relationship — so it travels as a `cbom:` property.
     referenced_by: tuple[str, ...] = ()
+    # The strongest `usage` across the occurrences, with the occurrence's own
+    # basis, and the rule that produced `confidence` -- so the component says
+    # on its face whether the code is called or only linked, and why it is
+    # rated what it is.
+    usage: str | None = None
+    usage_basis: str | None = None
+    confidence_basis: str | None = None
+    # The optional Ghidra pass (`--ghidra`): this asset's call sites -- one per crypto call, with
+    # its API, caller, address and parameters (cbom/parameters.py) -- and each parameter field
+    # once across them (`key_size`: `4096 bits`). Empty when the pass did not run or found none.
+    call_sites: tuple[dict[str, object], ...] = ()
+    parameter_summary: tuple[tuple[str, str], ...] = ()
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -166,13 +172,17 @@ class CbomComponent:
             "protocol_disabled_features": list(self.protocol_disabled_features),
             "protocol_weaknesses": list(self.protocol_weaknesses),
             "referenced_by": list(self.referenced_by),
+            "usage": self.usage,
+            "usage_basis": self.usage_basis,
+            "confidence_basis": self.confidence_basis,
+            "parameter_summary": dict(self.parameter_summary),
+            "call_sites": list(self.call_sites),
         }
 
 
 @dataclass(frozen=True)
 class CbomCoverage:
-    """One coverage flag as the CBOM reports it. `detail` names files by
-    containment path, never by a local extraction path."""
+    """One coverage flag in the CBOM. `detail` uses containment paths, not local paths."""
 
     flag: str
     detail: str | None
@@ -191,10 +201,20 @@ class CbomDocument:
     "incomplete" when any coverage gap fired, otherwise "unknown" — a static
     scan can find what is there, never prove nothing else is."""
 
+    # The Ghidra pass (`--ghidra`), when it ran: one run record per binary (status, time, Go
+    # release), the call sites no component matches (a TLS config, a curve by name), and the
+    # crypto calls no rule interprets -- each with its raw arguments.
+    parameter_runs: tuple[dict[str, object], ...] = ()
+    unmatched_call_sites: tuple[dict[str, object], ...] = ()
+    unclassified_crypto_calls: tuple[dict[str, object], ...] = ()
+
     def to_dict(self) -> dict[str, object]:
         return {
             "components": [c.to_dict() for c in self.components],
             "subject_name": self.subject_name,
             "coverage": [{"flag": c.flag, "detail": c.detail, "gap": c.gap} for c in self.coverage],
             "aggregate": self.aggregate,
+            "parameter_runs": list(self.parameter_runs),
+            "unmatched_call_sites": list(self.unmatched_call_sites),
+            "unclassified_crypto_calls": list(self.unclassified_crypto_calls),
         }

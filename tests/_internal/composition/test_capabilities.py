@@ -1,7 +1,6 @@
-"""``capabilities_for`` against real version pairs on each side of a real,
-hand-citable cutover (OpenSSL 3.5.0, wolfSSL 5.7.4/5.8.0), plus the honest
-"unresolved" outcomes for an unparseable/unknown version and for
-``version=None``."""
+"""Tests for `capabilities_for` across cutovers (OpenSSL 3.5.0, wolfSSL 5.7.4/5.8.0).
+
+Also covers unresolved results for unknown versions and `version=None`."""
 
 from __future__ import annotations
 

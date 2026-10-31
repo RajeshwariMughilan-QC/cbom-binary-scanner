@@ -1,25 +1,13 @@
-"""What to run, and whether this host can honestly run it — the validating
-step between a caller's stated intent and any process being launched.
+"""Validate a caller's observation request into a runnable plan, or refuse it.
 
-`ObservationRequest` is caller intent; `DynamicPlanBuilder` is the only place
-that decides whether that intent is runnable *here*. When it isn't, that is a
-`CoverageRecord` in the returned plan, never an exception and never a silent
-skip: `specs=()` with a populated `refusals` is a normal, successful return,
-and it is what makes "dynamic analysis found nothing" distinguishable from
-"dynamic analysis never ran".
+`ObservationRequest` is intent; `DynamicPlanBuilder` decides if it can run
+here. A refusal is a `CoverageRecord` in the plan, never an exception, so
+"found nothing" differs from "never ran".
 
-**`scan()` never invents a launch command.** The caller names what to run;
-this module validates and enriches it. That is a safety property, not a
-convenience one — the alternative is a scanner that executes binaries it
-found inside someone's archive because it guessed at an entry point.
-Auto-derivation, if it ever lands, becomes a second strategy producing the
-same `DynamicPlan` and passing through the same checks below, rather than a
-parallel path around them.
+The scanner never invents a launch command: the caller names what to run.
+Executing guessed entry points from someone's archive would be unsafe.
 
-Pure logic: no subprocess, no eBPF, no privilege needed to *evaluate* a plan
-(only to run one). That is what keeps this module portable and fully
-testable on any OS — see `runner.py`'s docstring for the same reasoning
-applied to the lifecycle.
+Pure logic (no subprocess, eBPF or privilege), so it is testable on any OS.
 """
 
 from __future__ import annotations
@@ -99,12 +87,7 @@ DEFAULT_POLICY = SandboxPolicy(
 
 @dataclass(frozen=True)
 class HostCapabilities:
-    """What this host can actually do, established once before any launch.
-
-    Separated from the checks that consume it so a test can state a host
-    outright instead of simulating one, and so `observe()` can report the
-    same facts in a preflight without running anything.
-    """
+    """What this host can do, detected once. Tests can state it directly."""
 
     posix_sandbox: bool
     privileged: bool
@@ -123,26 +106,16 @@ class HostCapabilities:
 
     @property
     def has_sandbox(self) -> bool:
-        """Whether *any* `ports.SandboxRunner` implementation can launch a
-        target here. Two exist: `PosixProcessOrchestrator` and
-        `WindowsProcessOrchestrator`. A host with neither cannot run dynamic
-        analysis at all, whatever else it has."""
+        """True if a `SandboxRunner` (POSIX or Windows orchestrator) can launch here."""
         return self.posix_sandbox or self.windows_sandbox
 
     @classmethod
     def detect(cls) -> HostCapabilities:
-        """`ecapture_binary` comes from `$ECAPTURE_BINARY` — the same
-        variable the collector's own privileged test already uses, so there
-        is one way to name a build, not two.
+        """Detect host capabilities.
 
-        `privileged` is a euid-0 check, deliberately not a `CAP_BPF`
-        capability probe: reading a thread's effective capability set needs
-        either `libcap` or `/proc/self/status` parsing, and getting that
-        subtly wrong would produce a *confidently* wrong answer. Root is the
-        condition the eCapture spike actually validated under. A capability
-        probe can refine this later; until then a non-root host with
-        `CAP_BPF` is reported as unprivileged, which fails toward a refusal
-        rather than toward a run that cannot work.
+        - `ecapture_binary`: from `$ECAPTURE_BINARY`.
+        - `privileged`: euid 0. A `CAP_BPF` probe is not used (easy to get wrong);
+          a non-root host with `CAP_BPF` is treated as unprivileged.
         """
         geteuid = getattr(os, "geteuid", None)
         return cls(
@@ -158,27 +131,16 @@ class HostCapabilities:
 
 
 def _frida_available() -> bool:
-    """Whether the optional `frida` package is importable.
-
-    `importlib.util.find_spec` rather than an import: this runs during plan
-    evaluation, which must stay free of side effects — importing frida spins
-    up its own machinery, and a *plan* should be evaluable without loading an
-    instrumentation toolkit into the scanner's own process.
-    """
+    """True if `frida` is importable (checked with `find_spec`, without importing it)."""
     return importlib.util.find_spec("frida") is not None
 
 
 def _ptrace_scope() -> int | None:
-    """Linux's Yama `ptrace_scope`, or `None` where the knob does not exist
-    (every non-Linux host, and Linux built without Yama).
+    """Yama `ptrace_scope`, or `None` if absent (non-Linux, or no Yama).
 
-    Why this matters, and why it is not simply "needs root": at the default
-    `ptrace_scope=1` a process may still attach to its own *descendants*, and
-    the sandbox always launches the target as a child of the scanner. So
-    Frida collection works unprivileged in the normal case — the value only
-    becomes blocking at 2 (admin-only) or 3 (nobody), which
-    `_check_host` turns into an explicit refusal rather than an attach that
-    fails thirty seconds later.
+    At the default 1, attaching to a descendant is allowed, and the target is
+    always our child, so Frida works unprivileged. Values 2 or 3 block it and are
+    refused up front.
     """
     try:
         raw = Path("/proc/sys/kernel/yama/ptrace_scope").read_text(encoding="utf-8")
@@ -192,15 +154,10 @@ def _ptrace_scope() -> int | None:
 
 @dataclass(frozen=True)
 class ObservationRequest:
-    """What the caller wants observed. Deliberately *not* a `WorkloadSpec`:
-    it carries no `workload_id`, no resolved paths and no module hints,
-    because those are conclusions this module reaches, not inputs it trusts.
+    """What the caller wants observed. Not a `WorkloadSpec`: ids, paths and hints are derived here.
 
-    ``target`` names which file inside the scanned artifact to run, as a
-    containment-chain render (e.g. ``"app.tar!/usr/bin/client"``); ``None``
-    means the scanned artifact itself. Resolving it to a concrete extracted
-    path is the caller's job (the pipeline knows the extraction tree; this
-    module deliberately does not).
+    `target` names the file to run by containment path (`app.tar!/usr/bin/client`);
+    `None` means the scanned artifact. The pipeline resolves it to a real path.
     """
 
     launch: tuple[str, ...]
@@ -240,9 +197,7 @@ class ObservationRequest:
 
 @dataclass(frozen=True)
 class DynamicPlan:
-    """The builder's whole output. `specs=()` with a populated `refusals` is
-    a successful "this cannot run here, and here is exactly why" — the shape
-    that keeps an un-run analysis from looking like an empty one."""
+    """Builder output. `specs=()` with `refusals` means "cannot run here, and why"."""
 
     specs: tuple[WorkloadSpec, ...]
     module_hint: str | None
@@ -262,14 +217,11 @@ def build_plan(
     evidence: tuple[EvidenceRecord, ...] = (),
     host: HostCapabilities | None = None,
 ) -> DynamicPlan:
-    """Validate and enrich `request` into a runnable plan, or refuse it with
-    reasons.
+    """Validate `request` into a plan, or refuse it with reasons.
 
-    `sandbox_root` bounds where a launch command may point — the extraction
-    tree during a scan, the artifact's own directory for a standalone
-    `observe()`. Checks run in order of cost and of how conclusively they
-    settle the question, and every refusal that is *blocking* suppresses the
-    spec while still being reported alongside any advisory ones.
+    `sandbox_root` bounds the launch command (the extraction tree, or the
+    artifact's directory). Checks run cheapest first; blocking refusals drop the
+    spec, and all refusals are reported.
     """
     resolved_host = host if host is not None else HostCapabilities.detect()
     refusals: list[CoverageRecord] = []
@@ -309,9 +261,7 @@ def _check_host(
     host: HostCapabilities,
     refusals: list[CoverageRecord],
 ) -> bool:
-    """Returns True when the host blocks the run. Checked first and without
-    touching the filesystem: a Windows caller should get an immediate,
-    explicit answer, not an attach failure thirty seconds into a run."""
+    """True if the host blocks the run. Checked first, without filesystem access."""
     blocking = False
     if not host.has_sandbox:
         refusals.append(
@@ -366,12 +316,9 @@ def _check_device(
     host: HostCapabilities,
     refusals: list[CoverageRecord],
 ) -> bool:
-    """A device run needs frida, and only Frida can collect on one.
+    """A device run needs frida, and only Frida can collect on a device.
 
-    eBPF is refused rather than ignored: eCapture attaches to the host
-    kernel, so pointing it at a process on a phone would observe the host
-    and report it as the target — the worst kind of wrong answer, because it
-    looks like data.
+    eBPF is refused: it would observe the host kernel and report it as the phone.
     """
     blocking = False
     if not host.frida_available:
@@ -400,14 +347,7 @@ def _check_device(
 
 
 def _check_frida_host(host: HostCapabilities, refusals: list[CoverageRecord]) -> bool:
-    """Frida's host requirements, which are deliberately *not* eBPF's.
-
-    No privilege check: the sandbox launches the target as a child of this
-    process, and Yama permits attaching to a descendant at the default
-    `ptrace_scope=1`. Requiring root here would refuse the exact case this
-    collector exists to serve — an unprivileged host that the eBPF path
-    already turns away.
-    """
+    """Frida host requirements. No privilege needed (the target is our descendant)."""
     blocking = False
     if not host.frida_available:
         refusals.append(
@@ -443,13 +383,9 @@ def _resolve_launch(
     sandbox_root: Path,
     refusals: list[CoverageRecord],
 ) -> tuple[str, ...] | None:
-    """Substitute `{artifact}`, then prove the resulting command names a real
-    executable inside `sandbox_root`.
+    """Substitute `{artifact}` and require `launch[0]` to be an executable inside `sandbox_root`.
 
-    The containment check is the load-bearing one: without it a request could
-    point `launch[0]` at any binary on the host and this module would happily
-    hand it to a sandbox that runs it. A scan may execute what the scan
-    itself extracted, and nothing else.
+    A scan may run only what it extracted, never arbitrary host binaries.
     """
     if not request.launch:
         refusals.append(
@@ -515,9 +451,7 @@ def _resolve_runtime(
     artifact_path: Path,
     refusals: list[CoverageRecord],
 ) -> RuntimeKind | None:
-    """The caller's declared runtime wins; otherwise infer it from the same
-    content-based router the static pipeline uses, so dynamic and static
-    analysis can never disagree about what a file is."""
+    """The declared runtime, or one inferred by the static pipeline's router."""
     if request.runtime is not None:
         return request.runtime
     try:
@@ -548,10 +482,9 @@ def _check_collector_matrix(
     runtime: RuntimeKind,
     refusals: list[CoverageRecord],
 ) -> bool:
-    """Every requested collector must be able to serve the resolved runtime.
-    Refused here rather than attempted: an eBPF collector pointed at a .NET
-    target would attach to a CLR host process and observe nothing, which
-    reads as "no crypto found" instead of "wrong collector"."""
+    """Refuse collectors that cannot serve the target's runtime.
+
+    E.g. eBPF on a .NET target would see nothing and look like "no crypto"."""
     if not request.collectors:
         refusals.append(
             CoverageRecord(
@@ -578,15 +511,10 @@ def _check_collector_matrix(
 
 
 def _check_peer(request: ObservationRequest, refusals: list[CoverageRecord]) -> bool:
-    """Validates the *form* of `peer`, and nothing more.
+    """Validate the form of `peer` only.
 
-    Note what this deliberately does not do: infer whether the target is a
-    client or a server in order to decide whether a stub TLS peer is
-    warranted. Nothing in static evidence distinguishes the two reliably — a
-    binary that links OpenSSL and calls `SSL_new` looks identical either way
-    — so inferring it would be a guess dressed as a decision. The caller
-    declares the role by choosing `peer`; this module only rejects a value
-    it could not act on.
+    Client vs. server cannot be inferred from static evidence, so the caller
+    declares it by choosing `peer`.
     """
     peer = request.peer
     if peer in _VALID_PEER_VALUES:
@@ -605,14 +533,9 @@ def _check_peer(request: ObservationRequest, refusals: list[CoverageRecord]) -> 
 
 
 def _module_hint(sandbox_root: Path) -> str | None:
-    """The OpenSSL-family shared object to point eCapture's `--libssl` at.
+    """The OpenSSL-family shared object for eCapture's `--libssl`, or `None`.
 
-    Found by walking what the scan extracted, because that is where the
-    answer actually is: a shared object present in the tree is the one the
-    target will load. Deterministic (sorted) so two runs of the same
-    artifact produce the same hint and therefore comparable coverage
-    records; `None` when the tree contains no such module, which is a fact
-    `_note_static_linking` then interprets.
+    Found in the extracted tree, sorted for deterministic results.
     """
     candidates: list[Path] = []
     for path in sorted(sandbox_root.rglob("*")):
@@ -635,14 +558,10 @@ def _note_static_linking(
     evidence: tuple[EvidenceRecord, ...],
     refusals: list[CoverageRecord],
 ) -> None:
-    """Advisory, never blocking. Fires only in the exact condition the flag
-    documents: static evidence says an OpenSSL-family implementation is
-    present, there is no shared object to hook, *and* eBPF is not available
-    on this host — the case where Frida cannot cheaply reach a statically
-    linked, stripped library and reporting parity would be a lie.
+    """Advisory flag when OpenSSL is present but not as a shared object and eBPF is unavailable.
 
-    With eBPF available the same situation is fine (offset resolution is
-    precisely what the eCapture path exists for), so nothing is recorded.
+    Frida cannot easily hook a statically linked, stripped library. With eBPF
+    available, no flag is needed.
     """
     if module_hint is not None:
         return
@@ -678,10 +597,7 @@ def _has_openssl_family_evidence(evidence: tuple[EvidenceRecord, ...]) -> bool:
 
 
 def _workload_id(artifact_sha256: str, launch: tuple[str, ...], timeout_seconds: int) -> str:
-    """Deterministic, so the same artifact + command + budget produces the
-    same id on every run — which is what makes two coverage records and two
-    audit records comparable across scans. A random uuid would make every
-    run look like a different workload."""
+    """Deterministic id from artifact, command and budget, so runs are comparable."""
     digest = hashlib.sha256()
     digest.update(artifact_sha256.encode("utf-8"))
     for part in launch:

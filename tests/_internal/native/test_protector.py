@@ -1,7 +1,4 @@
-"""Hand-built synthetic markers only — no real Themida/VMProtect sample is
-available in this environment (both are paid commercial tools). See
-protector.py's module docstring and docs/native-tiers.md for the caveat
-this implies about detection accuracy against real protected binaries."""
+"""Protector tests on synthetic markers only (no Themida/VMProtect samples available)."""
 
 from __future__ import annotations
 
@@ -37,8 +34,7 @@ def test_ordinary_bytes_are_not_flagged() -> None:
 
 
 def test_real_upx_packed_binary_is_not_misdetected_as_a_protector() -> None:
-    """Cross-check against Phase 3's real UPX fixture: compression and
-    VM-protection are different things and must not be conflated."""
+    """A UPX-packed binary is not detected as protected."""
     fixture = Path(__file__).parent.parent.parent / "fixtures" / "native" / "packed_upx_ls"
     data = fixture.read_bytes()
     assert detect_protector(data) is None

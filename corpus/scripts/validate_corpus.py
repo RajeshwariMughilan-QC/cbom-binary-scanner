@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Validates a built corpus: every manifest entry must exist on disk and hash
-to the value recorded at build time. Run after `make corpus` / `make corpus-smoke`.
+"""Check that every corpus manifest entry exists and matches its recorded hash.
 
-Exit codes: 0 = valid, 1 = missing/corrupt artifact, 2 = manifest not found
-(corpus hasn't been built yet).
+Run after `make corpus` / `make corpus-smoke`.
+Exit codes: 0 valid, 1 missing or corrupt artifact, 2 manifest not found.
 """
 
 from __future__ import annotations

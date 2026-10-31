@@ -1,10 +1,7 @@
-"""Dynamic-run coverage — the record that makes "not observed" interpretable
-instead of a shrug (architecture doc §10, M6.10; merged plan Phase 6).
+"""Dynamic-run coverage: what makes "not observed" interpretable (architecture doc §10).
 
-`DynamicCoverage` is the raw, per-run fact sheet a `ports.WorkloadRunner`
-produces. `coverage_flags_for` turns it into the `evidence.CoverageFlag`
-entries the rest of the pipeline already knows how to carry — the same
-honesty-contract mechanism M0-M5 use, not a parallel one.
+A `ports.WorkloadRunner` produces `DynamicCoverage`; `coverage_flags_for`
+turns it into ordinary `evidence.CoverageFlag` records.
 """
 
 from __future__ import annotations
@@ -16,11 +13,7 @@ from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord
 
 @dataclass(frozen=True)
 class DynamicCoverage:
-    """What actually happened during one dynamic-analysis run of one
-    target. Every field is a fact about the run itself, not an inference —
-    the interpretation rules below are the only place facts turn into
-    conclusions, and they deliberately conclude very little.
-    """
+    """Facts about one dynamic run. Interpreted only by `coverage_flags_for`."""
 
     workload_id: str
     entry_points_invoked: tuple[str, ...]
@@ -57,18 +50,13 @@ class DynamicCoverage:
 
 
 def coverage_flags_for(coverage: DynamicCoverage) -> tuple[CoverageRecord, ...]:
-    """The `evidence.CoverageFlag` records a `DynamicCoverage` implies.
+    """Coverage flags implied by `coverage`.
 
-    Interpretation rules (architecture doc §10, carried forward exactly):
-    a hook that fired promotes a finding elsewhere (not this function's
-    concern — that's the correlator's job once `normalize.py` exists); a
-    hook that stayed silent supports no conclusion at all and gets no flag
-    here; only genuine gaps in the run itself — an attach failure, a
-    killed-on-budget truncation, a crashed agent, a dropped event — are
-    flagged. A failed workload is reported as partial, not absent, coverage —
-    but by `observe._workload_failure_flags`, one level up, which knows the
-    run is being merged into a `ScanResult` and that an unflagged empty
-    result there would read as "observed, nothing found" (ADR 0009).
+    Rules (architecture doc §10):
+    - A hook that fired: handled by the correlator, not here.
+    - A hook that stayed silent: no conclusion, no flag.
+    - Run gaps (attach failure, budget kill, agent crash, dropped events): flagged.
+    A failed workload is flagged as partial by `observe._workload_failure_flags` (ADR 0009).
     """
     flags: list[CoverageRecord] = []
     for failure in coverage.attach_failures:

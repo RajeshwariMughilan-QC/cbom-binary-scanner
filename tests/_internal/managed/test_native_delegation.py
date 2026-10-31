@@ -1,8 +1,8 @@
-"""Native-delegation detector tests against the real CryptoUsage.class
-fixture (`native byte[] nativeEncrypt(...)` + `static { System.loadLibrary(
-"nativecrypto"); }` — exactly the same-class convention this module
-detects), plus hand-built fixtures for the unresolved-argument and
-no-co-occurrence cases CryptoUsage.java doesn't happen to exercise.
+"""Native-delegation tests on `CryptoUsage.class`, plus hand-built cases.
+
+The fixture has `native byte[] nativeEncrypt(...)` and
+`static { System.loadLibrary("nativecrypto"); }`. Hand-built cases cover an
+unresolved argument and no co-occurrence.
 """
 
 from __future__ import annotations

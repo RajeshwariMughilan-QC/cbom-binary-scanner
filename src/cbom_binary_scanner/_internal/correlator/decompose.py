@@ -1,44 +1,26 @@
-"""Rule 6 ("decompose composites") — `SHA256withRSA` becomes two linked
-components, hash and signature, because the migration implications differ
-for each (a hash weakness and a signature-scheme break are different risks
-with different remediations).
+"""Rule 6: split composites like `SHA256withRSA` into hash and signature assets.
 
-The table below is the standard, real JCA `Signature` algorithm naming
-convention (`<hash>with<sig>`) — every entry is a name real code actually
-uses, including `SHA256withRSA`/`SHA256withECDSA`/`SHA512withRSA`/
-`SHA512withECDSA`, the exact composite names the real BouncyCastle jar
-validation (Phase 5, ADR 0004) found. Not exhaustive of every JCA signature
-algorithm (RSASSA-PSS's `SHA256withRSAandMGF1` form and the SHA-3 family
-aren't included) — extending it is adding a table row, not a redesign.
+The two halves carry different risks. The table follows JCA `<hash>with<sig>`
+naming (not exhaustive: no PSS/MGF1 or SHA-3 forms yet).
 
-Hash halves are normalized to the hyphenated canonical form (`SHA256` ->
-`SHA-256`) used elsewhere in this project (`native/constants.py`'s SHA-256
-constant scan, `MessageDigest.getInstance("SHA-256")` in JCA itself) — the
-JCA `Signature` naming convention omits the hyphen, but a decomposed hash
-component must use the same spelling other tiers already use, or it would
-never merge with independently-found evidence for the same hash algorithm.
-
-**Merges, not just splits, and the cross-reference survives the merge.** A
-composite's hash/signature halves are merged into any already-collapsed
-asset for that same algorithm (e.g. a `SHA256withRSA` finding's `RSA` half
-merges with an independently-found `KeyPairGenerator.getInstance("RSA")`
-asset) rather than sitting alongside it as a duplicate. Critically, when a
-half merges into a pre-existing asset, that asset keeps *its own* original
-`asset_id` — so the sibling half's `composite_with` reference is filled in
-*after* both halves have been inserted (`_link`, below), pointing at
-whichever `asset_id` actually survived, never a synthetic id that got
-discarded by a merge. Confidence for a merge reuses `collapse.py`'s
-`confidence_from_tiers` — the exact same corroboration math a
-freshly-collapsed asset uses, not separate, drifting logic.
+- Hash names are hyphenated (`SHA256` -> `SHA-256`) to match other producers.
+- A half merges into an existing asset for the same algorithm, which keeps
+  its `asset_id`. `composite_with` links are set afterwards (`_link`), so
+  they point at surviving ids.
+- Merge confidence uses `collapse.confidence_from_tiers`.
 """
 
 from __future__ import annotations
 
 from dataclasses import replace
 
-from cbom_binary_scanner._internal.correlator.collapse import confidence_from_tiers
+from cbom_binary_scanner._internal.correlator.collapse import (
+    AssetKey,
+    asset_key,
+    merge_assets,
+)
 from cbom_binary_scanner._internal.correlator.schema import CryptographicAsset
-from cbom_binary_scanner._internal.evidence import SpecificAlgorithm, hypothesis_name
+from cbom_binary_scanner._internal.evidence import SpecificAlgorithm
 
 _COMPOSITE_SIGNATURE_ALGORITHMS: dict[str, tuple[str, str]] = {
     "MD5withRSA": ("MD5", "RSA"),
@@ -57,35 +39,9 @@ _COMPOSITE_SIGNATURE_ALGORITHMS: dict[str, tuple[str, str]] = {
     "SHA512withECDSA": ("SHA-512", "ECDSA"),
 }
 
-_Key = tuple[type, str, int | None, str | None]
 
-
-def _identity(asset: CryptographicAsset) -> _Key:
-    return (
-        type(asset.hypothesis),
-        hypothesis_name(asset.hypothesis),
-        asset.key_size,
-        asset.curve,
-    )
-
-
-def _merge(existing: CryptographicAsset, incoming: CryptographicAsset) -> CryptographicAsset:
-    merged_tiers = tuple(
-        sorted(set(existing.producer_tiers) | set(incoming.producer_tiers), key=lambda t: t.value)
-    )
-    merged_occurrences = tuple(
-        dict.fromkeys((*existing.occurrences, *incoming.occurrences))
-    )  # de-duplicate, preserve first-seen order
-    merged_composite_with = tuple(
-        dict.fromkeys((*existing.composite_with, *incoming.composite_with))
-    )
-    return replace(
-        existing,
-        confidence=confidence_from_tiers(merged_tiers),
-        producer_tiers=merged_tiers,
-        occurrences=merged_occurrences,
-        composite_with=merged_composite_with,
-    )
+def _identity(asset: CryptographicAsset) -> AssetKey:
+    return asset_key(asset.hypothesis, asset.key_size, asset.curve, asset.mode)
 
 
 def _next_id(counter: list[int]) -> str:
@@ -94,19 +50,19 @@ def _next_id(counter: list[int]) -> str:
 
 
 def decompose_composites(assets: tuple[CryptographicAsset, ...]) -> tuple[CryptographicAsset, ...]:
-    result: dict[_Key, CryptographicAsset] = {}
-    order: list[_Key] = []
+    result: dict[AssetKey, CryptographicAsset] = {}
+    order: list[AssetKey] = []
     id_counter = [0]
 
     def _insert(asset: CryptographicAsset, *, mint_new_id: bool) -> None:
         key = _identity(asset)
         if key in result:
-            result[key] = _merge(result[key], asset)
+            result[key] = merge_assets(result[key], asset)
             return
         result[key] = replace(asset, asset_id=_next_id(id_counter)) if mint_new_id else asset
         order.append(key)
 
-    def _link(key_a: _Key, key_b: _Key) -> None:
+    def _link(key_a: AssetKey, key_b: AssetKey) -> None:
         asset_a, asset_b = result[key_a], result[key_b]
         if asset_b.asset_id not in asset_a.composite_with:
             result[key_a] = replace(
@@ -126,23 +82,20 @@ def decompose_composites(assets: tuple[CryptographicAsset, ...]) -> tuple[Crypto
         hash_name, signature_name = composite
         # The key size and curve belong to the signature half: SHA256withRSA over a
         # 2048-bit key is a 2048-bit RSA and a SHA-256 with no key at all.
-        hash_key: _Key = (SpecificAlgorithm, hash_name, None, None)
-        signature_key: _Key = (SpecificAlgorithm, signature_name, asset.key_size, asset.curve)
-        _insert(
-            replace(
-                asset,
-                hypothesis=SpecificAlgorithm(name=hash_name),
-                composite_with=(),
-                key_size=None,
-                curve=None,
-            ),
-            mint_new_id=True,
+        hash_half = replace(
+            asset,
+            hypothesis=SpecificAlgorithm(name=hash_name),
+            composite_with=(),
+            key_size=None,
+            curve=None,
+            mode=None,
         )
-        _insert(
-            replace(asset, hypothesis=SpecificAlgorithm(name=signature_name), composite_with=()),
-            mint_new_id=True,
+        signature_half = replace(
+            asset, hypothesis=SpecificAlgorithm(name=signature_name), composite_with=()
         )
-        _link(hash_key, signature_key)
-        _link(signature_key, hash_key)
+        _insert(hash_half, mint_new_id=True)
+        _insert(signature_half, mint_new_id=True)
+        _link(_identity(hash_half), _identity(signature_half))
+        _link(_identity(signature_half), _identity(hash_half))
 
     return tuple(result[key] for key in order)

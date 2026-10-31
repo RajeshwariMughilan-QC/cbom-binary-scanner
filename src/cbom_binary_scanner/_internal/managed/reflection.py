@@ -1,26 +1,11 @@
-"""Phase 5 Step 3 — the reflection detector.
+"""Detect unresolved reflective class loads (`Class.forName`).
 
-`Class.forName(...)` bypasses `resolver.py`'s call-site scan entirely: it
-loads *some* class dynamically, and if that class turns out to be a JCA
-provider/algorithm implementation, ordinary static analysis of the reflected
-class name is the only way to know. When the class-name argument resolves
-to a literal (via the same bounded value-flow engine `resolver.py` uses,
-`flow.py`), we know exactly what was loaded and no separate finding is
-needed — the "usual" call-site logic already has full information. When it
-*doesn't* resolve, staying silent is the failure mode this module exists to
-prevent: a reflective crypto call that goes undetected reads as "no crypto
-here," a false negative dressed up as a clean scan. So an unresolvable
-reflective load emits a low-confidence, family-only finding
-(`FamilyOnlyTier.REFLECTION_UNVERIFIED`) — honestly stating "reflection
-happened, target unknown" rather than staying silent or guessing what was
-loaded.
+If the class name resolves to a literal (via `flow.py`), normal call-site
+analysis covers it. If not, staying silent would look like "no crypto", so a
+low-confidence `FamilyOnlyTier.REFLECTION_UNVERIFIED` finding is emitted.
 
-The class-name argument is always argument 0 of both real `Class.forName`
-overloads (`Class.forName(String)` and `Class.forName(String, boolean,
-ClassLoader)`) — `flow.py`'s real operand-stack simulation locates it
-correctly regardless of how the trailing `boolean`/`ClassLoader` arguments
-were constructed, the same fix that let `resolver.py` drop its old
-one-/two-string-argument-only restriction.
+The class name is argument 0 of both `forName` overloads; `flow.py` finds it
+however the other arguments were built.
 """
 
 from __future__ import annotations
@@ -50,8 +35,7 @@ _UNVERIFIED_REFLECTION_FAMILY = "reflective class load (target unresolved)"
 
 
 def _find_unresolved_reflective_loads(method: ParsedMethod, resolve_chain: ResolveChain) -> int:
-    """Count of `Class.forName(...)` call sites in `method` whose class-name
-    argument could not be resolved to a literal."""
+    """Number of `Class.forName` calls in `method` whose class name is not a known literal."""
     unresolved = 0
     for _idx, insn, stack_before in simulate(method.instructions, resolve_chain):
         if insn.kind is not InsnKind.INVOKE or insn.member is None:
@@ -81,10 +65,7 @@ def analyze_reflection(
     artifact_path: str,
     containment_chain: tuple[str, ...],
 ) -> ReflectionResult:
-    """Flag every unresolvable `Class.forName(...)` call site across every
-    class parsed from one containment unit. `classes` must all come from the
-    same unit, matching `resolver.analyze_managed_classes`'s contract — the
-    same bounded cross-class chain resolution is reused here."""
+    """Flag unresolved `Class.forName` calls across all classes of one containment unit."""
     methods_by_class: dict[str, dict[tuple[str, str], ParsedMethod]] = {
         c.this_class: {(m.name, m.descriptor): m for m in c.methods} for c in classes
     }

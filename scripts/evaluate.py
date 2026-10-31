@@ -1,44 +1,19 @@
 #!/usr/bin/env python3
-"""X3 — the evaluation harness. What does the scanner actually find?
+"""X3 evaluation harness: recall on stripped builds.
 
-The project has never had an accuracy number of its own. `scorecard.py` says
-why, and it is right: *"a library's documentation describes its API surface,
-not which constants survive `-O2` into a stripped archive"*, so it measures
-baseline diffs instead of recall. A diff catches regressions; it cannot say
-how good the scanner is.
-
-**The way through is to stop looking for an external list and derive ground
-truth from the artifact.** For an *unstripped* build, the symbol table is an
-authoritative inventory of what was compiled in: `AES_encrypt` present means
-AES is there, and no `mlkem`/`kyber` symbol among 8,075 means ML-KEM is not.
-That second argument is what proved six confident PQC detections false (D14),
-and it held.
-
-Then the corpus does the rest. It builds every library **stripped and
-unstripped from identical source**, so:
+Ground truth comes from the artifact itself. The corpus builds each library
+stripped and unstripped from the same source:
 
     ground truth  <- the unstripped member's symbol table
-    measurement   -> run detection against the stripped twin
+    measurement   -> detection on the stripped twin
 
-Same code, same compiler, same flags, symbols removed. Recall on the stripped
-twin is the number that matters, because that is the artifact a customer ships.
+Limits:
+- Symbol-based truth undercounts: inlined or internal primitives have no symbol.
+- It measures what is compiled in, not what is reachable (that is M6).
+- Token-to-ref matching is generous (`_matches`): `sha256` = `sha-256`,
+  `ml_kem` covers `ml-kem-768`.
 
-**Read the number with these limits, which are real.**
-
-- Symbol-derived truth **undercounts**. An inlined or fully-internal primitive
-  leaves no symbol, so it is absent from the denominator even though it is in
-  the binary. Recall against this truth is therefore optimistic about coverage
-  of *nameable* algorithms and silent about unnameable ones.
-- It says what is **compiled in**, not what is reachable. That is a different
-  question and M6 answers it.
-- Matching a symbol token to a registry ref is a normalisation, not an
-  identity: `sha256` and `sha-256` are the same algorithm under different
-  spellings, and `ml_kem` covers `ml-kem-768`. The rule is stated in
-  `_matches` and is deliberately generous, because a strict rule would report
-  spelling differences as misses and bury the real ones.
-
-The miss list is the point. An aggregate percentage hides which algorithms are
-invisible; the names are the work queue.
+The list of misses is the main output.
 
     python scripts/evaluate.py                 # summary + misses
     python scripts/evaluate.py --markdown
@@ -100,12 +75,9 @@ _ALIASES: dict[str, frozenset[str]] = {
 
 
 def _matches(truth_token: str, found_ref: str) -> bool:
-    """Whether a detection satisfies a ground-truth token.
+    """True if a detection matches a ground-truth token (prefix match both ways).
 
-    Prefix matching in both directions, so `ml_kem` is satisfied by
-    `ml-kem-768` and `sha256` by `sha-256`. Generous on purpose: a strict
-    equality rule reports spelling and parameter-set differences as misses,
-    which buries the real ones under noise.
+    `ml_kem` matches `ml-kem-768`; `sha256` matches `sha-256`.
     """
     if found_ref in _ALIASES.get(truth_token, frozenset()):
         return True

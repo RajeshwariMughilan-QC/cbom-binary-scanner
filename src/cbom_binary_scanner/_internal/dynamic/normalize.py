@@ -1,34 +1,14 @@
-"""Turns a validated `DynamicEvent` into an `EvidenceRecord` the existing
-correlator (M7) already knows how to consume — the piece that makes M6's
-output actually reach the CBOM rather than stopping at the collector.
+"""Turn a validated `DynamicEvent` into an `EvidenceRecord` for the correlator.
 
-Two mappings, chosen by what the event actually resolved, never by what
-would look most complete:
+- Resolved algorithm -> `SpecificAlgorithm` (`build_algorithm_evidence`).
+- Only a negotiated TLS version/suite -> `ProtocolConfig`
+  (`build_protocol_evidence`), marked `RUNTIME_OBSERVED` to distinguish it
+  from M4's configured TLS.
+- Neither -> `None`; the caller records a coverage fact.
 
-- An event carrying a resolved **algorithm** name becomes a
-  `SpecificAlgorithm` hypothesis via `build_algorithm_evidence`.
-- An event carrying only a negotiated **TLS version/suite** becomes a
-  `ProtocolConfig` hypothesis via `build_protocol_evidence` — the same
-  hypothesis type M4 uses for *configured* TLS, distinguished from it by
-  `evidence_type=RUNTIME_OBSERVED` rather than by a parallel type. That
-  configured-vs-negotiated distinction is the whole point of the finding
-  (architecture doc §10: the negotiated answer does not exist until two
-  systems talk), and it stays visible in the output.
-- An event with neither returns `None`. An operation with no resolved
-  algorithm and no protocol parameters is a real observation, but it is not
-  a claim about any *named* cryptographic asset, and there is no honest
-  hypothesis type for "something cryptographic happened here" — inventing
-  one would be exactly the over-specification `evidence.py`'s type split
-  exists to prevent. The caller records a coverage fact instead.
-
-Why `RUNTIME_OBSERVED` needs no special-casing in the correlator: it scores
-`VERY_HIGH` unconditionally in `confidence.py`'s table, and the correlator's
-collapse step escalates by taking the max — so "runtime-observed outranks
-every static evidence type" (architecture doc §10, rule 1) already holds by
-construction, without a rule that names it. Rule 2 (`invoked: unobserved`
-never downgrades a static finding) holds the same way: nothing in the
-correlator reads `InvokedStatus` at all, so an unobserved event cannot
-lower anything — it rides along as the annotation it is meant to be.
+The correlator needs no special case: `RUNTIME_OBSERVED` always scores
+VERY_HIGH and collapse takes the max, and nothing reads `InvokedStatus`, so
+an unobserved event never lowers a static finding.
 """
 
 from __future__ import annotations
@@ -74,13 +54,9 @@ def to_evidence(
     artifact_path: str,
     containment_chain: tuple[str, ...] = (),
 ) -> EvidenceRecord | None:
-    """`None` when the event resolved neither an algorithm nor any protocol
-    parameter — see module docstring.
+    """Evidence for `event`, or `None` if it resolved no algorithm or protocol parameter.
 
-    `artifact_path` is supplied by the caller rather than taken from the
-    event: a `DynamicEvent` carries `artifact_sha256` (identity) but no
-    path, because a collector watching a live process knows what it
-    observed, not where the scanned artifact sits in a containment chain.
+    `artifact_path` comes from the caller: events carry the artifact's hash, not its path.
     """
     location = Location(
         file=event.location.module_path,
@@ -130,12 +106,9 @@ def to_evidence(
 
 
 def _crypto_parameters(event: DynamicEvent) -> CryptoParameters:
-    """Maps the subset of `DynamicParameters` that `CryptoParameters` can
-    hold. `group`/`kdf_name`/`tls_version`/`cipher_suite`/`provider` have no
-    `CryptoParameters` field — the first two are simply not representable
-    yet, and the rest are carried by the `ProtocolConfig` hypothesis itself
-    for TLS events, so nothing is silently lost that this schema has a place
-    for."""
+    """The `DynamicParameters` fields that fit `CryptoParameters`.
+
+    TLS fields travel in the `ProtocolConfig`; `group` and `kdf_name` have no field yet."""
     return CryptoParameters(
         key_size=event.parameters.key_size_bits,
         curve=event.parameters.curve,

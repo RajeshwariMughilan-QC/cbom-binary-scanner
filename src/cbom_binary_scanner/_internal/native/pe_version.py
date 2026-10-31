@@ -1,21 +1,13 @@
-"""PE `VERSIONINFO` resource: the version a Windows DLL declares for itself.
+"""Read a PE `VERSIONINFO` resource: the version a Windows DLL declares.
 
-A Windows linker places the `VS_VERSIONINFO` structure in the resource tree
-under type `RT_VERSION` (16). Its layout is documented by Microsoft
-("VS_VERSIONINFO structure", "VS_FIXEDFILEINFO structure", "StringFileInfo",
-"StringTable" and "String" on Microsoft Learn): every node is
-`wLength, wValueLength, wType, szKey (UTF-16, NUL-terminated)`, padded to a
-32-bit boundary, then its value, padded again, then its children. The root's
-value is a `VS_FIXEDFILEINFO` (signature `0xFEEF04BD`); its `StringFileInfo`
-child holds one `StringTable` per language, whose `String` children are the
-`ProductName`/`ProductVersion`/`FileVersion`/`CompanyName` pairs Explorer
-shows.
+Layout (Microsoft Learn: VS_VERSIONINFO, VS_FIXEDFILEINFO, StringFileInfo,
+StringTable, String): each node is `wLength, wValueLength, wType, szKey`
+(UTF-16, NUL-terminated), 32-bit padded, then value, then children. The root
+value is `VS_FIXEDFILEINFO` (signature `0xFEEF04BD`); `StringFileInfo` holds
+`ProductName`, `ProductVersion`, `FileVersion`, `CompanyName` per language.
 
-This is the principled source for a Windows library's version: a vendor
-statement in a fixed place, rather than the nearest bare `X.Y.Z` literal to
-a symbol (the heuristic that once read "Nettle 1.3" out of an unrelated
-number). Hostile input: every offset is bounds-checked, recursion is
-depth-limited and the walk is capped, so a malformed resource yields `None`.
+This is the vendor's own statement, more reliable than a nearby `X.Y.Z`.
+All offsets are bounds-checked and recursion is limited; bad input gives `None`.
 """
 
 from __future__ import annotations
@@ -23,7 +15,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from cbom_binary_scanner._internal.dispatch.pe_structure import parse_pe_headers, rva_to_offset
+from cbom_binary_scanner._internal.native.binary_image import ImageFormat, read_image
 
 _RESOURCE_DIRECTORY_INDEX = 2
 _RT_VERSION = 16
@@ -35,8 +27,7 @@ _MAX_ENTRIES = 256
 
 @dataclass(frozen=True)
 class PeVersionInfo:
-    """The version resource's string table (first language) and the binary
-    file/product versions from `VS_FIXEDFILEINFO`."""
+    """String table (first language) and file/product versions from `VS_FIXEDFILEINFO`."""
 
     strings: dict[str, str]
     file_version: str | None
@@ -98,11 +89,13 @@ def _parse_node(
 
 
 def _version_resource(data: bytes) -> bytes | None:
-    headers = parse_pe_headers(data)
-    if headers is None or len(headers.data_directories) <= _RESOURCE_DIRECTORY_INDEX:
+    image = read_image(data)
+    if image is None or image.format is not ImageFormat.PE:
         return None
-    rva, size = headers.data_directories[_RESOURCE_DIRECTORY_INDEX]
-    base = rva_to_offset(rva, headers.sections) if rva and size else None
+    if len(image.data_directories) <= _RESOURCE_DIRECTORY_INDEX:
+        return None
+    rva, size = image.data_directories[_RESOURCE_DIRECTORY_INDEX]
+    base = image.rva_to_offset(rva) if rva and size else None
     if base is None:
         return None
 
@@ -129,7 +122,7 @@ def _version_resource(data: bytes) -> bytes | None:
             if data_entry + 8 > len(data):
                 return None
             data_rva, data_size = struct.unpack_from("<II", data, data_entry)
-            offset = rva_to_offset(data_rva, headers.sections)
+            offset = image.rva_to_offset(data_rva)
             if offset is None or offset + data_size > len(data):
                 return None
             return data[offset : offset + data_size]
@@ -149,8 +142,7 @@ def _fixed_version(value: bytes, most: int, least: int) -> str | None:
 
 
 def parse_pe_version_info(data: bytes) -> PeVersionInfo | None:
-    """The `VERSIONINFO` resource of a PE image, or `None` when the image
-    has none or it does not parse."""
+    """The PE's `VERSIONINFO` resource, or `None` if absent or unparseable."""
     resource = _version_resource(data)
     if resource is None:
         return None

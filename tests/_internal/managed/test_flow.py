@@ -1,12 +1,7 @@
-"""Direct tests for the operand-stack simulator (`flow.py`) — the dup/swap
-family's real stack-manipulation semantics, underflow handling, and the
-`new`/`dup`/`invokespecial <init>` object-construction idiom the simulator
-exists to correctly account for. `test_resolver.py`/`test_reflection.py`/
-`test_native_delegation.py` cover this indirectly through their own
-call-site-resolution scenarios; these tests exercise `simulate()` and
-`find_argument_candidates()` directly, including opcodes no real
-`CryptoUsage.class`/BouncyCastle call site happens to use (`dup2`, `pop`,
-`swap`).
+"""Direct tests for the JVM stack simulator (`flow.py`).
+
+Covers `dup`/`swap`/`pop` semantics, underflow, and `new`/`dup`/`invokespecial`,
+including opcodes the real fixtures do not use (`dup2`, `pop`, `swap`).
 """
 
 from __future__ import annotations

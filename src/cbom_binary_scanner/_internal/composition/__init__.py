@@ -1,7 +1,7 @@
-"""M5 (Software Composition Analysis) — identify which third-party crypto
-library and version is present in a scanned artifact, then map that to which
-algorithms it implements. See docs/composition-fingerprinting.md and
-docs/decisions/0007-composition-fingerprinting-scope.md for the design and
-scope rationale."""
+"""M5: software composition analysis.
+
+Identifies third-party crypto libraries and versions, and maps them to the
+algorithms they implement. Design: docs/composition-fingerprinting.md,
+docs/decisions/0007-composition-fingerprinting-scope.md."""
 
 from __future__ import annotations

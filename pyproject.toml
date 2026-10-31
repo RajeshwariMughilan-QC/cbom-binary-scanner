@@ -22,6 +22,10 @@ dependencies = [
     # parses is hostile input and XXE/billion-laughs protection for the
     # Android Network Security Config XML parser is not optional.
     "defusedxml>=0.7",
+    # The primary ELF/PE reader (native/image_lief.py, dossier 0016) and the
+    # Mach-O reader. Apache-2.0, vendor/lief-licence. Ships py.typed and full
+    # .pyi stubs, so no mypy override is needed.
+    "lief>=1.0.0",
 ]
 
 [project.scripts]
@@ -43,6 +47,10 @@ dev = [
     # Independent RC2 implementation for the constant-table known-answer tests
     # (tests/_internal/x1/test_primitive_tables.py); the test skips without it.
     "pycryptodomex>=3.20",
+    # Independent .NET metadata parser (MIT) the metadata reader is checked
+    # against (tests/_internal/managed/test_dotnet_metadata_dnfile.py, dossier
+    # 0017); the test skips without it.
+    "dnfile>=0.18.0",
 ]
 # Dynamic analysis (M6). Optional because a scan never needs it: with
 # `dynamic=None` the static path is byte-identical and this package is
@@ -65,21 +73,15 @@ certs = [
 android = [
     "androguard>=4.1.4",
 ]
-macho = [
-    # Ships its own py.typed marker + full .pyi stubs (confirmed against
-    # the installed package) — no mypy override needed, unlike every other
-    # optional native-parsing dependency here.
-    "lief>=1.0.0",
-]
 # N3c (instruction-operand constants, docs/research/0006). Capstone is BSD,
 # verified in docs/research/0001; wheels for every platform this targets.
 disasm = [
     "capstone>=5.0.6,<6",
 ]
 # Every quality gate needs the *complete* optional-dependency set, not just
-# `dev`. Measured, not assumed — in a `.[dev]`-only environment `mypy` reports
-# 15 `import-not-found` errors (`lief`, `cryptography`, `pycdlib`, `zstandard`
-# have no `ignore_missing_imports` override, deliberately: they ship real
+# `dev`. Measured, not assumed — in a `.[dev]`-only environment `mypy` reported
+# 15 `import-not-found` errors while `lief` was still an extra (`cryptography`,
+# `pycdlib`, `zstandard` have no `ignore_missing_imports` override, deliberately: they ship real
 # types) and `pytest` reports 33 failures, because the suite asserts against
 # real installations rather than mocks by design — see
 # `test_lief_available_reflects_real_installation` /
@@ -92,7 +94,7 @@ disasm = [
 # Recursive self-reference so README, Makefile, and CI all install one name and
 # cannot drift out of sync — that drift is exactly what left CI's `typecheck`
 # and `test` jobs red while every local gate reported green.
-all = ["cbom-binary-scanner[archives,certs,android,macho,disasm]"]
+all = ["cbom-binary-scanner[archives,certs,android,disasm]"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cbom_binary_scanner"]

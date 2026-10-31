@@ -1,16 +1,11 @@
-"""``find_library_fingerprints`` against real compiled fixtures wherever
-this project's corpus already has them: OpenSSL, wolfSSL, libsodium,
-mbedTLS, BoringSSL (real `.a` static libraries this project's own Docker
-pipeline built — see `corpus/build/manifest.json`), plus Botan, LibTomCrypt,
-GnuTLS, and NSS (real, official, pre-built Debian/Ubuntu `.deb` packages —
-a different but equally real provenance, fetched and SHA-256-verified by
-`corpus/scripts/fetch_deb_fixtures.py`; see `corpus/build/deb_fixtures_manifest.json`
-and `docs/decisions/0007-composition-fingerprinting-scope.md`). The only
-places a hand-built byte string still stands in are documented per-test: the
-"other side" of a PQC cutover this corpus has no real fixture for (no real
-OpenSSL >=3.5.0 or wolfSSL <5.7.4 build exists here), and the bare-version
-discard-rule unit tests, which are deliberately synthetic because they test
-the *absence* of a real library's symbol, not its presence."""
+"""Tests for `find_library_fingerprints` on real binaries.
+
+- Corpus builds: OpenSSL, wolfSSL, libsodium, mbedTLS, BoringSSL
+  (`corpus/build/manifest.json`).
+- Debian/Ubuntu `.deb`s: Botan, LibTomCrypt, GnuTLS, NSS (fetched and
+  verified by `corpus/scripts/fetch_deb_fixtures.py`).
+Hand-built bytes are used only where no real build exists (the other side of
+a PQC cutover) and for the bare-version discard rules."""
 
 from __future__ import annotations
 
@@ -51,13 +46,9 @@ _deb_fixtures_required = pytest.mark.skipif(
 
 @_corpus_required
 def test_real_openssl_stripped_fixture_yields_high_confidence_version() -> None:
-    """Uses the *stripped* variant: confirmed directly (this session, via
-    byte-offset inspection) that the unstripped gcc-O0 build's real banner
-    ("OpenSSL 3.3.2 3 Sep 2024") sits past `_SCAN_WINDOW_BYTES` (offset
-    5045742 > 4 MiB) — an honest, accepted miss per the same bounded-window
-    policy `dispatch/router.py` already documents, not a bug. The stripped
-    build is smaller and puts the same real banner inside the window
-    (offset 2641478), giving a real end-to-end HIGH-confidence proof."""
+    """Stripped OpenSSL: the banner is inside the 4 MiB window, so the version is HIGH confidence.
+
+    The unstripped build's banner is at offset 5,045,742, past the window."""
     data = _OPENSSL_STRIPPED_A.read_bytes()
     fingerprints = find_library_fingerprints(data)
     openssl = next(fp for fp in fingerprints if fp.name == "OpenSSL")
@@ -68,9 +59,7 @@ def test_real_openssl_stripped_fixture_yields_high_confidence_version() -> None:
 
 @_corpus_required
 def test_real_openssl_unstripped_fixture_falls_back_to_symbol_only_beyond_the_window() -> None:
-    """The honest degrade case for the same real library: the unstripped
-    build's banner is beyond the scan window, so only the symbol-only LOW
-    fallback fires — not a crash, not a wrong version."""
+    """Unstripped OpenSSL: banner past the window, so only a LOW symbol-only fingerprint."""
     data = _OPENSSL_A.read_bytes()
     fingerprints = find_library_fingerprints(data)
     openssl = next(fp for fp in fingerprints if fp.name == "OpenSSL")
@@ -80,13 +69,9 @@ def test_real_openssl_unstripped_fixture_falls_back_to_symbol_only_beyond_the_wi
 
 
 def test_openssl_3_5_0_banner_gives_high_confidence_pqc_cutover_side() -> None:
-    """No real compiled OpenSSL >=3.5.0 fixture exists in this corpus (only
-    openssl-3.3.2 is pinned — see corpus/recipes.py) — per the plan's
-    sanctioned fallback, this uses the exact confirmed real literal cited
-    from OpenSSL's own release ("OpenSSL 3.5.0 8 Apr 2025") as a pure
-    regex-level unit test, not a synthetic guess. The "below cutover" side
-    is proven against a real compiled binary above; only this "above"
-    side lacks one."""
+    """The OpenSSL 3.5.0 banner ("OpenSSL 3.5.0 8 Apr 2025") gives the PQC side of the cutover.
+
+    No real 3.5.0 build exists here, so this tests the regex on the real literal."""
     data = b"garbage-prefix\x00OpenSSL 3.5.0 8 Apr 2025\x00garbage-suffix"
     fingerprints = find_library_fingerprints(data)
     openssl = next(fp for fp in fingerprints if fp.name == "OpenSSL")
@@ -96,12 +81,7 @@ def test_openssl_3_5_0_banner_gives_high_confidence_pqc_cutover_side() -> None:
 
 @_corpus_required
 def test_real_wolfssl_fixture_yields_high_confidence_version_not_the_toolchain_stamp() -> None:
-    """Confirms the toolchain-comment collision fix (scanner.py's
-    `_is_toolchain_comment_noise`): this real fixture's GCC `.comment`
-    section literally contains a bare-semver-shaped false match
-    ("11.4.0", from "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0") that
-    sorts earlier in the file than wolfSSL's real "5.7.4" — without the
-    fix, this test fails by reporting "11.4.0" as wolfSSL's version."""
+    """wolfSSL reports 5.7.4, not "11.4.0" from the GCC `.comment` stamp."""
     data = _WOLFSSL_A.read_bytes()
     fingerprints = find_library_fingerprints(data)
     wolfssl = next(fp for fp in fingerprints if fp.name == "wolfSSL")
@@ -111,11 +91,7 @@ def test_real_wolfssl_fixture_yields_high_confidence_version_not_the_toolchain_s
 
 
 def test_wolfssl_5_7_3_bare_version_with_symbol_gives_high_confidence_below_cutover_side() -> None:
-    """No real wolfSSL <5.7.4 fixture is pinned in this corpus (only
-    v5.7.4-stable — see corpus/recipes.py) — the "at/above cutover" side is
-    proven against the real fixture above; this "below" side uses a
-    hand-built byte string containing a real corroborating symbol name
-    (`wolfSSL_lib_version`), per the plan's sanctioned fallback."""
+    """wolfSSL 5.7.3 (below cutover), hand-built with the real `wolfSSL_lib_version` symbol."""
     data = b"\x00wolfSSL_lib_version\x00" + b"\x005.7.3\x00"
     fingerprints = find_library_fingerprints(data)
     wolfssl = next(fp for fp in fingerprints if fp.name == "wolfSSL")
@@ -143,15 +119,7 @@ def test_real_mbedtls_fixture_yields_high_confidence_version_no_pqc_cutover_mode
 
 @_corpus_required
 def test_real_boringssl_fixture_is_attributed_and_does_not_double_attribute_openssl() -> None:
-    """BoringSSL is API-compatible with OpenSSL by design, so its real
-    compiled library also exports OpenSSL-named symbols
-    (`EVP_EncryptUpdate` et al., confirmed present in this same fixture) —
-    without the discriminator, this binary would also produce a spurious
-    LOW-confidence "OpenSSL" fingerprint alongside the correct BoringSSL
-    one. `library_profiles.py`'s own docstring explains why the real
-    discriminator is the "BoringSSL" name literal, not the
-    OPENSSL_IS_BORINGSSL macro originally proposed (which never appears in
-    a compiled binary at all)."""
+    """BoringSSL is identified, with no extra OpenSSL fingerprint from its OpenSSL-named symbols."""
     data = _BORINGSSL_A.read_bytes()
     fingerprints = find_library_fingerprints(data)
     names = [fp.name for fp in fingerprints]
@@ -160,9 +128,7 @@ def test_real_boringssl_fixture_is_attributed_and_does_not_double_attribute_open
 
 
 def test_stripped_negative_control_produces_no_fingerprint_not_a_crash() -> None:
-    """A real binary with no crypto-library banner or symbol at all — the
-    same negative-control fixture `test_pipeline.py`/`test_metadata.py`
-    already use as this project's proven "no crypto here" ground truth."""
+    """The no-crypto negative control gives no fingerprint and no error."""
     data = (_NATIVE_FIXTURES / "libexample_elf_x86_64.so").read_bytes()
     assert find_library_fingerprints(data) == ()
 
@@ -179,10 +145,7 @@ def test_stripped_negative_control_produces_no_fingerprint_not_a_crash() -> None
 def test_bare_version_libraries_need_a_corroborating_symbol_in_the_same_window(
     symbol: bytes, version: bytes
 ) -> None:
-    """A bare X.Y.Z literal with no corroborating symbol anywhere in the
-    window is discarded, not misattributed — proven both ways: absent the
-    symbol, no fingerprint fires for that library at all; with it present,
-    a HIGH-confidence fingerprint does."""
+    """A bare X.Y.Z needs a corroborating symbol: without it nothing; with it HIGH."""
     version_only = b"\x00" + version + b"\x00"
     without_symbol = find_library_fingerprints(version_only)
     assert without_symbol == ()
@@ -195,11 +158,7 @@ def test_bare_version_libraries_need_a_corroborating_symbol_in_the_same_window(
 
 @_deb_fixtures_required
 def test_real_gnutls_fixture_yields_high_confidence_version() -> None:
-    """Real official Debian package `libgnutls30t64_3.8.13-1_amd64.deb` —
-    fetched and SHA-256-verified by `fetch_deb_fixtures.py`. The real bare
-    `GNUTLS_VERSION` literal ("3.8.13") and `gnutls_global_init` both sit
-    well inside the 4 MiB scan window in this 2.4 MB `.so`, so the
-    bare-version + symbol-corroboration path fires end to end."""
+    """GnuTLS 3.8.13 (`libgnutls30t64_3.8.13-1_amd64.deb`): bare version + symbol, HIGH."""
     data = _GNUTLS_SO.read_bytes()
     fingerprints = find_library_fingerprints(data)
     gnutls = next(fp for fp in fingerprints if fp.name == "GnuTLS")
@@ -209,10 +168,7 @@ def test_real_gnutls_fixture_yields_high_confidence_version() -> None:
 
 
 def test_gnutls_full_banner_hand_built_fixture() -> None:
-    """Documents the exact confirmed `GNUTLS_VERSION` macro shape in
-    isolation, independent of the real fixture's surrounding noise (the real
-    `.so` above also proves this path — see
-    `test_real_gnutls_fixture_yields_high_confidence_version`)."""
+    """The `GNUTLS_VERSION` literal shape in isolation."""
     data = b"\x00gnutls_global_init\x00\x003.8.9\x00"
     fingerprints = find_library_fingerprints(data)
     gnutls = next(fp for fp in fingerprints if fp.name == "GnuTLS")
@@ -221,11 +177,7 @@ def test_gnutls_full_banner_hand_built_fixture() -> None:
 
 @_deb_fixtures_required
 def test_real_nss_fixture_yields_high_confidence_two_component_version() -> None:
-    """Real official Debian package `libnss3_3.127-1_amd64.deb`. Confirms
-    the NSS-specific fix noted in docs/decisions/0007: NSS's real
-    `NSS_VERSION` macro is genuinely two-component ("3.127"), unlike every
-    other bare-version library here — this is the real value, not a
-    hand-built approximation of it."""
+    """NSS (`libnss3_3.127-1_amd64.deb`) reports the two-component version "3.127"."""
     data = _NSS_SO.read_bytes()
     fingerprints = find_library_fingerprints(data)
     nss = next(fp for fp in fingerprints if fp.name == "NSS")
@@ -235,8 +187,7 @@ def test_real_nss_fixture_yields_high_confidence_two_component_version() -> None
 
 
 def test_nss_full_banner_hand_built_fixture() -> None:
-    """Documents the exact confirmed `NSS_VERSION` macro shape in isolation
-    (the real `.so` above also proves this path)."""
+    """The `NSS_VERSION` literal shape in isolation."""
     data = b"\x00NSS_Init\x00\x003.125\x00"
     fingerprints = find_library_fingerprints(data)
     nss = next(fp for fp in fingerprints if fp.name == "NSS")
@@ -245,17 +196,9 @@ def test_nss_full_banner_hand_built_fixture() -> None:
 
 @_deb_fixtures_required
 def test_real_botan_fixture_falls_back_to_symbol_only_beyond_the_window() -> None:
-    """Real official Debian package `libbotan-2-19_2.19.5+dfsg-4_amd64.deb`.
-    Confirmed by direct byte-offset inspection this session: this real,
-    unstripped 6 MB `.so`'s actual `"Botan 2.19.5"` banner sits at offset
-    4903576 — past `_SCAN_WINDOW_BYTES` (4 MiB) — while
-    `botan_version_string` (the FFI symbol) sits at offset 294909, well
-    inside it. The honest result is the same degrade path
-    `test_real_openssl_unstripped_fixture_falls_back_to_symbol_only_beyond_the_window`
-    already proves for OpenSSL's own unstripped build: symbol-only, LOW
-    confidence, no invented version. (No `strip` tool was available in this
-    environment to produce a stripped variant that would bring the real
-    banner inside the window — see docs/decisions/0007.)"""
+    """Botan 2.19.5 (`libbotan-2-19_2.19.5+dfsg-4_amd64.deb`): symbol-only, LOW, no version.
+
+    The banner is at offset 4,903,576 (past 4 MiB); `botan_version_string` is at 294,909."""
     data = _BOTAN_SO.read_bytes()
     fingerprints = find_library_fingerprints(data)
     botan = next(fp for fp in fingerprints if fp.name == "Botan")
@@ -265,10 +208,7 @@ def test_real_botan_fixture_falls_back_to_symbol_only_beyond_the_window() -> Non
 
 
 def test_botan_full_banner_hand_built_fixture() -> None:
-    """Proves the HIGH-confidence within-window path using the exact real,
-    confirmed `BOTAN_FULL_VERSION_STRING` shape ("Botan %s" %
-    short_version_string) — the real fixture above can't reach this path
-    directly since its actual banner sits past the scan window."""
+    """The `BOTAN_FULL_VERSION_STRING` shape ("Botan <version>") gives HIGH within the window."""
     data = b"\x00botan_version_string\x00Botan 3.6.1\x00"
     fingerprints = find_library_fingerprints(data)
     botan = next(fp for fp in fingerprints if fp.name == "Botan")
@@ -278,12 +218,7 @@ def test_botan_full_banner_hand_built_fixture() -> None:
 
 @_deb_fixtures_required
 def test_real_libtomcrypt_fixture_yields_high_confidence_version() -> None:
-    """Real official Ubuntu package
-    `libtomcrypt1_1.18.2+dfsg-7build2_amd64.deb`. This `.so` is small enough
-    (911 KB) that the real `crypt_build_settings` literal
-    ("LibTomCrypt 1.18.2 (www.libtom.net)\\n") sits well inside the scan
-    window — a real end-to-end HIGH-confidence proof, unlike Botan's larger
-    build above."""
+    """LibTomCrypt 1.18.2 (`libtomcrypt1_1.18.2+dfsg-7build2_amd64.deb`): banner in window, HIGH."""
     data = _LIBTOMCRYPT_SO.read_bytes()
     fingerprints = find_library_fingerprints(data)
     ltc = next(fp for fp in fingerprints if fp.name == "LibTomCrypt")
@@ -293,8 +228,7 @@ def test_real_libtomcrypt_fixture_yields_high_confidence_version() -> None:
 
 
 def test_libtomcrypt_full_banner_hand_built_fixture() -> None:
-    """Documents the exact confirmed `crypt_build_settings` literal shape in
-    isolation (the real `.so` above also proves this path)."""
+    """The `crypt_build_settings` literal shape in isolation."""
     data = b"\x00LibTomCrypt 1.18.2 (www.libtom.net)\n\x00"
     fingerprints = find_library_fingerprints(data)
     ltc = next(fp for fp in fingerprints if fp.name == "LibTomCrypt")

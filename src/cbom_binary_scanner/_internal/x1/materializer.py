@@ -1,14 +1,11 @@
-"""Generates every plausible storage-layout variant of a big-integer
-constant from its mathematical value — the reason a naive byte search finds
-roughly half of real implementations (handoff doc §7.5): different
-libraries store the same field prime with different limb widths, different
-limb orderings, in Montgomery form (in which the literal prime never
-appears at all), or in a reduced radix specific to one curve family.
+"""Generate the storage layouts of a big-integer constant.
 
-Every function here is a pure transform from ``int`` to ``bytes`` — no
-hidden state, independently testable against values computed a different
-way in the test file (never by calling this module's own functions to
-"verify" themselves).
+Libraries store the same value with different limb widths and orders, in
+Montgomery form, or in curve-specific radixes, so a naive byte search finds
+about half of implementations.
+
+Every function is a pure `int -> bytes` transform. Tests check them against
+independently computed values.
 """
 
 from __future__ import annotations
@@ -48,9 +45,7 @@ def to_montgomery_le64_limbs(value: int, modulus: int, num_limbs: int) -> bytes:
 
 
 def to_radix_51(value: int) -> bytes:
-    """5 limbs of 51 bits (2^255 total), each limb stored as a full 64-bit
-    little-endian word with the top 13 bits unused — the representation
-    used by Curve25519 "donna"-style and amd64-optimised implementations."""
+    """5 x 51-bit limbs, each a 64-bit LE word (Curve25519 donna / amd64 style)."""
     mask = (1 << 51) - 1
     limbs = []
     remaining = value
@@ -61,9 +56,7 @@ def to_radix_51(value: int) -> bytes:
 
 
 def to_radix_25_5(value: int) -> bytes:
-    """10 limbs alternating 26/25 bits (5*26 + 5*25 = 255 total), each
-    stored as a 32-bit little-endian word — the representation used by the
-    original ref10 Curve25519 implementation."""
+    """10 limbs of alternating 26/25 bits, each a 32-bit LE word (ref10 Curve25519)."""
     bit_widths = (26, 25, 26, 25, 26, 25, 26, 25, 26, 25)
     limbs = []
     remaining = value
@@ -79,10 +72,7 @@ def materialize(
     representations: tuple[Representation, ...],
     modulus: int | None = None,
 ) -> dict[Representation, bytes]:
-    """Computes only the representations asked for — a profile requests the
-    subset that's meaningful for its constant (e.g. RADIX_51 only makes
-    sense for a Curve25519-family prime), not every representation for
-    every constant."""
+    """Byte encodings of `value` for the requested `representations` only."""
     num_limbs_64 = (byte_length * 8 + 63) // 64
     num_limbs_32 = (byte_length * 8 + 31) // 32
     result: dict[Representation, bytes] = {}

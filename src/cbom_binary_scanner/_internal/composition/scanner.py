@@ -1,11 +1,8 @@
-"""M5's native library fingerprinter — the same symbol-matching mechanism
-``native/api_markers.py`` already uses (``symbol.encode("ascii") in data``,
-no new scanning technique), plus a version-string layer on top of it, over
-``library_profiles.py``'s hand-curated table.
+"""M5 native library fingerprinter.
 
-Reuses ``evidence.py``'s ``Confidence`` (no new confidence enum) and
-``dispatch/router.py``'s existing ``_SCAN_WINDOW_BYTES`` bound (never an
-unbounded regex scan over attacker-controlled data).
+Matches symbol names (as `native/api_markers.py` does) and version strings
+from `library_profiles.py`. Reuses `evidence.Confidence` and is bounded by
+`dispatch/router._SCAN_WINDOW_BYTES`.
 """
 
 from __future__ import annotations
@@ -19,8 +16,7 @@ from cbom_binary_scanner._internal.composition.library_profiles import (
 )
 from cbom_binary_scanner._internal.dispatch.router import _SCAN_WINDOW_BYTES
 from cbom_binary_scanner._internal.evidence import Confidence
-from cbom_binary_scanner._internal.native.elf import parse_elf
-from cbom_binary_scanner._internal.native.pe_imports import parse_pe_imports
+from cbom_binary_scanner._internal.native.binary_image import read_image
 from cbom_binary_scanner._internal.native.pe_version import parse_pe_version_info
 
 # The pair this codebase currently needs to disambiguate (BoringSSL's
@@ -148,25 +144,19 @@ def _is_toolchain_comment_noise(window: bytes, start: int) -> bool:
 
 
 def _is_symbol_version_suffix(window: bytes, start: int) -> bool:
-    """True when ``start`` is not the beginning of its own NUL-terminated
-    string — i.e. the match is the numeric tail of a longer identifier like
-    ``"NSS_3.2"`` or ``"IDN2_0.0.0"`` (real ELF symbol-versioning strings),
-    not a genuine standalone version literal. See the module-level comment
-    above ``_IDENTIFIER_CHAR_BEFORE_MATCH`` for the real collision this
-    guards against."""
+    """True if the match is the tail of a longer string such as `NSS_3.2` (ELF symbol versioning).
+
+    See the comment above `_IDENTIFIER_CHAR_BEFORE_MATCH`."""
     if start == 0:
         return False
     return window[start - 1] in _IDENTIFIER_CHAR_BEFORE_MATCH
 
 
 def _is_followed_by_binary_noise(window: bytes, end: int) -> bool:
-    """True when the short run of bytes after the match contains anything
-    that never appears in real printable text — a real version literal's
-    trailing text (up to its own NUL terminator, however far away that is —
-    LibTomCrypt's real literal has 20+ characters of trailing text before
-    its NUL) is always printable ASCII/whitespace; raw machine-code bytes
-    are not. See the module-level comment above ``_TRAILING_LOOKAHEAD_BYTES``
-    for the real collision this guards against."""
+    """True if the bytes after the match include non-printable data.
+
+    A real version literal is followed by printable text up to its NUL.
+    See the comment above `_TRAILING_LOOKAHEAD_BYTES`."""
     lookahead = window[end : end + _TRAILING_LOOKAHEAD_BYTES]
     nul_index = lookahead.find(b"\x00")
     if nul_index != -1:
@@ -191,10 +181,10 @@ _SYMBOL_DECORATIONS = (b"__imp__", b"__imp_", b"_")
 
 
 def _is_whole_symbol(window: bytes, start: int, needle: bytes) -> bool:
-    """A symbol match must be the whole name. As a raw substring, LibreSSL's
-    `tls_init` matched inside GnuTLS's `gnutls_init` and BoringSSL's
-    `aead_tls_init`, attributing LibreSSL to both. Itanium-mangled needles
-    (`_ZN8CryptoPP`) are length-prefixed and so self-delimiting on the right."""
+    """True if the match is a whole symbol name, not part of a longer one.
+
+    Without this, LibreSSL's `tls_init` matched inside `gnutls_init`.
+    Itanium-mangled needles (`_ZN8CryptoPP`) are already delimited on the right."""
     end = start + len(needle)
     if not needle.startswith(b"_Z") and end < len(window) and window[end] in _SYMBOL_BYTES:
         return False
@@ -221,11 +211,7 @@ def _symbol_offsets(symbols: tuple[str, ...], window: bytes) -> list[int]:
 def _closest_candidate_to_any_symbol(
     candidates: list[re.Match[bytes]], symbol_offsets: list[int]
 ) -> re.Match[bytes]:
-    """Among several equally "standalone" bare-semver candidates (a real,
-    confirmed case — see the module-level comment above this function's
-    call site), the one nearest to a real occurrence of a corroborating
-    symbol is far more likely to be this library's own version literal than
-    an unrelated embedded string that merely happens to look like one."""
+    """Of several bare-semver candidates, the one nearest a corroborating symbol."""
 
     def distance(match: re.Match[bytes]) -> int:
         return min(abs(match.start() - offset) for offset in symbol_offsets)
@@ -279,12 +265,10 @@ def _fingerprint_profile(profile: LibraryProfile, window: bytes) -> LibraryFinge
 
 
 def find_library_fingerprints(data: bytes) -> tuple[LibraryFingerprint, ...]:
-    """Scans ``data[:_SCAN_WINDOW_BYTES]`` for every profile in
-    ``ALL_LIBRARY_PROFILES``. BoringSSL is evaluated before OpenSSL (see
-    that tuple's own ordering comment) so its discriminator can suppress a
-    redundant OpenSSL attribution for the same binary — BoringSSL is
-    API-compatible with OpenSSL by design, so its symbol surface alone would
-    otherwise also satisfy OpenSSL's symbol-only fallback path."""
+    """Match every profile in `ALL_LIBRARY_PROFILES` against `data[:_SCAN_WINDOW_BYTES]`.
+
+    BoringSSL is checked before OpenSSL so it can suppress a duplicate OpenSSL
+    match (BoringSSL exposes the OpenSSL API)."""
     window = data[:_SCAN_WINDOW_BYTES]
     fingerprints: list[LibraryFingerprint] = []
     suppressed: set[str] = set()
@@ -309,21 +293,17 @@ def find_library_fingerprints(data: bytes) -> tuple[LibraryFingerprint, ...]:
 
 
 def _imported_names(data: bytes) -> frozenset[str]:
-    """Names this file *imports* (undefined ELF dynamic symbols, PE import
-    table) — names it uses from another library rather than contains."""
-    if data[:4] == b"\x7fELF":
-        return frozenset(parse_elf(data).imported_symbols)
-    if data[:2] == b"MZ":
-        return frozenset(parse_pe_imports(data).imported_functions)
-    return frozenset()
+    """Names this file imports (undefined ELF dynamic symbols, PE imports)."""
+    image = read_image(data)
+    return frozenset() if image is None else frozenset(image.imported_names)
 
 
 def _drop_imported_only(
     fingerprints: list[LibraryFingerprint], data: bytes, window: bytes
 ) -> list[LibraryFingerprint]:
-    """A symbol-only fingerprint whose every matched symbol is an import is a
-    dependency, not a component: GnuTLS calls `nettle_sha256_init` from
-    libnettle, it does not contain Nettle."""
+    """Drop symbol-only fingerprints whose matched symbols are all imports.
+
+    Calling `nettle_sha256_init` makes Nettle a dependency, not a component."""
     symbol_only = [fp for fp in fingerprints if fp.source == "symbol_marker"]
     if not symbol_only:
         return fingerprints
@@ -361,10 +341,10 @@ def _drop_boringssl_under_named_fork(
 def _apply_pe_version_info(
     fingerprints: tuple[LibraryFingerprint, ...], data: bytes
 ) -> tuple[LibraryFingerprint, ...]:
-    """A Windows DLL that names itself in its `VERSIONINFO` resource states its
-    own version: that replaces any version read off a nearby number. For the
-    *other* libraries in the same image a bare-number version is a guess the
-    resource now contradicts the provenance of, so it is withdrawn."""
+    """Apply a DLL's own `VERSIONINFO` resource.
+
+    It replaces any number-based version for that library, and withdraws
+    number-based versions of other libraries in the same image."""
     if data[:2] != b"MZ":
         return fingerprints
     info = parse_pe_version_info(data)

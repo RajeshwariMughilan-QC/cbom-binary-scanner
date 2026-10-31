@@ -1,19 +1,10 @@
-"""The routing exception table (architecture doc §5/§10), made executable.
+"""Routing table (architecture doc §5, §10).
 
-Identifies a file by its actual content — never by extension, which is
-unreliable and easily spoofed — and emits a **work plan**: a list of
-analyzer targets, not a single choice. Several formats route to more than
-one target simultaneously (mixed-mode .NET assemblies split across managed
-and native; every format still gets considered by M4/artifact-scanning and
-M5/SCA in parallel regardless of what this router decides, per the
-architecture doc's "M2/M3/M4/M5 run in parallel, not as routing
-alternatives" decision — that parallelism is the caller's concern, not this
-router's; this router answers only "is this managed bytecode, native code,
-or both".
+Identifies a file by content, never by extension, and returns a work plan:
+managed, native, or both (mixed-mode .NET). M4 and M5 run on every file
+regardless; that is the caller's job.
 
-Every check here is bounds-checked against the actual byte count read —
-a truncated or hostile file degrades to UNRECOGNIZED_FORMAT, never an
-exception.
+All reads are bounds-checked; bad input gives UNRECOGNIZED_FORMAT, never raises.
 """
 
 from __future__ import annotations
@@ -67,12 +58,9 @@ class AnalyzerTarget(Enum):
 
 @dataclass(frozen=True)
 class RuntimeHint:
-    """Best-effort, non-authoritative metadata about a NATIVE-routed file.
-    Never used for routing itself (routing is structural/magic-byte only) —
-    consumed by later analysis phases (M3) as a hint about which
-    specialised recovery to try first. A false negative here just means the
-    generic native path runs instead of a specialised one; it never causes
-    a file to be dropped from the work plan."""
+    """Hint for M3 about which specialised recovery to try first on a native file.
+
+    Not used for routing. A miss just means the generic path runs."""
 
     go_marker: bool = False
     rust_marker: bool = False
@@ -141,10 +129,10 @@ def _route_pe(path: Path) -> WorkPlan:
 
 
 def route(path: Path, *, display_name: str | None = None) -> WorkPlan:
-    """``display_name`` is how a coverage detail names the file — the
-    containment path the user knows (`app.jar!/lib/x.bin`), not the
-    extraction temp path, which differs every run and leaks a local path
-    into the CBOM."""
+    """Build the work plan for `data`.
+
+    `display_name` is the containment path shown in coverage details
+    (`app.jar!/lib/x.bin`), not the temp extraction path."""
     with path.open("rb") as f:
         head = f.read(_MAGIC_READ_SIZE)
 

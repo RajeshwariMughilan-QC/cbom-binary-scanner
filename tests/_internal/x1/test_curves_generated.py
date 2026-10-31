@@ -1,20 +1,8 @@
-"""Phase 2 gate: the generated curve table is mathematically sound and
-agrees with the constants this project already hand-authored and shipped.
+"""Generated curve table tests (Phase 2).
 
-The plan's rule for tiers we author ourselves is spec + independent
-corroboration + behavioural check. For curve parameters that comes out as:
-
-- **Independent check, not transcription trust.** Every prime-field curve's
-  own generator point is verified against its own curve equation, computed
-  here from `p`, `a`, `b`/`d` — arithmetic this test does itself. A curve
-  whose parameters were mis-transcribed upstream, mis-parsed by the
-  generator, or truncated somewhere in between cannot satisfy its own
-  equation by accident.
-- **Corroboration against what we already trusted.** The eight curve
-  profiles in `profiles.py` were hand-authored from RFC/SEC text and verified
-  independently when they were written. If the generated table disagrees with
-  any of them, one of the two is wrong and neither should ship — so that
-  comparison is a test, not a migration note.
+- Every prime-field curve's generator satisfies its own equation, computed
+  here; mis-transcribed or mis-parsed values cannot pass.
+- The generated values must match the eight hand-authored curve profiles.
 """
 
 from __future__ import annotations
@@ -35,10 +23,7 @@ def _parameters(curve: StandardCurve) -> dict[str, int]:
 
 
 def _verifiable_curves() -> list[StandardCurve]:
-    """Prime-field curves carrying both a generator and the coefficients their
-    form needs. Binary and extension fields are excluded because their
-    arithmetic is not integers mod p — they are named and OID-matched, never
-    claimed to be verified here."""
+    """Prime-field curves with a generator and the needed coefficients (binary fields excluded)."""
     out = []
     for curve in ALL_STANDARD_CURVES:
         if curve.field_type != "Prime":
@@ -65,9 +50,7 @@ def test_the_generated_table_is_not_empty_and_dedups_names() -> None:
 
 
 def test_most_curves_are_verifiable_so_the_check_below_means_something() -> None:
-    """Guards a silent-skip failure: if a parsing change made
-    `_verifiable_curves()` return a handful of curves, every parametrised
-    check below would still pass while verifying almost nothing."""
+    """Most curves are verifiable, so the parametrised check is not vacuous."""
     assert len(_VERIFIABLE) > 100
 
 
@@ -176,10 +159,7 @@ def _hand_authored_constants() -> list[tuple[str, str, int]]:
 def test_generated_parameters_agree_with_the_hand_authored_profiles(
     registry_ref: str, constant_name: str, value: int
 ) -> None:
-    """Independent corroboration in the plan's sense: two derivations of the
-    same number, from different sources, years apart. A disagreement means one
-    is wrong and must be resolved before either ships — never silently
-    preferring the newer one."""
+    """Generated parameters agree with the hand-authored profiles."""
     alias, parameter_name = _PROFILE_TO_GENERATED[(registry_ref, constant_name)]
     generated = _parameters(CURVES_BY_NAME[alias])
 
@@ -189,9 +169,7 @@ def test_generated_parameters_agree_with_the_hand_authored_profiles(
 
 
 def test_every_hand_authored_curve_constant_is_covered_by_the_comparison() -> None:
-    """The mapping above is hand-written, so it can rot. This fails if a
-    profile grows a curve constant nobody added to the cross-check —
-    otherwise a new hand-authored value would ship uncorroborated."""
+    """Every hand-authored curve constant is included in the comparison."""
     curve_families = {
         "weierstrass-curve",
         "montgomery-curve",
@@ -216,9 +194,7 @@ def test_every_hand_authored_curve_constant_is_covered_by_the_comparison() -> No
 def test_the_derived_a24_constants_follow_from_the_generated_coefficient(
     registry_ref: str, alias: str
 ) -> None:
-    """`a24 = (A - 2) / 4` (RFC 7748 §5) — the form implementations store,
-    rather than `A` itself. Checked by deriving it here from the generated
-    `a`, so the hand-authored value is corroborated rather than assumed."""
+    """`a24 = (A - 2) / 4` (RFC 7748 §5) follows from the generated `a`."""
     profile = next(p for p in ALL_PROFILES if p.registry_ref == registry_ref)
     a24 = next(c.value for c in profile.big_integer_constants if c.name == "a24")
     generated_a = _parameters(CURVES_BY_NAME[alias])["a"]
@@ -227,14 +203,10 @@ def test_the_derived_a24_constants_follow_from_the_generated_coefficient(
 
 
 def test_the_ed448_name_collision_stays_pinned() -> None:
-    """Two different curves, one popular name — pinned so a future rename or
-    remapping cannot quietly swap them.
+    """Ed448 maps to std-curves' `Ed448-Goldilocks`, not its `Ed448`.
 
-    RFC 8032 §5.2's Ed448 (the one implementations mean) is untwisted with
-    `d = -39081 mod p`, and std-curves publishes it as `Ed448-Goldilocks`.
-    The entry std-curves calls `Ed448` is the 4-isogenous twisted variant,
-    `d = 39082/39081 mod p`. Mapping our profile to the obvious name would
-    have shipped the wrong coefficient under the right label.
+    RFC 8032 Ed448 has `d = -39081 mod p`; std-curves' `Ed448` is the
+    4-isogenous twisted curve with a different `d`.
     """
     p = _parameters(CURVES_BY_NAME["Ed448-Goldilocks"])["p"]
 
@@ -247,9 +219,7 @@ def test_the_ed448_name_collision_stays_pinned() -> None:
 
 
 def test_scan_tiers_are_assigned_and_primary_stays_small() -> None:
-    """Cost is linear in patterns (measured: ~1.06 ms per pattern per 10 MiB),
-    so the default-scanned set must stay curated. This test is the tripwire
-    for someone promoting curves into PRIMARY without measuring."""
+    """Every curve has a tier and PRIMARY stays small (~1.06 ms per pattern per 10 MiB)."""
     primary = [c for c in ALL_STANDARD_CURVES if c.scan_tier is CurveScanTier.PRIMARY]
     identity_only = [c for c in ALL_STANDARD_CURVES if c.scan_tier is CurveScanTier.IDENTITY_ONLY]
 

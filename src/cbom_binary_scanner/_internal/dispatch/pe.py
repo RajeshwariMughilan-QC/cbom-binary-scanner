@@ -1,12 +1,7 @@
-"""Answers "is this PE managed, native, or mixed" — the one routing-exception
-check that needs real structural parsing rather than a magic-byte lookup
-(architecture doc §5: ".NET mixed-mode (C++/CLI), ReadyToRun — single file
-containing *both* managed and native code. Split it and send both ways.").
+"""Classify a PE as managed, native or mixed (architecture doc §5).
 
-Locates the COM_DESCRIPTOR (CLR) data directory, translates its RVA to a
-file offset via the section table (``pe_structure.py``, shared with
-``native/pe_imports.py``), and reads the COR20 header's Flags field to
-check COMIMAGE_FLAGS_ILONLY.
+Reads the COR20 header via the CLR data directory (RVA translated by
+`native/binary_image.py`) and checks `COMIMAGE_FLAGS_ILONLY`.
 """
 
 from __future__ import annotations
@@ -14,10 +9,10 @@ from __future__ import annotations
 import struct
 from enum import Enum
 
-from cbom_binary_scanner._internal.dispatch.pe_structure import (
-    has_valid_pe_signature,
-    parse_pe_headers,
-    rva_to_offset,
+from cbom_binary_scanner._internal.native.binary_image import (
+    ImageFormat,
+    has_pe_signature,
+    read_image,
 )
 
 _COM_DESCRIPTOR_DIRECTORY_INDEX = 14
@@ -33,23 +28,21 @@ class PeManagedStatus(Enum):
 
 
 def classify_pe(data: bytes) -> PeManagedStatus:
-    """Reads only as much of ``data`` as needed to answer the managed/native/
-    mixed question. Every offset read is bounds-checked — a truncated or
-    hostile file yields UNPARSEABLE, never an exception."""
-    if not has_valid_pe_signature(data):
+    """Managed, native or mixed. Bounds-checked: bad input gives UNPARSEABLE, never raises."""
+    if not has_pe_signature(data):
         return PeManagedStatus.NOT_A_PE
 
-    headers = parse_pe_headers(data)
-    if headers is None:
+    image = read_image(data)
+    if image is None or image.format is not ImageFormat.PE:
         return PeManagedStatus.UNPARSEABLE
 
-    if len(headers.data_directories) <= _COM_DESCRIPTOR_DIRECTORY_INDEX:
+    if len(image.data_directories) <= _COM_DESCRIPTOR_DIRECTORY_INDEX:
         return PeManagedStatus.NATIVE_ONLY
-    clr_rva, clr_size = headers.data_directories[_COM_DESCRIPTOR_DIRECTORY_INDEX]
+    clr_rva, clr_size = image.data_directories[_COM_DESCRIPTOR_DIRECTORY_INDEX]
     if clr_rva == 0 or clr_size == 0:
         return PeManagedStatus.NATIVE_ONLY
 
-    cor20_offset = rva_to_offset(clr_rva, headers.sections)
+    cor20_offset = image.rva_to_offset(clr_rva)
     if cor20_offset is None or cor20_offset + 16 > len(data):
         return PeManagedStatus.UNPARSEABLE
     # COR20 header: cb(4) MajorRuntimeVersion(2) MinorRuntimeVersion(2)

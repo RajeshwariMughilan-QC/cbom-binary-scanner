@@ -1,20 +1,18 @@
-"""Phases L1/L2 — placing a byte offset, and naming the function it is in.
+"""Phases L1/L2 on real corpus archives: place an offset and name its function.
 
-Mostly driven from real corpus artifacts rather than synthetic ELFs. Hand-built
-section headers would test that the parser agrees with the fixture builder,
-which is the mistake dossier 0002 records: a wrong `pclntab` parser passed its
-own fixture and failed on a real binary. The corpus is real compiler output,
-and it is what these will actually run against.
-
-Skips when `corpus/build` is absent, like the other corpus-backed tests.
+Real compiler output, not hand-built headers (dossier 0002: a parser can
+pass its own fixture and fail on real binaries). Skipped without `corpus/build`.
 """
 
 from __future__ import annotations
 
+import importlib.util
 from pathlib import Path
 
 import pytest
 
+from cbom_binary_scanner._internal.native.ar_archive import archive_members
+from cbom_binary_scanner._internal.native.binary_image import read_image
 from cbom_binary_scanner._internal.native.placement import (
     Placement,
     resolve,
@@ -27,7 +25,7 @@ from cbom_binary_scanner._internal.native.symbols import (
     resolve_symbol,
     symbols_of,
 )
-from cbom_binary_scanner._internal.native.xrefs import build_xref_index
+from cbom_binary_scanner._internal.native.xrefs import _index_member, build_xref_index
 
 _CORPUS = Path(__file__).parent.parent.parent.parent / "corpus" / "build"
 _ARCHIVE = _CORPUS / "openssl" / "gcc-O2" / "libcrypto.a"
@@ -53,9 +51,7 @@ def test_an_offset_inside_a_sized_symbol_resolves_to_it() -> None:
 
 
 def test_an_offset_past_a_symbols_declared_extent_resolves_to_nothing() -> None:
-    """The whole point of refusing nearest-preceding. An anonymous constant
-    pool sitting after `AES_encrypt` is not part of `AES_encrypt`, and naming
-    it so would put a confident wrong function on a migration ticket."""
+    """An offset past a symbol's extent resolves to nothing."""
     candidates = [_symbol("AES_encrypt", 0x00, 0x10)]
 
     assert _containing(candidates, 0x10) is None
@@ -63,8 +59,7 @@ def test_an_offset_past_a_symbols_declared_extent_resolves_to_nothing() -> None:
 
 
 def test_a_zero_sized_symbol_matches_only_its_own_address() -> None:
-    """Assembly labels and aliases get size 0. Stretching one to the next
-    symbol would invent an extent it never declared."""
+    """A zero-sized symbol matches only its own address."""
     candidates = [_symbol("label", 0x20, 0)]
 
     assert _containing(candidates, 0x20) is candidates[0]
@@ -80,9 +75,7 @@ def test_an_empty_candidate_list_resolves_to_nothing() -> None:
 
 @_needs_archive
 def test_archive_offsets_resolve_to_a_member_and_a_section() -> None:
-    """A static archive is the corpus's dominant shape, and the useful `where`
-    in one is (member, section) — not an address, because a relocatable
-    object's sections have none yet."""
+    """An archive offset resolves to a member and section (no address)."""
     data = _ARCHIVE.read_bytes()
 
     placed = [resolve(data, off) for off in range(0, len(data), len(data) // 400)]
@@ -162,8 +155,7 @@ def test_symbols_resolve_to_real_names_inside_archive_members() -> None:
 
 @_needs_archive
 def test_the_prebuilt_index_agrees_with_the_one_shot_lookup() -> None:
-    """`build_symbol_index` exists only for speed. If it ever disagrees with
-    `resolve_symbol`, the fast path is silently reporting different names."""
+    """`build_symbol_index` agrees with `resolve_symbol`."""
     data = _ARCHIVE.read_bytes()
     index = build_symbol_index(data)
 
@@ -175,8 +167,7 @@ def test_the_prebuilt_index_agrees_with_the_one_shot_lookup() -> None:
 
 @_needs_archive
 def test_a_known_constant_table_is_named() -> None:
-    """`DES_SPtrans` is OpenSSL's DES S-box table, a real sized `OBJECT`
-    symbol in `.rodata`. If L2 works at all it names this one."""
+    """`DES_SPtrans` (OpenSSL's DES table in `.rodata`) is named."""
     data = _ARCHIVE.read_bytes()
     index = build_symbol_index(data)
 
@@ -190,8 +181,7 @@ def test_a_known_constant_table_is_named() -> None:
 
 
 def test_a_non_elf_artifact_yields_an_empty_but_usable_index() -> None:
-    """PE exports and Mach-O are not read here. A PE artifact gets no names
-    from L2 — which must be an empty index, not a crash."""
+    """A non-ELF artifact gives an empty index, not an error."""
     index = build_symbol_index(b"MZ" + b"\x00" * 4096)
 
     assert index.at(0) is None
@@ -203,9 +193,7 @@ def test_a_non_elf_artifact_yields_an_empty_but_usable_index() -> None:
 
 @_needs_archive
 def test_a_global_constant_table_names_the_functions_that_use_it() -> None:
-    """The phase in one assertion. `DES_SPtrans` is OpenSSL's DES S-box; the
-    functions that consume it are `DES_encrypt1` and `DES_encrypt2`, and that
-    pairing — not the byte offset — is what a migration reader needs."""
+    """`DES_SPtrans` is used by `DES_encrypt1` and `DES_encrypt2`."""
     data = _ARCHIVE.read_bytes()
     symbols = build_symbol_index(data)
     xrefs = build_xref_index(data)
@@ -223,10 +211,7 @@ def test_a_global_constant_table_names_the_functions_that_use_it() -> None:
 
 @_needs_archive
 def test_file_local_tables_resolve_through_section_plus_addend() -> None:
-    """Most constant tables are `static`, so the relocation names a section
-    and an offset rather than the symbol. Handling only symbol-named
-    references found 9 users across the whole archive; resolving these lifted
-    it to 217. ARIA's S-boxes are the canonical case."""
+    """`static` tables (e.g. ARIA S-boxes) resolve through section + addend (9 -> 217 users)."""
     data = _ARCHIVE.read_bytes()
     symbols = build_symbol_index(data)
     xrefs = build_xref_index(data)
@@ -247,9 +232,7 @@ def test_file_local_tables_resolve_through_section_plus_addend() -> None:
 
 @_needs_archive
 def test_references_do_not_leak_between_archive_members() -> None:
-    """The same symbol name is defined in many objects of one archive.
-    Merging their reference sets would claim a caller from a different
-    translation unit, which is a confidently wrong answer."""
+    """References do not leak between archive members."""
     data = _ARCHIVE.read_bytes()
     symbols = build_symbol_index(data)
     xrefs = build_xref_index(data)
@@ -273,9 +256,33 @@ def test_references_do_not_leak_between_archive_members() -> None:
 
 
 def test_a_linked_image_has_no_relocations_to_invert() -> None:
-    """A linked executable has already consumed its relocations, so
-    "unreferenced" there is meaningless and must read as unknown, not false."""
+    """A linked image has no relocations, so references are unknown, not false."""
     index = build_xref_index(b"MZ" + b"\x00" * 4096)
 
     assert index.users_of(0, "anything") == ()
     assert index.is_referenced(0, "anything") is None
+
+
+_FIXTURE_ARCHIVE = (
+    Path(__file__).parent.parent.parent / "fixtures" / "native" / "libcrypto_openssl_3_5_8_x86_64.a"
+)
+
+
+@pytest.mark.skipif(
+    importlib.util.find_spec("capstone") is None, reason="capstone (the disasm extra) absent"
+)
+def test_an_x86_64_pc_relative_reference_resolves_to_the_table_not_its_neighbour() -> None:
+    """An x86-64 PC-relative reference resolves to its table, not the one before it.
+
+    `lea SM4_SBOX_T1(%rip)` is relocated as `.rodata + (offset - 4)`. Checked
+    against sm4.c, and against objdump on 105,005 (table, function) pairs."""
+    data = _FIXTURE_ARCHIVE.read_bytes()
+    member = next(m for m in archive_members(data) if m.name == "libcrypto-lib-sm4.o")
+    xrefs = _index_member(data, read_image(data, member.start, member.size), member.name)
+
+    assert xrefs is not None
+    rounds = {"ossl_sm4_encrypt", "ossl_sm4_decrypt"}
+    for table in ("SM4_SBOX_T0", "SM4_SBOX_T1", "SM4_SBOX_T2", "SM4_SBOX_T3"):
+        assert xrefs.users[table] == rounds, table
+    assert xrefs.users["SM4_S"] == rounds | {"ossl_sm4_set_key"}
+    assert xrefs.users["CK.0"] == {"ossl_sm4_set_key"}

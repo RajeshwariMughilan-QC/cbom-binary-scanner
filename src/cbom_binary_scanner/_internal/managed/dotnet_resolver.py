@@ -1,38 +1,18 @@
-""".NET IL phase — the crypto-call-site resolver for CIL, mirroring
-`resolver.py`'s JVM design against .NET's string-argument-based crypto
-factories.
+""".NET crypto call-site resolver for CIL, mirroring the JVM `resolver.py`.
 
-`dotnet_metadata.py`'s TypeRef/TypeDef declaration-only scan can see
-"this assembly references `System.Security.Cryptography.Aes`" but has no
-visibility into method bodies — so anything routed through a *name-driven*
-factory (`CryptoConfig.CreateFromName("AES")`, the legacy
-`HashAlgorithm.Create("SHA256")` style, etc.) was previously invisible:
-the call site itself was never seen, let alone its argument.
-`cil_flow.py`'s stack simulator (built the same way, for the same reason,
-as `flow.py`) locates that argument correctly regardless of how the
-other arguments were constructed.
+Finds the argument of name-driven factories (`CryptoConfig.CreateFromName("AES")`,
+`HashAlgorithm.Create("SHA256")`) using `cil_flow.py`. The name is the
+algorithm, used as-is (no mode/padding to split).
 
-Unlike the JVM side's JCA `"Algorithm/Mode/Padding"` transformation
-strings, .NET's name-driven factories take a bare algorithm/friendly name
-with no mode/padding convention to split out — the resolved candidate
-*is* the algorithm name, used as-is.
+All findings are `CALL_SITE`: the BCL implementation lives in
+`System.Private.CoreLib`, so scanned code is always application code.
 
-There is no .NET analog of the JVM resolver's provider-internal package
-demotion: a scanned .NET assembly calling `CryptoConfig.CreateFromName`
-is, by construction, application code — the BCL's own crypto
-implementation lives in a separate assembly (`System.Private.CoreLib`),
-never a `TypeDef` row in the assembly being scanned. Every resolved
-finding here is therefore `CALL_SITE` tier, unconditionally.
-
-**Parameters and type-based algorithms.** A name-driven call is not the only way .NET code
-names an algorithm: `RSA.Create(1024)` and `new RSACng(4096)` name RSA by the *type* and put
-the security level in an argument, and `aes.KeySize = 256` is a setter on the object
-`Aes.Create()` returned. `dotnet_parameters.py` holds what each such call means; this module
-tracks the object through the method (`cil_flow.simulate`'s object tokens) so the argument or
-setter reaches the right object, and reports one finding per distinct key size, located at
-the method that made the call. Where `ECDsa.Create` is given a curve built from
-`ECCurve.NamedCurves.nistP256` or `CreateFromFriendlyName("...")` the curve is the
-parameter, not the algorithm name.
+Type-based algorithms: `RSA.Create(1024)`, `new RSACng(4096)`,
+`aes.KeySize = 256`. `dotnet_parameters.py` says what each call means; this
+module follows the object (`cil_flow.simulate` tokens) so the size reaches
+the right object, and reports one finding per distinct key size.
+For `ECDsa.Create` with `ECCurve.NamedCurves.nistP256` or
+`CreateFromFriendlyName("...")`, the curve is a parameter, not the algorithm.
 """
 
 from __future__ import annotations
@@ -152,8 +132,7 @@ def _is_crypto_type(owner: str, namespace: str, known: dict[str, str]) -> bool:
 
 
 def _creation_parameters(algorithm: str, owner: str, arguments: list[Arg]) -> SiteParameters:
-    """What a creating call's arguments say: a key size, a curve, a key length from an array,
-    or the hash of a key-derivation function."""
+    """Parameters from a creating call's arguments: key size, curve, key length or KDF hash."""
     found = SiteParameters()
     if algorithm in SIZED_ALGORITHMS:
         for argument in arguments:
@@ -261,10 +240,9 @@ def analyze_cil_methods(
     artifact_path: str,
     containment_chain: tuple[str, ...],
 ) -> DotNetResolverResult:
-    """Resolve .NET name-driven crypto call sites across every method
-    captured from one assembly. `methods_by_rid` must all come from the
-    same assembly — cross-method resolution looks up call targets by
-    metadata token across exactly this set, nothing wider."""
+    """Resolve name-driven crypto call sites across every method of one assembly.
+
+    `methods_by_rid` must all come from the same assembly."""
     resolve_chain = make_chain_resolver(methods_by_rid)
 
     id_counter = [0]

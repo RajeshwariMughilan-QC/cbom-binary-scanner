@@ -1,12 +1,7 @@
-"""Function-boundary recovery: synthetic layouts for every branch, then real
-binaries for the claim that matters — that the scopes match what the symbol
-table would have said, had it not been stripped.
+"""Function-boundary tests: synthetic layouts for every branch, real binaries for accuracy.
 
-The synthetic `.eh_frame` and `.pdata` bytes are assembled here by hand from
-the LSB and PE/COFF layouts rather than by a toolchain, for the reason
-`_elf_builder` gives: a test that needs `gcc` does not run on a fresh clone.
-The held-out executables then check the same parser against real compiler
-output.
+`.eh_frame` and `.pdata` bytes are hand-assembled from the LSB and PE/COFF
+specs so no compiler is needed. Held-out executables check real output.
 """
 
 from __future__ import annotations
@@ -90,8 +85,7 @@ def eh_frame(
     address_size: int = 8,
     data_base: int = 0,
 ) -> bytes:
-    """One CIE followed by an FDE per ``(address, length)``, then the zero
-    terminator — the layout GCC emits."""
+    """One CIE, one FDE per `(address, length)`, then the zero terminator (GCC layout)."""
     aug_data = b""
     for letter in augmentation[1:]:
         if letter == ord("P"):
@@ -156,8 +150,7 @@ def _text_offset(blob: bytes) -> int:
 
 
 def _elf32(sections: list[tuple[str, int, int, bytes]], *, endian: str = "<") -> bytes:
-    """A minimal ELF32 ET_EXEC: ``(name, flags, addr, data)`` per section.
-    `_elf_builder` only writes ELF64, and only section headers matter here."""
+    """Minimal ELF32 ET_EXEC with `(name, flags, addr, data)` sections."""
     names = b"\x00"
     name_offsets = []
     for name, *_ in sections:
@@ -213,8 +206,7 @@ def test_the_64_bit_length_escape_is_followed() -> None:
 
 
 def test_zplr_augmentation_skips_personality_and_lsda() -> None:
-    """C++ CIEs carry a personality pointer before the 'R' byte; its width
-    depends on its own encoding, so it has to be decoded, not skipped blind."""
+    """A `zPLR` CIE's personality pointer is decoded by its encoding, not skipped blindly."""
     blob = _linked(eh_frame([(_TEXT_ADDR + 8, 0x18)], augmentation=b"zPLR"))
     text = _text_offset(blob)
 
@@ -453,11 +445,10 @@ def _function_starts(unstripped: bytes) -> set[int]:
 
 @pytest.mark.skipif(len(_pairs()) < 6, reason="held-out benchmark executables not present")
 def test_eh_frame_starts_match_the_unstripped_symbol_table() -> None:
-    """Measured 2026-10-02 on 46 gcc -O0/-O2 executables: precision 0.997,
-    recall 0.998 over 48,226 STT_FUNC starts. The misses are the PLT stubs
-    (an FDE with no symbol) and a few hand-written assembly routines whose
-    CFI starts at an alignment pad; the floors leave room for neither to
-    grow unnoticed."""
+    """`.eh_frame` starts match the symbol table on 46 gcc executables.
+
+    Measured 2026-10-02: precision 0.997, recall 0.998 over 48,226 function
+    starts. Misses are PLT stubs and a few asm routines."""
     hits = found = truth_total = 0
     for stripped, unstripped in _pairs():
         truth = _function_starts(unstripped.read_bytes())

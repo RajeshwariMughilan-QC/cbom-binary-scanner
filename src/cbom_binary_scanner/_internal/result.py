@@ -1,10 +1,6 @@
-"""``ScanResult`` — the top-level output of ``cbom_binary_scanner.scan()``.
+"""`ScanResult`: the top-level output of `cbom_binary_scanner.scan()`.
 
-Kept in its own module rather than added to ``evidence.py`` since it's a
-different kind of thing: `EvidenceRecord`/`CoverageRecord` are per-finding
-units every producer module speaks in, while `ScanResult` is the one
-aggregate a caller actually receives — the boundary between "internal
-producer currency" and "public API surface".
+Separate from `evidence.py`: records are internal units; this is the public aggregate.
 """
 
 from __future__ import annotations
@@ -14,6 +10,7 @@ from dataclasses import dataclass
 from cbom_binary_scanner._internal.correlator.schema import CryptographicAsset
 from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
 from cbom_binary_scanner._internal.evidence import CoverageRecord, EvidenceRecord
+from cbom_binary_scanner._internal.params.report import ParameterReport
 
 
 @dataclass(frozen=True)
@@ -29,6 +26,8 @@ class ScanResult:
     # dynamic analysis was not requested at all — distinct from a `DynamicRunSummary`
     # with `attempted=False`, which means it was requested and could not run (and the
     # `coverage` records say why). Defaulted, so a static-only scan is unchanged.
+    parameters: tuple[ParameterReport, ...] = ()  # the optional Ghidra pass (`--ghidra`): one
+    # report per Go binary it ran on, including runs that failed. Empty when not requested.
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -39,4 +38,5 @@ class ScanResult:
             "files_skipped": list(self.files_skipped),
             "assets": [a.to_dict() for a in self.assets],
             "dynamic": None if self.dynamic is None else self.dynamic.to_dict(),
+            "parameters": [p.to_dict() for p in self.parameters],
         }

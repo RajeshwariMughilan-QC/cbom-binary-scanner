@@ -1,10 +1,7 @@
-"""`parse_spring_security_xml` against two real fixtures (a `BCryptPassword
-Encoder` bean and a deliberately-weak `NoOpPasswordEncoder` bean, both real
-Spring Security built-in classes, fully-qualified names confirmed against
-Spring Security's own reference docs this session — see the fixtures' own
-citation comments) and `parse_spring_boot_ssl_properties` against a real
-`.properties`/`.yml` pair (real Spring Boot `server.ssl.*` keys, confirmed
-against Spring Boot's own `application-properties` reference this session).
+"""Tests for Spring Security XML and Spring Boot `server.ssl.*` parsing.
+
+Fixtures: a `BCryptPasswordEncoder` bean, a `NoOpPasswordEncoder` bean, and a
+`.properties`/`.yml` pair; names checked against the Spring reference docs.
 """
 
 from __future__ import annotations
@@ -30,9 +27,7 @@ def test_real_bcrypt_fixture_yields_a_specific_algorithm_finding() -> None:
 
 
 def test_real_noop_fixture_yields_the_weak_algorithm_finding() -> None:
-    """Confirms the genuinely weak `NoOpPasswordEncoder` (plaintext
-    password storage) case is actually surfaced — not filtered out as
-    "not interesting", the same discipline the plan itself calls for."""
+    """`NoOpPasswordEncoder` (plaintext passwords) is reported."""
     text = _NOOP_XML.read_text(encoding="utf-8")
     (finding,) = parse_spring_security_xml(text)
     assert "plaintext" in finding.name
@@ -54,9 +49,7 @@ def test_malformed_xml_yields_nothing_not_an_exception() -> None:
 
 
 def test_properties_and_yaml_normalize_to_the_same_protocol_config_shape() -> None:
-    """Proves the `.properties`/`.yml` parsers normalize consistently —
-    both real fixtures set the same real `server.ssl.protocol`/
-    `enabled-protocols`/`ciphers` values, just in different real syntaxes."""
+    """`.properties` and `.yml` with the same settings give the same `ProtocolConfig`."""
     properties_text = _PROPERTIES.read_text(encoding="utf-8")
     yaml_text = _YAML.read_text(encoding="utf-8")
 

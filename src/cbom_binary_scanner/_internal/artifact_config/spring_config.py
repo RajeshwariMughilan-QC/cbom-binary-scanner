@@ -1,27 +1,14 @@
-"""Spring Security XML password-encoder detection and Spring Boot
-`application.properties`/`.yml` TLS config parsing (M4 Stage 3).
+"""Spring config parsing (M4 Stage 3).
 
-**Spring Security XML**: pattern-matches `class="org.springframework.
-security.crypto.*"` against the real, fixed set of built-in encoder classes
-(confirmed against Spring Security's own reference documentation, not
-guessed) — `bcrypt.BCryptPasswordEncoder`, `password.NoOpPasswordEncoder`
-(a real, genuine finding: plaintext password storage), `scrypt.
-SCryptPasswordEncoder`, `password.Pbkdf2PasswordEncoder`, `password.
-StandardPasswordEncoder` (deprecated single-SHA-256, itself a real
-weak-algorithm finding), `factory.PasswordEncoderFactories` / `password.
-DelegatingPasswordEncoder`. These are genuine *algorithm* claims — "this app
-uses `NoOpPasswordEncoder`" is exactly a `SpecificAlgorithm` hypothesis, not
-a new hypothesis type.
+Spring Security XML: detects built-in password encoders by class name, e.g.
+`BCryptPasswordEncoder`, `SCryptPasswordEncoder`, `Pbkdf2PasswordEncoder`,
+`NoOpPasswordEncoder` (plaintext) and `StandardPasswordEncoder` (weak SHA-256).
+Each is reported as a `SpecificAlgorithm`.
 
-**Spring Boot `server.ssl.*` TLS config**: a closed, real, documented
-property-key set (confirmed against Spring Boot's own
-`application-properties.html` reference) — `server.ssl.protocol`,
-`server.ssl.enabled-protocols`, `server.ssl.ciphers`, `server.ssl.
-key-store-type`, `server.ssl.certificate`/`certificate-private-key`
-(PEM-based config, Spring Boot 2.7+). `.properties` via a small
-`key=value` line reader; `.yml` via `pyyaml`'s `yaml.safe_load` (never the
-unsafe loader) behind the same optional-dependency/`CoverageFlag` degrade
-pattern `certificates.py`/`keystores.py` use for `cryptography`/`pyjks`.
+Spring Boot `server.ssl.*`: `protocol`, `enabled-protocols`, `ciphers`,
+`key-store-type`, `certificate`, `certificate-private-key`.
+`.properties` via a simple line reader; `.yml` via `yaml.safe_load`
+(optional `pyyaml`).
 """
 
 from __future__ import annotations
@@ -62,18 +49,14 @@ def yaml_available() -> bool:
 
 
 def _local_name(tag: str) -> str:
-    """Strips a Clark-notation namespace (`{uri}localname`) — a real Spring
-    beans XML file's root nearly always carries the default
-    `xmlns="http://www.springframework.org/schema/beans"` namespace, which
-    `ElementTree` folds into the tag itself rather than exposing separately."""
+    """Strip a `{namespace}` prefix from an ElementTree tag."""
     return tag.rsplit("}", 1)[-1]
 
 
 def parse_spring_security_xml(xml_text: str) -> tuple[SpecificAlgorithm, ...]:
-    """Walks every element with a `class` attribute matching the real
-    built-in encoder table above. Returns an empty tuple — never raises —
-    on malformed/hostile XML, a non-`<beans>` root, or a document with no
-    matching bean at all."""
+    """Encoder beans whose `class` is in the built-in table.
+
+    Returns an empty tuple on malformed XML, a non-`<beans>` root, or no match."""
     try:
         root = SafeElementTree.fromstring(xml_text)
     except DefusedXmlException:
@@ -151,11 +134,9 @@ def _as_cipher_suite_tuple(value: object) -> tuple[str, ...]:
 
 
 def parse_spring_boot_ssl_properties(text: str, *, is_yaml: bool) -> tuple[ProtocolConfig, ...]:
-    """Normalizes `.properties` and `.yml` to the same `ProtocolConfig`
-    shape. Returns an empty tuple when none of the real `server.ssl.*` keys
-    are present, or (for `.yml`) when `pyyaml` isn't installed — the caller
-    distinguishes "not this format" from "recognized YAML, missing library"
-    via `yaml_available()`."""
+    """Parse `server.ssl.*` from `.properties` or `.yml` into a `ProtocolConfig`.
+
+    Empty if no key is present or `pyyaml` is missing; use `yaml_available()` to tell apart."""
     values: dict[str, object] | None = (
         _read_yaml_ssl_keys(text) if is_yaml else dict(_read_properties_ssl_keys(text))
     )

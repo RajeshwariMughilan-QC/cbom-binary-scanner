@@ -1,10 +1,9 @@
-"""Known-answer and structural tests for `x1/group_constants_generated.py` (dossier 0012).
+"""Tests for `x1/group_constants_generated.py` (dossier 0012).
 
-DH groups: every prime is a safe prime whose generator 2 lies in the order-q subgroup,
-equals the RFC's closed form, matches OpenSSL's own named group where OpenSSL still has
-one, and matches the two primes `profiles.py` carried before. Twofish: a complete
-cipher built only from the generated tables reproduces Go's and Bouncy Castle's vectors,
-parsed out of the vendored test files.
+DH: every prime is safe, 2 is in the order-q subgroup, and each matches the
+RFC closed form, OpenSSL's named group, and the old `profiles.py` primes.
+Twofish: a cipher built from the generated tables reproduces Go's and Bouncy
+Castle's vectors.
 """
 
 from __future__ import annotations

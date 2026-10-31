@@ -1,61 +1,28 @@
-"""Phase L2 — offset to function name, from the symbol table.
+"""Phase L2: byte offset -> function name, from the symbol table.
 
-Phase L1 (`placement.py`) answers *which section, which archive member*. This
-answers *which function*, which is what `Location.function` wants and what
-CycloneDX's `evidence.occurrences[].symbol` is for.
+Fills `Location.function` and CycloneDX `occurrences[].symbol`.
+On `openssl/gcc-O2/libcrypto.a`, sized symbols cover 97.2% of `.text` but
+only 41.9% of `.rodata` (anonymous pools). Constants are handled by L3 (`xrefs.py`).
 
-**No disassembler needed, and it covers most of what matters.** Measured on
-`corpus/build/openssl/gcc-O2/libcrypto.a`:
-
-| Section | Bytes | Covered by a sized symbol |
-|---|--:|--:|
-| `.text` | 3,549,899 | **97.2%** |
-| `.rodata*` | 475,136 | **41.9%** |
-
-So code is essentially solved here, and constants are not — under half of
-`.rodata` sits inside a symbol at all, because the compiler emits anonymous
-pools (`.rodata.cst16`, string literals, jump tables) with no symbol of their
-own. That gap is Phase L3's job: a relocation says which *code* references a
-datum, which is the question a reader actually has about a constant.
-
-**Two address frames, and conflating them silently misattributes.** In a
-relocatable object (`ET_REL` — every member of a `.a`) a defined symbol's
-`st_value` is an offset from the start of its own section. In a linked
-executable or shared object it is a virtual address. The same integer means
-different things, so the frame is decided by the object's `e_type` rather than
-guessed from the magnitude.
-
-**Nearest-preceding-symbol is deliberately not implemented.** It is the usual
-shortcut and it manufactures confident wrong answers: an anonymous constant
-pool following `AES_encrypt` would be attributed to `AES_encrypt` whether or
-not that function has anything to do with it. Only genuine containment counts;
-everything else returns `None` and waits for L3.
+- In `ET_REL` objects `st_value` is a section offset; in linked files it is
+  a virtual address. `e_type` decides which.
+- Only containment counts. "Nearest preceding symbol" is not used: it
+  would assign anonymous pools to unrelated functions.
 """
 
 from __future__ import annotations
 
 import bisect
-import struct
 from dataclasses import dataclass
 
-from cbom_binary_scanner._internal.native.ar_archive import is_archive
-from cbom_binary_scanner._internal.native.placement import (
-    _archive_member_at,
-    _sections_elf,
+from cbom_binary_scanner._internal.native.ar_archive import archive_members, is_archive, member_at
+from cbom_binary_scanner._internal.native.binary_image import (
+    BinaryImage,
+    ImageFormat,
+    ImageKind,
+    SymbolKind,
+    read_image,
 )
-
-_ELF_MAGIC = b"\x7fELF"
-_SHT_SYMTAB = 2
-_ET_REL = 1
-
-_STT_OBJECT = 1
-_STT_FUNC = 2
-
-_SYM64_SIZE = 24
-_SYM32_SIZE = 16
-_SHN_UNDEF = 0
-_SHN_ABS = 0xFFF1
-_SHN_COMMON = 0xFFF2
 
 
 @dataclass(frozen=True)
@@ -69,109 +36,32 @@ class Symbol:
     is_function: bool
 
 
-def _elf_header(data: bytes, base: int) -> tuple[bool, str, int, int, int, int] | None:
-    """(is64, endian, e_type, shoff, shentsize, shnum), or None."""
-    if len(data) < base + 64 or data[base : base + 4] != _ELF_MAGIC:
-        return None
-    if data[base + 4] not in (1, 2) or data[base + 5] not in (1, 2):
-        return None
-    is64 = data[base + 4] == 2
-    endian = "<" if data[base + 5] == 1 else ">"
-    try:
-        e_type = struct.unpack_from(f"{endian}H", data, base + 16)[0]
-        if is64:
-            shoff = struct.unpack_from(f"{endian}Q", data, base + 40)[0]
-            shentsize, shnum = struct.unpack_from(f"{endian}HH", data, base + 58)
-        else:
-            shoff = struct.unpack_from(f"{endian}I", data, base + 32)[0]
-            shentsize, shnum = struct.unpack_from(f"{endian}HH", data, base + 46)
-    except struct.error:
-        return None
-    if not shoff or not shnum:
-        return None
-    return is64, endian, e_type, shoff, shentsize, shnum
+def symbols_of(data: bytes, base: int = 0, size: int | None = None) -> tuple[Symbol, ...]:
+    """Every defined `OBJECT`/`FUNC` symbol of the ELF at `base`."""
+    image = read_image(data, base, size)
+    return () if image is None else _located_symbols(image)
 
 
-def symbols_of(data: bytes, base: int = 0) -> tuple[Symbol, ...]:
-    """Every defined `OBJECT`/`FUNC` symbol of the ELF at ``base``.
-
-    Undefined, absolute and common symbols are skipped: none of them names a
-    location *in this object*, which is the only question here.
-    """
-    header = _elf_header(data, base)
-    if header is None:
+def _located_symbols(image: BinaryImage) -> tuple[Symbol, ...]:
+    if image.format is not ImageFormat.ELF:
         return ()
-    is64, endian, _e_type, shoff, shentsize, shnum = header
-
-    out: list[Symbol] = []
-    for index in range(shnum):
-        entry = base + shoff + index * shentsize
-        if entry + shentsize > len(data):
-            break
-        try:
-            sh_type = struct.unpack_from(f"{endian}I", data, entry + 4)[0]
-            if sh_type != _SHT_SYMTAB:
-                continue
-            if is64:
-                sh_offset, sh_size = struct.unpack_from(f"{endian}QQ", data, entry + 24)
-                sh_link = struct.unpack_from(f"{endian}I", data, entry + 40)[0]
-            else:
-                sh_offset, sh_size = struct.unpack_from(f"{endian}II", data, entry + 16)
-                sh_link = struct.unpack_from(f"{endian}I", data, entry + 24)[0]
-            link_entry = base + shoff + sh_link * shentsize
-            if is64:
-                str_off, str_size = struct.unpack_from(f"{endian}QQ", data, link_entry + 24)
-            else:
-                str_off, str_size = struct.unpack_from(f"{endian}II", data, link_entry + 16)
-        except struct.error:
-            continue
-        strings = data[base + str_off : base + str_off + str_size]
-        size = _SYM64_SIZE if is64 else _SYM32_SIZE
-        for position in range(base + sh_offset, min(base + sh_offset + sh_size, len(data)), size):
-            symbol = _read_symbol(data, position, strings, is64=is64, endian=endian)
-            if symbol is not None:
-                out.append(symbol)
-    return tuple(out)
-
-
-def _read_symbol(
-    data: bytes, position: int, strings: bytes, *, is64: bool, endian: str
-) -> Symbol | None:
-    # ELF32 and ELF64 order these fields differently; reading one layout for
-    # both silently yields plausible nonsense.
-    try:
-        if is64:
-            st_name, st_info, _other, st_shndx = struct.unpack_from(f"{endian}IBBH", data, position)
-            st_value, st_size = struct.unpack_from(f"{endian}QQ", data, position + 8)
-        else:
-            st_name, st_value, st_size = struct.unpack_from(f"{endian}III", data, position)
-            st_info, _other, st_shndx = struct.unpack_from(f"{endian}BBH", data, position + 12)
-    except struct.error:
-        return None
-    if st_shndx in (_SHN_UNDEF, _SHN_ABS, _SHN_COMMON) or st_shndx >= _SHN_ABS:
-        return None
-    kind = st_info & 0xF
-    if kind not in (_STT_OBJECT, _STT_FUNC):
-        return None
-    end = strings.find(b"\x00", st_name)
-    name = strings[st_name : end if end >= 0 else len(strings)].decode("utf-8", "replace")
-    if not name:
-        return None
-    return Symbol(
-        name=name,
-        section_index=st_shndx,
-        value=st_value,
-        size=st_size,
-        is_function=kind == _STT_FUNC,
+    return tuple(
+        Symbol(
+            name=s.name,
+            section_index=s.section_index,
+            value=s.value,
+            size=s.size,
+            is_function=s.kind is SymbolKind.FUNC,
+        )
+        for s in image.symtab
+        if s.name and s.is_defined_here and s.kind in (SymbolKind.OBJECT, SymbolKind.FUNC)
     )
 
 
 def _containing(candidates: list[Symbol], position: int) -> Symbol | None:
-    """The symbol whose extent contains ``position``.
+    """The symbol whose extent contains `position`.
 
-    Containment only. A zero-sized symbol matches its own start and nothing
-    else — the compiler emits those for aliases and assembly labels, and
-    stretching one to the next symbol would invent an extent it never declared.
+    A zero-sized symbol matches only its own start.
     """
     starts = [symbol.value for symbol in candidates]
     index = bisect.bisect_right(starts, position) - 1
@@ -192,35 +82,21 @@ def _containing(candidates: list[Symbol], position: int) -> Symbol | None:
 
 
 def resolve_symbol(data: bytes, offset: int) -> Symbol | None:
-    """The symbol containing byte ``offset``, or ``None``.
-
-    Handles a bare ELF and an `ar` archive alike; for an archive the lookup
-    happens inside the member the offset falls in, which is the frame that
-    member's own `st_value`s are expressed in.
-    """
+    """The symbol containing `offset`, or `None`. Works for ELF and `ar` archives (per member)."""
     if offset < 0 or offset >= len(data):
         return None
 
-    base = 0
     if is_archive(data):
-        found = _archive_member_at(data, offset)
-        if found is None:
-            return None
-        base = found[1]
-    elif not data.startswith(_ELF_MAGIC):
-        return None
-
-    header = _elf_header(data, base)
-    if header is None:
-        return None
-    _is64, _endian, e_type, _shoff, _shentsize, _shnum = header
-    sections, _relocatable = _sections_elf(data, base)
-    if not sections:
+        member = member_at(data, offset)
+        image = None if member is None else read_image(data, member.start, member.size)
+    else:
+        image = read_image(data)
+    if image is None or image.format is not ImageFormat.ELF or not image.sections:
         return None
 
     section_index = None
     section_relative = 0
-    for index, section in enumerate(sections):
+    for index, section in enumerate(image.sections):
         if not section.occupies_file or not section.size:
             continue
         if section.file_offset <= offset < section.file_offset + section.size:
@@ -230,16 +106,16 @@ def resolve_symbol(data: bytes, offset: int) -> Symbol | None:
     if section_index is None:
         return None
 
-    candidates = [s for s in symbols_of(data, base) if s.section_index == section_index]
+    candidates = [s for s in _located_symbols(image) if s.section_index == section_index]
     if not candidates:
         return None
     candidates.sort(key=lambda s: s.value)
 
-    if e_type == _ET_REL:
+    if image.kind is ImageKind.RELOCATABLE:
         # Relocatable: st_value is already section-relative.
         return _containing(candidates, section_relative)
 
-    section = sections[section_index]
+    section = image.sections[section_index]
     if section.virtual_address is None:
         return None
     return _containing(candidates, section.virtual_address + section_relative)
@@ -257,12 +133,10 @@ class _Member:
 
 
 class SymbolIndex:
-    """Every symbol in an artifact, resolved once.
+    """Every symbol in an artifact, indexed once.
 
-    `resolve_symbol` re-walks the symbol table on each call, which is fine for
-    one lookup and quadratic for twenty thousand — `libcrypto.a` alone yields
-    2,187 findings across 1,400 archive members. Building the index once per
-    artifact turns the whole pass linear.
+    `resolve_symbol` re-walks the table per call; `libcrypto.a` has 2,187
+    findings over 1,400 members, so an index keeps the pass linear.
     """
 
     __slots__ = ("_members", "_starts")
@@ -272,8 +146,7 @@ class SymbolIndex:
         self._starts = [m.start for m in members]
 
     def at(self, offset: int) -> Symbol | None:
-        """The symbol containing ``offset``, or ``None`` — same containment-only
-        rule as :func:`resolve_symbol`, no nearest-preceding guessing."""
+        """The symbol containing `offset`, or `None` (containment only)."""
         if not self._members:
             return None
         index = bisect.bisect_right(self._starts, offset) - 1
@@ -295,24 +168,21 @@ class SymbolIndex:
         return None
 
 
-def _index_member(data: bytes, base: int, name: str | None) -> _Member | None:
-    header = _elf_header(data, base)
-    if header is None:
-        return None
-    sections, _ = _sections_elf(data, base)
-    if not sections:
+def _index_member(image: BinaryImage | None, name: str | None) -> _Member | None:
+    if image is None or image.format is not ImageFormat.ELF or not image.sections:
         return None
     by_section: dict[int, list[Symbol]] = {}
-    for symbol in symbols_of(data, base):
+    for symbol in _located_symbols(image):
         by_section.setdefault(symbol.section_index, []).append(symbol)
     for group in by_section.values():
         group.sort(key=lambda s: s.value)
     return _Member(
-        start=base,
+        start=image.base,
         name=name,
-        relocatable=header[2] == _ET_REL,
+        relocatable=image.kind is ImageKind.RELOCATABLE,
         sections=tuple(
-            (s.file_offset, s.size if s.occupies_file else 0, s.virtual_address) for s in sections
+            (s.file_offset, s.size if s.occupies_file else 0, s.virtual_address)
+            for s in image.sections
         ),
         by_section=by_section,
     )
@@ -337,12 +207,7 @@ def _index_member(data: bytes, base: int, name: str | None) -> _Member | None:
 
 
 def _macho_member(data: bytes) -> _Member | None:
-    """Index the Mach-O at ``data``, or ``None`` if LIEF is unavailable.
-
-    LIEF is the `macho` extra and may not be installed; this never imports it
-    at module scope, matching `macho.py`, so importing this module never fails
-    on a minimal install.
-    """
+    """Index the Mach-O at `data`, or `None` if LIEF is unavailable (imported lazily)."""
     try:
         import lief
     except ImportError:  # pragma: no cover - exercised by the minimal-deps job
@@ -422,32 +287,21 @@ def is_macho(data: bytes) -> bool:
 
 
 def build_symbol_index(data: bytes) -> SymbolIndex:
-    """Index an artifact once, for repeated lookups.
+    """Index an artifact once for repeated lookups.
 
-    ELF (bare or inside an `ar` archive) is read natively; Mach-O goes through
-    LIEF, which is the optional `macho` extra and simply yields no names when
-    absent. PE is not read here yet, so a PE artifact gets no names from L2 and
-    waits for another route.
+    ELF (bare or in `ar`) is read natively; Mach-O via LIEF (no names if missing).
+    PE is not supported yet.
     """
     members: list[_Member] = []
     if is_archive(data):
-        cursor = len(b"!<arch>\n")
-        while cursor + 60 <= len(data):
-            header = data[cursor : cursor + 60]
-            try:
-                size = int(header[48:58].decode("ascii", "replace").strip() or "0")
-            except ValueError:
-                break
-            body = cursor + 60
-            name = header[:16].decode("ascii", "replace").strip().rstrip("/")
-            member = _index_member(data, body, name)
+        for archived in archive_members(data):
+            if archived.is_special:
+                continue
+            member = _index_member(read_image(data, archived.start, archived.size), archived.name)
             if member is not None:
                 members.append(member)
-            cursor = body + size + (size % 2)
-    elif data.startswith(_ELF_MAGIC):
-        member = _index_member(data, 0, None)
-        if member is not None:
-            members.append(member)
+    elif (bare := _index_member(read_image(data), None)) is not None:
+        members.append(bare)
     elif is_macho(data):
         macho = _macho_member(data)
         if macho is not None:

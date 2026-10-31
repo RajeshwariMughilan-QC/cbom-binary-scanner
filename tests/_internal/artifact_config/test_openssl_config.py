@@ -1,9 +1,7 @@
-"""`parse_openssl_config` against a real `[ssl_sect]`-shaped config block
-using directive names confirmed against OpenSSL's own upstream
-documentation this session (`doc/man3/SSL_CONF_cmd.pod`,
-`doc/man5/config.pod`), fetched directly from github.com/openssl/openssl —
-see `tests/fixtures/artifact_config/openssl_ssl_sect_excerpt.cnf`'s own
-citation comment.
+"""Tests for `parse_openssl_config` on an `[ssl_sect]` block.
+
+Directive names are from OpenSSL's `SSL_CONF_cmd.pod` and `config.pod`; see the
+fixture's citation comment.
 """
 
 from __future__ import annotations
@@ -28,8 +26,7 @@ def test_real_ssl_sect_fixture_yields_min_protocol_and_cipher_suites() -> None:
 
 
 def test_section_name_is_not_hardcoded() -> None:
-    """Real deployments use `[system_default_sect]` just as often as
-    `[ssl_sect]` — this project scans every section, not one fixed name."""
+    """Any section name works (e.g. `[system_default_sect]`), not just `[ssl_sect]`."""
     text = "[system_default_sect]\nMinProtocol = TLSv1.3\n"
     (result,) = parse_openssl_config(text)
     assert result.version == "TLSv1.3"

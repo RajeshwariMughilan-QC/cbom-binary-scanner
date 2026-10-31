@@ -1,7 +1,6 @@
-"""Correlator rule 1: an ambiguous PQC-family asset alongside a resolved
-fingerprint proving the library predates that algorithm gets downgraded by
-exactly one confidence step, never removed; an unresolved (or absent)
-fingerprint leaves the asset untouched."""
+"""Rule 1: a PQC asset is downgraded one step when a resolved fingerprint predates it.
+
+Never removed; unresolved or absent fingerprints change nothing."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
-"""`find_artifact_config` content-sniff correctness for every M4 format,
-against the same real fixtures the per-format test modules use, plus the
-negative control and the honest-degrade coverage-flag paths."""
+"""Tests for `find_artifact_config` content sniffing across all M4 formats.
+
+Uses the per-format fixtures, a negative control, and the coverage-flag fallbacks."""
 
 from __future__ import annotations
 
@@ -132,8 +132,7 @@ def test_der_certificate_by_extension_hint_is_recognized() -> None:
 
 
 def test_jceks_magic_is_recognized_the_same_as_jks() -> None:
-    """JKS/JCEKS share the same content-sniff branch — a JCEKS-magic file
-    with no password still degrades honestly rather than being ignored."""
+    """A JCEKS file without a password is flagged like JKS, not ignored."""
     result = find_artifact_config(b"\xce\xce\xce\xce" + b"\x00" * 32, "keystore.jceks")
     assert result.findings == ()
     assert CoverageFlag.KEYSTORE_PASSWORD_REQUIRED in result.coverage

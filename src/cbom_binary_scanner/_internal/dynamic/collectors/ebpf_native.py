@@ -1,28 +1,11 @@
-"""The eBPF/eCapture native collector — the Go verdict from
-docs/spikes/0001-ecapture-fork-spike.md, wrapping the stock, unforked
-`gojue/ecapture` binary rather than a source-level fork (that fork is the
-spike's own documented next step, not done here — see "What this collector
-does not yet do" below).
+"""eBPF collector wrapping the stock `gojue/ecapture` binary (spike 0001).
 
-Why keylog mode, specifically: the spike found that the negotiated TLS
-version is only formatted into eCapture's log output by its keylog-mode
-event handler (`internal/probe/openssl/event_masterkey.go`'s `String()`).
-Text mode (the default) never prints it. So this collector runs eCapture in
-``-m keylog`` and reads only its **stdout log stream** — never the keylog
-*file* eCapture also writes as a side effect of that mode, which contains
-real TLS traffic secrets (`CLIENT_TRAFFIC_SECRET_0`, master keys, ...). That
-file is pointed at a throwaway path and deleted unconditionally on detach,
-unread, by this module — the filesystem-level analogue of `redact.py`'s
-in-memory secret-removal boundary, extended to what the *underlying tool*
-writes to disk as a side effect, not just what it hands us directly.
+Runs eCapture in `-m keylog`, the only mode that logs the negotiated TLS
+version, and reads only its stdout. The keylog file it also writes holds
+real TLS secrets; it goes to a throwaway path and is deleted unread on detach.
 
-What this collector does not yet do: extract the negotiated cipher suite.
-The spike found `cipher_id` already resolved and already read into
-eCapture's Go-side `MasterSecretEvent` struct — but never formatted into
-any log line eCapture emits today. Surfacing it needs the actual Go-source
-patch the spike scoped ("small, bounded... repeated across ~20 version
-files") — not attempted in this pass. `DynamicParameters.cipher_suite`
-therefore stays `None` from this collector until that lands; never guessed.
+Not yet: the cipher suite. eCapture reads `cipher_id` but never logs it;
+that needs a source patch. `DynamicParameters.cipher_suite` stays `None`.
 """
 
 from __future__ import annotations
@@ -63,16 +46,12 @@ _ATTACH_GRACE_SECONDS = 1.5
 
 
 class EbpfNativeCollector:
-    """Wraps the stock `ecapture` binary, scoped to one PID via `--pid`, and
-    turns its keylog-mode log stream into validated `DynamicEvent`s."""
+    """Run `ecapture` for one PID (`--pid`) and turn its keylog log into `DynamicEvent`s."""
 
     family = CollectorFamily.EBPF
 
     def __init__(self, ecapture_binary: str) -> None:
-        """`ecapture_binary` must be an absolute path to a real eCapture
-        binary — never resolved from `$PATH` here, so the orchestrator's
-        choice of build (and its hash, for the audit record) is never
-        ambiguous."""
+        """`ecapture_binary` must be an absolute path; `$PATH` is never searched."""
         self._ecapture_binary = ecapture_binary
         self._process: subprocess.Popen[bytes] | None = None
         self._keylog_path: str | None = None
@@ -214,8 +193,7 @@ class EbpfNativeCollector:
 
 
 def _split_complete_lines(buffer: bytes) -> tuple[list[str], bytes]:
-    """Split on newlines, keeping any trailing partial line for the next
-    read rather than parsing an incomplete log line."""
+    """Split on newlines; keep any trailing partial line for the next read."""
     if b"\n" not in buffer:
         return [], buffer
     *complete, remainder = buffer.split(b"\n")

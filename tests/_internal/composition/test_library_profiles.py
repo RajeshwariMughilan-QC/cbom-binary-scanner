@@ -1,8 +1,4 @@
-"""Every ``version_patterns`` entry matches its own real cited banner byte
-string, and does not match a neighboring-but-wrong one — the profile-level
-regex correctness this table's own docstring promises (see
-library_profiles.py's module docstring for the real-ground-truth
-corrections made to the BoringSSL discriminator during this phase)."""
+"""Each `version_patterns` entry matches its cited banner and not a near miss."""
 
 from __future__ import annotations
 

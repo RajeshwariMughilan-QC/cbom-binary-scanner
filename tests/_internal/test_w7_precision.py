@@ -1,7 +1,7 @@
-"""W7 precision hardening (dossier 0010): OID-table-only names, PE
-VERSIONINFO versions, imported-only and fork-surface library attributions,
-standalone key files, and the truncated SHA-2 IVs that replace the OID-only
-evidence for SHA-224 and SHA-512/t."""
+"""W7 precision tests (dossier 0010).
+
+Covers OID-table-only names, PE VERSIONINFO, imported-only and fork-surface
+library attributions, standalone key files, and truncated SHA-2 IVs."""
 
 from __future__ import annotations
 
@@ -85,10 +85,7 @@ def test_table_records_are_kept_as_evidence_but_not_assets() -> None:
     ],
 )
 def test_truncated_sha2_ivs_are_the_real_ones(profile, hasher, width, count) -> None:  # type: ignore[no-untyped-def]
-    """Known answer: the marker words, used as the initial state of the SHA-2
-    compression function over the padded empty message, must give hashlib's
-    digest of b"" — checked here through the IV words themselves matching a
-    from-scratch SHA-2 run."""
+    """The truncated SHA-2 IVs hash `b""` to hashlib's digest."""
     marker = profile.fixed_byte_markers[0].value
     fmt = "<" + ("I" if width == 4 else "Q") * count
     words = struct.unpack(fmt, marker)

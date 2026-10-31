@@ -1,52 +1,22 @@
-"""Shared bounded value-flow tracking for JVM bytecode — the generic engine
-behind the crypto-call-site resolver (`resolver.py`, Step 2), the reflection
-detector (`reflection.py`, Step 3), and the native-delegation detector
-(`native_delegation.py`, Step 4). Neither module is JCA-specific here: this
-module only knows how to answer "what literal string value(s) could this
-instruction have produced", by simulating the JVM operand stack (and local
-variable slots) through a method, one linear forward pass, and chasing
-same-/cross-class method calls to a bounded depth.
+"""Bounded value-flow tracking for JVM bytecode.
 
-See docs/decisions/0004-managed-code-resolver-evidence.md for the real
-BouncyCastle jar findings that grounded the original (pre-stack-simulation)
-design, and the "Step 2 validation" addendum for the real bug — a
-`getInstance(algorithm, "BC")` two-argument overload misattributing the
-provider name as the algorithm — that motivated *this* rewrite from a fixed
-backward-instruction-offset heuristic to genuine stack simulation.
+Shared by `resolver.py`, `reflection.py` and `native_delegation.py`.
+Answers "which literal strings could this instruction produce" by simulating
+the operand stack and local slots in one forward pass, and following method
+calls to a bounded depth.
 
-**Why simulate the real operand stack, not just count instructions back.**
-A fixed offset ("the algorithm argument is always N instructions before the
-call") only works for call shapes simple enough to enumerate in advance —
-it breaks the moment a *different* argument's construction takes a variable
-number of instructions (e.g. `getInstance(algorithm, new SomeProvider())`:
-`new`, `dup`, `invokespecial <init>` sit between the algorithm literal and
-the call, at a width that depends on the constructor, not a fixed count).
-Tracking real stack depth — using a per-opcode push/pop table
-(`jvm_opcodes.py`) plus real `dup`/`swap`/`pop` semantics — locates
-"argument 0" correctly regardless of how the *other* arguments were built,
-because depth accounting handles it automatically; nothing about the
-argument-location logic needs to know or care what shape the other
-arguments take.
+Why stack simulation: a fixed "N instructions back" offset breaks when
+another argument takes variable instructions to build
+(`getInstance(algorithm, new SomeProvider())`). Tracking real depth with
+`jvm_opcodes.py`'s push/pop table and real `dup`/`swap`/`pop` finds
+argument 0 regardless. This fixed a bug where the provider name was taken
+as the algorithm (ADR 0004, Step 2 addendum).
 
-**What this still cannot do, honestly.** Bytecode branches (`if`/`goto`)
-are not modeled as real control flow here — instructions are walked in
-flat program order, which means a value merge that happens *directly on
-the operand stack* across a branch (e.g. `foo(cond ? "A" : "B")` compiled
-inline, no intermediate local variable) resolves to whichever literal was
-last pushed in program order, not both. This is not a regression from the
-resolver's previous design — the old fixed-offset heuristic had exactly the
-same blind spot, since it also never modeled real control flow — but it is
-a real, stated limitation, distinct from the divergent-branch-into-a-local-
-slot case (`ADR 0004` finding #4), which *is* correctly handled: local
-variable slots persist independently of the operand stack, so `if (x) { v =
-"A"; } else { v = "B"; }` followed by one read of `v` still collects both
-candidates correctly (see `test_resolver.py`'s
-`test_divergent_branch_reports_both_candidates`). Solving the stack-resident
-case properly would require real basic-block/control-flow-graph
-construction (tracking branch targets and merging multiple predecessors'
-stack states at join points) — a materially bigger step than this module
-takes on, and not required by anything found in the real BouncyCastle jar
-validation.
+Limitation: branches are walked in program order, so `foo(c ? "A" : "B")`
+merged on the stack gives only the last literal. Merges through a local
+(`if (x) v = "A"; else v = "B";`) give both
+(`test_divergent_branch_reports_both_candidates`). Fixing the stack case
+needs a CFG; no real jar has needed it.
 """
 
 from __future__ import annotations
@@ -105,8 +75,9 @@ def array_lengths_of(entry: StackEntry) -> tuple[int, ...]:
 
 
 def _as_text(entry: StackEntry) -> StackEntry:
-    """What an entry contributes to a string concatenation: its literals, and a
-    known `int` as its decimal digits (`"AES" + 256`). Anything else is opaque."""
+    """What an entry adds to a string concat: its literals, or a known `int` as digits.
+
+    Anything else is opaque."""
     out: list[str] = []
     for value in entry:
         if value.startswith(_INT):
@@ -119,9 +90,9 @@ def _as_text(entry: StackEntry) -> StackEntry:
 
 
 def _expand_recipe(recipe: str, arguments: list[StackEntry]) -> StackEntry:
-    """Evaluate an `invokedynamic` string-concat recipe: `\x01` is the next dynamic
-    argument. Opaque as soon as any argument is, or when the product of candidate
-    values would exceed `_MAX_CONCAT_RESULTS` (a bound, never a guess)."""
+    """Evaluate an `invokedynamic` concat recipe (`\x01` = next argument).
+
+    Opaque if any argument is, or if results would exceed `_MAX_CONCAT_RESULTS`."""
     results = [""]
     remaining = iter(arguments)
     for char in recipe:
@@ -138,8 +109,7 @@ def _expand_recipe(recipe: str, arguments: list[StackEntry]) -> StackEntry:
 
 
 def _union(a: StackEntry, b: StackEntry) -> StackEntry:
-    """Candidates from two control-flow paths. An opaque side contributes nothing, so a
-    known value on the other path survives (as `slot_candidates` already treats stores)."""
+    """Candidates from two paths. An opaque side adds nothing, so the known side survives."""
     if not a:
         return b
     if not b:
@@ -148,8 +118,7 @@ def _union(a: StackEntry, b: StackEntry) -> StackEntry:
 
 
 def _merge_stacks(current: list[StackEntry], incoming: list[StackEntry]) -> list[StackEntry]:
-    """The operand stack where two paths join. The JVM verifier guarantees equal depth
-    at a join, so unequal depths mean the simulation already desynced: keep `current`."""
+    """Operand stack at a join. Unequal depth means the simulation desynced, so keep `current`."""
     if len(current) != len(incoming):
         return current
     return [_union(a, b) for a, b in zip(current, incoming, strict=True)]
@@ -168,8 +137,9 @@ def _concat_candidates(rec: StackEntry, arg: StackEntry) -> StackEntry:
 
 
 def descriptor_params(descriptor: str) -> list[str]:
-    """Parse a JVM method descriptor's parameter list into field descriptors
-    (e.g. `"(Ljava/lang/String;I)V"` -> `["Ljava/lang/String;", "I"]`)."""
+    """Parameter types from a method descriptor.
+
+    `"(Ljava/lang/String;I)V"` -> `["Ljava/lang/String;", "I"]`."""
     if not descriptor.startswith("("):
         return []
     body = descriptor[1 : descriptor.index(")")]
@@ -203,12 +173,9 @@ def find_argument_candidates(
 def find_argument_entry(
     stack_before_call: list[StackEntry], argument_count: int, argument_index: int
 ) -> StackEntry:
-    """`stack_before_call` is the operand stack immediately before a call
-    with `argument_count` arguments executes (top of stack last). Arguments
-    occupy the top `argument_count` entries, in left-to-right source order —
-    `argument_index=0` is the first argument (pushed earliest, so it sits
-    deepest among the argument entries), matching real JVM evaluation
-    order."""
+    """Stack entry for argument `argument_index` of a call taking `argument_count` arguments.
+
+    `stack_before_call` has the top last; arguments are the top entries in source order."""
     if argument_index < 0 or argument_index >= argument_count:
         return _OPAQUE
     if len(stack_before_call) < argument_count:
@@ -217,18 +184,11 @@ def find_argument_entry(
 
 
 def _apply_stack_shape_op(stack: list[StackEntry], opcode: int) -> bool:
-    """`pop`/`pop2`/`dup`/`dup_x1`/`dup_x2`/`dup2`/`dup2_x1`/`dup2_x2`/`swap`
-    genuinely rearrange stack entries rather than just changing depth by a
-    fixed amount — real semantics per JVM Spec §6.5, applied directly to our
-    tracked entries so a value's origin survives a `dup` the way real
-    execution carries it (e.g. the `new`+`dup`+`invokespecial <init>`
-    object-construction idiom). `dup2`/`dup2_x1`/`dup2_x2` assume their
-    operands are two category-1 values (this project's logical-value model
-    doesn't distinguish category width) — the far more common real shape for
-    reference-typed values, which is all this project ever resolves.
-    Returns `False` on stack underflow (malformed/hostile input, or the
-    simulation has already desynced) — the caller stops simulating this
-    method entirely rather than proceed on bad state."""
+    """Apply `pop`, `pop2`, `dup*` or `swap` to the tracked stack (JVM Spec §6.5).
+
+    Values keep their origin through `dup` (e.g. `new`/`dup`/`invokespecial`).
+    `dup2*` assume two category-1 values. Returns False on underflow, and the
+    caller stops simulating the method."""
     if opcode == op.POP:
         if len(stack) < 1:
             return False
@@ -289,29 +249,19 @@ def simulate(
     tag_new: frozenset[str] = frozenset(),
     inherit_owners: frozenset[str] = frozenset(),
 ) -> Iterator[tuple[int, Insn, list[StackEntry]]]:
-    """Yields `(idx, insn, stack_before)` for every instruction —
-    `stack_before` is the operand stack's tracked content immediately before
-    `instructions[idx]` executes (top of stack last). Also tracks local
-    variable slots internally (an `astore` pops the top entry and folds its
-    candidates into that slot; an `aload` pushes a copy of the slot's
-    accumulated candidates) so callers never need to reason about locals
-    separately from the stack.
+    """Yield `(idx, insn, stack_before)` for each instruction (top of stack last).
 
-    Stops (the generator simply ends) at the first instruction whose stack
-    effect can't be determined, or whose real stack-manipulation semantics
-    can't be safely applied (an unresolvable constant-pool reference, a
-    genuine stack underflow) — never proceeds on state it can no longer
-    trust. Everything already yielded before that point remains valid;
-    nothing after it is analyzed.
+    Local slots are tracked too: `astore` folds the top entry into a slot,
+    `aload` pushes the slot's candidates. Stops at the first instruction whose
+    effect is unknown or cannot be applied; earlier yields stay valid.
 
-    `tag_calls` and `tag_new` make the simulator track *objects* as well as strings:
-    a call listed in `tag_calls` (`(owner, name)` -> whether the result inherits its
-    receiver's identity) pushes a token naming instruction N as the object's origin,
-    as does a `new` of a class in `tag_new`; the token survives `dup`, `astore`/`aload`
-    and argument passing, so a later `initialize(1024)` can be tied back to the
-    `getInstance("RSA")` it configures. Constant `int`s and `byte[]` lengths are
-    always tracked. With both left at their defaults nothing observable changes for
-    the other callers.
+    Object tracking:
+    - `tag_calls` (`(owner, name)` -> inherits receiver's tag) and `tag_new`:
+      results are tagged with the creating instruction. Tags survive `dup`,
+      locals and argument passing, so `initialize(1024)` links to its
+      `getInstance("RSA")`.
+    - Constant `int`s and `byte[]` lengths are always tracked.
+    With the defaults, behaviour is unchanged for other callers.
     """
     stack: list[StackEntry] = []
     slot_candidates: dict[int, list[str]] = {}
@@ -508,20 +458,11 @@ def return_literal_candidates(method: ParsedMethod, resolve_chain: ResolveChain)
 def make_chain_resolver(
     methods_by_class: dict[str, dict[tuple[str, str], ParsedMethod]],
 ) -> ResolveChain:
-    """A bounded (`MAX_RESOLUTION_DEPTH`-hop), memoized, cycle-guarded
-    resolver for "what literal return value(s) does calling this method
-    produce" — spanning every class parsed from the same containment unit (a
-    real cross-class resolver, not same-class-only).
+    """Bounded, memoized, cycle-guarded resolver for a method's literal return values.
 
-    Every method in the containment unit is scanned independently for its
-    own call sites of interest, each with its own fresh depth budget —
-    resolving a chain found while scanning one method's body is a legitimate,
-    separate query from resolving that same callee while scanning a
-    different method's body, and must not be conflated. The memo is
-    therefore keyed on `(member, depth)`, not just `member`: caching only by
-    member would let a resolution computed with a larger remaining budget
-    (from scanning some unrelated method) get reused for a call that should
-    have been depth-constrained, silently bypassing the bound.
+    Spans every class in one containment unit, up to `MAX_RESOLUTION_DEPTH` hops.
+    Each scanned method gets its own depth budget, so the memo key is
+    `(member, depth)`; keying on member alone could bypass the bound.
     """
     memo: dict[tuple[str, str, str, int], tuple[str, ...]] = {}
     visiting: set[tuple[str, str, str]] = set()

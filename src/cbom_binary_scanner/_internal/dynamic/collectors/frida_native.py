@@ -1,62 +1,24 @@
-"""The Frida native collector — the second `ports.Collector`, and the one
-that takes M6 off a single platform.
+"""Frida native collector.
 
-What it buys over `ebpf_native.py`, concretely:
+Advantages over `ebpf_native.py`:
+- No root: attaches with `ptrace`; Yama's default allows attaching to a
+  descendant, which the sandboxed target always is.
+- Cipher suite: calls `SSL_get_current_cipher` and `SSL_CIPHER_get_name`.
+- Portable: Linux, macOS, Windows, Android. Only the two `frida` calls are
+  platform-bound; the rest is tested on any OS via an injected session factory.
 
-- **No root.** eCapture needs `CAP_BPF`. Frida attaches with `ptrace`, and
-  Yama's default `ptrace_scope=1` already permits attaching to a
-  *descendant* — which the sandbox's target always is, because
-  `PosixProcessOrchestrator` launched it. A stock unprivileged Ubuntu can
-  therefore run dynamic analysis, where the eBPF path refuses.
-- **The negotiated cipher suite.** eCapture's keylog mode formats the TLS
-  version into its log and never the suite (see that module's docstring).
-  This agent reads both off the `SSL` object by calling
-  `SSL_get_current_cipher` and `SSL_CIPHER_get_name` directly — the identity
-  rule from the architecture doc's §7.1, which in Frida is a `NativeFunction`
-  call rather than a userspace NID table.
-- **Portability.** `frida` runs on Linux, macOS, Windows and Android. This
-  module is therefore *not* Linux-only the way the eBPF collector is, and
-  stays in the portable coverage aggregate: everything except the two lines
-  that call into `frida` itself is exercised on any OS through the injected
-  session factory below.
-
-What it does **not** yet do, stated plainly rather than discovered later:
-
-- Hook coverage is per-platform and finite: 26 hooks and 4 identity probes
-  on Windows (OpenSSL + CNG), 17 on Linux (OpenSSL), 30 on macOS
-  (OpenSSL + CommonCrypto), and 11 more for JCA when an operator supplies a
-  `frida-java-bridge` bundle. A library outside `hooks.SUPPORTED_LIBRARIES`
-  is refused by name rather than silently ignored. Windows is *not*
-  OpenSSL-only — that was true of this collector's first version and is the
-  single most misleading thing that could be said about it now, since most
-  Windows software reaches CNG and not OpenSSL.
-- Attach happens *after* the sandbox launches the target, so crypto in the
-  first milliseconds of process life can be missed. Frida's spawn-gating is
-  the real fix and belongs with the device-transport phase, where spawn is
-  already the model. Until then this is the same race the eCapture path has.
-- **MAC observations are mostly unnamed, and correctly so.** Measured on
-  2026-09-24 against a real dynamically linked OpenSSL 3.x on Windows
-  (`openssl speed sha256 aes-256-cbc rsa2048`): 16,366 events, zero hooks
-  missing, but only 1,959 of 12,407 `mac` events carried an algorithm. The
-  cause is not a resolution failure — `HMAC_Init_ex(ctx, key, len, md,
-  impl)` is *defined* to accept `md == NULL` to mean "reuse the digest
-  already bound to this ctx", and OpenSSL's own re-initialisation path does
-  exactly that on every call after the first. Reporting `None` there is the
-  honest answer, and the identity rule forbids inferring it from the
-  previous call. The real fix is an `IdentityProbe` binding the digest name
-  to the `HMAC_CTX` on the naming call and a `HANDLE_LOOKUP` on the rest —
-  the same two-level mechanism CNG already needs and has. Not built.
-
-- A statically linked, stripped binary stays out of reach —
-  an export lookup needs an export to find. That is precisely the case
-  `CoverageFlag.DYNAMIC_STATIC_LINK_REQUIRES_EBPF` exists to report, and this
-  collector does not change it. A concrete instance, since it is easy to
-  mistake for a broken collector: CPython on Windows links OpenSSL
-  *statically* into `_hashlib.pyd`, so attaching to a Python process doing
-  `_hashlib.openssl_sha256(...)` yields all 17 OpenSSL hooks reported
-  missing and zero events — while the CNG hooks install normally. The
-  collector is behaving correctly and saying so; the target simply has no
-  `libcrypto` exports.
+Limitations:
+- Finite hooks: Windows 26 + 4 identity probes (OpenSSL + CNG), Linux 17
+  (OpenSSL), macOS 30 (OpenSSL + CommonCrypto), plus 11 JCA hooks with an
+  operator-supplied `frida-java-bridge`. Other libraries are refused by name.
+- Attaches after launch, so the first milliseconds can be missed (fixed by
+  spawn-gating in `devices.py`).
+- Most MAC events have no algorithm: `HMAC_Init_ex` with `md == NULL` reuses
+  the ctx's digest (1,959 of 12,407 named on `openssl speed`). Fix: an
+  `IdentityProbe` binding the digest to the `HMAC_CTX`. Not built.
+- Static, stripped binaries have no exports to hook
+  (`DYNAMIC_STATIC_LINK_REQUIRES_EBPF`). E.g. CPython on Windows links
+  OpenSSL statically into `_hashlib.pyd`: all 17 OpenSSL hooks missing, CNG fine.
 """
 
 from __future__ import annotations
@@ -121,12 +83,9 @@ SessionFactory = Callable[[int, str | None], SessionHandle]
 
 
 def attach_with_frida(process_id: int, device_id: str | None = None) -> SessionHandle:
-    """The real factory. `frida` is imported here rather than at module
-    scope on purpose: it is an optional dependency (`pip install
-    cbom-binary-scanner[dynamic]`), and importing this module must not fail
-    on a host that will never run a dynamic pass. The `ImportError` becomes a
-    `CollectorAttachError` the same way any other attach failure does, so the
-    caller gets a coverage record naming the cause instead of a traceback."""
+    """Production session factory. Imports `frida` lazily (optional `dynamic` extra).
+
+    A missing `frida` becomes `CollectorAttachError`, so the caller gets a coverage record."""
     try:
         import frida
     except ImportError as exc:  # pragma: no cover — requires frida absent *and* a real attach
@@ -136,14 +95,10 @@ def attach_with_frida(process_id: int, device_id: str | None = None) -> SessionH
 
 
 def _attach(frida: Any, process_id: int, device_id: str | None) -> SessionHandle:
-    """`cast`, and why it is not papering over a real mismatch: frida 17
-    declares `Session` and `Script` as native-backed classes whose methods
-    are not visible to a type checker (`class Script: def __init__(self,
-    *args, **kwargs)`), so structural conformance to the protocols above
-    cannot be *proven* statically even though it holds at runtime and is
-    asserted by this module's tests against a fake of the same shape. The
-    cast marks that boundary rather than claiming the checker is wrong
-    about something it could have checked.
+    """Attach and load the script.
+
+    The `cast` is needed because frida 17's native classes are opaque to type
+    checkers; tests check the shape with a fake.
     """
     if device_id is None:
         return cast("SessionHandle", frida.attach(process_id))
@@ -152,13 +107,10 @@ def _attach(frida: Any, process_id: int, device_id: str | None) -> SessionHandle
 
 
 class FridaNativeCollector:
-    """Attaches a Frida agent, rendered from the X1 hook table, to a process
-    the sandbox already launched.
+    """Attach a Frida agent, rendered from the X1 hook table, to a sandbox-launched process.
 
-    `session_factory` is injected so the whole lifecycle — attach failure,
-    message handling, redaction rejection, bounded queueing, detach ordering
-    — is testable without `frida` installed and on any OS. Production passes
-    nothing and gets `attach_with_frida`.
+    `session_factory` is injectable so the lifecycle is testable without frida;
+    production uses `attach_with_frida`.
     """
 
     family = CollectorFamily.FRIDA
@@ -247,13 +199,10 @@ class FridaNativeCollector:
             return self._events.drain()
 
     def detach(self) -> None:
-        """Unload the agent, then detach the session, then forget both.
+        """Unload the agent, detach the session, forget both.
 
-        Every step is suppressed individually: the common case for this
-        method is a target that has already exited, where unloading a script
-        from a dead process raises and detaching afterwards is still both
-        necessary and safe. `ports.Collector.detach` requires that this never
-        raise, including after a failed or partial `attach`.
+        Each step's errors are suppressed (the target has often exited). Never
+        raises, even after a failed `attach`.
         """
         if self._script is not None:
             _suppress(self._script.unload)
@@ -264,10 +213,7 @@ class FridaNativeCollector:
         self._target = None
 
     def _render_agent(self, target: AttachTarget) -> str:
-        """The agent for *this* target: its runtime decides first, the host
-        platform second. A JVM or Android target is reached through the Java
-        bridge wherever it runs, and a native target's libraries depend on
-        the platform it runs on."""
+        """Agent for this target, chosen by runtime first (Java bridge), then platform."""
         libraries = (
             self._libraries
             if self._libraries is not None
@@ -289,41 +235,27 @@ class FridaNativeCollector:
 
     @property
     def hooks_missing(self) -> tuple[str, ...]:
-        """Symbols the agent looked for and did not find in the target.
+        """Symbols the agent did not find in the target.
 
-        A coverage fact, not an error: a client binary that links libcrypto
-        but not libssl legitimately has no `SSL_do_handshake`. What it must
-        never become is silence — "the symbol was absent" and "the function
-        was never called" are different findings and are kept apart here.
+        A coverage fact: "symbol absent" is different from "never called".
         """
         with self._lock:
             return tuple(self._hooks_missing)
 
     @property
     def hooks_failed(self) -> tuple[str, ...]:
-        """Symbols whose installation raised inside the agent.
+        """Symbols whose hook installation raised in the agent.
 
-        Kept separate from `hooks_missing` because the two mean opposite
-        things about *whose* fault it is: a missing symbol is a fact about
-        the target, while a failed install is a bug in the agent or an
-        incompatibility with the Frida version in use. Conflating them hid
-        exactly that during this collector's first real run — every hook
-        reported as "missing" when the true cause was an API removed in
-        Frida 17, which reads as "this binary does no crypto".
+        Separate from `hooks_missing`: a failed install is an agent or Frida-version
+        problem, not a property of the target (once, a Frida 17 API change made
+        every hook look "missing").
         """
         with self._lock:
             return tuple(self._hooks_failed)
 
     @property
     def identity_failures(self) -> tuple[str, ...]:
-        """Hooks that fired but whose algorithm could not be resolved.
-
-        Partial coverage, stated as such: the operation was genuinely
-        observed, so discarding the event would lose a real finding, while
-        reporting it without this record would imply the library declined to
-        name its algorithm rather than that this agent failed to ask
-        correctly.
-        """
+        """Hooks that fired but whose algorithm could not be resolved (partial coverage)."""
         with self._lock:
             return tuple(self._identity_failures)
 
@@ -336,22 +268,14 @@ class FridaNativeCollector:
     def probes_missing(self) -> tuple[str, ...]:
         """Identity probes that could not be installed.
 
-        Distinct from a missing *hook*: a missing probe costs algorithm
-        names on operations that are still observed, whereas a missing hook
-        costs the observation entirely.
+        A missing probe loses algorithm names; a missing hook loses the observation.
         """
         with self._lock:
             return tuple(self._probes_missing)
 
     @property
     def java_unavailable(self) -> bool:
-        """Whether the agent found no reachable Java VM in the target.
-
-        Only meaningful when JCA hooks were requested. `True` means the
-        managed half of the observation did not happen — which must reach a
-        coverage record, because a JVM target with no managed findings and a
-        JVM target the bridge could not enter look identical otherwise.
-        """
+        """True if JCA hooks were requested but no Java VM was reachable in the target."""
         with self._lock:
             return self._java_unavailable
 
@@ -363,25 +287,20 @@ class FridaNativeCollector:
 
     @property
     def handle_bindings_evicted(self) -> int:
-        """Context->algorithm bindings the agent discarded at its cap.
+        """Context -> algorithm bindings dropped at the agent's cap.
 
-        Non-zero is a coverage fact, not an error: the target allocated more
-        concurrent crypto contexts than the agent will track, so some
-        operations after that point report no algorithm. Bounded on purpose —
-        an unbounded map would grow inside the process being analysed.
+        Non-zero means some later operations have no algorithm. The cap keeps
+        memory bounded inside the target.
         """
         with self._lock:
             return self._handle_bindings_evicted
 
     @property
     def rejected_message_count(self) -> int:
-        """Messages the redaction boundary refused, or that were malformed.
+        """Messages the redaction boundary refused or that were malformed.
 
-        Non-zero means the agent sent something it should not have. That is a
-        bug in the agent rather than a property of the target, and it is
-        counted rather than logged because the whole point of the boundary is
-        that suspected secret material does not propagate — including into a
-        log line.
+        Non-zero means an agent bug. Counted, not logged, so suspected secrets do
+        not reach logs.
         """
         with self._lock:
             return self._rejected_messages
@@ -389,12 +308,7 @@ class FridaNativeCollector:
     # -- agent protocol --------------------------------------------------
 
     def _on_message(self, message: object, data: object = None) -> None:
-        """Called on a Frida-owned thread.
-
-        Must never raise: an exception here propagates into Frida's message
-        loop and takes the agent down, turning a single malformed message
-        into a lost run. Everything is therefore counted rather than thrown.
-        """
+        """Handle one agent message on a Frida thread. Never raises; problems are counted."""
         try:
             self._handle_message(message, data)
         except Exception:
@@ -517,13 +431,9 @@ class FridaNativeCollector:
                 into.append(symbol)
 
     def _event_from(self, payload: dict[str, object]) -> DynamicEvent | None:
-        """Turn one validated agent observation into a `DynamicEvent`.
+        """Turn one agent observation into a `DynamicEvent`.
 
-        `validate_raw_agent_event` runs first and unconditionally — no
-        collector may construct a `DynamicEvent` from agent output without
-        it. A rejection is counted, never logged: the rejection message names
-        the shape of the violation, and even that must not travel with the
-        value attached.
+        `validate_raw_agent_event` always runs first. Rejections are counted, never logged.
         """
         try:
             validate_raw_agent_event(payload)
@@ -577,10 +487,7 @@ _OPERATION_BY_VALUE = {operation.value: operation for operation in Operation}
 
 
 def _operation_from(value: object) -> Operation | None:
-    """An unrecognised operation is refused rather than defaulted. The agent
-    only ever sends values rendered from `hooks.OPERATION_BY_HOOK`, so
-    anything else means the two sides have drifted — which must be visible,
-    not smoothed over into a plausible-looking event."""
+    """Map an agent operation string; unknown values are refused (the two sides have drifted)."""
     return _OPERATION_BY_VALUE.get(value) if isinstance(value, str) else None
 
 
@@ -589,8 +496,7 @@ def _text(value: object) -> str | None:
 
 
 def _positive_int(value: object) -> int | None:
-    """`bool` is an `int` in Python, and a JSON `true` reaching a key-size
-    field would otherwise become `1`."""
+    """Positive `int` or `None`. Rejects `bool` (JSON `true` would otherwise become 1)."""
     if isinstance(value, bool) or not isinstance(value, int):
         return None
     return value if value > 0 else None
@@ -607,15 +513,10 @@ def build_collector(
     session_factory: SessionFactory | None = None,
     libraries: frozenset[HookLibrary] | None = None,
 ) -> FridaNativeCollector:
-    """Factory used by `observe.CollectorRegistry`. Separate from the
-    constructor so the registry's `CollectorFactory` signature stays
-    `(host) -> Collector` without the host having to know this collector's
-    keyword arguments."""
+    """`(host) -> Collector` factory for `observe.CollectorRegistry`."""
     return FridaNativeCollector(session_factory=session_factory, libraries=libraries)
 
 
 def supported_hook_count() -> int:
-    """How many probes this agent installs. Reported by the host preflight so
-    "Frida is available" and "Frida will actually instrument something" are
-    not the same claim."""
+    """Number of probes the agent installs (reported by the host preflight)."""
     return len(hook_table.hooks_for())

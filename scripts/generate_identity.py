@@ -1,20 +1,11 @@
-"""Generates `x1/identity_generated.py` from the vendored identity snapshots.
+"""Generate `x1/identity_generated.py` from vendored identity snapshots (Phase 1).
 
-Phase 1 of `docs/plans/x1-knowledge-base-expansion.md`. Three upstream
-sources, one generated module:
-
-- **OpenSSL `objects.txt`** -> the OID table. Its arcs are written relative to
-  named parents (`identified-organization 6 1 5 5 8 1 1 : HMAC-MD5`), so this
-  resolves the tree rather than reading dotted strings: only 45 of ~1,300
-  entries are written absolutely. Notably it already carries the NIST CSOR
-  post-quantum OIDs (ML-DSA, SLH-DSA), which the plan expected to have to
-  hand-transcribe from CSOR web pages.
-- **CycloneDX `cryptography-defs.json`** -> algorithm families with their
-  standardisation references and variant naming patterns. The previously
-  vendored enums could say whether a family name was spelled correctly;
-  these say what it means and which documents define it.
-- **IANA `tls-parameters-4/8.csv`** -> cipher suites and supported groups,
-  with IANA's own `Recommended` column preserved as recorded data.
+- OpenSSL `objects.txt` -> OID table. Arcs are relative to named parents,
+  so the tree is resolved. Includes the NIST PQC OIDs (ML-DSA, SLH-DSA).
+- CycloneDX `cryptography-defs.json` -> algorithm families, their standards
+  and naming patterns.
+- IANA `tls-parameters-4/8.csv` -> cipher suites and groups, with IANA's
+  `Recommended` column.
 
     python scripts/generate_identity.py            # regenerate
     python scripts/generate_identity.py --check    # fail if the file is stale
@@ -61,14 +52,12 @@ def latest_snapshot(source: str) -> Path:
 
 
 def parse_openssl_objects(text: str) -> list[_Oid]:
-    """Resolves `objects.txt`'s relative-arc notation into absolute OIDs.
+    """Resolve `objects.txt` relative arcs into absolute OIDs.
 
-    A line is `<arc spec> : <short name> : <long name>`, where the arc spec is
-    either absolute (`1 2 840 113549`) or a previously defined name followed
-    by further arcs (`rsadsi 1`). Names are registered under both their short
-    and long forms because the file references parents by either. Lines with
-    an empty arc spec define a NID with no OID and are skipped; `!Alias`
-    registers another name for an existing OID.
+    Lines are `<arc spec> : <short name> : <long name>`; the arc spec is absolute
+    (`1 2 840 113549`) or a known name plus arcs (`rsadsi 1`). Names are
+    registered in short and long form. Empty arc specs (no OID) are skipped;
+    `!Alias` adds a name for an existing OID.
     """
     by_name: dict[str, str] = {}
     entries: list[_Oid] = []
@@ -81,10 +70,7 @@ def parse_openssl_objects(text: str) -> list[_Oid]:
     pending_cname: str | None = None
 
     def key(name: str) -> str:
-        """OpenSSL turns a name into a C identifier, so `-` and `_` are the
-        same character to it: `!Alias secg_ellipticCurve ...` is referenced
-        four lines later as `secg-ellipticCurve 6`. Matching literally leaves
-        every SECG curve OID unresolvable."""
+        """Normalise a name; OpenSSL treats `-` and `_` as the same character."""
         return name.replace("-", "_").replace(".", "_")
 
     def register(name: str | None, oid: str) -> None:
@@ -203,12 +189,7 @@ def parse_algorithm_families(document: dict[str, object]) -> list[dict[str, obje
 
 
 def parse_iana_csv(text: str) -> list[tuple[str, str, bool, str]]:
-    """Returns `(value, name, recommended, reference)` for real registrations.
-
-    IANA marks ranges and gaps with `Unassigned`/`Reserved` rows; those carry
-    a code point but no name, so they are dropped rather than emitted as
-    entries something could be normalised to.
-    """
+    """`(value, name, recommended, reference)` per registration, skipping `Unassigned`/`Reserved`."""
     rows: list[tuple[str, str, bool, str]] = []
     for row in csv.DictReader(io.StringIO(text)):
         value = (row.get("Value") or "").strip()
@@ -335,8 +316,7 @@ def render(
 
 
 def ruff_format(source: str) -> str:
-    """Same fixed-point reasoning as `generate_curves.py`: without this the
-    formatter and the generator disagree forever."""
+    """Format the output with ruff so the generator and formatter agree."""
     try:
         completed = subprocess.run(  # noqa: S603 — fixed argv, no shell, developer tool
             [sys.executable, "-m", "ruff", "format", "--stdin-filename", str(OUTPUT), "-"],

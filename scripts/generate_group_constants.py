@@ -1,22 +1,17 @@
 #!/usr/bin/env python3
-"""Parses finite-field DH group primes and Twofish tables out of vendored sources —
-GENERATES `x1/group_constants_generated.py`.
+"""Generate `x1/group_constants_generated.py`: DH group primes and Twofish tables (dossier 0012).
 
-Dossier: `docs/research/0012-dh-groups-and-twofish-constants.md`.
+DH (`vendor/ietf-dh-groups/`): each prime is parsed from the RFC and must
+equal the RFC's closed form (computed here from pi or e). `--oracle` also
+compares with OpenSSL's named groups (needs `openssl` and `cryptography`).
 
-DH groups (`vendor/ietf-dh-groups/`): each prime is parsed from the RFC's hex block and
-must equal the closed form the same RFC prints beside it, computed here from pi or e by
-integer series. `--oracle` additionally compares every group OpenSSL still names with the
-prime OpenSSL itself produces (dev-time; needs the `openssl` CLI and `cryptography`).
+Twofish (`vendor/twofish-reference/`): q0/q1 are derived from the paper's
+t0..t3 and must match Go's and Bouncy Castle's tables. MDS tables are
+computed over GF(2^8)/0x169; the RS matrix comes from Go. Known-answer tests
+are in `tests/_internal/x1/test_group_constants.py`.
 
-Twofish (`vendor/twofish-reference/`): q0/q1 are *derived* from the paper's 4-bit
-permutations t0..t3 (carried by Go's test suite) by the paper's construction, then must
-equal the tables in two independently written implementations (Go `sbox`, Bouncy Castle
-`P`). The MDS tables are computed over GF(2^8)/0x169 from the spec's coefficients; the RS
-matrix is parsed from Go. Behavioural KATs live in `tests/_internal/x1/test_group_constants.py`.
-
-`--corpus` lists which `corpus/build` artifacts hold each layout; the result is recorded
-in `_OBSERVED` below, and a layout no build holds is not emitted (dossier 0007's rule).
+`--corpus` shows which corpus builds hold each layout (recorded in
+`_OBSERVED`); layouts no build holds are not emitted.
 
     python scripts/generate_group_constants.py            # write
     python scripts/generate_group_constants.py --check    # CI staleness gate

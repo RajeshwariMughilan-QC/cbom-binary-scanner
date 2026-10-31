@@ -1,35 +1,15 @@
-"""Phase 5 Step 5 — .NET (ECMA-335) metadata: TypeRef/TypeDef scanning.
+""".NET (ECMA-335) metadata reader: TypeRef/TypeDef scanning.
 
-Parses just enough of a managed PE's `#~`/`#-` metadata tables stream
-(ECMA-335 II.22/II.24) to read the `TypeRef` and `TypeDef` tables' namespace
-and name columns — a real ECMA-335 tables-stream reader (coded-index and
-heap-index widths computed from the stream's own row-count header, not
-guessed), not a byte-pattern search. No IL method-body disassembly is
-attempted here (a full second bytecode interpreter, comparable in scope to
-the entire JVM Steps 1-2 combined, is out of scope for this pass); this
-module can therefore only see *which types an assembly references or
-defines*, never how they're called or with what arguments.
+A real tables-stream reader (`#~`/`#-`, ECMA-335 II.22/II.24); index widths
+come from the stream's row counts. It sees which types an assembly references
+or defines, not how they are called.
 
-That scope boundary is exactly why `System.Security.Cryptography.CryptoConfig`
-gets special handling: `CryptoConfig.CreateFromName(name)` is .NET's
-late-bound, name-driven algorithm factory — structurally identical in spirit
-to Java's `Class.forName`, except we can't even attempt to resolve its
-argument without IL parsing. Referencing `CryptoConfig` at all is therefore
-reported as `CoverageFlag.DOTNET_NAME_DRIVEN_CRYPTO` (an honest coverage
-signal — "name-driven crypto access is possible here, we can't verify which
-algorithm"), never as algorithm evidence naming any specific algorithm.
-
-A reference to a concrete BCL algorithm type (`Aes`, `SHA256`, `RSA`, ...)
-is real, if weak, evidence: the type is available, but not confirmed
-instantiated or invoked (`SpecificAlgorithmTier.DECLARATION_ONLY` — the
-weakest specific-algorithm tier this project's confidence table already
-defines, matching QDrishti's own evidence-basis ranking exactly). A
-reference to a crypto-namespace type this module doesn't recognize as a
-concrete algorithm (`ICryptoTransform`, `HashAlgorithm`,
-`SymmetricAlgorithm`, ...) is infrastructure, not itself an algorithm claim,
-and is not reported — reporting it would repeat the exact "confidently
-wrong" mistake `resolver.py`'s BouncyCastle validation caught (see ADR
-0004's Step 2 addendum), just in the .NET side.
+- `CryptoConfig` is a name-driven factory whose argument cannot be seen here,
+  so it is reported as `DOTNET_NAME_DRIVEN_CRYPTO`, not as an algorithm.
+- Concrete BCL algorithm types (`Aes`, `SHA256`, `RSA`, ...) are weak
+  evidence: `DECLARATION_ONLY`.
+- Infrastructure types (`ICryptoTransform`, `HashAlgorithm`, ...) are not
+  reported (see ADR 0004, Step 2 addendum).
 """
 
 from __future__ import annotations
@@ -38,12 +18,6 @@ import struct
 from dataclasses import dataclass, field
 
 from cbom_binary_scanner._internal.confidence import score
-from cbom_binary_scanner._internal.dispatch.pe_structure import (
-    SectionHeader,
-    has_valid_pe_signature,
-    parse_pe_headers,
-    rva_to_offset,
-)
 from cbom_binary_scanner._internal.evidence import (
     CoverageFlag,
     CoverageRecord,
@@ -54,6 +28,12 @@ from cbom_binary_scanner._internal.evidence import (
     SpecificAlgorithm,
     SpecificAlgorithmTier,
     build_algorithm_evidence,
+)
+from cbom_binary_scanner._internal.native.binary_image import (
+    BinaryImage,
+    ImageFormat,
+    has_pe_signature,
+    read_image,
 )
 
 _COM_DESCRIPTOR_DIRECTORY_INDEX = 14
@@ -150,11 +130,10 @@ class MethodSignature:
 
 @dataclass(frozen=True)
 class CilMethodDecl:
-    """A MethodDef row, with its IL body resolved if it has one. `il` is
-    `None` for a method with RVA 0 (abstract/extern/P-Invoke — no managed
-    body to analyze) or whose header failed to parse; `cil_flow.py`'s
-    chain resolver simply cannot recurse into such a target, the same
-    honest-stop behavior as reaching a provider-internal/BCL boundary."""
+    """A MethodDef row with its IL body.
+
+    `il` is `None` for RVA 0 (abstract, extern, P/Invoke) or a bad header; the
+    chain resolver stops there."""
 
     owner_namespace: str
     owner_name: str
@@ -166,11 +145,9 @@ class CilMethodDecl:
 
 @dataclass(frozen=True)
 class MemberRefRow:
-    """A MemberRef row — a call/callvirt/newobj target outside this
-    assembly (or, in principle, a field reference; `signature` is `None`
-    when the blob doesn't parse as a method signature, e.g. a genuine
-    FieldSig, so callers never mistake a field reference for a callable
-    method)."""
+    """A MemberRef row: a call target outside this assembly.
+
+    `signature` is `None` if the blob is not a method signature (e.g. a FieldSig)."""
 
     owner_name: str
     name: str
@@ -194,11 +171,10 @@ class DotNetMetadata:
 
 
 def read_user_string(data: bytes, us_stream_offset: int | None, index: int) -> str:
-    """ECMA-335 II.24.2.4 `#US` heap: a compressed-length-prefixed
-    UTF-16LE string, where the encoded length includes one trailing
-    "contains special characters" flag byte that isn't part of the
-    string's own content. Returns `""` for index 0 (the heap's reserved
-    empty entry) or any malformed/out-of-bounds entry — never raises."""
+    """String from the `#US` heap (ECMA-335 II.24.2.4).
+
+    Compressed-length-prefixed UTF-16LE plus one flag byte. Returns `""` for
+    index 0 or a bad entry; never raises."""
     if us_stream_offset is None or index == 0:
         return ""
     parsed = _decode_compressed_uint(data, us_stream_offset + index)
@@ -217,9 +193,7 @@ def read_user_string(data: bytes, us_stream_offset: int | None, index: int) -> s
 
 
 def _decode_compressed_uint(blob: bytes, pos: int) -> tuple[int, int] | None:
-    """ECMA-335 II.23.2 compressed unsigned integer. Returns `(value,
-    next_pos)`, or `None` if truncated or the leading byte's top bits are
-    the reserved 0xE0-0xFF range."""
+    """ECMA-335 II.23.2 compressed uint: `(value, next_pos)`, or `None` if truncated or reserved."""
     if pos >= len(blob):
         return None
     b0 = blob[pos]
@@ -238,15 +212,10 @@ def _decode_compressed_uint(blob: bytes, pos: int) -> tuple[int, int] | None:
 
 
 def parse_method_signature(blob: bytes) -> MethodSignature | None:
-    """Parses just enough of a `MethodDefSig`/`MethodRefSig` (ECMA-335
-    II.23.2.1/.2) to know `HASTHIS`, the fixed parameter count, and
-    whether the return type is void — everything `cil_flow.py`'s stack
-    simulator needs for call-site pop/push accounting. Deliberately does
-    **not** decode individual parameter types: `ParamCount` already comes
-    straight from the signature header, so nothing downstream needs a
-    per-parameter type walk. Returns `None` for a `FieldSig` (leading byte
-    `0x06` exactly — not a valid method calling-convention byte) or any
-    truncated/malformed encoding."""
+    """`HASTHIS`, parameter count and void-return from a method signature (ECMA-335 II.23.2.1-2).
+
+    Parameter types are not decoded; the stack simulator needs only these.
+    `None` for a `FieldSig` (leading byte `0x06`) or malformed input."""
     if not blob:
         return None
     calling_convention = blob[0]
@@ -281,9 +250,7 @@ def parse_method_signature(blob: bytes) -> MethodSignature | None:
 
 
 def parse_local_var_sig(blob: bytes) -> int | None:
-    """ECMA-335 II.23.2.6 `LocalVarSig`: only the local slot *count* is
-    needed (for slot-array sizing) — individual local types are never
-    inspected, matching `parse_method_signature`'s own scope boundary."""
+    """Local slot count from a `LocalVarSig` (ECMA-335 II.23.2.6). Types are not inspected."""
     if not blob or blob[0] != _LOCAL_SIG_MAGIC:
         return None
     parsed = _decode_compressed_uint(blob, 1)
@@ -293,17 +260,13 @@ def parse_local_var_sig(blob: bytes) -> int | None:
     return count
 
 
-def _read_method_body(
-    data: bytes, sections: tuple[SectionHeader, ...], rva: int
-) -> tuple[bytes, int] | None:
-    """Returns `(il_bytes, local_var_sig_token)` for a MethodDef's body —
-    `local_var_sig_token` is 0 when the method declares no locals (tiny
-    format always; fat format when `LocalVarSigTok` is 0). Returns `None`
-    for `rva == 0` (no managed body — abstract/extern/P-Invoke) or any
-    unparseable/truncated header, never raising."""
+def _read_method_body(data: bytes, image: BinaryImage, rva: int) -> tuple[bytes, int] | None:
+    """`(il_bytes, local_var_sig_token)` for a method body.
+
+    The token is 0 when there are no locals. `None` for `rva == 0` or a bad header."""
     if rva == 0:
         return None
-    offset = rva_to_offset(rva, sections)
+    offset = image.rva_to_offset(rva)
     if offset is None or offset >= len(data):
         return None
     header_byte = data[offset]
@@ -332,9 +295,7 @@ def _read_method_body(
 
 
 def parse_dotnet_metadata(data: bytes) -> DotNetMetadata | None:
-    """Returns `None` for anything that isn't a well-formed-enough managed
-    PE to read `TypeRef`/`TypeDef` from — never raises (all input is
-    hostile, same discipline as `classfile.py`)."""
+    """Parse TypeRef/TypeDef from a managed PE; `None` if not readable. Never raises."""
     try:
         return _parse_dotnet_metadata(data)
     except (struct.error, IndexError, ValueError):
@@ -342,32 +303,30 @@ def parse_dotnet_metadata(data: bytes) -> DotNetMetadata | None:
 
 
 def _parse_dotnet_metadata(data: bytes) -> DotNetMetadata | None:
-    if not has_valid_pe_signature(data):
+    if not has_pe_signature(data):
         return None
-    headers = parse_pe_headers(data)
-    if headers is None:
+    image = read_image(data)
+    if image is None or image.format is not ImageFormat.PE:
         return None
-    if len(headers.data_directories) <= _COM_DESCRIPTOR_DIRECTORY_INDEX:
+    if len(image.data_directories) <= _COM_DESCRIPTOR_DIRECTORY_INDEX:
         return None
-    clr_rva, clr_size = headers.data_directories[_COM_DESCRIPTOR_DIRECTORY_INDEX]
+    clr_rva, clr_size = image.data_directories[_COM_DESCRIPTOR_DIRECTORY_INDEX]
     if clr_rva == 0 or clr_size == 0:
         return None  # native PE, no CLR header at all
 
-    cor20_offset = rva_to_offset(clr_rva, headers.sections)
+    cor20_offset = image.rva_to_offset(clr_rva)
     if cor20_offset is None or cor20_offset + 24 > len(data):
         return None
     # COR20 header: cb(4) MajorRuntimeVersion(2) MinorRuntimeVersion(2)
     # MetaData RVA(4) MetaData Size(4) — MetaData directory starts at +8.
     metadata_rva, metadata_size = struct.unpack_from("<II", data, cor20_offset + 8)
-    metadata_offset = rva_to_offset(metadata_rva, headers.sections)
+    metadata_offset = image.rva_to_offset(metadata_rva)
     if metadata_offset is None or metadata_offset + metadata_size > len(data):
         return None
-    return _parse_metadata_root(data, metadata_offset, headers.sections)
+    return _parse_metadata_root(data, metadata_offset, image)
 
 
-def _parse_metadata_root(
-    data: bytes, offset: int, sections: tuple[SectionHeader, ...]
-) -> DotNetMetadata | None:
+def _parse_metadata_root(data: bytes, offset: int, image: BinaryImage) -> DotNetMetadata | None:
     if offset + 16 > len(data) or data[offset : offset + 4] != _METADATA_MAGIC:
         return None
     # magic(4) MajorVersion(2) MinorVersion(2) Reserved(4) VersionLength(4) VersionString(padded)
@@ -400,7 +359,7 @@ def _parse_metadata_root(
     us_stream = streams.get("#US")
     us_offset = us_stream[0] if us_stream is not None else None
 
-    return _parse_tables(data, tables_stream, strings_stream, blob_stream, us_offset, sections)
+    return _parse_tables(data, tables_stream, strings_stream, blob_stream, us_offset, image)
 
 
 def _parse_tables(
@@ -409,7 +368,7 @@ def _parse_tables(
     strings_stream: tuple[int, int],
     blob_stream: tuple[int, int] | None,
     us_offset: int | None,
-    sections: tuple[SectionHeader, ...],
+    image: BinaryImage,
 ) -> DotNetMetadata:
     t_offset, _t_size = tables_stream
     empty = DotNetMetadata(type_references=(), type_definitions=())
@@ -677,7 +636,7 @@ def _parse_tables(
         if signature is None:
             continue  # malformed/unrecognized signature — an honest gap, not a guess
         owner = method_owner.get(rid, DotNetTypeReference(namespace="", name=""))
-        body = _read_method_body(data, sections, rva)
+        body = _read_method_body(data, image, rva)
         il: bytes | None = None
         local_count = 0
         if body is not None:
@@ -743,14 +702,17 @@ def analyze_dotnet_metadata(
                 evidence_id=_next_id(id_counter),
                 artifact_path=artifact_path,
                 containment_chain=containment_chain,
-                location=Location(),
+                # The referenced type is the one checkable fact here: a TypeRef
+                # row has no code position, but its full name is what a
+                # reviewer looks up in the assembly's metadata.
+                location=Location(function=f"{ref.namespace}.{ref.name}"),
                 algorithm=SpecificAlgorithm(name=algorithm),
                 evidence_type=EvidenceType.STATIC,
                 producer_module="M2",
                 producer_tier=SpecificAlgorithmTier.DECLARATION_ONLY,
                 confidence=score(SpecificAlgorithmTier.DECLARATION_ONLY, 0),
                 operation="type reference",
-                detection_method="dotnet-metadata:typeref",
+                detection_method=f"dotnet-metadata:typeref:{ref.namespace}.{ref.name}",
                 provided_by=ProvidedBy(name=".NET BCL", ecosystem="dotnet"),
             )
         )

@@ -1,11 +1,6 @@
-"""Phase 0 acceptance-gate tests: launch a controlled process, kill its
-whole tree on timeout, and prove the resulting coverage record is never
-silently indistinguishable from a clean exit.
+"""Phase 0 sandbox tests: kill the whole tree on timeout and mark the run truncated.
 
-POSIX-only (`resource`, `os.setsid`/`killpg`) — matches CI (`ubuntu-latest`,
-`.github/workflows/ci.yml`) and the orchestrator's own documented scope
-(module docstring, `orchestrator.py`). Skipped entirely, not failed, on a
-host without the `resource` module (e.g. local Windows development).
+POSIX only (`resource`, `setsid`/`killpg`); skipped where `resource` is missing.
 """
 
 from __future__ import annotations
@@ -33,26 +28,10 @@ from cbom_binary_scanner._internal.dynamic.schema import WorkloadSpec
 
 
 def _fork_headroom() -> int:
-    """A `max_processes` value that leaves room to actually fork on the host
-    running the tests.
+    """A `max_processes` value that still allows forking on this host.
 
-    `RLIMIT_NPROC` is scoped by the kernel to the *real user id*, counting
-    every task that uid already owns system-wide — not to the process tree
-    being launched (`SandboxPolicy`'s own docstring says so). The product
-    relies on the §13 least-privilege worker account to make a small number
-    like 32 meaningful; a test run does not get that luxury — it runs as the
-    developer's or the CI runner's own uid, which typically already owns
-    100+ tasks.
-
-    So a hardcoded 32 here doesn't test a tight sandbox, it tests nothing:
-    the limit is already exceeded at `fork()` time, `sh` dies with "Cannot
-    fork" before running a single command, and the assertions fail on a
-    detail that has nothing to do with the behaviour under test. Measured
-    on a Linux host with ~110 tasks for the uid: 32 fails, 256 passes.
-
-    Derived from the live count rather than a bigger constant, so the tests
-    stay honest on a busy CI runner instead of trading one arbitrary number
-    for a slightly larger arbitrary number.
+    `RLIMIT_NPROC` counts every task of the user id, so a fixed 32 fails at fork
+    on a busy machine (~110 tasks: 32 fails, 256 passes). Derived from the live count.
     """
     try:
         own_tasks = len(list(Path("/proc").glob("[0-9]*/task/[0-9]*")))
@@ -197,9 +176,7 @@ def test_kill_tree_is_idempotent_on_an_already_exited_target() -> None:
 
 
 def test_poll_reports_none_while_running_and_the_exit_code_afterwards() -> None:
-    """The non-blocking counterpart of `run_workload`'s `communicate()` —
-    the shape a collector-driven run needs, since it must interleave
-    `Collector.poll_events` with waiting rather than block until exit."""
+    """`poll` returns `None` while running and the exit code afterwards."""
     orchestrator = PosixProcessOrchestrator(_GENEROUS_POLICY)
     spec = WorkloadSpec(
         workload_id="poll-exit-code",
@@ -216,11 +193,7 @@ def test_poll_reports_none_while_running_and_the_exit_code_afterwards() -> None:
 
 
 def test_poll_drains_a_chatty_workload_instead_of_letting_it_block() -> None:
-    """A workload writing past the OS pipe capacity (64 KiB on Linux) blocks
-    forever in `write` if nothing drains it — and would then be reported as
-    a timeout despite being perfectly healthy. `run_workload` avoids that
-    with `communicate`; `poll` has to do it without blocking. 1 MiB is well
-    past the buffer, so this fails outright if the drain is missing."""
+    """`poll` drains output so a 1 MiB writer does not block on a full pipe."""
     orchestrator = PosixProcessOrchestrator(_GENEROUS_POLICY)
     spec = WorkloadSpec(
         workload_id="chatty",
@@ -255,14 +228,10 @@ def test_release_is_idempotent_and_poll_after_it_is_not_an_error() -> None:
 
 
 def test_release_kills_nothing_by_itself() -> None:
-    """`release` reaps and drops the handle; killing is `kill_tree`'s job.
-    Keeping them separate is what lets a runner detach collectors, then
-    kill, then release, in that order — and that order is load-bearing, not
-    stylistic. Measured here: releasing *first* drops the only `Popen`
-    handle, so the subsequent `kill_tree` terminates the process but nothing
-    is left to reap it. It becomes a zombie, which `os.kill(pid, 0)` still
-    reports as existing, indefinitely. Hence the explicit `os.waitpid` this
-    test needs and `runner.py`'s cleanup does not.
+    """`release` only reaps and drops the handle; killing is `kill_tree`'s job.
+
+    Releasing first loses the only `Popen` handle, so the killed process
+    becomes a zombie that still looks alive. Hence the explicit `os.waitpid` here.
     """
     orchestrator = PosixProcessOrchestrator(_GENEROUS_POLICY)
     spec = WorkloadSpec(

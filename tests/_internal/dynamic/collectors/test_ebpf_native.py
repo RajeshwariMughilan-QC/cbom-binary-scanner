@@ -1,13 +1,7 @@
-"""Tests for the eBPF/eCapture native collector.
+"""Tests for the eBPF/eCapture collector.
 
-Skipped as a whole on non-Linux (POSIX shebang-script subprocess behavior,
-matching `orchestrator.py`'s own documented Linux/eBPF-only scope — see
-`collectors/ebpf_native.py`'s module docstring). Parsing logic needs no
-subprocess or privilege and is tested directly. The end-to-end test (real
-`ecapture` binary, real curl, requires root/eBPF) only runs when
-`ECAPTURE_BINARY` names a real binary — skipped everywhere else, including
-default CI, rather than silently no-op'd or made to fail where the
-substrate isn't available.
+Linux only. Parsing is tested directly. The end-to-end test (real `ecapture`,
+curl, root) runs only when `ECAPTURE_BINARY` is set; otherwise skipped.
 """
 
 from __future__ import annotations

@@ -1,24 +1,13 @@
-"""N3 — constant scanning via YARA (architecture doc §7, Tier N3).
+"""N3: constant scanning with YARA (architecture doc §7).
 
-**Generated from X1 detection profiles, not hardcoded here.** Every profile
-in ``x1/profiles.py`` that carries a ``FixedByteMarker`` (currently
-``AES_256`` and ``SHA_256`` — the two most universally-embedded
-symmetric/hash constants) gets one YARA rule, compiled once at import time.
-This is the "signature compiler" pattern from architecture doc §13 realized
-for its first downstream artifact type: one profile authoring action
-produces both an N3b bignum-scanner target (for big-integer constants) and
-an N3 YARA rule (for fixed-byte constants), instead of a second
-hand-maintained rule source drifting out of sync with the profiles.
+Rules are generated from `x1/profiles.py`: each profile with a
+`FixedByteMarker` (currently `AES_256`, `SHA_256`) gets one rule, compiled at
+import. Add a rule by adding a `FixedByteMarker` to a profile.
 
-Still deliberately not the full 48-algorithm set a mature constant scanner
-would eventually cover (see docs/native-tiers.md) — the measured ceiling for
-this technique (20/48 clean, 1/48 lightly obfuscated; handoff doc §3) is the
-honest reason not to overclaim from two rules or forty. Adding rule #3 is
-now just adding a third profile's ``FixedByteMarker``, not touching this file.
+The technique's measured ceiling is 20/48 clean, 1/48 lightly obfuscated, so
+coverage is kept deliberately small (docs/native-tiers.md).
 
-Confidence for a hit here is capped via the Phase 1 confidence table
-(``SpecificAlgorithmTier.N3_CONSTANTS``) — this module never claims more
-than "the bytes matched"; the correlator decides what that's worth.
+Hits use tier `N3_CONSTANTS`; this module only says "the bytes matched".
 """
 
 from __future__ import annotations

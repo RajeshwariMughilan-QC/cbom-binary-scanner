@@ -1,30 +1,19 @@
-"""Hardware cryptographic instruction detection (architecture doc §7, Tier
-N2): a strong signal that constant-scanning tools are completely blind to,
-because hardware-accelerated code contains no lookup tables at all.
+"""Hardware crypto instruction detection (architecture doc §7, tier N2).
 
-This is byte-pattern opcode matching, not disassembly — a real AES-NI
-instruction can only appear where the compiler actually emitted one, but in
-principle the same byte sequence could coincide with unrelated data. That
-risk is accepted the same way YARA constant matching accepts it (N3);
-corroboration with other evidence is the correlator's job (Phase 6), not
-this module's.
+Hardware-accelerated code has no lookup tables, so constant scanning misses it.
 
-Encodings sourced from the Intel/AMD SDM (AES-NI, PCLMULQDQ, SHA extensions)
-and the Arm Architecture Reference Manual (ARMv8 Cryptography Extension).
+This is opcode byte matching, not disassembly: data can match by chance;
+the correlator handles corroboration.
 
-**Both legacy SSE and VEX-encoded (AVX) forms are matched.** This was not
-initially obvious: `gcc -maes` on an AVX-capable target (this project's own
-Phase 0 corpus is built with AVX2/AVX512 enabled — see the libsodium
-configure log) emits the *VEX-encoded* form (`vaeskeygenassist`, a 3-byte
-`C4` prefix) rather than the legacy `66 0F 3A` encoding, confirmed by
-disassembling the real corpus artifact
-(`corpus/build/libsodium/gcc-O2/libsodium.a`) — a legacy-only matcher missed
-every hit against real compiled code. See `tests/_internal/native/
-test_hardware.py` for the real-fixture regression test this gap produced.
+Encodings from the Intel/AMD SDM (AES-NI, PCLMULQDQ, SHA) and the Arm ARM
+(ARMv8 Crypto Extension). Both legacy SSE and VEX (AVX) forms are matched:
+`gcc -maes` with AVX emits VEX (`C4` prefix), seen in
+`corpus/build/libsodium/gcc-O2/libsodium.a` (test: `tests/_internal/native/test_hardware.py`).
 """
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 # --- Legacy (non-VEX) encodings ---------------------------------------
@@ -73,53 +62,113 @@ class HardwareCryptoHint:
         return self.aes_ni or self.pclmulqdq or self.sha_extensions or self.arm_crypto_extension
 
 
-def _count_legacy_opcode(data: bytes, prefix: bytes, opcodes: frozenset[int], limit: int) -> int:
-    hits = start = 0
-    while hits < limit:
+def _legacy_positions(data: bytes, prefix: bytes, opcodes: frozenset[int], limit: int) -> list[int]:
+    hits: list[int] = []
+    start = 0
+    while len(hits) < limit:
         idx = data.find(prefix, start)
         if idx == -1:
             break
         next_byte_idx = idx + len(prefix)
         if next_byte_idx < len(data) and data[next_byte_idx] in opcodes:
-            hits += 1
+            hits.append(idx)
         start = idx + 1
     return hits
 
 
-def _count_vex_opcode(data: bytes, opcode_map: int, opcodes: frozenset[int], limit: int) -> int:
-    hits = start = 0
-    while hits < limit:
+def _vex_positions(data: bytes, opcode_map: int, opcodes: frozenset[int], limit: int) -> list[int]:
+    hits: list[int] = []
+    start = 0
+    while len(hits) < limit:
         idx = data.find(bytes([_VEX3_PREFIX]), start)
         if idx == -1 or idx + 4 > len(data):
             break
         byte1, byte2, opcode = data[idx + 1], data[idx + 2], data[idx + 3]
         if (byte1 & 0b00011111) == opcode_map and (byte2 & 0b11) == _PP_66 and opcode in opcodes:
-            hits += 1
+            hits.append(idx)
         start = idx + 1
     return hits
 
 
-def _count_fixed(data: bytes, needle: bytes, limit: int) -> int:
-    hits = start = 0
-    while hits < limit:
+def _fixed_positions(data: bytes, needle: bytes, limit: int) -> list[int]:
+    hits: list[int] = []
+    start = 0
+    while len(hits) < limit:
         idx = data.find(needle, start)
         if idx == -1:
             break
-        hits += 1
+        hits.append(idx)
         start = idx + 1
     return hits
 
 
-def detect_hardware_crypto(data: bytes, *, min_x86_hits: int = 1) -> HardwareCryptoHint:
-    """Which instruction families appear in ``data``.
+def _count_legacy_opcode(data: bytes, prefix: bytes, opcodes: frozenset[int], limit: int) -> int:
+    return len(_legacy_positions(data, prefix, opcodes, limit))
 
-    ``min_x86_hits`` is how many matching instructions of a family it takes
-    to report it. One is right for a hand-built fixture; the pipeline asks for
-    more, because the x86 patterns are short (3-4 bytes, with masked fields)
-    and coincide with ordinary bytes roughly once per 2-6 MiB, while any real
-    implementation issues one instruction per round — AES-128 alone is ten.
-    The Arm patterns are fixed 32-bit words, rare enough by chance that one
-    hit stays a hit.
+
+def _count_vex_opcode(data: bytes, opcode_map: int, opcodes: frozenset[int], limit: int) -> int:
+    return len(_vex_positions(data, opcode_map, opcodes, limit))
+
+
+def _count_fixed(data: bytes, needle: bytes, limit: int) -> int:
+    return len(_fixed_positions(data, needle, limit))
+
+
+# Every match position of one instruction family -- the same patterns
+# `detect_hardware_crypto` counts, keyed by the name its detection method uses.
+def _family_positions(data: bytes, family: str, limit: int) -> list[int]:
+    if family == "aes-ni":
+        return [
+            *_legacy_positions(data, _AESNI_LEGACY_PREFIX, _AESNI_OPCODES, limit),
+            *_fixed_positions(data, _AESKEYGENASSIST_LEGACY, limit),
+            *_vex_positions(data, _MAP_0F38, _AESNI_OPCODES, limit),
+            *_vex_positions(data, _MAP_0F3A, frozenset({0xDF}), limit),
+        ]
+    if family == "pclmulqdq":
+        return [
+            *_fixed_positions(data, _PCLMULQDQ_LEGACY, limit),
+            *_vex_positions(data, _MAP_0F3A, frozenset({0x44}), limit),
+        ]
+    if family == "sha-ext":
+        return _legacy_positions(data, _SHA256_PREFIX, _SHA256_OPCODES, limit)
+    if family == "armv8-crypto":
+        return [p for instr in _ARM_AES_INSTRUCTIONS for p in _fixed_positions(data, instr, limit)]
+    return []
+
+
+# How far apart two matches may be and still count as one routine's.
+# An unrolled AES-128 block is ten AESENC within ~100 bytes; a coincidental
+# byte match has no neighbours at this distance.
+_CLUSTER_SPAN = 256
+_POSITION_LIMIT = 4096
+
+
+def densest_instruction_offset(regions: Iterable[tuple[int, bytes]], family: str) -> int | None:
+    """File offset of the match with the most neighbours within `_CLUSTER_SPAN` bytes.
+
+    `regions` are `(file offset, bytes)` per executable section. Short x86
+    patterns occur by chance; the densest cluster is the real routine.
+    """
+    best: tuple[int, int] | None = None  # (neighbours, offset)
+    for base, region in regions:
+        positions = sorted(_family_positions(region, family, _POSITION_LIMIT))
+        lo = 0
+        for hi, position in enumerate(positions):
+            while positions[lo] < position - _CLUSTER_SPAN:
+                lo += 1
+            # neighbours on the left only: the window ends at this match, so
+            # the cluster's last instruction is reported -- inside the routine.
+            if best is None or hi - lo > best[0]:
+                best = (hi - lo, base + position)
+    return None if best is None else best[1]
+
+
+def detect_hardware_crypto(data: bytes, *, min_x86_hits: int = 1) -> HardwareCryptoHint:
+    """Instruction families found in `data`.
+
+    `min_x86_hits` is how many matches a family needs. x86 patterns are short and
+    occur by chance about every 2-6 MiB, while AES-128 alone issues ten.
+    Arm patterns are fixed 32-bit words, so one hit counts.
     """
     n = min_x86_hits
     aes_hits = _count_legacy_opcode(data, _AESNI_LEGACY_PREFIX, _AESNI_OPCODES, n)

@@ -1,7 +1,6 @@
-"""`build_cbom_ir()` against real `ScanResult`s produced by the actual
-public `scan()` entry point — the real `.NET` `CryptoIl.dll`/`CryptoUsage
-.dll` fixtures and a real two-class JVM jar, not hand-built
-`CryptographicAsset`s, matching this project's own precedent."""
+"""Tests for `build_cbom_ir()` on real `scan()` results.
+
+Inputs: .NET `CryptoIl.dll`/`CryptoUsage.dll` and a two-class JVM jar."""
 
 from __future__ import annotations
 
@@ -39,19 +38,10 @@ def _scan(path: Path) -> cbom_binary_scanner.ScanResult:
 
 
 def test_distinct_rsa_call_sites_stay_distinguishable_in_cbom_output() -> None:
-    """Gap-closure roadmap Phase 4: `collapse.py`'s coarse grouping key
-    merges two operationally-unrelated real-world RSA call sites into one
-    `CryptographicAsset` (measured directly in
-    tests/_internal/correlator/test_collapse.py), which discards each
-    occurrence's `Location`/`operation` from the asset itself. This test
-    proves the actual, load-bearing conclusion of that measurement: the
-    final emitted CBOM output does NOT lose this distinction — `compiler.py`
-    joins `CryptographicAsset.occurrences` back to the original
-    `EvidenceRecord`s (its own module docstring says exactly this), so a
-    CBOM consumer can still tell the two real occurrences apart by
-    location/symbol, even though the merge happened upstream. This is why
-    Phase 4 concluded no grouping-key change was warranted — confirmed
-    here, not assumed."""
+    """Two unrelated RSA call sites merge into one asset but stay distinguishable in the CBOM.
+
+    `compiler.py` resolves each occurrence back to its `EvidenceRecord`, so
+    location and symbol survive the merge (see `test_collapse.py`)."""
     user_data_encryption = build_algorithm_evidence(
         evidence_id="e1",
         artifact_path="app.jar",
@@ -162,9 +152,7 @@ def test_empty_scan_result_yields_no_components() -> None:
 
 
 def test_jca_mode_and_padding_are_emitted_as_cyclonedx_enum_values() -> None:
-    """JCA spells them `CBC`/`PKCS5Padding`/`NoPadding`; CycloneDX 1.6 and 1.7
-    `mode`/`padding` are closed lowercase enums. Emitting the JCA spelling made
-    every JVM finding with a transformation string schema-invalid."""
+    """JCA `CBC`/`PKCS5Padding`/`NoPadding` are emitted as CycloneDX's lowercase enum values."""
     from cbom_binary_scanner._internal.cbom.cyclonedx_16 import to_cyclonedx_1_6
     from cbom_binary_scanner._internal.cbom.cyclonedx_17 import to_cyclonedx_1_7
 
@@ -231,8 +219,7 @@ def _emit_both(doc: object) -> list[dict[str, object]]:
 
 
 def test_an_unreadable_input_is_an_incomplete_cbom_not_an_empty_one(tmp_path: Path) -> None:
-    """Before: `{"components": []}` either way, so "no cryptography" and "could
-    not read it" were the same document."""
+    """An unreadable input is marked incomplete, not reported as "no cryptography"."""
     archive = tmp_path / "bundle.zip"
     with zipfile.ZipFile(archive, "w") as zf:
         zf.writestr("blob.bin", b"\x00\x01opaque bytes, no known format" * 4)
@@ -250,9 +237,7 @@ def test_an_unreadable_input_is_an_incomplete_cbom_not_an_empty_one(tmp_path: Pa
 
 
 def test_a_clean_scan_is_unknown_never_claimed_complete() -> None:
-    """A certificate the config scanner fully parsed: no gap, so "unknown" —
-    and not "unrecognizedFormat", which every PEM used to carry because the
-    binary router does not know the format the config scanner does."""
+    """A fully parsed certificate gives composition "unknown", not "unrecognizedFormat"."""
     doc = build_cbom_ir(_scan(_FIXTURES / "artifact_config" / "self_signed_cert.pem"))
     assert doc.components
     assert not any(c.gap for c in doc.coverage)

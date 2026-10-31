@@ -1,24 +1,13 @@
-"""Phase 5 Step 4 — the native-delegation detector.
+"""Detect JVM classes that delegate to native code.
 
-A JVM `native`-declared method has no bytecode body at all — its
-implementation lives in a shared library loaded at runtime, almost always
-via a `System.loadLibrary("name")` (or, less commonly, `System.load(path)`)
-call in the same class's static initializer. Neither `resolver.py` nor
-`reflection.py` can see into that library; this module's only job is to
-detect the co-occurrence and hand back a structured reference —
-`_internal/pipeline.py` (Step 6) uses it to find the matching `.so`/`.dll`/
-`.dylib` already extracted into the same containment unit and route it
-through the native pipeline (`_analyze_native_bytes`) if it hasn't been
-scanned already. This module never analyzes native bytes itself.
+A `native` method has no bytecode; its code is in a library loaded with
+`System.loadLibrary("name")` or `System.load(path)`. This module reports the
+pairing; `pipeline.py` finds the matching `.so`/`.dll`/`.dylib` in the same
+containment unit and scans it.
 
-**Scope, stated honestly**: only the same-class case is detected (a
-`native` method and a `System.loadLibrary`/`System.load` call declared in
-the *same* class) — matching the real, dominant convention (the loading
-call typically sits in that class's own `static { }` block, exactly as in
-this project's `CryptoUsage.java` fixture). A native method whose owning
-library is loaded from a *different* class (a shared central loader class)
-is a real but distinct pattern this module does not detect; that is a
-known gap for a later refinement, not a silent claim of completeness.
+Only the same-class case is detected (native method and load call in one
+class, usually its `static {}` block). Loading from a separate class is not
+detected yet.
 """
 
 from __future__ import annotations
@@ -49,12 +38,9 @@ def _resolved_load_library_names(
     parsed_class: ParsedClass,
     methods_by_class: dict[str, dict[tuple[str, str], ParsedMethod]],
 ) -> tuple[str | None, ...]:
-    """One entry per `System.loadLibrary`/`System.load` call site found
-    anywhere in `parsed_class`'s methods — the resolved library/path
-    literal, or `None` if that particular call's argument couldn't be
-    resolved (still recorded, since "native delegation present, target
-    unknown" is a meaningfully different, honestly-reported case from "no
-    native delegation at all")."""
+    """One entry per `loadLibrary`/`load` call in the class: the name, or `None` if unresolved.
+
+    Unresolved calls are kept: "delegation, target unknown" differs from "no delegation"."""
     resolve_chain = make_chain_resolver(methods_by_class)
     results: list[str | None] = []
     for method in parsed_class.methods:
@@ -79,9 +65,7 @@ class NativeDelegation:
 
 
 def find_native_delegations(classes: tuple[ParsedClass, ...]) -> tuple[NativeDelegation, ...]:
-    """Every class in `classes` that both declares at least one `native`
-    method and calls `System.loadLibrary`/`System.load` somewhere in its own
-    methods (almost always its static initializer)."""
+    """Classes that declare a `native` method and call `System.loadLibrary`/`System.load`."""
     methods_by_class: dict[str, dict[tuple[str, str], ParsedMethod]] = {
         c.this_class: {(m.name, m.descriptor): m for m in c.methods} for c in classes
     }

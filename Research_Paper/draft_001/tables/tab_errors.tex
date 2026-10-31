@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{Algorithm-level errors of \sys by most specific hard-case tag of the input (v1).}\label{tab:errors}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Bucket & TP & FP & FN & FP share \\
+\midrule
+stripped & 5{,}377 & 4{,}454 & 2{,}412 & 33\% \\
+static-link & 1{,}379 & 5{,}744 & 365 & 43\% \\
+native-elf & 3{,}411 & 1{,}712 & 930 & 13\% \\
+linked-only-variant & 567 & 819 & 601 & 6\% \\
+dynamic-link & 611 & 212 & 544 & 2\% \\
+jvm & 469 & 83 & 652 & 1\% \\
+hw-crypto-off & 396 & 170 & 148 & 1\% \\
+config & 277 & 58 & 211 & 0\% \\
+key & 77 & 10 & 199 & 0\% \\
+python & 0 & 31 & 132 & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}

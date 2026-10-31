@@ -1,0 +1,119 @@
+pkg crypto, const MD4 = 1
+pkg crypto, const MD5 = 2
+pkg crypto, const MD5SHA1 = 8
+pkg crypto, const RIPEMD160 = 9
+pkg crypto, const SHA1 = 3
+pkg crypto, const SHA224 = 4
+pkg crypto, const SHA256 = 5
+pkg crypto, const SHA384 = 6
+pkg crypto, const SHA512 = 7
+pkg crypto/aes, const BlockSize = 16
+pkg crypto/des, const BlockSize = 8
+pkg crypto/dsa, const L1024N160 = 0
+pkg crypto/dsa, const L2048N224 = 1
+pkg crypto/dsa, const L2048N256 = 2
+pkg crypto/dsa, const L3072N256 = 3
+pkg crypto/hmac, func Equal([]uint8, []uint8) bool
+pkg crypto/md5, const BlockSize = 64
+pkg crypto/md5, const Size = 16
+pkg crypto/sha1, const BlockSize = 64
+pkg crypto/sha1, const Size = 20
+pkg crypto/sha256, const BlockSize = 64
+pkg crypto/sha256, const Size = 32
+pkg crypto/sha256, const Size224 = 28
+pkg crypto/sha512, const BlockSize = 128
+pkg crypto/sha512, const Size = 64
+pkg crypto/sha512, const Size384 = 48
+pkg crypto/tls, const NoClientCert = 0
+pkg crypto/tls, const RequestClientCert = 1
+pkg crypto/tls, const RequireAndVerifyClientCert = 4
+pkg crypto/tls, const RequireAnyClientCert = 2
+pkg crypto/tls, const TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA = 49170
+pkg crypto/tls, const TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA = 49171
+pkg crypto/tls, const TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA = 49172
+pkg crypto/tls, const TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA uint16
+pkg crypto/tls, const TLS_ECDHE_RSA_WITH_RC4_128_SHA = 49169
+pkg crypto/tls, const TLS_RSA_WITH_3DES_EDE_CBC_SHA = 10
+pkg crypto/tls, const TLS_RSA_WITH_AES_128_CBC_SHA = 47
+pkg crypto/tls, const TLS_RSA_WITH_AES_256_CBC_SHA = 53
+pkg crypto/tls, const TLS_RSA_WITH_AES_256_CBC_SHA uint16
+pkg crypto/tls, const TLS_RSA_WITH_RC4_128_SHA = 5
+pkg crypto/tls, const VerifyClientCertIfGiven = 3
+pkg crypto/tls, type Config struct, PreferServerCipherSuites bool
+pkg crypto/tls, type Config struct, SessionTicketKey [32]uint8
+pkg crypto/tls, type Config struct, SessionTicketsDisabled bool
+pkg crypto/tls, type ConnectionState struct, DidResume bool
+pkg crypto/x509, const CANotAuthorizedForThisName = 2
+pkg crypto/x509, const DSA = 2
+pkg crypto/x509, const DSAWithSHA1 = 7
+pkg crypto/x509, const DSAWithSHA256 = 8
+pkg crypto/x509, const ECDSA = 3
+pkg crypto/x509, const ECDSA PublicKeyAlgorithm
+pkg crypto/x509, const ECDSAWithSHA1 = 9
+pkg crypto/x509, const ECDSAWithSHA1 SignatureAlgorithm
+pkg crypto/x509, const ECDSAWithSHA256 = 10
+pkg crypto/x509, const ECDSAWithSHA256 SignatureAlgorithm
+pkg crypto/x509, const ECDSAWithSHA384 = 11
+pkg crypto/x509, const ECDSAWithSHA384 SignatureAlgorithm
+pkg crypto/x509, const ECDSAWithSHA512 = 12
+pkg crypto/x509, const ECDSAWithSHA512 SignatureAlgorithm
+pkg crypto/x509, const Expired = 1
+pkg crypto/x509, const ExtKeyUsageAny = 0
+pkg crypto/x509, const ExtKeyUsageClientAuth = 2
+pkg crypto/x509, const ExtKeyUsageCodeSigning = 3
+pkg crypto/x509, const ExtKeyUsageEmailProtection = 4
+pkg crypto/x509, const ExtKeyUsageIPSECEndSystem = 5
+pkg crypto/x509, const ExtKeyUsageIPSECEndSystem ExtKeyUsage
+pkg crypto/x509, const ExtKeyUsageIPSECTunnel = 6
+pkg crypto/x509, const ExtKeyUsageIPSECTunnel ExtKeyUsage
+pkg crypto/x509, const ExtKeyUsageIPSECUser = 7
+pkg crypto/x509, const ExtKeyUsageIPSECUser ExtKeyUsage
+pkg crypto/x509, const ExtKeyUsageMicrosoftServerGatedCrypto = 10
+pkg crypto/x509, const ExtKeyUsageMicrosoftServerGatedCrypto ExtKeyUsage
+pkg crypto/x509, const ExtKeyUsageNetscapeServerGatedCrypto = 11
+pkg crypto/x509, const ExtKeyUsageNetscapeServerGatedCrypto ExtKeyUsage
+pkg crypto/x509, const ExtKeyUsageOCSPSigning = 9
+pkg crypto/x509, const ExtKeyUsageServerAuth = 1
+pkg crypto/x509, const ExtKeyUsageTimeStamping = 8
+pkg crypto/x509, const IncompatibleUsage = 4
+pkg crypto/x509, const IncompatibleUsage InvalidReason
+pkg crypto/x509, const KeyUsageCRLSign = 64
+pkg crypto/x509, const KeyUsageCertSign = 32
+pkg crypto/x509, const KeyUsageContentCommitment = 2
+pkg crypto/x509, const KeyUsageDataEncipherment = 8
+pkg crypto/x509, const KeyUsageDecipherOnly = 256
+pkg crypto/x509, const KeyUsageDigitalSignature = 1
+pkg crypto/x509, const KeyUsageEncipherOnly = 128
+pkg crypto/x509, const KeyUsageKeyAgreement = 16
+pkg crypto/x509, const KeyUsageKeyEncipherment = 4
+pkg crypto/x509, const MD2WithRSA = 1
+pkg crypto/x509, const MD5WithRSA = 2
+pkg crypto/x509, const NotAuthorizedToSign = 0
+pkg crypto/x509, const PEMCipher3DES = 2
+pkg crypto/x509, const PEMCipher3DES PEMCipher
+pkg crypto/x509, const PEMCipherAES128 = 3
+pkg crypto/x509, const PEMCipherAES128 PEMCipher
+pkg crypto/x509, const PEMCipherAES192 = 4
+pkg crypto/x509, const PEMCipherAES192 PEMCipher
+pkg crypto/x509, const PEMCipherAES256 = 5
+pkg crypto/x509, const PEMCipherAES256 PEMCipher
+pkg crypto/x509, const PEMCipherDES = 1
+pkg crypto/x509, const PEMCipherDES PEMCipher
+pkg crypto/x509, const RSA = 1
+pkg crypto/x509, const SHA1WithRSA = 3
+pkg crypto/x509, const SHA256WithRSA = 4
+pkg crypto/x509, const SHA384WithRSA = 5
+pkg crypto/x509, const SHA512WithRSA = 6
+pkg crypto/x509, const TooManyIntermediates = 3
+pkg crypto/x509, const UnknownPublicKeyAlgorithm = 0
+pkg crypto/x509, const UnknownSignatureAlgorithm = 0
+pkg crypto/x509, func DecryptPEMBlock(*pem.Block, []uint8) ([]uint8, error)
+pkg crypto/x509, func EncryptPEMBlock(io.Reader, string, []uint8, []uint8, PEMCipher) (*pem.Block, error)
+pkg crypto/x509, func IsEncryptedPEMBlock(*pem.Block) bool
+pkg crypto/x509, func ParseECPrivateKey([]uint8) (*ecdsa.PrivateKey, error)
+pkg crypto/x509, method (SystemRootsError) Error() string
+pkg crypto/x509, type Certificate struct, IPAddresses []net.IP
+pkg crypto/x509, type PEMCipher int
+pkg crypto/x509, type SystemRootsError struct
+pkg crypto/x509, type VerifyOptions struct, KeyUsages []ExtKeyUsage
+pkg crypto/x509, var IncorrectPasswordError error

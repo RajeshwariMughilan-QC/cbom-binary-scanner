@@ -1,22 +1,15 @@
-"""The command-line entry point.
+"""`cbom-scan` command-line entry point.
 
-Until now the package was importable and not runnable: no `[project.scripts]`,
-no `__main__`, so using it meant writing Python and knowing that `scan` wants
-a logger and a temp-directory factory injected. Those injection points exist
-so the library never configures logging or picks a scratch location on a
-caller's behalf — correct for a library, and exactly the friction a person
-scanning a binary should not have to care about. This supplies the defaults
-and keeps them out of the library.
+Supplies the logger and temp-directory defaults that the library leaves to
+its caller.
 
     cbom-scan firmware.bin
     cbom-scan app.jar --format 1.6 -o app.cdx.json
     cbom-scan lib.so --format internal --quiet
 
-Output goes to stdout by default so it composes with `jq` and friends;
-progress and warnings go to stderr, so redirecting stdout yields a clean
-document. Exit status is 0 when the scan completed, 2 when the artifact could
-not be read at all — not "found no cryptography", which is a legitimate
-result and exits 0.
+The document goes to stdout; progress and warnings go to stderr.
+Exit code: 0 if the scan completed (even with no crypto found),
+2 if the artifact could not be read.
 """
 
 from __future__ import annotations
@@ -33,6 +26,11 @@ from cbom_binary_scanner._internal.cbom.emit import emit_cbom
 from cbom_binary_scanner._internal.composition.capabilities import get_host_capabilities_manifest
 from cbom_binary_scanner._internal.evidence import hypothesis_name
 from cbom_binary_scanner._internal.ingest.extract import ExtractLimits
+from cbom_binary_scanner._internal.jsonfmt import dumps_spaced
+from cbom_binary_scanner._internal.params.ghidra_runner import (
+    DEFAULT_TIMEOUT_SECONDS,
+    GhidraOptions,
+)
 from cbom_binary_scanner._internal.pipeline import scan_artifact
 
 _FORMATS = ("1.7", "1.6", "internal", "summary")
@@ -85,6 +83,29 @@ def _build_parser() -> argparse.ArgumentParser:
         "--timestamp",
         help="fixed ISO-8601 timestamp for reproducible output",
     )
+    ghidra = parser.add_argument_group(
+        "call-site parameters (optional)",
+        "Run Ghidra headless on every Go binary, and every native binary that imports OpenSSL "
+        "or the Windows crypto API (CNG, CryptoAPI, Schannel), "
+        "to read the parameters its crypto calls are given "
+        "(key sizes, curves, hashes, TLS groups). Needs Ghidra 12 and a JDK 21; slow (minutes "
+        "per binary), cached per binary.",
+    )
+    ghidra.add_argument("--ghidra", action="store_true", help="enable the Ghidra parameter pass")
+    ghidra.add_argument(
+        "--ghidra-home", type=Path, help="Ghidra install directory (default: $GHIDRA_HOME)"
+    )
+    ghidra.add_argument(
+        "--ghidra-java",
+        type=Path,
+        help="JDK 21 home for Ghidra (default: $CBOM_GHIDRA_JAVA_HOME, else $JAVA_HOME)",
+    )
+    ghidra.add_argument(
+        "--ghidra-timeout",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+        help=f"seconds per binary before Ghidra is stopped (default {DEFAULT_TIMEOUT_SECONDS})",
+    )
     parser.add_argument(
         "-q",
         "--quiet",
@@ -95,13 +116,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _summary(result: Any) -> str:
-    """A short report for a person, not a machine.
+    """Short human-readable summary.
 
-    Assets are grouped by confidence because that is the first question a
-    reader has about a finding, and the coverage flags are printed in full:
-    they are the scanner saying what it could *not* see, and omitting them
-    from a human-facing summary would be the one dishonest thing this output
-    could do.
+    Assets are grouped by confidence. Coverage flags are printed in full,
+    because they show what the scan could not see.
     """
     lines = [f"{result.artifact_path}", f"  files scanned: {result.files_scanned}"]
     if result.files_skipped:
@@ -128,6 +146,22 @@ def _summary(result: Any) -> str:
             entry = record.to_dict() if hasattr(record, "to_dict") else {}
             detail = entry.get("detail") or ""
             lines.append(f"    {entry.get('flag')}{': ' + detail if detail else ''}")
+    for report in getattr(result, "parameters", ()):
+        lines.append(
+            f"  call-site parameters ({report.engine}, {report.file}): {report.status}"
+            + (f" -- {report.detail}" if report.detail else "")
+        )
+        for f in report.findings:
+            if f.field == "algorithm":
+                continue
+            values = ", ".join(str(v) for v in f.values) + (f" {f.unit}" if f.unit else "")
+            exact = "" if f.exact else " (candidates)"
+            lines.append(
+                f"    {f.algorithm or f.symbol}: {f.field} = {values}{exact}"
+                f"  [{f.source}; {f.symbol} in {f.caller}]"
+            )
+        for u in report.unclassified:
+            lines.append(f"    no rule: {u.symbol} in {u.caller}  {u.raw}")
     return "\n".join(lines)
 
 
@@ -155,12 +189,22 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     limits = ExtractLimits(max_depth=args.max_depth) if args.max_depth else None
+    ghidra = (
+        GhidraOptions(
+            home=args.ghidra_home,
+            java_home=args.ghidra_java,
+            timeout_seconds=args.ghidra_timeout,
+        )
+        if args.ghidra
+        else None
+    )
     try:
         result = scan_artifact(
             args.artifact,
             logger=logger,
             temp_dir_factory=tempfile.TemporaryDirectory,
             limits=limits,
+            ghidra=ghidra,
         )
     except OSError as error:  # unreadable/truncated input, not a scanner bug
         print(f"cbom-scan: {error}", file=sys.stderr)
@@ -175,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
             "1.6": output.cyclonedx_1_6,
             "internal": output.internal,
         }[args.format]
-        rendered = json.dumps(document, indent=2, sort_keys=True)
+        rendered = dumps_spaced(document, "components")  # a blank line between findings
 
     if args.output is not None:
         args.output.write_text(rendered + "\n", encoding="utf-8")

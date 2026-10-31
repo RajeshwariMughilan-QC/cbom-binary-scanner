@@ -1,14 +1,8 @@
-"""L1/L2/L3 against a built-in-memory ELF object — no corpus required.
+"""L1/L2/L3 tests on in-memory ELF objects (no corpus needed).
 
-The corpus tests in `test_placement_and_symbols.py` answer *do we agree with
-what real compilers emit*. These answer *does every branch still do what it
-claims*, and they run on a fresh clone in seconds. Both are needed: measured
-on a corpus-free run, the three modules sat at 22%, 50% and 56%, because
-every path through them was reachable only with real archives present.
-
-`_elf_builder` produces a genuine ELF64 relocatable object, so these are not
-mocks — the same parsers read the same byte layout, just one we can vary
-deliberately.
+Corpus tests (`test_placement_and_symbols.py`) check agreement with real
+compilers; these cover every branch on a fresh clone (the modules were at
+22-56% coverage without the corpus).
 """
 
 from __future__ import annotations
@@ -64,9 +58,7 @@ def test_sections_are_read_with_their_flags() -> None:
 
 
 def test_a_linked_image_reports_real_addresses() -> None:
-    """The other half of the same branch: `ET_EXEC` sections *do* have
-    addresses, and the parser must not blank them the way it blanks a
-    relocatable object's."""
+    """An `ET_EXEC` image reports real section addresses."""
     blob = simple_object(addr=0x400000, elf_type=_ET_EXEC).build()
 
     text = next(s for s in sections_of(blob) if s.name == ".text")
@@ -78,8 +70,7 @@ def test_a_linked_image_reports_real_addresses() -> None:
 
 
 def test_a_nobits_section_never_swallows_an_offset() -> None:
-    """`.bss` has a size and an address but no bytes. Treating its nominal
-    file offset as real would misattribute whatever follows it."""
+    """A `.bss` section never claims a file offset."""
     obj = simple_object()
     obj.bss(0x1000)
 
@@ -92,8 +83,7 @@ def test_a_nobits_section_never_swallows_an_offset() -> None:
 
 
 def test_an_offset_between_sections_still_reports_the_container() -> None:
-    """ "In this archive member, between sections" is a more honest answer
-    than nothing, and the caller can tell it apart from a real placement."""
+    """An offset between sections still reports the archive member."""
     blob = simple_object().build()
     archive = ar_archive([("aes.o", blob)])
 
@@ -138,8 +128,7 @@ def test_an_offset_resolves_to_the_symbol_containing_it() -> None:
 
 
 def test_an_offset_past_every_symbol_resolves_to_nothing() -> None:
-    """Refusing nearest-preceding is the whole point: an anonymous pool after
-    a table is not part of that table."""
+    """An offset past every symbol resolves to nothing (no nearest-preceding)."""
     obj = ElfObject()
     obj.rodata(b"\xaa" * 0x200)
     obj.symbols = [Sym("TABLE", ".rodata", 0x00, 0x10, STT_OBJECT)]
@@ -154,8 +143,7 @@ def test_an_offset_past_every_symbol_resolves_to_nothing() -> None:
 
 
 def test_symbols_in_a_linked_image_resolve_through_virtual_addresses() -> None:
-    """`st_value` is section-relative in a relocatable object and a virtual
-    address in a linked one. Reading one as the other silently misattributes."""
+    """Symbols in a linked image resolve through virtual addresses."""
     obj = simple_object(addr=0x400000, elf_type=_ET_EXEC)
     obj.symbols = [
         Sym("do_encrypt", ".text", 0x400000, 0x20, STT_FUNC),
@@ -199,9 +187,7 @@ def test_a_named_symbol_reference_resolves_to_its_caller() -> None:
 
 
 def test_a_section_plus_addend_reference_resolves_to_its_caller() -> None:
-    """The shape a compiler emits for a file-local `static`. Handling only
-    the named form found 9 users across the whole corpus; resolving this one
-    took it to 217."""
+    """A section + addend reference resolves to its caller (9 -> 217 users on the corpus)."""
     blob = simple_object().build()
     xrefs = build_xref_index(blob)
 
@@ -209,9 +195,7 @@ def test_a_section_plus_addend_reference_resolves_to_its_caller() -> None:
 
 
 def test_an_addend_inside_no_symbol_is_not_attributed_to_a_neighbour() -> None:
-    """An anonymous constant pool is reached as section+addend too, and there
-    is no symbol containing it. Picking the nearest one would be the same
-    guess `symbols.py` refuses."""
+    """An addend inside no symbol is not given to a neighbour."""
     obj = ElfObject()
     obj.text(b"\x90" * 0x20)
     obj.rodata(b"\xaa" * 0x80)
@@ -229,8 +213,7 @@ def test_an_addend_inside_no_symbol_is_not_attributed_to_a_neighbour() -> None:
 
 
 def test_a_reference_from_outside_any_function_has_no_caller() -> None:
-    """A relocation whose site is not inside a sized FUNC symbol is real but
-    unattributable, and must not borrow a name."""
+    """A reference from outside any function has no caller."""
     obj = ElfObject()
     obj.text(b"\x90" * 0x40)
     obj.rodata(b"\xaa" * 0x20)
@@ -247,8 +230,7 @@ def test_a_reference_from_outside_any_function_has_no_caller() -> None:
 
 
 def test_an_unreferenced_symbol_reports_as_such() -> None:
-    """A table nothing points at is a dead-data candidate, and that is a
-    finding rather than an absence of one."""
+    """An unreferenced symbol is reported as unreferenced."""
     blob = simple_object().build()
     xrefs = build_xref_index(blob)
 
@@ -257,8 +239,7 @@ def test_an_unreferenced_symbol_reports_as_such() -> None:
 
 
 def test_an_object_with_no_relocations_reports_unknown_not_false() -> None:
-    """Absence of evidence. A linked image has had its relocations consumed,
-    so "unreferenced" there would be meaningless."""
+    """No relocations gives "unknown", not "unreferenced"."""
     obj = ElfObject()
     obj.rodata(b"\xaa" * 32)
     obj.symbols = [Sym("TABLE", ".rodata", 0, 32, STT_OBJECT)]
@@ -269,9 +250,7 @@ def test_an_object_with_no_relocations_reports_unknown_not_false() -> None:
 
 
 def test_references_are_scoped_to_their_own_archive_member() -> None:
-    """The same symbol name is defined in many objects of one archive.
-    Merging their reference sets would claim a caller from another
-    translation unit."""
+    """References are scoped to their own archive member."""
     first = ElfObject()
     first.text(b"\x90" * 0x20)
     first.rodata(b"\xaa" * 0x20)
@@ -301,8 +280,7 @@ def test_references_are_scoped_to_their_own_archive_member() -> None:
 
 
 def test_the_deferred_index_matches_the_eager_one() -> None:
-    """Laziness is an optimisation. If it ever disagrees, the fast path is
-    silently reporting different callers."""
+    """The lazy index matches the eager one."""
     blob = simple_object().build()
     eager = build_xref_index(blob)
     lazy = deferred_xref_index(blob)
@@ -323,8 +301,7 @@ def test_a_non_elf_artifact_yields_empty_indexes_rather_than_raising() -> None:
 
 
 def test_pe_sections_carry_real_virtual_addresses() -> None:
-    """The PE path had no test at all: the corpus is ELF archives, and the
-    only PE artifacts to hand are 40 MB Go binaries that cannot be checked in."""
+    """PE sections carry real virtual addresses."""
     blob = pe_image(image_base=0x400000)
 
     sections = {s.name: s for s in sections_of(blob)}
@@ -347,8 +324,7 @@ def test_pe_offsets_resolve_to_an_address() -> None:
 
 
 def test_pe32_and_pe32_plus_both_read_the_image_base() -> None:
-    """ImageBase is a u64 at a different offset in PE32+ than the u32 in
-    PE32. Reading one as the other yields a plausible wrong address."""
+    """PE32 (u32) and PE32+ (u64) both read ImageBase correctly."""
     plus = {s.name: s for s in sections_of(pe_image(image_base=0x140000000))}
     classic = {s.name: s for s in sections_of(pe_image(image_base=0x400000, pe32_plus=False))}
 
@@ -381,8 +357,7 @@ def test_a_truncated_elf_header_is_refused_everywhere() -> None:
 
 
 def test_an_unknown_elf_class_or_endianness_is_refused() -> None:
-    """Byte 4 is the class and byte 5 the endianness. Neither has a sane
-    default, so an unrecognised value must stop the parse rather than pick."""
+    """An unknown ELF class or byte order is refused."""
     blob = simple_object().build()
 
     assert sections_of(_corrupt(blob, 4, b"\x09")) == ()
@@ -409,8 +384,7 @@ def test_a_section_header_table_past_the_end_is_refused() -> None:
 
 
 def test_an_absurd_symbol_count_is_refused_rather_than_allocated() -> None:
-    """`nfunc`-style counts come from the file and cannot be trusted; a
-    parser that believes one allocates until it dies."""
+    """An absurd symbol count is refused, not allocated."""
     obj = simple_object()
     blob = obj.build()
     index = build_symbol_index(blob)
@@ -430,9 +404,7 @@ def test_offsets_outside_the_buffer_resolve_to_nothing() -> None:
 
 
 def test_an_archive_with_a_corrupt_size_field_stops_walking() -> None:
-    """The `ar` header's size is fixed-width ASCII. A non-numeric one means
-    the chain cannot be followed, and guessing a length would walk into
-    arbitrary bytes."""
+    """A non-numeric `ar` size field stops the member walk."""
     archive = bytearray(ar_archive([("aes.o", simple_object().build())]))
     archive[8 + 48 : 8 + 58] = b"NOTANUM   "
 

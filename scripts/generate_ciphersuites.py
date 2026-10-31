@@ -1,28 +1,11 @@
-"""Generates `x1/ciphersuites_generated.py` from the vendored sonar-cryptography
-cipher-suite table.
+"""Generate `x1/ciphersuites_generated.py` from sonar-cryptography's suite table (Phase D).
 
-Phase D of `docs/plans/x1-knowledge-base-expansion.md`, scoped by
-`docs/plans/phase-c-d-research-dossier.md`.
+The IANA registry only names suites. This table decomposes each into its
+four algorithms, and adds OpenSSL and GnuTLS spellings (an `openssl.cnf`
+says `ECDHE-RSA-AES128-GCM-SHA256`, not the IANA name).
 
-**What this adds that we did not have.** The vendored IANA registry gives 356
-suites as names and code points — enough to say "this suite is registered",
-nothing more. Every place a suite is actually recovered (M4 reading `ciphers`
-out of an `openssl.cnf`, a `java.security` entry or a Spring config; M6 reading
-`SSL_CIPHER_get_name` off a live handshake) therefore ends at the suite name.
-This table decomposes the name into the four algorithms it denotes, so one
-observed suite becomes four algorithm findings.
-
-It also carries OpenSSL's and GnuTLS's own spellings, which matters more than
-it sounds: an `openssl.cnf` says `ECDHE-RSA-AES128-GCM-SHA256`, not
-`TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`, and nothing here could previously
-bridge the two.
-
-**Two-source agreement.** Every suite that also appears in the IANA snapshot
-must agree with it on the code point, and the count of agreements is printed
-and pinned by test. The two sources are independent — IANA registers the code
-point, sonar-cryptography's table is assembled from implementation
-documentation — so a disagreement is a real signal rather than a formatting
-difference.
+Every suite also in the IANA snapshot must have the same code point; the
+agreement count is printed and pinned by a test.
 
     python scripts/generate_ciphersuites.py            # regenerate
     python scripts/generate_ciphersuites.py --check    # fail if stale
@@ -73,13 +56,12 @@ _DEFINE = re.compile(
 
 
 def parse_openssl_headers() -> dict[str, tuple[str, int | None, str | None]]:
-    """OpenSSL's own suite spellings from ssl3.h and tls1.h.
+    """OpenSSL suite spellings from ssl3.h and tls1.h.
 
     Returns `{openssl_name: (iana_name_or_empty, code_point_or_None, defined_as)}`
-    for every `*_TXT_*` define that resolves to a string. The header pairs each
-    suite's three spellings: `*_CK_*` its code point, `*_TXT_*` OpenSSL's name,
-    `*_RFC_*` the IANA name. An alias (`SSL3_CK_EDH_RSA_DES_192_CBC3_SHA`) is a
-    define whose value is another define; it is followed, not guessed.
+    for each `*_TXT_*` string define. `*_CK_*` is the code point, `*_TXT_*`
+    OpenSSL's name, `*_RFC_*` the IANA name. Aliases (a define pointing at
+    another define) are followed.
     """
     if not HEADERS_ROOT.is_dir():
         return {}
@@ -119,12 +101,10 @@ def parse_openssl_headers() -> dict[str, tuple[str, int | None, str | None]]:
 
 
 def apply_openssl_headers(rows: list[dict[str, object]]) -> tuple[int, int, list[str]]:
-    """Fill `openssl_name` and collect aliases from OpenSSL's headers.
+    """Fill `openssl_name` and aliases from OpenSSL's headers.
 
-    Two independent facts name the suite a header entry belongs to: the IANA
-    name (`*_RFC_*`) and the code point (`*_CK_*`). They must agree; a
-    disagreement is reported and the entry skipped, never resolved by choosing
-    one. Returns (names filled in, aliases added, disagreements).
+    The IANA name and code point must agree; disagreements are reported and
+    skipped. Returns (names filled, aliases added, disagreements).
     """
     spellings = parse_openssl_headers()
     by_iana = {str(r["name"]): r for r in rows}

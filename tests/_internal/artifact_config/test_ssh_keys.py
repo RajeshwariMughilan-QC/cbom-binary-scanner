@@ -92,8 +92,7 @@ def _s(value: bytes) -> bytes:
 
 
 def _reheader(pem: bytes, cipher: bytes, kdf: bytes, kdf_options: bytes) -> bytes:
-    """An openssh-key-v1 container with its plaintext header (PROTOCOL.key section 1)
-    rewritten; the body is never decrypted, so this needs no passphrase or bcrypt module."""
+    """Rewrite an openssh-key-v1 plaintext header (PROTOCOL.key §1); the body stays encrypted."""
     body = pem.split(ssh_keys.MARK_BEGIN)[1].split(ssh_keys.MARK_END)[0]
     raw = base64.b64decode(b"".join(body.split()))
     pos = len(ssh_keys.AUTH_MAGIC)

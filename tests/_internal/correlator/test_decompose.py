@@ -1,7 +1,7 @@
-"""Tests for `decompose.py` (rule 6), including the merge-with-cross-
-reference case: a decomposed half merging into a pre-existing asset of the
-same identity must not leave the sibling half's `composite_with` pointing
-at a discarded, nonexistent asset_id."""
+"""Tests for `decompose.py` (rule 6).
+
+Includes a half merging into an existing asset: the sibling's `composite_with`
+must point at the surviving `asset_id`."""
 
 from __future__ import annotations
 

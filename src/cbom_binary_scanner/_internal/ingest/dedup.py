@@ -1,14 +1,7 @@
 """Content-addressed deduplication.
 
-A file that recurs across a large artifact — the same jar vendored into
-five container layers, say — is hashed once and identified as a repeat
-everywhere else it appears. This module only does identification: it
-records which :class:`ContainmentChain` first produced a given SHA-256 and
-flags every later occurrence as a duplicate of it. *Reusing* a prior
-producer-module result for a duplicate is an orchestration concern for
-whichever module runs the analyzers (not yet built) — scoping it there
-avoids this module guessing at a caching contract before anything exists to
-cache.
+Records the first `ContainmentChain` for each SHA-256 and flags later copies
+as duplicates. Reusing earlier results for duplicates is the orchestrator's job.
 """
 
 from __future__ import annotations
@@ -39,8 +32,7 @@ class DedupResult:
 
 @dataclass
 class DedupCache:
-    """Not global state — constructed once per scan by the caller and
-    threaded through explicitly, same as :class:`ExtractLimits`."""
+    """Per-scan duplicate tracker, created by the caller and passed in explicitly."""
 
     _first_seen: dict[str, ContainmentChain] = field(default_factory=dict)
 

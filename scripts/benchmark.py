@@ -1,29 +1,17 @@
-"""The frozen benchmark — W0 of `docs/plans/coverage-leadership-roadmap.md`.
+"""The frozen benchmark (W0, docs/plans/coverage-leadership-roadmap.md).
 
-Scores every input in `corpus/benchmark/inputs.json` (rebuilt by
-`corpus/benchmark/rebuild_inputs.py`) with the public `scan()` and reports,
-per input:
-
-- **recall** against the reviewed ground truth: `native_reference.json` (a
-  blind manual inventory, 2026-09-30) for native inputs and
-  `fixture_reference.json` (written from each fixture's own source, not
-  blind) for managed and configuration inputs. Only `certain` entries count.
-  A truth entry with a key size or curve counts only when a finding carries
-  that parameter too, so `RSA-1024` and `RSA-4096` are scored separately;
-- **junk names**: algorithm names the scan emitted that no vendored
-  vocabulary (CycloneDX names and families, OpenSSL `objects.txt` short and
-  long names, BouncyCastle, liboqs), no curve registry, no scan profile and
-  not the input's own ground truth recognise, even after a key size and a
-  mode are stripped — a string the scanner promoted to an algorithm by mistake;
-- **false attributions**: a resolved library fingerprint naming a library
-  other than the one the input is, or a version other than the pinned one;
-- **unclassified**: emitted algorithm names with no quantum-risk verdict
-  (the W2 gate counts these);
-- **table-only**: names the scan recorded as compiled-in OID-table entries
-  rather than findings (W7);
-- **unrecognized**: `unrecognizedFormat` coverage on an input the scanner
-  did parse (W7);
-- **runtime**: wall-clock seconds of the scan (a tripwire, not a benchmark).
+Scans every input in `corpus/benchmark/inputs.json` with `scan()` and reports per input:
+- recall: against `native_reference.json` (blind manual inventory,
+  2026-09-30) or `fixture_reference.json` (from fixture sources). Only
+  `certain` entries count; entries with a key size or curve need a finding
+  with that parameter.
+- junk names: emitted names no vocabulary, curve registry, profile or the
+  input's own ground truth recognises, even after dropping key size and mode.
+- false attributions: a library fingerprint naming the wrong library or version.
+- unclassified: names with no quantum-risk verdict (W2 gate).
+- table-only: names recorded as compiled-in OID-table entries (W7).
+- unrecognized: `unrecognizedFormat` on an input the scanner parsed (W7).
+- runtime: scan wall-clock seconds (a tripwire only).
 
     python scripts/scorecard.py --benchmark                 # compare to the frozen numbers
     python scripts/scorecard.py --benchmark --write-benchmark
@@ -143,8 +131,7 @@ _MODE_SUFFIX = re.compile(
 
 
 def _is_known(name: str, known: set[str]) -> bool:
-    """A name is known when it, or its base after a key size and a mode are
-    stripped (`aes-128-gcm` -> `aes`), is in a vendored vocabulary."""
+    """True if `name` or its base (`aes-128-gcm` -> `aes`) is in a vendored vocabulary."""
     key = canonical(name)
     if key in known:
         return True

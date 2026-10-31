@@ -1,16 +1,10 @@
-"""Android Network Security Config XML parsing (M4 Stage 3) — real elements
-confirmed against Android's own developer documentation before coding:
-`<network-security-config>` root; `<base-config>`/`<domain-config
-cleartextTrafficPermitted="...">` (with nested `<domain
-includeSubdomains="...">` entries); `<trust-anchors><certificates
-src="system|user|@raw/...">`; `<pin-set expiration="...">` with `<pin
-digest="SHA-256">...</pin>` entries; `<debug-overrides>`.
+"""Android Network Security Config XML parser (M4 Stage 3).
 
-Uses `defusedxml.ElementTree` (a one-line swap for stdlib
-`xml.etree.ElementTree`) — this file is untrusted input (an APK's bundled
-config, not developer-controlled source), so XXE/billion-laughs protection
-is not optional here the way it would be for e.g. a `pyproject.toml` this
-project's own tooling reads.
+Elements read: `<base-config>`, `<domain-config cleartextTrafficPermitted>`,
+`<trust-anchors><certificates src>`, `<pin-set><pin digest>`, `<debug-overrides>`.
+
+The file comes from an untrusted APK, so it is parsed with `defusedxml`
+(XXE and billion-laughs safe).
 """
 
 from __future__ import annotations
@@ -24,16 +18,10 @@ _NetsecFinding = ProtocolConfig | RelatedCryptoMaterial
 
 
 def parse_network_security_config(xml_text: str) -> tuple[_NetsecFinding, ...]:
-    """Walks the whole tree (not just direct children — a real config nests
-    `<domain-config>` inside `<network-security-config>`, and `<pin>`/
-    `<certificates>` several levels deep) for the three real finding shapes:
-    `cleartextTrafficPermitted` (a genuine "does this app allow plaintext
-    HTTP" fact), a trust-anchor's `src` (`user`-sourced trust is a real
-    MITM-risk finding — a device user or an installed profile can add a CA
-    a real attacker controls), and a pinned certificate's `digest`. Returns
-    an empty tuple — never raises — on malformed/hostile XML or a document
-    with no `<network-security-config>` root at all (an honest "not this
-    format", not a false positive)."""
+    """Find cleartext permissions, trust-anchor sources and pin digests anywhere in the tree.
+
+    A `user` trust anchor is reported because a device user can add a CA.
+    Returns an empty tuple on malformed XML or a missing `<network-security-config>` root."""
     try:
         root = SafeElementTree.fromstring(xml_text)
     except DefusedXmlException:

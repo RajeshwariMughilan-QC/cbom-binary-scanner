@@ -1,18 +1,8 @@
-"""Phase F1 gate: the Frida collector's whole lifecycle, on any OS.
+"""Frida collector lifecycle tests (Phase F1), on any OS.
 
-Unlike `test_ebpf_native.py`, this file has no platform skip. That is the
-point of the injected session factory: attach failure, message handling,
-redaction rejection, bounded queueing and detach ordering are all properties
-of this collector rather than of Linux, and a bug in any of them would be
-equally wrong on every platform. Only the real-`frida` test at the bottom is
-gated, and on the package being installed rather than on the OS.
-
-The fakes here are deliberately *hostile* in places — an agent that sends a
-binary blob, a key-shaped field, a malformed operation — because that is what
-`redact.py`'s docstring means by "a Frida script is untrusted input in exactly
-the sense a parsed file is". A collector that only ever sees well-formed
-messages from its own agent has not been tested against the threat the
-boundary exists for.
+The injected session factory removes the platform dependency; only the
+real-`frida` test needs the package. Some fakes are hostile on purpose
+(binary blobs, key-like fields, bad operations) to test the redaction boundary.
 """
 
 from __future__ import annotations
@@ -81,12 +71,7 @@ class _FakeSession:
 
 
 def _factory(session: _FakeSession) -> SessionFactory:
-    """A `SessionFactory` returning a fixed fake.
-
-    A named function rather than a lambda because the factory now takes a
-    device id as well as a pid, and a lambda with a defaulted parameter is
-    not inferable — `mypy --strict` rejects it at every call site.
-    """
+    """A `SessionFactory` returning a fixed fake (a function, since mypy rejects the lambda)."""
 
     def make(_process_id: int, _device_id: str | None = None) -> SessionHandle:
         return session
@@ -131,9 +116,7 @@ def test_the_collector_reports_the_frida_family() -> None:
 
 
 def test_a_failed_attach_raises_the_shared_collector_error() -> None:
-    """The orchestrator turns `CollectorAttachError` into
-    `DYNAMIC_ATTACH_FAILED` without knowing which collector raised it, so a
-    frida-specific exception type must never escape."""
+    """A failed attach raises `CollectorAttachError`, never a frida-specific error."""
 
     def refuse(_pid: int, _device: str | None = None) -> _FakeSession:
         msg = "unable to find process with pid 4321"
@@ -145,8 +128,7 @@ def test_a_failed_attach_raises_the_shared_collector_error() -> None:
 
 
 def test_a_failed_script_load_detaches_the_session_it_opened() -> None:
-    """A session left open on a target the collector cannot instrument would
-    hold a ptrace attachment for the life of the run."""
+    """A failed script load detaches its session (no lingering ptrace attachment)."""
 
     class _BadSession(_FakeSession):
         def create_script(self, source: str) -> _FakeScript:
@@ -183,8 +165,7 @@ def test_an_observation_becomes_a_dynamic_event() -> None:
 
 
 def test_the_workload_identity_a_collector_cannot_know_is_left_blank() -> None:
-    """`DefaultWorkloadRunner` stamps these. A collector that invented them
-    would produce events attributed to the wrong artifact."""
+    """Workload and artifact identity stay blank; `DefaultWorkloadRunner` fills them."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit(_observation())
@@ -195,8 +176,7 @@ def test_the_workload_identity_a_collector_cannot_know_is_left_blank() -> None:
 
 
 def test_negotiated_tls_parameters_survive_into_the_event() -> None:
-    """The capability this collector exists for: eCapture's keylog mode
-    reports the version and never the suite."""
+    """The negotiated TLS version and cipher suite reach the event."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit(
@@ -222,9 +202,7 @@ def test_draining_is_destructive_so_the_runner_never_double_counts() -> None:
 
 
 def test_hook_coverage_distinguishes_an_absent_symbol_from_an_uncalled_one() -> None:
-    """A client that links libcrypto but not libssl has no
-    `SSL_do_handshake`. That is a coverage fact, and losing it would make the
-    binary indistinguishable from one that never performed a handshake."""
+    """A missing symbol is recorded, distinct from one that was never called."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit({"kind": "hook-installed", "symbol": "EVP_PKEY_keygen"})
@@ -255,8 +233,7 @@ def test_a_key_shaped_field_is_rejected_and_never_becomes_an_event() -> None:
 
 
 def test_a_binary_payload_is_refused_outright() -> None:
-    """Frida's `data` block is the one shape that could carry key material
-    past a field-name check, so it is refused without being inspected."""
+    """A message with a binary `data` block is refused without inspection."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit(_observation(), data=b"\x00\x01\x02")
@@ -284,8 +261,7 @@ def test_an_overlong_value_is_rejected_by_the_length_cap() -> None:
     ],
 )
 def test_a_malformed_message_is_counted_not_raised(message: object) -> None:
-    """`_on_message` runs on a Frida-owned thread; raising there kills the
-    agent and costs the run every later event."""
+    """A malformed message is counted, not raised (raising would kill the agent)."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit_raw(message)
@@ -295,8 +271,7 @@ def test_a_malformed_message_is_counted_not_raised(message: object) -> None:
 
 
 def test_an_unknown_operation_is_refused_rather_than_defaulted() -> None:
-    """The agent only sends values rendered from `hooks.OPERATION_BY_HOOK`.
-    Anything else means the two sides have drifted, which must be visible."""
+    """An unknown operation is refused, not defaulted."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit(_observation(operation="teleport"))
@@ -314,8 +289,7 @@ def test_an_unknown_message_kind_is_counted() -> None:
 
 
 def test_a_boolean_key_size_does_not_become_the_integer_one() -> None:
-    """`bool` is an `int` in Python, so a JSON `true` would otherwise be
-    reported as a 1-bit key."""
+    """A JSON `true` key size is not reported as 1."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit(_observation(parameters={"key_size_bits": True}))
@@ -328,8 +302,7 @@ def test_a_boolean_key_size_does_not_become_the_integer_one() -> None:
 
 
 def test_events_beyond_capacity_are_dropped_and_counted() -> None:
-    """Same honesty contract as `runner.py`'s dedup index: a cap without a
-    count is a silent failure."""
+    """Events past capacity are dropped and counted."""
     session = _FakeSession()
     collector = FridaNativeCollector(session_factory=_factory(session), capacity=2)
     collector.attach(_TARGET)
@@ -342,9 +315,7 @@ def test_events_beyond_capacity_are_dropped_and_counted() -> None:
 
 
 def test_messages_arriving_on_another_thread_are_not_lost() -> None:
-    """`on('message')` fires on a Frida-owned thread while `poll_events` runs
-    on the orchestrator's. Without the collector's own lock, a drain
-    concurrent with a delivery can lose events."""
+    """Messages delivered on Frida's thread during a drain are not lost."""
     session = _FakeSession()
     collector = FridaNativeCollector(session_factory=_factory(session), capacity=4096)
     collector.attach(_TARGET)
@@ -403,8 +374,7 @@ def test_detach_is_safe_after_a_failed_attach() -> None:
 
 
 def test_detach_survives_a_target_that_already_exited() -> None:
-    """The common case: unloading a script from a dead process raises, and
-    detaching afterwards is still both necessary and safe."""
+    """Detach succeeds after the target has exited."""
 
     class _DeadTargetScript(_FakeScript):
         def unload(self) -> None:
@@ -440,9 +410,7 @@ def test_build_collector_produces_a_usable_collector() -> None:
 
 
 def test_the_agent_installs_a_non_trivial_number_of_probes() -> None:
-    """Guards the failure where the hook table filters down to nothing and
-    the collector attaches successfully while instrumenting zero functions —
-    a run that would report clean coverage and observe nothing."""
+    """The agent installs many probes, not zero."""
     assert supported_hook_count() >= 10
 
 
@@ -454,9 +422,7 @@ def test_the_agent_installs_a_non_trivial_number_of_probes() -> None:
     reason="requires the optional 'frida' package (pip install cbom-binary-scanner[dynamic])",
 )
 def test_the_real_factory_reports_a_missing_process_as_an_attach_error() -> None:
-    """Exercises the real `frida.attach` path without needing a live target:
-    a pid that cannot exist must surface as `CollectorAttachError`, not as a
-    frida-specific exception the orchestrator would not catch."""
+    """Real `frida.attach` on a nonexistent pid raises `CollectorAttachError`."""
     collector = FridaNativeCollector()
     with pytest.raises(CollectorAttachError):
         collector.attach(AttachTarget(process_id=0x7FFFFFFF, runtime=RuntimeKind.NATIVE))
@@ -466,9 +432,7 @@ def test_the_real_factory_reports_a_missing_process_as_an_attach_error() -> None
 
 
 def test_probe_installation_is_tracked_separately_from_hooks() -> None:
-    """A missing probe costs algorithm *names* on operations that are still
-    observed; a missing hook costs the observation itself. Two different
-    coverage stories, so two different records."""
+    """Missing probes and missing hooks are recorded separately."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit({"kind": "probe-installed", "symbol": "BCryptOpenAlgorithmProvider"})
@@ -482,10 +446,7 @@ def test_probe_installation_is_tracked_separately_from_hooks() -> None:
 
 
 def test_a_symbol_reported_missing_then_installed_is_not_left_missing() -> None:
-    """The ordinary case for a plugin host or a lazily-imported extension:
-    the library carrying the symbol loads after attach, the agent retries on
-    module load, and the symbol installs. Leaving it in `hooks_missing`
-    would report a gap that closed."""
+    """A symbol that installs after a late module load is removed from `hooks_missing`."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit({"kind": "hook-missing", "symbol": "SSL_do_handshake"})
@@ -503,10 +464,9 @@ def test_a_symbol_reported_missing_then_installed_is_not_left_missing() -> None:
 
 
 def test_a_handle_the_agent_could_not_name_yields_an_event_without_an_algorithm() -> None:
-    """Measured on a real PowerShell target: .NET caches CNG providers, so a
-    provider opened before attach leaves later operations unnameable. The
-    operation is still a genuine observation and is kept; the algorithm is
-    absent rather than guessed."""
+    """An unnamed handle still yields an event, with no algorithm.
+
+    Seen on PowerShell: .NET caches CNG providers opened before attach."""
     collector, session = _attached()
     assert session.script is not None
     session.script.emit(
@@ -520,9 +480,7 @@ def test_a_handle_the_agent_could_not_name_yields_an_event_without_an_algorithm(
 
 
 def test_the_agent_is_chosen_by_host_platform_when_libraries_are_not_pinned() -> None:
-    """The collector renders its own agent from the host's platform unless a
-    caller pins the libraries — so a Linux run never installs CNG hooks that
-    could not possibly resolve."""
+    """Without pinned libraries, the agent matches the host (no CNG hooks on Linux)."""
     from cbom_binary_scanner._internal.dynamic.hooks import libraries_for_platform
 
     session = _FakeSession()
@@ -545,11 +503,7 @@ def test_the_agent_is_chosen_by_host_platform_when_libraries_are_not_pinned() ->
 
 
 def test_binding_eviction_is_reported_as_a_coverage_fact() -> None:
-    """The agent's context->algorithm map is bounded, so a target holding
-    more concurrent contexts than the cap loses the oldest bindings. The
-    visible symptom is operations that stop naming their algorithm partway
-    through a run, which reads as a resolution bug unless the cap says
-    otherwise."""
+    """Evicted context bindings are reported as coverage."""
     collector, session = _attached()
     assert session.script is not None
     assert collector.handle_bindings_evicted == 0

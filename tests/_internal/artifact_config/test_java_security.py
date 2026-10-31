@@ -1,8 +1,7 @@
-"""`parse_java_security_policy` against a real excerpt copied verbatim from
-a real OpenJDK 17.0.16 (Eclipse Adoptium/Temurin) distribution's own
-`conf/security/java.security` file — `tests/fixtures/artifact_config/
-java_security_excerpt.txt` cites the exact lines and their real line
-numbers in that file.
+"""Tests for `parse_java_security_policy`.
+
+The fixture is copied from OpenJDK 17.0.16 (Temurin) `conf/security/java.security`;
+`java_security_excerpt.txt` cites the source lines.
 """
 
 from __future__ import annotations

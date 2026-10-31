@@ -1,6 +1,4 @@
-"""`native/symbol_table.py` (W1b P3): the names a binary's own symbol tables
-hold — never identifier-shaped strings from elsewhere in the file — and
-scan-time attribution over them in `metadata.py`."""
+"""Tests for `symbol_table.py` (W1b P3): names from symbol tables only, and their attribution."""
 
 from __future__ import annotations
 

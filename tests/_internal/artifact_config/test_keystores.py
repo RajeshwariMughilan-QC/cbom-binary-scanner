@@ -1,20 +1,13 @@
-"""`parse_pkcs12`/`parse_jks` against real fixtures — both built with real,
-locally available tools on this development machine (confirmed available
-before falling back to any other strategy, per this project's own fixture
-discipline):
+"""Tests for `parse_pkcs12` and `parse_jks`.
 
-- `self_signed.p12` was built via `openssl pkcs12 -export -inkey key.pem
-  -in cert.pem -out test.p12 -passout pass:testpass123` (a real `.p12`,
-  password `testpass123`).
-- `self_signed.jks` was built via `keytool -genkeypair -alias testkey
-  -keyalg RSA -keysize 2048 -validity 3650 -keystore test.jks -storepass
-  changeit123 -keypass changeit123 -dname "CN=jks.example.com, O=TestOrg"
-  -storetype JKS` (Eclipse Adoptium/Temurin JDK 17's own `keytool`, a real
-  JKS keystore, password `changeit123`).
+Fixtures:
+- `self_signed.p12`: `openssl pkcs12 -export -inkey key.pem -in cert.pem
+  -out test.p12 -passout pass:testpass123`.
+- `self_signed.jks`: `keytool -genkeypair -alias testkey -keyalg RSA -keysize 2048
+  -validity 3650 -keystore test.jks -storepass changeit123 -keypass changeit123
+  -dname "CN=jks.example.com, O=TestOrg" -storetype JKS` (Temurin 17).
 
-Every field asserted below was cross-checked at fixture-generation time
-against `openssl pkcs12 -info`/`keytool -list -v` output for the same real
-fixture."""
+Expected values were checked with `openssl pkcs12 -info` and `keytool -list -v`."""
 
 from __future__ import annotations
 
@@ -47,9 +40,7 @@ def test_pkcs12_with_real_password_yields_cert_and_key() -> None:
 
 
 def test_pkcs12_with_no_password_yields_nothing() -> None:
-    """No password supplied — never a hardcoded empty-password attempt
-    against untrusted input; the caller (scanner.py) attaches
-    `CoverageFlag.KEYSTORE_PASSWORD_REQUIRED` for this exact case."""
+    """No password: nothing is returned (the scanner then adds `KEYSTORE_PASSWORD_REQUIRED`)."""
     assert parse_pkcs12(_P12.read_bytes()) == ()
 
 

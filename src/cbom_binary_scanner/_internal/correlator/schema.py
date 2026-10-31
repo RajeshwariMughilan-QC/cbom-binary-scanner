@@ -1,9 +1,6 @@
-"""The correlator's one output type — `CryptographicAsset` — and nothing
-else. Deliberately reuses `evidence.py`'s existing `Hypothesis`
-(`AlgorithmFamily | SpecificAlgorithm`) rather than inventing a parallel
-identity type: an asset's hypothesis is exactly the kind of claim a producer
-module already makes, just now representing "this algorithm, found this
-many times, this confidently" instead of one raw finding.
+"""`CryptographicAsset`, the correlator's output type.
+
+Reuses `evidence.py`'s `Hypothesis` rather than a new identity type.
 """
 
 from __future__ import annotations
@@ -15,14 +12,10 @@ from cbom_binary_scanner._internal.evidence import Confidence, Hypothesis, Produ
 
 @dataclass(frozen=True)
 class CryptographicAsset:
-    """One correlated cryptographic asset — the unit `_internal/correlator`
-    produces and (eventually) M8's CycloneDX adapter consumes.
+    """One correlated cryptographic asset.
 
-    `occurrences` holds the *source* `EvidenceRecord.evidence_id`s that were
-    collapsed into this asset, never copies of the records themselves — the
-    original records stay in `ScanResult.evidence` untouched, so nothing is
-    hidden or lost by correlating; this is an additional view over the same
-    data, not a replacement for it.
+    `occurrences` holds the ids of the source `EvidenceRecord`s; the records stay
+    unchanged in `ScanResult.evidence`.
     """
 
     asset_id: str
@@ -39,9 +32,11 @@ class CryptographicAsset:
     # points at), distinct from `occurrences` (which are this asset's *own* hypothesis's
     # supporting records).
     # The parameter set the evidence stated, when it stated one. RSA-1024 and RSA-4096 are
-    # different assets: without these two the correlator would collapse them into "RSA".
+    # different assets: without these the correlator would collapse them into "RSA". So
+    # are AES-GCM and AES-CBC — CycloneDX names each mode as its own registry entry.
     key_size: int | None = None
     curve: str | None = None
+    mode: str | None = None
 
     def to_dict(self) -> dict[str, object]:
         parameters: dict[str, object] = {}
@@ -49,6 +44,8 @@ class CryptographicAsset:
             parameters["key_size"] = self.key_size
         if self.curve is not None:
             parameters["curve"] = self.curve
+        if self.mode is not None:
+            parameters["mode"] = self.mode
         return {
             **parameters,
             "asset_id": self.asset_id,

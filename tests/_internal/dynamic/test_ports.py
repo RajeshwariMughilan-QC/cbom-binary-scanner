@@ -1,12 +1,4 @@
-"""Tests for the collector/sandbox port shapes.
-
-The protocols themselves (`Collector`, `SandboxRunner`, `WorkloadRunner`)
-have no implementation to test yet — Phase 0/2 will provide the first real
-ones. What's tested here is `AttachTarget`, the one concrete type in this
-module, and that a structurally-conforming stand-in satisfies `Collector`
-for mypy without needing to inherit from it (the point of using `Protocol`
-rather than an ABC).
-"""
+"""Tests for the port types: `AttachTarget`, and structural conformance to `Collector`."""
 
 from __future__ import annotations
 
@@ -31,8 +23,7 @@ def test_attach_target_is_immutable() -> None:
 
 
 class _NoOpCollector:
-    """A minimal structural implementation — never registered as a
-    subclass of `Collector`, satisfies the protocol by shape alone."""
+    """Minimal `Collector` by shape only (no inheritance)."""
 
     family = CollectorFamily.FRIDA
 

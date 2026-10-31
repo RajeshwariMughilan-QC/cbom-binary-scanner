@@ -1,17 +1,9 @@
-"""Phase 1 gate: the generated identity layer is complete, consistent, and
-agrees with the other sources it can be checked against.
+"""Generated identity layer tests (Phase 1): complete, consistent, cross-checked.
 
-"Complete" is the hard part and the reason several of these tests look
-paranoid. An identity table that silently contains *most* OIDs behaves
-exactly like a correct one — nothing errors, output still validates, and the
-absence only shows up as findings that never fire. This file exists to make
-partial extraction fail loudly:
-
-- the OID table must cover every OID the shipped profiles already use,
-- it must cover the post-quantum arc, which is where a stale or
-  half-parsed table would hurt most,
-- and it must agree with the independently generated curve table, which is
-  the one cross-source check available without a second OID registry.
+A partial table fails silently, so these check that the OID table:
+- covers every OID the profiles use;
+- covers the post-quantum arc;
+- agrees with the separately generated curve table.
 """
 
 from __future__ import annotations
@@ -47,11 +39,7 @@ _KNOWN_SOURCE_DISAGREEMENTS = {
 
 
 def test_the_oid_table_is_substantially_complete() -> None:
-    """A tripwire with a real number behind it: parsing `objects.txt` without
-    handling `!Alias` arcs, `!module` scopes or `-`/`_` name equivalence
-    yields 919 OIDs and looks perfectly healthy. Correct parsing yields
-    ~1,350. A floor well above the broken value is what makes the difference
-    visible."""
+    """The OID table has ~1,350 entries (bad `!Alias`/`!module` handling gives 919)."""
     assert len(ALL_OIDS) > 1200
     assert len(OID_BY_DOTTED) > 1200
 
@@ -89,17 +77,12 @@ def test_well_known_oids_resolve_to_recognisable_names(oid: str, expected_substr
     ],
 )
 def test_the_post_quantum_arc_is_present(oid: str) -> None:
-    """These come from OpenSSL's table, which already carries the NIST CSOR
-    registrations — so the PQC OIDs need no hand transcription from CSOR web
-    pages. Pinned because they sit under `nistAlgorithms`, an arc defined via
-    `!Alias`: the exact construct whose mishandling drops them silently."""
+    """The PQC OIDs under `nistAlgorithms` (an `!Alias` arc) are present."""
     assert oid in OID_BY_DOTTED
 
 
 def test_every_oid_used_by_a_shipped_profile_is_in_the_table() -> None:
-    """The compatibility gate for Phase 4's wiring: the generated table must
-    be a superset of what the hand-authored profiles already rely on, or
-    swapping the OID scanner over to it would lose detections."""
+    """Every profile OID is in the table."""
     profile_oids = {oid for profile in ALL_PROFILES for oid in profile.oids}
     missing = sorted(oid for oid in profile_oids if oid not in OID_BY_DOTTED)
 
@@ -111,13 +94,9 @@ def test_every_oid_used_by_a_shipped_profile_is_in_the_table() -> None:
 
 
 def test_curve_oids_agree_with_the_independently_generated_curve_table() -> None:
-    """Cross-source corroboration: the curve table comes from std-curves and
-    the OID table from OpenSSL, with no shared derivation. Where both name
-    the same OID, at least one name must match.
+    """Curve OIDs agree between OpenSSL's table and std-curves (at least one name matches).
 
-    This check earned its place — it is what exposed a dedup bug in the curve
-    generator, where a leading zero in a hex order (`0x1000...` vs
-    `0x01000...`) split thirteen curves into duplicate entries.
+    This caught a curve dedup bug (leading zero in a hex order split 13 curves).
     """
     disagreements = []
     for curve in ALL_STANDARD_CURVES:
@@ -133,8 +112,7 @@ def test_curve_oids_agree_with_the_independently_generated_curve_table() -> None
 
 
 def test_most_curve_oids_are_corroborated_by_the_openssl_table() -> None:
-    """Guards the vacuous-pass case for the test above: if curve OIDs stopped
-    resolving entirely, "no disagreements" would be true and meaningless."""
+    """Most curve OIDs are in OpenSSL's table, so the test above is not vacuous."""
     curve_oids = [oid for curve in ALL_STANDARD_CURVES for oid in curve.oids]
     resolved = [oid for oid in curve_oids if oid in OID_BY_DOTTED]
 
@@ -152,10 +130,7 @@ def test_algorithm_families_carry_standards_and_variants() -> None:
 
 
 def test_the_family_definitions_cover_the_enum_the_emitter_validates_against() -> None:
-    """`cyclonedx_registry_data.py` gates what may be written into a 1.7
-    document. The definitions file is the same registry's richer half, so
-    every enum name should have a definition — a name the emitter may write
-    but the knowledge base cannot explain would be a gap."""
+    """Every family enum name the 1.7 emitter accepts has a definition."""
     defined = set(ALGORITHM_FAMILIES_BY_NAME)
     undefined = sorted(ALGORITHM_FAMILIES - defined)
 
@@ -163,11 +138,7 @@ def test_the_family_definitions_cover_the_enum_the_emitter_validates_against() -
 
 
 def test_the_vendored_enums_still_match_the_snapshot_they_were_taken_from() -> None:
-    """The previously hand-vendored enums were checked against the fresh
-    snapshot when this layer was generated: 93 families and 246 curves, with
-    no additions or removals. Pinned so a future re-vendor that changes them
-    shows up as a failing test rather than a silent behaviour change in what
-    the emitter is allowed to write."""
+    """The vendored enums match the snapshot: 93 families, 246 curves."""
     assert len(ALGORITHM_FAMILIES) == 93
     assert len(ELLIPTIC_CURVES) == 246
 
@@ -181,9 +152,7 @@ def test_tls_code_points_are_named_registrations_only() -> None:
 
 
 def test_modern_tls_suites_and_groups_resolve_with_ianas_own_recommendation() -> None:
-    """`recommended` is IANA's column, recorded rather than judged — which is
-    what lets M4/M6 report "negotiated a suite IANA does not recommend"
-    without this project inventing its own opinion."""
+    """Modern TLS suites and groups carry IANA's `recommended` value."""
     suite = TLS_CIPHER_SUITES_BY_NAME["TLS_AES_128_GCM_SHA256"]
     legacy = TLS_CIPHER_SUITES_BY_NAME["TLS_RSA_WITH_3DES_EDE_CBC_SHA"]
 

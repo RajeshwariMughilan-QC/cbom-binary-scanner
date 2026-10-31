@@ -1,8 +1,7 @@
-"""`parse_network_security_config` against a real fixture built from three
-separate, real examples on Android's own developer documentation
-(developer.android.com/privacy-and-security/security-config, fetched this
-session) — see `tests/fixtures/artifact_config/network_security_config.xml`'s
-own citation comment for exactly which real excerpt each element came from.
+"""Tests for `parse_network_security_config`.
+
+The fixture combines three examples from Android's security-config docs; see the
+citation comment in `tests/fixtures/artifact_config/network_security_config.xml`.
 """
 
 from __future__ import annotations
@@ -59,9 +58,7 @@ def test_malformed_xml_yields_nothing_not_an_exception() -> None:
 
 
 def test_billion_laughs_style_entity_expansion_is_rejected_not_crashed() -> None:
-    """The one place this project's own XXE/billion-laughs protection
-    (`defusedxml`) is actually load-bearing: untrusted XML input, unlike a
-    developer-controlled config file."""
+    """Entity-expansion XML is rejected by `defusedxml`, not expanded."""
     bomb = (
         '<?xml version="1.0"?>'
         '<!DOCTYPE lolz [<!ENTITY lol "lol">'

@@ -1,25 +1,12 @@
-"""Protector (VM-based obfuscator) detection — architecture doc §4/§16: when
-a binary has been processed by a commercial protector like Themida or
-VMProtect, its original logic is converted into a custom, randomly-generated
-instruction set interpreted at runtime. No published technique reliably
-recovers it. The correct response is to detect this, stop, and report
-"protected, not analysable" — **not** run N2/N3/N3b/OID-scanning tiers
-against it and emit low-confidence noise as if they'd learned something.
+"""Detect VM-based protectors (Themida, VMProtect) (architecture doc §4, §16).
 
-Detection here is signature-based, using section-name and string markers
-that are **publicly documented** (the same class of signature tools like
-Detect It Easy ship openly) — not proprietary reverse engineering of either
-product performed in this project.
+Protected code runs in a custom VM and cannot be recovered, so the pipeline
+stops and reports "protected, not analysable" instead of emitting noise.
 
-**Explicit, stated caveat, same honesty standard as `packer.py`'s
-PyArmor/MPRESS gap:** this environment has no real Themida or VMProtect
-samples to verify detection against (both are paid commercial tools).
-Signatures are sourced from public documentation and tested only against
-hand-built synthetic markers in `tests/_internal/native/test_protector.py`
-— stated plainly here and in `docs/native-tiers.md`, not glossed over. The
-**stop-policy** this module exists to trigger (see `_internal/pipeline.py`)
-is independently verifiable regardless of detection accuracy: it's a
-control-flow guarantee, not a claim about recall against real samples.
+Signatures are publicly documented section and string markers (as in Detect
+It Easy). No real samples were available (both are commercial); tests use
+synthetic markers (`tests/_internal/native/test_protector.py`). The stop
+policy in `pipeline.py` is tested independently.
 """
 
 from __future__ import annotations

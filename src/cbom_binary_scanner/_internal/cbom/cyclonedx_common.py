@@ -1,15 +1,13 @@
-"""BOM-level fields whose shape is identical in CycloneDX 1.6 and 1.7 —
-`metadata.tools`/`.component`/`.properties` and `compositions` (both schemas
-in `tests/fixtures/cyclonedx/`). Component-level fields stay in each version's
-own adapter, where they differ.
+"""BOM-level fields shared by CycloneDX 1.6 and 1.7.
 
-This is where a CBOM says *how complete it is*. Without it an empty
-`components` array cannot be told apart: "scanned, no cryptography" and
-"could not read the file at all" produced the same document.
+`metadata.tools`, `metadata.component`, `metadata.properties` and `compositions`.
+`compositions` states how complete the CBOM is, so an empty `components` list
+can be told apart: "no cryptography found" vs. "could not read the file".
 """
 
 from __future__ import annotations
 
+import json
 from importlib.metadata import PackageNotFoundError, version
 
 from cbom_binary_scanner._internal.cbom.ir import CbomDocument
@@ -44,6 +42,17 @@ def metadata(doc: CbomDocument, timestamp: str) -> dict[str, object]:
             }
             for c in doc.coverage
         ]
+    # The optional Ghidra pass: how each run went, the parameters no component matches, and
+    # the crypto calls no rule interprets. One property per item, JSON.
+    extras = [
+        *(("cbom:parameter_run", run) for run in doc.parameter_runs),
+        *(("cbom:unmatched_call_site", p) for p in doc.unmatched_call_sites),
+        *(("cbom:unclassified_crypto_call", c) for c in doc.unclassified_crypto_calls),
+    ]
+    if extras:
+        properties = result.setdefault("properties", [])
+        assert isinstance(properties, list)
+        properties.extend({"name": n, "value": json.dumps(v, sort_keys=True)} for n, v in extras)
     return result
 
 

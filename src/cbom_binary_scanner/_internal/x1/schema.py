@@ -1,23 +1,13 @@
-"""The Detection Profile schema (architecture doc §13).
+"""Detection profile schema (architecture doc §13).
 
-A profile references a canonical algorithm identity (``registry_ref`` —
-eventually a CycloneDX Cryptography Registry ID; the registry itself isn't
-vendored yet, see docs/x1-knowledge-base.md) and adds the one thing that
-registry doesn't publish: what this algorithm looks like in a compiled
-binary. Two kinds of constants a profile can carry:
+A profile names a canonical algorithm (`registry_ref`) and describes how it
+looks in a compiled binary:
+- `BigIntegerConstant`: a mathematical value (prime, coefficient, modulus),
+  expanded by `materializer.py` into storage layouts.
+- `FixedByteMarker`: a fixed byte sequence (e.g. PKCS#1 DigestInfo prefix,
+  DER OID), matched as-is.
 
-- ``BigIntegerConstant`` — a named arbitrary-precision integer (a field
-  prime, a small curve coefficient, a modulus) that the materializer
-  (Phase 4's other half, ``materializer.py``) expands into every storage
-  layout a real implementation might use.
-- ``FixedByteMarker`` — a constant that's a fixed byte sequence by
-  definition, not a mathematical value with multiple representations (e.g.
-  the PKCS#1 v1.5 DigestInfo prefix, or a DER-encoded OID) — there's nothing
-  to materialize, so it's stored and matched as-is.
-
-Every constant in every shipped profile must cite its source in
-``sources`` — see docs/x1-knowledge-base.md's "how to add a profile"
-section for the standard this is held to.
+Every constant must cite its source in `sources` (see docs/x1-knowledge-base.md).
 """
 
 from __future__ import annotations
@@ -27,9 +17,7 @@ from enum import Enum, IntEnum
 
 
 class QuantumRisk(IntEnum):
-    """NIST quantum security levels, per architecture doc §12's table.
-    Deliberately an int (not a bare descriptive enum) so "worse than"
-    comparisons in the correlator/output phases are just `<`."""
+    """Coarse quantum risk level (architecture doc §12). An int, so comparisons use `<`."""
 
     BROKEN = 0  # RSA, DH, DSA, ECDSA, ECDH, X25519, Ed25519 — Shor's algorithm
     WEAKENED_LOW = 1
@@ -53,12 +41,10 @@ class FixedByteMarker:
 
 @dataclass(frozen=True)
 class OidEntry:
-    """One registered object identifier and the names it is published under.
+    """One registered OID and its published names.
 
-    Sourced from OpenSSL's `objects.txt` (Apache-2.0), which is both the
-    canonical OID/name table in practice and the naming vocabulary a large
-    share of scanned binaries were compiled against — so a `short_name` here
-    is frequently the literal string present in a binary's object table.
+    From OpenSSL's `objects.txt` (Apache-2.0); `short_name` often appears
+    literally in a binary's object table.
     """
 
     oid: str  # dotted decimal
@@ -68,11 +54,11 @@ class OidEntry:
 
 @dataclass(frozen=True)
 class AlgorithmVariant:
-    """One naming pattern within a family, with the primitive it denotes —
-    e.g. `AES[-(128|192|256)][-(GCM|CCM)]` -> `ae`. Patterns come from the
-    CycloneDX Cryptography Registry, which publishes them precisely so that
-    tools can normalise a recovered algorithm string without each inventing
-    its own table."""
+    """One naming pattern in a family and its primitive.
+
+    E.g. `AES[-(128|192|256)][-(GCM|CCM)]` -> `ae`.
+
+    From the CycloneDX Cryptography Registry."""
 
     pattern: str
     primitive: str | None
@@ -80,10 +66,7 @@ class AlgorithmVariant:
 
 @dataclass(frozen=True)
 class AlgorithmFamilyDef:
-    """A registry algorithm family: its name, the documents that standardise
-    it, and its naming variants. Richer than the bare family-name enum
-    previously vendored into `cbom/cyclonedx_registry_data.py`, which could
-    say *whether* a name was valid but nothing about what it meant."""
+    """A registry algorithm family: name, standards and naming variants."""
 
     family: str
     standards: tuple[tuple[str, str], ...]  # (name, url)
@@ -97,12 +80,9 @@ class AlgorithmFamilyDef:
 
 @dataclass(frozen=True)
 class TlsCodePoint:
-    """A TLS cipher-suite or supported-group code point as IANA registers it.
+    """A TLS cipher-suite or group code point as registered by IANA.
 
-    `recommended` is IANA's own column, not our judgement — it is the closest
-    thing to an authoritative "should this still be in use" signal, and
-    keeping it as recorded data rather than a derived verdict is the same
-    discipline the rest of this package applies to evidence.
+    `recommended` is IANA's own column, kept as data.
     """
 
     value: str  # "0x13,0x01" for suites; a decimal string for groups
@@ -112,19 +92,12 @@ class TlsCodePoint:
 
 
 class CurveScanTier(Enum):
-    """How far a standard curve's parameters are carried into scanning.
+    """How much of a standard curve is scanned by default.
 
-    Tiering exists because scan cost is linear in patterns and was measured,
-    not guessed: `bytes.find` over a 10 MiB buffer costs ~1.06 ms per
-    pattern, and the vendored curve database yields 157 unique prime-field
-    curves. Materializing every parameter of every one of them would put
-    ~4,000 patterns in the default path — a ~16x N3b regression — to detect
-    curves that essentially no shipped software uses.
-
-    So identity coverage and scanning coverage are deliberately different
-    sizes: every curve is *named* (for OID matching and CBOM output), and a
-    curated set is *scanned* by default. `EXTENDED` is not a lesser claim
-    about the curve, only a statement about default cost.
+    Scan cost is linear in patterns (~1.06 ms per pattern per 10 MiB). Scanning
+    all 157 prime-field curves would add ~4,000 patterns (~16x slower N3b).
+    So every curve is named (OIDs, CBOM output), but only a curated set is
+    scanned by default. `EXTENDED` reflects cost, not confidence.
     """
 
     PRIMARY = "primary"  # scanned by N3b by default — curves real software deploys
@@ -137,14 +110,9 @@ class CurveScanTier(Enum):
 
 @dataclass(frozen=True)
 class StandardCurve:
-    """One mathematically distinct standard curve, with every standard name
-    that refers to it.
+    """One distinct standard curve with all its names.
 
-    Deduplicated by parameters rather than by name, because the same curve
-    is published under several names by several bodies — P-256, secp256r1
-    and prime256v1 are one curve with one parameter set and two OIDs, and
-    treating them as three would triple the scan cost while reporting the
-    same finding three times.
+    Deduplicated by parameters: P-256, secp256r1 and prime256v1 are one curve.
     """
 
     name: str  # canonical name, chosen deterministically (see scripts/generate_curves.py)
@@ -169,14 +137,19 @@ class DetectionProfile:
     big_integer_constants: tuple[BigIntegerConstant, ...]
     fixed_byte_markers: tuple[FixedByteMarker, ...]
     sources: tuple[str, ...]
+    component_of: tuple[str, ...] = ()
+    """For a profile that identifies a building block several standard
+    algorithms share — a compression function, a permutation, a block-function
+    constant — the registry refs of those algorithms, per the standard that
+    defines them. Found beside one of them, the block is evidence *for* it and
+    folds into its asset (`correlator/components.py`); found alone, it stands
+    as the coarser claim, which is all its markers can support."""
 
 
 class HookLibrary(Enum):
-    """Which cryptographic implementation a hook belongs to, and therefore
-    which upstream source is the authority for the symbol's spelling.
+    """Crypto implementation a hook belongs to; its upstream source defines the symbol spelling.
 
-    Not a platform: OpenSSL is hooked on Linux, macOS and Windows alike, and
-    a Windows target may use CNG, OpenSSL or both in one process.
+    Not a platform: OpenSSL runs everywhere, and a Windows process may use CNG and OpenSSL.
     """
 
     OPENSSL = "openssl"
@@ -188,12 +161,9 @@ class HookLibrary(Enum):
 class HookOperation(Enum):
     """What a hooked entry point does.
 
-    Deliberately a *separate* enum from ``dynamic.schema.Operation`` with the
-    same values, rather than an import of it: the knowledge base must not
-    depend on one of its consumers. ``dynamic/hooks.py`` maps between the two
-    explicitly and a test asserts that mapping is total, so the two cannot
-    drift apart silently — which is the failure an import would have
-    prevented and a bare string would have invited.
+    Mirrors `dynamic.schema.Operation` without importing it (the knowledge base
+    must not depend on a consumer). `dynamic/hooks.py` maps them; a test checks
+    the mapping is complete.
     """
 
     ENCRYPT = "encrypt"
@@ -210,13 +180,9 @@ class HookOperation(Enum):
 
 
 class IdentitySource(Enum):
-    """How a hook learns *which* algorithm is in play at the call site.
+    """How a hook learns which algorithm is in use: always by asking the library.
 
-    Every member describes asking the library, never inferring from context —
-    the rule `dynamic/schema.py` states as "populated only from a value the
-    target library/runtime itself reported". A hook whose identity cannot be
-    resolved this way is ``UNRESOLVED`` and reports no algorithm at all
-    rather than a plausible guess.
+    `UNRESOLVED` hooks report no algorithm.
     """
 
     ARGUMENT_STRING = "argument-string"  # JCA getInstance(String), CNG pszAlgId
@@ -249,18 +215,13 @@ class IdentitySource(Enum):
 
 @dataclass(frozen=True)
 class IdentityPlan:
-    """The steps a collector takes to resolve an algorithm name at a hook.
+    """Steps to resolve an algorithm name at a hook.
 
-    ``resolver_symbols`` are themselves verified present in the vendored
-    upstream export list at generation time — a plan that would call a
-    function the library no longer exports fails generation rather than
-    failing silently in a live process.
-
-    ``argument_index`` indexes the arguments of ``resolver_symbols[0]`` when
-    a resolver is named, and of the hooked symbol otherwise. Stated here
-    because the two readings differ for CNG, where the algorithm name is an
-    argument of ``BCryptOpenAlgorithmProvider`` rather than of the operation
-    being reported.
+    - `resolver_symbols` are checked against the vendored export list at
+      generation time.
+    - `argument_index` refers to `resolver_symbols[0]` if set, otherwise to the
+      hooked function (for CNG, the name is an argument of
+      `BCryptOpenAlgorithmProvider`).
     """
 
     source: IdentitySource
@@ -270,17 +231,11 @@ class IdentityPlan:
 
 @dataclass(frozen=True)
 class HookDef:
-    """One entry point worth instrumenting.
+    """One entry point to instrument.
 
-    ``owner`` is the declaring type for managed runtimes (``javax.crypto.Cipher``)
-    and ``None`` for a native export, which is what lets one table serve both
-    a native hooker and a Java bridge without a second shape.
-
-    ``deprecated_upstream`` is recorded, not acted on: OpenSSL marks several
-    of these ``DEPRECATEDIN_3_0`` while still exporting them, and software in
-    the field still calls them — which is precisely why they are worth
-    hooking. It is reported so a CBOM reader knows the call site was to a
-    deprecated interface.
+    - `owner`: declaring type for managed code (`javax.crypto.Cipher`), `None` for native.
+    - `deprecated_upstream`: recorded for the CBOM reader, not acted on
+      (e.g. OpenSSL `DEPRECATEDIN_3_0` functions are still called).
     """
 
     symbol: str
@@ -333,12 +288,9 @@ class HookDef:
 
 @dataclass(frozen=True)
 class AlgorithmIdentifier:
-    """A named algorithm-identifier constant and the literal string it
-    expands to — e.g. CNG's ``BCRYPT_RSA_ALGORITHM`` -> ``"RSA"``.
+    """A named algorithm-identifier constant and its string, e.g. `BCRYPT_RSA_ALGORITHM` -> `"RSA"`.
 
-    Windows is the one platform where the algorithm arrives at the hook as a
-    plain string rather than a handle or a numeric id, so this table is what
-    turns that string into a name the rest of the pipeline already knows.
+    Windows CNG passes the algorithm as a string; this maps it to a known name.
     """
 
     constant: str
@@ -347,21 +299,12 @@ class AlgorithmIdentifier:
 
 @dataclass(frozen=True)
 class IdentityProbe:
-    """A function hooked *only* to learn an identity, never to report an
-    event of its own.
+    """A function hooked only to learn an identity, never to report an event.
 
-    CNG is why this exists, and it needs *two* levels. ``BCryptEncrypt``
-    receives a key handle; that key handle came from
-    ``BCryptGenerateSymmetricKey``, which received an algorithm handle; and
-    only ``BCryptOpenAlgorithmProvider`` ever saw the algorithm as a string.
-    So a probe records one link of that chain — read a name (from a string
-    argument, or by looking up a handle already bound) and attach it to the
-    handle the call is about to issue.
-
-    Keeping probes in their own table means a probe can never be mistaken
-    for an observation: the hook table stays a list of things that produce
-    events, and this stays a list of things that only make those events
-    nameable.
+    CNG needs a chain: `BCryptEncrypt` gets a key handle, from
+    `BCryptGenerateSymmetricKey`, which got an algorithm handle from
+    `BCryptOpenAlgorithmProvider`, the only call that sees the name. A probe
+    records one link: read a name and attach it to the handle being created.
     """
 
     symbol: str
@@ -380,18 +323,11 @@ class IdentityProbe:
 
 @dataclass(frozen=True)
 class EnumIdentifier:
-    """One member of a C enumeration a library uses to name an algorithm.
+    """One C enum member a library uses to name an algorithm.
 
-    `value` is what a hook actually sees at the call site; `constant` is the
-    spelling in the vendored header; `name` is the algorithm it denotes with
-    the enum's own prefix stripped.
-
-    Generated rather than transcribed, and CommonCrypto shows why:
-    `kCCHmacAlgSHA224` is the *last* member of its enumeration, value 5,
-    sitting after SHA512 — the one place a hand-written table would almost
-    certainly have guessed 2 and reported every SHA-224 HMAC as something
-    else. Implicit values are resolved by counting, exactly as a C compiler
-    does.
+    `value` is what the hook sees; `constant` is the header spelling; `name` is
+    the algorithm. Generated, not transcribed: e.g. CommonCrypto's
+    `kCCHmacAlgSHA224` is 5, after SHA512. Implicit values are counted as a compiler would.
     """
 
     constant: str
@@ -401,18 +337,11 @@ class EnumIdentifier:
 
 @dataclass(frozen=True)
 class OidAttribution:
-    """One scannable object identifier and what a match for it means.
+    """One scannable OID and what a match means.
 
-    The compiled OID index (`x1/compiled.py`, built by
-    `scripts/compile_x1.py`) is keyed by an OID's *DER content octets*
-    rather than its dotted string, because that is what the scanner
-    actually recovers from a buffer — decoding back to dotted notation per
-    candidate would be work done once per binary position instead of once
-    per catalog entry.
-
-    `source` records which tier the entry came from, so a surprising hit is
-    traceable to a profile, to the vendored curve database, or to a named
-    arc of OpenSSL's `objects.txt` — never to "the table said so".
+    The compiled index (`x1/compiled.py`) is keyed by DER content bytes, which
+    is what the scanner reads. `source` says where the entry came from: a
+    profile, the curve database, or an `objects.txt` arc.
     """
 
     oid: str  # dotted decimal
@@ -422,25 +351,11 @@ class OidAttribution:
 
 @dataclass(frozen=True)
 class CipherSuite:
-    """One TLS cipher suite, decomposed into the algorithms it denotes.
+    """One TLS cipher suite decomposed into its algorithms.
 
-    IANA registers the name and the code point; it does not publish the
-    decomposition, and neither does the CycloneDX registry. Without it, a
-    suite recovered from a config file or a live handshake can be reported
-    only as an opaque string — which is a component nobody can act on, since
-    the whole question a CBOM answers is *which algorithms are in use*.
-
-    `key_exchange` and `authentication` are `None` for TLS 1.3 suites, where
-    both are negotiated independently of the suite rather than named by it.
-    That is a real property of the protocol version, not missing data, and
-    conflating the two would report every TLS 1.3 suite as having unknown
-    key exchange.
-
-    `openssl_name` and `gnutls_name` are those implementations' own spellings
-    (`ECDHE-RSA-AES128-GCM-SHA256` against IANA's
-    `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`) — the strings that actually
-    appear in an `openssl.cnf`, and the reason a config scanner could not
-    previously match what it read against a registry.
+    IANA and CycloneDX do not publish the decomposition.
+    `key_exchange` and `authentication` are `None` for TLS 1.3 suites (negotiated separately).
+    `openssl_name` and `gnutls_name` are the spellings found in config files.
     """
 
     name: str  # the IANA name

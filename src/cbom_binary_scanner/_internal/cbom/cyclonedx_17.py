@@ -1,17 +1,14 @@
-"""The CycloneDX 1.7 adapter. Verified against the actual official schema
-(`tests/fixtures/cyclonedx/bom-1.7.schema.json`), not assumed: `assetType`'s
-enum is unchanged from 1.6; `algorithmProperties.curve` is deprecated in
-favor of `ellipticCurve`, and a new `algorithmFamily` field is added — both
-constrained to real, fixed enumerations (`cyclonedx_registry_data.py`, 93
-and 246 values respectively, vendored verbatim from the official schema).
-Writing a value outside either enum would fail `cyclonedx validate` (the
-schema sets `additionalProperties: false` plus a strict `enum`), so a
-value the IR carries that isn't in the vendored set is **omitted**, never
-emitted invalid — this is the one real behavioral difference from the 1.6
-adapter, not just a field-name change.
+"""CycloneDX 1.7 adapter, checked against `tests/fixtures/cyclonedx/bom-1.7.schema.json`.
+
+Differences from 1.6:
+- `curve` is replaced by `ellipticCurve`, and `algorithmFamily` is added.
+- Both are strict enums (vendored in `cyclonedx_registry_data.py`); a value
+  outside them is omitted so the output still validates.
 """
 
 from __future__ import annotations
+
+import json
 
 from cbom_binary_scanner._internal.cbom import cyclonedx_common
 from cbom_binary_scanner._internal.cbom.cyclonedx_registry_data import (
@@ -47,12 +44,9 @@ def _algorithm_properties(component: CbomComponent) -> dict[str, object]:
 
 
 def _certificate_properties(component: CbomComponent) -> dict[str, object]:
-    """Unlike the 1.6 adapter, 1.7's `certificateProperties` does carry a
-    real `serialNumber` field (confirmed against the vendored 1.7 schema —
-    a genuine 1.6->1.7 addition, not present in `cyclonedx_16.py`'s version
-    of this function). `signature_algorithm`/`key_algorithm`/
-    `key_size_bits`/`self_signed` still have no dedicated schema field in
-    either version — carried as `cbom:`-prefixed custom properties instead."""
+    """1.7 `certificateProperties`, including `serialNumber` (new in 1.7).
+
+    Signature/key algorithm, key size and self-signed still go to `cbom:` properties."""
     properties: dict[str, object] = {}
     if component.certificate_subject_name is not None:
         properties["subjectName"] = component.certificate_subject_name
@@ -90,19 +84,31 @@ def _protocol_properties(component: CbomComponent) -> dict[str, object]:
 
 
 def _occurrence_additional_context(occurrence: CbomOccurrence) -> dict[str, object]:
-    """`evidence_type`/`producer_module` (see `ir.py::CbomOccurrence`'s own
-    docstring for why these matter — a merged asset must not lose the
-    ability to tell which of its occurrences were static vs. dynamically
-    observed) have no dedicated field in the real `occurrences[]` schema
-    (`additionalProperties: false` forbids inventing one), but the schema
-    does define a genuine free-text `additionalContext` field for exactly
-    this kind of extra detail — used here instead of a non-compliant
-    custom property."""
+    """Put `evidence_type` and `producer_module` into the occurrence's `additionalContext`.
+
+    The schema forbids extra occurrence fields, and these show which occurrences
+    were static vs. runtime-observed."""
     parts = []
     if occurrence.evidence_type is not None:
         parts.append(f"evidence_type={occurrence.evidence_type}")
     if occurrence.producer_module is not None:
         parts.append(f"producer_module={occurrence.producer_module}")
+    # How it was found and what it shows about use, in the same `key=value`
+    # form so a reader and a parser both get it. `address` and `section` are
+    # here because `occurrences[]` has `offset` but no field for either.
+    for key, value in (
+        ("tier", occurrence.tier),
+        ("method", occurrence.method),
+        ("confidence", occurrence.confidence),
+        ("usage", occurrence.usage),
+        ("usage_basis", occurrence.usage_basis),
+        ("section", occurrence.section),
+        ("address", None if occurrence.address is None else hex(occurrence.address)),
+        ("referenced_by", ",".join(occurrence.referenced_by) or None),
+    ):
+        if value is not None:
+            # "; " separates the pairs, so it may not appear inside a value.
+            parts.append(f"{key}={value.replace('; ', ', ')}")
     if not parts:
         return {}
     return {"additionalContext": "; ".join(parts)}
@@ -130,6 +136,25 @@ def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
         properties.append(
             {"name": "cbom:referenced_by", "value": ",".join(component.referenced_by)}
         )
+    # Whether the code is called or only linked, and why the confidence is
+    # what it is -- the component-level answer; each occurrence carries its own.
+    for name, value in (
+        ("cbom:usage", component.usage),
+        ("cbom:usage_basis", component.usage_basis),
+        ("cbom:confidence_basis", component.confidence_basis),
+    ):
+        if value is not None:
+            properties.append({"name": name, "value": value})
+    # The optional Ghidra pass: the parameters in one line, then one property per call site (JSON).
+    if component.parameter_summary:
+        properties.append(
+            {
+                "name": "cbom:parameter_summary",
+                "value": "; ".join(f"{k}={v}" for k, v in component.parameter_summary),
+            }
+        )
+    for site in component.call_sites:
+        properties.append({"name": "cbom:call_site", "value": json.dumps(site, sort_keys=True)})
     if component.protocol_disabled_features:
         # Verified against the vendored schema, not assumed: `protocolProperties`
         # is `additionalProperties: false` and every field it has describes what
@@ -221,8 +246,9 @@ def _component(component: CbomComponent) -> dict[str, object]:
 
 
 def to_cyclonedx_1_7(doc: CbomDocument, *, serial_number: str, timestamp: str) -> dict[str, object]:
-    """`serial_number` is a bare UUID string (this function formats the
-    required `urn:uuid:...` form itself); `timestamp` is ISO-8601."""
+    """Render a CycloneDX 1.7 document.
+
+    `serial_number` is a bare UUID (formatted as `urn:uuid:...`); `timestamp` is ISO-8601."""
     return {
         "bomFormat": "CycloneDX",
         "specVersion": _SPEC_VERSION,

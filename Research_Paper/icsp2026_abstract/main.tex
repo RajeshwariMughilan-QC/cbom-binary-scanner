@@ -1,0 +1,228 @@
+% ICSP 2026 extended abstract (LLNCS, max. 3 pages including references).
+% Figures: figures/gen_figures.py writes figures/drawio/*.drawio and exports the PDFs with
+% draw.io desktop; open the .drawio files in draw.io to edit them by hand.
+% NOTE: the text area is wider and taller than the LLNCS default (see geometry below), a
+% deliberate choice to give the method room; restore the defaults if the venue enforces them.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,textwidth=16.2cm,textheight=25.4cm,centering]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\renewcommand\UrlFont{\rmfamily}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\lane}[1]{\smallskip\noindent\textbf{#1}\enspace}
+
+\begin{document}
+
+\title{Finding What to Migrate: Parameter-Aware Cryptographic Inventories of Go Binaries}
+\titlerunning{Finding What to Migrate}
+
+\author{Rajeshwari M \and Preet Raj Gupta \and Santhosh V}
+\authorrunning{~}
+\institute{Qclairvoyance\\
+\email{rajeshwari@qclairvoyance.in}, \email{preetraj@qclairvoyance.in},
+\email{santhosh@qclairvoyance.in}}
+
+\maketitle
+
+\begin{abstract}
+Migrating to post-quantum cryptography begins with an inventory of which algorithms are used,
+and with which key sizes, curves and protocol settings. Much deployed software exists only as
+binaries, and Go binaries are among the hardest to inventory: they link every library
+statically, are routinely stripped, and pass arguments in CPU registers. We present a scanner
+that builds a \emph{parameter-aware} Cryptographic Bill of Materials (CBOM) from such binaries.
+Four static lanes identify cryptographic artifacts: Go's function-name table, which survives
+stripping and is matched against a map of standard-library and third-party crypto packages; the
+embedded build information, whose toolchain version fixes the default TLS configuration;
+constant tables in data sections; and algorithm constants in instruction operands. A correlator
+merges the evidence into one entry per algorithm, graded as present, linked or called. A
+deep-scan lane then recovers parameters: Ghidra decompiles each function that calls a crypto
+API, arguments are mapped to registers under Go's calling convention, and declarative rules,
+largely reused from PQCA's sonar-cryptography, turn them into key sizes, curves, hashes and TLS
+groups. On 32 test binaries with 264 known parameter values, 87\% are recovered exactly and none
+wrongly; on 28 binaries of programs such as kubectl, Terraform and Caddy, the scanner shows that
+hybrid post-quantum TLS is inherited from the Go toolchain and that one build setting can switch
+it off.
+\keywords{CBOM \and Post-quantum migration \and Binary analysis \and Go \and Stripped
+binaries}
+\end{abstract}
+
+\section{Introduction}
+A CycloneDX CBOM~\cite{cyclonedx17} lists each algorithm together with its parameters, because
+the parameters decide the migration work: RSA-2048 and RSA-4096 are different tasks, and a
+service that ``uses TLS'' may or may not already offer the hybrid group \code{X25519MLKEM768}
+\cite{nistir8547}. Existing binary tools stop at \emph{presence}. signsrch~\cite{signsrch} and
+capa~\cite{capa} match constants and API patterns~\cite{grobert2011}, cve-bin-tool~\cite{cvebintool}
+identifies library versions, GoReSym~\cite{goresym} recovers Go symbols without interpreting
+them, and CBOMkit-theia~\cite{cbomkit} inventories certificates and keys; PQCA's
+sonar-cryptography~\cite{sonarcrypto} recovers parameters, but only from source code. Go
+binaries add three obstacles: every crypto package, including third-party ones, is linked into
+one static file; \code{-s -w} removes the symbol table; and arguments travel in registers. Our scanner addresses all three and contributes (i) identification
+from several independent kinds of evidence that survive stripping, (ii) recovery of call-site
+parameters under Go's register calling convention with reusable declarative rules, and
+(iii) a CBOM that records, for each algorithm, its parameters, whether it is actually called,
+and which parts of the binary could not be analysed.
+
+\section{Identifying Cryptographic Artifacts}
+Fig.~\ref{fig:lanes} shows the architecture: four static lanes read different parts of the
+file, each with its own knowledge base, and a correlator fuses their evidence.
+
+\lane{Function names.} The Go runtime needs function names for stack traces, so the linker
+writes them into a table (\code{pclntab}) that \code{-s -w} does not remove. Every name carries
+its import path, as in \code{crypto/rsa.GenerateKey}. The matcher maps the longest matching
+import-path prefix to an algorithm using a table of 278 packages (standard library,
+\code{golang.org/x/crypto} and 48 third-party repositories such as CIRCL, Tink and the SM2/3/4
+libraries) and 54 function-level entries that separate, for instance, AES-GCM from AES-CBC.
+The table follows Go's own moves: go1.24 relocated every implementation into
+\code{crypto/internal/fips140/*}, which hides algorithms from tools keyed on public packages.
+A test over Go 1.15--1.27 requires every crypto package to be mapped or declared
+algorithm-free, and packages that look cryptographic but match no entry are flagged rather
+than dropped.
+
+\lane{Build information.} Go embeds the toolchain version, the module list and any
+\code{GODEBUG} settings in every binary. Because the TLS stack's defaults change by release
+(for example, \code{X25519MLKEM768} is offered by default from go1.24), a resolver maps the
+toolchain to its default TLS groups, versions and cipher suites, generated from Go's own
+source, and then applies overrides such as \code{GODEBUG=tlsmlkem=0}.
+
+\lane{Data constants.} Lookup tables cannot be renamed away: S-boxes, round constants,
+elliptic-curve parameters, ML-KEM $\zeta$ tables and DER-encoded algorithm OIDs are matched
+with byte signatures (YARA) and exact tables. They survive both stripping and obfuscation.
+
+\lane{Instruction operands.} Some algorithms keep their constants inside instructions, such
+as MD5's sine table or the SHA-1 and SHA-2 round constants used as immediates. The code is
+disassembled with Capstone and the constants are matched per function; code that no unwind
+entry delimits, which covers most of a Go binary, is scanned in overlapping 32\,KiB windows so
+that no part of \code{.text} is skipped.
+
+\lane{Correlation.} The correlator merges all evidence into one entry per algorithm. Its
+confidence rises when name evidence and constant evidence agree, and its usage is graded:
+\emph{present} (its bytes are in the file), \emph{linked} (its package's code is in the
+binary) or \emph{called} (a call site was found by the deep scan). Everything that could not
+be analysed, such as unreadable names or parameters not recovered, is recorded as a coverage
+flag, so that the absence of a finding is never confused with the absence of analysis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig_lanes.pdf}
+\caption{Scanner architecture. Each lane reads one part of the file with its own knowledge
+(sand strip); the dashed lane is the deep scan. What survives \code{-s -w} and \code{garble}
+was measured, except call sites under \code{garble}, which follows from symbol-keyed rules.}
+\label{fig:lanes}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{figures/fig_params.pdf}
+\caption{Deep scan of one call, from machine code to a CBOM field (top), and other argument
+shapes resolved from the same facts (bottom).}
+\label{fig:params}
+\end{figure}
+
+\section{Deep Scan: Recovering Call-Site Parameters}
+Identification says \emph{which} algorithms a binary contains; the deep-scan lane
+(\code{-{}-ghidra}) says \emph{how} they are used. Fig.~\ref{fig:params} follows one call through
+its six steps.
+(1)~\emph{Selection.} Only functions that the names lane shows calling crypto APIs are
+decompiled, so the cost follows the crypto code, not the binary size.
+(2)~\emph{Lifting.} Ghidra~\cite{ghidra} runs headless and lifts each selected function to
+P-code; a Java extractor records every call with its callee, caller and address.
+(3)~\emph{Argument mapping.} Go passes arguments in registers (\code{AX}, \code{BX},
+\code{CX}, \dots), and multi-word values occupy several: an interface takes two (type, data), a
+slice three (pointer, length, capacity). The extractor reassembles them into one value per
+source-level argument; in Fig.~\ref{fig:params}, \code{AX} and \code{BX} form the random source
+and \code{CX} is the key size.
+(4)~\emph{Value resolution.} A value may be a constant, a string, a slice length (a 32-byte AES
+key), a global symbol, a function value, the type table of an inlined constructor
+(\code{sha256.New()} survives only as \code{*sha256.Digest}), or a field stored into a fresh
+structure (\code{tls.Config.CurvePreferences}).
+(5)~\emph{Rules.} A declarative rule names an API, an argument position, the field it sets, its
+unit and a decoder. 98 rules are generated from PQCA's sonar-cryptography~\cite{sonarcrypto} at
+a pinned commit and 22 cover gaps we measured (TLS \code{CurvePreferences}, signature hashes,
+\code{hkdf.Key}); all are validated against Go's API listings, decoders are generated from Go's
+source, and together they cover 68\% of the Go APIs that choose a parameter.
+(6)~\emph{Linking and ambiguity.} A key passed to \code{DecryptOAEP} inherits the size of the
+\code{GenerateKey} call that made it; a value that cannot be pinned down is kept as a set of
+candidates, never guessed. The result joins the CBOM entry with its call site.
+
+\section{Results, Limitations and Conclusion}
+\begin{table}[H]
+\centering
+\caption{Measured results.}
+\label{tab:results}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{13.3cm}@{}}
+\toprule
+Measure & Result \\
+\midrule
+Parameters & 32 test binaries (go1.24/1.25; linux amd64, stripped, arm64; windows amd64), 264
+  known values: \textbf{230 exact (87\%)}, 8 candidate sets, 26 missed, \textbf{0 wrong};
+  arm64 85\%; values chosen at run time 24/24 \\
+Real programs & 28 binaries of 19 programs (kubectl, Terraform, Caddy, Helm, \dots), go1.24--1.27:
+  median 41.5 algorithms, 76 distinct \\
+Post-quantum TLS & 20 of 28 embed Go's TLS stack; 19 (95\%) offer X25519MLKEM768 by default, 1 disables it \\
+Obfuscation, cgo & \code{garble}: 14 of 32 algorithms still found (\code{-literals}: 10); cgo:
+  Go and OpenSSL sides both found \\
+Cost & name lane at most 13.5\,s per binary; deep scan 69--454\,s per binary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Two results go beyond the counts. Post-quantum readiness is decided by the build, not
+the source: the 19 programs offer \code{X25519MLKEM768} only because they were built with
+go1.24 or later, and MinIO's \code{mc} removes it with \code{GODEBUG=tlsmlkem=0}. And real
+programs exposed what test corpora miss: mapping 199 third-party packages cut unknown crypto
+packages from 169 to 2, revealing MD4 (NTLM), RC4-HMAC (Kerberos) and RC2 (PKCS\,\#12).
+
+\noindent\emph{Limitations.} The 10\% of parameters missed come from three engine gaps (a
+\code{tls.Config} kept on the stack, \code{ecdsa.Sign} lacking a signature in Ghidra, one arm64
+store pattern), none of which produces a wrong value. Obfuscation with \code{garble} removes
+names, so algorithms without distinctive constants (RSA, ECDSA, TLS) are lost and reported as
+such; algorithms chosen at run time, such as a JWT's \code{alg}, are reported as present but
+not resolved.
+
+\noindent\emph{Conclusion.} Reading a Go binary through several kinds of evidence, and then
+through its call sites, turns ``this binary uses RSA'' into ``RSA-3072, called from
+\code{main.main}'', the unit of work a migration plan needs. The scanner (Python, with a Java
+extractor in Ghidra) emits CycloneDX~1.6/1.7; its lanes and rule engine are being extended to
+C/C++, JVM, .NET and Rust binaries.
+
+\begin{thebibliography}{8}
+\bibitem{nistir8547}
+Moody, D., Perlner, R., Regenscheid, A., Robinson, A., Cooper, D.: Transition to
+post-quantum cryptography standards. NIST IR 8547 (initial public draft) (2024)
+
+\bibitem{cyclonedx17}
+OWASP: CycloneDX specification v1.7 (2025), \url{https://cyclonedx.org}
+
+\bibitem{signsrch}
+Auriemma, L.: signsrch 0.1.7 (2013), \url{https://aluigi.altervista.org/mytoolz.htm}
+
+\bibitem{capa}
+Mandiant: capa (2024), \url{https://github.com/mandiant/capa}
+
+\bibitem{grobert2011}
+Gr{\"o}bert, F., Willems, C., Holz, T.: Automated identification of cryptographic
+primitives in binary programs. In: RAID. LNCS 6961, pp. 41--60 (2011)
+
+\bibitem{cvebintool}
+Intel: cve-bin-tool (2025), \url{https://github.com/intel/cve-bin-tool}
+
+\bibitem{goresym}
+Mandiant: GoReSym (2023), \url{https://github.com/mandiant/GoReSym}
+
+\bibitem{cbomkit}
+PQCA: CBOMkit-theia (2025), \url{https://github.com/cbomkit/cbomkit}
+
+\bibitem{sonarcrypto}
+PQCA: sonar-cryptography (2026), \url{https://github.com/PQCA/sonar-cryptography}
+
+\bibitem{ghidra}
+National Security Agency: Ghidra 12.2 (2026), \url{https://ghidra-sre.org}
+\end{thebibliography}
+\end{document}

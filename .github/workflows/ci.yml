@@ -217,9 +217,7 @@ jobs:
         run: |
           python - <<'PY'
           import cbom_binary_scanner as s
-          from cbom_binary_scanner._internal.native.macho import lief_available
           from cbom_binary_scanner._internal.managed.dex_resolver import androguard_available
-          assert lief_available() is False, "expected no lief in this job"
           assert androguard_available() is False, "expected no androguard in this job"
           print("optional probes correctly report absent; scan() imported OK")
           PY

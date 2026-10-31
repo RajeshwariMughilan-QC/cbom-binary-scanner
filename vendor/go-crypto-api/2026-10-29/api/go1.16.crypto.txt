@@ -1,0 +1,12 @@
+pkg crypto/x509, method (SystemRootsError) Unwrap() error
+pkg crypto/rc4, method (*Cipher) Reset //deprecated
+pkg crypto/tls, const VersionSSL30 //deprecated
+pkg crypto/tls, method (*Config) BuildNameToCertificate //deprecated
+pkg crypto/tls, type Config struct, NameToCertificate //deprecated
+pkg crypto/tls, type Config struct, SessionTicketKey //deprecated
+pkg crypto/tls, type ConnectionState struct, NegotiatedProtocolIsMutual //deprecated
+pkg crypto/tls, type ConnectionState struct, TLSUnique //deprecated
+pkg crypto/x509, func DecryptPEMBlock //deprecated
+pkg crypto/x509, func EncryptPEMBlock //deprecated
+pkg crypto/x509, func IsEncryptedPEMBlock //deprecated
+pkg crypto/x509, type CertificateRequest struct, Attributes //deprecated

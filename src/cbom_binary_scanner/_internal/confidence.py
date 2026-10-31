@@ -1,27 +1,15 @@
-"""The confidence scoring table — literal data, not a learned model.
+"""Confidence scoring table: literal data, not a learned model.
 
-"Start with a transparent rule table, not a learned model — explainability
-matters more than calibration in a compliance artifact." (Open question #2,
-cbom-scanner-development-context.md §11). Every entry below is independently
-testable (see tests/_internal/test_confidence.py, which is exhaustive over
-the table's full input space — small enough that sampling would be a
-regression, not an optimisation).
+Explainability matters more than calibration. Tests cover every input
+(tests/_internal/test_confidence.py).
 
-Base confidence per producer tier reflects the measured ceilings and
-precision/recall characteristics documented in the architecture doc (§7
-tier summary table) and the handoff doc (§3) — nothing here is invented:
-N2 (metadata) is "very high precision", so it starts at HIGH uncorroborated.
-N3/N3b (constants/bignum) are capped below N2 because the measured ceiling
-for constant scanning is 20/48 clean, 1/48 under light obfuscation.
-N4 (heuristics) "cannot stand alone" per the architecture's own tier table,
-so it never exceeds LOW without corroboration.
-N6 (behavioural emulation) is capped at HIGH, never VERY_HIGH, reflecting
-its published ~83% clean-recall ceiling — never claim more than measured.
-RUNTIME_OBSERVED is always VERY_HIGH: "an observed execution with observed
-arguments beats any inference" (architecture doc §10).
-LIBRARY_DECLARED never escalates with corroboration — QDrishti explicitly
-excludes it from scoring ("WEAKEST tier"); it stays at its floor regardless
-of how many times the same weak signal repeats.
+Base confidence per tier (architecture doc §7, §10):
+- N2 metadata: HIGH uncorroborated (very high precision).
+- N3/N3b constants: below N2 (measured 20/48 clean, 1/48 obfuscated).
+- N4 heuristics: at most LOW alone.
+- N6 emulation: at most HIGH (~83% clean recall).
+- RUNTIME_OBSERVED: always VERY_HIGH.
+- LIBRARY_DECLARED: never escalates.
 """
 
 from __future__ import annotations
@@ -120,31 +108,20 @@ _TABLE: dict[tuple[ProducerTier, int], Confidence] = {
 
 
 def score(producer_tier: ProducerTier, corroboration_count: int) -> Confidence:
-    """The one function every producer module calls to turn (tier,
-    corroboration count) into a :class:`Confidence`. Never computes a number
-    from weights — every possible input maps to a literal table entry."""
+    """Confidence for `(tier, corroboration count)`, looked up in the table."""
     return _TABLE[(producer_tier, _bucket(corroboration_count))]
 
 
 def escalate(current: Confidence, candidate: Confidence) -> Confidence:
-    """Corroboration-driven escalation (architecture §11, correlation rule
-    2): confidence only ever moves up when independent evidence agrees,
-    never down by this function — downgrades are a distinct, explicit
-    correlator decision (rule 3), not a side effect of this one."""
+    """Raise confidence when independent evidence agrees (rule 2). Never lowers it."""
     current_index = CONFIDENCE_ORDER.index(current)
     candidate_index = CONFIDENCE_ORDER.index(candidate)
     return CONFIDENCE_ORDER[max(current_index, candidate_index)]
 
 
 def downgrade(current: Confidence) -> Confidence:
-    """Contradiction-driven downgrade (architecture §11, correlation rule 3;
-    first real caller is `correlator/constrain.py`'s rule 1 — a resolved
-    library fingerprint proving the artifact predates an algorithm an asset
-    claims). Steps exactly one ordinal position down `CONFIDENCE_ORDER`,
-    the same table-driven ordinal `escalate` already uses, floored at
-    `Confidence.NONE` — never removes an asset outright, and never drops
-    more than one step for a single contradicting fact, mirroring
-    `escalate`'s "one step of real, cited evidence" philosophy rather than
-    computing a magnitude from how strong the contradiction is."""
+    """Lower confidence by exactly one step, floored at `NONE` (rule 3).
+
+    Never removes an asset. Used by `correlator/constrain.py` and `contradict.py`."""
     current_index = CONFIDENCE_ORDER.index(current)
     return CONFIDENCE_ORDER[max(current_index - 1, 0)]

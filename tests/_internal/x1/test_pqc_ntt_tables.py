@@ -1,25 +1,10 @@
-"""Gates on the ML-KEM and ML-DSA NTT zeta tables (`x1/derivations.py`).
+"""ML-KEM and ML-DSA NTT zeta table tests.
 
-These tables were deferred for several phases because generating one
-correctly "requires matching the reference implementation's exact
-convention" and nobody had cross-validated it. The verification here does
-not read the reference source at all — it does the two things that are
-stronger than reading it:
-
-1. **A behavioural check.** The table is fed into a complete NTT written
-   here, and the transform is required to round-trip and to satisfy the
-   convolution identity `NTT(a*b) == NTT(a) x NTT(b)` against a schoolbook
-   negacyclic multiply computed independently. A single wrong entry, or the
-   right entries in the wrong order, breaks both. This is the same standard
-   MD5's T-table and Keccak's round constants were held to: drive the real
-   algorithm with the constant and check the answer.
-
-2. **A convention regression.** The storage form was established by
-   measuring real binaries, and the two schemes disagree — ML-KEM stores
-   plain residues, ML-DSA Montgomery ones, and neither stores the signed
-   form its reference C source declares. That measurement is pinned below,
-   because it is the part that no amount of re-reading FIPS 203/204 would
-   have produced.
+1. Behaviour: an NTT built on each table must round-trip and satisfy
+   `NTT(a*b) == NTT(a) x NTT(b)` against a schoolbook negacyclic multiply.
+   A wrong or misordered entry breaks both.
+2. Storage form, measured on real binaries: ML-KEM stores plain residues,
+   ML-DSA Montgomery residues; neither uses the reference code's signed form.
 """
 
 from __future__ import annotations
@@ -52,12 +37,9 @@ def _u32_le(blob: bytes) -> list[int]:
 
 
 def _ntt(poly: list[int], zetas: list[int], q: int, *, stop_at: int) -> list[int]:
-    """Cooley-Tukey negacyclic NTT, written from the transform's definition.
+    """Cooley-Tukey negacyclic NTT.
 
-    `stop_at` is the layer width the butterfly network stops at: ML-KEM's
-    transform is *incomplete*, halting at degree-1 pairs (2), while ML-DSA's
-    runs all the way down (1). That difference is the only structural
-    distinction between the two schemes' transforms.
+    `stop_at` is where the butterflies stop: 2 for ML-KEM (incomplete), 1 for ML-DSA.
     """
     r = list(poly)
     k = 1
@@ -93,9 +75,7 @@ def _inverse_ntt(poly: list[int], zetas: list[int], q: int, *, stop_at: int) -> 
 
 
 def _negacyclic_multiply(a: list[int], b: list[int], q: int) -> list[int]:
-    """Schoolbook multiply in Z_q[X]/(X^256+1) — the ring the NTT exists to
-    speed up. Deliberately the slow, obviously-correct version: it is the
-    independent answer the transform is checked against."""
+    """Schoolbook multiply in Z_q[X]/(X^256+1), the reference answer."""
     out = [0] * _N
     for i, ai in enumerate(a):
         for j, bj in enumerate(b):
@@ -117,8 +97,7 @@ def test_ml_kem_table_is_the_right_size_and_in_range() -> None:
 
 
 def test_ml_kem_zeta_is_a_primitive_256th_root_of_unity() -> None:
-    """The property that makes the negacyclic transform exist at all:
-    zeta^128 == -1, so X^256+1 splits the way FIPS 203 requires."""
+    """ML-KEM's zeta is a primitive 256th root of unity (zeta^128 == -1)."""
     assert pow(ML_KEM_ZETA, 128, ML_KEM_Q) == ML_KEM_Q - 1
     assert pow(ML_KEM_ZETA, 256, ML_KEM_Q) == 1
 
@@ -133,10 +112,7 @@ def test_ml_kem_ntt_round_trips() -> None:
 
 
 def test_ml_kem_table_drives_the_transform_it_is_named_after() -> None:
-    """The real check: the transform built on this table must agree with a
-    schoolbook negacyclic multiply. ML-KEM's NTT is incomplete, so the
-    pointwise step multiplies degree-1 pairs modulo X^2 - zeta^(2brv(i)+1),
-    which is where a mis-ordered table shows up."""
+    """The ML-KEM table gives a transform that matches schoolbook multiplication."""
     zetas = _u16_le(compute_ml_kem_ntt_zetas())
     rng = random.Random(7)  # noqa: S311 -- polynomial test vectors, not key material
     a = [rng.randrange(ML_KEM_Q) for _ in range(_N)]
@@ -165,10 +141,7 @@ def test_ml_kem_table_drives_the_transform_it_is_named_after() -> None:
 
 
 def _ml_dsa_plain_zetas() -> list[int]:
-    """The shipped table is Montgomery-form; the transform below is plain
-    arithmetic, so the Montgomery factor is divided back out here. Doing it
-    in the test rather than shipping both forms keeps one table in the
-    profile — the one that actually appears in binaries."""
+    """ML-DSA zetas with the Montgomery factor removed."""
     r_inverse = pow((1 << 32) % ML_DSA_Q, -1, ML_DSA_Q)
     return [z * r_inverse % ML_DSA_Q for z in _u32_le(compute_ml_dsa_ntt_zetas())]
 
@@ -194,8 +167,7 @@ def test_ml_dsa_ntt_round_trips() -> None:
 
 
 def test_ml_dsa_table_drives_the_transform_it_is_named_after() -> None:
-    """ML-DSA's NTT is complete, so the pointwise step is a plain coefficient
-    product — and the convolution identity holds directly."""
+    """The ML-DSA table gives a transform that matches schoolbook multiplication."""
     zetas = _ml_dsa_plain_zetas()
     rng = random.Random(11)  # noqa: S311 -- polynomial test vectors, not key material
     a = [rng.randrange(ML_DSA_Q) for _ in range(_N)]
@@ -212,11 +184,7 @@ def test_ml_dsa_table_drives_the_transform_it_is_named_after() -> None:
 
 
 def test_ml_kem_ships_plain_residues_not_the_reference_montgomery_form() -> None:
-    """Pins the measurement. pqcrystals' `zetas[]` is declared `int16_t` and
-    holds Montgomery residues; that form appears in **zero** corpus
-    artifacts, while the plain form appears in 17. Shipping what the source
-    declares rather than what compilers emit would have produced a perfectly
-    correct constant that never matches anything."""
+    """ML-KEM ships plain residues: Montgomery form is in 0 corpus artifacts, plain in 17."""
     shipped = compute_ml_kem_ntt_zetas()
     montgomery = (1 << 16) % ML_KEM_Q
     reference_form = b"".join(
@@ -229,9 +197,7 @@ def test_ml_kem_ships_plain_residues_not_the_reference_montgomery_form() -> None
 
 
 def test_ml_dsa_ships_unsigned_montgomery_residues() -> None:
-    """The mirror case, and the reason the two are tested separately: ML-DSA
-    *does* store Montgomery form, so a single convention applied to both
-    schemes would have matched neither."""
+    """ML-DSA ships unsigned Montgomery residues."""
     zetas = _u32_le(compute_ml_dsa_ntt_zetas())
     montgomery = (1 << 32) % ML_DSA_Q
     assert zetas[1] == pow(ML_DSA_ZETA, 128, ML_DSA_Q) * montgomery % ML_DSA_Q
@@ -245,10 +211,7 @@ def test_ml_dsa_ships_unsigned_montgomery_residues() -> None:
 
 @pytest.mark.parametrize("scheme", ["ml-kem", "ml-dsa"])
 def test_the_zeta_table_hangs_off_a_family_profile_only(scheme: str) -> None:
-    """FIPS 203 and 204 each define one ring per *scheme*, so the table is
-    byte-identical across every parameter set and cannot name one. Attaching
-    it to a sized profile would repeat the mis-attribution already corrected
-    once, when the AES S-box was found claiming `aes-256-gcm`."""
+    """The zeta table is on the family profile only (same for every parameter set)."""
     family = next(p for p in ALL_PROFILES if p.registry_ref == scheme)
     assert [m.name for m in family.fixed_byte_markers] == ["ntt_zetas"]
 
@@ -294,11 +257,7 @@ _OPENSSL_3_5_8 = (
 )
 @pytest.mark.parametrize("scheme", ["ml-kem", "ml-dsa"])
 def test_the_tables_are_found_in_real_boringssl(scheme: str) -> None:
-    """The second gate every profile constant faces: a mathematically
-    perfect table no compiler emits is a false negative wearing a clean
-    scan. Both tables were confirmed across all 16 BoringSSL build configs —
-    every compiler and optimisation level, stripped included — before they
-    were added."""
+    """Both tables appear in real BoringSSL builds (all 16 configs)."""
     hits = scan_constants(_CORPUS_BORINGSSL.read_bytes())
     assert any(h.registry_ref == scheme and h.marker_name == "ntt_zetas" for h in hits)
 
@@ -309,8 +268,6 @@ def test_the_tables_are_found_in_real_boringssl(scheme: str) -> None:
 )
 @pytest.mark.parametrize("scheme", ["ml-kem", "ml-dsa"])
 def test_the_tables_are_found_in_real_openssl_with_pqc_support(scheme: str) -> None:
-    """A second, independent implementation. The main corpus pins OpenSSL
-    3.3.2, which predates its PQC support entirely — the same gap the
-    SLH-DSA OID needed this fixture to close."""
+    """Both tables appear in OpenSSL 3.5.8 (the corpus OpenSSL 3.3.2 has no PQC)."""
     hits = scan_constants(_OPENSSL_3_5_8.read_bytes())
     assert any(h.registry_ref == scheme and h.marker_name == "ntt_zetas" for h in hits)

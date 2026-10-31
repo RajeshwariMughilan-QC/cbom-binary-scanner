@@ -1,0 +1,28 @@
+group,algorithm,curve,reason
+secp256r1,ECDH,P-256,IANA / OpenSSL group name
+P-256,ECDH,P-256,OpenSSL / wolfSSL alias
+prime256v1,ECDH,P-256,OpenSSL curve name
+secp384r1,ECDH,P-384,IANA / OpenSSL group name
+P-384,ECDH,P-384,OpenSSL / wolfSSL alias
+secp521r1,ECDH,P-521,IANA / OpenSSL group name
+P-521,ECDH,P-521,OpenSSL / wolfSSL alias
+brainpoolP256r1,ECDH,brainpoolP256r1,IANA group name
+brainpoolP384r1,ECDH,brainpoolP384r1,IANA group name
+brainpoolP512r1,ECDH,brainpoolP512r1,IANA group name
+x25519,X25519,,IANA group name
+X25519,X25519,,OpenSSL group name
+x448,X448,,IANA group name
+X448,X448,,OpenSSL group name
+ffdhe2048,DH-2048,,RFC 7919 group
+ffdhe3072,DH-3072,,RFC 7919 group
+ffdhe4096,DH-4096,,RFC 7919 group
+ffdhe6144,DH-6144,,RFC 7919 group
+ffdhe8192,DH-8192,,RFC 7919 group
+X25519MLKEM768,X25519+ML-KEM-768,,hybrid group (draft-ietf-tls-ecdhe-mlkem): X25519 and ML-KEM-768 together
+SecP256r1MLKEM768,ECDH+ML-KEM-768,P-256,hybrid group (draft-ietf-tls-ecdhe-mlkem): ECDH P-256 and ML-KEM-768 together
+SecP384r1MLKEM1024,ECDH+ML-KEM-1024,P-384,hybrid group (draft-ietf-tls-ecdhe-mlkem): ECDH P-384 and ML-KEM-1024 together
+MLKEM512,ML-KEM-512,,pure ML-KEM group
+MLKEM768,ML-KEM-768,,pure ML-KEM group
+MLKEM1024,ML-KEM-1024,,pure ML-KEM group
+curve25519,X25519,,mbedTLS MBEDTLS_ECP_DP_CURVE25519
+curve448,X448,,mbedTLS MBEDTLS_ECP_DP_CURVE448

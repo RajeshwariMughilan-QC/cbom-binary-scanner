@@ -1,19 +1,14 @@
-"""The M0->M1->M3 orchestrator — the first thing in this project that runs
-extract -> route -> (protector-check -> packer-unpack-and-rescan) ->
-N2/N3/N3b/OID -> aggregate on an arbitrary input file. Every module this
-composes (`extract_recursive`, `route`, `detect_protector`, `detect_packer`,
-`unpack_upx`, `analyze_native_metadata`, `scan_constants`,
-`scan_bignum_constants`, `scan_oids`) was built and unit-tested in
-isolation through Phases 0-4 and the earlier gap-closure steps; this module
-is where they're actually run together for the first time.
+"""Scan orchestrator: extract -> route -> analyse -> aggregate.
 
-See docs/pipeline.md for the full per-file decision order and exactly which
-coverage flag fires on every skip/stop/degrade path.
+Per file: protector check, packer unpack-and-rescan, then N2 metadata,
+N3/N3b constants and OID scanning, plus the managed, M4 and M5 analyzers.
+Decision order and coverage flags: docs/pipeline.md.
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -44,6 +39,7 @@ from cbom_binary_scanner._internal.evidence import (
     Confidence,
     CoverageFlag,
     CoverageRecord,
+    CryptoParameters,
     EvidenceRecord,
     EvidenceType,
     Location,
@@ -83,17 +79,24 @@ from cbom_binary_scanner._internal.managed.native_delegation import find_native_
 from cbom_binary_scanner._internal.managed.reflection import analyze_reflection
 from cbom_binary_scanner._internal.managed.resolver import analyze_managed_classes
 from cbom_binary_scanner._internal.native.bignum_scanner import scan_bignum_constants
+from cbom_binary_scanner._internal.native.binary_image import BinaryImage, read_image
 from cbom_binary_scanner._internal.native.constants import scan_constants
 from cbom_binary_scanner._internal.native.go_buildinfo import (
     GoBuildInfo,
     GoBuildInfoEncoding,
+    GoDebugFinding,
     GoDebugSurface,
     read_build_info,
 )
 from cbom_binary_scanner._internal.native.go_pclntab import (
     GoCryptoKind,
+    GoNames,
+    GoSymbolHit,
+    build_function_index,
     is_go_binary,
+    read_go_names,
     scan_go_symbols,
+    unrecognized_crypto_packages,
 )
 from cbom_binary_scanner._internal.native.instruction_constants import (
     capstone_available,
@@ -107,6 +110,14 @@ from cbom_binary_scanner._internal.native.protector import detect_protector
 from cbom_binary_scanner._internal.native.symbols import SymbolIndex, build_symbol_index
 from cbom_binary_scanner._internal.native.unpack import unpack_upx
 from cbom_binary_scanner._internal.native.xrefs import XrefIndex, deferred_xref_index
+from cbom_binary_scanner._internal.params.c_api import api_names as c_api_names
+from cbom_binary_scanner._internal.params.c_api import c_crypto_imports
+from cbom_binary_scanner._internal.params.ghidra_runner import (
+    GhidraOptions,
+    callers_of,
+    run_ghidra,
+)
+from cbom_binary_scanner._internal.params.report import ParameterReport, build_report
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 from cbom_binary_scanner._internal.result import ScanResult
 from cbom_binary_scanner._internal.x1.ciphersuites import decompose
@@ -134,21 +145,10 @@ class CompositionResult:
 def analyze_composition(
     data: bytes, artifact_path: str, containment_chain: tuple[str, ...]
 ) -> CompositionResult:
-    """M5's per-file hook: native library fingerprinting
-    (`composition/scanner.py`) and BouncyCastle's real JAR-manifest lookup
-    (`composition/jvm_manifest.py`) both run unconditionally over whatever
-    bytes are passed in — a `.class` group's manifest bytes never contain a
-    native library's version banner or symbol names, and a native binary
-    never contains a `Bundle-Version:` manifest line, so running both scans
-    against either input is safe and lets one function serve both call
-    sites (a NATIVE-routed file's raw bytes, or a MANAGED_JVM group's
-    sibling `META-INF/MANIFEST.MF` bytes — see pipeline wiring below)
-    rather than needing a caller-supplied "which kind of input is this"
-    flag. ``artifact_path``/``containment_chain`` are accepted for the same
-    per-file hook shape every other producer in this module uses, even
-    though this producer's own output (`LibraryFingerprint`) carries no
-    location — evidence promotion (which does need them) happens in
-    `_promote_composition_hits`, not here.
+    """M5 per-file hook: native library fingerprints and the BouncyCastle manifest version.
+
+    Both scans run on any input (native bytes or a jar's `MANIFEST.MF`); each
+    finds nothing in the other kind. Evidence is created in `_promote_composition_hits`.
     """
     fingerprints = list(find_library_fingerprints(data))
 
@@ -183,12 +183,7 @@ def _promote_composition_hits(
     containment: tuple[str, ...],
     id_counter: list[int],
 ) -> list[EvidenceRecord]:
-    """Turns a resolved fingerprint's known capability set into real
-    LIBRARY_DECLARED evidence — the same generic, weakest tier
-    `dotnet_metadata.py` already uses for ".NET BCL declares this type", now
-    populating `ProvidedBy.version` with real third-party version data for
-    the first time (grep-confirmed: `dotnet_metadata.py`'s one existing
-    `ProvidedBy(...)` call site leaves `version` at its `""` default)."""
+    """Resolved fingerprint capabilities -> LIBRARY_DECLARED evidence with a version."""
     records: list[EvidenceRecord] = []
     for fingerprint in fingerprints:
         if fingerprint.version is None:
@@ -226,14 +221,9 @@ def _locate(
     symbols: SymbolIndex | None = None,
     xrefs: XrefIndex | None = None,
 ) -> Location:
-    """A byte offset, placed (Phase L1).
+    """Place a byte offset in a section, virtual address and archive member (Phase L1).
 
-    Every constant-scanning tier reported a bare file offset, which on an 8 MB
-    static archive means "somewhere in here". `placement.resolve` turns that
-    into a section and, where the format defines one, a virtual address; for an
-    archive it also names the member, which is the unit a reader actually
-    navigates to. Falls back to the offset alone when the container is not one
-    we parse — an unplaced finding is still a finding.
+    Falls back to the bare offset when the container format is not parsed.
     """
     placement = resolve_placement(data, offset)
     if placement is None:
@@ -351,57 +341,119 @@ def _promote_instruction_constant_hits(
 _GO_LINKED = Reachability(status=ReachabilityStatus.REACHABLE, confidence=Confidence.LOW)
 
 
-def _promote_go_symbol_hits(
-    data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
-) -> tuple[list[EvidenceRecord], list[CoverageRecord]]:
-    """Go `pclntab` function names -> evidence (dossier 0002).
+def _name_from_go_functions(
+    records: list[EvidenceRecord], data: bytes, names: GoNames | None
+) -> list[EvidenceRecord]:
+    """Name the function each placed hit falls in, using Go's `pclntab`.
 
-    Reports one record per crypto package rather than per function: 548
-    `crypto/tls` records would swamp the evidence list to say a single thing.
-    `function_count` carries the weight that would otherwise be lost, and
-    `Location.function` names a real recovered symbol.
+    `pclntab` survives stripping. Only hits with an address are named; data
+    addresses stay unnamed.
+    """
+    if names is None or names.pclntab is None:
+        return records
+    if not any(r.location.function is None and r.location.address is not None for r in records):
+        return records
+    index = build_function_index(data, names.pclntab)
+    if index is None or not index.addresses_are_absolute:
+        return records
+    named: list[EvidenceRecord] = []
+    for record in records:
+        location = record.location
+        if location.function is None and location.address is not None:
+            function = index.function_at(location.address)
+            if function is not None:
+                record = replace(record, location=replace(location, function=function.name))
+        named.append(record)
+    return named
+
+
+def _locate_go_function(data: bytes, image: BinaryImage | None, hit: GoSymbolHit) -> Location:
+    """File offset and section of a Go package hit's first function, from its `functab` address.
+
+    `hit.offset` points at `pclntab` itself, so it is not used as the finding's offset.
+    """
+    if hit.address is None or image is None:
+        return Location(function=hit.function)
+    offset = image.address_to_offset(hit.address, 1)
+    if offset is None:
+        return Location(function=hit.function, address=hit.address)
+    placed = _locate(data, offset)
+    return replace(placed, function=hit.function, address=hit.address)
+
+
+def _promote_go_symbol_hits(
+    data: bytes,
+    names: GoNames | None,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
+) -> tuple[list[EvidenceRecord], list[CoverageRecord]]:
+    """Go names (gc `pclntab`, or gccgo symbols/export data) -> evidence (dossier 0002).
+
+    One record per crypto package, not per function; `function_count` keeps the
+    count and `Location.function` names a recovered symbol.
     """
     records: list[EvidenceRecord] = []
     coverage: list[CoverageRecord] = []
 
-    hits = scan_go_symbols(data)
+    hits = scan_go_symbols(data, names)
+    unrecognized: tuple[str, ...] = ()
+    if names is not None:
+        info = read_build_info(data)
+        main = info.main_module.path if info is not None and info.main_module else None
+        unrecognized = unrecognized_crypto_packages(names, main_module=main)
+    if unrecognized:
+        shown = ", ".join(unrecognized[:20])
+        more = f" (+{len(unrecognized) - 20} more)" if len(unrecognized) > 20 else ""
+        coverage.append(
+            CoverageRecord(
+                CoverageFlag.GO_UNRECOGNIZED_CRYPTO_PACKAGE,
+                detail=f"{len(unrecognized)} crypto-looking packages no rule maps: {shown}{more}",
+            )
+        )
     if not hits:
         # "Go binary we could not read" and "not a Go binary" are different
         # claims, and only the first is a coverage gap.
-        if is_go_binary(data):
+        if names is None and is_go_binary(data):
             coverage.append(
                 CoverageRecord(
                     CoverageFlag.GO_BUILDINFO_STRIPPED,
-                    detail="Go build metadata present but pclntab not parseable "
-                    "(stripped, obfuscated, or an unsupported format version)",
+                    detail="Go build metadata present but no Go names readable "
+                    "(pclntab obfuscated or an unsupported format version, or a "
+                    "stripped gccgo build without export data)",
                 )
             )
         return records, coverage
 
+    image = read_image(data)
     for hit in hits:
         records.append(
             build_algorithm_evidence(
                 evidence_id=_next_id(id_counter),
                 artifact_path=artifact_path,
                 containment_chain=containment,
-                location=Location(offset=hit.offset, function=hit.function, address=hit.address),
+                location=_locate_go_function(data, image, hit),
                 algorithm=SpecificAlgorithm(name=hit.registry_ref),
                 evidence_type=EvidenceType.STATIC,
                 producer_module="M3",
                 producer_tier=SpecificAlgorithmTier.N2_METADATA,
                 confidence=score(SpecificAlgorithmTier.N2_METADATA, 0),
                 operation=hit.operation,
+                parameters=CryptoParameters(mode=hit.mode),
                 reachability=_GO_LINKED,
-                detection_method=(f"go-pclntab:{hit.package}:{hit.function_count}-functions"),
+                detection_method=(
+                    f"go-{hit.source.value}:{hit.package}:{hit.function_count}-functions"
+                ),
                 library=hit.package,
             )
         )
 
+    sources = ", ".join(sorted({hit.source.value for hit in hits}))
     coverage.append(
         CoverageRecord(
             CoverageFlag.GO_STDLIB_FINGERPRINTS,
             detail=(
-                f"{len(hits)} crypto packages recovered from pclntab; "
+                f"{len(hits)} crypto packages recovered from {sources}; "
                 f"{sum(1 for h in hits if h.kind is GoCryptoKind.ASYMMETRIC)} asymmetric, "
                 f"{sum(1 for h in hits if h.kind is GoCryptoKind.POST_QUANTUM)} post-quantum"
             ),
@@ -411,23 +463,20 @@ def _promote_go_symbol_hits(
 
 
 def _promote_go_build_info(
-    data: bytes, artifact_path: str, containment: tuple[str, ...], id_counter: list[int]
+    data: bytes,
+    names: GoNames | None,
+    artifact_path: str,
+    containment: tuple[str, ...],
+    id_counter: list[int],
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
-    """Go `buildinfo` -> exact dependency versions and build crypto policy
-    (dossier 0003).
+    """Go `buildinfo` -> dependency versions and build crypto policy (dossier 0003).
 
-    Two distinct kinds of evidence out of one blob:
-
-    - **`DefaultGODEBUG`** records the compatibility defaults compiled in. A
-      non-default crypto setting is a *fact read off the artifact*, so it gets
-      `MaterialTier.M4_MATERIAL` at `VERY_HIGH` — the same treatment M4 gives a
-      parsed certificate field, and for the same reason. How each setting
-      surfaces is declared in the table, never inferred from the name:
-      `tls3des=1` says an algorithm is reachable, `tlsmlkem=0` says one is
-      *not*, and emitting an `ml-kem` asset for the latter would invert it.
-    - **`dep` lines** give module + exact version, which is what M5's
-      fingerprinting has to guess at. Emitted as `LibraryFingerprint` so the
-      two corroborate where they overlap.
+    - `DefaultGODEBUG`: non-default crypto settings become `M4_MATERIAL` at
+      VERY_HIGH. The table says how each setting maps (`tls3des=1` enables,
+      `tlsmlkem=0` disables). A setting counts only if the code it governs is
+      linked into the binary.
+    - `dep` lines: exact module versions, emitted as `LibraryFingerprint`
+      so they corroborate M5.
     """
     evidence: list[EvidenceRecord] = []
     coverage: list[CoverageRecord] = []
@@ -439,22 +488,26 @@ def _promote_go_build_info(
 
     location = Location(offset=info.offset)
 
-    if info.encoding is GoBuildInfoEncoding.POINTER:
-        # Pre-1.18 stores virtual addresses of the strings; following them
-        # needs ELF/PE section parsing, which is out of scope. Say so rather
-        # than let an unreadable build look like one with nothing in it.
+    if info.encoding is GoBuildInfoEncoding.POINTER and info.toolchain is None:
+        # Pre-1.18 stores virtual addresses of the strings. They are followed
+        # through ELF segments and PE sections; where the image model cannot
+        # map them (Mach-O, a damaged header), say so rather than let an
+        # unreadable build look like one with nothing in it.
         coverage.append(
             CoverageRecord(
                 CoverageFlag.GO_BUILDINFO_STRIPPED,
                 detail=(
-                    "Go buildinfo uses the pre-1.18 pointer encoding; "
-                    "toolchain version, dependencies and build settings not recovered"
+                    "Go buildinfo uses the pre-1.18 pointer encoding and its addresses "
+                    "could not be mapped; toolchain version, dependencies and build "
+                    "settings not recovered"
                 ),
             )
         )
         return evidence, coverage, fingerprints
 
     for finding in info.godebug:
+        if not _governed_code_linked(finding, names):
+            continue  # still listed, marked, in the coverage detail below
         if finding.surface is GoDebugSurface.DISABLED_ALGORITHM:
             # The finding is that the algorithm is NOT available. Emitting it
             # as present would invert it; emitting nothing would lose the most
@@ -554,16 +607,14 @@ def _promote_go_build_info(
     coverage.append(
         CoverageRecord(
             CoverageFlag.GO_STDLIB_FINGERPRINTS,
-            detail=_go_build_detail(info),
+            detail=_go_build_detail(info, names),
         )
     )
     return evidence, coverage, fingerprints
 
 
-def _go_build_detail(info: GoBuildInfo) -> str:
-    """The build summary, including the settings that are real but do not fit
-    a hypothesis shape — certificate-parsing strictness and RNG seeding. They
-    belong in the record even though they are not algorithm claims."""
+def _go_build_detail(info: GoBuildInfo, names: GoNames | None) -> str:
+    """Build summary, including non-algorithm settings (cert parsing, RNG seeding)."""
     parts = [f"toolchain {info.toolchain}"] if info.toolchain else []
     if info.main_module is not None:
         parts.append(f"main module {info.main_module.path}")
@@ -575,11 +626,24 @@ def _go_build_detail(info: GoBuildInfo) -> str:
     # setting does not survive as its own asset — `tlsmlkem=0`, an *absence*
     # claim the schema has no hypothesis shape for, would otherwise be visible
     # only deep in the evidence list. Listing them all here keeps the summary
-    # complete regardless of which ones minted an asset.
-    notes = [f"{f.setting}={f.value} ({f.meaning})" for f in info.godebug]
+    # complete regardless of which ones minted an asset — including a setting
+    # whose governed code is not linked, which is policy but not inventory.
+    notes = [
+        f"{f.setting}={f.value} ({f.meaning}"
+        + ("" if not f.governs or _governed_code_linked(f, names) else "; governed code not linked")
+        + ")"
+        for f in info.godebug
+    ]
     if notes:
         parts.append("non-default crypto settings: " + "; ".join(notes))
     return "; ".join(parts)
+
+
+def _governed_code_linked(finding: GoDebugFinding, names: GoNames | None) -> bool:
+    """True if the stdlib code that `finding`'s setting governs is in the binary.
+
+    Unknown names (scrambled `pclntab`) cannot confirm it."""
+    return names is not None and any(names.links(code) for code in finding.governs)
 
 
 def _promote_oid_hits(
@@ -619,11 +683,10 @@ def _base_key(name: str) -> str:
 
 
 def _mark_oid_table_only(evidence: list[EvidenceRecord]) -> list[str]:
-    """Rewrite, in place, every OID-derived record that no other tier in this
-    file corroborates into a compiled-in-table record (W7, dossier 0010).
-    Corroboration is by name after case, punctuation and an embedded key size
-    are dropped (`aes-128-cbc` is corroborated by an `aes-cbc` symbol). The
-    rewritten names are returned, sorted, for the coverage record."""
+    """Mark OID records no other tier corroborates as compiled-in-table only (W7, dossier 0010).
+
+    Names are compared ignoring case, punctuation and key size (`aes-128-cbc`
+    matches `aes-cbc`). Returns the rewritten names, sorted. Modifies in place."""
     other = {
         _base_key(hypothesis_name(r.hypothesis))
         for r in evidence
@@ -647,16 +710,10 @@ def analyze_artifact_config(
     containment_chain: tuple[str, ...],
     local_path: Path | None = None,
 ) -> ArtifactConfigResult:
-    """M4's per-file hook: content-sniffs `data` for a certificate,
-    keystore, standalone key, or crypto policy/app-config file. Called
-    unconditionally in `_analyze_one_file` — not gated by `AnalyzerTarget`
-    (router.py's own docstring: "every format still gets considered by M4
-    ... in parallel regardless of what this router decides") — since a
-    `.pem`/`.jks`/config file is exactly the class of file the magic-byte
-    router's fallback case (`UNRECOGNIZED_FORMAT`) drops today.
-    `find_artifact_config`'s own content-sniff is what decides cheaply
-    whether there's anything to do for the large majority of files that are
-    neither."""
+    """M4 per-file hook: certificates, keystores, keys and config files.
+
+    Runs on every file regardless of routing; its content sniff exits early
+    for unrelated files."""
     filename = containment_chain[-1] if containment_chain else artifact_path
     # Server configurations `include` other files; those are read only from inside the
     # scan, rooted where this file's containing archive or directory was extracted.
@@ -674,15 +731,10 @@ def _promote_artifact_config_hits(
     containment: tuple[str, ...],
     id_counter: list[int],
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord]]:
-    """Turns M4's raw findings into real `EvidenceRecord`s — every non-
-    algorithm hypothesis (`CertificateMaterial`/`RelatedCryptoMaterial`/
-    `ProtocolConfig`) uses `MaterialTier.M4_MATERIAL` at `Confidence.
-    VERY_HIGH` (a parsed cert's expiry date is a fact, not an inference, per
-    the plan's own reasoning) — a Spring Security encoder finding
-    (`SpecificAlgorithm`) is a genuine declaration-plus-usage claim (the
-    bean's `class` both declares and, once wired, causes use of that
-    encoder), so it reuses `SpecificAlgorithmTier.DECLARATION_USAGE` rather
-    than inventing a second producer tier."""
+    """Turn M4 findings into `EvidenceRecord`s.
+
+    - Certificates, keys, protocol configs: `M4_MATERIAL` at VERY_HIGH.
+    - Spring Security encoders: `DECLARATION_USAGE`."""
     evidence: list[EvidenceRecord] = []
     location = Location(file=containment[-1] if containment else artifact_path)
 
@@ -769,24 +821,12 @@ def _decompose_configured_suites(
     source: str | None,
     id_counter: list[int],
 ) -> list[EvidenceRecord]:
-    """The algorithms a configured cipher suite names, as their own evidence.
+    """Evidence for the algorithms each configured cipher suite names.
 
-    A `ProtocolConfig` records the suite string verbatim, which is the right
-    thing to record but not a thing a CBOM reader can act on: the question is
-    which algorithms the configuration selects, and the suite name is a
-    compound answer to it. `x1/ciphersuites.py` resolves the string against a
-    vendored decomposition table under any of its three spellings.
-
-    Deliberately emitted at `DECLARATION_USAGE`, the same tier as every other
-    M4 config finding and one step below a call site: a configured suite says
-    the software is willing to negotiate these algorithms, not that it did.
-
-    A string the table does not know yields nothing rather than a parse
-    attempt. That is load-bearing here beyond the usual reason — a
-    `java.security` `ProtocolConfig` carries *disabled-algorithm directives*
-    (`SSLv3, RC4, DES`), not suite names, and a parser willing to guess would
-    turn a policy prohibition into evidence that the algorithm is in use,
-    which is precisely backwards.
+    - Resolved via `x1/ciphersuites.py` under any of its three spellings.
+    - Tier `DECLARATION_USAGE`: configured means willing to negotiate, not used.
+    - Unknown strings yield nothing. This matters for `java.security`, whose
+      entries are disabled algorithms; parsing them would invert their meaning.
     """
     records: list[EvidenceRecord] = []
     for suite_name in finding.cipher_suites:
@@ -812,15 +852,9 @@ def _decompose_configured_suites(
 def _collect_disabled_algorithm_directives(
     evidence: tuple[EvidenceRecord, ...],
 ) -> tuple[str, ...]:
-    """Flattens the `cipher_suites` of every `java_security`-sourced M4
-    `ProtocolConfig` finding in this scan — the real, explicit
-    "this algorithm/protocol is disabled" facts `correlator/contradict.py`'s
-    rule 3 downgrades a contradicted usage claim against. Deliberately
-    filters on `detection_method == "artifact_config:java_security"`, not
-    every `ProtocolConfig` record generically — an Android netsec/OpenSSL
-    config/Spring Boot `ProtocolConfig` reports a *selected* configuration,
-    not a policy prohibition, and conflating the two would let rule 3 invent
-    contradictions the policy file never actually states."""
+    """Disabled-algorithm entries from `java.security` findings only, for rule 3.
+
+    Other `ProtocolConfig`s are selections, not prohibitions."""
     directives: list[str] = []
     for record in evidence:
         if record.detection_method != "artifact_config:java_security":
@@ -883,8 +917,8 @@ def _analyze_native_bytes(
             fingerprints.extend(nested_fingerprints)
         return evidence, coverage, fingerprints
 
+    native_start = len(evidence)
     metadata_result = analyze_native_metadata(data, artifact_path, containment.as_tuple())
-    evidence.extend(metadata_result.evidence)
     coverage.extend(metadata_result.coverage)
 
     # Built once per artifact: `libcrypto.a` has ~1,400 members and yields
@@ -892,6 +926,15 @@ def _analyze_native_bytes(
     # symbol tables thousands of times.
     symbols = build_symbol_index(data)
     xrefs = deferred_xref_index(data)
+    # N2 reports the offset of the name or instruction it matched; placing it
+    # is what turns "somewhere in this file" into a section, an address and,
+    # where a symbol table says so, a function.
+    evidence.extend(
+        replace(r, location=_locate(data, r.location.offset, symbols, xrefs))
+        if r.location.offset is not None
+        else r
+        for r in metadata_result.evidence
+    )
     evidence.extend(
         _promote_constant_hits(
             data, artifact_path, containment.as_tuple(), id_counter, symbols, xrefs
@@ -925,14 +968,17 @@ def _analyze_native_bytes(
             CoverageRecord(CoverageFlag.COMPILED_IN_OID_TABLE, detail=", ".join(table_only))
         )
 
+    # Read once: the package mapping and the GODEBUG check both need them.
+    go_names = read_go_names(data)
+    evidence[native_start:] = _name_from_go_functions(evidence[native_start:], data, go_names)
     go_evidence, go_coverage = _promote_go_symbol_hits(
-        data, artifact_path, containment.as_tuple(), id_counter
+        data, go_names, artifact_path, containment.as_tuple(), id_counter
     )
     evidence.extend(go_evidence)
     coverage.extend(go_coverage)
 
     build_evidence, build_coverage, build_fingerprints = _promote_go_build_info(
-        data, artifact_path, containment.as_tuple(), id_counter
+        data, go_names, artifact_path, containment.as_tuple(), id_counter
     )
     evidence.extend(build_evidence)
     coverage.extend(build_coverage)
@@ -1014,13 +1060,9 @@ def _analyze_one_file(
 
 
 def _expected_library_basenames(library_names: tuple[str, ...]) -> set[str]:
-    """Every filename a `System.loadLibrary`/`System.load`-resolved name
-    could plausibly correspond to on disk, across platforms — used only to
-    check whether a *sibling* file in the same containment unit already
-    covers it (that sibling gets scanned normally through the regular NATIVE
-    routing path; this is presence-checking, not a second analysis path).
-    Shared between the JVM (`NativeDelegation`) and DEX (`DexNativeDelegation`)
-    native-delegation shapes — both carry the same `library_names` field."""
+    """Possible on-disk filenames for a `System.loadLibrary`/`System.load` name, across platforms.
+
+    Used to check for a sibling file; shared by JVM and DEX delegations."""
     names: set[str] = set()
     for lib in library_names:
         basename = Path(lib).name
@@ -1038,15 +1080,7 @@ _MANIFEST_MEMBER_NAME = "META-INF/MANIFEST.MF"
 
 
 def _find_manifest_sibling(siblings: list[ExtractedFile]) -> ExtractedFile | None:
-    """A JVM group's own `.class` files never include their jar's own
-    `META-INF/MANIFEST.MF` (only MANAGED_JVM-routed members are grouped —
-    see `scan_artifact`), but `extract_recursive` still extracts the
-    manifest as an ordinary sibling member of the same immediate parent
-    archive (`ingest/extract.py`'s `_extract_zip` writes every non-dir zip
-    member). This is the same "look at siblings by parent containment key"
-    pattern `_expected_library_basenames`/`siblings_by_parent` already use
-    for native-delegation resolution, applied here to find BouncyCastle's
-    real version source."""
+    """The jar's `META-INF/MANIFEST.MF`, found among siblings in the same parent archive."""
     for sibling in siblings:
         if sibling.containment.parts and sibling.containment.parts[-1] == _MANIFEST_MEMBER_NAME:
             return sibling
@@ -1060,20 +1094,10 @@ def _analyze_managed_jvm_group(
     containment_chain: tuple[str, ...],
     id_counter: list[int],
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
-    """Every `.class` file routed as MANAGED_JVM from the *same* immediate
-    containing archive is analyzed together, not one at a time — Step 2's
-    cross-class resolver and Step 4's native-delegation detector both need
-    to see sibling classes to work at all (a chained getter or a
-    `System.loadLibrary` call can live in a different class than the call
-    site that needs it).
+    """Analyse all `.class` files from one archive together.
 
-    ``id_counter`` is the same scan-wide counter ``scan_artifact`` threads
-    into every native file's analysis — shared here (not a fresh
-    per-group ``[0]``) so this function's own ``pipeline-N``-prefixed
-    composition-evidence IDs (via ``_promote_composition_hits`` ->
-    ``_next_id``) never collide with a native file's, since both draw from
-    the same prefix (unlike the resolver/reflection helpers below, which
-    use their own distinctly-prefixed counters and don't need one)."""
+    The cross-class resolver and native-delegation detector need sibling classes.
+    `id_counter` is the scan-wide counter, so `pipeline-N` ids never collide."""
     evidence: list[EvidenceRecord] = []
     coverage: list[CoverageRecord] = []
     fingerprints: list[LibraryFingerprint] = []
@@ -1161,13 +1185,9 @@ def _analyze_managed_dex_group(
     artifact_path: str,
     containment_chain: tuple[str, ...],
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord]]:
-    """Gap-closure roadmap Phase 1: every `classes.dex`/`classesN.dex` file
-    from the same immediate containing archive (an APK's multidex files,
-    most commonly) is analyzed together in one shared androguard `Analysis`
-    (see `dex_resolver.analyze_dex_group`) — the DEX analogue of
-    `_analyze_managed_jvm_group`'s per-jar class grouping, and the same
-    "match a native-delegation target against a sibling in this containment
-    unit" pattern, reused via `_expected_library_basenames`."""
+    """Analyse all `classes*.dex` from one archive in one androguard `Analysis`.
+
+    The DEX counterpart of `_analyze_managed_jvm_group`."""
     evidence: list[EvidenceRecord] = []
     coverage: list[CoverageRecord] = []
 
@@ -1216,15 +1236,11 @@ def _analyze_managed_dex_group(
 def _dynamic_target(
     request: ObservationRequest, files: tuple[ExtractedFile, ...]
 ) -> ExtractedFile | None:
-    """Which extracted file the workload actually runs.
+    """The extracted file the workload runs, or `None`.
 
-    `request.target` names it by containment render (``"app.tar!/bin/cli"``).
-    With no target named, this is unambiguous only when the scan produced a
-    single file — a bare binary handed straight to `scan()`. For a container
-    it is not: picking "the interesting one" out of an archive would be the
-    scanner choosing what to execute, which is exactly what the
-    caller-supplies-the-command decision rules out. So it returns `None` and
-    the caller records a refusal naming the problem.
+    `request.target` names it by containment path (`app.tar!/bin/cli`). With no
+    target, only a single-file scan is unambiguous; the scanner never picks an
+    executable from an archive itself.
     """
     if request.target is not None:
         for extracted in files:
@@ -1254,13 +1270,9 @@ def _dynamic_evidence(
     containment: tuple[str, ...],
     id_counter: list[int],
 ) -> tuple[list[EvidenceRecord], int]:
-    """Maps observed events onto evidence, returning `(records, unmapped)`.
+    """Map observed events to evidence. Returns `(records, unmapped)`.
 
-    `to_evidence` returns `None` for an event that resolved neither an
-    algorithm nor any protocol parameter. That is a real observation with no
-    honest hypothesis type to carry it (see `normalize.py`), so it is
-    counted rather than dropped silently — and counted rather than forced
-    into a `CoverageFlag` that means something else.
+    Events with no algorithm or protocol parameter are counted, not dropped.
     """
     records: list[EvidenceRecord] = []
     unmapped = 0
@@ -1288,18 +1300,10 @@ def _run_dynamic_pass(
     id_counter: list[int],
     logger: Logger,
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord], DynamicRunSummary]:
-    """The dynamic pass, run **inside** the extraction lifetime.
+    """Run the dynamic pass inside the extraction lifetime, before temp files are deleted.
 
-    It has to be: `scan_artifact`'s ``with temp_dir_factory()`` block deletes
-    the extraction tree on exit, so a workload planned against a finished
-    `ScanResult` would point at paths that no longer exist.
-
-    `sandbox_root` — the boundary `plan.build_plan` refuses to launch outside
-    of — is the extraction tree for extracted content, and the artifact's own
-    directory for a file handed directly to `scan()` (which `extract.py`
-    reports with its original path, not a copy). The second case is a
-    narrower promise than the first, and deliberately so: the user named that
-    exact file to be scanned and named the command to run it with.
+    `sandbox_root` is the extraction tree, or the artifact's own directory when a
+    single file was scanned directly.
     """
     target = _dynamic_target(request, files)
     if target is None:
@@ -1329,6 +1333,77 @@ def _run_dynamic_pass(
     return records, list(observation.coverage), summary
 
 
+def _run_ghidra_pass(
+    options: GhidraOptions | None,
+    files: Sequence[ExtractedFile],
+    logger: Logger,
+) -> tuple[tuple[ParameterReport, ...], list[CoverageRecord]]:
+    """Call-site parameters for every Go binary, and every native binary that imports the C
+    crypto API (OpenSSL, Windows CNG / CryptoAPI / Schannel: params/c_api.py, dossiers 0020,
+    0021), through Ghidra.
+
+    Without `options` nothing runs, and each such binary carries an informational coverage
+    record saying its parameters were not analysed; with them, a run that could not happen is a
+    coverage gap. A native binary that contains the C API without importing it (the library
+    itself, or a static link) is recorded as not analysed: its calls are not told apart from
+    the library's own (workstream W7)."""
+    reports: list[ParameterReport] = []
+    coverage: list[CoverageRecord] = []
+    for extracted in files:
+        try:
+            data = extracted.local_path.read_bytes()
+        except OSError:
+            continue
+        language = "go" if is_go_binary(data) else ""
+        if not language:
+            imports = c_crypto_imports(data)
+            if imports is None or not (imports.imported or imports.defined):
+                continue
+            if not imports.imported:
+                coverage.append(
+                    CoverageRecord(
+                        CoverageFlag.PARAMETERS_NOT_ANALYZED,
+                        detail=f"{extracted.containment.render()}: defines the C crypto API "
+                        "but imports none of it (the library, or a static link): call-site "
+                        "parameters are read only for calls into an imported library",
+                    )
+                )
+                continue
+            language = "c"
+        label = extracted.containment.render()
+        if options is None:
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.PARAMETERS_NOT_ANALYZED,
+                    detail=f"{label}: call-site parameters need --ghidra",
+                )
+            )
+            continue
+        logger.info("ghidra: %s", label)
+        if language == "c":
+            run = run_ghidra(extracted.local_path, callers_of(c_api_names(), options))
+            report = build_report(label, run, None, "c")
+        else:
+            info = read_build_info(data)
+            run = run_ghidra(extracted.local_path, options)
+            report = build_report(label, run, info.toolchain if info is not None else None)
+        logger.info(
+            "ghidra: %s %s in %.0fs, %d parameters",
+            label,
+            run.status + (" (cached)" if run.cached else ""),
+            run.seconds,
+            len(report.findings),
+        )
+        reports.append(report)
+        if run.status != "ok":
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.PARAMETER_ANALYSIS_FAILED, detail=f"{label}: {run.detail}"
+                )
+            )
+    return tuple(reports), coverage
+
+
 def scan_artifact(
     path: Path,
     *,
@@ -1336,15 +1411,16 @@ def scan_artifact(
     temp_dir_factory: TempDirFactory,
     limits: ExtractLimits | None = None,
     dynamic: ObservationRequest | bool | None = None,
+    ghidra: GhidraOptions | None = None,
 ) -> ScanResult:
-    """Extracts, routes, and analyzes every file reachable from ``path``,
-    returning one aggregated :class:`ScanResult`. The only function this
-    package's public ``scan()`` entry point calls.
+    """Extract, route and analyse every file under `path`; return one `ScanResult`.
 
-    ``dynamic`` is opt-in and off by default: with ``None`` or ``False`` nothing here
-    launches a process and the result is static. When ``True`` or an
-    :class:`ObservationRequest` is supplied, the dynamic pass runs after
-    static analysis and before the extraction tree is cleaned up."""
+    `dynamic` is off by default and launches nothing. With `True` or an
+    `ObservationRequest`, the dynamic pass runs after static analysis.
+
+    `ghidra` is off by default too. With `GhidraOptions`, every Go binary and every native
+    binary importing the C crypto API also goes through Ghidra headless for call-site
+    parameters (`params/`); see `_run_ghidra_pass`."""
     resolved_limits = limits or ExtractLimits()
     resolved_dynamic = (
         ObservationRequest(launch=(ARTIFACT_PLACEHOLDER,))
@@ -1428,6 +1504,10 @@ def scan_artifact(
             evidence.extend(dex_evidence)
             coverage.extend(dex_coverage)
 
+        # Needs the extracted files on disk, so inside the extraction lifetime too.
+        parameter_reports, parameter_coverage = _run_ghidra_pass(ghidra, extraction.files, logger)
+        coverage.extend(parameter_coverage)
+
         # Still inside the extraction lifetime — see `_run_dynamic_pass`.
         if resolved_dynamic is not None:
             dyn_evidence, dyn_coverage, dynamic_summary = _run_dynamic_pass(
@@ -1455,4 +1535,5 @@ def scan_artifact(
         files_skipped=tuple(files_skipped),
         assets=correlate(final_evidence, final_coverage, tuple(fingerprints), disabled_directives),
         dynamic=dynamic_summary,
+        parameters=parameter_reports,
     )

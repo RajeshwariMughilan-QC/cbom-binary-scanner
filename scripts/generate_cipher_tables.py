@@ -1,34 +1,13 @@
 #!/usr/bin/env python3
-"""Extracts cipher S-box tables from the corpus by symbol — GENERATES
-`x1/cipher_tables_generated.py`.
+"""Generate `x1/cipher_tables_generated.py`: S-box tables extracted from corpus builds by symbol.
 
-**Why extract rather than transcribe.** The stripped-recall gap needs byte
-markers, because a marker matches where a symbol has been removed. SM4's,
-ARIA's and CAST5's S-boxes are published tables, and the obvious move is to
-type them in from the standard — which is exactly what this project's
-constant standard forbids: *"nothing is hand-typed hex trusted from memory
-alone"*. They are also not cleanly derivable the way the AES S-box is.
-
-Phase L2 supplies a third route. These tables are *named symbols* in real
-builds, so the bytes can be lifted out of a compiled artifact and then
-verified independently. That is stronger than transcription: the value comes
-from a build the scanner will actually meet, and the check is arithmetic
-rather than proofreading.
-
-**Every table is verified before it is emitted**, and one was rejected by
-that check:
-
-- A 256-byte S-box must be a *bijection*. A transcription error or a
-  misresolved symbol almost always breaks that, and all three 256-byte
-  candidates here pass it.
-- **ARIA's S1 is byte-identical to the AES S-box.** Confirmed against this
-  project's own algebraic `compute_aes_sbox`, not by eye. Emitting it as an
-  ARIA marker would make every AES implementation in the corpus report ARIA,
-  which is the same shape of error as D14's post-quantum false positives. It
-  is rejected here, and the rejection is the point of running the check.
-- A table that appears in no corpus artifact is not emitted: a correct
-  constant no build contains is a false negative wearing a clean scan. The
-  same rule `generate_capa_constants.py` applies.
+SM4, ARIA and CAST5 S-boxes are published tables, not derivable, and must
+not be hand-typed. Instead they are read from named symbols in real builds
+and then verified:
+- A 256-byte S-box must be a bijection.
+- ARIA's S1 equals the AES S-box (checked against `compute_aes_sbox`), so it
+  is rejected; it would make every AES build report ARIA.
+- A table found in no corpus artifact is not emitted.
 
     python scripts/generate_cipher_tables.py            # write
     python scripts/generate_cipher_tables.py --check    # CI staleness gate
@@ -44,7 +23,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from cbom_binary_scanner._internal.native.placement import _sections_elf  # noqa: E402
+from cbom_binary_scanner._internal.native.ar_archive import archive_members  # noqa: E402
+from cbom_binary_scanner._internal.native.binary_image import read_image  # noqa: E402
 from cbom_binary_scanner._internal.native.symbols import symbols_of  # noqa: E402
 from cbom_binary_scanner._internal.x1.derivations import compute_aes_sbox  # noqa: E402
 
@@ -82,27 +62,19 @@ def _tables_in(path: Path) -> dict[str, bytes]:
     data = path.read_bytes()
     by_size = {w.symbol: w.size for w in _WANTED}
     found: dict[str, bytes] = {}
-    if not data.startswith(b"!<arch>\n"):
-        return found
-    cursor = 8
-    while cursor + 60 <= len(data):
-        header = data[cursor : cursor + 60]
-        try:
-            size = int(header[48:58].decode("ascii", "replace").strip() or "0")
-        except ValueError:
-            break
-        body = cursor + 60
-        sections, _ = _sections_elf(data, body)
-        for symbol in symbols_of(data, body) if sections else ():
+    for member in archive_members(data):
+        image = None if member.is_special else read_image(data, member.start, member.size)
+        if image is None or not image.sections:
+            continue
+        for symbol in symbols_of(data, member.start, member.size):
             if by_size.get(symbol.name) != symbol.size:
                 continue
-            if symbol.section_index >= len(sections):
+            if symbol.section_index >= len(image.sections):
                 continue
-            start = sections[symbol.section_index].file_offset + symbol.value
+            start = image.sections[symbol.section_index].file_offset + symbol.value
             blob = data[start : start + symbol.size]
             if len(blob) == symbol.size:
                 found.setdefault(symbol.name, blob)
-        cursor = body + size + (size % 2)
     return found
 
 

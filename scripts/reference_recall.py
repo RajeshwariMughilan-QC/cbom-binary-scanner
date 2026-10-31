@@ -1,25 +1,17 @@
-"""Native recall against a reference inventory — the W1 gate of
-`docs/plans/coverage-leadership-roadmap.md`.
+"""Native recall against a reference inventory (W1 gate, docs/plans/coverage-leadership-roadmap.md).
 
-`scripts/scorecard.py` deliberately reports a baseline diff rather than
-recall, because no citable "what should be found" list existed. This script
-adds one, explicitly labelled: `corpus/benchmark/native_reference.json`, a
-blind manual inventory of the corpus artifacts made without access to the
-scanner (see the file's `_about`). Only its `certain` findings are scored.
+Reference: `corpus/benchmark/native_reference.json`, a blind manual
+inventory (see its `_about`). Only `certain` findings are scored.
 
-Names are compared after one documented normalization (`_canonical`), so a
-score can always be traced to the rule that produced it:
-
-- case and punctuation are ignored (`SHA-256` == `sha256`);
-- key size is dropped from block-cipher/mode names (`aes-128-cbc` == `AES-CBC`),
-  because the reference records the mode, not every key length;
-- a few spelling equivalences in `_ALIASES` (3DES/DESede/TripleDES, …);
-- a primitive-level constant counts for the variant it is the base of
-  (`sha256-compression` -> SHA-256, never SHA-224);
-- a cipher in a mode also proves the mode (`aes-xts` counts for XTS), and the
-  reference's long spellings map to the short ones (`KBKDF (SP800-108)` ->
-  kbkdf). A family name is never aliased to a member (`gost` is not
-  GOST 28147-89).
+Names are compared after `_canonical`:
+- case and punctuation ignored (`SHA-256` == `sha256`);
+- key size dropped from cipher/mode names (`aes-128-cbc` == `AES-CBC`);
+- spelling equivalences in `_ALIASES` (3DES/DESede/TripleDES, ...);
+- a primitive constant counts for its base variant (`sha256-compression` ->
+  SHA-256, never SHA-224);
+- a cipher in a mode proves the mode (`aes-xts` -> XTS); long reference
+  names map to short ones (`KBKDF (SP800-108)` -> kbkdf). Families are never
+  aliased to members.
 
     python scripts/reference_recall.py              # totals + per artifact
     python scripts/reference_recall.py --misses     # also list what was missed

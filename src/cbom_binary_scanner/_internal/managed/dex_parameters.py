@@ -1,20 +1,17 @@
 """Key sizes, curves and key provenance for Dalvik methods.
 
-`dex_resolver.py` finds *which* algorithm a `getInstance("RSA")` asks for with a linear
-accumulator; that is enough for strings, where "a register may have held any of these
-literals" is the honest answer. It is wrong for sizes. `d8` reuses registers
-aggressively (`v1 = 1024` for one generator, `v1 = 3072` for the next), so accumulating
-every write would attribute both sizes to both generators.
+`dex_resolver.py` accumulates every value a register ever held. That is fine
+for algorithm names but wrong for sizes: `d8` reuses registers, so two
+generators would each get both sizes.
 
-This module therefore runs a real forward dataflow over androguard's basic blocks for the
-values a parameter needs: a register's value is *replaced* by a write, and *unioned* only
-where control flow joins. `if (strong) bits = 3072; else bits = 2048; g.initialize(bits)`
-yields both, and two generators in one method keep their own sizes.
+So this runs forward dataflow over androguard's basic blocks: a write
+replaces a register's value, and values are unioned only at joins.
+`if (strong) bits = 3072; else bits = 2048` gives both; separate generators
+keep their own sizes.
 
-What each call means comes from `jca_parameters.py`, shared with the JVM resolver. Values
-are tracked as tagged strings, the representation `flow.py` uses: an `int` constant, the
-object created at instruction N (a JCA factory result or a tracked `new-instance`), and a
-`byte[]` of known length.
+Call meanings come from `jca_parameters.py` (shared with the JVM side).
+Values are tagged strings as in `flow.py`: int constants, objects by creating
+instruction, and `byte[]` lengths.
 """
 
 from __future__ import annotations
@@ -292,9 +289,9 @@ class _Pass:
 
 
 def walk_parameters(method_analysis: MethodAnalysis) -> dict[int, DexSite]:
-    """Every crypto object `method_analysis` creates, keyed by the offset of the creating
-    instruction, with the key sizes / curves its later calls set. Empty for a method with
-    no code. Never raises on a malformed method: a block it cannot read ends the pass."""
+    """Crypto objects created in `method_analysis`, by creating offset, with sizes and curves.
+
+    Empty for a method with no code. An unreadable block ends the pass; never raises."""
     try:
         blocks = sorted(method_analysis.basic_blocks.get(), key=lambda b: b.get_start())
     except Exception:

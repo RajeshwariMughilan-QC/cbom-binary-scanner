@@ -1,8 +1,7 @@
-"""Version -> algorithm-capability resolution over
-``library_profiles.py``'s ``capability_cutovers`` table. Deliberately no
-semver dependency: the real cutover set is a handful of hand-citable
-entries, so tuple-of-int comparison is honest and sufficient (see
-docs/decisions/0007-composition-fingerprinting-scope.md)."""
+"""Library version -> algorithms, using `library_profiles.py`'s `capability_cutovers`.
+
+Versions are compared as int tuples; the cutover set is small, so no semver
+dependency (see ADR 0007)."""
 
 from __future__ import annotations
 
@@ -55,10 +54,9 @@ def _profile_by_name(name: str) -> LibraryProfile | None:
 
 
 def capabilities_for(name: str, version: str | None) -> LibraryCapabilities:
-    """Walks ``capability_cutovers`` in ascending ``version_floor`` order,
-    unioning ``algorithms_added`` for every cutover ``version`` meets or
-    exceeds. ``version=None`` (a symbol-only fingerprint, per scanner.py)
-    always returns ``resolved=False`` — never assumes latest or earliest."""
+    """Union of `algorithms_added` for every cutover at or below `version`.
+
+    `version=None` (symbol-only fingerprint) returns `resolved=False`."""
     if version is None:
         return _UNRESOLVED
 
@@ -106,7 +104,7 @@ class HostCapabilitiesManifest:
 
 
 _ENGINE_SPECS = (
-    ("lief", "macho", "Mach-O binary format parsing and native symbol extraction"),
+    ("lief", "core", "ELF, PE and Mach-O binary format parsing"),
     ("androguard", "android", "Android DEX bytecode and Keystore factory resolution"),
     ("frida", "dynamic", "Frida runtime API instrumentation and dynamic hooking"),
     ("cryptography", "certs", "X.509 certificate and PKCS12 keystore parsing"),
@@ -122,8 +120,7 @@ _ENGINE_SPECS = (
 
 
 def get_host_capabilities_manifest() -> HostCapabilitiesManifest:
-    """Probes the host Python environment for optional dependency engines and
-    returns a diagnostic capabilities manifest."""
+    """Report which optional dependencies are installed in this Python environment."""
     capabilities: list[EngineCapability] = []
     for mod_name, extra_name, description in _ENGINE_SPECS:
         available = importlib.util.find_spec(mod_name) is not None

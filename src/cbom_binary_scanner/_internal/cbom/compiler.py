@@ -1,13 +1,15 @@
-"""`ScanResult` -> `CbomDocument` — the one place that reads back through
-`CryptographicAsset.occurrences` to the underlying `EvidenceRecord`s
-(`CryptographicAsset` itself carries no `Location`/`CryptoParameters` —
-only evidence IDs), and the one place that calls the PQC classifier.
+"""Build a `CbomDocument` from a `ScanResult`.
+
+The only place that resolves asset occurrences back to their `EvidenceRecord`s,
+and the only caller of the PQC classifier.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import PurePath
 
+from cbom_binary_scanner._internal.cbom import parameters as call_parameters
 from cbom_binary_scanner._internal.cbom.ir import (
     CbomComponent,
     CbomCoverage,
@@ -15,16 +17,24 @@ from cbom_binary_scanner._internal.cbom.ir import (
     CbomOccurrence,
 )
 from cbom_binary_scanner._internal.cbom.pqc_classifier import classify
+from cbom_binary_scanner._internal.confidence import escalate, score
 from cbom_binary_scanner._internal.correlator.schema import CryptographicAsset
 from cbom_binary_scanner._internal.evidence import (
+    CONFIDENCE_ORDER,
     COVERAGE_GAPS,
     AlgorithmFamily,
     CertificateMaterial,
+    Confidence,
     EvidenceRecord,
+    EvidenceType,
+    FamilyOnlyTier,
     Hypothesis,
+    InvokedStatus,
+    MaterialTier,
     ProtocolConfig,
     RelatedCryptoMaterial,
     SpecificAlgorithm,
+    SpecificAlgorithmTier,
     hypothesis_name,
 )
 from cbom_binary_scanner._internal.result import ScanResult
@@ -72,6 +82,7 @@ def _to_occurrence(record: EvidenceRecord) -> CbomOccurrence:
         location += f"!/{member}"
     if record.location.section:
         location += f"!{record.location.section}"
+    usage, usage_basis = usage_of(record)
     return CbomOccurrence(
         location=location,
         line=record.location.line,
@@ -81,7 +92,140 @@ def _to_occurrence(record: EvidenceRecord) -> CbomOccurrence:
         member=record.location.file,
         evidence_type=record.evidence_type.value,
         producer_module=record.producer_module,
+        address=record.location.address,
+        tier=record.producer_tier.value,
+        method=record.detection_method,
+        confidence=record.confidence.value,
+        usage=usage,
+        usage_basis=usage_basis,
+        referenced_by=record.location.referenced_by,
     )
+
+
+# What an occurrence says about whether the code is *used*, strongest first.
+# Only what the evidence itself shows: "linked" means the code or the name of
+# an API is in the binary and no call path was analysed -- it is not a claim
+# that nothing calls it. "library-internal" is a call made inside a crypto
+# library's own code rather than by the application.
+USAGE_ORDER: tuple[str, ...] = (
+    "observed",
+    "called",
+    "referenced",
+    "linked",
+    "library-internal",
+    "present",
+    "declared",
+    "configured",
+)
+
+# Detection-method prefixes (the part before the first ':') that read a
+# setting or a dependency declaration rather than code.
+_CONFIGURED_METHODS = frozenset({"go-godebug", "ciphersuite", "artifact_config"})
+_DECLARED_METHODS = frozenset({"go-buildinfo", "composition"})
+
+
+def usage_of(record: EvidenceRecord) -> tuple[str, str]:
+    """`(usage, basis)` for one record: its `USAGE_ORDER` value and a sentence on why."""
+    method = record.detection_method or ""
+    channel = method.split(":", 1)[0]
+    tier = record.producer_tier
+    if (
+        record.evidence_type is EvidenceType.RUNTIME_OBSERVED
+        or record.invoked is InvokedStatus.OBSERVED
+    ):
+        return "observed", f"seen executing at runtime ({method or tier.value})"
+    if record.provider_internal:
+        return (
+            "library-internal",
+            "the call is inside the crypto library's own code, not the application's",
+        )
+    if tier is SpecificAlgorithmTier.CALL_SITE:
+        return "called", "a call to this API appears in the code"
+    if channel in _CONFIGURED_METHODS or tier is MaterialTier.M4_MATERIAL:
+        return "configured", f"read from configuration or key material ({method or tier.value})"
+    if channel in _DECLARED_METHODS or tier is SpecificAlgorithmTier.LIBRARY_DECLARED:
+        return (
+            "declared",
+            "a bundled library or module dependency provides it; no code evidence of use",
+        )
+    if tier in (
+        SpecificAlgorithmTier.DECLARATION_ONLY,
+        SpecificAlgorithmTier.DECLARATION_TEXTUAL_REFERENCE,
+    ):
+        return "declared", "the type is referenced in metadata; no call to it was found"
+    if tier is FamilyOnlyTier.REFLECTION_UNVERIFIED:
+        return "declared", "a reflective class load whose target could not be resolved"
+    if record.location.referenced_by:
+        users = ", ".join(record.location.referenced_by[:3])
+        more = len(record.location.referenced_by) - 3
+        return "referenced", f"code references it: {users}" + (
+            f" (+{more} more)" if more > 0 else ""
+        )
+    if channel.startswith("go-"):
+        return (
+            "linked",
+            "the Go linker kept this package's functions; "
+            "call path from the application not analysed",
+        )
+    if channel in ("api-symbol", "symbol-rule", "cng-literal"):
+        return (
+            "linked",
+            "the binary names this crypto API (import, export or symbol); call sites not analysed",
+        )
+    if channel == "hardware-instruction":
+        return (
+            "linked",
+            "CPU crypto instructions are present in executable code; call path not analysed",
+        )
+    if tier is SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS:
+        return (
+            "linked",
+            "the algorithm's constants are instruction operands in this function; "
+            "call path not analysed",
+        )
+    return (
+        "present",
+        "the algorithm's code or data is in the file; no code reference to it was resolved",
+    )
+
+
+def _strongest_usage(occurrences: tuple[CbomOccurrence, ...]) -> tuple[str | None, str | None]:
+    ranked = [o for o in occurrences if o.usage is not None]
+    if not ranked:
+        return None, None
+    best = min(ranked, key=lambda o: USAGE_ORDER.index(o.usage or ""))
+    return best.usage, best.usage_basis
+
+
+def _confidence_basis(asset: CryptographicAsset) -> str:
+    """Explain `asset.confidence` using `confidence.py`'s rule.
+
+    Each producer tier is scored with (tiers - 1) corroboration; the best wins;
+    a contradiction rule may lower it one step."""
+    distinct = set(asset.producer_tiers)
+    tiers = sorted(t.value for t in distinct)
+    corroboration = len(tiers) - 1
+    # The same arithmetic as `correlator.collapse.confidence_from_tiers`,
+    # called through `confidence.py` directly: importing the correlator here
+    # would cycle back through this package's `__init__`.
+    derived = Confidence.NONE
+    for tier in distinct:
+        derived = escalate(derived, score(tier, corroboration))
+    if len(tiers) == 1:
+        basis = f"{tiers[0]} alone, uncorroborated -> {derived.value}"
+    else:
+        basis = (
+            f"{len(tiers)} independent tiers agree ({', '.join(tiers)}; "
+            f"corroboration {corroboration}) -> {derived.value}"
+        )
+    if asset.confidence is not derived:
+        direction = (
+            "lowered"
+            if CONFIDENCE_ORDER.index(asset.confidence) < CONFIDENCE_ORDER.index(derived)
+            else "raised"
+        )
+        basis += f"; {direction} to {asset.confidence.value} by a correlator rule in this scan"
+    return basis
 
 
 def _first_set(records: list[EvidenceRecord], attr: str) -> str | None:
@@ -147,8 +291,7 @@ def _crypto_functions(records: list[EvidenceRecord]) -> tuple[str, ...]:
 
 
 def _is_sizeable(name: str, key_size: int | None) -> bool:
-    """Whether `name` takes a `-<bits>` suffix: only a bare algorithm word does, never
-    a name that already carries its parameters (`SHA-256`, `PBKDF2WithHmacSHA256`)."""
+    """True if `name` can take a `-<bits>` suffix (not `SHA-256`, `PBKDF2WithHmacSHA256`)."""
     return key_size is not None and name.isalpha()
 
 
@@ -304,9 +447,39 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
     evidence_by_id = {e.evidence_id: e for e in result.evidence}
     components: list[CbomComponent] = []
 
+    built = []
     for asset in result.assets:
         source_records = [evidence_by_id[eid] for eid in asset.occurrences if eid in evidence_by_id]
-        components.append(_build_component(asset, source_records))
+        built.append((asset, _build_component(asset, source_records)))
+
+    # Call sites from the optional Ghidra pass, each to its one best component.
+    sites_of, unmatched_sites = call_parameters.assign(
+        call_parameters.call_sites(result.parameters), [c.name for _, c in built]
+    )
+    for index, (asset, component) in enumerate(built):
+        usage, usage_basis = _strongest_usage(component.occurrences)
+        sites = sites_of.get(index, [])
+        ghidra_call = call_parameters.called_from(sites)
+        if ghidra_call is not None and USAGE_ORDER.index("called") < USAGE_ORDER.index(
+            usage or "present"
+        ):
+            usage, usage_basis = "called", ghidra_call
+        settled = call_parameters.promoted(sites, component.primitive)
+        components.append(
+            replace(
+                component,
+                usage=usage,
+                usage_basis=usage_basis,
+                confidence_basis=_confidence_basis(asset),
+                call_sites=tuple(sites),
+                parameter_summary=call_parameters.summary(sites),
+                parameter_set_identifier=component.parameter_set_identifier
+                or settled.get("key_size"),
+                padding=component.padding or settled.get("padding"),
+                curve=component.curve or settled.get("curve"),
+                mode=component.mode or settled.get("mode"),
+            )
+        )
 
     # The same flag on the same file repeats once per producer that saw it;
     # the CBOM states each fact once, in first-seen order.
@@ -324,4 +497,20 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
         subject_name=PurePath(result.artifact_path).name or None,
         coverage=tuple(coverage),
         aggregate="incomplete" if any(c.gap for c in coverage) else "unknown",
+        parameter_runs=tuple(
+            {k: v for k, v in r.to_dict().items() if k not in ("findings", "unclassified_calls")}
+            for r in result.parameters
+        ),
+        unmatched_call_sites=tuple(unmatched_sites),
+        unclassified_crypto_calls=tuple(
+            {
+                "file": r.file,
+                "api": u.symbol,
+                "caller": u.caller,
+                "address": u.address,
+                "raw": u.raw,
+            }
+            for r in result.parameters
+            for u in r.unclassified
+        ),
     )

@@ -1,16 +1,10 @@
-"""Build recipes for the evaluation corpus's crypto libraries.
+"""Build recipes for the corpus crypto libraries.
 
-Each recipe is deliberately plain data (clone URL, pinned ref, and a shell
-command template) rather than a class hierarchy — five libraries with five
-different build systems don't share enough behaviour to justify an
-abstraction, and a flat template is easier to audit and extend than a
-framework. See corpus/README.md for how to add a sixth library.
+Each recipe is plain data: clone URL, pinned ref, build command template.
+See corpus/README.md to add a library.
 
-Placeholders available in ``build_cmd``: {cc} (compiler binary), {cflags},
-{src} (checked-out source dir), {jobs} (parallel build jobs).
-
-``artifact_glob`` is a glob (relative to ``src``) matching the built
-shared-library artifact(s) to collect after ``build_cmd`` runs.
+`build_cmd` placeholders: {cc}, {cflags}, {src} (source dir), {jobs}.
+`artifact_glob`: glob under `src` for the built library files.
 """
 
 from __future__ import annotations

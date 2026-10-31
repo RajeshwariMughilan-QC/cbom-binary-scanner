@@ -1,27 +1,16 @@
-"""What a TLS server configuration says, and what is wrong with it — shared by the nginx,
-Apache httpd and HAProxy parsers (M4, dossier 0009).
+"""TLS server policy shared by the nginx, Apache and HAProxy parsers (M4, dossier 0009).
 
-Three things come out of a configuration, and each is sourced:
+Extracts three things:
+1. Enabled protocol versions. SSLv2 (RFC 6176), SSLv3 (RFC 7568), TLS 1.0/1.1
+   (RFC 8996) are flagged as prohibited. Tests cross-check this set against Mozilla's guidelines.
+2. Cipher list (OpenSSL syntax). Suite names resolve via `x1/ciphersuites.py`;
+   `!x`/`-x` are exclusions; weak keywords (RC4, DES, 3DES, MD5, NULL, aNULL,
+   EXPORT) are expanded. Weak suites carry a reason from ssh-audit or the
+   suite table. Unknown keywords select nothing.
+3. DH parameters. A `dhparam` file in the scan with a prime below Mozilla's
+   minimum (`dh_param_size`, 2048) is flagged. Missing files are ignored.
 
-1. **Enabled protocol versions**, and which of them are prohibited. SSLv2 (RFC 6176), SSLv3
-   (RFC 7568), TLS 1.0 and TLS 1.1 (RFC 8996) each have an IETF document saying the version
-   MUST NOT be used; every other version is left alone. `tests/` asserts that none of them is
-   permitted at any level of Mozilla's server-side TLS guidelines, a second, independent
-   source for the same set.
-2. **The cipher list**, in OpenSSL syntax: explicit suite names are resolved against the
-   vendored suite table (`x1/ciphersuites.py`, OpenSSL / GnuTLS / IANA spellings), `!x` and
-   `-x` are *exclusions* (recorded as disabled, never as enabled), and the handful of keywords
-   that select known-weak algorithms (RC4, DES, 3DES, MD5, NULL, aNULL, EXPORT) are expanded
-   against the same table. A weak *suite* is named with the reason, taken from ssh-audit's
-   vendored failure text (RC4, DES, 3DES, MD5, plaintext) or the suite table's own
-   `insecure` rating. A keyword this module does not understand selects nothing: it is never
-   guessed into a suite list.
-3. **Diffie-Hellman parameters.** A `dhparam` file that is present in the scan is read, and a
-   prime shorter than Mozilla's guideline minimum (`dh_param_size`, vendored, currently 2048)
-   is flagged. A file that is not there is not guessed at.
-
-Nothing is claimed that the file does not state: an absent `ssl_protocols` means no protocol
-finding, not "the default".
+Only what the file states is reported; an absent setting is not "the default".
 """
 
 from __future__ import annotations
@@ -178,10 +167,10 @@ _GROUP_KEYWORDS_LOWER = {k.lower(): k for k in _GROUP_KEYWORDS}
 
 
 def parse_cipher_list(value: str) -> CipherList:
-    """OpenSSL `ciphers(1)` syntax: items separated by `:`, `,` or whitespace; a leading `!`
-    kills a cipher permanently and `-` removes it for now (both: excluded), `+` moves it to
-    the end (still enabled), `@STRENGTH` / `@SECLEVEL=n` are options. An item containing a
-    `+` (`ECDHE+AESGCM`) is the intersection of two groups: a keyword."""
+    """Parse an OpenSSL `ciphers(1)` string.
+
+    Items split on `:`, `,` or whitespace. `!x` and `-x` exclude; `+x` reorders (still enabled);
+    `@STRENGTH`/`@SECLEVEL=n` are options. `A+B` is an intersection keyword."""
     explicit: list[str] = []
     unrecognized: list[str] = []
     excluded: list[str] = []
@@ -254,8 +243,7 @@ def suite_weakness(name: str) -> str | None:
 
 @cache
 def _keyword_selection() -> dict[str, tuple[str, ...]]:
-    """For each weak keyword, the suites in the vendored table it selects. Defined from the
-    table's own fields, so a keyword can only name suites the table lists."""
+    """Suites each weak keyword selects, derived from the vendored suite table."""
     selected: dict[str, list[str]] = {}
 
     def add(keyword: str, name: str) -> None:
@@ -315,10 +303,9 @@ _DH_PEM = re.compile(
 
 
 def read_dh_param_bits(data: bytes) -> int | None:
-    """The prime's bit length from a PEM `DH PARAMETERS` file, or `None` if it is not one.
+    """Bit length of the prime in a PEM `DH PARAMETERS` file, or `None`.
 
-    `DHParameter ::= SEQUENCE { prime INTEGER, base INTEGER, ... }` (PKCS #3): a minimal DER
-    read of the first INTEGER, bounds-checked, no dependency."""
+    Minimal bounds-checked DER read of the first INTEGER (PKCS #3)."""
     found = _DH_PEM.search(data[:65536])
     if found is None:
         return None
@@ -368,9 +355,8 @@ _NIST_CURVE_NAMES = {
 
 
 def curve_name(token: str) -> str | None:
-    """A curve or group name as the scanner reports it: the NIST curves as their SEC names
-    (`prime256v1`, `P-256` and `nistp256` are `secp256r1`), everything else as the vendored
-    curve table names it. `None` for a group this table does not know (`auto`, `ffdhe2048`)."""
+    """Normalised curve name: NIST curves by SEC name (`P-256` -> `secp256r1`),
+    others as in the vendored table. `None` if unknown (e.g. `auto`, `ffdhe2048`)."""
     token = token.strip()
     if not token or token.lower() == "auto":
         return None
@@ -393,12 +379,11 @@ def tls_findings(
     dh_bits: Iterable[int],
     disabled: Iterable[str] = (),
 ) -> tuple[ProtocolConfig | SpecificAlgorithm, ...]:
-    """The findings one TLS server context yields.
+    """Findings for one TLS server context.
 
-    One `ProtocolConfig` per enabled version (its weakness, if prohibited), one for the cipher
-    configuration (suites, exclusions, weaknesses), and one `SpecificAlgorithm` per configured
-    curve. The cipher configuration is separate from the versions so that a server enabling
-    three versions is three protocol assets and one cipher policy, not nine."""
+    - One `ProtocolConfig` per enabled version (flagged if prohibited).
+    - One `ProtocolConfig` for the cipher policy, kept separate from versions.
+    - One `SpecificAlgorithm` per configured curve."""
     out: list[ProtocolConfig | SpecificAlgorithm] = []
     for version in versions:
         weakness = protocol_weakness(version)

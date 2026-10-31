@@ -1,8 +1,6 @@
-"""Presentation demo driver for the CBOM binary scanner.
+"""Terminal demo for the CBOM scanner, over the public `scan()` / `emit_cbom()` API.
 
-Not part of the shipped package — a thin console front-end over the public
-`cbom_binary_scanner.scan()` / `emit_cbom()` API, used to show the scanner's
-output in a terminal (demos, screenshots, walkthroughs).
+Not part of the package.
 
     python demo/cbom_demo.py scan     corpus/build/openssl/gcc-O2/libcrypto.a
     python demo/cbom_demo.py risk     corpus/build/openssl/gcc-O2/libcrypto.a
@@ -88,8 +86,7 @@ _PQC_FAMILIES = ("ML-KEM", "ML-DSA", "SLH-DSA", "FALCON", "XMSS", "LMS")
 
 
 def risk_of(name: str) -> tuple[Risk, str]:
-    """Buckets an algorithm name into a quantum-risk class using the
-    scanner's own registry classification -- no independent judgement here."""
+    """Quantum-risk class of an algorithm name, from the scanner's own registry."""
     c = classify(name)
     family = (c.algorithm_family or name).upper()
     if any(f in family for f in _PQC_FAMILIES):

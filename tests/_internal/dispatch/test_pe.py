@@ -1,12 +1,8 @@
-"""classify_pe is tested against hand-built, structurally-valid minimal PE
-byte layouts rather than compiled binaries — this environment has no C/C++
-toolchain that can produce a genuine mixed-mode (C++/CLI) assembly (that
-needs MSVC specifically), so all three cases (native/managed/mixed) are
-built the same way for consistency. This is standard practice for exact
-binary-format field-offset testing: each byte is placed deliberately so the
-test proves the *parser's* offset arithmetic, not a compiler's output.
-See docs/ingestion.md for the real-fixture gap this leaves (native-toolchain
-CI) and why it's an accepted, documented one rather than a silent gap.
+"""Tests for `classify_pe` on hand-built minimal PE layouts.
+
+No toolchain here can build a mixed-mode C++/CLI assembly (needs MSVC), so all
+three cases are hand-built; this tests the parser's offsets exactly.
+See docs/ingestion.md for the real-fixture gap.
 """
 
 from __future__ import annotations
@@ -90,8 +86,7 @@ def test_pe32_with_clr_header_and_ilonly_is_managed_only() -> None:
 
 
 def test_pe32_with_clr_header_and_ilonly_unset_is_mixed() -> None:
-    """Mixed-mode C++/CLI or ReadyToRun — architecture doc §5's explicit
-    "split it and send both ways" case."""
+    """CLR header without ILONLY is mixed mode (C++/CLI or ReadyToRun)."""
     data = _build_pe(pe_plus=False, with_clr=True, ilonly=False)
     assert classify_pe(data) is PeManagedStatus.MIXED
 

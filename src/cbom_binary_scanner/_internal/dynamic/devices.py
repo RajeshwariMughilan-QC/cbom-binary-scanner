@@ -1,48 +1,21 @@
-"""Phase F3 — the device transport, and the third `ports.SandboxRunner`.
+"""Frida device transport and spawn-gated `ports.SandboxRunner` (Phase F3).
 
-Two things arrive together here because they are the same mechanism:
+Spawn-gating: `device.spawn()` holds a new process at its entry point until
+`device.resume()`. This closes the attach race (.NET caches CNG providers, so
+anything opened before attach stayed unnamed). The process orchestrators
+cannot do this with `subprocess`.
 
-**Spawn-gating.** `frida`'s `device.spawn()` creates a process and holds it
-at its entry point, executing nothing, until `device.resume()`. That closes
-the attach race both earlier phases documented as a known limitation — and
-phase F2 measured the cost of: .NET caches CNG algorithm providers, so a
-provider opened in the milliseconds before a collector attached left every
-later operation permanently unnameable. `PosixProcessOrchestrator` and
-`WindowsProcessOrchestrator` cannot offer this, because `subprocess` gives
-no way to hold a POSIX child between `fork` and `exec`, and Windows'
-`CREATE_SUSPENDED` resumes a thread rather than a *frida-gated* process.
+Android: a phone or emulator is a Frida device, so `AttachTarget` carries
+`device_id`. The local device has the same API as USB, so most of this is
+testable without a phone. The USB path itself is untested and reported as such.
 
-**Android.** A phone or emulator is reached as a `frida` *device*, and a pid
-is only meaningful together with the device that issued it. `AttachTarget`
-therefore carries `device_id`, and this runner is the only thing that sets
-it. The local device speaks exactly the same `spawn`/`resume`/`kill`/`attach`
-API as a USB one, which is why the Android path is not a separate
-implementation — and why most of it is verifiable without a phone.
+Constraints: a Frida device has no `setrlimit` or Job Object. For a local
+device: spawn gated, constrain while frozen, then resume. Windows uses
+`AssignProcessToJobObject`; POSIX uses `prlimit(2)` (see `ProcessConstraints`).
 
-**What is honestly unverified.** The USB leg needs hardware this project's
-development host does not have. Everything above the `FridaDevice` seam is
-exercised with a fake on every platform, and the *local* device path is
-exercised against real `frida` on Windows and Linux — but "a real Android
-phone accepted this spawn" is not something the test suite can currently
-claim, and the coverage record says so rather than implying otherwise.
-
-**Constraints, and the trade-off that is no longer one.** A frida device has
-no `setrlimit` and no Job Object, so the first version of this module gated
-the target but gave up the resource limits the process orchestrators impose.
-That is fixed for a *local* device on both platforms, and by the same
-sequence: spawn gated, constrain while the target is still frozen, then
-resume. Windows uses `AssignProcessToJobObject`; POSIX uses `prlimit(2)`,
-which applies limits to a process that already exists — measured working on a
-frida-spawned target, which is a direct child of this process. See
-`ProcessConstraints`.
-
-Tree-killing needed its own answer. `setpgid` on the target fails with
-`EPERM` (measured): frida gates it *after* `exec`, and a parent may not
-change an exec'd child's process group, so `killpg` is unavailable. POSIX
-therefore walks `/proc` for descendants; Windows lets the job do it. What
-stays genuinely unconstrained is a **remote or USB** device — a process on a
-phone cannot be `prlimit`ed from here — and that case is reported rather
-than papered over.
+Tree kill: `setpgid` fails with `EPERM` after exec, so POSIX walks `/proc`
+for descendants; Windows uses the job. Remote/USB devices cannot be
+constrained, and that is reported.
 """
 
 from __future__ import annotations
@@ -67,14 +40,7 @@ _KILL_SETTLE_SECONDS = 0.5
 
 
 class DeviceKind(Enum):
-    """Which device a run targets.
-
-    `LOCAL` is the host the scanner runs on and is what makes spawn-gating
-    available for ordinary desktop targets — it is not a testing-only
-    convenience. `USB` is a phone or emulator. `REMOTE` is a frida-server
-    reachable over the network, which is also how a device on another
-    machine or in a lab is reached.
-    """
+    """Target device: `LOCAL` (this host), `USB` (phone/emulator), `REMOTE` (frida-server)."""
 
     LOCAL = "local"
     USB = "usb"
@@ -82,26 +48,18 @@ class DeviceKind(Enum):
 
 
 class DeviceUnavailable(Exception):
-    """Raised when the requested device cannot be opened — no phone plugged
-    in, no frida-server listening, frida not installed. Its own type so the
-    caller can turn it into a coverage record naming the device rather than
-    a generic launch failure that would read as a problem with the target."""
+    """The requested device cannot be opened (no phone, no server, no frida).
+
+    Separate type so it becomes a coverage record about the device, not the target."""
 
 
 class FridaDevice(Protocol):
-    """The device surface this runner uses, and nothing more.
-
-    A protocol rather than `frida.core.Device` so the lifecycle above it —
-    spawn/resume ordering, cleanup, idempotence — is testable without frida
-    installed and without hardware. The same seam `frida_native.py` uses for
-    its session.
-    """
+    """The Frida device methods this runner uses. A protocol so tests need no frida or hardware."""
 
     id: str
 
     def spawn(self, program: list[str]) -> int:
-        """Create the process *gated*: existing, but not executing. Returns
-        its pid."""
+        """Create the process gated (not executing). Returns its pid."""
         ...
 
     def resume(self, pid: int) -> None:
@@ -115,9 +73,7 @@ class FridaDevice(Protocol):
 
 @dataclass(frozen=True)
 class DeviceRequest:
-    """Which device to open. Separate from `ObservationRequest` because a
-    device is a property of *where* a workload runs, not of what to observe,
-    and the same observation request is meaningful against either."""
+    """Which device to open (where to run; separate from what to observe)."""
 
     kind: DeviceKind = DeviceKind.LOCAL
     device_id: str | None = None  # a specific device when several are attached
@@ -132,12 +88,7 @@ class DeviceRequest:
 
 
 def open_device(request: DeviceRequest) -> FridaDevice:
-    """Open the requested frida device.
-
-    `frida` is imported lazily for the same reason `frida_native.py` does it:
-    it is an optional dependency, and a host that will never run a dynamic
-    pass must still be able to import this module.
-    """
+    """Open the requested Frida device. `frida` is imported lazily (optional dependency)."""
     try:
         import frida
     except ImportError as exc:
@@ -161,16 +112,11 @@ def open_device(request: DeviceRequest) -> FridaDevice:
 
 
 class FridaDeviceRunner:
-    """Implements `ports.SandboxRunner` over a frida device, with the target
-    held at its entry point until `resume`.
+    """`ports.SandboxRunner` over a Frida device; the target waits until `resume`.
 
-    **Deliberately without the resource limits the other two runners
-    impose.** A frida device offers no equivalent of `setrlimit` or a Job
-    Object, and on Android the app's limits are the platform's to set.
-    Pretending otherwise by accepting a `SandboxPolicy` and ignoring it would
-    be worse than not taking one: the wall-clock budget, which `runner.py`
-    owns, is the only bound that genuinely applies here, and a caller reading
-    this constructor can see that at a glance.
+    Takes no `SandboxPolicy`: a device has no resource limits to apply. Only
+    the wall-clock budget (owned by `runner.py`) applies. For limits on a local
+    device, use `ConstrainedDeviceRunner`.
     """
 
     def __init__(self, device: FridaDevice) -> None:
@@ -181,12 +127,10 @@ class FridaDeviceRunner:
         self._resume_failures: list[str] = []
 
     def launch(self, spec: WorkloadSpec) -> AttachTarget:
-        """Spawn the target gated. It executes nothing until `resume`.
+        """Spawn the target gated; it runs nothing until `resume`.
 
-        The returned `AttachTarget` carries this device's id, which is what
-        lets a collector attach to the right process: a pid from a phone and
-        a pid on the host are both just integers, and attaching to the wrong
-        one would observe an unrelated program and report it as the target.
+        The returned `AttachTarget` carries the device id, so a collector attaches
+        to the right device's pid.
         """
         try:
             pid = self._device.spawn(list(spec.launch))
@@ -201,9 +145,7 @@ class FridaDeviceRunner:
         )
 
     def resume(self, target: AttachTarget) -> None:
-        """`ports.SandboxRunner.resume` — here it is the whole point rather
-        than a no-op. Idempotent: called once by `runner.py`, and again by
-        nothing, but a second call must not fault a target mid-run."""
+        """Resume the gated target. Idempotent."""
         if target.process_id in self._resumed:
             return
         self._resumed.add(target.process_id)
@@ -213,17 +155,10 @@ class FridaDeviceRunner:
             return
 
     def poll(self, target: AttachTarget) -> int | None:
-        """No pipes to drain: a frida-spawned process keeps its own stdio,
-        so the blocking-writer failure the POSIX orchestrator guards against
-        cannot arise here.
+        """Exit code if the target has ended, else `None`.
 
-        Exit detection is by *absence*: a spawned process the device no
-        longer lists has ended. That yields liveness but not an exit code —
-        frida reports process loss without a status — so this returns `0` for
-        an ended target rather than inventing one. The consequence is stated
-        where it matters: `DynamicCoverage.workload_succeeded` cannot
-        distinguish a clean exit from a crash on this runner, and
-        `EXIT_CODE_IS_SYNTHETIC` says so.
+        No pipes to drain. Frida gives no exit status, so an ended target returns a
+        synthetic `0`; `EXIT_CODE_IS_SYNTHETIC` records that success vs. crash is unknown.
         """
         pid = target.process_id
         if pid not in self._pids:
@@ -236,52 +171,38 @@ class FridaDeviceRunner:
         return 0
 
     def kill_tree(self, target: AttachTarget) -> None:
-        """Kills the target, *not* a tree — see the module docstring. Safe on
-        a process that already exited."""
+        """Kill the target only (not a tree; see module docstring). Safe if already exited."""
         try:
             self._device.kill(target.process_id)
         except Exception:
             return
 
     def release(self, target: AttachTarget) -> None:
-        """Drop the handle. There is nothing to reap — the device owns the
-        process — so this only forgets it, and is idempotent."""
+        """Forget the handle (the device owns the process). Idempotent."""
         self._pids.discard(target.process_id)
         self._resumed.discard(target.process_id)
         self._exit_codes.pop(target.process_id, None)
 
     @property
     def resume_failures(self) -> tuple[str, ...]:
-        """Targets this runner could not release from their entry point.
+        """Targets that could not be resumed.
 
-        Non-empty means a run observed nothing *because the target never
-        ran* — which must never reach a report as the target performing no
-        cryptography.
+        Their runs observed nothing because they never ran; this must not read as "no crypto".
         """
         return tuple(self._resume_failures)
 
     @property
     def live_pids(self) -> frozenset[int]:
-        """Pids this runner spawned and has not yet released. Exposed for
-        `ConstrainedDeviceRunner.is_tree_alive`, which needs to distinguish
-        "never launched here" from "launched and gone"."""
+        """Pids spawned here and not yet released."""
         return frozenset(self._pids)
 
     def _is_running(self, pid: int) -> bool:
-        """Is the target still alive?
+        """True if the target is still alive.
 
-        `/proc` first where it exists, and this is not a micro-optimisation:
-        `device.enumerate_processes()` does **not** list a freshly resumed
-        process on Linux, so asking frida made `poll` report a running
-        target as exited. The consequence was the worst kind — the caller's
-        poll loop exited immediately, the run collected nothing, and the
-        result read as "this program performs no cryptography" rather than
-        as an error. Measured: 7,440 events ungated against 0 gated, for the
-        same workload.
-
-        A zombie counts as exited. The target is a child of this process and
-        nothing here reaps it, so it lingers in `/proc` after exiting and a
-        bare existence check would never report the run as finished.
+        Checks `/proc` first: `enumerate_processes()` omits freshly resumed
+        processes on Linux, which once made runs end at once and report no crypto
+        (7,440 events ungated vs. 0 gated). Zombies count as exited, since nothing
+        here reaps them.
         """
         # `/proc` is only meaningful for a *local* device. A pid on a phone
         # is not a pid on this kernel, and a local process that happens to
@@ -310,27 +231,19 @@ EXIT_CODE_IS_SYNTHETIC = True
 
 
 class ProcessConstraints(Protocol):
-    """Applies resource limits to a process that already exists, and kills
-    its whole tree.
+    """Apply resource limits to an existing process and kill its whole tree.
 
-    This is what makes spawn-gating free rather than a trade. Both process
-    orchestrators impose their limits at creation time — `setrlimit` in a
-    `preexec_fn`, a Job Object on a `CREATE_SUSPENDED` handle — which a
-    frida-spawned target cannot use, because frida created it. Every
-    implementation here works on an existing pid instead, and is applied
-    while the target is still gated and has therefore executed nothing.
+    Applied while the spawned target is still gated, so it has run nothing.
     """
 
     supports_process_tree_kill: bool
 
     def apply(self, process_id: int, policy: SandboxPolicy) -> None:
-        """Constrain an existing process. Raises `OSError` on failure — an
-        unconstrained target must not be resumed."""
+        """Constrain an existing process. Raises `OSError` on failure; do not resume then."""
         ...
 
     def kill_tree(self, process_id: int) -> None:
-        """Kill the process and every descendant. Idempotent, and must not
-        raise on one already gone."""
+        """Kill the process and all descendants. Idempotent; never raises if already gone."""
         ...
 
     def release(self, process_id: int) -> None:
@@ -339,24 +252,13 @@ class ProcessConstraints(Protocol):
 
 
 class PosixProcessConstraints:
-    """`prlimit(2)` plus a `/proc` descendant walk.
+    """`prlimit(2)` limits plus a `/proc` descendant walk.
 
-    Both halves exist because the obvious approach does not work on a
-    frida-spawned target — measured, not assumed:
-
-    - `setrlimit` cannot be used: it applies to the calling process at `fork`
-      time, and frida did the forking. `resource.prlimit` sets limits on an
-      existing pid, and works here because the gated target is a direct child
-      of this process.
-    - `killpg` cannot be used: making the target a process-group leader needs
-      `setpgid`, which fails with `EPERM` on a child that has already
-      `exec`ed — and frida gates it *after* exec. So descendants are found by
-      reading `/proc` instead.
-
-    `RLIMIT_NPROC` carries the same caveat `PosixProcessOrchestrator`
-    documents: the kernel scopes it to the *user id*, not the process tree,
-    so it is only meaningful alongside the least-privilege worker account
-    §13 describes.
+    - `setrlimit` applies at fork, which Frida did; `resource.prlimit` works on
+      an existing child pid.
+    - `killpg` needs `setpgid`, which fails with `EPERM` after exec, so
+      descendants are found via `/proc`.
+    `RLIMIT_NPROC` is per user id, so it only helps with a dedicated worker account (§13).
     """
 
     supports_process_tree_kill = True
@@ -371,12 +273,9 @@ class PosixProcessConstraints:
         )
 
     def kill_tree(self, process_id: int) -> None:
-        """Kill the target first, then its descendants.
+        """Kill the target, then its descendants, then sweep again.
 
-        The order matters: a target killed first cannot fork anything new
-        while the descendants are being walked. The second pass catches
-        whatever was created between the snapshot and the first kill — a
-        narrow race, but not an impossible one, and cheap to close.
+        Killing the target first stops new forks; the second pass catches stragglers.
         """
         import signal
 
@@ -392,11 +291,9 @@ class PosixProcessConstraints:
 
     @staticmethod
     def parent_of(process_id: int) -> int | None:
-        """The ppid from `/proc/<pid>/stat`.
+        """Parent pid from `/proc/<pid>/stat`.
 
-        Parsed by splitting on the *last* `") "` rather than on whitespace:
-        field 2 is the executable name in parentheses and may itself contain
-        spaces or brackets, which is the classic way this parse goes wrong.
+        Splits on the last `") "` because the process name may contain spaces or parentheses.
         """
         try:
             with open(f"/proc/{process_id}/stat", encoding="utf-8") as handle:
@@ -437,13 +334,7 @@ class PosixProcessConstraints:
 
 
 class WindowsJobConstraints:
-    """A Job Object, applied to the gated target before it is resumed.
-
-    Strictly stronger than `WindowsProcessOrchestrator`'s `CREATE_SUSPENDED`
-    sequence: there the process exists and could in principle run between
-    creation and assignment, whereas a frida-gated target has executed
-    nothing at all.
-    """
+    """Job Object applied to the gated target before resume (stronger than `CREATE_SUSPENDED`)."""
 
     supports_process_tree_kill = True
 
@@ -480,18 +371,10 @@ class WindowsJobConstraints:
 
 
 class ConstrainedDeviceRunner:
-    """Spawn-gated **and** resource-limited — what F3 originally had to
-    trade away, and no longer does.
+    """Spawn-gated and resource-limited: spawn, constrain while frozen, resume.
 
-    Composes `FridaDeviceRunner` with a `ProcessConstraints`, in the one
-    order that yields both guarantees: spawn gated, constrain while frozen,
-    resume. A target that cannot be constrained is killed rather than
-    resumed, exactly as in `WindowsProcessOrchestrator` — running someone
-    else's binary without a ceiling is not a fallback.
-
-    Only for a *local* device. A process on a phone cannot be `prlimit`ed or
-    put in a job from here, so a USB or remote run uses the plain
-    `FridaDeviceRunner` and `observe()` records what that costs.
+    A target that cannot be constrained is killed, not resumed.
+    Local devices only; USB/remote use `FridaDeviceRunner` and `observe()` records the gap.
     """
 
     def __init__(
@@ -527,8 +410,7 @@ class ConstrainedDeviceRunner:
         return self._inner.poll(target)
 
     def kill_tree(self, target: AttachTarget) -> None:
-        """A real tree kill, unlike the plain device runner's: the job holds
-        every descendant on Windows, and `/proc` finds them on POSIX."""
+        """Kill the whole tree (the job on Windows, `/proc` walk on POSIX)."""
         self._constraints.kill_tree(target.process_id)
         self._inner.kill_tree(target)
 
@@ -537,13 +419,7 @@ class ConstrainedDeviceRunner:
         self._inner.release(target)
 
     def is_tree_alive(self, target: AttachTarget) -> bool:
-        """Whether anything of the target remains — the same question the
-        two process orchestrators answer, and what an acceptance test asserts
-        on to prove a kill reached descendants rather than just the parent.
-
-        Asked of the constraints where they can answer it (a job object
-        counts its own processes), and of `/proc` otherwise.
-        """
+        """True if any process of the target's tree remains."""
         counter = getattr(self._constraints, "active_process_count", None)
         if counter is not None:
             count: int = counter(target.process_id)
@@ -557,8 +433,7 @@ class ConstrainedDeviceRunner:
 
 
 def constraints_for(platform: str) -> ProcessConstraints | None:
-    """The constraints available for a *local* device on `platform`, or
-    `None` where there are none — a fact to report, not to work around."""
+    """Constraints available for a local device on `platform`, or `None`."""
     if platform == "win32":
         from cbom_binary_scanner._internal.dynamic.orchestrator_windows import Win32JobApi
 
@@ -569,11 +444,9 @@ def constraints_for(platform: str) -> ProcessConstraints | None:
 
 
 def _posix_liveness(pid: int) -> bool | None:
-    """`True`/`False` from `/proc`, or `None` where `/proc` says nothing.
+    """Liveness from `/proc`: True, False, or `None` if `/proc` cannot tell.
 
-    `None` means "ask something else" — a non-Linux host, or a device whose
-    processes are not this kernel's. Separate from `False` on purpose:
-    reporting a live target as exited ends its run early.
+    `None` means ask elsewhere; it must not be read as "exited".
     """
     try:
         with open(f"/proc/{pid}/stat", encoding="utf-8") as handle:

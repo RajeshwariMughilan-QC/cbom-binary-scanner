@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Compiles the Kotlin fixtures under corpus/fixtures/kotlin/ with kotlinc and
-copies the resulting .jar into the corpus build output, alongside a manifest
-entry. Kept separate from build_corpus.py because Kotlin fixtures are source
-checked into the repo (not cloned from a pinned upstream ref), so the build
-step is a straight compile rather than clone-then-recipe.
+"""Compile the Kotlin fixtures in corpus/fixtures/kotlin/ and add the jar to the corpus.
+
+Separate from build_corpus.py because the sources are in the repo, not cloned.
 """
 
 from __future__ import annotations

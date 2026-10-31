@@ -1,7 +1,6 @@
-"""Tests against the real `CryptoIl.dll` fixture (see
-test_dotnet_metadata.py's `CIL_FIXTURE` docstring) — cilfile.py's
-disassembly output is checked directly against the ground-truth IL bytes
-already verified there via `System.Reflection.Metadata`."""
+"""`cilfile.py` disassembly tests on `CryptoIl.dll`.
+
+Expected IL was verified with `System.Reflection.Metadata`."""
 
 from __future__ import annotations
 

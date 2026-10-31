@@ -1,9 +1,8 @@
-"""Key sizes, curves and the randomness/keystore/KEM surface on real javac output.
+"""JVM key sizes, curves, randomness, keystores and KEM on real javac output.
 
 `tests/fixtures/managed/java_classes/ParamUsage.class` is `java_src/ParamUsage.java`
-compiled with `javac --release 21` (JDK 21.0.4). Each method is one case; the
-roadmap's W3 gate is that RSA-1024 and RSA-4096 are different findings and that
-the parameter rides to the object it configures, however far away the call is.
+built with `javac --release 21` (JDK 21.0.4). W3 gate: RSA-1024 and RSA-4096
+are separate findings, and each parameter reaches the object it configures.
 """
 
 from __future__ import annotations
@@ -188,8 +187,7 @@ def test_ternary_key_size_reports_both_arms() -> None:
 
 
 def test_ternary_transformation_reports_both_arms() -> None:
-    """`Cipher.getInstance(gcm ? "AES/GCM/NoPadding" : "AES/CBC/PKCS5Padding")` used to
-    resolve to the arm that came last in the bytecode and silently drop the other."""
+    """A ternary `Cipher.getInstance(gcm ? ... : ...)` reports both arms."""
     modes = sorted(
         str(e.parameters.mode)
         for e in _by_function()["ternaryAlgorithm"]

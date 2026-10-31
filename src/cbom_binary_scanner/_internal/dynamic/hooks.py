@@ -1,34 +1,19 @@
-"""The seam between the knowledge base's hook table and a live collector.
+"""Bridge from the knowledge base's hook table to a live collector.
 
-Two jobs, both of which exist so that `collectors/frida_native.py` contains
-no crypto knowledge of its own:
+Keeps `collectors/frida_native.py` free of crypto knowledge:
+1. Translate: `OPERATION_BY_HOOK` maps `x1.schema.HookOperation` to
+   `schema.Operation` (separate enums by design); `test_hooks.py` checks it
+   is complete both ways.
+2. Render: `render_agent` builds the Frida JavaScript. The agent is generic
+   and interprets the embedded hook table, so instrumented functions are
+   defined by the generated knowledge base (`scripts/generate_hooks.py`).
 
-1. **Translate.** `x1.schema.HookOperation` and `schema.Operation` are
-   deliberately separate enums — the knowledge base must not import one of
-   its consumers (see `HookOperation`'s docstring). `OPERATION_BY_HOOK` is
-   the one explicit mapping between them, and `test_hooks.py` asserts it is
-   total in both directions, so the two cannot drift apart silently.
-
-2. **Render.** `render_agent` turns a set of `HookDef`s into the JavaScript a
-   Frida script runs. The agent is *generic*: it embeds the hook table as
-   data and interprets it, rather than emitting one hand-written stanza per
-   hook. That is what keeps "which functions are instrumented" a property of
-   the generated knowledge base (`scripts/generate_hooks.py`) instead of a
-   property of a JavaScript file someone has to remember to update.
-
-The rendered agent obeys the same rules the Python side does, because it is
-the side that actually touches the target:
-
-- It resolves an algorithm identity by *calling the library* —
-  `EVP_CIPHER_get_nid` then `OBJ_nid2sn`, `SSL_CIPHER_get_name` — never by
-  inferring one. An identity it cannot resolve is reported as absent.
-- It sends metadata only: names, sizes, NIDs already resolved to strings. It
-  has no path that reads a key, a plaintext, an IV or a buffer, and
-  `redact.validate_raw_agent_event` re-checks that on arrival anyway, because
-  an agent is untrusted input regardless of who wrote it.
-- A hook whose symbol is not present in the target is reported as a missing
-  hook, not skipped silently: a target that never loaded libssl and a target
-  that loaded it and did nothing must not look the same.
+The agent's rules:
+- Algorithm identity comes from calling the library (`EVP_CIPHER_get_nid` +
+  `OBJ_nid2sn`, `SSL_CIPHER_get_name`); unresolved means absent.
+- Metadata only (names, sizes); never keys, plaintext, IVs or buffers.
+  `redact.validate_raw_agent_event` re-checks on arrival.
+- Missing symbols are reported, so "libssl not loaded" differs from "no calls".
 """
 
 from __future__ import annotations
@@ -92,24 +77,15 @@ _DEFAULT_LIBRARIES: frozenset[HookLibrary] = frozenset({HookLibrary.OPENSSL})
 
 
 def libraries_for_platform(platform: str) -> frozenset[HookLibrary]:
-    """The libraries to instrument on `platform` (a `sys.platform` value).
-
-    Windows gets OpenSSL *and* CNG because both are common there, often in
-    the same process — a .NET application calling into a bundled native TLS
-    stack is the ordinary case, not the exotic one.
-    """
+    """Libraries to instrument on `platform` (`sys.platform`). Windows gets OpenSSL and CNG."""
     return _LIBRARIES_BY_PLATFORM.get(platform, _DEFAULT_LIBRARIES)
 
 
 def libraries_for(runtime: RuntimeKind, platform: str) -> frozenset[HookLibrary]:
-    """What to instrument, given both what the target *is* and where it runs.
+    """Libraries to instrument for a target's runtime and platform.
 
-    The runtime decides first: an Android or JVM target is reached through
-    the Java bridge, and its native libraries are the platform's business
-    only secondarily. Android keeps OpenSSL alongside JCA deliberately —
-    Conscrypt is a JCA provider implemented over BoringSSL, so one app
-    produces findings at both levels and dropping either would report half
-    of what happened.
+    Runtime first: JVM/Android use the Java bridge. Android keeps OpenSSL with JCA,
+    since Conscrypt is JCA over BoringSSL.
     """
     if runtime in (RuntimeKind.ANDROID, RuntimeKind.JVM):
         return frozenset({HookLibrary.JCA, HookLibrary.OPENSSL})
@@ -117,15 +93,13 @@ def libraries_for(runtime: RuntimeKind, platform: str) -> frozenset[HookLibrary]
 
 
 class UnsupportedHookLibrary(Exception):
-    """Raised by `render_agent` for a library this agent cannot instrument
-    yet. Its own exception type so the collector can turn it into a coverage
-    record naming the library, rather than a generic attach failure that
-    would read as "the target was uncooperative"."""
+    """Raised by `render_agent` for a library the agent cannot instrument yet.
+
+    Separate type so it becomes a coverage record naming the library."""
 
 
 def hooks_for(libraries: frozenset[HookLibrary] | None = None) -> tuple[HookDef, ...]:
-    """The hooks to install, in table order so two runs of the same target
-    install the same probes in the same sequence."""
+    """Hooks to install for `libraries`, in table order (stable across runs)."""
     selected = SUPPORTED_LIBRARIES if libraries is None else libraries
     unsupported = selected - SUPPORTED_LIBRARIES
     if unsupported:
@@ -136,10 +110,7 @@ def hooks_for(libraries: frozenset[HookLibrary] | None = None) -> tuple[HookDef,
 
 
 def probes_for(libraries: frozenset[HookLibrary] | None = None) -> tuple[IdentityProbe, ...]:
-    """The identity probes matching a hook selection. Probes are chosen by
-    library alongside their hooks, never independently: a probe without its
-    hooks binds names nothing will ever read, and hooks without their probes
-    report operations with no algorithm."""
+    """Identity probes for a hook selection, chosen by library together with their hooks."""
     selected = SUPPORTED_LIBRARIES if libraries is None else libraries
     return tuple(probe for probe in IDENTITY_PROBES if probe.library in selected)
 
@@ -157,9 +128,7 @@ def _probe_payload(probe: IdentityProbe) -> dict[str, object]:
 
 
 def _hook_payload(hook: HookDef) -> dict[str, object]:
-    """One hook as the agent sees it. Plain JSON — the agent is a different
-    language and cannot be handed a dataclass, but the *shape* is still fixed
-    here rather than assembled ad hoc in JavaScript."""
+    """One hook as plain JSON for the agent."""
     return {
         "symbol": hook.symbol,
         "owner": hook.owner,
@@ -986,9 +955,7 @@ send({ kind: 'agent-ready', hooks: HOOKS.length });
 
 
 def _render_cc_enums() -> str:
-    """CommonCrypto's enumerations as the agent sees them: table name ->
-    stringified value -> algorithm name. Stringified because a JavaScript
-    object's keys are strings, and an integer lookup would silently miss."""
+    """CommonCrypto enums for the agent: table -> value (as string, for JS keys) -> algorithm."""
     return json.dumps(
         {
             table: {str(value): name for value, name in members.items()}
@@ -1005,12 +972,9 @@ def render_agent(
     *,
     java_bridge_source: str | None = None,
 ) -> str:
-    """The JavaScript a Frida script runs, with the hook and probe tables
-    embedded.
+    """Frida agent JavaScript with the hook and probe tables embedded.
 
-    Both default to every supported library's. Passing explicit sequences is
-    how a test pins the agent to one hook without also pinning it to whatever
-    the knowledge base happens to contain today.
+    Defaults to all supported libraries; tests pass explicit hooks.
     """
     selected_hooks = hooks_for() if hooks is None else tuple(hooks)
     selected_probes = probes_for() if probes is None else tuple(probes)
@@ -1044,14 +1008,10 @@ _NO_JAVA_BRIDGE = (
 def render_agent_for(
     libraries: frozenset[HookLibrary], java_bridge_source: str | None = None
 ) -> str:
-    """`render_agent` for one library selection — what the collector calls
-    once the host is known, so hooks and probes are always chosen together.
+    """`render_agent` for a library selection, choosing hooks and probes together.
 
-    `java_bridge_source` is a compiled `frida-java-bridge` bundle. It is a
-    parameter rather than something this package vendors because frida 17
-    dropped the bridge from its core runtime, making it an *operator-supplied
-    component* in exactly the way the `ecapture` binary already is — see
-    `HostCapabilities.frida_java_bridge`.
+    `java_bridge_source` is an operator-supplied compiled `frida-java-bridge`
+    (frida 17 dropped it from core); see `HostCapabilities.frida_java_bridge`.
     """
     return render_agent(
         hooks_for(libraries), probes_for(libraries), java_bridge_source=java_bridge_source
@@ -1059,9 +1019,7 @@ def render_agent_for(
 
 
 def message_kinds() -> frozenset[str]:
-    """Every `kind` the agent can send. Named here so the collector's
-    dispatch and this module cannot disagree about the protocol between
-    them."""
+    """Every message `kind` the agent can send (shared by agent and collector)."""
     return frozenset(
         {
             "observation",
@@ -1085,13 +1043,10 @@ def is_supported(library: HookLibrary) -> bool:
 
 
 def identity_sources_handled() -> frozenset[IdentitySource]:
-    """What the rendered agent actually implements.
+    """Identity sources the rendered agent implements.
 
-    Stated as data, and asserted against the table by `test_hooks.py`: a hook
-    whose identity source has no branch here would install, fire, and report
-    no algorithm — the silent-partial-coverage failure this project spends
-    most of its design avoiding. Keeping the two in step is what stops a hook
-    being added to the knowledge base that the agent cannot actually name.
+    `test_hooks.py` checks every hook's source is listed, so no hook is added
+    that would fire without a name.
     """
     return frozenset(
         {

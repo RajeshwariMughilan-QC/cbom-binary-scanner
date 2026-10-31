@@ -1,25 +1,17 @@
 """Quantum-risk verdicts for every name the scanner can emit (W2, dossier 0011).
 
-`crypto_registry.py` classifies ~100 names directly. Everything else the
-scanner emits reaches a verdict here, in one of four ways, each citing its
-source:
+`crypto_registry.py` covers ~100 names. Other names get a sourced verdict by:
+1. Decomposition to a registry entry: drop key size and mode (`aes-128-gcm`
+   -> AES-128), take the risky part of `X-with-Y` (`SHA256withRSA` -> RSA),
+   map primitives to algorithms (`sha256-compression` -> SHA-256).
+2. Curves: any curve in the vendored std-curves registry is broken by Shor
+   (NIST IR 8547 Table 4); classical strength from field size via
+   SP 800-57 Pt 1 Table 2.
+3. Base entries below. Numbers only where a vendored NIST table gives them;
+   otherwise just "Shor-vulnerable" or "Grover-only".
+4. Not an algorithm (`tls`, `x.509`, `JKS`): reported as such.
 
-1. **Decomposition** to a registry entry: a key size and a mode are dropped
-   (`aes-128-gcm` -> AES-128, `3des-cbc` -> 3DES), an `X-with-Y` / `XwithY`
-   name resolves to the part that carries the quantum risk (`SHA256withRSA`
-   -> RSA, `PBKDF2WithHmacSHA256` -> PBKDF2), and a primitive-level table
-   resolves to its algorithm (`sha256-compression` -> SHA-256).
-2. **Curves**: any curve in the vendored std-curves registry is an elliptic-
-   curve group, broken by Shor's algorithm (NIST IR 8547 Table 4); its
-   classical strength is read off its field size through SP 800-57 Pt 1
-   Table 2. No number is typed: the field size comes from std-curves.
-3. **Base entries** below. Numbers appear only where a vendored NIST table
-   states them; an algorithm NIST never assessed gets a categorical verdict
-   (Shor-vulnerable or Grover-only) with no strength or category.
-4. **Not an algorithm** (`tls`, `x.509`, `JKS`): said so, since a protocol or
-   format carries the risk of whatever it uses.
-
-Never raises; returns `None` only for a name none of the four reaches.
+Never raises; returns `None` only if none of these apply.
 """
 
 from __future__ import annotations
@@ -349,8 +341,9 @@ def _curve(name: str) -> RegistryEntry | None:
 
 
 def _cyclonedx_primitives() -> dict[str, str]:
-    """Pattern head -> CycloneDX primitive, for every variant in the vendored
-    `cryptography-defs` (`AES[-{keyLength}]-GCM` -> `AES`... -> `ae`)."""
+    """Pattern head -> CycloneDX primitive, from the vendored `cryptography-defs`.
+
+    Example: `AES[-{keyLength}]-GCM` -> `AES` -> `ae`."""
     out: dict[str, str] = {}
     for family in ALGORITHM_FAMILY_DEFS:
         for variant in family.variants:
@@ -401,8 +394,9 @@ def _by_cyclonedx(key: str) -> RegistryEntry | None:
 
 
 def _shorter(name: str) -> list[str]:
-    """Progressively shorter forms of a compound name: `gostr3410-2001-cryptopro-a-paramset`
-    -> `gostr3410-2001-cryptopro-a` -> ... -> `gostr3410`; `kyber1024` -> `kyber`;
+    """Successively shorter forms of a compound name.
+
+    `gostr3410-2001-cryptopro-a-paramset` -> ... -> `gostr3410`; `kyber1024` -> `kyber`;
     `hashml-dsa-44` -> `ml-dsa-44`."""
     forms = []
     if name.startswith("hash") and len(name) > 4:

@@ -1,14 +1,7 @@
 """Every producer's evidence must reach the emitted document.
 
-This file exists because it did not. Localization was built, measured and
-committed while its section and member reached *no* output at all -- the
-placement sat on the `EvidenceRecord` and the compiler dropped it, because an
-earlier attempt to render it double-printed for managed code and was reverted
-without a replacement. Nothing failed; the capability was simply invisible.
-
-A producer that computes evidence nobody can read is indistinguishable from
-one that was never written, and only an assertion against the *document*
-catches that. Unit tests on the producer will not.
+Placement (section, member) was once computed but dropped by the compiler,
+and no unit test noticed. These tests assert on the document itself.
 """
 
 from __future__ import annotations
@@ -82,8 +75,7 @@ def test_the_function_name_reaches_the_cyclonedx_symbol_field() -> None:
 
 
 def test_the_archive_member_and_section_reach_the_cyclonedx_location() -> None:
-    """CycloneDX has no field for either, so they are folded into `location`.
-    Without this the document says "somewhere in libcrypto.a"."""
+    """Archive member and section are folded into the CycloneDX `location`."""
     document, _ = _emit(_FULL)
 
     occurrence = document["components"][0]["evidence"]["occurrences"][0]  # type: ignore[index]
@@ -92,9 +84,7 @@ def test_the_archive_member_and_section_reach_the_cyclonedx_location() -> None:
 
 
 def test_the_member_is_not_duplicated_when_the_chain_already_names_it() -> None:
-    """The managed-code producers put the declaring class in `location.file`
-    *and* in the containment chain, in slightly different spellings. Appending
-    unconditionally produced `app.jar!/Foo.class!/Foo`."""
+    """No duplicate member when the chain already names it (not `app.jar!/Foo.class!/Foo`)."""
     records = (
         build_algorithm_evidence(
             evidence_id="e1",
@@ -125,9 +115,7 @@ def test_the_member_is_not_duplicated_when_the_chain_already_names_it() -> None:
 
 
 def test_the_internal_document_carries_the_placement_whole() -> None:
-    """The version-independent document exists to hold evidence the published
-    shapes cannot express, so section and member are fields there rather than
-    being folded into a string."""
+    """The internal document keeps section and member as separate fields."""
     _, internal = _emit(_FULL)
 
     occurrence = internal["components"][0]["occurrences"][0]  # type: ignore[index]
@@ -146,8 +134,7 @@ def test_the_referencing_functions_reach_the_document() -> None:
 
 
 def test_a_bare_offset_still_produces_a_usable_location() -> None:
-    """Not every artifact has sections or symbols. The fallback must not
-    render a trailing separator or a `None`."""
+    """With only an offset, the location has no trailing separator or `None`."""
     document, _ = _emit(Location(offset=0x40))
 
     occurrence = document["components"][0]["evidence"]["occurrences"][0]  # type: ignore[index]

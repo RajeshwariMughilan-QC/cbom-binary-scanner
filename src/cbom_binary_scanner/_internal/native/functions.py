@@ -1,38 +1,18 @@
-"""Function boundaries in a stripped native binary, as file-offset ranges.
+"""Function boundaries in stripped native binaries, as file-offset ranges.
 
-**Why this exists.** The constant tiers match instruction immediates — an AES
-round constant, a SHA-256 `K` word — anywhere in the code bytes. One immediate
-on its own is weak evidence: `0x5A827999` turns up in unrelated arithmetic. The
-way capa and IDA make such matches meaningful is to require several of them
-*inside one function*. That needs function boundaries, and a stripped binary
-has thrown away the symbol table that would normally supply them.
+Constant matches mean more when several fall in one function (as capa and
+IDA require), but stripped binaries have no symbol table.
 
-**Why not disassemble.** Recursive-descent function discovery is a large,
-architecture-specific project and is still heuristic. Two metadata sources
-survive stripping on every mainstream toolchain because the *runtime* needs
-them to unwind the stack for exceptions and backtraces:
+Instead of disassembling, use unwind metadata that survives stripping:
+- ELF `.eh_frame`: one FDE per function (`pc_begin`, `pc_range`); on by
+  default in GCC/Clang for x86-64 and AArch64.
+- PE32+ `.pdata`: one `RUNTIME_FUNCTION` per function; mandatory on x64.
+Neither is complete (hand-written asm, x64 leaf functions), but they cover most functions.
 
-- ELF `.eh_frame`: one FDE per function, carrying `pc_begin` and `pc_range`.
-  GCC and Clang emit it by default even for C (`-fasynchronous-unwind-tables`
-  is on for x86-64 and AArch64), and `strip` never removes it.
-- PE32+ `.pdata` (exception directory): one `RUNTIME_FUNCTION` per function
-  (or function fragment) with begin/end RVAs. It is mandatory on x64 Windows.
+Fallback: when neither applies (archive members, PE32, no unwind tables),
+each executable section is one scope. Code is never left with no scopes.
 
-Neither is complete — hand-written assembly may lack CFI, leaf functions on
-x64 Windows may lack a `RUNTIME_FUNCTION` — so the result is "the functions
-the unwinder knows about", which is the large majority in practice.
-
-**The fallback.** Where neither source applies — a relocatable object inside
-a static archive (its FDE `pc_begin` is a relocation target, and a stripped
-archive has lost the symbols those relocations name), PE32, or a binary built
-without unwind tables — each executable section becomes one scope. That is
-coarser, but it is exactly what the matcher does today, so falling back never
-makes anything worse. The contract is that code is never reported as having
-*no* scopes.
-
-Everything here is bounds-checked: malformed input yields fewer scopes, never
-an exception, and both the number of scopes and the records walked are capped
-so a hostile file cannot make the scan hang.
+All reads are bounds-checked and capped; bad input gives fewer scopes, never raises.
 """
 
 from __future__ import annotations
@@ -40,16 +20,12 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from cbom_binary_scanner._internal.dispatch.pe_structure import (
-    PE32_PLUS_MAGIC,
-    parse_pe_headers,
-    rva_to_offset,
-)
-from cbom_binary_scanner._internal.native.ar_archive import is_archive
-from cbom_binary_scanner._internal.native.placement import (
+from cbom_binary_scanner._internal.native.ar_archive import archive_members, is_archive
+from cbom_binary_scanner._internal.native.binary_image import (
+    BinaryImage,
+    ImageKind,
     Section,
-    _sections_elf,
-    sections_of,
+    read_image,
 )
 
 # A real binary has at most a few hundred thousand functions (Chromium's
@@ -62,9 +38,7 @@ _MAX_RECORDS = 4_000_000
 
 _ELF_MAGIC = b"\x7fELF"
 _MZ_MAGIC = b"MZ"
-_AR_MAGIC = b"!<arch>\n"
-_AR_HEADER_SIZE = 60
-_ET_EXEC, _ET_DYN = 2, 3
+_PE32_PLUS_MAGIC = 0x20B
 _IMAGE_FILE_MACHINE_AMD64 = 0x8664
 _EXCEPTION_DIRECTORY = 3
 _RUNTIME_FUNCTION_SIZE = 12
@@ -95,7 +69,7 @@ class FunctionScope:
     end: int
     """Exclusive."""
 
-    source: str  # "eh_frame" | "pdata" | "section"
+    source: str  # "eh_frame" | "pdata" | "section" | "gap" (code no unwind entry covers)
 
 
 @dataclass(frozen=True)
@@ -108,10 +82,9 @@ class _CodeRange:
 
 
 def function_scopes(data: bytes) -> tuple[FunctionScope, ...]:
-    """The function scopes of an ELF, PE or `ar` archive, sorted by start.
+    """Function scopes of an ELF, PE or `ar` archive, sorted by start.
 
-    Never raises: anything unreadable produces fewer scopes, and an unknown
-    format produces none.
+    Never raises; unreadable data gives fewer scopes, unknown formats none.
     """
     try:
         if is_archive(data):
@@ -127,6 +100,24 @@ def function_scopes(data: bytes) -> tuple[FunctionScope, ...]:
         # the "never raises" contract if one of those checks is ever wrong.
         return ()
     return _normalise(scopes)
+
+
+def code_scopes(data: bytes) -> tuple[FunctionScope, ...]:
+    """`function_scopes`, plus executable code no unwind entry covers (`gap` scopes).
+
+    For scanners that must see every byte of code: unwind tables need not
+    describe every function (x64 `.pdata` omits leaf functions; a garble-built Go
+    binary's `.eh_frame` describes 44 stubs out of thousands of functions)."""
+    scopes = function_scopes(data)
+    if not scopes or all(s.source == "section" for s in scopes):
+        return scopes
+    try:
+        image = None if is_archive(data) else read_image(data)
+    except (struct.error, ValueError, IndexError, OverflowError):  # pragma: no cover
+        return scopes
+    if image is None:
+        return scopes
+    return _normalise(_with_gaps(list(scopes), _code_ranges(image.sections, len(data))))
 
 
 # ------------------------------------------------------------------ helpers
@@ -149,6 +140,34 @@ def _section_scopes(ranges: list[_CodeRange]) -> list[FunctionScope]:
     return [FunctionScope(r.start, r.end, "section") for r in ranges]
 
 
+# Uncovered code shorter than this is alignment padding between functions.
+_MIN_GAP = 64
+
+
+def _with_gaps(scopes: list[FunctionScope], ranges: list[_CodeRange]) -> list[FunctionScope]:
+    """`scopes` plus the executable bytes none of them covers, one scope per gap.
+
+    Unwind tables need not describe every function: x64 `.pdata` leaves out leaf
+    functions, and a garble-built Go binary's `.eh_frame` describes 44 runtime
+    stubs out of thousands of functions. Code they leave out must still be
+    scanned, as the whole-section fallback would have."""
+    if not scopes:
+        return _section_scopes(ranges)
+    ordered = sorted(scopes, key=lambda s: s.start)
+    gaps: list[FunctionScope] = []
+    for code in ranges:
+        cursor = code.start
+        for scope in ordered:
+            if scope.end <= cursor or scope.start >= code.end:
+                continue
+            if scope.start - cursor >= _MIN_GAP:
+                gaps.append(FunctionScope(cursor, scope.start, "gap"))
+            cursor = max(cursor, scope.end)
+        if code.end - cursor >= _MIN_GAP:
+            gaps.append(FunctionScope(cursor, code.end, "gap"))
+    return scopes + gaps
+
+
 def _normalise(scopes: list[FunctionScope]) -> tuple[FunctionScope, ...]:
     unique = {(s.start, s.end): s for s in scopes if s.start < s.end}
     ordered = sorted(unique.values(), key=lambda s: (s.start, s.end))
@@ -158,9 +177,7 @@ def _normalise(scopes: list[FunctionScope]) -> tuple[FunctionScope, ...]:
 def _address_to_scope(
     begin: int, length: int, ranges: list[_CodeRange], source: str
 ) -> FunctionScope | None:
-    """Map a virtual-address range onto file offsets, clipped to the one
-    executable section containing its start. A function never legitimately
-    spans two sections, so clipping only trims corrupt lengths."""
+    """Map a virtual-address range to file offsets, clipped to its executable section."""
     if length <= 0:
         return None
     for code in ranges:
@@ -178,17 +195,15 @@ def _address_to_scope(
 
 
 def _elf_scopes(data: bytes) -> list[FunctionScope]:
-    sections, relocatable = _sections_elf(data)
-    ranges = _code_ranges(sections, len(data))
+    image = read_image(data)
+    if image is None:
+        return []
+    ranges = _code_ranges(image.sections, len(data))
     if not ranges:
         return []
     scopes: list[FunctionScope] = []
-    try:
-        e_type = struct.unpack_from("<H" if data[5] == 1 else ">H", data, 16)[0]
-    except struct.error:
-        e_type = 0
-    if not relocatable and e_type in (_ET_EXEC, _ET_DYN):
-        scopes = _eh_frame_scopes(data, sections, ranges)
+    if image.kind in (ImageKind.EXECUTABLE, ImageKind.SHARED):
+        scopes = _eh_frame_scopes(data, image.sections, ranges)
     # Unwind tables that yield nothing (built with -fno-asynchronous-unwind-
     # tables, or corrupt) must not make code disappear from the scan.
     return scopes or _section_scopes(ranges)
@@ -247,8 +262,7 @@ class _EhFrameReader:
         )
 
     def _leb(self, offset: int, *, signed: bool) -> tuple[int, int] | None:
-        """(value, next offset). Capped at 10 bytes: no real field is wider
-        than 64 bits, and an unterminated run must not walk the section."""
+        """Read a LEB128: `(value, next offset)`. Capped at 10 bytes."""
         value = shift = 0
         for index in range(10):
             position = offset + index
@@ -264,10 +278,9 @@ class _EhFrameReader:
         return None
 
     def _encoded(self, offset: int, encoding: int, *, apply: bool) -> tuple[int, int] | None:
-        """Read one DW_EH_PE-encoded value: (value, next offset).
+        """Read one DW_EH_PE-encoded value: `(value, next offset)`.
 
-        ``apply=False`` reads only the value format — `pc_range` uses the
-        FDE encoding's format but is a length, never relocated.
+        `apply=False` reads the format only (used for `pc_range`, a length).
         """
         if encoding == _DW_EH_PE_OMIT:
             return None
@@ -445,25 +458,22 @@ class _EhFrameReader:
 
 
 def _pe_scopes(data: bytes) -> list[FunctionScope]:
-    ranges = _code_ranges(sections_of(data), len(data))
-    if not ranges:
+    image = read_image(data)
+    ranges = [] if image is None else _code_ranges(image.sections, len(data))
+    if image is None or not ranges:
         return []
-    return _pdata_scopes(data, ranges) or _section_scopes(ranges)
+    return _pdata_scopes(data, image, ranges) or _section_scopes(ranges)
 
 
-def _pdata_scopes(data: bytes, ranges: list[_CodeRange]) -> list[FunctionScope]:
-    headers = parse_pe_headers(data)
+def _pdata_scopes(data: bytes, image: BinaryImage, ranges: list[_CodeRange]) -> list[FunctionScope]:
     # PE32 has no `.pdata` (x86 uses frame-based SEH), and ARM64's entries
     # are a different, packed 8-byte format; both take the section fallback.
-    if headers is None or headers.magic != PE32_PLUS_MAGIC:
+    if image.pe_magic != _PE32_PLUS_MAGIC or image.machine != _IMAGE_FILE_MACHINE_AMD64:
         return []
-    (e_lfanew,) = struct.unpack_from("<I", data, 0x3C)
-    if struct.unpack_from("<H", data, e_lfanew + 4)[0] != _IMAGE_FILE_MACHINE_AMD64:
+    if len(image.data_directories) <= _EXCEPTION_DIRECTORY:
         return []
-    if len(headers.data_directories) <= _EXCEPTION_DIRECTORY:
-        return []
-    rva, size = headers.data_directories[_EXCEPTION_DIRECTORY]
-    table = rva_to_offset(rva, headers.sections) if rva and size else None
+    rva, size = image.data_directories[_EXCEPTION_DIRECTORY]
+    table = image.rva_to_offset(rva) if rva and size else None
     if table is None:
         return []
     count = min(size // _RUNTIME_FUNCTION_SIZE, _MAX_RECORDS)
@@ -476,7 +486,7 @@ def _pdata_scopes(data: bytes, ranges: list[_CodeRange]) -> list[FunctionScope]:
         )
         if end <= begin:
             continue
-        start = rva_to_offset(begin, headers.sections)
+        start = image.rva_to_offset(begin)
         if start is None:
             continue
         scope = _clip_offset_range(start, start + (end - begin), ranges, "pdata")
@@ -500,29 +510,20 @@ def _clip_offset_range(
 
 
 def _archive_scopes(data: bytes) -> list[FunctionScope]:
-    """Section scopes for every ELF member, in whole-archive offsets.
+    """One scope per executable section of each ELF member, in archive offsets.
 
-    Members are relocatable objects, so `.eh_frame` is no use (see the module
-    docstring). `_sections_elf` parses a member in place at its body offset,
-    which already yields whole-archive file offsets — exactly what a caller
-    indexing the archive buffer needs.
+    Members are relocatable, so `.eh_frame` cannot be used.
     """
     out: list[FunctionScope] = []
-    cursor = len(_AR_MAGIC)
-    while cursor + _AR_HEADER_SIZE <= len(data) and len(out) < MAX_SCOPES:
-        raw_size = data[cursor + 48 : cursor + 58].decode("ascii", "replace").strip()
-        if not raw_size.isdigit():
+    for member in archive_members(data):
+        if len(out) >= MAX_SCOPES:
             break
-        size = int(raw_size)
-        body = cursor + _AR_HEADER_SIZE
-        if body + size > len(data):
-            break  # truncated: stop at the last complete member
-        if data[body : body + 4] == _ELF_MAGIC:
-            sections, _ = _sections_elf(data, body)
-            for code in _code_ranges(sections, len(data)):
-                # A member's section must not claim bytes past its member.
-                end = min(code.end, body + size)
-                if code.start < end:
-                    out.append(FunctionScope(code.start, end, "section"))
-        cursor = body + size + (size % 2)  # members are 2-byte aligned
+        image = None if member.is_special else read_image(data, member.start, member.size)
+        if image is None:
+            continue
+        for code in _code_ranges(image.sections, len(data)):
+            # A member's section must not claim bytes past its member.
+            end = min(code.end, member.start + member.size)
+            if code.start < end:
+                out.append(FunctionScope(code.start, end, "section"))
     return out

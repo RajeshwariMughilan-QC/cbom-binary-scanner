@@ -1,21 +1,10 @@
-"""Real-binary tests for `pclntab` recovery, across every format version.
+"""`pclntab` tests on real Go binaries, across every format version.
 
-The synthetic tests in `test_go_pclntab.py` prove the parser agrees with the
-layout we *believe* the runtime uses. These prove it agrees with what the Go
-toolchain actually emits, which is a different claim and the one dossier 0002
-says matters: a parser that is wrong about the reserved `textStart` slot still
-produces convincing output on some real binaries, so agreeing with a fixture we
-built ourselves is not evidence.
+Fixtures: the `go` and `gofmt` binaries from each Go release
+(`corpus/scripts/fetch_go_fixtures.py`, checksum-verified against go.dev/dl).
+They live in gitignored `corpus/build/`, so tests skip on a clean checkout.
 
-Fixtures come from `corpus/scripts/fetch_go_fixtures.py` — the Go
-distribution's own `go` and `gofmt` binaries, each compiled by the release that
-ships it, checksum-verified against `go.dev/dl`. They live under
-`corpus/build/` (gitignored), so these tests skip on a clean checkout. Run the
-fetcher to make them execute.
-
-`gofmt` is the negative control: a clean parse that legitimately finds zero
-crypto packages. `go` is the positive one — it links most of the standard
-crypto library for module-checksum verification and proxy TLS.
+`gofmt` is the negative control (no crypto); `go` links most of the crypto library.
 """
 
 from __future__ import annotations
@@ -26,12 +15,16 @@ from pathlib import Path
 import pytest
 
 from cbom_binary_scanner._internal.native.go_pclntab import (
+    _NAMES_NO_ALGORITHM,
+    _PACKAGES,
     GoCryptoKind,
     build_function_index,
     find_pclntab,
+    import_path_form,
     is_go_binary,
     iter_function_names,
     scan_go_symbols,
+    text_start_of,
 )
 
 _GO_CORPUS = Path(__file__).parent.parent.parent.parent / "corpus" / "build" / "go"
@@ -55,9 +48,7 @@ _IDS = [str(e["path"]) for e in _ENTRIES]
 @pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
 @pytest.mark.parametrize("entry", _ENTRIES, ids=_IDS)
 def test_every_format_version_decodes_as_the_manifest_says(entry: dict[str, object]) -> None:
-    """The version matrix. An empty `expected_pclntab_format` means the format
-    is deliberately unsupported (go1.2, i.e. Go <= 1.15) and must be refused
-    rather than half-parsed."""
+    """Each format decodes as the manifest says; an empty format (go1.2) must be refused."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
 
     header = find_pclntab(data)
@@ -75,10 +66,7 @@ def test_every_format_version_decodes_as_the_manifest_says(entry: dict[str, obje
 @pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
 @pytest.mark.parametrize("entry", _ENTRIES, ids=_IDS)
 def test_every_go_binary_is_recognised_as_go(entry: dict[str, object]) -> None:
-    """Including the go1.2-format ones the parser cannot read. "Not a Go
-    binary" and "a Go binary we could not read" are different claims, and only
-    the second is a coverage gap — if this collapses, a Go 1.15 artifact starts
-    reading as "no crypto here", a false negative dressed up as a clean scan."""
+    """Every Go binary, including unreadable go1.2 ones, is recognised as Go."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
 
     assert is_go_binary(data) is True
@@ -89,9 +77,7 @@ def test_every_go_binary_is_recognised_as_go(entry: dict[str, object]) -> None:
     "entry", [e for e in _ENTRIES if e["expected_pclntab_format"]], ids=lambda e: str(e["path"])
 )
 def test_recovered_names_are_plausible_go_symbols(entry: dict[str, object]) -> None:
-    """A misparsed header yields a name table that decodes to garbage, so the
-    cheapest end-to-end check is that the names look like Go symbols and that
-    the runtime ones — present in every Go binary ever linked — are there."""
+    """Recovered names look like Go symbols, including runtime functions."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
     header = find_pclntab(data)
     assert header is not None
@@ -110,9 +96,7 @@ def test_recovered_names_are_plausible_go_symbols(entry: dict[str, object]) -> N
     ids=lambda e: str(e["path"]),
 )
 def test_the_go_tool_yields_its_standard_library_crypto(entry: dict[str, object]) -> None:
-    """`go` verifies module checksums and talks TLS to the module proxy, so
-    these packages are linked into every version of it. Package attribution has
-    to survive the format change, not just header decoding."""
+    """The `go` tool yields its standard-library crypto packages in every format."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
 
     found = {hit.package: hit for hit in scan_go_symbols(data)}
@@ -134,8 +118,7 @@ def test_the_go_tool_yields_its_standard_library_crypto(entry: dict[str, object]
 def test_the_negative_control_parses_cleanly_and_finds_no_crypto(
     entry: dict[str, object],
 ) -> None:
-    """`gofmt` imports no crypto. A parser that hallucinates packages out of a
-    large name table would show up here and nowhere else."""
+    """`gofmt` parses cleanly and has no crypto."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
 
     header = find_pclntab(data)
@@ -147,11 +130,9 @@ def test_the_negative_control_parses_cleanly_and_finds_no_crypto(
 
 @pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
 def test_the_go12_format_is_read_with_function_level_facts() -> None:
-    """Go <= 1.15 uses the go1.2 header (no name-table offset; `_func` offsets
-    relative to the table start). Read since W1 P4 — before that this binary
-    yielded 8 of the 28 algorithms a manual inventory found in it. The
-    function-level table and the optional vendor prefix are what name the
-    RSA schemes, SHA-2 truncations, TLS PRF and the vendored x/crypto AEAD."""
+    """The go1.2 format (Go <= 1.15) is read, with function-level facts.
+
+    Before W1 P4 this binary gave 8 of 28 algorithms found manually."""
     legacy = [e for e in _ENTRIES if e["expected_pclntab_format"] == "go1.2-1.15"]
     assert legacy, "the go1.2-format fixtures are what this test is about"
     go_tool = next(e for e in legacy if e["binary"] == "go")
@@ -169,11 +150,7 @@ def test_the_go12_format_is_read_with_function_level_facts() -> None:
     "entry", [e for e in _ENTRIES if e["expected_pclntab_format"]], ids=lambda e: str(e["path"])
 )
 def test_the_function_index_covers_every_function_in_order(entry: dict[str, object]) -> None:
-    """`functab` changed shape at go1.18 (pointer-sized absolute entries became
-    uint32 offsets from textStart) and so did `_func`'s `nameOff` position.
-    Both are off-by-one-word errors that produce a plausible-looking index, so
-    the check is that the count matches the header and the order is ascending
-    — not merely that something parsed."""
+    """The function index has the header's count, in ascending order."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
     header = find_pclntab(data)
     assert header is not None
@@ -194,10 +171,7 @@ def test_the_function_index_covers_every_function_in_order(entry: dict[str, obje
 def test_an_address_inside_a_function_resolves_to_that_function(
     entry: dict[str, object],
 ) -> None:
-    """The whole point of the index: an address in the middle of a function
-    must name that function, not its neighbour. Probing entry+4 rather than
-    entry itself is deliberate — an off-by-one in the bisect boundary only
-    shows up away from the exact entry point."""
+    """An address inside a function (entry+4) resolves to that function."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
     header = find_pclntab(data)
     assert header is not None
@@ -217,9 +191,7 @@ def test_an_address_inside_a_function_resolves_to_that_function(
 def test_addresses_outside_the_text_segment_resolve_to_nothing(
     entry: dict[str, object],
 ) -> None:
-    """A lookup that cannot be answered must say so. Returning the nearest
-    function for an address in `.rodata` would put a confident, wrong symbol on
-    somebody else's finding."""
+    """Addresses outside the text segment resolve to nothing."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
     header = find_pclntab(data)
     assert header is not None
@@ -239,8 +211,7 @@ def test_addresses_outside_the_text_segment_resolve_to_nothing(
     ids=lambda e: str(e["path"]),
 )
 def test_recovered_crypto_hits_carry_a_resolvable_address(entry: dict[str, object]) -> None:
-    """End to end: the address on a hit must round-trip back through the index
-    to the same function name it was taken from."""
+    """A hit's address resolves back to its own function name."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
     header = find_pclntab(data)
     assert header is not None
@@ -261,25 +232,69 @@ def test_recovered_crypto_hits_carry_a_resolvable_address(entry: dict[str, objec
 @pytest.mark.parametrize(
     "entry", [e for e in _ENTRIES if e["expected_pclntab_format"]], ids=lambda e: str(e["path"])
 )
-def test_the_reserved_text_start_slot_is_populated_in_every_shipped_release(
+def test_the_reserved_text_start_slot_is_written_until_go1_26(
     entry: dict[str, object],
 ) -> None:
-    """Go's runtime source says textStart is "no longer stored as it requires a
-    relocation". Measured across 1.16 through 1.23, that is not yet true of any
-    shipped release: 1.18+ all carry a real base, and 1.16/1.17 do not have the
-    slot at all but store absolute addresses instead. Either way the index ends
-    up absolute. This test is the tripwire for the day that changes — when it
-    fails, `addresses_are_absolute` starts returning False and the degraded
-    path in `build_function_index` becomes live rather than theoretical."""
+    """The `textStart` slot is written in 1.18-1.25 and empty from 1.26.
+
+    1.16/1.17 have no slot. Hence `text_start_of` reads the base from the container."""
     data = (_GO_CORPUS / str(entry["path"])).read_bytes()
     header = find_pclntab(data)
     assert header is not None
 
     if header.go_version in ("go1.2-1.15", "go1.16-1.17"):
         assert header.text_start is None  # no slot in these formats; addresses absolute
+    elif _minor(entry) >= 26:
+        assert header.text_start is None
     else:
         assert header.text_start is not None
 
+
+@pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
+@pytest.mark.parametrize(
+    "entry", [e for e in _ENTRIES if e["expected_pclntab_format"]], ids=lambda e: str(e["path"])
+)
+def test_the_container_text_start_is_the_base_in_every_release(
+    entry: dict[str, object],
+) -> None:
+    """The container's `.text` address is the base in every release."""
+    data = (_GO_CORPUS / str(entry["path"])).read_bytes()
+    header = find_pclntab(data)
+    assert header is not None
+
+    base = text_start_of(data, header)
+    if header.text_start is not None:
+        assert base == header.text_start
     index = build_function_index(data, header)
     assert index is not None
     assert index.addresses_are_absolute is True
+
+
+@pytest.mark.skipif(not _ENTRIES, reason=_MISSING)
+@pytest.mark.parametrize(
+    "entry", [e for e in _ENTRIES if e["expected_pclntab_format"]], ids=lambda e: str(e["path"])
+)
+def test_every_crypto_package_is_either_mapped_or_named_as_naming_nothing(
+    entry: dict[str, object],
+) -> None:
+    """Every crypto package is either mapped or listed as naming nothing.
+
+    Catches moves like go1.24's `crypto/internal/fips140/*` and go1.26's
+    `crypto/hpke`, which silently dropped HKDF, SHAKE and HPKE before."""
+    known = sorted(set(_PACKAGES) | _NAMES_NO_ALGORITHM, key=len, reverse=True)
+    data = (_GO_CORPUS / str(entry["path"])).read_bytes()
+    header = find_pclntab(data)
+    assert header is not None
+    names = iter_function_names(data, header)
+    unaccounted = set()
+    for raw in names:
+        name = import_path_form(raw)
+        if not name.startswith(("crypto/", "crypto.", "golang.org/x/crypto/")):
+            continue
+        if not any(name.startswith(package + ".") for package in known):
+            unaccounted.add(raw)
+    assert sorted(unaccounted)[:5] == []
+
+
+def _minor(entry: dict[str, object]) -> int:
+    return int(str(entry["go_version"]).removeprefix("go").split(".")[1])

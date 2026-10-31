@@ -1,9 +1,6 @@
-"""M4's content-sniffing dispatcher — mirrors `composition/scanner.py`'s
-role as the one place that decides which parser (if any) applies, from real
-content markers rather than trusting a filename extension alone (untrusted
-input, same discipline as every other format sniff in this project).
-Extension is used only as a weak, last-resort hint when content-sniffing
-itself is inconclusive (an ambiguous plain-text file).
+"""M4 dispatcher: choose the parser for a file by its content.
+
+The filename extension is only a fallback hint when the content is ambiguous.
 """
 
 from __future__ import annotations
@@ -183,8 +180,7 @@ def _spring_is_yaml(filename: str, data: bytes) -> bool:
 
 
 def _from_server_config(source: str, result: ServerConfigResult) -> ArtifactConfigResult:
-    """A parser's result as the dispatcher's: an unresolved or cut include is a coverage gap
-    in the inventory, never silence."""
+    """Convert a server-config parser result; unresolved includes become coverage flags."""
     coverage: list[CoverageFlag] = []
     if result.problems:
         coverage.append(CoverageFlag.CONFIG_INCLUDE_UNRESOLVED)
@@ -219,13 +215,11 @@ def _sniff_server_config(
 def find_artifact_config(
     data: bytes, filename: str, include: IncludeContext | None = None
 ) -> ArtifactConfigResult:
-    """Content-sniffs `data` against every M4 format, in order from most to
-    least structurally specific, and returns whichever single format's
-    parser produced results (or an honest "recognized but not parsed"
-    coverage flag). Never trusts `filename` as the primary signal — it is
-    consulted only to disambiguate `.properties` vs `.yml` for Spring Boot's
-    identically-worded `server.ssl.*` keys, and as a last-resort hint for
-    whether an unmatched plain-text file was plausibly config-shaped at all.
+    """Sniff `data` against each M4 format, most specific first, and return the first match.
+
+    Returns parser results or a "recognized but not parsed" coverage flag.
+    `filename` is used only to tell Spring `.properties` from `.yml`, and as a
+    last hint for unmatched plain text.
     """
     if not data:
         return ArtifactConfigResult(findings=(), coverage=())

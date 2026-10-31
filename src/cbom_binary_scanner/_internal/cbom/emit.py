@@ -1,7 +1,4 @@
-"""The public M8 entry point: `emit_cbom()`. Architecture doc §12: "Version
-1.7 is current and 1.6 is still widely consumed, so we emit both, plus
-internal JSON for our own platform."
-"""
+"""Public M8 entry point: `emit_cbom()`, producing CycloneDX 1.7, 1.6 and internal JSON."""
 
 from __future__ import annotations
 
@@ -28,11 +25,10 @@ def emit_cbom(
     serial_number: str | None = None,
     timestamp: str | None = None,
 ) -> CbomOutput:
-    """`serial_number` (a bare UUID string) and `timestamp` (ISO-8601) can
-    be injected by the caller for deterministic output (tests, reproducible
-    builds); real values are generated when omitted — the same "caller owns
-    it, but a sensible real default exists" pattern `scan_artifact` already
-    uses for `temp_dir_factory`/`logger`."""
+    """Emit the CBOM for `result`.
+
+    Pass `serial_number` (bare UUID) and `timestamp` (ISO-8601) for deterministic
+    output; otherwise they are generated."""
     resolved_serial = serial_number if serial_number is not None else str(uuid.uuid4())
     resolved_timestamp = timestamp if timestamp is not None else datetime.now(UTC).isoformat()
     doc = build_cbom_ir(result)

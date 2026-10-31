@@ -12,8 +12,7 @@ from cbom_binary_scanner._internal.native.api_markers import (
 
 
 def test_finds_a_profile_derived_symbol_and_resolves_its_registry_ref() -> None:
-    """X25519 is unique to the CURVE25519 profile's symbols — should resolve
-    directly, not require a hand-maintained name table in this module."""
+    """`X25519` (unique to the CURVE25519 profile) resolves to its registry ref."""
     data = b"junk-prefix-bytes\x00" + b"X25519" + b"\x00junk-suffix-bytes"
     hits = find_api_markers(data)
     assert any(h.marker == "X25519" and h.registry_ref == "curve25519" for h in hits)
@@ -26,9 +25,7 @@ def test_finds_rsa_generate_key_ex_and_resolves_to_rsa_profile() -> None:
 
 
 def test_symbol_shared_by_multiple_profiles_is_not_resolved_to_any_one() -> None:
-    """EC_KEY_new_by_curve_name is listed by secp256r1/secp384r1/secp256k1 —
-    ambiguous among them, so it must NOT appear in the profile-symbol map,
-    and a hit on it must carry registry_ref=None (falls through as generic)."""
+    """`EC_KEY_new_by_curve_name` (several profiles) resolves to no single profile."""
     assert "EC_KEY_new_by_curve_name" not in _PROFILE_SYMBOLS
     data = b"...EC_KEY_new_by_curve_name..."
     hits = find_api_markers(data)
@@ -48,8 +45,7 @@ def test_finds_windows_cng_marker_as_generic_family() -> None:
 
 
 def test_finds_bignum_modexp_marker_as_generic_family() -> None:
-    """Handoff doc §7.4: near-unambiguous asymmetric-crypto marker, but not
-    tied to one specific algorithm."""
+    """The bignum modexp marker is generic (asymmetric, no specific algorithm)."""
     data = b"symtab...BN_mod_exp_mont_consttime...strtab"
     hits = find_api_markers(data)
     assert any(

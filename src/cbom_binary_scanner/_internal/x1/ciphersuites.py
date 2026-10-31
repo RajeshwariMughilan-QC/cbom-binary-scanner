@@ -1,23 +1,13 @@
-"""Resolving a recovered TLS cipher-suite string into the algorithms it names.
+"""Resolve a TLS cipher-suite string into the algorithms it names.
 
-A cipher suite is a *compound* identity: `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
-names four algorithms, and reporting it as one opaque component tells a CBOM
-reader nothing they can act on. Until this module, every place a suite was
-recovered — M4 reading `ciphers` out of an `openssl.cnf`, a `java.security`
-entry or a Spring config, M6 reading `SSL_CIPHER_get_name` off a live
-handshake — stopped at the string.
+`TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256` names four algorithms; reported as one
+string it is not actionable. Used by M4 (config files) and M6 (live handshakes).
 
-The decomposition is vendored, not inferred: parsing a suite name with a
-regex would be guessing at a naming convention that has exceptions
-(`TLS_ECDHE_PSK_WITH_AES_128_CCM_8_SHA256` has a two-token cipher mode and an
-8-bit tag length in the middle of the name), and the authoritative answer is
-published. See `x1/ciphersuites_generated.py`.
+The decomposition is vendored (`x1/ciphersuites_generated.py`), not parsed
+with a regex: names have exceptions such as `..._AES_128_CCM_8_SHA256`.
 
-**Three names per suite, and that is the point.** An `openssl.cnf` says
-`ECDHE-RSA-AES128-GCM-SHA256`; GnuTLS says
-`TLS_ECDHE_RSA_AES_128_GCM_SHA256`; IANA says
-`TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`. All three resolve here, because the
-scanner reads whichever one the artifact happens to contain.
+All three spellings resolve: OpenSSL `ECDHE-RSA-AES128-GCM-SHA256`, GnuTLS
+`TLS_ECDHE_RSA_AES_128_GCM_SHA256`, IANA `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`.
 """
 
 from __future__ import annotations
@@ -48,12 +38,10 @@ _CANONICAL = {
 
 @dataclass(frozen=True)
 class SuiteAlgorithm:
-    """One algorithm a suite names, and the role it plays in it.
+    """One algorithm in a suite and its role.
 
-    `role` is carried because the same algorithm means different things in
-    different positions: RSA as `authentication` is a signature, RSA as
-    `key_exchange` is key transport, and a migration plan treats them
-    differently (the first wants ML-DSA, the second ML-KEM).
+    The role matters: RSA for `authentication` is a signature (-> ML-DSA);
+    RSA for `key_exchange` is key transport (-> ML-KEM).
     """
 
     role: str  # key-exchange | authentication | encryption | hash
@@ -61,29 +49,21 @@ class SuiteAlgorithm:
 
 
 def _normalize(value: str) -> str:
-    """The upstream table separates tokens with spaces (`AES 128 GCM`);
-    hyphens are the conventional spelling everywhere else in this project."""
+    """Replace the upstream table's spaces with hyphens (`AES 128 GCM` -> `AES-128-GCM`)."""
     joined = "-".join(value.split())
     return _CANONICAL.get(joined, joined)
 
 
 def lookup(suite_name: str) -> CipherSuite | None:
-    """The suite a recovered string names, under any of its three spellings.
-
-    Returns `None` for an unknown string rather than attempting to parse it:
-    an unrecognised suite is a coverage fact, and a guessed decomposition
-    would be indistinguishable from a real one downstream.
-    """
+    """The suite a string names, under any of its three spellings; `None` if unknown."""
     return SUITES_BY_NAME.get(suite_name.strip())
 
 
 def decompose(suite_name: str) -> tuple[SuiteAlgorithm, ...]:
-    """Every algorithm a recovered suite string names, or `()` if unknown.
+    """Every algorithm a suite string names, or `()` if unknown.
 
-    A TLS 1.3 suite yields two algorithms, not four: its key exchange and
-    authentication are negotiated separately from the suite and genuinely are
-    not named by it. Reporting them as unknown would be wrong in the other
-    direction — the suite does not fail to say, it has nothing to say.
+    TLS 1.3 suites name only two (cipher and hash); key exchange and
+    authentication are negotiated separately.
     """
     suite = lookup(suite_name)
     if suite is None:

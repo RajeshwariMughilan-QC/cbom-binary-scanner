@@ -1,17 +1,9 @@
-"""JVM bytecode opcode lengths (JVM Specification §6.5) — needed to correctly
-walk a `Code` attribute's instruction stream, which is variable-length and
-has no other way to find instruction boundaries.
+"""JVM opcode lengths and stack effects (JVM Spec §6.5).
 
-This table must be complete for every standard opcode, not just the ones
-`classfile.py` produces rich `Insn` objects for: input bytecode is untrusted
-(a hostile or corrupted `.class` file could contain any byte value), and a
-wrong length for even one opcode desyncs every instruction after it. Three
-opcodes are genuinely variable-length (`tableswitch`, `lookupswitch`,
-`wide`) and are handled by dedicated length functions, not the flat table.
-An opcode outside 0x00-0xc9 (reserved/unassigned in the spec, or a
-compiler-internal pseudo-opcode never emitted to a real class file) stops
-disassembly of that method rather than guessing a length — see
-`classfile.py`'s handling of `None` from `instruction_length`.
+The table covers every standard opcode, because bytecode is untrusted and one
+wrong length desyncs the rest. `tableswitch`, `lookupswitch` and `wide` have
+their own length functions. Opcodes outside 0x00-0xc9 stop disassembly of
+that method.
 """
 
 from __future__ import annotations
@@ -135,9 +127,7 @@ STACK_SHAPE_OPCODES = frozenset({POP, POP2, DUP, DUP_X1, DUP_X2, DUP2, DUP2_X1, 
 
 
 def instruction_length(opcode: int, code: bytes, offset: int) -> int | None:
-    """Returns the byte length of the instruction at `code[offset]` (opcode
-    included), or None if `opcode` isn't a recognized JVM opcode — the
-    caller must stop disassembling rather than guess."""
+    """Byte length of the instruction at `offset`, or `None` if the opcode is unknown."""
     if opcode in _FIXED_LENGTHS:
         return _FIXED_LENGTHS[opcode]
     if opcode == TABLESWITCH:
@@ -271,18 +261,14 @@ _register_effect(0, 1, 0xC9)  # jsr_w
 
 
 def fixed_stack_effect(opcode: int) -> tuple[int, int] | None:
-    """(pops, pushes), in logical values, for every opcode whose effect
-    doesn't depend on additional operand data. Returns `None` for
-    `VARIABLE_STACK_EFFECT_OPCODES` (invoke*/multianewarray — the caller has
-    the decoded `Insn`'s member/dimension data these need) and for `wide`
-    (use `wide_stack_effect` instead, which needs the following byte)."""
+    """`(pops, pushes)` for opcodes with a fixed effect.
+
+    `None` for invoke*/multianewarray (need operand data) and `wide` (use `wide_stack_effect`)."""
     return _STACK_EFFECTS.get(opcode)
 
 
 def wide_stack_effect(code: bytes, offset: int) -> tuple[int, int] | None:
-    """Stack effect of a `wide`-prefixed instruction — same as the widened
-    opcode's own effect (`wide` only changes the *width* of a local-variable
-    index or `iinc` constant, never what gets pushed/popped)."""
+    """Stack effect of a `wide` instruction: the same as the widened opcode."""
     if offset + 2 > len(code):
         return None
     widened_opcode = code[offset + 1]
@@ -292,18 +278,16 @@ def wide_stack_effect(code: bytes, offset: int) -> tuple[int, int] | None:
 def invoke_stack_effect(
     has_this_receiver: bool, argument_count: int, pushes_result: bool
 ) -> tuple[int, int]:
-    """`has_this_receiver` is `False` only for `invokestatic`; the other
-    three invoke forms implicitly pop a receiver. `argument_count` and
-    `pushes_result` (return type isn't `void`) come from the method
-    descriptor, which only the caller (holding the resolved `MemberRef`)
-    has parsed."""
+    """Stack effect of an `invoke*`.
+
+    `has_this_receiver` is False only for `invokestatic`. `argument_count` and
+    `pushes_result` come from the descriptor."""
     pops = argument_count + (1 if has_this_receiver else 0)
     return pops, 1 if pushes_result else 0
 
 
 def multianewarray_stack_effect(code: bytes, offset: int) -> tuple[int, int] | None:
-    """`multianewarray`: index(2) dimensions(1) — pops `dimensions` values
-    (one per array dimension) and pushes the new array reference."""
+    """`multianewarray`: pops `dimensions` counts, pushes the new array."""
     if offset + 4 > len(code):
         return None
     dimensions = code[offset + 3]

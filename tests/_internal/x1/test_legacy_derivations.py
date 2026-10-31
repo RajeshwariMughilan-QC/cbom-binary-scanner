@@ -1,17 +1,7 @@
-"""Phase 3 gate: the legacy/weak-algorithm constants are derived correctly
-*and* actually drive the algorithms they are named after.
+"""Legacy-algorithm constant tests (Phase 3): derived correctly and they drive the real algorithm.
 
-The plan's rule for constants we author ourselves is spec + independent
-recomputation + behavioural check, and the third one is the point of this
-file. Rederiving a table proves only internal consistency — it cannot catch
-attaching SHA-512's IV to the wrong parameter set, or an off-by-one in a
-round-constant index that still produces plausible-looking bytes. So each
-constant here is fed into a complete implementation of its algorithm, whose
-output is compared against `hashlib`: an independent implementation, written
-by other people, shipped with Python.
-
-A single wrong byte anywhere in these tables changes the digest, so these
-tests fail loudly rather than subtly.
+Each constant is used in a full implementation whose output is compared
+with `hashlib`. One wrong byte changes the digest.
 """
 
 from __future__ import annotations
@@ -39,9 +29,7 @@ _MD5_SHIFTS = (
 
 
 def _md5_from_table(message: bytes, table: list[int]) -> str:
-    """A complete MD5 (RFC 1321 §3.4) whose only constants are the ones under
-    test. Everything else — padding, the round functions, the shift amounts —
-    is structural and defined by the RFC."""
+    """Full MD5 (RFC 1321 §3.4) using only the constants under test."""
     state = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476]
     padded = bytearray(message)
     padded.append(0x80)
@@ -81,8 +69,7 @@ _KECCAK_ROTATIONS = (
 
 
 def _keccak_f1600(lanes: list[list[int]], round_constants: list[int]) -> None:
-    """Keccak-f[1600] (FIPS 202 §3.3) operating in place. Only the round
-    constants come from the profile; theta/rho/pi/chi are structural."""
+    """In-place Keccak-f[1600] (FIPS 202 §3.3) using the profile's round constants."""
     for rc in round_constants:
         parity = [
             lanes[x][0] ^ lanes[x][1] ^ lanes[x][2] ^ lanes[x][3] ^ lanes[x][4] for x in range(5)
@@ -160,9 +147,7 @@ def test_the_md5_table_has_the_shape_rfc_1321_defines() -> None:
     [b"", b"abc", b"The quick brown fox jumps over the lazy dog", bytes(range(256)) * 3],
 )
 def test_md5_built_from_the_derived_table_matches_hashlib(message: bytes) -> None:
-    """The behavioural gate: `hashlib.md5` is an independent implementation, so
-    agreement proves the derived constants are MD5's, not merely
-    self-consistent."""
+    """MD5 built from the derived table matches `hashlib.md5`."""
     table = _table_words(_marker("md5", "t_table"), 4)
 
     assert _md5_from_table(message, table) == hashlib.md5(message).hexdigest()  # noqa: S324
@@ -187,9 +172,7 @@ def test_sha3_256_built_from_the_derived_constants_matches_hashlib(message: byte
 
 
 def test_the_keccak_constants_are_attached_to_the_permutation_not_a_variant() -> None:
-    """SHA3-224/256/384/512, SHAKE128 and SHAKE256 share these bytes exactly, so
-    attributing a match to any one of them would claim an output length the
-    constant cannot prove. The variants carry OIDs and API symbols instead."""
+    """Keccak constants belong to the permutation profile, not a SHA-3 variant."""
     owners = [
         p.registry_ref
         for p in ALL_PROFILES
@@ -207,9 +190,7 @@ def test_the_keccak_constants_are_attached_to_the_permutation_not_a_variant() ->
 
 
 def test_the_aes_sbox_is_attached_to_the_family_not_to_a_key_size() -> None:
-    """Same principle, applied to a constant that was previously
-    over-attributed: AES-128, AES-192 and AES-256 share one S-box, so a match
-    proves AES and nothing about the key size or mode."""
+    """The AES S-box belongs to the AES family, not a key size."""
     # Matched on the S-box *bytes*, not on the marker name: "sbox" is a
     # perfectly good name for any substitution table, and Camellia's profile
     # now uses it too. Keying the check on the name made this test assert
@@ -236,22 +217,9 @@ def test_every_new_profile_states_its_sources(registry_ref: str) -> None:
 
 @pytest.mark.parametrize("registry_ref", ["rc4", "des-ede3-cbc"])
 def test_profiles_without_constants_say_why_in_their_sources(registry_ref: str) -> None:
-    """An empty marker set must read as a decision, not an oversight.
+    """Profiles with no constants explain why in their sources.
 
-    The two reasons differ, and each is stated in the profile: RC4 has no
-    constants to match at all, and 3DES's published tables were *measured
-    absent* from every corpus artifact, so a marker built from them could
-    never fire.
-
-    Blowfish was the third case here — "present, merely unscheduled" — until
-    Phase D imported the table from capa and confirmed it in the corpus. It
-    is deliberately not replaced with another profile: the point of this test
-    is the explanations, and inventing a new gap to keep the count would
-    invert it.
-
-    A measurement is the strongest form this explanation can take, which is
-    why `measured` counts here — the assertion is that the absence is
-    explained, not that it is phrased a particular way.
+    RC4 has none; 3DES tables were measured absent from the corpus.
     """
     profile = next(p for p in ALL_PROFILES if p.registry_ref == registry_ref)
     joined = " ".join(profile.sources).lower()

@@ -1,0 +1,159 @@
+{
+ "file": "gccgo9_O2_dynlibgo",
+ "scanned_seconds": 0.8,
+ "findings": [
+  {
+   "name": "salsa20-family",
+   "type": "algorithm",
+   "confidence": "medium",
+   "primitive": "stream-cipher",
+   "locations": [
+    "gccgo9_O2_dynlibgo!.text"
+   ]
+  },
+  {
+   "name": "aes",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "AES",
+   "primitive": "block-cipher",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "ecdsa",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "ECDSA",
+   "primitive": "signature",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "secp256r1",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "key-agree",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "hmac",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "mac",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "md5",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "MD5",
+   "primitive": "hash",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "csprng",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "drbg",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "rc4",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "RC4",
+   "primitive": "stream-cipher",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "rsa",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "pke",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "sha-1",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "SHA-1",
+   "primitive": "hash",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "sha-256",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "sha-512",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "SHA-2",
+   "primitive": "hash",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "des",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "DES",
+   "primitive": "block-cipher",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "dsa",
+   "type": "algorithm",
+   "confidence": "high",
+   "family": "DSA",
+   "primitive": "signature",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "tls",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "other",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  },
+  {
+   "name": "x.509",
+   "type": "algorithm",
+   "confidence": "high",
+   "primitive": "other",
+   "locations": [
+    "gccgo9_O2_dynlibgo"
+   ]
+  }
+ ]
+}

@@ -1,37 +1,23 @@
 #!/usr/bin/env python3
-"""Parses cipher/hash constant tables out of the vendored specifications —
-GENERATES `x1/primitive_tables_generated.py`.
+"""Generate `x1/primitive_tables_generated.py` from the vendored specifications (dossier 0007).
 
-Dossier: `docs/research/0007-primitive-constant-tables.md`.
+Reaches tables that `generate_cipher_tables.py` cannot (no symbol in a
+stripped build, e.g. OpenSSL's SEED, RC2, ARIA). Parses each table from the
+spec text (`vendor/ietf-cipher-specs/`), derives other layouts, and with
+`--corpus` requires each layout to occur in a real build; tables found in no
+build are not emitted.
 
-**Why this exists.** The X1 constant standard forbids trusting hex typed from
-memory. `generate_cipher_tables.py` reads tables out of compiled builds by
-symbol; that route cannot reach a table whose build has no symbol for it
-(a stripped OpenSSL's SEED, RC2 or ARIA tables) and proves only that two
-programs agree. This generator starts from the *specification text*
-(`vendor/ietf-cipher-specs/`), parses the table, derives every other layout
-arithmetically, and then — when `corpus/build` is present — requires each
-layout it declares to occur in a real build. A table that no build contains is
-a false negative wearing a clean scan, and is not emitted.
+Sources, most trusted first:
+1. Tables printed in an RFC: RC2 PITABLE, SEED S0/S1, ARIA SB2/SB4, Camellia
+   SBOX1, GOST 28147-89 / R 34.11-94 sets, Streebog/Kuznyechik pi, Magma pi',
+   BLAKE2 SIGMA, SM3 IV. Parsed, never retyped.
+2. Constants with an arithmetic definition, computed and compared with the
+   RFC: ARIA key constants (1/pi), Camellia Sigma (prime square roots), SEED
+   SS-boxes (RFC 4269 §2.2).
+3. Whirlpool (ISO/IEC 10118-3): S-box built from three 4-bit mini-boxes (48
+   typed nibbles), which must match 8 compiled copies and the test digests.
 
-Sources of truth, in order of how much they are trusted:
-
-1. A table printed in an RFC (RC2 PITABLE, SEED S0/S1, ARIA SB2/SB4, Camellia
-   SBOX1, GOST 28147-89 / R 34.11-94 parameter sets, Streebog and Kuznyechik
-   pi, Magma pi', BLAKE2 SIGMA, SM3 IV). Parsed, never retyped.
-2. A constant with an arithmetic definition, computed here and compared with
-   the RFC's printed value: ARIA's key constants (fractional bits of 1/pi),
-   Camellia's Sigma (square roots of the first primes), SEED's SS-boxes
-   (RFC 4269 section 2.2, from S0/S1 and the masks).
-3. Whirlpool, which is ISO/IEC 10118-3 and not an RFC: its S-box is built from
-   the specification's three 4-bit mini-boxes and then must equal the table in
-   the builds. The mini-boxes are 48 nibbles typed here, but a wrong nibble
-   cannot survive the equality check against 8 independent compiled copies of
-   the full table, nor `tests/.../test_primitive_tables.py`'s digests.
-
-Behavioural known-answer tests live in the test suite (RC2, SEED, Camellia, SM3,
-BLAKE2, Whirlpool against independent implementations); they import the tables
-this script writes.
+Known-answer tests (RC2, SEED, Camellia, SM3, BLAKE2, Whirlpool) are in the test suite.
 
     python scripts/generate_primitive_tables.py             # write
     python scripts/generate_primitive_tables.py --check     # CI staleness gate
@@ -54,12 +40,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def _load_derivations() -> Any:
-    """Load `x1/derivations.py` by path.
-
-    Importing it as a package member would import `x1/profiles.py`, which imports the
-    file this script writes — so a stale output file would stop the script that is
-    meant to repair it.
-    """
+    """Load `x1/derivations.py` by path, so a stale output file cannot break this script."""
     path = REPO_ROOT / "src" / "cbom_binary_scanner" / "_internal" / "x1" / "derivations.py"
     spec = importlib.util.spec_from_file_location("_x1_derivations_standalone", path)
     assert spec is not None and spec.loader is not None
@@ -99,11 +80,10 @@ def _is_page_break(line: str) -> bool:
 def _numbers(
     text: str, anchor: str, count: int, *, base: int, label: str = "none"
 ) -> list[int] | None:
-    """The `count` numbers of the table that follows `anchor`, or None.
+    """The `count` numbers of the table after `anchor`, or `None`.
 
-    Tries each occurrence of the anchor and takes the first that yields
-    *exactly* `count` contiguous values (page breaks inside a table are
-    skipped), so a prose mention of the anchor cannot half-parse into a table.
+    Tries each occurrence of `anchor` and takes the first giving exactly
+    `count` values (page breaks skipped), so prose mentions are ignored.
     """
     token = re.compile(r"[0-9a-fA-F]{2}" if base == 16 else r"[0-9]{1,3}")
     for found in re.finditer(re.escape(anchor), text):

@@ -1,7 +1,7 @@
-"""Edge branches of the two modules the `coverage-gaps` branch added first
-(`native/functions.py` and `native/instruction_constants.py`) that the corpus and
-synthetic-section tests do not reach: image-architecture detection for every
-container, and the DWARF encodings an `.eh_frame` reader must refuse rather than guess."""
+"""Edge cases for `functions.py` and `instruction_constants.py`.
+
+Covers architecture detection for every container and the DWARF encodings
+an `.eh_frame` reader must refuse."""
 
 from __future__ import annotations
 

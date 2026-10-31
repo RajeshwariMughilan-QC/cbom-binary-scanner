@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
-"""Phase M — how much of what we find can we actually point at?
+"""Phase M: how many findings can we point at? (docs/plans/localization-first-native-tiers.md)
 
-The gate for everything after L3 (see
-`docs/plans/localization-first-native-tiers.md`). The objective is not "does
-this artifact contain cryptography" but "where is it, so it can be migrated",
-and the phases L1-L3 exist to close that gap without a disassembler. This
-measures how far they got, per artifact class, so the decision about Ghidra is
-made against a number rather than an intuition.
-
-Read it as: the **residue** — findings with no function and no cross-reference,
-in artifact classes where no cheaper route exists — is N1's real scope. If the
-residue is small, N1 is an optional enrichment step rather than a tier, which
-is the open question `docs/plans/native-tiers-n1-n4-n5-n6.md` raised about
-making a JVM a deployment dependency.
+Measures, per artifact class, how far L1-L3 locate findings without a
+disassembler. The residue (findings with no function and no
+cross-reference) is the real scope for N1 (Ghidra); if it is small, N1 is
+optional (see docs/plans/native-tiers-n1-n4-n5-n6.md).
 
     python scripts/localization_report.py [--markdown]
 """
@@ -52,13 +44,7 @@ class Bucket:
 
 
 def _classify(path: Path) -> str:
-    """Artifact classes that differ in which localization routes are available.
-
-    The split is by *what the container offers*, not by file extension: a
-    stripped archive has sections but no symbols, so it can reach L1 and never
-    L2, and lumping it with an unstripped one would hide exactly the residue
-    this report exists to size.
-    """
+    """Artifact class by localization routes (e.g. stripped archives reach L1 but not L2)."""
     name = path.name
     if name.endswith(".stripped.a"):
         return "ELF archive, stripped"

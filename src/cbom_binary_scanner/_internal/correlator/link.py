@@ -1,15 +1,9 @@
-"""Rule 4 ("resolve cross-module references") — the JVM-native bridge, and
-"unique to our design" per the architecture doc (§11). `pipeline.py` already
-matches a JVM class's `System.loadLibrary` call against a sibling `.so`/
-`.dll` in the same containment unit and scans that sibling through the
-ordinary NATIVE routing path (`CoverageFlag.NATIVE_DELEGATION_RESOLVED` —
-`detail` is `"<delegating class> -> <matched sibling containment path>"`).
-What's missing until this module is the actual *link*: today the JVM-side
-finding ("this class declares a native method") and the M3 evidence found
-in that specific matched file sit in the evidence list as two unrelated
-records. This module finds both sides by that detail string and connects
-them via `CryptographicAsset.corroborating_evidence_ids` — a real,
-cross-module corroboration, not just "the file happened to get scanned."
+"""Rule 4: link JVM native methods to the native library they load (architecture doc §11).
+
+`pipeline.py` matches `System.loadLibrary` to a sibling `.so`/`.dll` and
+records `NATIVE_DELEGATION_RESOLVED` with detail `"<class> -> <path>"`.
+This module connects the two sides through
+`CryptographicAsset.corroborating_evidence_ids`.
 """
 
 from __future__ import annotations
@@ -24,10 +18,9 @@ _DELEGATION_DETAIL_SEPARATOR = " -> "
 
 
 def _parse_resolved_delegations(coverage: tuple[CoverageRecord, ...]) -> list[tuple[str, str]]:
-    """Every `(delegating_class_name, matched_containment_path)` pair
-    encoded in a `NATIVE_DELEGATION_RESOLVED` record's `detail` — silently
-    skips a record whose `detail` doesn't parse (malformed input is never a
-    crash), since a missed link degrades to "not corroborated," not wrong."""
+    """`(class_name, containment_path)` pairs from `NATIVE_DELEGATION_RESOLVED` details.
+
+    Unparseable details are skipped."""
     pairs: list[tuple[str, str]] = []
     for record in coverage:
         if record.flag is not CoverageFlag.NATIVE_DELEGATION_RESOLVED or not record.detail:

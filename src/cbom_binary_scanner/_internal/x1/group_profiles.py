@@ -1,15 +1,12 @@
-"""W5 second slice (dossier 0012): finite-field DH groups and Twofish.
+"""Finite-field DH groups and Twofish profiles (W5, dossier 0012).
 
-Kept out of `profiles.py` so the generated data and the profiles built from it live
-together; the scanners concatenate `GROUP_PROFILES` with `ALL_PROFILES`.
+Separate from `profiles.py`; scanners combine `GROUP_PROFILES` with `ALL_PROFILES`.
 
-**DH groups are group-level identities.** A whole prime proves finite-field DH over that
-group (`ffdhe2048`, `modp-group-15`), not the protocol around it — IKE, TLS and SSH all use
-MODP-2048. Each prime and its subgroup order q = (p - 1) / 2 are informative constants
-in the sense of commit 4708fc2 (the generator refuses a structured one), so each stands
-on its own; g = 2 is below the N3b width floor and is never a pattern. Only whole
-values are matched: the MODP primes share a long pi prefix, so a prefix would name
-every size at once.
+- A DH prime identifies the group (`ffdhe2048`, `modp-group-15`), not the
+  protocol (IKE, TLS and SSH all use MODP-2048).
+- Each prime p and q = (p - 1) / 2 are matched independently; g = 2 is too
+  small to scan.
+- Only whole values are matched: MODP primes share a long pi prefix.
 """
 
 from __future__ import annotations

@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\caption{Lane ablation (answer key v1, all \nInputs{} inputs). Each configuration re-runs the unmodified correlator on captured evidence with lanes removed. $\Delta$ is the change in overall algorithm-level recall against the full system; the right block gives algorithm-level recall per slice.}\label{tab:ablation}
+\centering\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Overall, algorithm level} & \multicolumn{5}{c}{Recall by slice} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-10}
+Configuration & P & R & $F_1$ & $\Delta$R & native-const. & native-sym. & JVM API & certs & stripped \\
+\midrule
+Full system & 0.50 & 0.66 & 0.57 & -- & 0.74 & 0.78 & 0.42 & 0.50 & 0.67 \\
+$-$ names & 0.66 & 0.32 & 0.43 & -0.34 & 0.35 & 0.36 & 0.42 & 0.47 & 0.30 \\
+$-$ constant tables & 0.51 & 0.62 & 0.56 & -0.04 & 0.69 & 0.74 & 0.42 & 0.50 & 0.61 \\
+$-$ instruction constants & 0.50 & 0.66 & 0.57 & -0.00 & 0.74 & 0.78 & 0.42 & 0.50 & 0.66 \\
+$-$ managed bytecode & 0.49 & 0.63 & 0.55 & -0.03 & 0.74 & 0.78 & 0.01 & 0.50 & 0.67 \\
+$-$ artefacts \& config & 0.49 & 0.63 & 0.55 & -0.03 & 0.74 & 0.78 & 0.42 & 0.05 & 0.67 \\
+$-$ library composition & 0.50 & 0.66 & 0.57 & -0.00 & 0.74 & 0.78 & 0.42 & 0.50 & 0.67 \\
+$-$ capability constraint & 0.50 & 0.66 & 0.57 & +0.00 & 0.74 & 0.78 & 0.42 & 0.50 & 0.67 \\
+\midrule
+names only & 0.49 & 0.56 & 0.52 & -0.11 & 0.68 & 0.74 & 0.00 & 0.04 & 0.60 \\
+constant tables only & 0.66 & 0.22 & 0.33 & -0.45 & 0.30 & 0.30 & 0.00 & 0.03 & 0.25 \\
+instruction constants only & 0.52 & 0.06 & 0.11 & -0.60 & 0.08 & 0.08 & 0.00 & 0.00 & 0.07 \\
+\bottomrule
+\end{tabular}
+\end{table*}
