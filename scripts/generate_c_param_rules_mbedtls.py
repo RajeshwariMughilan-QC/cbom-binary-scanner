@@ -1355,6 +1355,14 @@ def build_rules(
             own = _common([x for r in members if (x := per_release[r.name]) is not None])
             if own is None:
                 continue
+            # An argument whose table this family lacks (2.28's mbedtls_ssl_config has no
+            # version fields) is not read there: its family rule says so instead of leaving the
+            # unscoped rule to count it as an argument that gave no value.
+            readable = tuple(
+                a for a in own[0] if all(tabled.get(t, {}).get(family) for t in _table_key(a[2]))
+            )
+            if readable != own[0]:
+                own = (readable, own[1])
             decoders = {d for _, _, d, _ in own[0]}
             differs = own != fallback or any(
                 tabled.get(t, {}).get(family) != tabled.get(t, {}).get(ANY)

@@ -3768,10 +3768,6 @@ operation = "verify"
 symbols = ["mbedtls_pk_verify_ext"]
 library_abi = ["mbedtls-4.0"]
 [[rule.param]]
-arg = 1
-field = "algorithm"
-decode = "mbedtls_pk:mbedtls-4.0"
-[[rule.param]]
 arg = 3
 field = "hash_algorithm"
 decode = "mbedtls_md:mbedtls-4.0"
@@ -3782,10 +3778,6 @@ origin = "mbedtls-headers"
 operation = "verify"
 symbols = ["mbedtls_pk_verify_ext"]
 library_abi = ["mbedtls-4.1+4.2"]
-[[rule.param]]
-arg = 1
-field = "algorithm"
-decode = "mbedtls_pk:mbedtls-4.1+4.2"
 [[rule.param]]
 arg = 3
 field = "hash_algorithm"
@@ -4580,14 +4572,6 @@ operation = "config"
 symbols = ["mbedtls_ssl_setup"]
 library_abi = ["mbedtls-2.16"]
 note = "the versions the inline setters stored into a mbedtls_ssl_config on the stack"
-[[rule.param]]
-arg = 2
-field = "tls_versions"
-decode = "mbedtls_ssl_config_min:mbedtls-2.16"
-[[rule.param]]
-arg = 2
-field = "tls_versions"
-decode = "mbedtls_ssl_config_max:mbedtls-2.16"
 
 [[rule]]
 id = "mbedtls.mbedtls_ssl_setup@mbedtls-2.28"
@@ -4597,14 +4581,6 @@ operation = "config"
 symbols = ["mbedtls_ssl_setup"]
 library_abi = ["mbedtls-2.28"]
 note = "the versions the inline setters stored into a mbedtls_ssl_config on the stack"
-[[rule.param]]
-arg = 2
-field = "tls_versions"
-decode = "mbedtls_ssl_config_min:mbedtls-2.28"
-[[rule.param]]
-arg = 2
-field = "tls_versions"
-decode = "mbedtls_ssl_config_max:mbedtls-2.28"
 
 [[rule]]
 id = "mbedtls.mbedtls_ssl_setup@mbedtls-3.0"
@@ -4614,14 +4590,6 @@ operation = "config"
 symbols = ["mbedtls_ssl_setup"]
 library_abi = ["mbedtls-3.0"]
 note = "the versions the inline setters stored into a mbedtls_ssl_config on the stack"
-[[rule.param]]
-arg = 2
-field = "tls_versions"
-decode = "mbedtls_ssl_config_min:mbedtls-3.0"
-[[rule.param]]
-arg = 2
-field = "tls_versions"
-decode = "mbedtls_ssl_config_max:mbedtls-3.0"
 
 [[rule]]
 id = "mbedtls.mbedtls_ssl_setup@mbedtls-3.1"
@@ -4631,14 +4599,6 @@ operation = "config"
 symbols = ["mbedtls_ssl_setup"]
 library_abi = ["mbedtls-3.1"]
 note = "the versions the inline setters stored into a mbedtls_ssl_config on the stack"
-[[rule.param]]
-arg = 2
-field = "tls_versions"
-decode = "mbedtls_ssl_config_min:mbedtls-3.1"
-[[rule.param]]
-arg = 2
-field = "tls_versions"
-decode = "mbedtls_ssl_config_max:mbedtls-3.1"
 
 [[rule]]
 id = "mbedtls.mbedtls_ssl_conf_ciphersuites"

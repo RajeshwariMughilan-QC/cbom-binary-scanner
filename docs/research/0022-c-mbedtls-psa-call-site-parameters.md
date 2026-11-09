@@ -1,7 +1,6 @@
 # 0022 — C call-site parameters, mbedTLS and PSA Crypto: one rules file, three ABIs
 
-**Written:** 2026-11-05; built and measured 2026-11-05 .. 2026-11-09. **Status:** done (section 9); real-program numbers
-to follow. **For:** the optional
+**Written:** 2026-11-05; built and measured 2026-11-05 .. 2026-11-09. **Status:** done (section 9). **For:** the optional
 `--ghidra` pass (`params/`), workstream W3 of `docs/plans/call-site-parameters-other-languages.md`,
 first library: which algorithm, key size, curve, hash, mode, padding, KDF cost and TLS versions /
 suites / groups a native binary's calls into mbedTLS (`libmbedcrypto`, `libmbedtls`) and the PSA
@@ -288,12 +287,38 @@ What the binaries forced, each fixed in the engine and covered by a test (sectio
 m06 at -O2 before). Also fixed while running: a Ghidra timeout on Windows could crash the
 caller when Java still held a scratch file (`ghidra_runner.py`, cleanup is now best-effort).
 
-### 9.3 Real programs (no truth; `real.py --dir real-mbedtls`)
+### 9.3 Real programs (no truth; `real.py --dir real-mbedtls`, 2026-11-09)
 
-18 Ubuntu 24.04 programs linking mbedTLS 2.28.8 (shadowsocks-libev, privoxy, librist, nng,
-micropython, lighttpd `mod_mbedtls`, neko `ssl.ndll`, libbctoolbox, supertuxkart, fldigi,
-bibledit, haxe, parsec, mongrel2, ncbi-vdb, dislocker, ...). Run in progress at the time of
-writing (13-15 min per program); numbers to be added here.
+18 Ubuntu 24.04 programs linking mbedTLS 2.28.8, fetched with `apt-get download` and unpacked
+with `dpkg-deb -x` (nothing installed). All 18 were detected as family `mbedtls-2.28` from their
+sonames. 15 ran (35 s - 89 min each; `libshadowsocks-libev` alone 89 min). `haxe` (21 MB) hit
+the 30-minute limit; `supertuxkart` (14 MB) failed inside Ghidra's import, before the script
+ran. `parsec` and `ristsender` call no mbedTLS function themselves (`ristsender` uses it through
+`librist`), so they have no call sites.
+
+**180 call sites; of the 149 arguments a rule reads, a value for 76 (51%).** The values were
+reviewed for plausibility:
+- AES-128 / 192 / 256 keys, GCM;
+- RC4-128 and MD5 (shadowsocks' legacy `rc4-md5` method);
+- RSA-2048 / 3072 with PKCS#1 v1.5;
+- SHA-1 / 256 / 384 / 512;
+- PBKDF2 at 1024 iterations;
+- TLS 1.2 / 1.3 and one ECDHE-ECDSA-AES256-GCM suite.
+
+No zero sizes, no impossible values.
+
+- (a) Unclassified: 1 call, `mbedtls_ssl_config_defaults` where Ghidra recovered no
+  arguments, so TLS and DTLS could not be told apart. It is reported, not guessed.
+- (b) Unread arguments, ranked. The top ones are run-time values: HMAC and cipher keys whose
+  length comes from a variable (`md_hmac` 10, `gcm_setkey` 5, `cipher_setkey` 5), HKDF salt
+  and output sizes from parameters (6, 5), and suite lists built at run time (6). These hit the
+  same engine limit as dossiers 0020 / 0021: values loaded from memory are not followed.
+- Found and fixed from this list: 11 `mbedtls_ssl_setup` calls were counted as unread TLS
+  versions, but 2.28's `mbedtls_ssl_config` has no version fields (2.28 sets them through
+  `mbedtls_ssl_conf_min/max_version`, which are read). The generator now drops an argument from
+  a family's rule when that family lacks the argument's table; the count went from 160 to 149.
+  No value changed, and the corpus score is unchanged.
+- Found and fixed while running: a Ghidra timeout on Windows crashed the caller (section 9.2).
 
 ### What is not covered, and why
 
@@ -304,3 +329,5 @@ writing (13-15 min per program); numbers to be added here.
 - `mbedtls_ssl_conf_sig_algs`: no rule (section 8).
 - Post-quantum through PSA: TF-PSA-Crypto defines no ML-KEM / ML-DSA yet (section 6); LMS
   through mbedTLS's own API is covered (m09, 26/26).
+- Very large programs: Ghidra's import or analysis can exceed the time or memory budget
+  (`haxe`, `supertuxkart`): reported as `timeout` / `failed`, never as "no crypto".
