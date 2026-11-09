@@ -1,0 +1,328 @@
+# JVM call-site parameter rules written for this scanner (schema: params/schema.py, dossier 0023).
+#
+# jvm_rules_pqca.toml is generated from sonar-cryptography's Java rules and CrySL. The rules below
+# cover APIs neither reads: Android's keystore builders (from the knowledge base's
+# android-keystore rows) and the JSSE setters sonar has only for SSLServerSocket.
+# Symbols: JVM internal name + method; `arity`: the overload's parameter count; `arg` from 1.
+
+# --- Android keystore: KeyGenParameterSpec.Builder / KeyProtection.Builder ----------------------
+
+[[rule]]
+id = "qcv.jvm.android.keygen_builder.key_size"
+origin = "qclairvoyance"
+symbols = ["android/security/keystore/KeyGenParameterSpec$Builder.setKeySize"]
+arity = 1
+operation = "keygen"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.jvm.android.builder.block_modes"
+origin = "qclairvoyance"
+symbols = [
+    "android/security/keystore/KeyGenParameterSpec$Builder.setBlockModes",
+    "android/security/keystore/KeyProtection$Builder.setBlockModes",
+]
+arity = 1
+note = "KeyProperties.BLOCK_MODE_* (\"GCM\", \"CBC\", \"CTR\", \"ECB\"); varargs: every mode the key may use"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "jca_mode_name"
+
+[[rule]]
+id = "qcv.jvm.android.builder.encryption_paddings"
+origin = "qclairvoyance"
+symbols = [
+    "android/security/keystore/KeyGenParameterSpec$Builder.setEncryptionPaddings",
+    "android/security/keystore/KeyProtection$Builder.setEncryptionPaddings",
+]
+arity = 1
+note = "KeyProperties.ENCRYPTION_PADDING_* (\"NoPadding\", \"PKCS7Padding\", \"OAEPPadding\", \"PKCS1Padding\")"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "jca_padding_name"
+
+[[rule]]
+id = "qcv.jvm.android.builder.signature_paddings"
+origin = "qclairvoyance"
+symbols = [
+    "android/security/keystore/KeyGenParameterSpec$Builder.setSignaturePaddings",
+    "android/security/keystore/KeyProtection$Builder.setSignaturePaddings",
+]
+arity = 1
+note = "KeyProperties.SIGNATURE_PADDING_RSA_PSS (\"PSS\") / _RSA_PKCS1 (\"PKCS1\")"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "jca_padding_name"
+
+[[rule]]
+id = "qcv.jvm.android.builder.digests"
+origin = "qclairvoyance"
+symbols = [
+    "android/security/keystore/KeyGenParameterSpec$Builder.setDigests",
+    "android/security/keystore/KeyProtection$Builder.setDigests",
+]
+arity = 1
+note = "KeyProperties.DIGEST_* (\"SHA-256\", ...): the digests the key may be used with"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash_name"
+
+# --- JSSE: what sonar reads on SSLServerSocket, on SSLSocket, SSLEngine and SSLParameters -------
+
+[[rule]]
+id = "qcv.jvm.jsse.enabled_protocols"
+origin = "qclairvoyance"
+symbols = [
+    "javax/net/ssl/SSLSocket.setEnabledProtocols",
+    "javax/net/ssl/SSLEngine.setEnabledProtocols",
+]
+arity = 1
+operation = "config"
+algorithm = "TLS"
+[[rule.param]]
+arg = 1
+field = "tls_versions"
+decode = "jca_tls_protocol"
+
+[[rule]]
+id = "qcv.jvm.jsse.enabled_cipher_suites"
+origin = "qclairvoyance"
+symbols = [
+    "javax/net/ssl/SSLSocket.setEnabledCipherSuites",
+    "javax/net/ssl/SSLEngine.setEnabledCipherSuites",
+    "javax/net/ssl/SSLParameters.setCipherSuites",
+]
+arity = 1
+operation = "config"
+algorithm = "TLS"
+[[rule.param]]
+arg = 1
+field = "cipher_suites"
+decode = "jca_cipher_suites"
+
+# --- KeyStore: the container format is the call's algorithm, as the identification finding has it
+
+[[rule]]
+id = "qcv.jvm.keystore.get_instance"
+origin = "qclairvoyance"
+symbols = ["java/security/KeyStore.getInstance"]
+note = "KeyStore.getInstance(type[, provider]): JKS, PKCS12, AndroidKeyStore ..."
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+# --- Arguments neither source reads ---------------------------------------------------------------
+
+[[rule]]
+id = "qcv.jvm.named_parameter_spec"
+origin = "qclairvoyance"
+symbols = ["java/security/spec/NamedParameterSpec.<init>"]
+arity = 1
+note = "NamedParameterSpec(\"X25519\" | \"X448\" | \"Ed25519\" | \"ML-KEM-768\" ...): the curve or parameter set"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "jca_curve"
+
+[[rule]]
+id = "qcv.jvm.kem.get_instance"
+origin = "qclairvoyance"
+symbols = ["javax/crypto/KEM.getInstance"]
+operation = "encapsulate"
+note = "Java 21 KEM.getInstance(\"DHKEM\" | \"ML-KEM\" ...)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+# --- Decision points that carry no parameter the schema records: read, so not a gap -------------
+
+[[rule]]
+id = "qcv.jvm.no_parameter"
+origin = "qclairvoyance"
+symbols = [
+    "java/security/SecureRandom.<init>",
+    "java/security/Signature.initSign",
+    "java/security/Signature.initVerify",
+    "android/security/keystore/KeyGenParameterSpec$Builder.<init>",
+    "android/security/keystore/KeyGenParameterSpec$Builder.setAlgorithmParameterSpec",
+    "android/security/keystore/KeyProtection$Builder.<init>",
+]
+note = "the platform RNG; the key (its size comes from where it was made); a key alias and purposes; a spec passed on (read where it is made)"
+
+# --- Parameter specs the generated rules do not read ------------------------------------------
+
+[[rule]]
+id = "qcv.jvm.pss_parameter_spec"
+origin = "qclairvoyance"
+symbols = ["java/security/spec/PSSParameterSpec.<init>"]
+arity = 5
+implies = { padding = "PSS" }
+note = "PSSParameterSpec(mdName, mgfName, mgfSpec, saltLen, trailerField)"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash_name"
+[[rule.param]]
+arg = 4
+field = "salt_size"
+decode = "c_size"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.jvm.oaep_parameter_spec"
+origin = "qclairvoyance"
+symbols = ["javax/crypto/spec/OAEPParameterSpec.<init>"]
+arity = 4
+implies = { padding = "OAEP" }
+note = "OAEPParameterSpec(mdName, mgfName, mgfSpec, pSrc): the hash inside OAEP"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash_name"
+
+[[rule]]
+id = "qcv.jvm.mgf1_parameter_spec"
+origin = "qclairvoyance"
+symbols = ["java/security/spec/MGF1ParameterSpec.<init>"]
+arity = 1
+note = "MGF1ParameterSpec(mdName): MGF1's hash"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash_name"
+
+[[rule]]
+id = "qcv.jvm.dsa_gen_parameter_spec"
+origin = "qclairvoyance"
+symbols = ["java/security/spec/DSAGenParameterSpec.<init>"]
+note = "DSAGenParameterSpec(primePLen, subprimeQLen[, seedLen]): the prime's length is the key size"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.jvm.rc2_parameter_spec"
+origin = "qclairvoyance"
+symbols = ["javax/crypto/spec/RC2ParameterSpec.<init>"]
+note = "RC2ParameterSpec(effectiveKeyBits[, iv[, offset]])"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.jvm.chacha20_parameter_spec"
+origin = "qclairvoyance"
+symbols = ["javax/crypto/spec/ChaCha20ParameterSpec.<init>"]
+arity = 2
+note = "ChaCha20ParameterSpec(nonce, counter)"
+[[rule.param]]
+arg = 1
+field = "nonce_size"
+decode = "slice_len"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.jvm.cert_path.get_instance"
+origin = "qclairvoyance"
+symbols = [
+    "java/security/cert/CertPathBuilder.getInstance",
+    "java/security/cert/CertPathValidator.getInstance",
+    "java/security/cert/CertStore.getInstance",
+]
+note = "the certification-path algorithm or store type (PKIX, LDAP, Collection)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "qcv.jvm.jsse.named_groups"
+origin = "qclairvoyance"
+symbols = ["javax/net/ssl/SSLParameters.setNamedGroups"]
+arity = 1
+algorithm = "TLS"
+operation = "config"
+note = "Java 20+: the key-exchange groups offered (x25519, secp256r1, X25519MLKEM768 ...)"
+[[rule.param]]
+arg = 1
+field = "tls_groups"
+decode = "jca_curve"
+
+# --- XML signature (javax.xml.crypto): algorithms are URIs --------------------------------------
+
+[[rule]]
+id = "qcv.jvm.xmldsig.signature_method"
+origin = "qclairvoyance"
+symbols = ["javax/xml/crypto/dsig/XMLSignatureFactory.newSignatureMethod"]
+operation = "sign"
+note = "newSignatureMethod(\"http://www.w3.org/2001/04/xmldsig-more#rsa-sha256\", params)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "xmldsig_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "xmldsig_digest"
+
+[[rule]]
+id = "qcv.jvm.xmldsig.digest_method"
+origin = "qclairvoyance"
+symbols = ["javax/xml/crypto/dsig/XMLSignatureFactory.newDigestMethod"]
+operation = "digest"
+note = "newDigestMethod(\"http://www.w3.org/2001/04/xmlenc#sha256\", params)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "xmldsig_digest"
+
+[[rule]]
+id = "qcv.jvm.xmldsig.hmac_parameter_spec"
+origin = "qclairvoyance"
+symbols = ["javax/xml/crypto/dsig/spec/HMACParameterSpec.<init>"]
+arity = 1
+note = "HMACParameterSpec(outputLength): the truncated HMAC length, bits"
+[[rule.param]]
+arg = 1
+field = "tag_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.jvm.key_pair_generator_spi.initialize"
+origin = "qclairvoyance"
+symbols = [
+    "java/security/KeyPairGeneratorSpi.initialize",
+    "java/security/interfaces/DSAKeyPairGenerator.initialize",
+]
+operation = "keygen"
+note = "(int keysize, SecureRandom) / DSA's (int modlen, boolean genParams, SecureRandom); a spec / DSAParams overload reads nothing"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.jvm.exemption_mechanism.get_instance"
+origin = "qclairvoyance"
+symbols = ["javax/crypto/ExemptionMechanism.getInstance"]
+note = "ExemptionMechanism.getInstance(\"KeyRecovery\" | \"KeyEscrow\" | \"KeyWeakening\")"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"

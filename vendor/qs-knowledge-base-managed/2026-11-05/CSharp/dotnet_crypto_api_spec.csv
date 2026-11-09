@@ -1,0 +1,243 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+dotnet,System.Security.Cryptography.Aes,System.Security.Cryptography.Aes.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),AES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.Aes,decision_point,factory,,a constructor: the class names the cipher,AES,function_name,
+dotnet,System.Security.Cryptography.Aes,System.Security.Cryptography.Aes.CreateEncryptor,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Aes,System.Security.Cryptography.Aes.CreateDecryptor,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Aes,System.Security.Cryptography.Aes.EncryptCbc,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Aes,System.Security.Cryptography.Aes.DecryptCbc,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Aes,System.Security.Cryptography.Aes.EncryptEcb,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Aes,System.Security.Cryptography.Aes.DecryptEcb,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesManaged,System.Security.Cryptography.AesManaged.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),AES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.AesManaged,decision_point,factory,,a constructor: the class names the cipher,AES,function_name,
+dotnet,System.Security.Cryptography.AesManaged,System.Security.Cryptography.AesManaged.CreateEncryptor,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesManaged,System.Security.Cryptography.AesManaged.CreateDecryptor,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesManaged,System.Security.Cryptography.AesManaged.EncryptCbc,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesManaged,System.Security.Cryptography.AesManaged.DecryptCbc,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesManaged,System.Security.Cryptography.AesManaged.EncryptEcb,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesManaged,System.Security.Cryptography.AesManaged.DecryptEcb,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCryptoServiceProvider,System.Security.Cryptography.AesCryptoServiceProvider.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),AES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.AesCryptoServiceProvider,decision_point,factory,,a constructor: the class names the cipher,AES,function_name,
+dotnet,System.Security.Cryptography.AesCryptoServiceProvider,System.Security.Cryptography.AesCryptoServiceProvider.CreateEncryptor,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCryptoServiceProvider,System.Security.Cryptography.AesCryptoServiceProvider.CreateDecryptor,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCryptoServiceProvider,System.Security.Cryptography.AesCryptoServiceProvider.EncryptCbc,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCryptoServiceProvider,System.Security.Cryptography.AesCryptoServiceProvider.DecryptCbc,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCryptoServiceProvider,System.Security.Cryptography.AesCryptoServiceProvider.EncryptEcb,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCryptoServiceProvider,System.Security.Cryptography.AesCryptoServiceProvider.DecryptEcb,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCng,System.Security.Cryptography.AesCng.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),AES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.AesCng,decision_point,factory,,a constructor: the class names the cipher,AES,function_name,
+dotnet,System.Security.Cryptography.AesCng,System.Security.Cryptography.AesCng.CreateEncryptor,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCng,System.Security.Cryptography.AesCng.CreateDecryptor,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCng,System.Security.Cryptography.AesCng.EncryptCbc,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCng,System.Security.Cryptography.AesCng.DecryptCbc,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCng,System.Security.Cryptography.AesCng.EncryptEcb,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.AesCng,System.Security.Cryptography.AesCng.DecryptEcb,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Rijndael,System.Security.Cryptography.Rijndael.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),AES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.Rijndael,decision_point,factory,,a constructor: the class names the cipher,AES,function_name,
+dotnet,System.Security.Cryptography.Rijndael,System.Security.Cryptography.Rijndael.CreateEncryptor,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Rijndael,System.Security.Cryptography.Rijndael.CreateDecryptor,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Rijndael,System.Security.Cryptography.Rijndael.EncryptCbc,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Rijndael,System.Security.Cryptography.Rijndael.DecryptCbc,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Rijndael,System.Security.Cryptography.Rijndael.EncryptEcb,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.Rijndael,System.Security.Cryptography.Rijndael.DecryptEcb,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.RijndaelManaged,System.Security.Cryptography.RijndaelManaged.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),AES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.RijndaelManaged,decision_point,factory,,a constructor: the class names the cipher,AES,function_name,
+dotnet,System.Security.Cryptography.RijndaelManaged,System.Security.Cryptography.RijndaelManaged.CreateEncryptor,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.RijndaelManaged,System.Security.Cryptography.RijndaelManaged.CreateDecryptor,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.RijndaelManaged,System.Security.Cryptography.RijndaelManaged.EncryptCbc,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.RijndaelManaged,System.Security.Cryptography.RijndaelManaged.DecryptCbc,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.RijndaelManaged,System.Security.Cryptography.RijndaelManaged.EncryptEcb,event,,encrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.RijndaelManaged,System.Security.Cryptography.RijndaelManaged.DecryptEcb,event,,decrypt,runs the cipher named by the class,AES,function_name,0
+dotnet,System.Security.Cryptography.DES,System.Security.Cryptography.DES.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),DES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.DES,decision_point,factory,,a constructor: the class names the cipher,DES,function_name,
+dotnet,System.Security.Cryptography.DES,System.Security.Cryptography.DES.CreateEncryptor,event,,encrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DES,System.Security.Cryptography.DES.CreateDecryptor,event,,decrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DES,System.Security.Cryptography.DES.EncryptCbc,event,,encrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DES,System.Security.Cryptography.DES.DecryptCbc,event,,decrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DES,System.Security.Cryptography.DES.EncryptEcb,event,,encrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DES,System.Security.Cryptography.DES.DecryptEcb,event,,decrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DESCryptoServiceProvider,System.Security.Cryptography.DESCryptoServiceProvider.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),DES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.DESCryptoServiceProvider,decision_point,factory,,a constructor: the class names the cipher,DES,function_name,
+dotnet,System.Security.Cryptography.DESCryptoServiceProvider,System.Security.Cryptography.DESCryptoServiceProvider.CreateEncryptor,event,,encrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DESCryptoServiceProvider,System.Security.Cryptography.DESCryptoServiceProvider.CreateDecryptor,event,,decrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DESCryptoServiceProvider,System.Security.Cryptography.DESCryptoServiceProvider.EncryptCbc,event,,encrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DESCryptoServiceProvider,System.Security.Cryptography.DESCryptoServiceProvider.DecryptCbc,event,,decrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DESCryptoServiceProvider,System.Security.Cryptography.DESCryptoServiceProvider.EncryptEcb,event,,encrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.DESCryptoServiceProvider,System.Security.Cryptography.DESCryptoServiceProvider.DecryptEcb,event,,decrypt,runs the cipher named by the class,DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDES,System.Security.Cryptography.TripleDES.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),3DES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.TripleDES,decision_point,factory,,a constructor: the class names the cipher,3DES,function_name,
+dotnet,System.Security.Cryptography.TripleDES,System.Security.Cryptography.TripleDES.CreateEncryptor,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDES,System.Security.Cryptography.TripleDES.CreateDecryptor,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDES,System.Security.Cryptography.TripleDES.EncryptCbc,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDES,System.Security.Cryptography.TripleDES.DecryptCbc,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDES,System.Security.Cryptography.TripleDES.EncryptEcb,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDES,System.Security.Cryptography.TripleDES.DecryptEcb,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCryptoServiceProvider,System.Security.Cryptography.TripleDESCryptoServiceProvider.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),3DES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.TripleDESCryptoServiceProvider,decision_point,factory,,a constructor: the class names the cipher,3DES,function_name,
+dotnet,System.Security.Cryptography.TripleDESCryptoServiceProvider,System.Security.Cryptography.TripleDESCryptoServiceProvider.CreateEncryptor,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCryptoServiceProvider,System.Security.Cryptography.TripleDESCryptoServiceProvider.CreateDecryptor,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCryptoServiceProvider,System.Security.Cryptography.TripleDESCryptoServiceProvider.EncryptCbc,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCryptoServiceProvider,System.Security.Cryptography.TripleDESCryptoServiceProvider.DecryptCbc,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCryptoServiceProvider,System.Security.Cryptography.TripleDESCryptoServiceProvider.EncryptEcb,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCryptoServiceProvider,System.Security.Cryptography.TripleDESCryptoServiceProvider.DecryptEcb,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCng,System.Security.Cryptography.TripleDESCng.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),3DES,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.TripleDESCng,decision_point,factory,,a constructor: the class names the cipher,3DES,function_name,
+dotnet,System.Security.Cryptography.TripleDESCng,System.Security.Cryptography.TripleDESCng.CreateEncryptor,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCng,System.Security.Cryptography.TripleDESCng.CreateDecryptor,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCng,System.Security.Cryptography.TripleDESCng.EncryptCbc,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCng,System.Security.Cryptography.TripleDESCng.DecryptCbc,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCng,System.Security.Cryptography.TripleDESCng.EncryptEcb,event,,encrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.TripleDESCng,System.Security.Cryptography.TripleDESCng.DecryptEcb,event,,decrypt,runs the cipher named by the class,3DES,function_name,0
+dotnet,System.Security.Cryptography.RC2,System.Security.Cryptography.RC2.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),RC2,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.RC2,decision_point,factory,,a constructor: the class names the cipher,RC2,function_name,
+dotnet,System.Security.Cryptography.RC2,System.Security.Cryptography.RC2.CreateEncryptor,event,,encrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2,System.Security.Cryptography.RC2.CreateDecryptor,event,,decrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2,System.Security.Cryptography.RC2.EncryptCbc,event,,encrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2,System.Security.Cryptography.RC2.DecryptCbc,event,,decrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2,System.Security.Cryptography.RC2.EncryptEcb,event,,encrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2,System.Security.Cryptography.RC2.DecryptEcb,event,,decrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2CryptoServiceProvider,System.Security.Cryptography.RC2CryptoServiceProvider.Create,decision_point,factory,,the class names the cipher; the mode is the Mode property (CBC by default),RC2,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.RC2CryptoServiceProvider,decision_point,factory,,a constructor: the class names the cipher,RC2,function_name,
+dotnet,System.Security.Cryptography.RC2CryptoServiceProvider,System.Security.Cryptography.RC2CryptoServiceProvider.CreateEncryptor,event,,encrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2CryptoServiceProvider,System.Security.Cryptography.RC2CryptoServiceProvider.CreateDecryptor,event,,decrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2CryptoServiceProvider,System.Security.Cryptography.RC2CryptoServiceProvider.EncryptCbc,event,,encrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2CryptoServiceProvider,System.Security.Cryptography.RC2CryptoServiceProvider.DecryptCbc,event,,decrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2CryptoServiceProvider,System.Security.Cryptography.RC2CryptoServiceProvider.EncryptEcb,event,,encrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography.RC2CryptoServiceProvider,System.Security.Cryptography.RC2CryptoServiceProvider.DecryptEcb,event,,decrypt,runs the cipher named by the class,RC2,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.AesGcm,decision_point,factory,,an AEAD named by its class,AES-GCM,function_name,
+dotnet,System.Security.Cryptography.AesGcm,System.Security.Cryptography.AesGcm.Encrypt,event,,encrypt,AEAD encryption,AES-GCM,function_name,0
+dotnet,System.Security.Cryptography.AesGcm,System.Security.Cryptography.AesGcm.Decrypt,event,,decrypt,AEAD decryption,AES-GCM,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.AesCcm,decision_point,factory,,an AEAD named by its class,AES-CCM,function_name,
+dotnet,System.Security.Cryptography.AesCcm,System.Security.Cryptography.AesCcm.Encrypt,event,,encrypt,AEAD encryption,AES-CCM,function_name,0
+dotnet,System.Security.Cryptography.AesCcm,System.Security.Cryptography.AesCcm.Decrypt,event,,decrypt,AEAD decryption,AES-CCM,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.ChaCha20Poly1305,decision_point,factory,,an AEAD named by its class,ChaCha20-Poly1305,function_name,
+dotnet,System.Security.Cryptography.ChaCha20Poly1305,System.Security.Cryptography.ChaCha20Poly1305.Encrypt,event,,encrypt,AEAD encryption,ChaCha20-Poly1305,function_name,0
+dotnet,System.Security.Cryptography.ChaCha20Poly1305,System.Security.Cryptography.ChaCha20Poly1305.Decrypt,event,,decrypt,AEAD decryption,ChaCha20-Poly1305,function_name,0
+dotnet,System.Security.Cryptography.MD5,System.Security.Cryptography.MD5.Create,decision_point,factory,,the class names the hash,MD5,function_name,
+dotnet,System.Security.Cryptography.MD5,System.Security.Cryptography.MD5.HashData,event,,digest,one-shot hash named by its class,MD5,function_name,
+dotnet,System.Security.Cryptography.MD5,System.Security.Cryptography.MD5.ComputeHash,event,,digest,hashes with the object named by the class,MD5,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.MD5CryptoServiceProvider,decision_point,factory,,a constructor: the class names the hash,MD5,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.MD5Managed,decision_point,factory,,a constructor: the class names the hash,MD5,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.MD5Cng,decision_point,factory,,a constructor: the class names the hash,MD5,function_name,
+dotnet,System.Security.Cryptography.SHA1,System.Security.Cryptography.SHA1.Create,decision_point,factory,,the class names the hash,SHA-1,function_name,
+dotnet,System.Security.Cryptography.SHA1,System.Security.Cryptography.SHA1.HashData,event,,digest,one-shot hash named by its class,SHA-1,function_name,
+dotnet,System.Security.Cryptography.SHA1,System.Security.Cryptography.SHA1.ComputeHash,event,,digest,hashes with the object named by the class,SHA-1,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA1CryptoServiceProvider,decision_point,factory,,a constructor: the class names the hash,SHA-1,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA1Managed,decision_point,factory,,a constructor: the class names the hash,SHA-1,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA1Cng,decision_point,factory,,a constructor: the class names the hash,SHA-1,function_name,
+dotnet,System.Security.Cryptography.SHA256,System.Security.Cryptography.SHA256.Create,decision_point,factory,,the class names the hash,SHA-256,function_name,
+dotnet,System.Security.Cryptography.SHA256,System.Security.Cryptography.SHA256.HashData,event,,digest,one-shot hash named by its class,SHA-256,function_name,
+dotnet,System.Security.Cryptography.SHA256,System.Security.Cryptography.SHA256.ComputeHash,event,,digest,hashes with the object named by the class,SHA-256,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA256CryptoServiceProvider,decision_point,factory,,a constructor: the class names the hash,SHA-256,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA256Managed,decision_point,factory,,a constructor: the class names the hash,SHA-256,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA256Cng,decision_point,factory,,a constructor: the class names the hash,SHA-256,function_name,
+dotnet,System.Security.Cryptography.SHA384,System.Security.Cryptography.SHA384.Create,decision_point,factory,,the class names the hash,SHA-384,function_name,
+dotnet,System.Security.Cryptography.SHA384,System.Security.Cryptography.SHA384.HashData,event,,digest,one-shot hash named by its class,SHA-384,function_name,
+dotnet,System.Security.Cryptography.SHA384,System.Security.Cryptography.SHA384.ComputeHash,event,,digest,hashes with the object named by the class,SHA-384,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA384CryptoServiceProvider,decision_point,factory,,a constructor: the class names the hash,SHA-384,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA384Managed,decision_point,factory,,a constructor: the class names the hash,SHA-384,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA384Cng,decision_point,factory,,a constructor: the class names the hash,SHA-384,function_name,
+dotnet,System.Security.Cryptography.SHA512,System.Security.Cryptography.SHA512.Create,decision_point,factory,,the class names the hash,SHA-512,function_name,
+dotnet,System.Security.Cryptography.SHA512,System.Security.Cryptography.SHA512.HashData,event,,digest,one-shot hash named by its class,SHA-512,function_name,
+dotnet,System.Security.Cryptography.SHA512,System.Security.Cryptography.SHA512.ComputeHash,event,,digest,hashes with the object named by the class,SHA-512,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA512CryptoServiceProvider,decision_point,factory,,a constructor: the class names the hash,SHA-512,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA512Managed,decision_point,factory,,a constructor: the class names the hash,SHA-512,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA512Cng,decision_point,factory,,a constructor: the class names the hash,SHA-512,function_name,
+dotnet,System.Security.Cryptography.SHA3_256,System.Security.Cryptography.SHA3_256.Create,decision_point,factory,,the class names the hash,SHA3-256,function_name,
+dotnet,System.Security.Cryptography.SHA3_256,System.Security.Cryptography.SHA3_256.HashData,event,,digest,one-shot hash named by its class,SHA3-256,function_name,
+dotnet,System.Security.Cryptography.SHA3_256,System.Security.Cryptography.SHA3_256.ComputeHash,event,,digest,hashes with the object named by the class,SHA3-256,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_256CryptoServiceProvider,decision_point,factory,,a constructor: the class names the hash,SHA3-256,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_256Managed,decision_point,factory,,a constructor: the class names the hash,SHA3-256,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_256Cng,decision_point,factory,,a constructor: the class names the hash,SHA3-256,function_name,
+dotnet,System.Security.Cryptography.SHA3_384,System.Security.Cryptography.SHA3_384.Create,decision_point,factory,,the class names the hash,SHA3-384,function_name,
+dotnet,System.Security.Cryptography.SHA3_384,System.Security.Cryptography.SHA3_384.HashData,event,,digest,one-shot hash named by its class,SHA3-384,function_name,
+dotnet,System.Security.Cryptography.SHA3_384,System.Security.Cryptography.SHA3_384.ComputeHash,event,,digest,hashes with the object named by the class,SHA3-384,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_384CryptoServiceProvider,decision_point,factory,,a constructor: the class names the hash,SHA3-384,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_384Managed,decision_point,factory,,a constructor: the class names the hash,SHA3-384,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_384Cng,decision_point,factory,,a constructor: the class names the hash,SHA3-384,function_name,
+dotnet,System.Security.Cryptography.SHA3_512,System.Security.Cryptography.SHA3_512.Create,decision_point,factory,,the class names the hash,SHA3-512,function_name,
+dotnet,System.Security.Cryptography.SHA3_512,System.Security.Cryptography.SHA3_512.HashData,event,,digest,one-shot hash named by its class,SHA3-512,function_name,
+dotnet,System.Security.Cryptography.SHA3_512,System.Security.Cryptography.SHA3_512.ComputeHash,event,,digest,hashes with the object named by the class,SHA3-512,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_512CryptoServiceProvider,decision_point,factory,,a constructor: the class names the hash,SHA3-512,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_512Managed,decision_point,factory,,a constructor: the class names the hash,SHA3-512,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.SHA3_512Cng,decision_point,factory,,a constructor: the class names the hash,SHA3-512,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.HMACMD5,decision_point,factory,,a constructor: the class names the HMAC,HMAC-MD5,function_name,
+dotnet,System.Security.Cryptography.HMACMD5,System.Security.Cryptography.HMACMD5.HashData,event,,mac,one-shot HMAC named by its class,HMAC-MD5,function_name,
+dotnet,System.Security.Cryptography.HMACMD5,System.Security.Cryptography.HMACMD5.ComputeHash,event,,mac,the HMAC named by the class,HMAC-MD5,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.HMACSHA1,decision_point,factory,,a constructor: the class names the HMAC,HMAC-SHA-1,function_name,
+dotnet,System.Security.Cryptography.HMACSHA1,System.Security.Cryptography.HMACSHA1.HashData,event,,mac,one-shot HMAC named by its class,HMAC-SHA-1,function_name,
+dotnet,System.Security.Cryptography.HMACSHA1,System.Security.Cryptography.HMACSHA1.ComputeHash,event,,mac,the HMAC named by the class,HMAC-SHA-1,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.HMACSHA256,decision_point,factory,,a constructor: the class names the HMAC,HMAC-SHA-256,function_name,
+dotnet,System.Security.Cryptography.HMACSHA256,System.Security.Cryptography.HMACSHA256.HashData,event,,mac,one-shot HMAC named by its class,HMAC-SHA-256,function_name,
+dotnet,System.Security.Cryptography.HMACSHA256,System.Security.Cryptography.HMACSHA256.ComputeHash,event,,mac,the HMAC named by the class,HMAC-SHA-256,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.HMACSHA384,decision_point,factory,,a constructor: the class names the HMAC,HMAC-SHA-384,function_name,
+dotnet,System.Security.Cryptography.HMACSHA384,System.Security.Cryptography.HMACSHA384.HashData,event,,mac,one-shot HMAC named by its class,HMAC-SHA-384,function_name,
+dotnet,System.Security.Cryptography.HMACSHA384,System.Security.Cryptography.HMACSHA384.ComputeHash,event,,mac,the HMAC named by the class,HMAC-SHA-384,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.HMACSHA512,decision_point,factory,,a constructor: the class names the HMAC,HMAC-SHA-512,function_name,
+dotnet,System.Security.Cryptography.HMACSHA512,System.Security.Cryptography.HMACSHA512.HashData,event,,mac,one-shot HMAC named by its class,HMAC-SHA-512,function_name,
+dotnet,System.Security.Cryptography.HMACSHA512,System.Security.Cryptography.HMACSHA512.ComputeHash,event,,mac,the HMAC named by the class,HMAC-SHA-512,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.HMACSHA3_256,decision_point,factory,,a constructor: the class names the HMAC,HMAC-SHA3-256,function_name,
+dotnet,System.Security.Cryptography.HMACSHA3_256,System.Security.Cryptography.HMACSHA3_256.HashData,event,,mac,one-shot HMAC named by its class,HMAC-SHA3-256,function_name,
+dotnet,System.Security.Cryptography.HMACSHA3_256,System.Security.Cryptography.HMACSHA3_256.ComputeHash,event,,mac,the HMAC named by the class,HMAC-SHA3-256,function_name,0
+dotnet,System.Security.Cryptography,System.Security.Cryptography.Rfc2898DeriveBytes,decision_point,kdf,,"PBKDF2; iterations are its 3rd argument, the hash its 4th (SHA-1 when not given)",PBKDF2,function_name,
+dotnet,System.Security.Cryptography.Rfc2898DeriveBytes,System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2,decision_point,kdf,,one-shot PBKDF2; iterations and HashAlgorithmName are arguments,PBKDF2,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.PasswordDeriveBytes,decision_point,kdf,,PBKDF1 (an extension of it),PBKDF1,function_name,
+dotnet,System.Security.Cryptography.HKDF,System.Security.Cryptography.HKDF.DeriveKey,decision_point,kdf,,HKDF; the hash is its 1st argument (HashAlgorithmName),HKDF,function_name,
+dotnet,System.Security.Cryptography.HKDF,System.Security.Cryptography.HKDF.Extract,decision_point,kdf,,HKDF; the hash is its 1st argument (HashAlgorithmName),HKDF,function_name,
+dotnet,System.Security.Cryptography.HKDF,System.Security.Cryptography.HKDF.Expand,decision_point,kdf,,HKDF; the hash is its 1st argument (HashAlgorithmName),HKDF,function_name,
+dotnet,System.Security.Cryptography.RSA,System.Security.Cryptography.RSA.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,RSA,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.RSA,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,RSA,function_name,
+dotnet,System.Security.Cryptography.RSACryptoServiceProvider,System.Security.Cryptography.RSACryptoServiceProvider.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,RSA,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.RSACryptoServiceProvider,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,RSA,function_name,
+dotnet,System.Security.Cryptography.RSACng,System.Security.Cryptography.RSACng.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,RSA,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.RSACng,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,RSA,function_name,
+dotnet,System.Security.Cryptography.RSAOpenSsl,System.Security.Cryptography.RSAOpenSsl.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,RSA,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.RSAOpenSsl,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,RSA,function_name,
+dotnet,System.Security.Cryptography.ECDsa,System.Security.Cryptography.ECDsa.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,ECDSA,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.ECDsa,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,ECDSA,function_name,
+dotnet,System.Security.Cryptography.ECDsaCng,System.Security.Cryptography.ECDsaCng.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,ECDSA,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.ECDsaCng,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,ECDSA,function_name,
+dotnet,System.Security.Cryptography.ECDiffieHellman,System.Security.Cryptography.ECDiffieHellman.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,ECDH,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.ECDiffieHellman,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,ECDH,function_name,
+dotnet,System.Security.Cryptography.ECDiffieHellmanCng,System.Security.Cryptography.ECDiffieHellmanCng.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,ECDH,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.ECDiffieHellmanCng,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,ECDH,function_name,
+dotnet,System.Security.Cryptography.DSA,System.Security.Cryptography.DSA.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,DSA,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.DSA,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,DSA,function_name,
+dotnet,System.Security.Cryptography.DSACryptoServiceProvider,System.Security.Cryptography.DSACryptoServiceProvider.Create,decision_point,keygen,,the class names the algorithm; a key size or ECCurve is the argument,DSA,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.DSACryptoServiceProvider,decision_point,keygen,,a constructor: the class names the algorithm; a key size is the argument,DSA,function_name,
+dotnet,System.Security.Cryptography.RSA,System.Security.Cryptography.RSA.Encrypt,event,,encrypt,the padding is an RSAEncryptionPadding / RSASignaturePadding argument,RSA,function_name,0
+dotnet,System.Security.Cryptography.RSA,System.Security.Cryptography.RSA.Decrypt,event,,decrypt,the padding is an RSAEncryptionPadding / RSASignaturePadding argument,RSA,function_name,0
+dotnet,System.Security.Cryptography.RSA,System.Security.Cryptography.RSA.SignData,event,,sign,the padding is an RSAEncryptionPadding / RSASignaturePadding argument,RSA,function_name,0
+dotnet,System.Security.Cryptography.RSA,System.Security.Cryptography.RSA.SignHash,event,,sign,the padding is an RSAEncryptionPadding / RSASignaturePadding argument,RSA,function_name,0
+dotnet,System.Security.Cryptography.RSA,System.Security.Cryptography.RSA.VerifyData,event,,verify,the padding is an RSAEncryptionPadding / RSASignaturePadding argument,RSA,function_name,0
+dotnet,System.Security.Cryptography.RSA,System.Security.Cryptography.RSA.VerifyHash,event,,verify,the padding is an RSAEncryptionPadding / RSASignaturePadding argument,RSA,function_name,0
+dotnet,System.Security.Cryptography.ECDsa,System.Security.Cryptography.ECDsa.SignData,event,,sign,ECDSA with the object's key,ECDSA,function_name,0
+dotnet,System.Security.Cryptography.ECDsa,System.Security.Cryptography.ECDsa.SignHash,event,,sign,ECDSA with the object's key,ECDSA,function_name,0
+dotnet,System.Security.Cryptography.ECDsa,System.Security.Cryptography.ECDsa.VerifyData,event,,verify,ECDSA with the object's key,ECDSA,function_name,0
+dotnet,System.Security.Cryptography.ECDsa,System.Security.Cryptography.ECDsa.VerifyHash,event,,verify,ECDSA with the object's key,ECDSA,function_name,0
+dotnet,System.Security.Cryptography.ECDiffieHellman,System.Security.Cryptography.ECDiffieHellman.DeriveKeyMaterial,event,,key_agreement,ECDH,ECDH,function_name,0
+dotnet,System.Security.Cryptography.SymmetricAlgorithm,System.Security.Cryptography.SymmetricAlgorithm.CreateEncryptor,event,,encrypt,runs the cipher object made by the factory,,,0
+dotnet,System.Security.Cryptography.SymmetricAlgorithm,System.Security.Cryptography.SymmetricAlgorithm.CreateDecryptor,event,,decrypt,runs the cipher object made by the factory,,,0
+dotnet,System.Security.Cryptography.SymmetricAlgorithm,System.Security.Cryptography.SymmetricAlgorithm.TransformFinalBlock,event,,cipher_operation,runs the cipher object made by the factory,,,0
+dotnet,System.Security.Cryptography.SymmetricAlgorithm,System.Security.Cryptography.SymmetricAlgorithm.EncryptCbc,event,,encrypt,runs the cipher object made by the factory,,,0
+dotnet,System.Security.Cryptography.SymmetricAlgorithm,System.Security.Cryptography.SymmetricAlgorithm.DecryptCbc,event,,decrypt,runs the cipher object made by the factory,,,0
+dotnet,System.Security.Cryptography.SymmetricAlgorithm,System.Security.Cryptography.SymmetricAlgorithm.EncryptEcb,event,,encrypt,runs the cipher object made by the factory,,,0
+dotnet,System.Security.Cryptography.SymmetricAlgorithm,System.Security.Cryptography.SymmetricAlgorithm.DecryptEcb,event,,decrypt,runs the cipher object made by the factory,,,0
+dotnet,System.Security.Cryptography.HashAlgorithm,System.Security.Cryptography.HashAlgorithm.ComputeHash,event,,digest,hashes with the object made by the factory,,,0
+dotnet,System.Security.Cryptography.RandomNumberGenerator,System.Security.Cryptography.RandomNumberGenerator.GetBytes,event,,random,the OS CSPRNG; the generic DRBG family is reported,DRBG,function_name,
+dotnet,System.Security.Cryptography.RandomNumberGenerator,System.Security.Cryptography.RandomNumberGenerator.Fill,event,,random,the OS CSPRNG; the generic DRBG family is reported,DRBG,function_name,
+dotnet,System.Security.Cryptography.RandomNumberGenerator,System.Security.Cryptography.RandomNumberGenerator.GetInt32,event,,random,the OS CSPRNG; the generic DRBG family is reported,DRBG,function_name,
+dotnet,System.Security.Cryptography.RandomNumberGenerator,System.Security.Cryptography.RandomNumberGenerator.GetNonZeroBytes,event,,random,the OS CSPRNG; the generic DRBG family is reported,DRBG,function_name,
+dotnet,System.Security.Cryptography.RandomNumberGenerator,System.Security.Cryptography.RandomNumberGenerator.Create,event,,random,the OS CSPRNG; the generic DRBG family is reported,DRBG,function_name,
+dotnet,System.Security.Cryptography,System.Security.Cryptography.RNGCryptoServiceProvider,event,,random,the OS CSPRNG,DRBG,function_name,
+dotnet,System.Security.Cryptography.ProtectedData,System.Security.Cryptography.ProtectedData.Protect,event,,encrypt,DPAPI (AES-256 on current Windows),AES-256,function_name,
+dotnet,System.Security.Cryptography.ProtectedData,System.Security.Cryptography.ProtectedData.Unprotect,event,,decrypt,DPAPI,AES-256,function_name,
+dotnet,System.Net.Security.SslStream,System.Net.Security.SslStream.AuthenticateAsClient,decision_point,tls,,a TLS handshake; the protocols are an SslProtocols argument (or the SslClientAuthenticationOptions),TLS,function_name,0
+dotnet,System.Net.Security.SslStream,System.Net.Security.SslStream.AuthenticateAsClientAsync,decision_point,tls,,a TLS handshake; the protocols are an SslProtocols argument (or the SslClientAuthenticationOptions),TLS,function_name,0
+dotnet,System.Net.Security.SslStream,System.Net.Security.SslStream.AuthenticateAsServer,decision_point,tls,,a TLS handshake; the protocols are an SslProtocols argument (or the SslClientAuthenticationOptions),TLS,function_name,0
+dotnet,System.Net.Security.SslStream,System.Net.Security.SslStream.AuthenticateAsServerAsync,decision_point,tls,,a TLS handshake; the protocols are an SslProtocols argument (or the SslClientAuthenticationOptions),TLS,function_name,0
+dotnet,System.Net.Security,System.Net.Security.SslStream,decision_point,tls,,a TLS stream; a certificate validation callback may be its 3rd argument,TLS,function_name,
+dotnet,SslStream,SslStream.AuthenticateAsClient,decision_point,tls,,a TLS handshake; the protocols are an SslProtocols argument (or the SslClientAuthenticationOptions),TLS,function_name,0
+dotnet,SslStream,SslStream.AuthenticateAsClientAsync,decision_point,tls,,a TLS handshake; the protocols are an SslProtocols argument (or the SslClientAuthenticationOptions),TLS,function_name,0
+dotnet,SslStream,SslStream.AuthenticateAsServer,decision_point,tls,,a TLS handshake; the protocols are an SslProtocols argument (or the SslClientAuthenticationOptions),TLS,function_name,0
+dotnet,SslStream,SslStream.AuthenticateAsServerAsync,decision_point,tls,,a TLS handshake; the protocols are an SslProtocols argument (or the SslClientAuthenticationOptions),TLS,function_name,0
+dotnet,SslStream,SslStream,decision_point,tls,,a TLS stream; a certificate validation callback may be its 3rd argument,TLS,function_name,

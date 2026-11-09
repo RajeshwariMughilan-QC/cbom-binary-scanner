@@ -45,11 +45,13 @@ from cbom_binary_scanner._internal.evidence import (
     build_algorithm_evidence,
     build_family_evidence,
 )
+from cbom_binary_scanner._internal.managed.dex_facts import dex_method_facts
 from cbom_binary_scanner._internal.managed.dex_parameters import DexSite, walk_parameters
 from cbom_binary_scanner._internal.managed.jca_parameters import (
     CRYPTO_FACTORY_METHODS,
     SiteParameters,
 )
+from cbom_binary_scanner._internal.managed.resolver import _is_provider_internal
 
 if TYPE_CHECKING:
     from androguard.core.analysis.analysis import Analysis, MethodAnalysis
@@ -375,6 +377,15 @@ class DexResolverResult:
     evidence: tuple[EvidenceRecord, ...]
     coverage: tuple[CoverageRecord, ...]
     native_delegations: tuple[DexNativeDelegation, ...]
+    # Facts for the call-site parameter rules (`dex_facts.py`, dossier 0023).
+    facts: tuple[dict[str, object], ...] = ()
+
+
+def _internal_name(class_name: str) -> str:
+    """`Lcom/acme/C;` -> `com/acme/C`."""
+    return (
+        class_name[1:-1] if class_name.startswith("L") and class_name.endswith(";") else class_name
+    )
 
 
 def _next_id(counter: list[int]) -> str:
@@ -420,9 +431,11 @@ def analyze_dex_group(
     evidence: list[EvidenceRecord] = []
     coverage: list[CoverageRecord] = []
     delegations: list[DexNativeDelegation] = []
+    facts: list[dict[str, object]] = []
 
     for class_analysis in analysis.get_internal_classes():
         class_name = class_analysis.name
+        application = not _is_provider_internal(_internal_name(class_name))
         native_methods: list[str] = []
         load_library_calls: list[str | None] = []
 
@@ -433,6 +446,8 @@ def analyze_dex_group(
 
             walked = _walk_method(class_name, method_analysis, resolve_chain)
             load_library_calls.extend(walked.load_library_calls)
+            if application:
+                facts.extend(dex_method_facts(class_name, method_analysis))
 
             parameter_sites = walk_parameters(method_analysis)
             findings: list[tuple[int, str, tuple[str, ...], DexSite | None]] = []
@@ -517,5 +532,8 @@ def analyze_dex_group(
         coverage.append(CoverageRecord(CoverageFlag.MANAGED_NO_CRYPTO_RESOLVED))
 
     return DexResolverResult(
-        evidence=tuple(evidence), coverage=tuple(coverage), native_delegations=tuple(delegations)
+        evidence=tuple(evidence),
+        coverage=tuple(coverage),
+        native_delegations=tuple(delegations),
+        facts=tuple(facts),
     )

@@ -36,6 +36,8 @@ from cbom_binary_scanner._internal.params.schema import (
 RULE_FILES = {
     "go": ("go_rules_pqca.toml", "go_rules.toml"),
     "c": ("c_rules_openssl.toml", "c_rules_windows.toml", "c_rules_mbedtls.toml", "c_rules.toml"),
+    "jvm": ("jvm_rules_pqca.toml", "jvm_rules.toml"),  # JVM and Dalvik (dossier 0023)
+    "dotnet": ("dotnet_rules_kb.toml", "dotnet_rules.toml"),  # .NET CIL (dossier 0023)
 }
 
 # Header constants a `when = [{arg = 4, const = "..."}]` may name, per language: hand-written
@@ -101,7 +103,7 @@ def _check(ok: bool, where: str, message: str) -> None:
 _KNOWN_KEYS = {
     "id", "origin", "algorithm", "kind", "operation", "symbols", "symbol_globs",
     "unexported_symbols", "struct",
-    "implies", "param", "struct_field", "link", "when", "pointer_size", "context_kind",
+    "implies", "param", "struct_field", "link", "when", "pointer_size", "arity", "context_kind",
     "library_abi",
     "extends", "replaces",
     "disabled", "note", "since",
@@ -138,6 +140,7 @@ def parse_rule(
         ),
         when=tuple(_condition(c, where, constants or {}) for c in raw.get("when", ())),  # type: ignore[attr-defined]
         pointer_size=int(raw.get("pointer_size", 0)),  # type: ignore[call-overload]
+        arity=int(raw.get("arity", -1)),  # type: ignore[call-overload]
         library_abi=tuple(raw.get("library_abi", ())),  # type: ignore[arg-type]
         context_kind=str(raw.get("context_kind", "")),
         extends=str(raw.get("extends", "")),

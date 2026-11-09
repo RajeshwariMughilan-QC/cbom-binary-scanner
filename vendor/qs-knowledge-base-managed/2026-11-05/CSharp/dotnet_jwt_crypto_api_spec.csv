@@ -1,0 +1,5 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+dotnet_jwt,Microsoft.IdentityModel.Tokens,Microsoft.IdentityModel.Tokens.SigningCredentials,decision_point,jwt,,the signing algorithm is its 2nd argument (SecurityAlgorithms.HmacSha256),,,
+dotnet_jwt,Microsoft.IdentityModel.Tokens,Microsoft.IdentityModel.Tokens.EncryptingCredentials,decision_point,jwt,,the key-wrap and content algorithms are arguments,,,
+dotnet_jwt,SigningCredentials,SigningCredentials,decision_point,jwt,,the signing algorithm is its 2nd argument (SecurityAlgorithms.HmacSha256),,,
+dotnet_jwt,EncryptingCredentials,EncryptingCredentials,decision_point,jwt,,the key-wrap and content algorithms are arguments,,,

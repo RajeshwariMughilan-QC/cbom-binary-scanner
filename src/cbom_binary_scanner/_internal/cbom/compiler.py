@@ -253,6 +253,7 @@ _CDX_PADDINGS: dict[str, str] = {
     "pkcs7": "pkcs7",
     "pkcs1padding": "pkcs1v15",
     "pkcs1": "pkcs1v15",
+    "pkcs1v15": "pkcs1v15",  # the call-site spelling (Go, C, JVM rules)
     "oaeppadding": "oaep",
     "oaep": "oaep",
 }
@@ -475,9 +476,10 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
                 parameter_summary=call_parameters.summary(sites),
                 parameter_set_identifier=component.parameter_set_identifier
                 or settled.get("key_size"),
-                padding=component.padding or settled.get("padding"),
+                padding=component.padding or _cyclonedx_padding(settled.get("padding")),
                 curve=component.curve or settled.get("curve"),
-                mode=component.mode or settled.get("mode"),
+                # A call site's mode in the CycloneDX enum, as evidence modes are (line ~318).
+                mode=component.mode or _cyclonedx_mode(settled.get("mode")),
             )
         )
 

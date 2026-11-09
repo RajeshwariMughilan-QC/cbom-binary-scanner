@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import io
 import os
@@ -179,6 +180,39 @@ def _zip_member(member: str) -> Callable[[bytes], bytes]:
     def derive(archive: bytes) -> bytes:
         with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
             return zipped.read(member).replace(b"\r\n", b"\n")
+
+    return derive
+
+
+def _zip_tree(prefix: str, suffix: str) -> Callable[[bytes], bytes]:
+    """Every file under `prefix` ending in `suffix` from a GitHub source archive (its top folder
+    `<repo>-<sha>/` dropped), concatenated in path order, each after a `==== <path> ====` line.
+    One reproducible file instead of hundreds (line endings normalised)."""
+
+    def derive(archive: bytes) -> bytes:
+        out = []
+        with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+            members = {n.split("/", 1)[1]: n for n in zipped.namelist() if "/" in n}
+            for path in sorted(members):
+                if path.startswith(prefix) and path.endswith(suffix):
+                    body = zipped.read(members[path]).replace(b"\r\n", b"\n")
+                    out.append(f"==== {path} ====\n".encode())
+                    out.append(body if body.endswith(b"\n") else body + b"\n")
+        return b"".join(out)
+
+    return derive
+
+
+def _csv_rows(keep: Callable[[dict[str, str]], bool]) -> Callable[[bytes], bytes]:
+    """The rows of a CSV that `keep` accepts, header first (line endings normalised)."""
+
+    def derive(text: bytes) -> bytes:
+        rows = list(csv.reader(io.StringIO(text.decode("utf-8").replace("\r\n", "\n"))))
+        out = io.StringIO()
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(rows[0])
+        writer.writerows(r for r in rows[1:] if keep(dict(zip(rows[0], r, strict=False))))
+        return out.getvalue().encode("utf-8")
 
     return derive
 
@@ -365,6 +399,29 @@ _MINGW_HEADERS = ("wincrypt.h", "bcrypt.h", "ncrypt.h", "schannel.h", "sspi.h")
 
 def _qs_kb_url(path: str) -> str:
     return f"git:{_QS_KB_REPO}@{_QS_KB_COMMIT}:joern-scanner/knowledge_base/{path}"
+
+
+# W4 (dossier 0023): managed-code API knowledge, each pinned to one commit.
+_SONAR_JAVA_COMMIT = "bee9964351f4d6245e30ca1c6f252684e354951a"  # cbomkit/sonar-cryptography
+_CRYSL_COMMIT = "d4440624fa0aa3070cdc4b1ffea242d9d07a001b"  # CROSSINGTUD/Crypto-API-Rules
+_CRYSL_RULE_SETS = ("JavaCryptographicArchitecture", "BouncyCastle-JCA", "BouncyCastle", "Tink")
+_CODEQL_COMMIT = "07502a696c4bcc496f12e0ef0c0f3ef3b56523c6"  # github/codeql
+# The KB's Java rows for libraries whose API facts may enter the tree (dossier 0023, decision 2):
+# jdk_internal (provider-internal sun.security.*) is left out; a constant (static field) is a
+# value, not a call. Decision points are the coverage denominator; events complete the API
+# surface the generated rules are validated against.
+_KB_JAVA_LIBRARIES = frozenset(
+    {
+        "jdk_crypto_core", "javax_xml_crypto", "android-keystore", "bouncycastle", "spongycastle",
+        "tink", "conscrypt", "nimbus-jose-jwt", "jose4j", "jasypt", "spring-security-crypto",
+        "apache-xmlsec", "commons-crypto",
+    }
+)  # fmt: skip
+
+
+def _kb_java_row(row: dict[str, str]) -> bool:
+    """A call (decision point or event) of a kept library; constants are values, not calls."""
+    return row.get("library") in _KB_JAVA_LIBRARIES and row.get("category") != "constant"
 
 
 _CAVP_TDES_KAT = (
@@ -1173,6 +1230,103 @@ SOURCES: tuple[Source, ...] = (
             "scripts/generate_c_param_rules_mbedtls.py; the scanner never parses headers."
         ),
         files=_mbedtls_header_files(),
+    ),
+    Source(
+        name="sonar-cryptography-java-rules",
+        license_note="Apache-2.0 (cbomkit/sonar-cryptography LICENSE.txt)",
+        why=(
+            "Dossier 0023: PQCA / cbomkit's Java detection rules -- JCA, BouncyCastle "
+            "lightweight API, SSL, SecureRandom: which call carries which algorithm, key / MAC / "
+            "block / salt / IV size or protocol in which argument. The DSL the Go rules (0019) "
+            "were generated from; read by scripts/generate_jvm_param_rules.py."
+        ),
+        files=(
+            (
+                "LICENSE.txt",
+                f"https://raw.githubusercontent.com/cbomkit/sonar-cryptography/{_SONAR_JAVA_COMMIT}/LICENSE.txt",
+            ),
+        ),
+        derived=(
+            DerivedFile(
+                path="java-detection-rules.txt",
+                url=f"https://codeload.github.com/cbomkit/sonar-cryptography/zip/{_SONAR_JAVA_COMMIT}",
+                derive=_zip_tree("java/src/main/java/com/ibm/plugin/rules/detection/", ".java"),
+                method="vendor_fetch._zip_tree(java/.../rules/detection/, .java)",
+            ),
+        ),
+    ),
+    Source(
+        name="crysl-rules",
+        license_note=(
+            "EPL-2.0 (each rule set's LICENSE and pom.xml); vendored unmodified, read only by the "
+            "generator -- dossier 0023"
+        ),
+        why=(
+            "Dossier 0023: CrySL specifications (CogniCrypt) for the JCA, BouncyCastle (JCA "
+            "provider and lightweight API) and Tink: every API a class offers (EVENTS) and the "
+            "values each argument may take (CONSTRAINTS, e.g. keySize in {2048, 3072, 4096})."
+        ),
+        files=tuple(
+            (
+                f"{rule_set}/LICENSE",
+                f"https://raw.githubusercontent.com/CROSSINGTUD/Crypto-API-Rules/{_CRYSL_COMMIT}/{rule_set}/LICENSE",
+            )
+            for rule_set in _CRYSL_RULE_SETS
+        ),
+        derived=tuple(
+            DerivedFile(
+                path=f"{rule_set}/rules.crysl.txt",
+                url=f"https://codeload.github.com/CROSSINGTUD/Crypto-API-Rules/zip/{_CRYSL_COMMIT}",
+                derive=_zip_tree(f"{rule_set}/", ".crysl"),
+                method=f"vendor_fetch._zip_tree({rule_set}/, .crysl)",
+            )
+            for rule_set in _CRYSL_RULE_SETS
+        ),
+    ),
+    Source(
+        name="codeql-jca-model",
+        license_note="MIT (github/codeql LICENSE)",
+        why=(
+            "Dossier 0023: CodeQL's experimental quantum JCA model -- the JCA classes and methods "
+            "a CBOM inventory reads. A cross-check of the JVM rules' API list, not a rule source."
+        ),
+        files=(
+            (
+                "JCA.qll",
+                f"https://raw.githubusercontent.com/github/codeql/{_CODEQL_COMMIT}/java/ql/lib/experimental/quantum/JCA.qll",
+            ),
+            ("LICENSE", f"https://raw.githubusercontent.com/github/codeql/{_CODEQL_COMMIT}/LICENSE"),
+        ),
+    ),
+    Source(
+        name="qs-knowledge-base-managed",
+        license_note=(
+            "QClairVoyance internal (QuantShield-Code-Scanner, the company's own work); rows "
+            "describe MIT / Apache-2.0 libraries, and OpenJDK's API (GPL-2.0 with the Classpath "
+            "Exception: names and signatures only) -- see dossier 0023"
+        ),
+        why=(
+            "Dossier 0023: the knowledge base's Java and .NET decision points (calls that choose "
+            "an algorithm or parameter) for the libraries the managed rules cover -- the API "
+            "coverage denominator and the API list where no rule source exists."
+        ),
+        derived=(
+            DerivedFile(
+                path="Java/java_calls.csv",
+                url=_qs_kb_url("Java/crypto_api_spec/java_crypto_api_spec.csv"),
+                derive=_csv_rows(_kb_java_row),
+                method="vendor_fetch._csv_rows(_kb_java_row)",
+            ),
+        ),
+        files=tuple(
+            (f"CSharp/{name}", _qs_kb_url(f"CSharp/crypto_api_spec/{name}"))
+            for name in (
+                "dotnet_crypto_api_spec.csv",
+                "bouncycastle_net_crypto_api_spec.csv",
+                "nsec_crypto_api_spec.csv",
+                "dotnet_jwt_crypto_api_spec.csv",
+            )
+        ),
     ),
     Source(
         name="qs-knowledge-base",

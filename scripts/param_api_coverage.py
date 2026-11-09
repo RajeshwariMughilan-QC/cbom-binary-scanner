@@ -23,6 +23,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from cbom_binary_scanner._internal.params.c_api import NO_PARAMETER  # noqa: E402
 from cbom_binary_scanner._internal.params.c_constants_generated import API_ALIASES  # noqa: E402
+from cbom_binary_scanner._internal.params.dotnet_api import (  # noqa: E402
+    no_parameter as dotnet_no_parameter,
+)
+from cbom_binary_scanner._internal.params.dotnet_api_generated import (  # noqa: E402
+    DOTNET_DECISIONS,
+)
+from cbom_binary_scanner._internal.params.jvm_api import no_parameter  # noqa: E402
 from cbom_binary_scanner._internal.params.rules import load_rules  # noqa: E402
 
 # Library -> (rules language, rule-id prefix). Extended as each workstream adds rules.
@@ -33,6 +40,12 @@ LIBRARIES = {
     "windows_schannel": ("c", "win"),
     "mbedtls": ("c", "mbedtls"),
     "mbedtls_psa": ("c", "mbedtls"),
+    # Java (dossier 0023): the knowledge base's library names, JVM rules (`owner.member`).
+    "jdk_crypto_core": ("jvm", "java"),
+    "javax_xml_crypto": ("jvm", "java"),
+    "android-keystore": ("jvm", "java"),
+    # .NET (dossier 0023): the BCL; rules (`Namespace/Type.Method`) generated from the KB.
+    "dotnet": ("dotnet", "qs.dotnet"),
 }
 
 # Not choices: reading or freeing an object, comparing, sizing.
@@ -58,7 +71,23 @@ def _latest(source: str) -> Path:
     return sorted(p for p in (ROOT / "vendor" / source).iterdir() if p.is_dir())[-1]
 
 
+def java_decision_points(library: str) -> list[str]:
+    """`owner.member` (JVM internal names) of a Java library's decision points."""
+    path = _latest("qs-knowledge-base-managed") / "Java" / "java_calls.csv"
+    names = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["library"] == library and r["role"] == "decision_point":
+                member = "<init>" if r["kind"] == "CONSTRUCTOR" else r["member"]
+                names.append(f"{r['class'].replace('.', '/')}.{member}")
+    return list(dict.fromkeys(names))
+
+
 def decision_points(library: str) -> list[str]:
+    if LIBRARIES[library][0] == "jvm":
+        return java_decision_points(library)
+    if LIBRARIES[library][0] == "dotnet":
+        return sorted(DOTNET_DECISIONS)
     path = _latest("qs-knowledge-base") / "C" / "crypto_api_spec" / f"{library}_crypto_api_spec.csv"
     with open(path, encoding="utf-8") as f:
         names = [r["function_name"] for r in csv.DictReader(f) if r["role"] == "decision_point"]
@@ -71,7 +100,15 @@ def coverage(library: str) -> Coverage:
     symbols = {s for r in rules for s in r.symbols}
     ids = {r.id for r in rules}
 
+    # .NET: every decision point has the KB's own rule (what the call is), so "covered" means a
+    # rule reads an argument; one whose KB reason names no argument (`Aes.Create()`: the class
+    # is the algorithm) is explained by that reason, one whose reason names one is missing.
+    reads = {s for r in rules if r.params for s in r.symbols}
+    kb_note = {s: r.note for r in rules if r.id.startswith("qs.") for s in r.symbols}
+
     def covered(api: str) -> bool:
+        if language == "dotnet":
+            return api in reads
         if api in API_ALIASES:
             return covered(API_ALIASES[api])
         return (
@@ -81,13 +118,27 @@ def coverage(library: str) -> Coverage:
         )
 
     points = decision_points(library)
+
+    def explained(api: str) -> bool:
+        if language == "dotnet":
+            return dotnet_no_parameter(api) is not None or "argument" not in kb_note.get(
+                api, "argument"
+            )
+        return api in EXPLAINED or (language == "jvm" and no_parameter(api) is not None)
+
     return Coverage(
         library,
         tuple(points),
         tuple(p for p in points if covered(p)),
-        tuple(p for p in points if not covered(p) and p in EXPLAINED),
-        tuple(p for p in points if not covered(p) and p not in EXPLAINED),
+        tuple(p for p in points if not covered(p) and explained(p)),
+        tuple(p for p in points if not covered(p) and not explained(p)),
     )
+
+
+def kb_reason(library: str, api: str) -> str:
+    """The knowledge base's reason for a decision point (the generated rule's note)."""
+    language = LIBRARIES[library][0]
+    return next((r.note for r in load_rules(language).rules if api in r.symbols), "")
 
 
 def main(argv: list[str]) -> int:
@@ -103,7 +154,13 @@ def main(argv: list[str]) -> int:
             f"({c.percent:.0f}%); {len(c.explained)} explained, {len(c.missing)} missing"
         )
         for api in c.explained:
-            print(f"  explained  {api}: {EXPLAINED[api]}")
+            reason = (
+                EXPLAINED.get(api)
+                or no_parameter(api)
+                or dotnet_no_parameter(api)
+                or kb_reason(library, api)
+            )
+            print(f"  explained  {api}: {reason}")
         for api in c.missing:
             print(f"  MISSING    {api}")
         failed |= c.percent < args.min

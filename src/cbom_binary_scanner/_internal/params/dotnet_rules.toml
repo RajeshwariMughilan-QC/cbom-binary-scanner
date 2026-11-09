@@ -1,0 +1,578 @@
+# .NET call-site parameter rules written for this scanner (schema: params/schema.py, dossier 0023).
+#
+# dotnet_rules_kb.toml is generated from the knowledge base: what each BCL call is. The rules
+# below read the arguments: where an argument means the same in every overload they `extend` the
+# KB's rule; where overloads differ they are rules of their own, limited by `arity` (the
+# overload's parameter count; `arg` counts from 1, the receiver is not one). Overloads and enum
+# values are dotnet/runtime's (MIT). Symbols as `managed/cil_facts.py` writes them.
+
+# --- Asymmetric keys: Create(int keySizeInBits) / Create(ECCurve) and the constructors ---------
+
+[[rule]]
+id = "qcv.dotnet.rsa_dsa.key_size"
+origin = "qclairvoyance"
+extends = "qs.dotnet.rsa.create"
+symbols = []
+note = "Create(int) -> a key size; Create(RSAParameters) carries key material: nothing"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.dotnet.dsa.key_size"
+origin = "qclairvoyance"
+extends = "qs.dotnet.dsa.create"
+symbols = []
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.dotnet.asymmetric_ctor.key_size"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/RSACryptoServiceProvider.<ctor>",
+    "System/Security/Cryptography/RSACng.<ctor>",
+    "System/Security/Cryptography/RSAOpenSsl.<ctor>",
+    "System/Security/Cryptography/DSACryptoServiceProvider.<ctor>",
+    "System/Security/Cryptography/DSACng.<ctor>",
+    "System/Security/Cryptography/ECDsaCng.<ctor>",
+    "System/Security/Cryptography/ECDiffieHellmanCng.<ctor>",
+]
+arity = 1
+operation = "keygen"
+note = "new RSACng(int keySize); the CspParameters / CngKey overloads carry no size: nothing"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.dotnet.ecdsa.create.curve"
+origin = "qclairvoyance"
+extends = "qs.dotnet.ecdsa.create"
+symbols = []
+note = "Create(ECCurve) -> the curve; Create(int) -> a key size (picks the NIST curve of that size)"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "dotnet_curve"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.dotnet.ecdh.create.curve"
+origin = "qclairvoyance"
+extends = "qs.dotnet.ecdiffiehellman.create"
+symbols = []
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "dotnet_curve"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.dotnet.ec_generate_key"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/ECDsa.GenerateKey",
+    "System/Security/Cryptography/ECDiffieHellman.GenerateKey",
+]
+arity = 1
+operation = "keygen"
+note = "GenerateKey(ECCurve) on an object made elsewhere"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "dotnet_curve"
+
+# --- Properties set on the algorithm object -------------------------------------------------
+
+[[rule]]
+id = "qcv.dotnet.set_key_size"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/SymmetricAlgorithm.set_KeySize",
+    "System/Security/Cryptography/AsymmetricAlgorithm.set_KeySize",
+]
+arity = 1
+note = "the KeySize property; declared on the base types, so the object's creating call names the algorithm"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "c_size"
+unit = "bits"
+
+[[rule]]
+id = "qcv.dotnet.set_mode"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/SymmetricAlgorithm.set_Mode"]
+arity = 1
+note = "CipherMode: 1 CBC, 2 ECB, 3 OFB, 4 CFB, 5 CTS"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "dotnet_cipher_mode"
+
+[[rule]]
+id = "qcv.dotnet.set_padding"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/SymmetricAlgorithm.set_Padding"]
+arity = 1
+note = "PaddingMode: 1 None, 2 PKCS7, 3 Zeros, 4 ANSIX923, 5 ISO10126"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "dotnet_padding_mode"
+
+# --- One-shot symmetric operations: the mode is the method, the padding an argument ----------
+
+[[rule]]
+id = "qcv.dotnet.cbc"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/SymmetricAlgorithm.EncryptCbc",
+    "System/Security/Cryptography/SymmetricAlgorithm.DecryptCbc",
+]
+arity = 3
+implies = { mode = "CBC" }
+note = "EncryptCbc(data, iv, PaddingMode = PKCS7): the compiler writes the default out"
+[[rule.param]]
+arg = 3
+field = "padding"
+decode = "dotnet_padding_mode"
+
+[[rule]]
+id = "qcv.dotnet.ecb"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/SymmetricAlgorithm.EncryptEcb",
+    "System/Security/Cryptography/SymmetricAlgorithm.DecryptEcb",
+]
+arity = 2
+implies = { mode = "ECB" }
+note = "EncryptEcb(data, PaddingMode)"
+[[rule.param]]
+arg = 2
+field = "padding"
+decode = "dotnet_padding_mode"
+
+[[rule]]
+id = "qcv.dotnet.cfb"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/SymmetricAlgorithm.EncryptCfb",
+    "System/Security/Cryptography/SymmetricAlgorithm.DecryptCfb",
+]
+arity = 4
+implies = { mode = "CFB" }
+note = "EncryptCfb(data, iv, PaddingMode = None, int feedbackSizeInBits = 8)"
+[[rule.param]]
+arg = 3
+field = "padding"
+decode = "dotnet_padding_mode"
+
+# --- AEAD constructors: the key's length is the key size ------------------------------------
+
+[[rule]]
+id = "qcv.dotnet.aes_gcm.key"
+origin = "qclairvoyance"
+extends = "qs.dotnet.aesgcm.ctor"
+symbols = []
+implies = { mode = "GCM" }
+note = "new AesGcm(byte[] key[, int tagSizeInBytes])"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "slice_len"
+unit = "bytes"
+[[rule.param]]
+arg = 2
+field = "tag_size"
+decode = "c_size"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.dotnet.aes_ccm.key"
+origin = "qclairvoyance"
+extends = "qs.dotnet.aesccm.ctor"
+symbols = []
+implies = { mode = "CCM" }
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "slice_len"
+unit = "bytes"
+
+# --- RSA and ECDSA operations: padding and hash are arguments -------------------------------
+
+[[rule]]
+id = "qcv.dotnet.rsa.encrypt"
+origin = "qclairvoyance"
+extends = "qs.dotnet.rsa.encrypt"
+symbols = []
+note = "Encrypt(data, RSAEncryptionPadding): Pkcs1, OaepSHA1 ... OaepSHA512"
+[[rule.param]]
+arg = 2
+field = "padding"
+decode = "dotnet_rsa_padding"
+[[rule.param]]
+arg = 2
+field = "hash_algorithm"
+decode = "dotnet_oaep_hash"
+
+[[rule]]
+id = "qcv.dotnet.rsa.decrypt"
+origin = "qclairvoyance"
+extends = "qs.dotnet.rsa.decrypt"
+symbols = []
+[[rule.param]]
+arg = 2
+field = "padding"
+decode = "dotnet_rsa_padding"
+[[rule.param]]
+arg = 2
+field = "hash_algorithm"
+decode = "dotnet_oaep_hash"
+
+[[rule]]
+id = "qcv.dotnet.rsa.sign_3"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/RSA.SignData",
+    "System/Security/Cryptography/RSA.SignHash",
+]
+arity = 3
+note = "SignData(data | stream, HashAlgorithmName, RSASignaturePadding); SignHash(hash, ...)"
+[[rule.param]]
+arg = 2
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 3
+field = "padding"
+decode = "dotnet_rsa_padding"
+
+[[rule]]
+id = "qcv.dotnet.rsa.sign_5"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/RSA.SignData"]
+arity = 5
+note = "SignData(data, offset, count, HashAlgorithmName, RSASignaturePadding)"
+[[rule.param]]
+arg = 4
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 5
+field = "padding"
+decode = "dotnet_rsa_padding"
+
+[[rule]]
+id = "qcv.dotnet.rsa.verify_4"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/RSA.VerifyData",
+    "System/Security/Cryptography/RSA.VerifyHash",
+]
+arity = 4
+note = "VerifyData(data | stream, signature, HashAlgorithmName, RSASignaturePadding)"
+[[rule.param]]
+arg = 3
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 4
+field = "padding"
+decode = "dotnet_rsa_padding"
+
+[[rule]]
+id = "qcv.dotnet.rsa.verify_6"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/RSA.VerifyData"]
+arity = 6
+note = "VerifyData(data, offset, count, signature, HashAlgorithmName, RSASignaturePadding)"
+[[rule.param]]
+arg = 5
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 6
+field = "padding"
+decode = "dotnet_rsa_padding"
+
+[[rule]]
+id = "qcv.dotnet.ecdsa.sign_2"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/ECDsa.SignData"]
+arity = 2
+note = "SignData(data | stream, HashAlgorithmName)"
+[[rule.param]]
+arg = 2
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+
+[[rule]]
+id = "qcv.dotnet.ecdsa.data_3"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/ECDsa.SignData", "System/Security/Cryptography/ECDsa.VerifyData"]
+arity = 3
+note = "SignData(data, HashAlgorithmName, DSASignatureFormat); VerifyData(data, signature, HashAlgorithmName)"
+[[rule.param]]
+arg = 2
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 3
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+
+[[rule]]
+id = "qcv.dotnet.ecdsa.data_4"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/ECDsa.SignData", "System/Security/Cryptography/ECDsa.VerifyData"]
+arity = 4
+note = "SignData(data, offset, count, HashAlgorithmName); VerifyData(data, signature, HashAlgorithmName, DSASignatureFormat)"
+[[rule.param]]
+arg = 3
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 4
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+
+[[rule]]
+id = "qcv.dotnet.ecdh.derive_from_hash"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/ECDiffieHellman.DeriveKeyFromHash",
+    "System/Security/Cryptography/ECDiffieHellman.DeriveKeyFromHmac",
+]
+operation = "key-agreement"
+note = "DeriveKeyFromHash(otherPartyPublicKey, HashAlgorithmName[, prepend, append])"
+[[rule.param]]
+arg = 2
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+
+# --- Key derivation --------------------------------------------------------------------------
+
+[[rule]]
+id = "qcv.dotnet.rfc2898.default_hash"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/Rfc2898DeriveBytes.<ctor>"]
+arity = 3
+implies = { hash_algorithm = "SHA-1" }
+note = "(password, salt | saltSize, iterations): SHA-1, the class's default"
+[[rule.param]]
+arg = 2
+field = "salt_size"
+decode = "dotnet_length"
+unit = "bytes"
+[[rule.param]]
+arg = 3
+field = "iterations"
+decode = "c_size"
+
+[[rule]]
+id = "qcv.dotnet.rfc2898.defaults"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/Rfc2898DeriveBytes.<ctor>"]
+arity = 2
+implies = { hash_algorithm = "SHA-1" }
+note = "(password, salt | saltSize): SHA-1 and 1000 iterations, the class's defaults (the count is not a constant the schema can imply)"
+[[rule.param]]
+arg = 2
+field = "salt_size"
+decode = "dotnet_length"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.dotnet.rfc2898.hash"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/Rfc2898DeriveBytes.<ctor>"]
+arity = 4
+note = "(password, salt | saltSize, iterations, HashAlgorithmName)"
+[[rule.param]]
+arg = 2
+field = "salt_size"
+decode = "dotnet_length"
+unit = "bytes"
+[[rule.param]]
+arg = 3
+field = "iterations"
+decode = "c_size"
+[[rule.param]]
+arg = 4
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+
+[[rule]]
+id = "qcv.dotnet.pbkdf2_oneshot"
+origin = "qclairvoyance"
+extends = "qs.dotnet.rfc2898derivebytes.pbkdf2"
+symbols = []
+note = "Pbkdf2(password, salt, iterations, HashAlgorithmName, outputLength) or (password, salt, destination, iterations, HashAlgorithmName): each argument read where its kind fits"
+[[rule.param]]
+arg = 2
+field = "salt_size"
+decode = "slice_len"
+unit = "bytes"
+[[rule.param]]
+arg = 3
+field = "iterations"
+decode = "c_size"
+[[rule.param]]
+arg = 4
+field = "iterations"
+decode = "c_size"
+[[rule.param]]
+arg = 4
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 5
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 5
+field = "output_size"
+decode = "c_size"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.dotnet.password_derive_bytes"
+origin = "qclairvoyance"
+symbols = ["System/Security/Cryptography/PasswordDeriveBytes.<ctor>"]
+arity = 4
+note = "(password, salt, string hashName, int iterations)"
+[[rule.param]]
+arg = 3
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 4
+field = "iterations"
+decode = "c_size"
+
+[[rule]]
+id = "qcv.dotnet.hkdf.derive_key"
+origin = "qclairvoyance"
+extends = "qs.dotnet.hkdf.derivekey"
+symbols = []
+note = "DeriveKey(HashAlgorithmName, ikm, int outputLength | Span output, salt, info)"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 3
+field = "output_size"
+decode = "c_size"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.dotnet.hkdf.extract"
+origin = "qclairvoyance"
+extends = "qs.dotnet.hkdf.extract"
+symbols = []
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+
+[[rule]]
+id = "qcv.dotnet.hkdf.expand"
+origin = "qclairvoyance"
+extends = "qs.dotnet.hkdf.expand"
+symbols = []
+note = "Expand(HashAlgorithmName, prk, int outputLength | Span output, info)"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "dotnet_hash_name"
+[[rule.param]]
+arg = 3
+field = "output_size"
+decode = "c_size"
+unit = "bytes"
+
+# --- Random numbers and names resolved at run time -------------------------------------------
+
+[[rule]]
+id = "qcv.dotnet.rng.get_bytes"
+origin = "qclairvoyance"
+extends = "qs.dotnet.randomnumbergenerator.getbytes"
+symbols = []
+note = "static GetBytes(int count) or instance GetBytes(byte[] buffer)"
+[[rule.param]]
+arg = 1
+field = "output_size"
+decode = "dotnet_length"
+unit = "bytes"
+
+[[rule]]
+id = "qcv.dotnet.crypto_config"
+origin = "qclairvoyance"
+symbols = [
+    "System/Security/Cryptography/CryptoConfig.CreateFromName",
+    "System/Security/Cryptography/HashAlgorithm.Create",
+    "System/Security/Cryptography/SymmetricAlgorithm.Create",
+    "System/Security/Cryptography/AsymmetricAlgorithm.Create",
+    "System/Security/Cryptography/KeyedHashAlgorithm.Create",
+]
+arity = 1
+note = "an algorithm by name (CryptoConfig's table): the name is the algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "dotnet_algorithm_name"
+
+# --- TLS: the protocol versions a connection may use ----------------------------------------
+
+[[rule]]
+id = "qcv.dotnet.sslstream.authenticate"
+origin = "qclairvoyance"
+symbols = [
+    "System/Net/Security/SslStream.AuthenticateAsClient",
+    "System/Net/Security/SslStream.AuthenticateAsClientAsync",
+    "System/Net/Security/SslStream.AuthenticateAsServer",
+    "System/Net/Security/SslStream.AuthenticateAsServerAsync",
+]
+arity = 4
+note = "(targetHost | certificate, certificates | clientCertificateRequired, SslProtocols, checkRevocation); the one-argument overloads take the OS default, the options overloads read below"
+[[rule.param]]
+arg = 3
+field = "tls_versions"
+decode = "dotnet_tls_protocols"
+
+[[rule]]
+id = "qcv.dotnet.tls_options"
+origin = "qclairvoyance"
+symbols = [
+    "System/Net/Security/SslClientAuthenticationOptions.set_EnabledSslProtocols",
+    "System/Net/Security/SslServerAuthenticationOptions.set_EnabledSslProtocols",
+    "System/Net/Http/HttpClientHandler.set_SslProtocols",
+    "System/Net/ServicePointManager.set_SecurityProtocol",
+]
+arity = 1
+algorithm = "TLS"
+operation = "config"
+note = "SslProtocols / SecurityProtocolType flags (Tls12 3072, Tls13 12288; 0 the OS default)"
+[[rule.param]]
+arg = 1
+field = "tls_versions"
+decode = "dotnet_tls_protocols"

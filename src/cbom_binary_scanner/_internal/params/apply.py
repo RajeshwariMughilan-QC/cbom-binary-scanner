@@ -91,6 +91,8 @@ def _holds(call: dict[str, object], rule: Rule) -> bool:
         return False
     if rule.library_abi and not set(rule.library_abi) & set(_abi(call)):
         return False
+    if rule.arity >= 0 and len(_arguments(call)) != rule.arity:
+        return False
     args = _arguments(call)
     for condition in rule.when:
         index = condition.arg - 1

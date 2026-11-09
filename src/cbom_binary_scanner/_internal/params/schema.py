@@ -127,6 +127,29 @@ DECODERS = frozenset(
         "psa_attr_padding",  # ... the padding of that algorithm
         "tls_suite_id_list",  # a zero-terminated int[] of IANA cipher-suite ids -> names
         "tls_group_id_list",  # a zero-terminated uint16_t[] of IANA group ids -> names
+        # JVM (dossier 0023); params/jvm_decode.py
+        "jca_algorithm",  # "AES/GCM/NoPadding" -> AES (the JCA's own name)
+        "jca_mode",  # "AES/GCM/NoPadding" -> GCM
+        "jca_padding",  # "AES/CBC/PKCS5Padding" -> PKCS7; "SHA256withRSA" -> PKCS1v15
+        "jca_hash",  # "HmacSHA256", "PBKDF2WithHmacSHA1", "SHA256withRSA" -> the hash
+        "jca_curve",  # "secp256r1" -> P-256
+        "jca_tls_protocol",  # "TLSv1.3" -> TLS 1.3
+        "jca_cipher_suites",  # JSSE suite names, as written
+        "jca_mode_name",  # a bare mode token ("GCM": Android KeyProperties)
+        "jca_padding_name",  # a bare padding token ("PKCS7Padding", "PSS")
+        "jca_hash_name",  # a bare digest name ("SHA-256")
+        "xmldsig_algorithm",  # an XML-DSig algorithm URI -> RSA-SHA256
+        "xmldsig_digest",  # an XML-DSig / xmlenc URI -> its hash (SHA-256)
+        # .NET (dossier 0023); params/dotnet_decode.py
+        "dotnet_hash_name",  # HashAlgorithmName.SHA256 -> SHA-256
+        "dotnet_curve",  # ECCurve.NamedCurves.nistP256 -> P-256
+        "dotnet_cipher_mode",  # CipherMode (1 -> CBC)
+        "dotnet_padding_mode",  # PaddingMode (2 -> PKCS7)
+        "dotnet_rsa_padding",  # RSAEncryptionPadding / RSASignaturePadding -> PKCS1v15, OAEP, PSS
+        "dotnet_oaep_hash",  # RSAEncryptionPadding.OaepSHA256 -> SHA-256
+        "dotnet_tls_protocols",  # SslProtocols / SecurityProtocolType flags -> TLS 1.x
+        "dotnet_length",  # a count or a byte[]'s length
+        "dotnet_algorithm_name",  # a CryptoConfig name -> algorithm
     }
 )
 
@@ -233,6 +256,9 @@ class Rule:
     # `mbedtls-3.6`, from its sonames); empty: any. Where one holds, it takes precedence over
     # the unscoped rules for the same function.
     library_abi: tuple[str, ...] = ()
+    # The overload's parameter count (managed code: `Cipher.getInstance(String)` vs
+    # `(String, Provider)`); -1: any. A call with another count is not this rule's.
+    arity: int = -1
     context_kind: str = ""  # PQCA's context tag (RSA, ECDH, KEM, TLS ...), kept for review
     extends: str = ""  # add this rule's params/fields/implies to the rule with that id
     replaces: str = ""

@@ -1,0 +1,1036 @@
+==== BouncyCastle/src/AEADParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.AEADParameters
+
+OBJECTS
+	org.bouncycastle.crypto.params.KeyParameter keyParam;
+	int macSize;
+	byte[] nonce;
+	byte[] associatedText;
+
+EVENTS
+	c1: AEADParameters(keyParam, macSize, nonce);
+	c2: AEADParameters(keyParam, macSize, nonce, associatedText);
+	Con := c1 | c2;
+
+ORDER
+	Con
+	
+REQUIRES
+	generatedKeyParameter[keyParam];
+	
+ENSURES
+	generatedAEADParameters[this];
+	
+==== BouncyCastle/src/AESEngine.crysl ====
+SPEC org.bouncycastle.crypto.engines.AESEngine
+
+FORBIDDEN
+	AESEngine();
+
+EVENTS
+	c1: newInstance();
+	Con := c1;
+	
+ORDER
+	Con
+	
+ENSURES
+	generatedAESEngine[this];
+
+==== BouncyCastle/src/AESFastEngine.crysl ====
+//The AESFastEngine class is deprecated and insecure. This crysl rule ensures that a AESFastEngine object is considered insecure.
+SPEC org.bouncycastle.crypto.engines.AESFastEngine
+	
+FORBIDDEN
+	AESFastEngine();
+==== BouncyCastle/src/AESLightEngine.crysl ====
+SPEC org.bouncycastle.crypto.engines.AESLightEngine
+
+EVENTS	
+	c1: AESLightEngine();
+	Con := c1;
+	
+ORDER
+	Con
+
+ENSURES
+	generatedAESLightEngine[this];
+
+
+==== BouncyCastle/src/AsymmetricCipherKeyPair.crysl ====
+SPEC org.bouncycastle.crypto.AsymmetricCipherKeyPair
+
+OBJECTS
+	org.bouncycastle.crypto.params.AsymmetricKeyParameter publicParams;
+	org.bouncycastle.crypto.params.AsymmetricKeyParameter privateParams;
+	
+EVENTS
+	c1: AsymmetricCipherKeyPair(publicParams, privateParams);
+	Con := c1;
+	
+ORDER
+	Con
+	 
+REQUIRES
+	generatedRSAKeyParameters[publicParams];
+	generatedRSAPrivateCrtKeyParameters[privateParams];
+	
+ENSURES
+	generatedRSAKeyPair[this] after Con;
+==== BouncyCastle/src/BufferedBlockCipher.crysl ====
+// Deprecated
+SPEC org.bouncycastle.crypto.BufferedBlockCipher
+
+FORBIDDEN
+	BufferedBlockCipher(org.bouncycastle.crypto.BlockCipher);
+==== BouncyCastle/src/CCMBlockCipher.crysl ====
+SPEC org.bouncycastle.crypto.modes.CCMBlockCipher
+
+OBJECTS
+	org.bouncycastle.crypto.BlockCipher engine;
+	org.bouncycastle.crypto.CipherParameters params;
+	
+	byte aadByte;
+	byte[] aadBytes;
+	int aadOff;
+	int aadLen;
+	
+	byte plainTextByte;
+	byte[] plainText;
+	int plainTextOffset;
+	int plainTextLen;
+	
+	byte[] cipherText;
+	int cipherTextOffset;
+	
+	boolean isEncryption;
+
+FORBIDDEN
+	CCMBlockCipher(org.bouncycastle.crypto.BlockCipher);
+	
+EVENTS
+	c1: newInstance(engine);
+	Con := c1;
+	
+	i1: init(isEncryption, params);
+	Init := i1;
+	
+	pa1: processAADByte(aadByte);
+	pa2: processAADBytes(aadBytes, aadOff, aadLen);
+	ProcessAAD := pa1 | pa2;
+	
+	p1: processByte(plainTextByte, cipherText, cipherTextOffset);
+	p2: processBytes(plainText, plainTextOffset, plainTextLen, cipherText, cipherTextOffset);
+	Process := p1 | p2;
+	
+	df1: doFinal(cipherText, cipherTextOffset);
+	DoFinal := df1;
+
+ORDER
+	Con, Init, ProcessAAD*, Process+, DoFinal
+	
+CONSTRAINTS
+	length[cipherText] >= cipherTextOffset;
+	length[plainText] >= plainTextOffset + plainTextLen;
+	plainTextOffset >= 0;
+	plainTextLen > 0;
+	cipherTextOffset >= 0;
+
+REQUIRES
+	generatedAESEngine[engine] || generatedAESLightEngine[engine] || generatedRijndaelEngine[engine];
+	generatedAEADParameters[params] || generatedParametersWithIV[params];
+==== BouncyCastle/src/DefaultBufferedBlockCipher.crysl ====
+SPEC org.bouncycastle.crypto.DefaultBufferedBlockCipher
+
+OBJECTS
+	org.bouncycastle.crypto.BlockCipher cipher;
+	org.bouncycastle.crypto.CipherParameters params;
+	
+	byte plainTextByte;
+	byte[] plainText;
+	int plainTextOffset;
+	int plainTextLen;
+	
+	byte[] cipherText;
+	int cipherTextOffset;
+	
+	boolean isEncryption;
+	
+EVENTS
+	c1: DefaultBufferedBlockCipher(cipher);
+	Con := c1;
+
+	i1: init(isEncryption, params);
+	Init := i1;
+
+//	@return the number of output bytes copied to out.
+	p1: processByte(plainTextByte, cipherText, cipherTextOffset);
+	p2: processBytes(plainText, plainTextOffset, plainTextLen, cipherText, cipherTextOffset);
+	Proc := p1 | p2;
+	
+//	@return the number of output bytes copied to out.
+	df1: doFinal(cipherText, cipherTextOffset);
+	DoFinal := df1;
+	
+ORDER
+	Con, (Init, Proc, DoFinal)+
+	
+CONSTRAINTS
+	length[plainText] >= plainTextOffset + plainTextLen;
+	length[cipherText] >= cipherTextOffset;
+	plainTextOffset >= 0;
+	plainTextLen > 0;
+	cipherTextOffset >= 0;
+	
+REQUIRES
+	generatedGCMBlockCipher[cipher];
+	generatedCipherParams[params];
+	
+ENSURES
+	encrypted[cipherText];
+==== BouncyCastle/src/ECDomainParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.ECDomainParameters
+
+OBJECTS
+	org.bouncycastle.math.ec.ECCurve curve;
+	byte[] seed;
+	org.bouncycastle.math.ec.ECPoint G;
+	java.math.BigInteger n;
+	java.math.BigInteger h;
+	
+EVENTS
+	c1: ECDomainParameters(curve, G, n);
+	c2: ECDomainParameters(curve, G, n, h);
+	c3: ECDomainParameters(curve, G, n, h, seed);
+	Con := c1 | c2 | c3;
+
+ORDER
+	Con
+
+REQUIRES	
+	randomized[seed];
+
+ENSURES
+	generatedECDomainParameters[this];
+==== BouncyCastle/src/ECElGamalDecryptor.crysl ====
+SPEC org.bouncycastle.crypto.ec.ECElGamalDecryptor
+
+OBJECTS
+	org.bouncycastle.crypto.CipherParameters keyParams;
+	org.bouncycastle.crypto.ec.ECPair pair;
+	org.bouncycastle.math.ec.ECPoint plainText;
+
+EVENTS
+	c1: ECElGamalDecryptor();
+	Con := c1;
+	
+	i1: init(keyParams);
+	Init := i1;
+
+	d1: plainText = decrypt(pair);
+	Decrypt := d1;
+
+ORDER
+	Con, (Init, Decrypt+)+
+
+REQUIRES
+	generatedECPair[pair];
+	generatedECPrivateKeyParameters[keyParams];
+
+ENSURES
+	generatedECElGamalDecrypt[plainText] after Decrypt;
+==== BouncyCastle/src/ECElGamalEncryptor.crysl ====
+SPEC org.bouncycastle.crypto.ec.ECElGamalEncryptor
+
+OBJECTS
+	org.bouncycastle.crypto.CipherParameters params;
+	org.bouncycastle.math.ec.ECPoint data;
+	org.bouncycastle.crypto.ec.ECPair cipherText;
+
+EVENTS
+	c1: ECElGamalEncryptor();
+	Con := c1;
+	
+	i1: init(params);
+	Init := i1;
+	
+	e1: cipherText = encrypt(data);
+	Encrypt := e1;
+	
+ORDER
+	Con, (Init, Encrypt+)+
+
+REQUIRES
+	generatedECPublicKeyParameters[params] || generatedParametersWithRandom[params];
+
+ENSURES
+	generatedECElGamalEncrypt[cipherText] after Encrypt;
+==== BouncyCastle/src/ECFixedTransform.crysl ====
+SPEC org.bouncycastle.crypto.ec.ECFixedTransform
+
+OBJECTS
+	org.bouncycastle.crypto.CipherParameters keyParams;
+	java.math.BigInteger k;
+	org.bouncycastle.crypto.ec.ECPair cipherText;
+	org.bouncycastle.crypto.ec.ECPair transformedCipherText;
+
+EVENTS
+	c1: ECFixedTransform(k);
+	Con := c1;
+	
+	i1: init(keyParams);
+	Init := i1;
+	
+	t1: transformedCipherText = transform(cipherText);
+	Transform := t1;
+
+ORDER
+	Con, Init, Transform+
+
+REQUIRES
+	generatedECPublicKeyParameters[keyParams];
+	generatedECPair[cipherText];
+
+ENSURES
+	generatedECFixedTransform[transformedCipherText] after Transform;
+==== BouncyCastle/src/ECKeyGenerationParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.ECKeyGenerationParameters
+
+OBJECTS
+	org.bouncycastle.crypto.params.ECDomainParameters domainParams;
+	java.security.SecureRandom random;
+
+EVENTS
+	c1: ECKeyGenerationParameters(domainParams, random);
+	Con := c1;
+
+ORDER
+	Con
+
+REQUIRES
+	randomized[random];
+	generatedECDomainParameters[domainParams];
+
+ENSURES
+	generatedECKeyGenerationParameters[this];
+==== BouncyCastle/src/ECKeyPairGenerator.crysl ====
+SPEC org.bouncycastle.crypto.generators.ECKeyPairGenerator
+
+OBJECTS
+	org.bouncycastle.crypto.KeyGenerationParameters genParams;
+	
+EVENTS
+	c1: ECKeyPairGenerator();
+	Con := c1;
+	
+	i1: init(genParams);
+	Init := i1;
+	
+	gk1: generateKeyPair();
+	Gen := gk1;
+
+ORDER
+	Con, Init, Gen
+
+REQUIRES
+	generatedECKeyGenerationParameters[genParams];
+
+ENSURES
+	generatedECKeyPair[this] after Gen;
+==== BouncyCastle/src/ECKeyParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.ECKeyParameters
+
+OBJECTS
+	org.bouncycastle.crypto.params.ECDomainParameters params;
+	boolean isPrivate;
+
+EVENTS
+	c1: ECKeyParameters(isPrivate, params);
+	Con := c1;
+
+ORDER
+	Con
+
+REQUIRES
+	generatedECDomainParameters[params];
+
+ENSURES
+	generatedECKeyParameters[this];
+==== BouncyCastle/src/ECNewPublicKeyTransform.crysl ====
+SPEC org.bouncycastle.crypto.ec.ECNewPublicKeyTransform
+
+OBJECTS
+	org.bouncycastle.crypto.CipherParameters keyParams;
+	org.bouncycastle.crypto.ec.ECPair cipherText;
+	org.bouncycastle.crypto.ec.ECPair transformedCipherText;
+
+EVENTS
+	c1: ECNewPublicKeyTransform();
+	Con := c1;
+	
+	i1: init(keyParams);
+	Init := i1;
+	
+	t1: transformedCipherText = transform(cipherText);
+	Transform := t1;
+
+ORDER
+	Con, Init, Transform+
+
+REQUIRES
+	//As the keyParams can be an instance of ParametersWithRandom with ECPublicKeyParameters in it or instance of ECPublicKeyParameters itself.
+	generatedParametersWithRandom[keyParams] || generatedECPublicKeyParameters[keyParams];
+	generatedECPair[cipherText];
+
+ENSURES
+	generatedNewPublicKeyTransform[transformedCipherText] after Transform;
+==== BouncyCastle/src/ECNewRandomnessTransform.crysl ====
+SPEC org.bouncycastle.crypto.ec.ECNewRandomnessTransform
+
+OBJECTS
+	org.bouncycastle.crypto.CipherParameters keyParams;
+	org.bouncycastle.crypto.ec.ECPair cipherText;
+	org.bouncycastle.crypto.ec.ECPair transformedCipherText;
+
+EVENTS
+	c1: ECNewRandomnessTransform();
+	Con := c1;
+	
+	i1: init(keyParams);
+	Init := i1;
+	
+	t1: transformedCipherText = transform(cipherText);
+	Transform := t1;
+
+ORDER
+	Con, Init, Transform+
+
+REQUIRES
+	generatedParametersWithRandom[keyParams] || generatedECPublicKeyParameters[keyParams];
+	generatedECPair[cipherText];
+
+ENSURES
+	generatedECNewRandomnessTransform[transformedCipherText] after Transform;
+==== BouncyCastle/src/ECPair.crysl ====
+SPEC org.bouncycastle.crypto.ec.ECPair
+
+OBJECTS
+	org.bouncycastle.math.ec.ECPoint xPoint;
+	org.bouncycastle.math.ec.ECPoint yPoint;
+
+EVENTS
+	c1: ECPair(xPoint, yPoint);
+	Con := c1;
+
+ORDER
+	Con
+
+ENSURES
+	generatedECPair[this];
+==== BouncyCastle/src/ECPrivateKeyParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.ECPrivateKeyParameters
+
+OBJECTS
+	org.bouncycastle.crypto.params.ECDomainParameters params;
+	java.math.BigInteger d;
+
+EVENTS
+	c1: ECPrivateKeyParameters(d, params);
+	Con := c1;
+	
+ORDER
+	Con
+
+CONSTRAINTS
+	notHardCoded[d];
+
+REQUIRES
+	generatedECDomainParameters[params];
+
+ENSURES
+	generatedECPrivateKeyParameters[this];
+==== BouncyCastle/src/ECPublicKeyParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.ECPublicKeyParameters
+
+OBJECTS
+	org.bouncycastle.crypto.params.ECDomainParameters params;
+	org.bouncycastle.math.ec.ECPoint Q;
+
+EVENTS
+	c1: ECPublicKeyParameters(Q, params);
+	Con := c1;
+	
+ORDER
+	Con
+
+REQUIRES
+	generatedECDomainParameters[params];
+
+ENSURES
+	generatedECPublicKeyParameters[this];
+==== BouncyCastle/src/GCMBlockCipher.crysl ====
+SPEC org.bouncycastle.crypto.modes.GCMBlockCipher
+
+OBJECTS
+	org.bouncycastle.crypto.BlockCipher engine;
+	org.bouncycastle.crypto.CipherParameters params;
+	
+	byte aadByte;
+	byte[] aadBytes;
+	int aadOff;
+	int aadLen;
+	
+	byte plainTextByte;
+	byte[] plainText;
+	int plainTextOffset;
+	int plainTextLen;
+	
+	byte[] cipherText;
+	int cipherTextOffset;
+	
+	boolean isEncryption;
+
+FORBIDDEN
+	GCMBlockCipher(org.bouncycastle.crypto.BlockCipher);
+	
+EVENTS
+	c1: newInstance(engine);
+	Con := c1;
+	
+	i1: init(isEncryption, params);
+	Init := i1;
+	
+	pa1: processAADByte(aadByte);
+	pa2: processAADBytes(aadBytes, aadOff, aadLen);
+	ProcessAAD := pa1 | pa2;
+	
+	p1: processByte(plainTextByte, cipherText, cipherTextOffset);
+	p2: processBytes(plainText, plainTextOffset, plainTextLen, cipherText, cipherTextOffset);
+	Process := p1 | p2;
+	
+	df1: doFinal(cipherText, cipherTextOffset);
+	DoFinal := df1;
+	
+ORDER
+	Con, Init, ProcessAAD*, Process+, DoFinal
+	
+CONSTRAINTS
+	neverTypeOf[engine, org.bouncycastle.crypto.engines.AESFastEngine];
+	length[aadBytes] >= aadOff + aadLen;
+	length[plainText] >= plainTextOffset + plainTextLen;
+	length[cipherText] >= cipherTextOffset;
+	plainTextOffset >= 0;
+	plainTextLen > 0;
+	cipherTextOffset >= 0;
+
+REQUIRES
+	generatedAESEngine[engine] || generatedAESLightEngine[engine];
+	generatedAEADParameters[params] || generatedParametersWithIV[params];
+	
+ENSURES
+	generatedGCMBlockCipherMode[this] after Con;
+
+==== BouncyCastle/src/HMac.crysl ====
+SPEC org.bouncycastle.crypto.macs.HMac
+
+OBJECTS
+	org.bouncycastle.crypto.Digest digest;
+	int byteLen;
+	
+	org.bouncycastle.crypto.CipherParameters params;
+	
+	byte inputByte;
+	byte[] inputBytes;
+	int inputBytesLen;
+	int inputBytesOffset;
+	
+	byte[] outputBytes;
+	int outputBytesOffset;
+
+
+EVENTS
+	c1: HMac(digest);
+	Con := c1;
+	
+	i1 : init(params);
+	Init := i1;
+	
+	u1: update(inputByte);
+	u2: update(inputBytes, inputBytesOffset, inputBytesLen);
+	Update := u1 | u2;
+	
+	DoFinal: doFinal(outputBytes, outputBytesOffset);
+	
+ORDER
+	Con, (Init, Update+, DoFinal)+
+	
+CONSTRAINTS
+	length[inputBytes] >= inputBytesOffset + inputBytesLen;
+	length[outputBytes] >= outputBytesOffset;
+	inputBytesOffset >= 0;
+	inputBytesLen > 0;
+	outputBytesOffset >= 0;
+	
+REQUIRES
+	generatedSHA256Digest[digest];
+	generatedKeyParameter[params];
+
+ENSURES
+	macced[outputBytes];
+==== BouncyCastle/src/KeyParameter.crysl ====
+SPEC org.bouncycastle.crypto.params.KeyParameter
+
+OBJECTS
+	byte[] key;
+	int keyOffset;
+	int keyLen;
+
+EVENTS
+	c1: KeyParameter(key);
+	c2: KeyParameter(key, keyOffset, keyLen);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+	
+CONSTRAINTS
+	length[key] >= keyOffset + keyLen;
+	keyOffset >= 0;
+	keyLen > 0;
+
+REQUIRES
+	randomized[key];
+
+ENSURES
+	generatedKeyParameter[this];
+==== BouncyCastle/src/PaddedBufferedBlockCipher.crysl ====
+SPEC org.bouncycastle.crypto.paddings.PaddedBufferedBlockCipher
+
+OBJECTS
+	org.bouncycastle.crypto.CipherParameters params;
+	org.bouncycastle.crypto.paddings.BlockCipherPadding padding;
+	org.bouncycastle.crypto.BlockCipher cipher;
+	
+	byte plainTextByte;
+	byte[] plainText;
+	int plainTextOffset;
+	int plainTextLen;
+	
+	byte[] cipherText;
+	int cipherTextOffset;
+	
+	boolean isEncryption;
+	
+EVENTS
+	c1: PaddedBufferedBlockCipher(cipher);
+	c2: PaddedBufferedBlockCipher(cipher, padding);
+	Con := c1 | c2;
+
+	i1: init(isEncryption, params);
+	Init := i1;
+
+	p1: processByte(plainTextByte, cipherText, cipherTextOffset);
+	p2: processBytes(plainText, plainTextOffset, plainTextLen, cipherText, cipherTextOffset);
+	Process := p1 | p2;
+	
+	df1: doFinal(cipherText, cipherTextOffset);
+	DoFinal:= df1;
+	
+ORDER
+	Con, (Init, Process, DoFinal)+
+	
+CONSTRAINTS
+	length[plainText] >= plainTextOffset + plainTextLen;
+	length[cipherText] >= cipherTextOffset;
+	plainTextOffset >= 0;
+	plainTextLen > 0;
+	cipherTextOffset >= 0;
+	
+REQUIRES
+	generatedBlockCipher[cipher];
+	generatedParametersWithIV[params];
+	generatedPKCS7Padding[padding];
+	
+ENSURES
+	encrypted[cipherText];
+==== BouncyCastle/src/ParametersWithIV.crysl ====
+SPEC org.bouncycastle.crypto.params.ParametersWithIV
+
+OBJECTS
+	org.bouncycastle.crypto.CipherParameters params;
+	byte[] iv;
+	int ivOffset;
+	int ivLen;
+	
+EVENTS
+	c1: ParametersWithIV(params, iv);
+	c2: ParametersWithIV(params, iv, ivOffset, ivLen);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+	
+CONSTRAINTS
+	length[iv] >= ivOffset + ivLen;
+	ivOffset >= 0;
+	ivLen > 0;
+	
+REQUIRES
+	randomized[iv];
+	generatedKeyParameter[params];
+
+ENSURES
+	generatedParametersWithIV[this];
+==== BouncyCastle/src/ParametersWithRandom.crysl ====
+SPEC org.bouncycastle.crypto.params.ParametersWithRandom
+
+OBJECTS
+	java.security.SecureRandom random;
+	org.bouncycastle.crypto.CipherParameters params;
+
+EVENTS
+	c1: ParametersWithRandom(params, random);
+	c2: ParametersWithRandom(params);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+
+REQUIRES
+	randomized[random];
+	generatedRSAKeyParameters[params] || generatedRSAPrivateCrtKeyParameters[params] || generatedECPublicKeyParameters[params];
+
+ENSURES
+	generatedParametersWithRandom[this];
+==== BouncyCastle/src/RSADigestSigner.crysl ====
+SPEC org.bouncycastle.crypto.signers.RSADigestSigner
+
+OBJECTS
+	org.bouncycastle.crypto.Digest digest;
+	org.bouncycastle.crypto.CipherParameters params;
+	
+	byte inputByte;
+	byte[] inputBytes;
+	int inputBytesOffset;
+	int inputBytesLen;
+
+	byte[] generatedSignature;
+	
+	byte[] signature;	
+	boolean forSigning;
+	
+EVENTS
+	c1: RSADigestSigner(digest);
+	c2: RSADigestSigner(digest, _);
+	Con := c1 | c2;
+	
+	i1: init(forSigning, params);
+	Init := i1;
+	
+	u1: update(inputByte);
+	u2: update(inputBytes, inputBytesOffset, inputBytesLen);
+	Update := u1 | u2;
+	
+	s1: generatedSignature = generateSignature();
+	Sign := s1;
+
+	v1: verifySignature(signature);
+	Verify := v1;
+	
+ORDER
+	(Con, Init, Update+, (Sign | Verify))+
+	
+CONSTRAINTS
+	length[inputBytes] >= inputBytesOffset + inputBytesLen;
+	inputBytesOffset >= 0;
+	inputBytesLen > 0;
+	forSigning in {true} => noCallTo[Verify];
+	forSigning in {false} => noCallTo[Sign];
+		
+REQUIRES
+	generatedSHA256Digest[digest];
+	generatedRSAKeyParameters[params] || generatedRSAPrivateCrtKeyParameters[params] || generatedECPublicKeyParameters[params];
+
+ENSURES
+	signed[generatedSignature] after Sign;
+	verified[signature] after Verify;
+	
+==== BouncyCastle/src/RSAEngine.crysl ====
+SPEC org.bouncycastle.crypto.engines.RSAEngine
+
+OBJECTS
+	org.bouncycastle.crypto.CipherParameters params;
+	
+	boolean isEncryption;
+	byte[] cipherText;
+	
+	byte[] plainText;
+	int plainTextLen;
+	int plainTextOffset;
+
+EVENTS
+	c1: RSAEngine();
+	Con := c1;
+	
+	i1: init(isEncryption, params);
+	Init := i1;
+	
+	p1: cipherText = processBlock(plainText, plainTextOffset, plainTextLen);
+	Process := p1;
+	
+ORDER
+	Con, (Init, Process)+
+	
+CONSTRAINTS
+	length[plainText] >= plainTextOffset + plainTextLen;
+	plainTextOffset >= 0;
+	plainTextLen > 0;
+	
+REQUIRES
+	generatedRSAKeyParameters[params] || generatedRSAPrivateCrtKeyParameters[params] || generatedECPublicKeyParameters[params];
+	
+ENSURES
+	generatedRSAEngine[this] after Con;
+	encrypted[cipherText] after Process;
+==== BouncyCastle/src/RSAKeyGenerationParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.RSAKeyGenerationParameters
+
+OBJECTS
+	java.security.SecureRandom random;
+	java.math.BigInteger publicExponent;
+	int strength;
+	int certainty;
+
+EVENTS
+	c1: RSAKeyGenerationParameters(publicExponent, random, strength, certainty);
+	Con := c1;
+
+ORDER
+	Con
+
+REQUIRES
+	randomized[random];
+	
+ENSURES
+	generatedRSAKeyGenerationParameters[this];
+==== BouncyCastle/src/RSAKeyPairGenerator.crysl ====
+SPEC org.bouncycastle.crypto.generators.RSAKeyPairGenerator
+
+OBJECTS
+	org.bouncycastle.crypto.KeyGenerationParameters genParams;
+	org.bouncycastle.crypto.AsymmetricCipherKeyPair pair;
+
+EVENTS
+	c1: RSAKeyPairGenerator();
+	Con := c1;
+	
+	i1: init(genParams);
+	Init := i1;
+	
+	g1: pair = generateKeyPair();
+	Gen := g1;
+	
+ORDER
+	Con, (Init, Gen)+
+	
+REQUIRES
+	generatedRSAKeyGenerationParameters[genParams];
+	
+ENSURES
+	generatedRSAKeyPair[pair] after Gen;
+==== BouncyCastle/src/RSAKeyParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.RSAKeyParameters
+
+OBJECTS
+	boolean isPrivate;
+	java.math.BigInteger modulus;
+	java.math.BigInteger exponent;
+	
+EVENTS
+	c1: RSAKeyParameters(isPrivate, modulus, exponent);
+	Con := c1;
+
+ORDER
+	Con	
+	
+CONSTRAINTS
+	modulus >= 3000; // BSI describes length of the modulus n to be at least 2000 bits
+	isPrivate == true => notHardCoded[exponent];
+
+ENSURES
+	generatedRSAKeyParameters[this];
+==== BouncyCastle/src/RSAPrivateCrtKeyParameters.crysl ====
+SPEC org.bouncycastle.crypto.params.RSAPrivateCrtKeyParameters
+
+OBJECTS
+	java.math.BigInteger modulus;
+	java.math.BigInteger publicExponent;
+	java.math.BigInteger privateExponent;
+	java.math.BigInteger p;
+	java.math.BigInteger q;
+	java.math.BigInteger dP;
+	java.math.BigInteger dQ;
+	java.math.BigInteger qInv;
+	
+EVENTS
+	c1: RSAPrivateCrtKeyParameters(modulus, publicExponent, privateExponent, p, q, dP, dQ, qInv);
+	Con := c1;
+
+ORDER
+	Con
+	
+CONSTRAINTS
+	modulus >= 3000; // BSI describes length of the modulus n to be at least 2000 bits
+	p != q;
+	
+REQUIRES
+	randomized[p]; // BSI describes p and q to be prime numbers chosen at random and independently of each other
+	randomized[q];	
+
+ENSURES
+	generatedRSAPrivateCrtKeyParameters[this];
+==== BouncyCastle/src/RijndaelEngine.crysl ====
+SPEC org.bouncycastle.crypto.engines.RijndaelEngine
+
+OBJECTS
+	int blockSize;
+
+EVENTS
+	c1: RijndaelEngine();
+	c2: RijndaelEngine(blockSize);
+	Con := c1 | c2;
+
+ORDER
+	Con
+
+CONSTRAINTS
+	blockSize in {128,192,256};
+
+ENSURES
+	generatedRijndaelEngine[this];
+
+==== BouncyCastle/src/SHA256Digest.crysl ====
+SPEC org.bouncycastle.crypto.digests.SHA256Digest
+
+OBJECTS
+	org.bouncycastle.crypto.digests.SHA256Digest digest;
+	byte[] encodedState;
+	
+	byte inputByte;
+	byte[] inputBytes;
+	int inputBytesOffset;
+	int inputBytesLen;
+	
+	byte[] outputBytes;
+	int outputBytesOffset;
+	
+EVENTS
+	c1: SHA256Digest();
+	c2: SHA256Digest(digest);
+//	@param encodedState the encoded state from the originating digest.
+	c3: SHA256Digest(encodedState);
+	Con := c1 | c2 | c3;
+	
+	u1: update(inputByte);
+	u2: update(inputBytes, inputBytesOffset, inputBytesLen);
+	Update := u1 | u2;
+	
+	df1: doFinal(outputBytes, outputBytesOffset);
+	DoFinal := df1;
+	
+	r1: reset();
+	Reset := r1;
+	
+ORDER
+	Con, ((Reset?, Update+)+, DoFinal)*
+	
+CONSTRAINTS
+	length[inputBytes] >= inputBytesOffset + inputBytesLen;
+	inputBytesOffset >= 0;
+	inputBytesLen > 0;
+	length[outputBytes] >= outputBytesOffset;
+	outputBytesOffset >= 0;
+	
+REQUIRES
+	generatedSHA256Digest[digest];
+	
+ENSURES
+	generatedSHA256Digest[this] after Con;
+	digested[outputBytes];
+	
+==== BouncyCastle/src/SICBlockCipher.crysl ====
+SPEC org.bouncycastle.crypto.modes.SICBlockCipher
+
+OBJECTS
+	org.bouncycastle.crypto.BlockCipher engine;
+
+FORBIDDEN
+	SICBlockCipher(org.bouncycastle.crypto.BlockCipher);
+	
+EVENTS
+	c1: newInstance(engine);
+	Con := c1;
+	
+// No need to specify the order, must be wrapped in BufferedCipher
+ORDER
+	Con
+
+REQUIRES
+	generatedAESEngine[engine] || generatedAESLightEngine[engine] || generatedRijndaelEngine[engine];
+
+ENSURES
+	generatedSICBlockCipher[this];
+==== BouncyCastle/src/SecureRandom.crysl ====
+SPEC java.security.SecureRandom
+
+OBJECTS 
+	byte[] seed;
+	byte[] genSeed;
+	java.lang.String algorithm;
+	long lSeed;
+	byte[] bytes;
+	int randInt;
+	int randIntInRange;
+	int range;
+	
+EVENTS
+	c1: SecureRandom();
+	c2: SecureRandom(seed);
+	Con := c1 | c2;
+	
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	gI: getInstanceStrong();
+	Get := g1 | g2 | gI;
+	
+	Ins := Get | Con;
+
+	s1: setSeed(seed);
+	s2: setSeed(lSeed);
+	Seed := s1 | s2;
+
+	gS: genSeed = generateSeed(_);	
+
+	nB: nextBytes(bytes);
+	nI: randInt = nextInt();
+	nIR: randIntInRange = nextInt(range);
+	Next := nB | nI | nIR;
+	
+	End := gS | Next;
+
+ORDER
+	Ins, (Seed?, End*)*
+ 	
+CONSTRAINTS
+	algorithm in {"SHA1PRNG", "Windows-PRNG", "NativePRNG", "NativePRNGBlocking", "NativePRNGNonBlocking", "PKCS11"};
+	
+REQUIRES	
+	randomized[seed];
+	randomized[lSeed];
+	
+ENSURES
+	randomized[this] after Ins;
+	randomized[genSeed] after gS;
+	randomized[bytes] after nB;
+	randomized[randInt] after nI;
+	randomized[randIntInRange] after nIR;

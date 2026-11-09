@@ -136,3 +136,7 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   coverage mbedtls 56/64 (0 missing), PSA 15/15; corpus 165 binaries: 1440 / 1443 exact, 0 wrong,
   0 spurious (92.7% and still 0 wrong without the family). Three engine additions: constant
   lists (`data`), constant-pool loads and folded vector stores into stack structs.
+- [0023 — Managed call-site parameters](0023-managed-call-site-parameters-jvm-android-dotnet.md) — JVM,
+  Android, .NET from existing knowledge bases (sonar-cryptography Java rules, CrySL, CodeQL JCA, the
+  QuantShield KB): bytecode facts through the shared rules engine, same call_sites as Go and C. JCA +
+  Android: 0 unexplained gaps; bench 98 sites: padding 22/22, hash 11/11, mode 10/10, 0 wrong.

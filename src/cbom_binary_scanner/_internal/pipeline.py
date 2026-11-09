@@ -64,6 +64,7 @@ from cbom_binary_scanner._internal.ingest.extract import (
     ExtractLimits,
     extract_recursive,
 )
+from cbom_binary_scanner._internal.managed.cil_facts import cil_facts
 from cbom_binary_scanner._internal.managed.cilfile import build_cil_methods_by_rid
 from cbom_binary_scanner._internal.managed.classfile import ParsedClass, parse_class
 from cbom_binary_scanner._internal.managed.dex_resolver import (
@@ -75,6 +76,7 @@ from cbom_binary_scanner._internal.managed.dotnet_metadata import (
     parse_dotnet_metadata,
 )
 from cbom_binary_scanner._internal.managed.dotnet_resolver import analyze_cil_methods
+from cbom_binary_scanner._internal.managed.jvm_facts import jvm_facts
 from cbom_binary_scanner._internal.managed.native_delegation import find_native_delegations
 from cbom_binary_scanner._internal.managed.reflection import analyze_reflection
 from cbom_binary_scanner._internal.managed.resolver import analyze_managed_classes
@@ -110,13 +112,16 @@ from cbom_binary_scanner._internal.native.protector import detect_protector
 from cbom_binary_scanner._internal.native.symbols import SymbolIndex, build_symbol_index
 from cbom_binary_scanner._internal.native.unpack import unpack_upx
 from cbom_binary_scanner._internal.native.xrefs import XrefIndex, deferred_xref_index
+from cbom_binary_scanner._internal.params.bytecode_report import build_bytecode_report
 from cbom_binary_scanner._internal.params.c_api import api_names as c_api_names
 from cbom_binary_scanner._internal.params.c_api import c_crypto_imports
+from cbom_binary_scanner._internal.params.dotnet_api import is_dotnet_crypto_api
 from cbom_binary_scanner._internal.params.ghidra_runner import (
     GhidraOptions,
     callers_of,
     run_ghidra,
 )
+from cbom_binary_scanner._internal.params.jvm_api import is_jvm_crypto_api
 from cbom_binary_scanner._internal.params.report import ParameterReport, build_report
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 from cbom_binary_scanner._internal.result import ScanResult
@@ -1009,6 +1014,7 @@ def _analyze_one_file(
     tmp_dir: Path,
     logger: Logger,
     id_counter: list[int],
+    parameter_reports: list[ParameterReport] | None = None,
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
     evidence: list[EvidenceRecord] = []
     fingerprints: list[LibraryFingerprint] = []
@@ -1055,6 +1061,13 @@ def _analyze_one_file(
             cil_result = analyze_cil_methods(cil_methods, artifact_path, containment_chain)
             evidence.extend(cil_result.evidence)
             coverage.extend(cil_result.coverage)
+            if parameter_reports is not None:  # call-site parameters (dossier 0023)
+                unit = "!/".join(containment_chain) or Path(artifact_path).name
+                parameter_reports.append(
+                    build_bytecode_report(
+                        unit, cil_facts(cil_methods), is_dotnet_crypto_api, "dotnet"
+                    )
+                )
 
     return evidence, coverage, fingerprints
 
@@ -1093,6 +1106,7 @@ def _analyze_managed_jvm_group(
     artifact_path: str,
     containment_chain: tuple[str, ...],
     id_counter: list[int],
+    parameter_reports: list[ParameterReport] | None = None,
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
     """Analyse all `.class` files from one archive together.
 
@@ -1140,6 +1154,9 @@ def _analyze_managed_jvm_group(
     resolver_result = analyze_managed_classes(classes, artifact_path, containment_chain)
     evidence.extend(resolver_result.evidence)
     coverage.extend(resolver_result.coverage)
+    if parameter_reports is not None:  # call sites, in the report Go and C use (dossier 0023)
+        unit = "!/".join(containment_chain) or Path(artifact_path).name
+        parameter_reports.append(build_bytecode_report(unit, jvm_facts(classes), is_jvm_crypto_api))
 
     reflection_result = analyze_reflection(classes, artifact_path, containment_chain)
     evidence.extend(reflection_result.evidence)
@@ -1184,6 +1201,7 @@ def _analyze_managed_dex_group(
     siblings: list[ExtractedFile],
     artifact_path: str,
     containment_chain: tuple[str, ...],
+    parameter_reports: list[ParameterReport] | None = None,
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord]]:
     """Analyse all `classes*.dex` from one archive in one androguard `Analysis`.
 
@@ -1204,6 +1222,9 @@ def _analyze_managed_dex_group(
     result = analyze_dex_group(dex_blobs, artifact_path, containment_chain)
     evidence.extend(result.evidence)
     coverage.extend(result.coverage)
+    if parameter_reports is not None:  # call sites, in the report Go and C use (dossier 0023)
+        unit = "!/".join(containment_chain) or Path(artifact_path).name
+        parameter_reports.append(build_bytecode_report(unit, result.facts, is_jvm_crypto_api))
 
     for delegation in result.native_delegations:
         expected = _expected_library_basenames(delegation.library_names)
@@ -1447,6 +1468,8 @@ def scan_artifact(
         # than analyzed in isolation — cross-class resolution needs sibling
         # classes, which a single extracted file can't provide on its own.
         jvm_groups: dict[tuple[str, ...], list[tuple[ExtractedFile, bytes]]] = {}
+        # Bytecode call-site parameters (no Ghidra needed): always on, like the bytecode scan.
+        bytecode_reports: list[ParameterReport] = []
         # Same deferred-grouping reasoning as jvm_groups, applied to
         # classes.dex/classesN.dex — a multidex APK's dex files all need to
         # resolve through one shared androguard Analysis (see
@@ -1485,7 +1508,7 @@ def scan_artifact(
                 continue
 
             file_evidence, file_coverage, file_fingerprints = _analyze_one_file(
-                extracted_file, plan, data, str(path), tmp_dir, logger, id_counter
+                extracted_file, plan, data, str(path), tmp_dir, logger, id_counter, bytecode_reports
             )
             evidence.extend(file_evidence)
             coverage.extend(file_coverage)
@@ -1493,7 +1516,12 @@ def scan_artifact(
 
         for parent_key, group in jvm_groups.items():
             group_evidence, group_coverage, group_fingerprints = _analyze_managed_jvm_group(
-                group, siblings_by_parent.get(parent_key, []), str(path), parent_key, id_counter
+                group,
+                siblings_by_parent.get(parent_key, []),
+                str(path),
+                parent_key,
+                id_counter,
+                bytecode_reports,
             )
             evidence.extend(group_evidence)
             coverage.extend(group_coverage)
@@ -1501,7 +1529,11 @@ def scan_artifact(
 
         for parent_key, dex_group in dex_groups.items():
             dex_evidence, dex_coverage = _analyze_managed_dex_group(
-                dex_group, siblings_by_parent.get(parent_key, []), str(path), parent_key
+                dex_group,
+                siblings_by_parent.get(parent_key, []),
+                str(path),
+                parent_key,
+                bytecode_reports,
             )
             evidence.extend(dex_evidence)
             coverage.extend(dex_coverage)
@@ -1537,5 +1569,5 @@ def scan_artifact(
         files_skipped=tuple(files_skipped),
         assets=correlate(final_evidence, final_coverage, tuple(fingerprints), disabled_directives),
         dynamic=dynamic_summary,
-        parameters=parameter_reports,
+        parameters=parameter_reports + tuple(bytecode_reports),
     )

@@ -27,12 +27,14 @@ from cbom_binary_scanner._internal.params.c_constants_generated import (
 from cbom_binary_scanner._internal.params.c_constants_generated import (
     TLS_VERSIONS as C_TLS_VERSIONS,
 )
+from cbom_binary_scanner._internal.params.dotnet_decode import DOTNET_DECODERS
 from cbom_binary_scanner._internal.params.go_constants_generated import (
     CRYPTO_HASH,
     TLS_CIPHER_SUITES,
     TLS_GROUPS,
     TLS_VERSIONS,
 )
+from cbom_binary_scanner._internal.params.jvm_decode import JVM_DECODERS
 from cbom_binary_scanner._internal.params.rules import RuleSet
 from cbom_binary_scanner._internal.params.win_constants_generated import (
     ALG_IDS,
@@ -343,6 +345,8 @@ DECODE: dict[str, Callable[[Sequence[Value], RuleSet], list[Decoded]]] = {
     "capi_mode_ptr": capi_mode_ptr,
     "capi_alg_id_ptr": capi_alg_id_ptr,
     "schannel_protocols": schannel_protocols,
+    **JVM_DECODERS,  # JCA / JSSE / Android names (params/jvm_decode.py, dossier 0023)
+    **DOTNET_DECODERS,  # .NET enums and property names (params/dotnet_decode.py, dossier 0023)
 }
 
 

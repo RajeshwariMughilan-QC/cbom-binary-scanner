@@ -1,0 +1,1693 @@
+==== JavaCryptographicArchitecture/src/AlgorithmParameterGenerator.crysl ====
+SPEC java.security.AlgorithmParameterGenerator
+
+OBJECTS
+	java.lang.String algorithm;
+	java.security.AlgorithmParameters algParams;
+	java.security.spec.AlgorithmParameterSpec genParamSpec; 
+	java.security.SecureRandom random;
+	int size;
+
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	i1: init(size);
+	i2: init(size, random);
+	i3: init(genParamSpec);
+	i4: init(genParamSpec, random);
+	Init := i1 | i2 | i3 | i4;
+    
+	gp1: algParams = generateParameters();
+	GenParam := gp1;
+    
+ORDER
+	Get, Init, GenParam
+	
+CONSTRAINTS
+	algorithm in {"AES", "Camellia", "Shacal2", "Shacal-2", "DH", "DiffieHellman", "DSA", "ElGamal"};
+	algorithm in {"DH", "DiffieHellman", "DSA", "ElGamal"} => size in {3072};
+	algorithm in {"AES", "Camellia", "Shacal2", "Shacal-2" } => size in {128, 192, 256};
+
+REQUIRES
+	randomized[random];
+
+ENSURES
+	preparedAlg[algParams, algorithm] after GenParam;
+==== JavaCryptographicArchitecture/src/AlgorithmParameters.crysl ====
+SPEC java.security.AlgorithmParameters
+
+OBJECTS
+	java.lang.String algorithm;
+	java.security.spec.AlgorithmParameterSpec paramSpec;
+	byte[] params; 
+	java.lang.String format;
+	byte[] encParams;
+
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	i1: init(paramSpec);
+	i2: init(params);
+	i3: init(params, _);
+	Init := i1 | i2 | i3;
+    
+	e1: encParams = getEncoded();
+	e2: encParams = getEncoded(format);
+	GetEncoded := e1 | e2;
+
+ORDER
+	Get, Init, GetEncoded?
+
+CONSTRAINTS
+	algorithm in {"AES", "DiffieHellman", "DH", "OAEP", "PBEWithHmacSHA224AndAES_128", 
+		"PBEWithHmacSHA256AndAES_128", "PBEWithHmacSHA384AndAES_128", "PBEWithHmacSHA512AndAES_128", 
+		"PBEWithHmacSHA224AndAES_256", "PBEWithHmacSHA256AndAES_256", "PBEWithHmacSHA384AndAES_256", 
+		"PBEWithHmacSHA512AndAES_256"};
+
+REQUIRES    
+	preparedAlg[params, algorithm];
+	algorithm in {"AES"} => preparedIV[paramSpec];
+	algorithm in {"DiffieHellman", "DH"} => preparedDH[paramSpec];
+	algorithm in {"PBEWithHmacSHA224AndAES_128", "PBEWithHmacSHA256AndAES_128", "PBEWithHmacSHA384AndAES_128", 
+		"PBEWithHmacSHA512AndAES_128", "PBEWithHmacSHA224AndAES_256", "PBEWithHmacSHA256AndAES_256", 
+		"PBEWithHmacSHA384AndAES_256", "PBEWithHmacSHA512AndAES_256"} => preparedPBE[paramSpec];
+	algorithm in {"OAEP"} => preparedOAEP[paramSpec];
+    
+ENSURES 
+	preparedAlg[this, algorithm] after Init;
+	preparedAlg[encParams, algorithm] after GetEncoded;
+==== JavaCryptographicArchitecture/src/CertPathTrustManagerParameters.crysl ====
+SPEC javax.net.ssl.CertPathTrustManagerParameters
+
+OBJECTS
+	java.security.cert.CertPathParameters params;
+
+EVENTS
+	c1: CertPathTrustManagerParameters(params);
+	Con := c1;
+	
+ORDER
+	Con
+
+REQUIRES
+	generatedCertPathParameters[params];
+	
+ENSURES
+	generatedManagerFactoryParameters[this];
+==== JavaCryptographicArchitecture/src/CertificateFactory.crysl ====
+SPEC java.security.cert.CertificateFactory
+
+OBJECTS
+	java.io.InputStream inStream;
+	java.lang.String encoding;
+	java.lang.String type;
+
+EVENTS
+	g1: getInstance(type);
+	g2: getInstance(type, _);
+	Get := g1 | g2;
+	
+	gc1: generateCertificate(inStream);
+	GenCert := gc1;
+	
+	gen1: generateCertPath(_);
+	gen2: generateCertPath(inStream, encoding);
+	GenCertPath := gen1 | gen2;
+	
+	gcrl1: generateCRL(inStream);
+	GenCRL := gcrl1;
+	
+ORDER
+	Get, (GenCert | GenCertPath | GenCRL)+
+	
+CONSTRAINTS
+	type in {"X509", "X.509"};
+	encoding in {"PKCS7", "PkiPath"};
+	
+ENSURES
+	generatedCert[type];
+==== JavaCryptographicArchitecture/src/Cipher.crysl ====
+SPEC javax.crypto.Cipher
+
+OBJECTS
+	java.lang.String transformation;
+	int encmode;
+	java.security.Key key;
+	java.security.cert.Certificate certificate;
+	java.security.spec.AlgorithmParameterSpec paramSpec;
+	java.security.AlgorithmParameters params;
+    
+	int prePlainTextOffset;
+	int preCipherTextOffset;
+	int plainTextOffset;
+	int cipherTextOffset;
+	int aadOffset;
+    
+	int prePlainTextLen;
+	int plainTextLen;
+	int aadLen;
+    
+	byte[] prePlainText;
+	byte[] preCipherText;
+	java.nio.ByteBuffer prePlainTextByteBuffer;
+	java.nio.ByteBuffer preCipherTextByteBuffer;
+    
+	byte[] plainText;
+	byte[] cipherText;
+	byte[] wrappedKeyBytes;
+	java.nio.ByteBuffer plainTextByteBuffer;
+	java.nio.ByteBuffer cipherTextByteBuffer;
+	
+	byte[] aadBytes;
+	java.nio.ByteBuffer aadByteBuffer;
+	
+	java.security.SecureRandom random;
+	
+	java.security.Key wrappedKey;
+
+EVENTS
+	g1: getInstance(transformation);
+	g2: getInstance(transformation, _);
+	Get := g1 | g2;
+
+	i1: init(encmode, certificate);
+	i2: init(encmode, certificate, random);
+	i3: init(encmode, key);
+	i4: init(encmode, key, paramSpec);
+	i5: init(encmode, key, params);
+	i6: init(encmode, key, paramSpec, random);
+	i7: init(encmode, key, params, random);
+	i8: init(encmode, key, random);
+	IWOIV := i1 | i2 | i3 | i8;
+	IWIV :=  i4 | i5 | i6 | i7;
+	Init := IWOIV | IWIV;
+
+	u1: preCipherText = update(prePlainText);
+	u2: preCipherText = update(prePlainText, prePlainTextOffset, prePlainTextLen);
+	u3: update(prePlainText, prePlainTextOffset, prePlainTextLen, preCipherText);
+	u4: update(prePlainText, prePlainTextOffset, prePlainTextLen, preCipherText, preCipherTextOffset);
+	u5: update(prePlainTextByteBuffer, preCipherTextByteBuffer);
+	Update := u1 | u2 | u3 | u4 | u5;
+	
+	ua1: updateAAD(aadBytes);
+	ua2: updateAAD(aadBytes, aadOffset, aadLen);
+	ua3: updateAAD(aadByteBuffer);
+	AADUpdate := ua1 | ua2 | ua3;
+	
+	f1: cipherText = doFinal();
+	f2: cipherText =  doFinal(plainText);
+	f3: doFinal(cipherText, cipherTextOffset);
+	f4: cipherText = doFinal(plainText, plainTextOffset, plainTextLen);
+	f5: doFinal(plainText, plainTextOffset, plainTextLen, cipherText);
+	f6: doFinal(plainText, plainTextOffset, plainTextLen, cipherText, cipherTextOffset);
+	f7: doFinal(plainTextByteBuffer, cipherTextByteBuffer);
+	FINWOU := f2 | f4 | f5 | f6 | f7;
+	DoFinal := FINWOU | f1 | f3;
+    
+	wkb1: wrappedKeyBytes = wrap(wrappedKey);
+	WKB := wkb1;
+    
+ORDER
+	Get, Init+, AADUpdate*, WKB+ | (FINWOU | (Update+, DoFinal))+
+
+CONSTRAINTS
+	instanceOf[key, java.security.PublicKey] || instanceOf[key, java.security.PrivateKey] || instanceOf[certificate, java.security.cert.Certificate] || 
+												encmode in {3, 4} => alg(transformation) in {"RSA"};
+	instanceOf[key, javax.crypto.SecretKey] => alg(transformation) in {"AES", "PBEWithHmacSHA224AndAES_128", "PBEWithHmacSHA256AndAES_128", 
+									"PBEWithHmacSHA384AndAES_128", "PBEWithHmacSHA512AndAES_128", 
+									"PBEWithHmacSHA224AndAES_256", "PBEWithHmacSHA256AndAES_256", 
+									"PBEWithHmacSHA384AndAES_256", "PBEWithHmacSHA512AndAES_256"};
+	noCallTo[Init] => alg(transformation) in {"AES", "RSA", "PBEWithHmacSHA224AndAES_128", "PBEWithHmacSHA256AndAES_128", 
+						"PBEWithHmacSHA384AndAES_128", "PBEWithHmacSHA512AndAES_128", "PBEWithHmacSHA224AndAES_256", 
+						"PBEWithHmacSHA256AndAES_256", "PBEWithHmacSHA384AndAES_256", "PBEWithHmacSHA512AndAES_256"};
+	alg(transformation) in {"AES"} => mode(transformation) in { "GCM", "CTR", "CTS", "CFB", "OFB"};
+	alg(transformation) in {"RSA"} => mode(transformation) in {"", "ECB"};
+
+	alg(transformation) in {"PBEWithHmacSHA224AndAES_128", "PBEWithHmacSHA256AndAES_128", "PBEWithHmacSHA384AndAES_128", 
+				"PBEWithHmacSHA512AndAES_128", "PBEWithHmacSHA224AndAES_256", "PBEWithHmacSHA256AndAES_256", 
+				"PBEWithHmacSHA384AndAES_256", "PBEWithHmacSHA512AndAES_256"} => pad(transformation) in {"PKCS5Padding"};
+	alg(transformation) in {"RSA"} && mode(transformation) in {""} => pad(transformation) in {""};
+	alg(transformation) in {"RSA"} && mode(transformation) in {"ECB"} => pad(transformation) in {"NoPadding", "PKCS1Padding", 
+											"OAEPWithMD5AndMGF1Padding", "OAEPWithSHA-224AndMGF1Padding", 
+											"OAEPWithSHA-256AndMGF1Padding", "OAEPWithSHA-384AndMGF1Padding", 
+											"OAEPWithSHA-512AndMGF1Padding"};
+	
+	alg(transformation) in {"AES"} && mode(transformation) in {"GCM", "CTR", "CTS", "CFB", "OFB"} => pad(transformation) in {"NoPadding"};
+	
+	mode(transformation) in {"CTR", "CTS", "CFB", "OFB"} && encmode != 1 => noCallTo[IWOIV];
+	mode(transformation) in {"CTR", "CTS", "CFB", "ECB", "OFB"} => noCallTo[AADUpdate];
+	     
+    
+	encmode in {1,2,3,4};
+	length[prePlainText] >= prePlainTextOffset + prePlainTextLen;
+	length[preCipherText] >= preCipherTextOffset;
+	prePlainTextOffset >= 0;
+	prePlainTextLen > 0;
+	preCipherTextOffset >= 0;
+	length[plainText] >= plainTextOffset + plainTextLen;
+	length[cipherText] >= cipherTextOffset;
+	plainTextOffset >= 0;
+	plainTextLen > 0;
+	cipherTextOffset >= 0;
+
+REQUIRES
+	generatedKey[key, alg(transformation)] || generatedPubkey[key] || generatedPrivkey[key];
+	randomized[random];
+	preparedAlg[params, alg(transformation)];
+	!macced[this, plainText];
+	mode(transformation) in {"CTR", "CTS", "CFB", "OFB"} && encmode == 1 => preparedIV[paramSpec];
+	mode(transformation) in {"GCM"} => preparedGCM[paramSpec];
+	mode(transformation) in {"OAEPWithMD5AndMGF1Padding", "OAEPWithSHA-224AndMGF1Padding", "OAEPWithSHA-256AndMGF1Padding", 
+				"OAEPWithSHA-384AndMGF1Padding", "OAEPWithSHA-512AndMGF1Padding"} => preparedOAEP[paramSpec];
+	
+ENSURES
+	generatedCipher[this] after Init;
+	encrypted[preCipherText, prePlainText] after Update; 
+	encrypted[cipherText, plainText];
+	encrypted[cipherTextByteBuffer, plainTextByteBuffer];
+	wrappedKey[wrappedKeyBytes, wrappedKey];
+==== JavaCryptographicArchitecture/src/CipherInputStream.crysl ====
+SPEC javax.crypto.CipherInputStream
+
+OBJECTS
+	java.io.InputStream inputStream;
+	javax.crypto.Cipher cipher;
+	byte[] data;
+	int offset;
+	int len;
+	
+EVENTS
+	c1: CipherInputStream(inputStream, cipher);
+	Con := c1;
+	
+	r1: read();
+	r2: read(data); 
+	r3: read(data, offset, len);
+	Read := r1 | r2 | r3;
+	
+	cl1: close();
+	Close := cl1;
+	
+ORDER
+	Con, Read+, Close
+
+CONSTRAINTS
+	length[data] >= offset + len;
+	offset >= 0;
+	len > 0;
+	
+REQUIRES
+	generatedCipher[cipher];	
+	
+ENSURES
+	cipheredInputStream[inputStream, cipher];
+==== JavaCryptographicArchitecture/src/CipherOutputStream.crysl ====
+SPEC javax.crypto.CipherOutputStream
+
+OBJECTS
+	java.io.OutputStream outputStream;
+	javax.crypto.Cipher cipher;
+	byte[] data;
+	int offset;
+	int len;
+	int specifiedByte;
+	
+EVENTS
+	c1: CipherOutputStream(outputStream, cipher);
+	Con := c1;
+	
+	w1: write(specifiedByte);
+	w2: write(data);
+	w3: write(data, offset, len);
+	Write := w1 | w2 | w3;
+	
+	cl1: close();
+	Close := cl1;
+	
+ORDER
+	Con, Write+, Close
+	
+CONSTRAINTS
+	length[data] >= offset + len;
+	offset >= 0;
+	len > 0;
+	
+REQUIRES
+	generatedCipher[cipher];	
+
+ENSURES
+	cipheredOutputStream[outputStream, cipher];
+==== JavaCryptographicArchitecture/src/Cookie.crysl ====
+SPEC javax.servlet.http.Cookie
+
+OBJECTS
+	java.lang.String name;
+	java.lang.String value;
+	boolean flag;
+
+EVENTS
+	c1: Cookie(name, value);
+	Con := c1;
+	
+	s1: setSecure(flag);
+	SetSecure := s1;
+	
+ORDER
+	Con, SetSecure
+    
+CONSTRAINTS
+	flag in {true};
+
+ENSURES
+	generatedCookie[this];
+==== JavaCryptographicArchitecture/src/DHGenParameterSpec.crysl ====
+SPEC javax.crypto.spec.DHGenParameterSpec
+
+OBJECTS 
+	int primeSize;
+	int exponentSize;
+	
+EVENTS
+	c1: DHGenParameterSpec(primeSize, exponentSize);
+	Con := c1;
+	
+ORDER
+	Con
+
+CONSTRAINTS
+	exponentSize < primeSize;
+
+ENSURES
+	preparedDH[this];
+==== JavaCryptographicArchitecture/src/DHParameterSpec.crysl ====
+SPEC javax.crypto.spec.DHParameterSpec
+
+OBJECTS 
+	java.math.BigInteger p;
+	java.math.BigInteger g;
+	int l;
+	
+EVENTS
+	c1: DHParameterSpec(p, g);
+	c2: DHParameterSpec(p, g, l);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+
+CONSTRAINTS
+	p >= 1^2048;
+	g >= 1^2048; 
+	
+ENSURES
+	preparedDH[this];
+==== JavaCryptographicArchitecture/src/DSAGenParameterSpec.crysl ====
+SPEC java.security.spec.DSAGenParameterSpec
+
+OBJECTS 
+	int primePLen;
+	int subPrimeQLen;
+	int seedLen;
+	
+EVENTS
+	c1: DSAGenParameterSpec(primePLen, subPrimeQLen);
+	c2: DSAGenParameterSpec(primePLen, subPrimeQLen, seedLen);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+	
+CONSTRAINTS
+	primePLen in {3072}; //BSI TR-02102-1 page 53
+	subPrimeQLen in {256};
+
+	primePLen in {3072} => subPrimeQLen in {256};
+
+ENSURES
+	preparedDSA[this];
+==== JavaCryptographicArchitecture/src/DSAParameterSpec.crysl ====
+SPEC java.security.spec.DSAParameterSpec
+
+OBJECTS 
+	java.math.BigInteger p;
+	java.math.BigInteger q;
+	java.math.BigInteger g;
+	
+EVENTS
+	c1: DSAParameterSpec(p, q, g);
+	Con := c1;
+	
+ORDER
+	Con
+	
+CONSTRAINTS
+	p >= 1^2048;
+	g >= 1^2048;
+	
+ENSURES
+	preparedDSA[this];
+==== JavaCryptographicArchitecture/src/DigestInputStream.crysl ====
+SPEC java.security.DigestInputStream
+
+OBJECTS
+	java.io.InputStream stream;
+	java.security.MessageDigest digest;
+	byte[] data;
+	int offset;
+	int len;
+
+FORBIDDEN
+	on(boolean) ;
+
+EVENTS
+	c1: DigestInputStream(stream, digest);
+	Con := c1;
+	
+	r1: read(); 
+	r2: read(data, offset, len);
+	Read := r1 | r2;
+
+	cl1: close();
+	Close := cl1;
+
+ORDER
+	Con, Read+, Close
+	
+CONSTRAINTS
+	length[data] >= offset + len;
+	offset >= 0;
+	len > 0;
+	
+REQUIRES
+	generatedMessageDigest[digest];
+
+ENSURES
+	digestedInputStream[stream, digest];
+==== JavaCryptographicArchitecture/src/DigestOutputStream.crysl ====
+SPEC java.security.DigestOutputStream
+
+OBJECTS
+	java.io.OutputStream stream;
+	java.security.MessageDigest digest;
+	byte[] data;
+	int offset;
+	int len;
+	int specifiedByte;
+
+FORBIDDEN
+	on(boolean) ;
+
+EVENTS
+	c1: DigestOutputStream(stream, digest);
+	Con := c1;
+	
+	r1: write(specifiedByte); 
+	r2: write(data, offset, len);
+	Write := r1 | r2;
+
+	cl1: close();
+	Close := cl1;
+
+ORDER
+	Con, Write+, Close
+	
+CONSTRAINTS
+	length[data] >= offset + len;
+	offset >= 0;
+	len > 0;
+	
+REQUIRES
+	generatedMessageDigest[digest];
+	
+ENSURES
+	digestedOutputStream[stream, digest];
+==== JavaCryptographicArchitecture/src/ECGenParameterSpec.crysl ====
+SPEC java.security.spec.ECGenParameterSpec
+
+OBJECTS 
+	java.lang.String stdName;
+	
+EVENTS
+	c1: ECGenParameterSpec(stdName);
+	Con := c1;
+
+ORDER
+	Con
+	
+CONSTRAINTS
+	stdName in {"brainpoolP224r1", "1.3.36.3.3.2.8.1.1.5",
+			"brainpoolP256r1", "1.3.36.3.3.2.8.1.1.7",
+			"brainpoolP320r1", "1.3.36.3.3.2.8.1.1.9",
+			"brainpoolP384r1", "1.3.36.3.3.2.8.1.1.11",
+			"brainpoolP512r1", "1.3.36.3.3.2.8.1.1.13",
+			"secp224r1", "NIST P-224", "1.3.132.0.33",
+			"secp256r1", "NIST P-256", "X9.62 prime256v1" ,"1.2.840.10045.3.1.7",
+			"secp384r1", "NIST P-384", "1.3.132.0.34",
+			"secp521r1", "NIST P-521", "1.3.132.0.35"};
+
+ENSURES
+	preparedEC[this];
+==== JavaCryptographicArchitecture/src/ECParameterSpec.crysl ====
+SPEC java.security.spec.ECParameterSpec
+
+OBJECTS 
+	java.security.spec.EllipticCurve curve;
+	java.security.spec.ECPoint g;
+	java.math.BigInteger n;
+	int h;
+	
+EVENTS
+	c1: ECParameterSpec(curve, g, n, h);	
+	Con := c1;
+
+ORDER
+	Con
+
+ENSURES
+	preparedEC[this];
+==== JavaCryptographicArchitecture/src/GCMParameterSpec.crysl ====
+SPEC javax.crypto.spec.GCMParameterSpec
+
+OBJECTS 
+	int tagLen;
+	byte[] src;
+	int offset;
+	int len;
+	
+EVENTS
+	c1: GCMParameterSpec(tagLen, src);
+	c2: GCMParameterSpec(tagLen, src, offset, len);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+	
+CONSTRAINTS
+	tagLen in {96, 104, 112, 120, 128};
+	length[src] >= offset + len;
+	offset >= 0;
+	len > 0;
+	
+REQUIRES
+	randomized[src];
+	
+ENSURES
+	preparedGCM[this];
+==== JavaCryptographicArchitecture/src/HMACParameterSpec.crysl ====
+SPEC javax.xml.crypto.dsig.spec.HMACParameterSpec
+
+OBJECTS 
+	int outputLen;
+
+EVENTS
+	c1: HMACParameterSpec(outputLen);
+	Con := c1;
+	
+ORDER
+	Con
+	
+ENSURES
+	preparedHMAC[this];
+==== JavaCryptographicArchitecture/src/IvParameterSpec.crysl ====
+SPEC javax.crypto.spec.IvParameterSpec
+
+OBJECTS 
+	byte[] iv;
+	int offset;
+	int len;
+	
+EVENTS
+	c1: IvParameterSpec(iv);
+	c2: IvParameterSpec(iv, offset, len);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+	
+CONSTRAINTS
+	length[iv] >= offset + len;
+	offset >= 0;
+	len > 0;
+	
+REQUIRES
+	randomized[iv];
+
+ENSURES
+	preparedIV[this];
+==== JavaCryptographicArchitecture/src/Key.crysl ====
+SPEC java.security.Key
+
+OBJECTS 
+	byte[] keyMaterial;
+
+EVENTS
+	ge1: keyMaterial = getEncoded();
+	GetEnc := ge1;
+
+ORDER
+	GetEnc*
+
+REQUIRES
+	generatedKey[this, _] || generatedPubkey[this] || generatedPrivkey[this];
+	
+ENSURES
+	preparedKeyMaterial[keyMaterial] after GetEnc;
+==== JavaCryptographicArchitecture/src/KeyAgreement.crysl ====
+SPEC javax.crypto.KeyAgreement
+
+OBJECTS
+	java.lang.String algorithm;
+	java.lang.String symmetricKeyAlgorithm;
+	java.security.Key pubKey;
+	java.security.Key privKey;
+	javax.crypto.SecretKey sharedKey;
+	boolean lastPhase;
+	byte[] sharedSecretBuffer;
+	int offset;
+	java.security.spec.AlgorithmParameterSpec params;
+	java.security.SecureRandom random;
+	
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+    
+	i1: init(privKey);
+	i2: init(privKey, params);
+	i3: init(privKey, params, random);
+	i4: init(privKey, random);
+	Init := i1 | i2 | i3 | i4;
+    
+	dp1: doPhase(pubKey, lastPhase);
+	DoPhase := dp1;
+    
+	gs1: sharedSecretBuffer = generateSecret();
+	gs2: generateSecret(sharedSecretBuffer, offset);
+	GenSecretBuffer := gs1 | g2;
+	
+	gs3: sharedKey = generateSecret(symmetricKeyAlgorithm);
+	GenSecret := gs3 | GenSecretBuffer;
+    
+ORDER
+	Get, Init, DoPhase, GenSecretBuffer
+	
+CONSTRAINTS
+	algorithm in {"DH", "DiffieHellman", "ECDH"};
+	noCallTo[gs3];
+	
+REQUIRES
+	randomized[random];
+	generatedPrivkey[privKey];
+	generatedPubkey[pubKey];
+	algorithm in {"DiffieHellman", "DH"} => preparedDH[params];
+	algorithm in {"ECDH"} => preparedEC[params];
+    
+ENSURES
+	preparedKeyMaterial[sharedSecretBuffer] after GenSecretBuffer;
+==== JavaCryptographicArchitecture/src/KeyFactory.crysl ====
+SPEC java.security.KeyFactory
+
+OBJECTS
+	java.lang.String algorithm;
+	java.security.spec.KeySpec keySpec;
+	java.security.PrivateKey privateKey;
+	java.security.PublicKey publicKey;
+   
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	gpr1: privateKey = generatePrivate(keySpec);
+	GenPriv := gpr1;
+	
+	gpu1: publicKey = generatePublic(keySpec);
+	GenPubl := gpu1;
+    
+ORDER
+	Get, (GenPriv | GenPubl)*
+
+CONSTRAINTS
+	algorithm in {"RSA", "DiffieHellman", "DH", "DSA", "EC"};
+
+REQUIRES
+	speccedKey[keySpec, _];	
+	
+ENSURES
+	generatedKeyFactory[this, algorithm] after Get;
+	generatedPrivkey[privateKey] after GenPriv;
+	generatedPubkey[publicKey] after GenPubl;
+==== JavaCryptographicArchitecture/src/KeyGenerator.crysl ====
+SPEC javax.crypto.KeyGenerator
+
+OBJECTS
+	int keysize;
+	java.security.spec.AlgorithmParameterSpec params;
+	javax.crypto.SecretKey key;
+	java.lang.String algorithm;
+	java.security.SecureRandom random;
+
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	i1: init(keysize);
+	i2: init(keysize, random);
+	i3: init(params);
+	i4: init(params, random);
+	i5: init(random);
+	Init := i1 | i2 | i3 | i4 | i5;
+    
+	gk1: key = generateKey();
+	GenKey := gk1;
+
+ORDER
+	Get, Init?, GenKey
+
+CONSTRAINTS
+	algorithm in {"AES", "HmacSHA256", "HmacSHA384", "HmacSHA512"};
+	algorithm in {"AES"} => keysize in {128, 192, 256};
+   
+REQUIRES
+	randomized[random];
+    
+ENSURES 
+	generatedKey[key, algorithm];
+==== JavaCryptographicArchitecture/src/KeyManagerFactory.crysl ====
+SPEC javax.net.ssl.KeyManagerFactory
+
+OBJECTS
+	char[] password;
+	java.lang.String algorithm;
+	java.security.KeyStore keyStore;
+	javax.net.ssl.ManagerFactoryParameters params;
+	javax.net.ssl.KeyManager[] keyManager;
+	
+EVENTS 
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	i1: init(keyStore, password);
+	i2: init(params);
+	Init := i1 | i2;
+	
+	gkm1: keyManager = getKeyManagers();
+	GetKeyMng := gkm1;
+			
+ORDER
+	Get, Init, GetKeyMng?
+
+CONSTRAINTS
+	neverTypeOf[password, java.lang.String];
+	notHardCoded[password];
+	algorithm in {"PKIX", "SunX509"};
+
+REQUIRES
+	generatedKeyStore[keyStore];
+	generatedManagerFactoryParameters[params];
+	
+ENSURES
+	generatedKeyManager[this] after Init;
+	generatedKeyManagers[keyManager] after GetKeyMng;
+==== JavaCryptographicArchitecture/src/KeyPair.crysl ====
+SPEC java.security.KeyPair
+
+OBJECTS
+	java.security.PrivateKey privateKey;
+	java.security.PublicKey publicKey;
+	java.security.PrivateKey retPrivateKey;
+	java.security.PublicKey retPublicKey;
+	
+EVENTS
+	c1: KeyPair(publicKey, privateKey);
+	Con := c1;
+	
+	gpu1: retPublicKey = getPublic();
+	GetPubl := gpu1;
+	
+	gpr1: retPrivateKey = getPrivate();
+	GetPriv := gpr1;
+
+ORDER
+	Con, (GetPubl | GetPriv)*
+	
+REQUIRES
+	generatedPrivkey[privateKey];
+	generatedPubkey[publicKey];
+	noCallTo[Con] => generatedKeypair[this, _];
+	
+ENSURES
+	generatedKeypair[this, _] after Con;
+	generatedPubkey[retPublicKey] after GetPubl;
+	generatedPrivkey[retPrivateKey] after GetPriv;
+==== JavaCryptographicArchitecture/src/KeyPairGenerator.crysl ====
+SPEC java.security.KeyPairGenerator
+
+OBJECTS
+	java.lang.String algorithm;
+	java.security.KeyPair keyPair;
+	java.security.spec.AlgorithmParameterSpec params;
+	int keysize;
+
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	i1: initialize(keysize);
+	i2: initialize(keysize, _);
+	i3: initialize(params);
+	i4: initialize(params, _);
+	Init := i1 | i2 | i3 | i4;
+
+	k1: keyPair = generateKeyPair();
+	k2: keyPair = genKeyPair();
+	Gen := k1 | k2;
+
+ORDER
+	Get, Init, Gen
+
+CONSTRAINTS
+	algorithm in {"RSA", "EC", "DSA", "DiffieHellman", "DH"}; //BSI TR-02102-1 Recommends atleast 3000bits for keys
+	algorithm in {"RSA"} => keysize in {4096, 3072};
+	algorithm in {"DSA"} => keysize in {3072};
+	algorithm in {"DiffieHellman", "DH"} => keysize in {3072};
+	algorithm in {"EC"} => keysize in {256};
+
+REQUIRES
+	algorithm in {"RSA"} => preparedRSA[params];
+	algorithm in {"DSA"} => preparedDSA[params];
+	algorithm in {"DiffieHellman", "DH"} => preparedDH[params];
+	algorithm in {"EC"} => preparedEC[params];
+
+ENSURES
+	generatedKeypair[keyPair, algorithm];
+==== JavaCryptographicArchitecture/src/KeyStore.crysl ====
+SPEC java.security.KeyStore
+
+OBJECTS
+	java.io.InputStream fileInput;
+    
+	char[] passwordIn;
+	char[] passwordOut;
+	char[] passwordKey;
+    
+	java.security.KeyStore.Entry entry;
+	byte[] byteKey;
+    
+	java.security.KeyStore.LoadStoreParameter paramLoad;
+	java.security.KeyStore.ProtectionParameter protParamGet;
+	java.security.KeyStore.ProtectionParameter protParamSet;
+	java.lang.String aliasGet;
+	java.lang.String aliasSet;
+	java.io.OutputStream fileOutput;
+	java.security.KeyStore.LoadStoreParameter paramStore;
+	java.lang.String type;
+	java.security.cert.Certificate cert;
+    
+	java.security.Key key;
+	java.lang.String alias;
+    
+EVENTS
+	g1: getInstance(type);
+	g2: getInstance(type, _);
+	Get := g1 | g2;
+
+	l1: load(fileInput, passwordIn);
+	l2: load(paramLoad);
+	Load := l1 | l2;
+
+	s1: store(paramStore);
+	s2: store(fileOutput, passwordOut);
+	Store := s1 | s2;
+
+	ge1: getEntry(aliasGet, protParamGet);
+	GetEntry := ge1;
+    
+	se1: setEntry(aliasSet, entry, protParamSet);
+	SetEntry := se1;
+        
+	gk1: key = getKey(alias, passwordKey);
+	GetKey := gk1;
+
+ORDER
+	Get, Load, ((GetEntry?, GetKey) | (SetEntry, Store))*
+
+CONSTRAINTS
+	type in {"JCEKS", "JKS", "DKS", "PKCS11", "PKCS12"}; 
+	neverTypeOf[passwordIn, java.lang.String];
+	neverTypeOf[passwordOut, java.lang.String];
+	neverTypeOf[passwordKey, java.lang.String];
+	notHardCoded[passwordIn];
+
+ENSURES
+	generatedKeyStore[this] after Load;
+	generatedKey[key, _];
+	generatedPrivkey[key];
+	generatedPubkey[key];
+==== JavaCryptographicArchitecture/src/KeyStoreBuilderParameters.crysl ====
+SPEC javax.net.ssl.KeyStoreBuilderParameters
+
+OBJECTS
+	java.security.KeyStore.Builder builder;
+	
+EVENTS
+	c1: KeyStoreBuilderParameters(builder);
+	Con := c1;
+	
+ORDER
+	Con
+	
+ENSURES
+	generatedManagerFactoryParameters[this];
+==== JavaCryptographicArchitecture/src/MGF1ParameterSpec.crysl ====
+SPEC java.security.spec.MGF1ParameterSpec
+
+OBJECTS 
+	java.lang.String mdName;
+
+EVENTS
+	c1: MGF1ParameterSpec(mdName);
+	Con := c1;
+	
+ORDER
+	Con
+
+CONSTRAINTS
+	mdName in {"SHA-256", "SHA-384", "SHA-512"};
+
+ENSURES
+	preparedMGF1[this, mdName];
+==== JavaCryptographicArchitecture/src/Mac.crysl ====
+SPEC javax.crypto.Mac
+
+OBJECTS
+	javax.crypto.Mac mac;
+	java.security.Key key;
+	byte inputByte;
+	byte[] preInput;
+	byte[] input;
+	byte[] output1;
+	byte[] output2;
+	java.nio.ByteBuffer preInputByteBuffer;
+	java.lang.String algorithm;
+	java.security.spec.AlgorithmParameterSpec params;
+	int offset;
+	int outOffset;
+	int len;
+
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	i1: init(key);
+	i2: init(key, params);
+	Init := i1 | i2;
+
+	u1: update(inputByte);
+	u2: update(preInput);
+	u3: update(preInput, offset, len);
+	u4: update(preInputByteBuffer);
+	Update := u1 | u2 | u3 | u4;
+
+	f1: output1 = doFinal();
+	f2: output2 = doFinal(input);
+	f3: doFinal(output1, outOffset);
+	FinalWU := f2;
+	FinalWOU := f1 | f3;
+	Final := FinalWU | FinalWOU;
+	
+ORDER
+	Get, Init, (FinalWU | (Update+, Final))+
+
+CONSTRAINTS
+	algorithm in {"HmacSHA256", "HmacSHA384", "HmacSHA512", "HmacPBESHA1", "PBEWithHmacSHA1", "PBEWithHmacSHA224", "PBEWithHmacSHA256", "PBEWithHmacSHA384", "PBEWithHmacSHA512"};
+	length[output1] > outOffset;
+	length[preInput] >= offset + len;
+	offset >= 0;
+	len > 0;
+    
+REQUIRES
+	!encrypted[output1, _];
+	!encrypted[output2,_];
+	preparedHMAC[params];
+	generatedKey[key,_];
+
+ENSURES
+	macced[output1, inputByte];
+	macced[output1, preInput];
+	macced[output2, input];
+==== JavaCryptographicArchitecture/src/MessageDigest.crysl ====
+SPEC java.security.MessageDigest
+
+OBJECTS
+	java.lang.String algorithm;
+	byte preInputByte;
+	byte[] preInput;
+	int preOffset;
+	int preLen;
+	java.nio.ByteBuffer preInputByteBuffer;
+	byte[] input;
+	int offset;
+	int len;
+	byte[] output;
+	
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	u1: update(preInputByte);
+	u2: update(preInput);
+	u3: update(preInput, preOffset, preLen);
+	u4: update(preInputByteBuffer);
+	Update := u1 | u2 | u3 | u4;
+
+	d1: output = digest();
+	d2: output = digest(input);
+	d3: digest(output, offset, len);
+	DWOU := d2;
+	DWU := d1 | d3;
+	Digest := DWU | DWOU;
+
+ORDER
+	Get, (DWOU | (Update+, Digest))+
+
+CONSTRAINTS
+	algorithm in {"SHA-256", "SHA-384", "SHA-512"};
+	length[preInput] >= preLen + preOffset;
+	preOffset >= 0;
+	preLen > 0;
+	length[output] >= len + offset;
+	offset >= 0;
+	len > 0;
+
+ENSURES
+	generatedMessageDigest[this] after Get;
+	digested[output, _];
+	digested[output, input];
+==== JavaCryptographicArchitecture/src/OAEPParameterSpec.crysl ====
+SPEC javax.crypto.spec.OAEPParameterSpec
+
+OBJECTS 
+	java.lang.String mdName;
+	java.lang.String mgfName;
+	java.security.spec.AlgorithmParameterSpec mgfSpec;
+	javax.crypto.spec.PSource pSrc;
+
+EVENTS
+	c1: OAEPParameterSpec(mdName, mgfName, mgfSpec, pSrc);
+	Con := c1;
+
+ORDER
+	Con
+
+CONSTRAINTS
+	mdName in {"SHA-256", "SHA-384", "SHA-512"};
+	mgfName in {"MGF1"};
+	
+REQUIRES
+	preparedMGF1[mgfSpec, mdName];
+
+ENSURES
+	preparedOAEP[this];
+==== JavaCryptographicArchitecture/src/PBEKeySpec.crysl ====
+SPEC javax.crypto.spec.PBEKeySpec
+
+OBJECTS 
+	char[] password;
+	byte[] salt;
+	int iterationCount;
+	int keyLength; 
+	
+FORBIDDEN
+	PBEKeySpec(char[]) => Con;
+	PBEKeySpec(char[],byte[],int) => Con;
+	
+EVENTS
+	c1: PBEKeySpec(password, salt, iterationCount, keyLength);
+	Con := c1;
+	
+	cp1: clearPassword();
+	ClearPass := cp1;
+	
+ORDER
+	Con, ClearPass
+ 	
+CONSTRAINTS
+	iterationCount >= 10000;
+	neverTypeOf[password, java.lang.String];
+	notHardCoded[password] ;
+
+REQUIRES
+	randomized[salt];	
+
+ENSURES
+	speccedKey[this, keyLength] after Con;
+
+NEGATES
+	speccedKey[this, _] after ClearPass;
+==== JavaCryptographicArchitecture/src/PBEParameterSpec.crysl ====
+SPEC javax.crypto.spec.PBEParameterSpec
+
+OBJECTS 
+	byte[] salt;
+	int iterationCount;
+	java.security.spec.AlgorithmParameterSpec params;
+	
+EVENTS
+	c1: PBEParameterSpec(salt, iterationCount);
+	c2: PBEParameterSpec(salt, iterationCount, params);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+	
+CONSTRAINTS
+	iterationCount >= 10000;	
+
+REQUIRES
+	randomized[salt];
+			
+ENSURES
+	preparedPBE[this];
+==== JavaCryptographicArchitecture/src/PKIXBuilderParameters.crysl ====
+SPEC java.security.cert.PKIXBuilderParameters
+
+OBJECTS
+	java.security.KeyStore keystore;
+	java.security.cert.CertSelector targetConstraints;
+	java.util.Set<java.security.cert.TrustAnchor> trustAnchors;
+
+EVENTS
+	c1: PKIXBuilderParameters(keystore, targetConstraints);
+	c2: PKIXBuilderParameters(trustAnchors, targetConstraints);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+	
+REQUIRES
+	generatedKeyStore[keystore];
+	//generatedTrustAnchor[];							
+	
+ENSURES
+	generatedCertPathParameters[this];
+==== JavaCryptographicArchitecture/src/PKIXParameters.crysl ====
+SPEC java.security.cert.PKIXParameters
+
+OBJECTS
+	java.security.KeyStore keyStore;
+	
+EVENTS
+	c1: PKIXParameters(keyStore);
+	c2: PKIXParameters(_);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+
+REQUIRES
+	generatedKeyStore[keyStore];		
+
+ENSURES
+	generatedCertPathParameters[this];
+==== JavaCryptographicArchitecture/src/PasswordAuthentication.crysl ====
+SPEC java.net.PasswordAuthentication
+
+OBJECTS
+	java.lang.String userName;
+	java.lang.String retUserName;
+	char[] password;
+
+EVENTS
+	c1: PasswordAuthentication(userName, password);
+	Con := c1;
+
+	gp1: getPassword();
+	GetPassword := gp1;
+	
+	gu1: retUserName = getUserName();
+	GetUserName := gu1;
+	
+ORDER
+	Con, (GetPassword | GetUserName)*
+
+CONSTRAINTS
+	neverTypeOf[password, java.lang.String];
+	notHardCoded[password];
+	
+ENSURES
+	generatedPasswordAuthentication[this];
+==== JavaCryptographicArchitecture/src/PrivateKey.crysl ====
+SPEC java.security.PrivateKey
+
+OBJECTS 
+	byte[] keyMaterial;
+
+EVENTS
+	ge1: keyMaterial = getEncoded();
+	GetEnc := ge1;
+
+ORDER
+	GetEnc*
+
+REQUIRES
+	generatedPrivkey[this];
+	
+ENSURES
+	preparedKeyMaterial[keyMaterial] after GetEnc;
+==== JavaCryptographicArchitecture/src/PublicKey.crysl ====
+SPEC java.security.PublicKey
+
+OBJECTS 
+	byte[] keyMaterial;
+
+EVENTS
+	ge1: keyMaterial = getEncoded();
+	GetEnc := ge1;
+
+ORDER
+	GetEnc*
+
+REQUIRES
+	generatedPubkey[this];
+	
+ENSURES
+	preparedKeyMaterial[keyMaterial] after GetEnc;
+==== JavaCryptographicArchitecture/src/RSAKeyGenParameterSpec.crysl ====
+SPEC java.security.spec.RSAKeyGenParameterSpec
+
+OBJECTS 
+	int keysize;
+	java.math.BigInteger publicExponent;
+	
+EVENTS
+	c1: RSAKeyGenParameterSpec(keysize, publicExponent);
+	Con := c1;
+	
+ORDER
+	Con
+	
+CONSTRAINTS
+	keysize in {3072, 4096}; //BSI TR-02102-1 Recommends atleast 3000bits for keys
+	publicExponent in {65537};
+	 
+ENSURES
+	preparedRSA[this];
+==== JavaCryptographicArchitecture/src/SSLContext.crysl ====
+SPEC javax.net.ssl.SSLContext
+ 
+OBJECTS
+	java.lang.String protocol;
+	javax.net.ssl.KeyManager[] km; 
+	javax.net.ssl.TrustManager[] tm; 
+	javax.net.ssl.SSLEngine eng;
+	java.security.SecureRandom random;
+	
+FORBIDDEN
+	getDefault() => Get;
+
+EVENTS
+	g1: getInstance(protocol);
+	g2: getInstance(protocol, _);
+	Get := g1 | g2;
+	
+	i1: init(km, tm, random);
+	Init := i1;		
+	
+	se1: eng = createSSLEngine();
+	se2: eng = createSSLEngine(_,_);
+	Engine := se1 | se2;
+
+ORDER
+	Get, Init, Engine? 
+
+CONSTRAINTS
+	protocol in {"TLSv1.2", "TLSv1.3"};
+
+REQUIRES
+	generatedKeyManagers[km];
+	generatedTrustManagers[tm];
+	randomized[random];
+	
+ENSURES
+	generatedSSLContext[this] after Init;
+	generatedSSLEngine[eng] after Engine;
+==== JavaCryptographicArchitecture/src/SSLEngine.crysl ====
+SPEC javax.net.ssl.SSLEngine
+
+OBJECTS
+	java.lang.String[] cipherSuites;
+	java.lang.String[] protocols;
+
+EVENTS
+	ec1: setEnabledCipherSuites(cipherSuites);
+	EnableCipher := ec1;
+	
+	ep1: setEnabledProtocols(protocols);
+	EnableProtocol := ep1;	
+
+ORDER
+	(EnableCipher, EnableProtocol) | (EnableProtocol, EnableCipher) 
+
+CONSTRAINTS
+	elements(protocols) in {"TLSv1.2", "TLSv1.3"};
+	elements(protocols) in {"TLSv1.2"} => elements(cipherSuites) in {
+    		"TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+    		"TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+    		"TLS_DHE_DSS_WITH_AES_128_GCM_SHA256",
+    		"TLS_DHE_DSS_WITH_AES_256_GCM_SHA384",
+    		"TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+    		"TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384",
+    		"TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384"};
+    elements(protocols) in {"TLSv1.3"} => elements(cipherSuites) in {"TLS_AES_128_GCM_SHA256", 
+			"TLS_AES_256_GCM_SHA384"};
+		
+ENSURES
+	generatedSSLEngine[this];
+==== JavaCryptographicArchitecture/src/SSLParameters.crysl ====
+SPEC javax.net.ssl.SSLParameters
+
+OBJECTS
+	java.lang.String[] cipherSuites;
+	java.lang.String[] protocols;
+
+EVENTS
+	Con1: SSLParameters();
+	Con2: SSLParameters(cipherSuites);
+	Con3: SSLParameters(cipherSuites, protocols);
+	
+	CipherSuite: setCipherSuites(cipherSuites);
+	SetProtocol: setProtocols(protocols);
+		
+	
+ORDER
+	(Con1, ((CipherSuite , SetProtocol) | (SetProtocol , CipherSuite))) | (Con2, SetProtocol) | Con3
+		
+CONSTRAINTS
+	elements(protocols) in {"TLSv1.2", "TLSv1.3"};
+	elements(protocols) in {"TLSv1.2"} => elements(cipherSuites) in {
+    		"TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+    		"TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+    		"TLS_DHE_DSS_WITH_AES_128_GCM_SHA256",
+    		"TLS_DHE_DSS_WITH_AES_256_GCM_SHA384",
+    		"TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+    		"TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384",
+    		"TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256",
+    		"TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384"};
+    elements(protocols) in {"TLSv1.3"} => elements(cipherSuites) in {"TLS_AES_128_GCM_SHA256", 
+			"TLS_AES_256_GCM_SHA384"};
+				
+ENSURES
+	generatedSSLParameters[this];
+==== JavaCryptographicArchitecture/src/SecretKey.crysl ====
+SPEC javax.crypto.SecretKey
+
+OBJECTS 
+	byte[] keyMaterial;
+	
+EVENTS
+	ge1: keyMaterial = getEncoded();
+	GetEnc := ge1;
+	
+	d1: destroy();
+	Destroy := d1;
+
+ORDER
+	GetEnc*, Destroy?
+
+REQUIRES
+	generatedKey[this, _];
+			
+ENSURES
+	preparedKeyMaterial[keyMaterial] after GetEnc;
+
+NEGATES
+	generatedKey[this, _] after Destroy;
+==== JavaCryptographicArchitecture/src/SecretKeyFactory.crysl ====
+SPEC javax.crypto.SecretKeyFactory
+
+OBJECTS
+	java.lang.String algorithm;
+	javax.crypto.SecretKey key;
+	javax.crypto.SecretKey otherKey;
+	java.security.spec.KeySpec keySpec;
+   
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	gS: key = generateSecret(keySpec);
+	tK: key = translateKey(otherKey);
+	Gen := gS | tK;
+
+ORDER
+	Get, Gen
+
+CONSTRAINTS
+	algorithm in {"PBKDF2WithHmacSHA512", "PBKDF2WithHmacSHA384", "PBKDF2WithHmacSHA256", "PBKDF2WithHmacSHA224", 
+				"PBEWithHmacSHA512AndAES_128","PBEWithHmacSHA384AndAES_128", "PBEWithHmacSHA384AndAES_128", 
+				"PBEWithHmacSHA224AndAES_128", "PBEWithHmacSHA256AndAES_128","PBEWithHmacSHA224AndAES_256", 
+				"PBEWithHmacSHA256AndAES_256", "PBEWithHmacSHA384AndAES_256", "PBEWithHmacSHA512AndAES_256"};
+
+REQUIRES
+	speccedKey[keySpec, _];
+	
+ENSURES
+	generatedKey[key, algorithm];
+==== JavaCryptographicArchitecture/src/SecretKeySpec.crysl ====
+SPEC javax.crypto.spec.SecretKeySpec
+
+OBJECTS 
+	java.lang.String keyAlgorithm;
+	byte[] keyMaterial;
+	int len;
+	int offset;
+		
+EVENTS
+	c1: SecretKeySpec(keyMaterial, keyAlgorithm);
+	c2: SecretKeySpec(keyMaterial, offset, len, keyAlgorithm);
+	Con := c1 | c2;
+	
+ORDER
+	Con
+ 	
+CONSTRAINTS
+	keyAlgorithm in {"AES", "HmacSHA256", "HmacSHA384", "HmacSHA512"};
+	length[keyMaterial] >= offset + len;
+	neverTypeOf[keyMaterial, java.lang.String];
+	
+REQUIRES
+	preparedKeyMaterial[keyMaterial] || randomized[keyMaterial];	
+	
+ENSURES
+	speccedKey[this, _];
+	generatedKey[this, keyAlgorithm];
+==== JavaCryptographicArchitecture/src/SecureRandom.crysl ====
+SPEC java.security.SecureRandom
+
+OBJECTS 
+	byte[] seed;
+	byte[] genSeed;
+	java.lang.String algorithm;
+	long lSeed;
+	byte[] bytes;
+	int randInt;
+	int randIntInRange;
+	int range;
+	
+EVENTS
+	c1: SecureRandom();
+	c2: SecureRandom(seed);
+	Con := c1 | c2;
+	
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	gI: getInstanceStrong();
+	Get := g1 | g2 | gI;
+	
+	Ins := Get | Con;
+
+	s1: setSeed(seed);
+	s2: setSeed(lSeed);
+	Seed := s1 | s2;
+
+	gS: genSeed = generateSeed(_);	
+
+	nB: nextBytes(bytes);
+	nI: randInt = nextInt();
+	nIR: randIntInRange = nextInt(range);
+	Next := nB | nI | nIR;
+	
+	End := gS | Next;
+
+ORDER
+	Ins, (Seed?, End*)*
+ 	
+CONSTRAINTS
+	algorithm in {"SHA1PRNG", "Windows-PRNG", "NativePRNG", "NativePRNGBlocking", "NativePRNGNonBlocking", "PKCS11"};
+	
+REQUIRES	
+	randomized[seed];
+	randomized[lSeed];
+	
+ENSURES
+	randomized[this] after Ins;
+	randomized[genSeed] after gS;
+	randomized[bytes] after nB;
+	randomized[randInt] after nI;
+	randomized[randIntInRange] after nIR;
+==== JavaCryptographicArchitecture/src/Signature.crysl ====
+SPEC java.security.Signature
+
+OBJECTS
+	byte[] sign;
+	byte inputByte;
+	byte[] input;
+	byte[] output;
+	java.nio.ByteBuffer inputByteBuffer;
+	java.lang.String algorithm;
+	java.security.PrivateKey privateKey;
+	java.security.PublicKey publicKey;
+	java.security.cert.Certificate cert;
+	java.security.spec.AlgorithmParameterSpec params;
+	boolean verified;
+	int offset;
+	int len;
+
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+
+	i1: initSign(privateKey);
+	i2: initSign(privateKey, _);
+	i3: initVerify(cert);
+	i4: initVerify(publicKey);
+	InitSign := i1 | i2;
+	InitVerify := i3 | i4;
+
+	u1: update(input);
+	u2: update(inputByte);
+	u3: update(input, offset, len);
+	u4: update(inputByteBuffer);
+	Update := u1 | u2 | u3 | u4;
+
+	s1: output = sign();
+	s2: sign(output, offset, len);
+	Sign := s1 | s2;
+
+	v1: verified = verify(sign);
+	v2: verified = verify(sign, offset, len);
+	Verify := v1 | v2;
+
+ORDER
+	Get, ((InitSign+, (Update+, Sign+)+ )+ | (InitVerify+, (Update*, Verify+)+ )+ )
+
+CONSTRAINTS
+	algorithm in {"SHA256withRSA", "SHA256withECDSA", "SHA256withDSA", "SHA384withRSA", "SHA512withRSA", "SHA384withECDSA", "SHA512withECDSA"};
+    length[input] >= offset + len;
+    offset >= 0;
+    len > 0;
+    
+REQUIRES
+	generatedPrivkey[privateKey];
+	generatedPubkey[publicKey];
+
+ENSURES
+	signed[output, inputByte] after Sign;
+	signed[output, input] after Sign;
+	signed[output, inputByteBuffer] after Sign;
+	verified[verified, sign] after Verify;
+==== JavaCryptographicArchitecture/src/TrustAnchor.crysl ====
+SPEC java.security.cert.TrustAnchor
+
+OBJECTS
+	java.security.PublicKey publicKey;
+	java.security.cert.X509Certificate trustedCert;
+	javax.security.auth.x500.X500Principal caPrincipal;
+	
+EVENTS
+	c1: TrustAnchor(_, publicKey, _);
+	c2: TrustAnchor(trustedCert, _);
+	c3: TrustAnchor(caPrincipal, publicKey, _);
+	Con := c1 | c2 | c3;
+	
+ORDER
+	Con
+	
+REQUIRES
+	generatedPubkey[publicKey];
+	
+ENSURES
+	generatedTrustAnchor[this];
+==== JavaCryptographicArchitecture/src/TrustManagerFactory.crysl ====
+SPEC javax.net.ssl.TrustManagerFactory
+
+OBJECTS
+	java.lang.String algorithm;
+	java.security.KeyStore keyStore;
+	javax.net.ssl.ManagerFactoryParameters params;
+	javax.net.ssl.TrustManager[] trustManager; 
+	
+EVENTS
+	g1: getInstance(algorithm);
+	g2: getInstance(algorithm, _);
+	Get := g1 | g2;
+	
+	i1: init(keyStore);
+	i2: init(params);
+	Init := i1 | i2;
+	
+	gtm1: trustManager = getTrustManagers();
+	GetTrustMng := gtm1;
+	
+ORDER
+	Get, Init, GetTrustMng?
+	
+CONSTRAINTS
+	algorithm in {"PKIX", "SunX509"};
+
+REQUIRES
+	generatedKeyStore[keyStore];
+	generatedManagerFactoryParameters[params];									
+															
+ENSURES
+	generatedTrustManager[this] after Init;			
+	generatedTrustManagers[trustManager] after GetTrustMng;
+==== JavaCryptographicArchitecture/src/X509EncodedKeySpec.crysl ====
+SPEC java.security.spec.X509EncodedKeySpec
+
+OBJECTS 	
+	byte[] encodedKey;
+
+EVENTS
+	c1: X509EncodedKeySpec(encodedKey);
+	Con := c1;
+	
+ORDER
+	Con
+
+REQUIRES
+	preparedKeyMaterial[encodedKey];
+ 	
+ENSURES
+	speccedKey[this, _] after Con;

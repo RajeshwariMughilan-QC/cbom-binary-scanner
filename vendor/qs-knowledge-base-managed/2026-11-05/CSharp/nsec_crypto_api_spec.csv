@@ -1,0 +1,19 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+nsec,NSec.Cryptography.Key,NSec.Cryptography.Key.Create,decision_point,keygen,,NSec: the algorithm is its 1st argument (SignatureAlgorithm.Ed25519),,,
+nsec,NSec.Cryptography.Key,NSec.Cryptography.Key.Import,decision_point,keygen,,NSec: the algorithm is its 1st argument,,,
+nsec,NSec.Cryptography.AeadAlgorithm,NSec.Cryptography.AeadAlgorithm.Encrypt,event,,encrypt,NSec: runs the algorithm it is called on,,,0
+nsec,NSec.Cryptography.AeadAlgorithm,NSec.Cryptography.AeadAlgorithm.Decrypt,event,,decrypt,NSec: runs the algorithm it is called on,,,0
+nsec,NSec.Cryptography.SignatureAlgorithm,NSec.Cryptography.SignatureAlgorithm.Sign,event,,sign,NSec: runs the algorithm it is called on,,,0
+nsec,NSec.Cryptography.SignatureAlgorithm,NSec.Cryptography.SignatureAlgorithm.Verify,event,,verify,NSec: runs the algorithm it is called on,,,0
+nsec,NSec.Cryptography.KeyAgreementAlgorithm,NSec.Cryptography.KeyAgreementAlgorithm.Agree,event,,key_agreement,NSec: runs the algorithm it is called on,,,0
+nsec,NSec.Cryptography.HashAlgorithm,NSec.Cryptography.HashAlgorithm.Hash,event,,digest,NSec: runs the algorithm it is called on,,,0
+nsec,NSec.Cryptography.MacAlgorithm,NSec.Cryptography.MacAlgorithm.Mac,event,,mac,NSec: runs the algorithm it is called on,,,0
+nsec,Key,Key.Create,decision_point,keygen,,NSec: the algorithm is its 1st argument (SignatureAlgorithm.Ed25519),,,
+nsec,Key,Key.Import,decision_point,keygen,,NSec: the algorithm is its 1st argument,,,
+nsec,AeadAlgorithm,AeadAlgorithm.Encrypt,event,,encrypt,NSec: runs the algorithm it is called on,,,0
+nsec,AeadAlgorithm,AeadAlgorithm.Decrypt,event,,decrypt,NSec: runs the algorithm it is called on,,,0
+nsec,SignatureAlgorithm,SignatureAlgorithm.Sign,event,,sign,NSec: runs the algorithm it is called on,,,0
+nsec,SignatureAlgorithm,SignatureAlgorithm.Verify,event,,verify,NSec: runs the algorithm it is called on,,,0
+nsec,KeyAgreementAlgorithm,KeyAgreementAlgorithm.Agree,event,,key_agreement,NSec: runs the algorithm it is called on,,,0
+nsec,HashAlgorithm,HashAlgorithm.Hash,event,,digest,NSec: runs the algorithm it is called on,,,0
+nsec,MacAlgorithm,MacAlgorithm.Mac,event,,mac,NSec: runs the algorithm it is called on,,,0

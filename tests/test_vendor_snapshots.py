@@ -59,6 +59,10 @@ _PERMITTED_LICENCE_MARKERS = (
     # The company's own earlier work (the QuantShield source-scanner knowledge base, dossier
     # 0020): its own material, vendored only where its rows describe a permitted library's API.
     "QClairVoyance internal",
+    # CrySL's rule sets (dossier 0023): file-level copyleft like MPL-2.0 above, on the same
+    # terms -- vendored unmodified with their LICENSE, read only by the generator for API names,
+    # argument positions and value sets; nothing EPL-covered is edited, compiled in or shipped.
+    "EPL-2.0",
 )
 
 # A private source is read from a clone at one commit: `git:<repo>@<40-hex commit>:<path>`.
