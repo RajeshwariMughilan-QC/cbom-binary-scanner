@@ -21,6 +21,9 @@ C (dossier 0020), the same schema:
   `scripts/generate_c_param_rules.py`: a macro API is a rule on the function it expands to,
   with `when` conditions on the expansion's constant arguments.
 - `c_rules.toml` -- written here; `when` names header constants, resolved at load.
+- `c_rules_windows.toml` (dossier 0021) and `c_rules_mbedtls.toml` (dossier 0022) -- GENERATED
+  from mingw-w64's and mbedTLS's headers; mbedTLS rules carry `library_abi` and decoders named
+  `name:family`, because mbedTLS renumbers its enums between release lines.
 
 Every Go rule is validated against Go's own API listing (`vendor/go-crypto-api`) by
 `params/validate.py`: the function must exist, the argument position must exist, and its Go
@@ -49,6 +52,7 @@ FIELDS = frozenset(
         "tls_versions",
         "cipher_suites",
         "algorithm",  # an argument that names the algorithm: EVP_CIPHER_fetch(NULL, "AES-256-GCM")
+        "parameter_set",  # a named parameter set: LMS_SHA256_M32_H10, LMOTS_SHA256_N32_W8
     }
 )
 
@@ -90,6 +94,39 @@ DECODERS = frozenset(
         "capi_mode_ptr",  # a pointer to a CRYPT_MODE_* DWORD (CryptSetKeyParam KP_MODE)
         "capi_alg_id_ptr",  # a pointer to a struct starting with an ALG_ID (HMAC_INFO)
         "schannel_protocols",  # a pointer to an SCHANNEL_CRED -> the protocols it enables
+        # mbedTLS / PSA Crypto (dossier 0022): written `name:family` -- the release family whose
+        # numbers apply (`any`: values every vendored release agrees on); params/mbedtls_decode.py
+        "mbedtls_md",  # mbedtls_md_type_t -> hash
+        "mbedtls_md_list",  # a zero-terminated mbedtls_md_type_t list -> hashes
+        "mbedtls_cipher",  # mbedtls_cipher_type_t -> algorithm (AES-128-GCM)
+        "mbedtls_cipher_mode",  # mbedtls_cipher_type_t -> its mode
+        "mbedtls_cipher_bits",  # mbedtls_cipher_type_t -> its key size
+        "mbedtls_cipher_id",  # mbedtls_cipher_id_t -> block cipher
+        "mbedtls_mode",  # mbedtls_cipher_mode_t -> mode
+        "mbedtls_padding",  # mbedtls_cipher_padding_t -> padding
+        "mbedtls_ecp",  # mbedtls_ecp_group_id -> curve
+        "mbedtls_ecp_list",  # a zero-terminated mbedtls_ecp_group_id list -> curves
+        "mbedtls_pk",  # mbedtls_pk_type_t -> algorithm
+        "mbedtls_rsa_padding",  # MBEDTLS_RSA_PKCS_V15 / V21
+        "mbedtls_ssl_minor",  # MBEDTLS_SSL_MINOR_VERSION_* (major 3) -> TLS 1.x
+        "mbedtls_tls_version",  # mbedtls_ssl_protocol_version -> TLS 1.x
+        "mbedtls_ssl_config_min",  # a mbedtls_ssl_config on the stack -> its min TLS version
+        "mbedtls_ssl_config_max",  # ... its max TLS version
+        "mbedtls_sha3",  # mbedtls_sha3_id -> SHA3-*
+        "mbedtls_lms",  # LMS / LM-OTS type -> parameter set
+        "psa_alg",  # psa_algorithm_t -> algorithm
+        "psa_alg_hash",  # psa_algorithm_t -> its hash (PSA_ALG_RSA_PSS(PSA_ALG_SHA_256))
+        "psa_alg_mode",  # psa_algorithm_t -> its mode (PSA_ALG_GCM)
+        "psa_alg_padding",  # psa_algorithm_t -> its padding (OAEP, PKCS7)
+        "psa_key_type",  # psa_key_type_t -> algorithm
+        "psa_attr_algorithm",  # a psa_key_attributes_t on the stack -> the key's algorithm
+        "psa_attr_bits",  # ... its size in bits
+        "psa_attr_curve",  # ... its curve (ECC family + bits)
+        "psa_attr_hash",  # ... the hash of the algorithm its policy permits
+        "psa_attr_mode",  # ... the mode of that algorithm
+        "psa_attr_padding",  # ... the padding of that algorithm
+        "tls_suite_id_list",  # a zero-terminated int[] of IANA cipher-suite ids -> names
+        "tls_group_id_list",  # a zero-terminated uint16_t[] of IANA group ids -> names
     }
 )
 
@@ -192,6 +229,10 @@ class Rule:
     # Only for code with this pointer size (4: 32-bit, 8: 64-bit); 0: any. A call's arguments
     # after a 64-bit parameter are misplaced by Ghidra in 32-bit stdcall code (dossier 0021).
     pointer_size: int = 0
+    # Only for a binary that imports one of these library release families (dossier 0022:
+    # `mbedtls-3.6`, from its sonames); empty: any. Where one holds, it takes precedence over
+    # the unscoped rules for the same function.
+    library_abi: tuple[str, ...] = ()
     context_kind: str = ""  # PQCA's context tag (RSA, ECDH, KEM, TLS ...), kept for review
     extends: str = ""  # add this rule's params/fields/implies to the rule with that id
     replaces: str = ""

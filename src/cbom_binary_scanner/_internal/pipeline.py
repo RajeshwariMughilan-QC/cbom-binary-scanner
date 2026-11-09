@@ -1339,8 +1339,8 @@ def _run_ghidra_pass(
     logger: Logger,
 ) -> tuple[tuple[ParameterReport, ...], list[CoverageRecord]]:
     """Call-site parameters for every Go binary, and every native binary that imports the C
-    crypto API (OpenSSL, Windows CNG / CryptoAPI / Schannel: params/c_api.py, dossiers 0020,
-    0021), through Ghidra.
+    crypto API (OpenSSL, Windows CNG / CryptoAPI / Schannel, mbedTLS / PSA: params/c_api.py,
+    dossiers 0020-0022), through Ghidra.
 
     Without `options` nothing runs, and each such binary carries an informational coverage
     record saying its parameters were not analysed; with them, a run that could not happen is a
@@ -1355,6 +1355,7 @@ def _run_ghidra_pass(
         except OSError:
             continue
         language = "go" if is_go_binary(data) else ""
+        abi: frozenset[str] = frozenset()  # mbedTLS release family (dossier 0022)
         if not language:
             imports = c_crypto_imports(data)
             if imports is None or not (imports.imported or imports.defined):
@@ -1370,6 +1371,7 @@ def _run_ghidra_pass(
                 )
                 continue
             language = "c"
+            abi = imports.abi
         label = extracted.containment.render()
         if options is None:
             coverage.append(
@@ -1382,7 +1384,7 @@ def _run_ghidra_pass(
         logger.info("ghidra: %s", label)
         if language == "c":
             run = run_ghidra(extracted.local_path, callers_of(c_api_names(), options))
-            report = build_report(label, run, None, "c")
+            report = build_report(label, run, None, "c", abi)
         else:
             info = read_build_info(data)
             run = run_ghidra(extracted.local_path, options)

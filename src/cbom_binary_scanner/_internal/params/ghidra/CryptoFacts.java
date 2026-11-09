@@ -17,6 +17,8 @@
 //   int  a constant                       str  a C or Go string at a constant address
 //   len  a Go slice's length              fn   the function whose result the value is
 //   sym  the named global or function a value points to or is read from
+//   data the bytes a constant pointer points to in read-only data (a C list: dossier 0022)
+//   mem  the constants the caller wrote into a stack local it passes the address of
 // Multi-word Go values (slices, strings, interfaces) arrive as a PIECE of registers; their parts
 // are read at their fixed offsets (slice: pointer 0, length 8; interface: itab 0, data 8). A value
 // that is the enclosing function's own parameter is followed into every caller, MAX_DEPTH levels.
@@ -123,6 +125,25 @@ public class CryptoFacts extends GhidraScript {
         if (s != null) out.add(val("str", s));
     }
 
+    /** The bytes a constant pointer points to in read-only data -- a `static const int[]` list
+     *  given to the call (mbedTLS's cipher-suite and group lists, dossier 0022) -- MEM_SPAN at
+     *  most: {"data": "2bc00000...", "be": 0}. Not for strings, code or writable data (a value
+     *  there may change before the call). */
+    void addData(Address a, Set<String> out) {
+        if (a == null || cString(a) != null) return;
+        MemoryBlock b = memory.getBlock(a);
+        if (b == null || !b.isInitialized() || b.isExecute() || b.isWrite()) return;
+        byte[] buf = new byte[(int) Math.min(MEM_SPAN, b.getEnd().subtract(a) + 1)];
+        try {
+            memory.getBytes(a, buf);
+        } catch (MemoryAccessException e) {
+            return;
+        }
+        StringBuilder hex = new StringBuilder();
+        for (byte x : buf) hex.append(String.format("%02x", x & 0xff));
+        out.add("{\"data\": \"" + hex + "\", \"be\": " + (currentProgram.getLanguage().isBigEndian() ? 1 : 0) + "}");
+    }
+
     /** The function whose entry the pointer-sized word at `a` holds, if any. */
     String functionPointedTo(Address a) {
         if (a == null) return null;
@@ -202,7 +223,10 @@ public class CryptoFacts extends GhidraScript {
             long c = v.getOffset();
             int size = v.getSize();
             out.add(num("int", size > 0 && size < 8 ? (c << (64 - 8 * size)) >> (64 - 8 * size) : c));
-            if (size >= 4) addAddress(addressOf(c), out);
+            if (size >= 4) {
+                addAddress(addressOf(c), out);
+                addData(addressOf(c), out);
+            }
             return;
         }
         if (v.isAddress()) {  // a global read in place: its name
@@ -225,7 +249,10 @@ public class CryptoFacts extends GhidraScript {
             case PcodeOp.MULTIEQUAL -> { for (Varnode in : def.getInputs()) resolve(in, depth, out, seen); }
             case PcodeOp.PTRSUB -> {
                 Varnode base = def.getInput(0), off = def.getInput(1);
-                if (base.isConstant() && base.getOffset() == 0 && off.isConstant()) addAddress(addressOf(off.getOffset()), out);
+                if (base.isConstant() && base.getOffset() == 0 && off.isConstant()) {
+                    addAddress(addressOf(off.getOffset()), out);
+                    addData(addressOf(off.getOffset()), out);
+                }
             }
             case PcodeOp.LOAD -> {  // the value of a global: named by the global
                 Varnode ptr = def.getInput(1);
@@ -321,6 +348,67 @@ public class CryptoFacts extends GhidraScript {
         return null;
     }
 
+    /** The bytes of a value loaded from read-only data at a constant address, in memory order
+     *  (16 at most): a compiler's constant pool. GCC merges `conf.max_tls_version = 0x304;
+     *  conf.min_tls_version = 0x303` into one 8-byte load from .rodata and one store (dossier
+     *  0022); vector stores fill a struct from a 16-byte constant. Null for anything else. */
+    byte[] readOnlyBytes(Varnode val) {
+        Address a = null;
+        if (val.isAddress()) a = val.getAddress();
+        else if (val.getDef() != null && val.getDef().getOpcode() == PcodeOp.LOAD) {
+            Long at = constantAddress(val.getDef().getInput(1));
+            a = at == null ? null : addressOf(at);
+        }
+        MemoryBlock b = a == null ? null : memory.getBlock(a);
+        if (b == null || !b.isInitialized() || b.isWrite() || b.isExecute() || val.getSize() > 16) return null;
+        byte[] buf = new byte[val.getSize()];
+        try {
+            memory.getBytes(a, buf);
+        } catch (MemoryAccessException e) {
+            return null;
+        }
+        return buf;
+    }
+
+    /** The value of a 16-byte-at-most varnode built only from constants and read-only data, or
+     *  null. The decompiler models a vector store over a struct as one wide value:
+     *  `psa_key_attributes_t a = INIT; a.alg = GCM` at -O2 becomes `PIECE(0, ram[.rodata]) << 32`
+     *  stored at offset 4 (dossier 0022). Folds copies, pieces, shifts, OR / XOR / ADD, zero
+     *  extension; nothing else. */
+    java.math.BigInteger constantValue(Varnode v, int depth) {
+        if (v == null || v.getSize() > 16 || depth > 8) return null;
+        java.math.BigInteger mask = java.math.BigInteger.ONE.shiftLeft(8 * v.getSize()).subtract(java.math.BigInteger.ONE);
+        if (v.isConstant()) return java.math.BigInteger.valueOf(v.getOffset()).and(mask);
+        byte[] bytes = readOnlyBytes(v);
+        if (bytes != null) {
+            byte[] be = currentProgram.getLanguage().isBigEndian() ? bytes : reversed(bytes);
+            return new java.math.BigInteger(1, be);
+        }
+        PcodeOp d = v.getDef();
+        if (d == null) return null;
+        int op = d.getOpcode();
+        if (op == PcodeOp.COPY || op == PcodeOp.CAST || op == PcodeOp.INT_ZEXT) return constantValue(d.getInput(0), depth + 1);
+        java.math.BigInteger a = constantValue(d.getInput(0), depth + 1);
+        java.math.BigInteger b = d.getNumInputs() > 1 ? constantValue(d.getInput(1), depth + 1) : null;
+        if (a == null || b == null) return null;
+        java.math.BigInteger r;
+        if (op == PcodeOp.PIECE) r = a.shiftLeft(8 * d.getInput(1).getSize()).or(b);
+        else if (op == PcodeOp.SUBPIECE) r = a.shiftRight(8 * b.intValue());
+        else if (op == PcodeOp.INT_LEFT && b.intValue() < 128) r = a.shiftLeft(b.intValue());
+        else if (op == PcodeOp.INT_RIGHT && b.intValue() < 128) r = a.shiftRight(b.intValue());
+        else if (op == PcodeOp.INT_OR) r = a.or(b);
+        else if (op == PcodeOp.INT_XOR) r = a.xor(b);
+        else if (op == PcodeOp.INT_ADD) r = a.add(b);
+        else return null;
+        return r.and(mask);
+    }
+
+    static byte[] reversed(byte[] b) {
+        byte[] r = new byte[b.length];
+        for (int i = 0; i < b.length; i++) r[i] = b[b.length - 1 - i];
+        return r;
+    }
+
     /** A pointer to a stack local (a struct, or one DWORD) given to a call: the constants this
      *  function writes into that memory before the call, as [offset, size, value] from the
      *  pointer, with the program's pointer size so a reader can pick the struct's layout:
@@ -337,17 +425,33 @@ public class CryptoFacts extends GhidraScript {
             Varnode o = op.getOutput();
             Long off = null;
             Varnode val = null;
-            if (op.getOpcode() == PcodeOp.COPY && o != null && o.getAddress().isStackAddress()) {
+            int code = op.getOpcode();
+            if (o != null && o.getAddress().isStackAddress() && code != PcodeOp.INDIRECT && code != PcodeOp.MULTIEQUAL) {
                 off = signExtend(o.getAddress().getOffset(), o.getAddress().getAddressSpace().getSize() / 8);
-                val = op.getInput(0);
+                val = code == PcodeOp.COPY ? op.getInput(0) : o;  // else the value the op computes
             } else if (op.getOpcode() == PcodeOp.STORE) {
                 off = stackOffset(op.getInput(1));
                 val = op.getInput(2);
             }
-            if (off == null || val == null || !val.isConstant() || val.getSize() > 8) continue;
+            if (off == null || val == null) continue;
             long rel = off - base;
             if (rel < 0 || rel + val.getSize() > MEM_SPAN) continue;
-            cells.add("[" + rel + ", " + val.getSize() + ", " + val.getOffset() + "]");
+            if (val.isConstant() && val.getSize() <= 8) {
+                cells.add("[" + rel + ", " + val.getSize() + ", " + val.getOffset() + "]");
+                continue;
+            }
+            java.math.BigInteger value = constantValue(val, 0);
+            byte[] bytes = value == null ? null : new byte[val.getSize()];  // memory order
+            for (int i = 0; bytes != null && i < bytes.length; i++) {
+                int shift = currentProgram.getLanguage().isBigEndian() ? bytes.length - 1 - i : i;
+                bytes[i] = value.shiftRight(8 * shift).byteValue();
+            }
+            for (int i = 0; bytes != null && i < bytes.length; i += 8) {
+                long number = 0;
+                int width = Math.min(8, bytes.length - i);
+                for (int k = 0; k < width; k++) number |= (bytes[i + k] & 0xffL) << (8 * k);
+                cells.add("[" + (rel + i) + ", " + width + ", " + Long.toUnsignedString(number) + "]");
+            }
         }
         if (!cells.isEmpty())
             out.add("{\"mem\": [" + String.join(", ", cells) + "], \"ptr\": " + currentProgram.getDefaultPointerSize() + "}");

@@ -348,4 +348,11 @@ DECODE: dict[str, Callable[[Sequence[Value], RuleSet], list[Decoded]]] = {
 
 def decode(decoder: str, values: Sequence[Value], rules: RuleSet) -> list[Decoded]:
     """Distinct decoded values, in first-seen order."""
-    return list(dict.fromkeys(DECODE[decoder](values, rules)))
+    function = DECODE.get(decoder)
+    if function is None:  # mbedTLS / PSA decoders, `name:family` (dossier 0022)
+        from cbom_binary_scanner._internal.params.mbedtls_decode import decoder as mbedtls
+
+        function = mbedtls(decoder)
+        if function is None:
+            raise KeyError(decoder)
+    return list(dict.fromkeys(function(values, rules)))

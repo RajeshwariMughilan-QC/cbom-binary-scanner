@@ -74,9 +74,14 @@ def go_release(toolchain: str | None) -> str:
 
 
 def build_report(
-    file: str, run: GhidraRun, toolchain: str | None, language: str = "go"
+    file: str,
+    run: GhidraRun,
+    toolchain: str | None,
+    language: str = "go",
+    abi: frozenset[str] = frozenset(),
 ) -> ParameterReport:
-    """`language` picks the rules: `go` (with `toolchain`, the binary's Go release) or `c`."""
+    """`language` picks the rules: `go` (with `toolchain`, the binary's Go release) or `c`
+    (with `abi`, the library release families its imports name: `c_api.CImports.abi`)."""
     release = go_release(toolchain) if language == "go" else ""
     if run.status != "ok":
         return ParameterReport(
@@ -85,7 +90,7 @@ def build_report(
         )  # fmt: skip
     rules = load_rules(language)
     if language == "c":
-        facts = tuple(_c_names(fact) for fact in run.facts)
+        facts = tuple(_c_names(fact) | {"abi": sorted(abi)} for fact in run.facts)
         return ParameterReport(
             file,
             "ghidra",

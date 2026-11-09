@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from functools import cache
 from importlib import resources
 
+from cbom_binary_scanner._internal.params import mbedtls_tables
 from cbom_binary_scanner._internal.params.c_constants_generated import HEADER_CONSTANTS
 from cbom_binary_scanner._internal.params.schema import (
     DECODERS,
@@ -34,7 +35,7 @@ from cbom_binary_scanner._internal.params.schema import (
 # Load order: generated knowledge first, then ours, which may extend or replace it.
 RULE_FILES = {
     "go": ("go_rules_pqca.toml", "go_rules.toml"),
-    "c": ("c_rules_openssl.toml", "c_rules_windows.toml", "c_rules.toml"),
+    "c": ("c_rules_openssl.toml", "c_rules_windows.toml", "c_rules_mbedtls.toml", "c_rules.toml"),
 }
 
 # Header constants a `when = [{arg = 4, const = "..."}]` may name, per language: hand-written
@@ -54,11 +55,21 @@ def _param(raw: dict[str, object], where: str) -> ParamSpec:
         unit=str(raw.get("unit", "")),
     )
     _check(spec.field in FIELDS, where, f"unknown field {spec.field!r}")
-    _check(spec.decode in DECODERS, where, f"unknown decoder {spec.decode!r}")
+    _check(_known_decoder(spec.decode), where, f"unknown decoder {spec.decode!r}")
     _check(spec.unit in UNITS, where, f"unknown unit {spec.unit!r}")
     _check(spec.arg >= 0, where, "arg counts from 1 (0 = receiver)")
     _check(spec.field != "key_size" or bool(spec.unit), where, "key_size needs a unit")
     return spec
+
+
+def _known_decoder(name: str) -> bool:
+    """A decoder of the schema, or `name:family` -- one read with a release family's numbers
+    (mbedTLS, dossier 0022), the family one of the generated tables' or `any`."""
+    base, separator, family = name.partition(":")
+    if not separator:
+        return name in DECODERS
+    known = family == mbedtls_tables.ANY or family in mbedtls_tables.families()
+    return base in DECODERS and known
 
 
 def _struct_field(raw: dict[str, object], where: str) -> StructFieldSpec:
@@ -91,6 +102,7 @@ _KNOWN_KEYS = {
     "id", "origin", "algorithm", "kind", "operation", "symbols", "symbol_globs",
     "unexported_symbols", "struct",
     "implies", "param", "struct_field", "link", "when", "pointer_size", "context_kind",
+    "library_abi",
     "extends", "replaces",
     "disabled", "note", "since",
 }  # fmt: skip
@@ -126,6 +138,7 @@ def parse_rule(
         ),
         when=tuple(_condition(c, where, constants or {}) for c in raw.get("when", ())),  # type: ignore[attr-defined]
         pointer_size=int(raw.get("pointer_size", 0)),  # type: ignore[call-overload]
+        library_abi=tuple(raw.get("library_abi", ())),  # type: ignore[arg-type]
         context_kind=str(raw.get("context_kind", "")),
         extends=str(raw.get("extends", "")),
         replaces=str(raw.get("replaces", "")),
@@ -135,6 +148,8 @@ def parse_rule(
     )
     _check(rule.operation in OPERATIONS, where, f"unknown operation {rule.operation!r}")
     _check(not (rule.extends and rule.replaces), where, "extends or replaces, not both")
+    unknown_abi = set(rule.library_abi) - mbedtls_tables.families()
+    _check(not unknown_abi, where, f"unknown library_abi {sorted(unknown_abi)}")
     standalone = not rule.extends and not rule.disabled
     _check(
         not standalone or bool(rule.symbols or rule.symbol_globs or rule.struct),

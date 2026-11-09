@@ -17,6 +17,7 @@ from functools import cache
 
 from cbom_binary_scanner._internal.native.binary_image import ImageFormat, read_image
 from cbom_binary_scanner._internal.native.symbol_table import symbol_table
+from cbom_binary_scanner._internal.params import mbedtls_tables
 from cbom_binary_scanner._internal.params.c_constants_generated import (
     OPENSSL_API,
     OPENSSL_DECISIONS,
@@ -29,11 +30,18 @@ from cbom_binary_scanner._internal.params.win_constants_generated import (
 
 
 @cache
+def _mbedtls(kind: str) -> frozenset[str]:
+    """The knowledge base's mbedTLS and PSA lists (`api` or `decisions`, dossier 0022)."""
+    return mbedtls_tables.api(f"mbedtls_{kind}") | mbedtls_tables.api(f"mbedtls_psa_{kind}")
+
+
+@cache
 def api_names() -> frozenset[str]:
-    """Every C crypto API name: the knowledge base's OpenSSL and Windows lists and every
-    rule's function."""
+    """Every C crypto API name: the knowledge base's OpenSSL, Windows and mbedTLS lists and
+    every rule's function."""
     rules = load_rules("c")
-    return OPENSSL_API | WINDOWS_API | frozenset(s for r in rules.rules for s in r.symbols)
+    named = frozenset(s for r in rules.rules for s in r.symbols)
+    return OPENSSL_API | WINDOWS_API | _mbedtls("api") | named
 
 
 def normalise(name: str) -> str:
@@ -62,6 +70,14 @@ NO_PARAMETER: dict[str, str] = {
     "InitializeSecurityContextA": "context-request flags: the protocols come from the credential",
     "InitializeSecurityContextW": "context-request flags: the protocols come from the credential",
     "AcceptSecurityContext": "context-request flags: the protocols come from the credential",
+    "mbedtls_cipher_setup": "takes a cipher info; read at mbedtls_cipher_info_from_*",
+    "mbedtls_md_init_ctx": "takes a digest info; read at mbedtls_md_info_from_*",
+    "mbedtls_pk_setup": "takes a pk info; the algorithm is read at mbedtls_pk_info_from_type",
+    "mbedtls_rsa_import": "the key's numbers as big integers: no size argument",
+    "mbedtls_ecdsa_from_keypair": "copies a key made elsewhere; read where it was made",
+    "mbedtls_pkcs5_pbes2": "the scheme, hash and cost are inside the PBES2 parameters' DER",
+    "mbedtls_ssl_conf_authmode": "peer-verification mode: not a cryptographic parameter",
+    "mbedtls_ssl_set_hs_authmode": "peer-verification mode: not a cryptographic parameter",
 }
 
 
@@ -71,13 +87,21 @@ def is_c_crypto_api(name: str) -> bool:
     the generic ctrl dispatchers, whose decision-point macros all have rules (API coverage), nor
     a decision point that carries no parameter (`NO_PARAMETER`)."""
     c_name = normalise(name)
-    return c_name in OPENSSL_DECISIONS | WINDOWS_DECISIONS and c_name not in NO_PARAMETER
+    decisions = OPENSSL_DECISIONS | WINDOWS_DECISIONS | _mbedtls("decisions")
+    return c_name in decisions and c_name not in NO_PARAMETER
 
 
 @dataclass(frozen=True)
 class CImports:
     imported: frozenset[str]  # crypto API this binary calls into another module for
     defined: frozenset[str]  # crypto API this binary contains (the library, or a static link)
+    libraries: tuple[str, ...] = ()  # ELF DT_NEEDED / PE DLLs: which library builds it uses
+
+    @property
+    def abi(self) -> frozenset[str]:
+        """The library release families the imported libraries' sonames name (dossier 0022:
+        `mbedtls-3.6`), which pick the release-specific rules."""
+        return mbedtls_tables.family_tags(self.libraries)
 
 
 def c_crypto_imports(data: bytes) -> CImports | None:
@@ -99,4 +123,4 @@ def c_crypto_imports(data: bytes) -> CImports | None:
         imported = {normalise(n) for n in image.imported_names}
         defined = {normalise(e.name) for e in image.exports}
     names = api_names()
-    return CImports(frozenset(imported & names), frozenset(defined & names))
+    return CImports(frozenset(imported & names), frozenset(defined & names), image.needed_libraries)

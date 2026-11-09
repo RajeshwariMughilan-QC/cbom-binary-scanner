@@ -1,0 +1,53 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg,output_arg,key_arg
+mbedtls,psa_crypto.h,psa_set_key_type,decision_point,config,,sets the key type (a PSA_KEY_TYPE_* argument),,,1,,
+mbedtls,psa_crypto.h,psa_set_key_bits,decision_point,config,,sets the key size in bits,,,1,,
+mbedtls,psa_crypto.h,psa_set_key_algorithm,decision_point,config,,sets the algorithm the key may be used with (a PSA_ALG_* argument),,,1,,
+mbedtls,psa_crypto.h,psa_import_key,decision_point,init,,creates a key from data with the attributes passed in,,,1,4,
+mbedtls,psa_crypto.h,psa_generate_key,decision_point,keygen,,generates a key with the attributes passed in,,,1,2,
+mbedtls,psa_crypto.h,psa_generate_random,event,,random,generates random bytes from PSA's DRBG,DRBG,function_name,,,
+mbedtls,psa_crypto.h,psa_hash_compute,event,,digest,the algorithm is its PSA_ALG_* argument (one-shot),,,,,
+mbedtls,psa_crypto.h,psa_hash_compare,event,,verify,the algorithm is its PSA_ALG_* argument (one-shot),,,,,
+mbedtls,psa_crypto.h,psa_hash_setup,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts a multi-part hash,,,1,,
+mbedtls,psa_crypto.h,psa_hash_update,event,,digest,performs the hash configured by psa_hash_setup,,,1,,
+mbedtls,psa_crypto.h,psa_hash_finish,event,,digest,performs the hash configured by psa_hash_setup,,,1,,
+mbedtls,psa_crypto.h,psa_hash_verify,event,,digest,performs the hash configured by psa_hash_setup,,,1,,
+mbedtls,psa_crypto.h,psa_mac_compute,event,,mac,the algorithm is its PSA_ALG_* argument (one-shot),,,,,1
+mbedtls,psa_crypto.h,psa_mac_verify,event,,verify,the algorithm is its PSA_ALG_* argument (one-shot),,,,,1
+mbedtls,psa_crypto.h,psa_mac_sign_setup,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts a multi-part MAC,,,1,,2
+mbedtls,psa_crypto.h,psa_mac_verify_setup,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts a multi-part MAC,,,1,,2
+mbedtls,psa_crypto.h,psa_mac_update,event,,mac,performs the MAC configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_mac_sign_finish,event,,mac,performs the MAC configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_mac_verify_finish,event,,mac,performs the MAC configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_cipher_encrypt,event,,encrypt,the algorithm is its PSA_ALG_* argument (one-shot),,,,,1
+mbedtls,psa_crypto.h,psa_cipher_decrypt,event,,decrypt,the algorithm is its PSA_ALG_* argument (one-shot),,,,,1
+mbedtls,psa_crypto.h,psa_cipher_encrypt_setup,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts a multi-part cipher operation,,,1,,2
+mbedtls,psa_crypto.h,psa_cipher_decrypt_setup,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts a multi-part cipher operation,,,1,,2
+mbedtls,psa_crypto.h,psa_cipher_update,event,,cipher_operation,performs the cipher configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_cipher_finish,event,,cipher_operation,performs the cipher configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_aead_encrypt,event,,encrypt,the algorithm is its PSA_ALG_* argument (one-shot),,,,,1
+mbedtls,psa_crypto.h,psa_aead_decrypt,event,,decrypt,the algorithm is its PSA_ALG_* argument (one-shot),,,,,1
+mbedtls,psa_crypto.h,psa_aead_encrypt_setup,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts a multi-part AEAD operation,,,1,,2
+mbedtls,psa_crypto.h,psa_aead_decrypt_setup,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts a multi-part AEAD operation,,,1,,2
+mbedtls,psa_crypto.h,psa_aead_update,event,,cipher_operation,performs the AEAD configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_aead_update_ad,event,,cipher_operation,performs the AEAD configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_aead_finish,event,,cipher_operation,performs the AEAD configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_aead_verify,event,,cipher_operation,performs the AEAD configured by its setup,,,1,,
+mbedtls,psa_crypto.h,psa_sign_hash,event,,sign,the algorithm is its PSA_ALG_* argument,,,,,1
+mbedtls,psa_crypto.h,psa_sign_message,event,,sign,the algorithm is its PSA_ALG_* argument,,,,,1
+mbedtls,psa_crypto.h,psa_verify_hash,event,,verify,the algorithm is its PSA_ALG_* argument,,,,,1
+mbedtls,psa_crypto.h,psa_verify_message,event,,verify,the algorithm is its PSA_ALG_* argument,,,,,1
+mbedtls,psa_crypto.h,psa_sign_hash_start,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts an interruptible signature,,,1,,2
+mbedtls,psa_crypto.h,psa_verify_hash_start,decision_point,init,,the algorithm is its PSA_ALG_* argument; starts an interruptible verification,,,1,,2
+mbedtls,psa_crypto.h,psa_sign_hash_complete,event,,sign,completes the interruptible signature,,,1,,
+mbedtls,psa_crypto.h,psa_verify_hash_complete,event,,verify,completes the interruptible verification,,,1,,
+mbedtls,psa_crypto.h,psa_asymmetric_encrypt,event,,encrypt,the algorithm is its PSA_ALG_* argument,,,,,1
+mbedtls,psa_crypto.h,psa_asymmetric_decrypt,event,,decrypt,the algorithm is its PSA_ALG_* argument,,,,,1
+mbedtls,psa_crypto.h,psa_raw_key_agreement,event,,key_agreement,the algorithm is its PSA_ALG_* argument,,,,,2
+mbedtls,psa_crypto.h,psa_key_agreement,event,,key_agreement,the algorithm is its PSA_ALG_* argument,,,,,1
+mbedtls,psa_crypto.h,psa_key_derivation_setup,decision_point,kdf,,the algorithm is its PSA_ALG_* argument; starts a key derivation,,,1,,
+mbedtls,psa_crypto.h,psa_key_derivation_input_bytes,event,,kdf,performs the key derivation configured by psa_key_derivation_setup,,,1,,
+mbedtls,psa_crypto.h,psa_key_derivation_input_key,event,,kdf,performs the key derivation configured by psa_key_derivation_setup,,,1,,
+mbedtls,psa_crypto.h,psa_key_derivation_input_integer,event,,kdf,performs the key derivation configured by psa_key_derivation_setup,,,1,,
+mbedtls,psa_crypto.h,psa_key_derivation_key_agreement,event,,kdf,performs the key derivation configured by psa_key_derivation_setup,,,1,,
+mbedtls,psa_crypto.h,psa_key_derivation_output_bytes,event,,kdf,performs the key derivation configured by psa_key_derivation_setup,,,1,,
+mbedtls,psa_crypto.h,psa_key_derivation_output_key,event,,kdf,performs the key derivation configured by psa_key_derivation_setup,,,1,3,

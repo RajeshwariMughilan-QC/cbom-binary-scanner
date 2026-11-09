@@ -64,6 +64,7 @@ _DESCRIBES = {
     "tls_versions": "TLS protocol version bound",
     "cipher_suites": "TLS cipher suites allowed",
     "algorithm": "algorithm named by an argument (candidates)",
+    "parameter_set": "named parameter set of the algorithm",
 }
 
 

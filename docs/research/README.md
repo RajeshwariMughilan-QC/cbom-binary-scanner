@@ -130,3 +130,9 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   wide strings, structs passed by pointer (SCHANNEL_CRED 32/64-bit layouts), rules split by pointer
   size after a 64-bit parameter. 23 KB decision points: 17 read, 6 explained, 0 missing; 20 PE
   files: 126/128 exact, 0 wrong; 17 System32 programs: 61% of read arguments valued.
+- [0022 — C call-site parameters, mbedTLS and PSA](0022-c-mbedtls-psa-call-site-parameters.md) —
+  done. 674 rules generated from the headers of 12 release lines (2.16 ... 4.2 + TF-PSA-Crypto);
+  the binary's sonames pick the release family, since enum values change between lines. API
+  coverage mbedtls 56/64 (0 missing), PSA 15/15; corpus 165 binaries: 1440 / 1443 exact, 0 wrong,
+  0 spurious (92.7% and still 0 wrong without the family). Three engine additions: constant
+  lists (`data`), constant-pool loads and folded vector stores into stack structs.

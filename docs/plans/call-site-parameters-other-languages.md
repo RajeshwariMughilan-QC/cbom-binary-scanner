@@ -160,6 +160,15 @@ mbedTLS (incl. PSA), wolfSSL (native and OpenSSL-compat names), libsodium (mostl
 few parameters), GnuTLS (priority strings), NSS, libgcrypt (`gcry_cipher_open(algo, mode)` ints,
 s-expressions for keygen). Same pattern: generated rules from KB + headers, small study, numbers.
 
+### W3b. C++ libraries (added 2026-11-09)
+Botan, Crypto++, Tink C++, liboqs-cpp, Qt (`QCryptographicHash`, `QSslConfiguration`), Boost.Asio
+(`ssl::context`). Mangled names carry the class and often the algorithm (`Botan::AES_256`,
+`CryptoPP::GCM<CryptoPP::AES>::Encryption`, template arguments included), so identification may
+come from demangled symbols alone; some exists already (Botan classes in `native/symbol_rules.py`,
+a Botan profile in `composition/library_profiles.py`). Then parameters through the C engine:
+`Botan::get_cipher("AES-256/GCM")`, `RSA_PrivateKey(rng, 2048)`, `QSslConfiguration::setProtocol`.
+Dossier first (KB: `C++/`), after the W3 C libraries.
+
 ### W4. JVM, Android (Dalvik), .NET: measure and fill gaps (no Ghidra needed)
 Parameters are already extracted from bytecode. Do **not** rebuild; instead:
 1. Coverage report: KB `Java/crypto_api_spec` and `CSharp/crypto_api_spec` decision points vs what
@@ -191,6 +200,21 @@ algorithm: `P256.Signing`, `AES.GCM`). KB: `C/commoncrypto`, `Swift/`. Mach-O ha
 No names at all. Options: Ghidra FunctionID databases built from known OpenSSL/mbedTLS versions,
 BSim similarity, or the existing constant/S-box scanners. Produce a dossier with measured numbers on
 a few static binaries before proposing any code.
+
+### W8. Script bundles: JavaScript, PHP, Ruby (added 2026-11-09; decided after Python)
+These languages ship as source, so they matter only inside an artifact the scanner meets: Node
+single-executable apps, `pkg` / `nexe` binaries, Electron `.asar` archives, PHP `.phar`, Ruby gems /
+Traveling Ruby. Same problem as Python bundles (dossier 0024): find the embedded scripts, then read
+crypto calls from source (`crypto.createCipheriv('aes-256-gcm', ...)`, `openssl_encrypt($d,
+'AES-256-CBC', ...)`, `OpenSSL::Cipher.new('aes-256-gcm')`). KB: `JavaScript/`, `PHP/`, `Ruby/`.
+Dossier after Python lands; scope (which bundle formats) decided then.
+
+### Order agreed 2026-11-09
+Land mbedTLS (W3) -> Go catch-up (API coverage in `param_api_coverage.py`, stack `tls.Config`,
+method signatures, ARM64 field address; dossier 0019) -> reachability label (dossier 0018) ->
+Python (dossier 0024, in progress) -> W5 Rust -> W3 liboqs, libsodium + libargon2, NSS, s2n-tls
+-> W3b C++ -> W4 BouncyCastle, Tink, JOSE / jasypt / Spring, real apps -> keys, keystores,
+certificates -> W6 Apple -> W7 research -> W8. At most two agents at a time, from one session.
 
 ## 7. How to measure each workstream (cheap, no hand-checking)
 

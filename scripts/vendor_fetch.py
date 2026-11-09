@@ -262,6 +262,79 @@ def _openssl_header_files() -> tuple[tuple[str, str], ...]:
     return tuple(out)
 
 
+# mbedTLS's public headers at the latest tag of every release line with its own shared-library
+# ABI (dossier 0022): enum values (mbedtls_md_type_t, mbedtls_cipher_type_t ...) and signatures
+# change between lines, and the soname a binary imports says which line it uses. 3.6 is taken at
+# 3.6.2, the bench's build. From 4.0 the crypto API lives in TF-PSA-Crypto, taken at the commit
+# each mbedTLS release pins as its submodule. Dual-licensed Apache-2.0 OR GPL-2.0-or-later; used
+# under Apache-2.0 (the user's decision, 2026-11-05).
+_MBEDTLS_TAGS = (
+    "2.16.12", "2.28.10", "3.0.0", "3.1.0", "3.2.1", "3.3.0", "3.4.1", "3.5.2", "3.6.2",
+    "4.0.0", "4.1.1", "4.2.0",
+)  # fmt: skip
+_MBEDTLS_HEADERS = (
+    "aes", "aria", "camellia", "ccm", "chacha20", "chachapoly", "cipher", "cmac", "des", "ecdh",
+    "ecdsa", "ecp", "gcm", "hkdf", "lms", "md", "md5", "nist_kw", "pk", "pkcs5", "pkcs12", "rsa",
+    "sha1", "sha256", "sha3", "sha512", "ssl", "ssl_ciphersuites", "ctr_drbg", "hmac_drbg",
+    "config", "mbedtls_config", "md2", "md4", "ripemd160",
+)  # fmt: skip
+_PSA_HEADERS = ("crypto", "crypto_values", "crypto_struct", "crypto_types", "crypto_extra")
+# Headers a line does not have (checked with `git ls-tree` at each tag): lms.h from 3.3, sha3.h
+# from 3.5, config.h renamed mbedtls_config.h in 3.0, md2.h / md4.h removed in 3.0, PSA from
+# 2.28; 4.x keeps only TLS headers.
+_MBEDTLS_ABSENT = {
+    "2.16.12": {"lms", "sha3", "mbedtls_config", *(f"psa/{h}" for h in _PSA_HEADERS)},
+    "2.28.10": {"lms", "sha3", "mbedtls_config"},
+    **{r: {"lms", "sha3", "config", "md2", "md4"} for r in ("3.0.0", "3.1.0", "3.2.1")},
+    **{r: {"sha3", "config", "md2", "md4"} for r in ("3.3.0", "3.4.1")},
+    **{r: {"config", "md2", "md4"} for r in ("3.5.2", "3.6.2")},
+}
+_TF_PSA_PINS = {
+    "4.0.0": "76920edddcad00ac41b248e12d937b845df7bedb",
+    "4.1.1": "a0632be94d883daa0295ac1eabf70359ad94f91b",
+    "4.2.0": "73c5da561c8e5253db7b1fb440eda86fde8d8024",
+}
+_TF_PSA_MBEDTLS_HEADERS = ("md", "pk", "lms", "nist_kw")
+
+
+def _mbedtls_header_files() -> tuple[tuple[str, str], ...]:
+    """`<release>/mbedtls/*.h`, `<release>/psa/*.h`, the CMake file with the sonames, LICENSE;
+    for 4.x the TLS headers from mbedTLS and the crypto headers under `tf-psa-crypto/`."""
+    out: list[tuple[str, str]] = []
+    for release in _MBEDTLS_TAGS:
+        base = f"https://raw.githubusercontent.com/Mbed-TLS/mbedtls/v{release}/"
+        if release in _TF_PSA_PINS:
+            names = [f"mbedtls/{h}" for h in ("ssl", "ssl_ciphersuites", "mbedtls_config")]
+            out += [(f"{release}/{n}.h", f"{base}include/{n}.h") for n in names]
+            out += [(f"{release}/CMakeLists.txt", base + "CMakeLists.txt")]
+            tf = (
+                f"https://raw.githubusercontent.com/Mbed-TLS/TF-PSA-Crypto/{_TF_PSA_PINS[release]}/"
+            )
+            tf_names = [f"mbedtls/{h}" for h in _TF_PSA_MBEDTLS_HEADERS]
+            tf_names += [f"psa/{h}" for h in (*_PSA_HEADERS, "crypto_config")]
+            out += [(f"{release}/tf-psa-crypto/{n}.h", f"{tf}include/{n}.h") for n in tf_names]
+            out += [
+                (f"{release}/tf-psa-crypto/CMakeLists.txt", tf + "CMakeLists.txt"),
+                (f"{release}/tf-psa-crypto/LICENSE", tf + "LICENSE"),
+            ]
+        else:
+            absent = _MBEDTLS_ABSENT[release]
+            names = [f"mbedtls/{h}" for h in _MBEDTLS_HEADERS if h not in absent]
+            names += [f"psa/{h}" for h in _PSA_HEADERS if f"psa/{h}" not in absent]
+            out += [(f"{release}/{n}.h", f"{base}include/{n}.h") for n in names]
+            out += [(f"{release}/CMakeLists.txt", base + "library/CMakeLists.txt")]
+        out += [(f"{release}/LICENSE", base + "LICENSE")]
+    # mbedTLS's own classification of every PSA algorithm and key type: the decoder's cross-check.
+    meta = "tests/suites/test_suite_psa_crypto_metadata.data"
+    out += [
+        ("3.6.2/test_suite_psa_crypto_metadata.data",
+         f"https://raw.githubusercontent.com/Mbed-TLS/mbedtls/v3.6.2/{meta}"),
+        ("4.2.0/tf-psa-crypto/test_suite_psa_crypto_metadata.data",
+         f"https://raw.githubusercontent.com/Mbed-TLS/TF-PSA-Crypto/{_TF_PSA_PINS['4.2.0']}/{meta}"),
+    ]  # fmt: skip
+    return tuple(out)
+
+
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
 # repository): per-library crypto API specs with each API's role, argument-position tables
 # checked against real headers, TLS group aliases. Read with `git show` at one commit, so the
@@ -278,6 +351,9 @@ _QS_KB_FILES = (
     "C/crypto_api_spec/windows_cng_crypto_api_spec.csv",
     "C/crypto_api_spec/windows_cryptoapi_crypto_api_spec.csv",
     "C/crypto_api_spec/windows_schannel_crypto_api_spec.csv",
+    # W3 (dossier 0022): mbedTLS (Apache-2.0 OR GPL-2.0-or-later, taken under Apache-2.0).
+    "C/crypto_api_spec/mbedtls_crypto_api_spec.csv",
+    "C/crypto_api_spec/mbedtls_psa_crypto_api_spec.csv",
 )
 
 # mingw-w64's Windows SDK headers for the W2 rules (dossier 0021): the CALG_* compositions,
@@ -1085,11 +1161,26 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="mbedtls-api-headers",
+        license_note=(
+            "Apache-2.0 OR GPL-2.0-or-later (mbedTLS and TF-PSA-Crypto LICENSE, every file's "
+            "SPDX line); taken under Apache-2.0"
+        ),
+        why=(
+            "Dossier 0022: the numbers behind mbedTLS's and PSA Crypto's names per release line "
+            "-- enum values, PSA algorithm and key-type encodings, argument positions, inline "
+            "setters and struct layouts -- and each line's shared-library sonames. Read by "
+            "scripts/generate_c_param_rules_mbedtls.py; the scanner never parses headers."
+        ),
+        files=_mbedtls_header_files(),
+    ),
+    Source(
         name="qs-knowledge-base",
         license_note=(
             "QClairVoyance internal (QuantShield-Code-Scanner, the company's own work); the "
             "OpenSSL rows describe the Apache-2.0 OpenSSL API, the Windows rows mingw-w64's "
-            "public-domain headers -- see dossiers 0020, 0021"
+            "public-domain headers, the mbedTLS rows the Apache-2.0 option of mbedTLS's dual "
+            "licence -- see dossiers 0020, 0021, 0022"
         ),
         why=(
             "Dossier 0020: the source-scanner knowledge base at commit "

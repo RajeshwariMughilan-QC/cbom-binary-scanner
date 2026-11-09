@@ -89,6 +89,8 @@ def _holds(call: dict[str, object], rule: Rule) -> bool:
     program's pointer size, for a rule limited to one."""
     if rule.pointer_size and call.get("ptr") != rule.pointer_size:
         return False
+    if rule.library_abi and not set(rule.library_abi) & set(_abi(call)):
+        return False
     args = _arguments(call)
     for condition in rule.when:
         index = condition.arg - 1
@@ -108,8 +110,19 @@ def matching_rules(call: dict[str, object], rules: RuleSet) -> list[Rule]:
     the same function (a macro over `EVP_PKEY_CTX_ctrl`): where one holds, the unconditional
     rules for that function step aside."""
     candidates = [r for r in rules.for_symbol(plain_symbol(str(call["callee"]))) if _holds(call, r)]
+    # A rule for the binary's library release family (dossier 0022) is the reading with that
+    # release's numbers: the unscoped rules, with the numbers all releases agree on, step aside.
+    scoped = [r for r in candidates if r.library_abi]
+    candidates = scoped or candidates
     specific = [r for r in candidates if r.when]
     return specific or candidates
+
+
+def _abi(call: dict[str, object]) -> list[str]:
+    """The library release families the call's binary imports (`report.build_report` adds them
+    to C facts as `abi`)."""
+    abi = call.get("abi", [])
+    return [str(a) for a in abi] if isinstance(abi, list) else []
 
 
 def _from_call(call: dict[str, object], rule: Rule, rules: RuleSet) -> Iterable[ParamFinding]:

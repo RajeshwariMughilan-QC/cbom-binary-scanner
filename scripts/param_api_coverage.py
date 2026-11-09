@@ -31,6 +31,8 @@ LIBRARIES = {
     "windows_cng": ("c", "win"),
     "windows_cryptoapi": ("c", "win"),
     "windows_schannel": ("c", "win"),
+    "mbedtls": ("c", "mbedtls"),
+    "mbedtls_psa": ("c", "mbedtls"),
 }
 
 # Not choices: reading or freeing an object, comparing, sizing.

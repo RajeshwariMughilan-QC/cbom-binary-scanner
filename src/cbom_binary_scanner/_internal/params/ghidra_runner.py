@@ -119,7 +119,9 @@ def run_ghidra(binary: Path, options: GhidraOptions) -> GhidraRun:
     if cached.is_file():
         return GhidraRun("ok", 0.0, "cached", cached=True, facts=_read_facts(cached))
 
-    with tempfile.TemporaryDirectory(prefix="cbom-ghidra-") as scratch:
+    # Best-effort cleanup: on Windows a killed Ghidra's Java can hold its files a moment longer,
+    # and a leftover scratch folder must not turn a timeout into a crash.
+    with tempfile.TemporaryDirectory(prefix="cbom-ghidra-", ignore_cleanup_errors=True) as scratch:
         work = Path(scratch)
         facts = work / "facts.jsonl"
         log = work / "ghidra.log"
