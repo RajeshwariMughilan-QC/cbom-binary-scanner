@@ -216,12 +216,30 @@ def test_scan_result_to_dict_round_trips_through_json() -> None:
     reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
 )
 def test_real_corpus_libsodium_produces_real_crypto_evidence_end_to_end() -> None:
-    """libsodium's AES-NI, GHASH and Curve25519 evidence comes through `scan()`."""
+    """libsodium's AES-GCM and Curve25519 evidence comes through `scan()`, from its symbols and
+    constants. (Hardware-instruction evidence is off in the pipeline, 2026-11-10.)"""
+    result = _scan(_CORPUS_LIBSODIUM)
+    names = {hypothesis_name(e.hypothesis) for e in result.evidence}
+    assert "aes-gcm" in names
+    assert "curve25519" in names
+
+
+@pytest.mark.skipif(
+    not _CORPUS_LIBSODIUM.exists(),
+    reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
+)
+def test_real_corpus_libsodium_hardware_evidence_when_switched_on(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """With the switch on, libsodium's AES-NI and PCLMULQDQ give AES and GHASH (kept working
+    for when function-level attribution brings the feature back)."""
+    from cbom_binary_scanner._internal.native import metadata
+
+    monkeypatch.setattr(metadata, "HARDWARE_INSTRUCTIONS_ENABLED", True)
     result = _scan(_CORPUS_LIBSODIUM)
     names = {hypothesis_name(e.hypothesis) for e in result.evidence}
     assert "AES" in names
     assert "GHASH" in names
-    assert "curve25519" in names
 
 
 # --- M5 (composition/library fingerprinting): end-to-end through scan() ---

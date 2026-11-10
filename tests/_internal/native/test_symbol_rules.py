@@ -14,7 +14,7 @@ from cbom_binary_scanner._internal.native.symbol_rules import registry_ref_of
     [
         ("threefish_256_encrypt", "threefish"),  # BouncyCastle-registered, no CycloneDX family
         ("dstu7624_encrypt", "dstu7624"),
-        ("gost28147_encrypt", "gost89"),  # joined by OID to the scanner's OID name
+        ("gost28147_encrypt", "gost28147"),  # the GOST28147 profile's name
         ("zuc128_init", "zuc128"),
         ("hqc_keypair", "hqc"),  # liboqs; a KEM operation corroborates
         ("noekeon_setup", "noekeon"),

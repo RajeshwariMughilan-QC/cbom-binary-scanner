@@ -1527,10 +1527,21 @@ def _mapped_package(path: str) -> str | None:
     return candidate if candidate in _PACKAGES else None
 
 
+# Go 1.2 pclntab header, either byte order: magic, two zero bytes, instruction quantum 1/2/4,
+# pointer size 4/8 (`runtime/symtab.go`).
+_GO12_HEADER = re.compile(
+    rb"\xfb\xff\xff\xff\x00\x00[\x01\x02\x04][\x04\x08]"
+    rb"|\xff\xff\xff\xfb\x00\x00[\x01\x02\x04][\x04\x08]"
+)
+
+
 def is_go_binary(data: bytes) -> bool:
     """True if Go build metadata is present, even if names could not be read."""
     if find_pclntab(data) is not None or is_gccgo_binary(data):
         return True
-    if struct.pack("<I", _GO12_MAGIC) in data or struct.pack(">I", _GO12_MAGIC) in data:
+    # The Go 1.2 table's header, not its 4-byte magic alone: `fb ff ff ff` is -5 as an int32,
+    # in the code of nearly every large native binary (libcrypto, libpython, zlib in a Python
+    # bundle were all "Go with stripped metadata").
+    if _GO12_HEADER.search(data):
         return True
     return b"\xff Go buildinf:" in data or b"go.buildid" in data or b"go:buildid" in data

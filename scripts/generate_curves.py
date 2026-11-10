@@ -130,7 +130,10 @@ def parse_int(raw: object) -> int | None:
 
 
 def _identity_key(curve: dict[str, object], parameters: dict[str, int | None]) -> str:
-    """Key for "same curve": field, parameters and generator (as a string, so unparsable parts count)."""
+    """Key for "same curve": field, parameters and generator.
+
+    Kept as a string, so unparsable parts still count.
+    """
     field = curve.get("field")
     if isinstance(field, dict) and field.get("type") == "Prime":
         # Compare the modulus numerically, never as text. Categories disagree

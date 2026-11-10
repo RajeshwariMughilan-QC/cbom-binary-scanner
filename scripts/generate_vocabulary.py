@@ -84,7 +84,10 @@ def _profile_refs() -> tuple[set[str], dict[str, str]]:
 
 
 def _cyclonedx_heads() -> list[tuple[str, str, str]]:
-    """`(name, family, primitive)` per pattern head; head alternations (`SHA-(224|256)`) expanded."""
+    """`(name, family, primitive)` per pattern head.
+
+    Head alternations (`SHA-(224|256)`) are expanded.
+    """
     heads: list[tuple[str, str, str]] = []
     for family in ALGORITHM_FAMILY_DEFS:
         for variant in family.variants:

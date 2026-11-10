@@ -357,7 +357,8 @@ def _layout(
             break  # an array, bitfield or anything unusual: stop, the leading fields are known
         type_name, star, name = " ".join(m.group(1).split()), m.group(2), m.group(3)
         if star or type_name in _POINTER_TYPES:
-            size, align, inner = pointer, pointer, []
+            inner: list[tuple[str, int, int]] = []
+            size, align = pointer, pointer
         elif type_name == "mbedtls_svc_key_id_t":
             owner = "MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER" in release.config
             size = align = 4

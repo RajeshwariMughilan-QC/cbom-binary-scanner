@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from cbom_binary_scanner._internal.native.go_pclntab import (  # noqa: E402
+from cbom_binary_scanner._internal.native.go_pclntab import (
     build_function_index,
     find_pclntab,
     iter_function_names,
@@ -46,7 +46,9 @@ def main() -> int:
     if index is not None:
         funcs = index.functions
         ends = [f.address for f in funcs[1:]] + [index.text_end]
-        rows = [(f.address, end - f.address, f.name) for f, end in zip(funcs, ends)]
+        rows: list[tuple[int | None, int | None, str]] = [
+            (f.address, end - f.address, f.name) for f, end in zip(funcs, ends, strict=True)
+        ]
     else:  # names readable, addresses not
         rows = [(None, None, name) for name in iter_function_names(data, header)]
 
@@ -69,9 +71,9 @@ def main() -> int:
 
     print(f"{'address':>18}  {'size':>8}  name")
     for addr, size, name in shown:
-        print(
-            f"{'' if addr is None else f'0x{addr:x}':>18}  {'' if size is None else size:>8}  {name}"
-        )
+        shown_addr = "" if addr is None else f"0x{addr:x}"
+        shown_size = "" if size is None else size
+        print(f"{shown_addr:>18}  {shown_size:>8}  {name}")
     print(f"# {len(shown)} of {len(rows)} functions shown", file=sys.stderr)
 
     if a.csv:

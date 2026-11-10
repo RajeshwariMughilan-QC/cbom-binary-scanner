@@ -31,7 +31,7 @@ def test_every_token_is_sourced_and_resolved_by_a_known_rule() -> None:
     [
         ("mlkem768", "ml-kem-768"),  # a profile name
         ("arcfour", "rc4"),  # a BouncyCastle alias of a resolved name
-        ("gost28147", "gost89"),  # joined by OID to what the scanner already reports
+        ("gost28147", "gost28147"),  # a profile name wins over the OID join (gost89)
         ("twofish", "twofish"),  # a CycloneDX family head
         ("threefish", "threefish"),  # registered by BouncyCastle, in no family
         ("hqc", "hqc"),  # liboqs

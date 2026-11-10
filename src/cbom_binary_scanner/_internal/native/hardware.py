@@ -13,6 +13,7 @@ Encodings from the Intel/AMD SDM (AES-NI, PCLMULQDQ, SHA) and the Arm ARM
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 
@@ -40,14 +41,21 @@ _MAP_0F38 = 0b00010
 _MAP_0F3A = 0b00011
 _PP_66 = 0b01
 
-# ARMv8 Cryptography Extension (Arm ARM): AESE/AESD/AESMC/AESIMC are
-# 4-byte little-endian encodings with a fixed high halfword.
-_ARM_AES_INSTRUCTIONS = (
-    b"\x00\x43\xb0\x4e",  # AESE  Vd.16B, Vn.16B (Vd=Vn=0 encoding)
-    b"\x00\x47\xb0\x4e",  # AESD
-    b"\x00\x4b\xb0\x4e",  # AESMC
-    b"\x00\x4f\xb0\x4e",  # AESIMC
+# ARMv8 Cryptography Extension (Arm ARM, AArch64 "Cryptographic AES"): AESE / AESD /
+# AESMC / AESIMC are 32-bit words 0x4E28_4800 / 5800 / 6800 / 7800 with Rn in bits 5-9 and
+# Rd in bits 0-4. As little-endian bytes: any low byte, then 0x48-0x4B / 0x58-0x5B /
+# 0x68-0x6B / 0x78-0x7B (Rn's top bits), 0x28, 0x4E. Matched at 4-byte-aligned offsets only
+# (A64 instructions are aligned). Checked against Go's arm64 crypto/aes (2026-11-10: 719
+# instructions in one binary); the constants used before (`00 43 b0 4e` ...) were not these
+# encodings and matched no real AES code.
+_ARM_AES = re.compile(
+    rb"(?=[\x00-\xff][\x48-\x4b\x58-\x5b\x68-\x6b\x78-\x7b]\x28\x4e)",
+    re.DOTALL,
 )
+# A real routine issues many: one AES-128 block is 10 AESE + 9 AESMC in ~80 bytes, while a
+# chance match of the 22 fixed bits is about one per MiB of non-Arm code. A detection needs
+# this many within `_CLUSTER_SPAN` bytes.
+_MIN_ARM_CLUSTER = 8
 
 
 @dataclass(frozen=True)
@@ -102,6 +110,27 @@ def _fixed_positions(data: bytes, needle: bytes, limit: int) -> list[int]:
     return hits
 
 
+def _arm_aes_positions(data: bytes, limit: int) -> list[int]:
+    """Offsets of AESE / AESD / AESMC / AESIMC words at 4-byte-aligned positions."""
+    hits: list[int] = []
+    for m in _ARM_AES.finditer(data):
+        if m.start() % 4 == 0:
+            hits.append(m.start())
+            if len(hits) >= limit:
+                break
+    return hits
+
+
+def _densest_cluster(positions: list[int]) -> int:
+    """How many of the sorted `positions` fall within one `_CLUSTER_SPAN` window."""
+    best, lo = 0, 0
+    for hi, position in enumerate(positions):
+        while positions[lo] < position - _CLUSTER_SPAN:
+            lo += 1
+        best = max(best, hi - lo + 1)
+    return best
+
+
 def _count_legacy_opcode(data: bytes, prefix: bytes, opcodes: frozenset[int], limit: int) -> int:
     return len(_legacy_positions(data, prefix, opcodes, limit))
 
@@ -132,7 +161,7 @@ def _family_positions(data: bytes, family: str, limit: int) -> list[int]:
     if family == "sha-ext":
         return _legacy_positions(data, _SHA256_PREFIX, _SHA256_OPCODES, limit)
     if family == "armv8-crypto":
-        return [p for instr in _ARM_AES_INSTRUCTIONS for p in _fixed_positions(data, instr, limit)]
+        return _arm_aes_positions(data, limit)
     return []
 
 
@@ -168,7 +197,8 @@ def detect_hardware_crypto(data: bytes, *, min_x86_hits: int = 1) -> HardwareCry
 
     `min_x86_hits` is how many matches a family needs. x86 patterns are short and
     occur by chance about every 2-6 MiB, while AES-128 alone issues ten.
-    Arm patterns are fixed 32-bit words, so one hit counts.
+    Arm needs a cluster of `_MIN_ARM_CLUSTER` aligned AES instructions: one 22-bit match is
+    chance.
     """
     n = min_x86_hits
     aes_hits = _count_legacy_opcode(data, _AESNI_LEGACY_PREFIX, _AESNI_OPCODES, n)
@@ -181,5 +211,6 @@ def detect_hardware_crypto(data: bytes, *, min_x86_hits: int = 1) -> HardwareCry
         aes_ni=aes_hits >= n,
         pclmulqdq=clmul_hits >= n,
         sha_extensions=_count_legacy_opcode(data, _SHA256_PREFIX, _SHA256_OPCODES, n) >= n,
-        arm_crypto_extension=any(instr in data for instr in _ARM_AES_INSTRUCTIONS),
+        arm_crypto_extension=_densest_cluster(_arm_aes_positions(data, _POSITION_LIMIT))
+        >= _MIN_ARM_CLUSTER,
     )

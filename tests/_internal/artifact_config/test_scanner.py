@@ -161,3 +161,10 @@ def test_keystore_opened_by_a_documented_default_is_read_and_flagged(
     assert CoverageFlag.KEYSTORE_PASSWORD_REQUIRED not in result.coverage
     certs = [f for f in result.findings if isinstance(f, CertificateMaterial)]
     assert [(c.key_algorithm, c.key_size_bits) for c in certs] == [(key_algorithm, key_size)]
+
+
+def test_a_pem_marker_inside_compiled_code_is_not_a_failed_certificate() -> None:
+    # CPython's ssl.pyc holds PEM_HEADER as a marshalled string constant (yt-dlp bundle).
+    data = b"\xe3\x00\x00\x00\xfa\x1b-----BEGIN CERTIFICATE-----\xfa\x19-----END CERTIFICATE-----"
+    result = find_artifact_config(data, "ssl.pyc")
+    assert CoverageFlag.CERT_PARSE_FAILED not in result.coverage

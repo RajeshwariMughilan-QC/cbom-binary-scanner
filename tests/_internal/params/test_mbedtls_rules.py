@@ -13,6 +13,7 @@ import logging
 import re
 import sys
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -185,7 +186,7 @@ def test_struct_layouts_come_from_the_headers() -> None:
     assert mbedtls_tables.table("mbedtls_ssl_config", _228) == {}
 
 
-_KINDS = {
+_KINDS: dict[str, Callable[[Any], bool]] = {
     "hash_algorithm": lambda e: e.get("algorithm", "").startswith(("SHA", "MD5", "RIPEMD", "SM3")),
     "hmac_algorithm": lambda e: e.get("algorithm") == "HMAC",
     "mac_algorithm": lambda e: e.get("algorithm") in ("HMAC", "CMAC", "CBC-MAC"),
@@ -502,7 +503,7 @@ def test_the_pipeline_reads_the_family_from_the_binarys_imports(
         frozenset(),
         ("libmbedtls.so.21", "libmbedx509.so.7", "libmbedcrypto.so.16"),
     )
-    facts = (
+    facts: tuple[dict[str, object], ...] = (
         {
             "caller": "main",
             "callee": "mbedtls_md_info_from_type",

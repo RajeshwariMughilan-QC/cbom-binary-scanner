@@ -189,7 +189,10 @@ def parse_algorithm_families(document: dict[str, object]) -> list[dict[str, obje
 
 
 def parse_iana_csv(text: str) -> list[tuple[str, str, bool, str]]:
-    """`(value, name, recommended, reference)` per registration, skipping `Unassigned`/`Reserved`."""
+    """`(value, name, recommended, reference)` per registration.
+
+    `Unassigned` and `Reserved` rows are skipped.
+    """
     rows: list[tuple[str, str, bool, str]] = []
     for row in csv.DictReader(io.StringIO(text)):
         value = (row.get("Value") or "").strip()

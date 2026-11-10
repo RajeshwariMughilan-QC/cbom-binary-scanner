@@ -18,6 +18,15 @@ _CORPUS_LIBSODIUM = (
 )
 
 
+@pytest.fixture
+def hardware_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Hardware-instruction evidence is off in the pipeline (metadata.HARDWARE_INSTRUCTIONS_
+    ENABLED, 2026-11-10); these tests keep the path correct for when it returns."""
+    from cbom_binary_scanner._internal.native import metadata
+
+    monkeypatch.setattr(metadata, "HARDWARE_INSTRUCTIONS_ENABLED", True)
+
+
 def test_always_flags_native_presence_and_usage_not_analyzed() -> None:
     result = analyze_native_metadata(b"anything", "a.so", ("a.so",))
     flags = {c.flag for c in result.coverage}
@@ -84,6 +93,7 @@ def _names(data: bytes) -> set[str]:
     return {hypothesis_name(e.hypothesis) for e in result.evidence}
 
 
+@pytest.mark.usefixtures("hardware_on")
 def test_hardware_aes_ni_round_sequence_produces_aes_evidence() -> None:
     # AES-128 is ten rounds, so real code is a run of these, never one.
     assert "AES" in _names(_VAESENC * 10)
@@ -94,12 +104,14 @@ def test_a_single_coincidental_aes_ni_pattern_is_not_reported() -> None:
     assert "AES" not in _names(b"\x90" * 64 + _VAESENC + b"\x90" * 64)
 
 
+@pytest.mark.usefixtures("hardware_on")
 def test_pclmulqdq_without_aes_ni_is_crc_folding_not_ghash() -> None:
     # coreutils `cksum` is exactly this: PCLMULQDQ for CRC32, no AES anywhere.
     assert "GHASH" not in _names(_VPCLMULQDQ * 10)
     assert {"AES", "GHASH"} <= _names(_VAESENC * 10 + _VPCLMULQDQ * 10)
 
 
+@pytest.mark.usefixtures("hardware_on")
 def test_instructions_outside_executable_sections_are_ignored() -> None:
     """AES-NI bytes in `.rodata` (not `.text`) are ignored."""
     from ._elf_builder import ElfObject, ar_archive
@@ -173,6 +185,7 @@ def test_missing_lief_does_not_affect_non_macho_files(monkeypatch: pytest.Monkey
     not _CORPUS_LIBSODIUM.exists(),
     reason="Phase 0 corpus not built locally — run `make corpus-smoke` first",
 )
+@pytest.mark.usefixtures("hardware_on")
 def test_real_corpus_libsodium_produces_hardware_instruction_evidence() -> None:
     """libsodium gives N2 hardware-instruction evidence (no SHA-NI in this build)."""
     data = _CORPUS_LIBSODIUM.read_bytes()
@@ -180,3 +193,9 @@ def test_real_corpus_libsodium_produces_hardware_instruction_evidence() -> None:
     names = {hypothesis_name(e.hypothesis) for e in result.evidence}
     assert "AES" in names
     assert "GHASH" in names
+
+
+def test_hardware_instructions_are_off_in_the_pipeline() -> None:
+    """Presence is not use: Go's runtime hashes maps with AES instructions (43 / 43 Go programs
+    without AES were reported as AES). Off until function-level attribution exists."""
+    assert "AES" not in _names(_VAESENC * 10)

@@ -146,6 +146,11 @@ def _der_pkcs12_like(data: bytes) -> bool:
     return len(data) > 0 and data[0] == _DER_SEQUENCE_TAG and _PKCS12_OID_MARKER in data[:4096]
 
 
+# A PEM certificate block: the marker at the start of the data or of a line (leading spaces
+# allowed, as in configuration files that embed one).
+_PEM_BLOCK_START = re.compile(rb"(?:\A|\n)[ \t]*" + re.escape(PEM_CERTIFICATE_MARKER))
+
+
 def _parse_certificate_and_key_findings(
     data: bytes,
 ) -> tuple[list[ArtifactConfigFinding], list[CoverageFlag]]:
@@ -157,9 +162,11 @@ def _parse_certificate_and_key_findings(
         findings.append(certificate)
     elif not cryptography_available():
         coverage.append(CoverageFlag.CRYPTO_LIB_MISSING)
-    elif PEM_CERTIFICATE_MARKER in data:
+    elif _PEM_BLOCK_START.search(data):
         # Only a certificate block that failed to parse is a failed
-        # certificate; a standalone key file is not one.
+        # certificate; a standalone key file is not one. A block starts a line:
+        # the marker as a string constant (CPython's `ssl.pyc`, `PEM_HEADER`)
+        # is not a certificate (yt-dlp, mitmproxy bundles).
         coverage.append(CoverageFlag.CERT_PARSE_FAILED)
 
     findings.extend(find_standalone_pem_keys(data))

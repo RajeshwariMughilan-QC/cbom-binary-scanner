@@ -28,6 +28,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
 
+import yara
+
 from cbom_binary_scanner._internal.native.ar_archive import archive_members, is_archive
 from cbom_binary_scanner._internal.native.binary_image import ImageFormat, read_image
 from cbom_binary_scanner._internal.native.functions import FunctionScope, code_scopes
@@ -415,18 +417,41 @@ def _prefilter_patterns() -> tuple[tuple[bytes, int], ...]:
     return tuple(patterns)
 
 
+@cache
+def _prefilter_rules() -> tuple[yara.Rules, dict[str, tuple[bytes, tuple[int, ...]]]]:
+    """Every prefilter pattern in one YARA rule (by identifier: pattern, rule indexes).
+
+    One pass over the binary finds them all; a `bytes.find` per pattern was ~425 passes, ~2 s
+    on a 5 MB library and most of a PyInstaller bundle's scan (dossier 0024)."""
+    by_pattern: dict[bytes, list[int]] = {}
+    for pattern, rule_index in _prefilter_patterns():
+        by_pattern.setdefault(pattern, []).append(rule_index)
+    by_id = {
+        f"$p{i}": (pattern, tuple(indexes))
+        for i, (pattern, indexes) in enumerate(by_pattern.items())
+    }
+    strings = "\n".join(
+        f"    {sid} = {{ {pattern.hex(' ')} }}" for sid, (pattern, _) in by_id.items()
+    )
+    source = f"rule prefilter {{\n  strings:\n{strings}\n  condition:\n    any of them\n}}"
+    return yara.compile(source=source), by_id
+
+
 def _candidate_scopes(data: bytes, scopes: tuple[FunctionScope, ...]) -> set[int]:
     """Indexes of scopes whose raw bytes hold a quorum of some rule's words."""
     starts = [s.start for s in scopes]
     counts: dict[tuple[int, int], set[bytes]] = {}
     rules = operand_rules()
-    for pattern, rule_index in _prefilter_patterns():
-        at = data.find(pattern)
-        while at != -1:
-            i = bisect.bisect_right(starts, at) - 1
-            if i >= 0 and at + len(pattern) <= scopes[i].end:
-                counts.setdefault((i, rule_index), set()).add(pattern)
-            at = data.find(pattern, at + 1)
+    compiled, by_id = _prefilter_rules()
+    for match in compiled.match(data=data):
+        for string_match in match.strings:
+            pattern, rule_indexes = by_id[string_match.identifier]
+            for instance in string_match.instances:
+                at = instance.offset
+                i = bisect.bisect_right(starts, at) - 1
+                if i >= 0 and at + len(pattern) <= scopes[i].end:
+                    for rule_index in rule_indexes:
+                        counts.setdefault((i, rule_index), set()).add(pattern)
     candidates = set()
     for (scope_index, rule_index), seen in counts.items():
         rule = rules[rule_index]

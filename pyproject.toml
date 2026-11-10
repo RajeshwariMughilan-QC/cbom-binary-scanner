@@ -155,6 +155,17 @@ exclude_lines = [
 line-length = 100
 target-version = "py311"
 src = ["src", "tests"]
+# Verbatim upstream CPython sources (Lib/opcode.py per version), vendored as
+# data for the Python bytecode tables; they must stay byte-identical.
+# crypto-bench/ and Research_Paper/ are excluded for now (pre-existing lint
+# debt, ~3.8k findings); to be cleaned up and re-included later.
+# .tmp_pytest*: local pytest temp dirs (not in git) that ruff cannot read.
+extend-exclude = [
+    "vendor/cpython-bytecode-tables",
+    "crypto-bench",
+    "Research_Paper",
+    ".tmp_pytest*",
+]
 
 [tool.ruff.lint]
 select = [

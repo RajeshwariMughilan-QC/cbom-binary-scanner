@@ -16,6 +16,7 @@ from cbom_binary_scanner._internal.cbom.compiler import USAGE_ORDER, build_cbom_
 from cbom_binary_scanner._internal.cbom.cyclonedx_17 import to_cyclonedx_1_7
 from cbom_binary_scanner._internal.confidence import score
 from cbom_binary_scanner._internal.evidence import (
+    EvidenceRecord,
     EvidenceType,
     InvokedStatus,
     Location,
@@ -40,7 +41,7 @@ def _record(
     evidence_type: EvidenceType = EvidenceType.STATIC,
     invoked: InvokedStatus = InvokedStatus.UNKNOWN,
     provider_internal: bool = False,
-):  # type: ignore[no-untyped-def]
+) -> EvidenceRecord:
     return build_algorithm_evidence(
         evidence_id="e1",
         artifact_path="a.bin",
@@ -141,11 +142,12 @@ def test_every_go_occurrence_is_placed_and_explained(go_cbom) -> None:  # type: 
             assert occurrence.symbol
 
 
-def test_aes_ni_hit_is_located_in_the_function_that_issues_it(go_cbom) -> None:  # type: ignore[no-untyped-def]
-    (aes,) = [c for c in go_cbom.components if c.name == "AES"]
-    (occurrence,) = aes.occurrences
-    assert occurrence.method == "hardware-instruction:aes-ni"
-    assert occurrence.symbol == "aeshashbody"  # the runtime's map hash, not the application's AES
+def test_the_go_runtime_map_hash_is_not_reported_as_aes(go_cbom) -> None:  # type: ignore[no-untyped-def]
+    """Go's runtime hashes maps with AES-NI (`aeshashbody`); this test once pinned that as an
+    AES finding. Hardware instructions are off until attribution exists (2026-11-10)."""
+    assert "AES" not in {c.name for c in go_cbom.components}
+    methods = {o.method or "" for c in go_cbom.components for o in c.occurrences}
+    assert not any(m.startswith("hardware-instruction") for m in methods)
 
 
 def test_go_package_hit_reports_its_function_not_the_pclntab(go_cbom) -> None:  # type: ignore[no-untyped-def]
@@ -171,12 +173,14 @@ def test_cyclonedx_carries_the_explanation(go_cbom) -> None:  # type: ignore[no-
         serial_number="3e671687-395b-41f5-a30f-a58921a69b79",
         timestamp="2026-01-01T00:00:00Z",
     )
-    (aes,) = [c for c in doc["components"] if c["name"] == "AES"]
-    properties = {p["name"]: p["value"] for p in aes["properties"]}
+    components = doc["components"]
+    assert isinstance(components, list)
+    (sha256,) = [c for c in components if c["name"] == "sha-256"]
+    properties = {p["name"]: p["value"] for p in sha256["properties"]}
     assert properties["cbom:usage"] == "linked"
-    assert properties["cbom:confidence_basis"].startswith("n2_metadata alone")
-    context = aes["evidence"]["occurrences"][0]["additionalContext"]
-    assert "method=hardware-instruction:aes-ni" in context
+    assert properties["cbom:confidence_basis"].startswith("2 independent tiers agree")
+    context = sha256["evidence"]["occurrences"][0]["additionalContext"]
+    assert "method=insn-constants:sha256-round-constants" in context
     assert "usage=linked" in context
     assert "address=0x" in context
 
@@ -207,9 +211,11 @@ def test_usage_basis_survives_the_additional_context_separator(go_cbom) -> None:
         serial_number="3e671687-395b-41f5-a30f-a58921a69b79",
         timestamp="2026-01-01T00:00:00Z",
     )
-    (aes,) = [c for c in doc["components"] if c["name"] == "AES"]
+    components = doc["components"]
+    assert isinstance(components, list)
+    (sha256,) = [c for c in components if c["name"] == "sha-256"]
     pairs = dict(
         part.partition("=")[::2]
-        for part in aes["evidence"]["occurrences"][0]["additionalContext"].split("; ")
+        for part in sha256["evidence"]["occurrences"][0]["additionalContext"].split("; ")
     )
     assert pairs["usage_basis"].endswith("call path not analysed")

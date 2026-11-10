@@ -32,6 +32,7 @@ from cbom_binary_scanner._internal.native.ar_archive import archive_members, is_
 from cbom_binary_scanner._internal.native.binary_image import BinaryImage, read_image
 from cbom_binary_scanner._internal.native.cng_literals import find_cng_algorithms
 from cbom_binary_scanner._internal.native.hardware import (
+    HardwareCryptoHint,
     densest_instruction_offset,
     detect_hardware_crypto,
 )
@@ -45,6 +46,53 @@ from cbom_binary_scanner._internal.native.placement import all_sections, executa
 from cbom_binary_scanner._internal.native.symbol_rules import attribute_symbol_table
 from cbom_binary_scanner._internal.native.symbol_table import symbol_table
 
+_ALNUM = re.compile(rb"[A-Za-z0-9]")
+_WORD_RUN = re.compile(rb"[A-Za-z0-9_]+")
+# A name the index answers: letters, digits and inner underscores, alphanumeric at both ends.
+_INDEXABLE = re.compile(rb"[A-Za-z0-9](?:[A-Za-z0-9_]*[A-Za-z0-9])?")
+
+# The index of the last binary asked about: `name_offset` is called once per marker and
+# symbol (thousands per library), all on the same `data`.
+_name_index_cache: tuple[bytes, dict[bytes, int]] | None = None
+
+
+def _name_index(data: bytes) -> dict[bytes, int]:
+    """First valid offset of every name `_INDEXABLE` describes.
+
+    Such a name occurs validly (no letter or digit on either side) exactly where it spans
+    whole `_`-separated pieces of a `[A-Za-z0-9_]` run: `x_EVP_md5_y` holds `EVP_md5`, `md5`,
+    `x_EVP` and the rest, never `VP_md5`. So one pass over the runs indexes every valid
+    occurrence of every such name."""
+    global _name_index_cache
+    if _name_index_cache is None or _name_index_cache[0] is not data:
+        index: dict[bytes, int] = {}
+        for m in _WORD_RUN.finditer(data):
+            run, base = m.group(), m.start()
+            if b"_" not in run:
+                index.setdefault(run, base)
+                continue
+            starts, ends, at = [], [], 0
+            for piece in run.split(b"_"):
+                if piece:
+                    starts.append(at)
+                    ends.append(at + len(piece))
+                at += len(piece) + 1
+            for s in starts:
+                for e in ends:
+                    if e > s:
+                        index.setdefault(run[s:e], base + s)
+        _name_index_cache = (data, index)
+    return _name_index_cache[1]
+
+
+# Hardware crypto instructions (AES-NI, SHA, PCLMULQDQ, ARMv8 AES) are OFF in the pipeline
+# (user decision, 2026-11-10). Their presence is not use of the cipher: Go's runtime hashes maps
+# with AES instructions, so every Go binary reported "AES" (43 / 43 Go programs with no AES,
+# x86-64 and arm64). Back on only with function-level attribution (a cluster inside
+# `runtime.aeshash`, Rust aHash ... is not a cipher), developed and measured on held-out sets
+# first. `native/hardware.py` and its unit tests stay.
+HARDWARE_INSTRUCTIONS_ENABLED = False
+
 
 def name_offset(data: bytes, name: str) -> int | None:
     """Offset of the first whole-name occurrence of `name` in `data`.
@@ -53,15 +101,34 @@ def name_offset(data: bytes, name: str) -> int | None:
     underscores are allowed, as in `api_markers`. This is where the name is
     stored (import/string table or literal), not a call site.
     """
-    match = re.search(
-        rb"(?<![A-Za-z0-9])" + re.escape(name.encode("ascii", "ignore")) + rb"(?![A-Za-z0-9])", data
-    )
-    if match is not None:
-        return match.start()
+    needle = name.encode("ascii", "ignore")
+    if not needle:
+        return 0
+    # A full scan per name cost ~7 ms on a 10 MB library, thousands of times over for the
+    # libraries a PyInstaller bundle carries (dossier 0024); a plain name is looked up in an
+    # index built once per binary instead.
+    if _INDEXABLE.fullmatch(needle):
+        valid = _name_index(data).get(needle)
+        if valid is not None:
+            return valid
+        first = data.find(needle)  # no valid occurrence: the first of any (below)
+        return None if first < 0 else first
+    end = len(data)
+    first = data.find(needle)
+    if first < 0:
+        return None
+    # The same rule as `re.search(rb"(?<![A-Za-z0-9])" + name + rb"(?![A-Za-z0-9])")`, by
+    # `bytes.find`: a lookbehind regex scans a 10 MB library byte by byte for every marker.
+    index = first
+    while index >= 0:
+        before = data[index - 1 : index] if index else b""
+        after = data[index + len(needle) : index + len(needle) + 1]
+        if not _ALNUM.match(before) and not _ALNUM.match(after):
+            return index
+        index = data.find(needle, index + 1, end)
     # A C++ name is length-prefixed inside its mangling (`3AES`), which the
     # boundary rule above refuses; any occurrence is then the best there is.
-    index = data.find(name.encode("ascii", "ignore"))
-    return None if index < 0 else index
+    return first
 
 
 def cng_literal_offset(data: bytes, identifier: str) -> int | None:
@@ -208,8 +275,12 @@ def analyze_native_metadata(
         for s in all_sections(data)
         if s.executable and s.occupies_file
     ] or [(0, data)]
-    hw = detect_hardware_crypto(
-        data if code is None else code, min_x86_hits=_MIN_HARDWARE_INSTRUCTION_HITS
+    hw = (
+        detect_hardware_crypto(
+            data if code is None else code, min_x86_hits=_MIN_HARDWARE_INSTRUCTION_HITS
+        )
+        if HARDWARE_INSTRUCTIONS_ENABLED
+        else HardwareCryptoHint()
     )
     if hw.aes_ni:
         emit(

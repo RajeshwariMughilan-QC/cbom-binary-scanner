@@ -419,3 +419,13 @@ def test_go12_names_must_read_as_names() -> None:
     garbage = (*real, GoFunction(999, "\x01\x02junk"))
     assert _names_look_real(middle_dot)
     assert not _names_look_real(garbage)
+
+
+def test_a_bare_go12_magic_is_not_go() -> None:
+    """`fb ff ff ff` is -5 as an int32: native code is full of it (a PyInstaller bundle's
+    libcrypto, libpython and zlib were all reported as Go with stripped metadata)."""
+    code = bytes.fromhex("48c7c0fbffffffc3") * 64  # mov rax, -5; ret
+    assert not is_go_binary(code)
+    header = bytes.fromhex("fbffffff00000108")  # Go 1.2 pclntab: quantum 1, 8-byte pointers
+    assert is_go_binary(code + header)
+

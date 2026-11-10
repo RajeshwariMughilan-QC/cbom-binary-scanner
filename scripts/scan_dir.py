@@ -174,8 +174,8 @@ def scan_one(
         }
     t0 = time.time()
     try:
-        r = subprocess.run(
-            scanner_cmd() + [str(src), "-q", *extra], capture_output=True, timeout=timeout
+        r = subprocess.run(  # noqa: S603 — fixed argv, no shell, developer tool
+            [*scanner_cmd(), str(src), "-q", *extra], capture_output=True, timeout=timeout
         )
     except subprocess.TimeoutExpired:
         return {"file": str(rel), "status": "timeout", "seconds": timeout}
@@ -253,7 +253,8 @@ def main() -> None:
             results.append(res)
             n = sum(1 for x in results if x["status"] in ("error", "timeout"))
             print(
-                f"\r  [{i}/{len(files)}] {res['status']:7} {res['file'][-70:]:70}  failures {n}  elapsed {time.time() - t0:.0f}s",
+                f"\r  [{i}/{len(files)}] {res['status']:7} {res['file'][-70:]:70}"
+                f"  failures {n}  elapsed {time.time() - t0:.0f}s",
                 end="",
                 flush=True,
             )
@@ -298,7 +299,8 @@ def main() -> None:
         s: sum(1 for x in results if x["status"] == s) for s in ("ok", "cached", "error", "timeout")
     }
     print(
-        f"done: {by}  findings {sum(x.get('findings', 0) for x in results)}  ->  {out_dir}\\summary.csv"
+        f"done: {by}  findings {sum(x.get('findings', 0) for x in results)}"
+        f"  ->  {out_dir}\\summary.csv"
     )
 
 
