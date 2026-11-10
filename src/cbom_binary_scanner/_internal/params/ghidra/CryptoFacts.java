@@ -672,7 +672,11 @@ public class CryptoFacts extends GhidraScript {
     public void run() throws Exception {
         String[] a = getScriptArgs();
         String only = a.length > 1 && !a[1].isEmpty() ? a[1] : null;
-        Set<String> watched = new HashSet<>(Arrays.asList((a.length > 2 ? a[2] : "crypto/tls.Config").split(",")));
+        // Struct types: comma-separated, and Windows' analyzeHeadless.bat splits an argument at its
+        // commas, so every argument from the third on is read.
+        Set<String> watched = new HashSet<>();
+        for (int i = 2; i < a.length; i++) for (String t : a[i].split(",")) if (!t.isBlank()) watched.add(t.trim());
+        if (watched.isEmpty()) watched.add("crypto/tls.Config");
         memory = currentProgram.getMemory();
         ifc = new DecompInterface();
         ifc.toggleCCode(false);

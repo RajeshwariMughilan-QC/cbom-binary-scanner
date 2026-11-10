@@ -99,6 +99,58 @@ go1.25.3 for linux-amd64, linux-arm64, windows-amd64 and stripped linux-amd64: 3
 | go1.24.6 / go1.25.3 | 132 each | 115 (87%) | 4 | 0 | 13 |
 | P04 run-time values | 24 | 24 (100%) | 0 | 0 | 0 |
 
+P01's `tls.Config` misses are partly the test's own flaw: `cfg` is never handed to a `tls.*`
+call (only `cfg.MinVersion` is printed), so nothing a real program would do with it is in the
+binary. They stay counted as misses; P03 is the realistic TLS case.
+
+### Re-run 2026-11-10: x/crypto and golang-jwt (P05), 40 binaries
+
+P05 adds `golang.org/x/crypto` (Argon2id, bcrypt, scrypt, XChaCha20-Poly1305, Blowfish) and
+golang-jwt v5 (HS256, ES384, PS512) to the corpus: 8 more binaries, 120 more expectations. All 40
+binaries re-run on Ghidra 12.1.4 (released build); P05 again with `CryptoFacts.java` as committed
+(P01-P04 ran before its struct-argument fix, which changes nothing for them: they watch only
+`tls.Config`). P01-P04 score exactly as on 2026-10-29.
+
+| | expectations | exact | candidates | wrong | missed |
+|---|--:|--:|--:|--:|--:|
+| all 40 binaries | 384 | **276 (72%)** | 8 (2%) | **0** | 100 (26%) |
+| P01-P04 | 264 | 230 (87%) | 8 | 0 | 26 |
+| P05 x/crypto bcrypt, scrypt, Blowfish | 32 | 32 (100%) | 0 | 0 | 0 |
+| P05 x/crypto Argon2id | 40 | 14 (35%) | 0 | 0 | 26 |
+| P05 golang-jwt signing method | 48 | 0 | 0 | 0 | 48 |
+
+The first scoring of this run found **15 wrong values** (P05: bcrypt cost 2 instead of 12,
+scrypt `p` and key length 16 instead of 1 and 32) on 5 of 8 binaries, now fixed:
+
+- **Machine words read as arguments.** Ghidra types a Go call only when it knows the callee's
+  signature: its type libraries cover the standard library; x/crypto is typed only through DWARF,
+  which a stripped binary lacks and Go 1.25's DWARF 5 does not give Ghidra 12.1.4. Untyped, a
+  slice is three arguments (pointer, length, capacity), so `scrypt.Key`'s fifth "argument" was
+  salt's capacity. Fix: `scripts/generate_go_param_layouts.py` writes each ruled function's layout
+  from Go's API listing and the vendored module source (`go_layouts_generated.py`: `sl sl w w w w`
+  for `scrypt.Key`); `apply.go_arguments` regroups the words when their count matches and Go's
+  register ABI keeps them in source order (9 integer registers on amd64, 16 on arm64; an argument
+  that no longer fits goes to the stack whole, and a small integer there shares a word), else lists
+  the call with no value read. A word is never read as the wrong parameter; the engine's own list
+  stays in `raw`.
+- **Argon2 never seen as `IDKey`.** `IDKey` is a one-line wrapper and is always inlined: the binary
+  calls `argon2.deriveKey(argon2id, ...)`. Rules `qcv.go.x.argon2.derive_id` / `derive_i` read
+  it, conditioned on the mode argument (2 / 1); `go_source_api` now reads unexported functions
+  so `params/validate.py` checks them. `deriveKey` takes 17 words: where Ghidra has no signature
+  the words are out of source order (two slices and the small integers on the stack, `time` and
+  `memory` still in registers), so 5 of 8 binaries report the call with no values, listed as
+  unclassified. On linux-arm64 go1.24 the key length is not resolved (1 of 40 misses).
+- **golang-jwt's method is in a struct on the stack.** `NewWithClaims` is inlined too: the signing
+  method is stored into a `jwt.Token` that never escapes `main`, and `SignedString` is given a
+  pointer to that stack local. Rules `qcv.go.jwt.token*` read the `Token.Method` field (all four
+  module paths) when the Token is heap-allocated, as `tls.Config` is when it escapes; on the stack
+  it is the same engine gap as P01's config. The scanner now passes every struct type a Go rule
+  names to `CryptoFacts.java` (it passed only `crypto/tls.Config`); found doing so: Windows'
+  `analyzeHeadless.bat` splits a script argument at commas, so the script reads all of them.
+
+Ghidra time per binary 155-1262 s (ARM64 go1.24 slowest), one outlier of 48,736 s (P01 Windows
+go1.24: the machine slept during that run).
+
 Stripping (`-ldflags=-s -w`) changes nothing: Go keeps its function table. Ghidra took 69-454 s
 per binary (ARM64 ~400 s; x86-64 70-170 s), 89 min for the 32, decompiling only `main.*`. In the
 scanner (`@crypto-callers`: only functions that call crypto API or build a watched struct,
@@ -112,6 +164,8 @@ What is still missed, and why:
 | `ecdsa.(*PrivateKey).Sign` hash | 8 | Ghidra's signature for this method has only the receiver, so the decompiler shows no other argument | apply Go signatures from the API listing before decompiling |
 | P03 `MinVersion` on ARM64 | 2 | the store's address is formed differently on ARM64 | extend the field-address walk |
 | OAEP hash (candidates, not a miss) | 8 | SHA-224/SHA-256 share `sha256.Digest` | read the digest's `is224` initialisation |
+| P05 golang-jwt method | 8 x 6 | the `Token` stays on the stack (as P01's config) | stack-allocated struct recovery: read the stores into a stack local whose address is passed to a call |
+| P05 `argon2.deriveKey` untyped | 5 x 5 | 17 words, out of source order | apply Go signatures before decompiling (as for `ecdsa.Sign`) |
 
 ## Decisions
 

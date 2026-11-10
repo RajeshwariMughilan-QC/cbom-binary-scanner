@@ -10,7 +10,9 @@ Facts are JSON lines, one per call or per struct value, written by
 
 `args` is in the order the engine sees the call: a method's receiver first, a generic
 instantiation's hidden dictionary before the Go parameters. Both are accounted for here, so a
-rule's `arg` always counts the Go signature's own parameters.
+rule's `arg` always counts the Go signature's own parameters. A call listed as machine words
+(no signature known to Ghidra) is first regrouped into parameters, or read as passed with no
+value, by `go_arguments`; its `raw` is still the engine's own list.
 
 Python facts (`python/facts.py`, dossier 0024) carry `"lang": "python"`: `args` are the
 positional arguments only (no receiver, no dictionary) and `kwargs` the keyword ones; a
@@ -28,6 +30,7 @@ from dataclasses import dataclass
 
 from cbom_binary_scanner._internal.params.decode import Decoded, Value, as_c_int, decode
 from cbom_binary_scanner._internal.params.go_constants_generated import TLS_DEFAULT_GROUPS
+from cbom_binary_scanner._internal.params.go_layouts_generated import GO_ARG_LAYOUTS
 from cbom_binary_scanner._internal.params.rules import RuleSet
 from cbom_binary_scanner._internal.params.schema import ParamSpec, Rule
 
@@ -105,6 +108,70 @@ def _spec_values(
 def _arguments(call: dict[str, object]) -> list[list[Value]]:
     args = call.get("args", [])
     return args if isinstance(args, list) else []
+
+
+# Go's register ABI (abi-internal): integer argument registers on amd64 and arm64.
+_GO_INT_REGISTERS = (9, 16)
+_GO_WORDS = {"w": 1, "s": 1, "str": 2, "if": 2, "sl": 3}
+
+
+def _in_source_order(kinds: list[str], registers: int) -> bool:
+    """Whether the words of these arguments reach the decompiler in source order: Go assigns
+    each argument to registers whole or, if it no longer fits, to the stack; a later argument
+    that still fits a register would jump ahead of a stack one, and a small integer on the stack
+    shares a word with its neighbour."""
+    used, spilled = 0, False
+    for k in kinds:
+        if not spilled and used + _GO_WORDS[k] <= registers:
+            used += _GO_WORDS[k]
+        elif spilled and used + _GO_WORDS[k] <= registers:
+            return False
+        else:
+            spilled = True
+            if k == "s":
+                return False
+    return True
+
+
+def _regrouped(words: list[list[Value]], kinds: list[str]) -> list[list[Value]]:
+    """One argument per Go parameter from its machine words: a slice or string is its length
+    (the word at byte 8) plus what its data pointer is; an interface keeps both words."""
+    out: list[list[Value]] = []
+    at = 0
+    for k in kinds:
+        part = words[at : at + _GO_WORDS[k]]
+        at += _GO_WORDS[k]
+        if k in ("sl", "str"):
+            lengths = [{"len": v["int"]} for v in part[1] if isinstance(v.get("int"), int)]
+            out.append(list(part[0]) + lengths)
+        else:
+            out.append([v for word in part for v in word])
+    return out
+
+
+def go_arguments(fact: dict[str, object]) -> dict[str, object]:
+    """A Go call whose callee Ghidra had no signature for lists machine words, not arguments
+    (dossier 0019): regrouped by the function's layout from Go's source when the words are in
+    source order, else listed as passed with no value read -- a word shifted into the wrong
+    parameter would be reported as that parameter's value. The engine's own list stays in
+    `words`. Calls that are not Go, or match their signature, are returned unchanged."""
+    callee = fact.get("callee")
+    if fact.get("lang") == "python" or not isinstance(callee, str):
+        return fact
+    layout = GO_ARG_LAYOUTS.get(plain_symbol(callee))
+    args = _arguments(fact)
+    if layout is None:
+        return fact
+    kinds = layout.split()
+    if len(args) == len(kinds):
+        return fact
+    if (
+        "?" not in kinds
+        and len(args) == sum(_GO_WORDS[k] for k in kinds)
+        and all(_in_source_order(kinds, r) for r in _GO_INT_REGISTERS)
+    ):
+        return {**fact, "args": _regrouped(args, kinds), "words": args}
+    return {**fact, "args": [[] for _ in kinds], "words": args}
 
 
 def passed_arguments(call: dict[str, object], rules: RuleSet) -> list[list[Value]]:
@@ -187,7 +254,7 @@ def _from_call(call: dict[str, object], rule: Rule, rules: RuleSet) -> Iterable[
         "address": str(call.get("address", "")),
         "algorithm": algorithm,
         "operation": rule.operation,
-        "raw": json.dumps(args),
+        "raw": json.dumps(call.get("words", args)),
     }
     if rule.algorithm:
         yield ParamFinding(
@@ -256,6 +323,7 @@ def apply_rules(
             for rule in rules.for_struct(str(fact["struct"])):
                 out.extend(_from_struct(fact, rule, rules, go_release))
         elif "callee" in fact:
+            fact = go_arguments(fact)
             for rule in matching_rules(fact, rules):
                 out.extend(_from_call(fact, rule, rules))
                 calls.append((fact, rule))
@@ -304,7 +372,7 @@ def _linked(
                             values=source.values,
                             unit=source.unit,
                             source=f"linked:{source.symbol}@{source.address}",
-                            raw=json.dumps(args),
+                            raw=json.dumps(fact.get("words", args)),
                         )
 
 
@@ -342,7 +410,7 @@ def unclassified_calls(
         if not isinstance(callee, str):
             continue
         plain = plain_symbol(callee)
-        if is_api(plain) and not matching_rules(fact, rules):
+        if is_api(plain) and not matching_rules(go_arguments(fact), rules):
             out.append(
                 UnclassifiedCall(
                     symbol=plain,
@@ -352,4 +420,3 @@ def unclassified_calls(
                 )
             )
     return out
-

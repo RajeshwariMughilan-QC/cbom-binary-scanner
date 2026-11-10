@@ -7,6 +7,7 @@ No Ghidra here: facts are written by hand in the shape CryptoFacts.java emits. T
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -100,7 +101,10 @@ def test_go_api_coverage_of_the_knowledge_bases_decision_points() -> None:
     assert sum(len(c.covered) for c in found.values()) >= 30  # 2026-11-09
 
 
-@pytest.mark.parametrize("generator", ["generate_go_param_rules", "generate_go_param_constants"])
+@pytest.mark.parametrize(
+    "generator",
+    ["generate_go_param_rules", "generate_go_param_constants", "generate_go_param_layouts"],
+)
 def test_generated_files_are_current(generator: str) -> None:
     assert _script(generator).main(["--check"]) == 0
 
@@ -273,7 +277,8 @@ def test_jwt_signing_methods() -> None:
     padding and curve. The library's own Parse has no algorithm argument."""
     v5 = "github.com/golang-jwt/jwt/v5"
     got = _apply(
-        {"callee": f"{v5}.NewWithClaims", "args": [[{"sym": f"{v5}.SigningMethodES384"}], []]},
+        # v5's signature ends in a variadic `opts ...TokenOption`: a third argument, nil here
+        {"callee": f"{v5}.NewWithClaims", "args": [[{"sym": f"{v5}.SigningMethodES384"}], [], []]},
         {"callee": f"{v5}.Parse", "args": [[], [], []]},
     )  # fmt: skip
     rule = "qcv.go.jwt.new_with_claims"
@@ -286,6 +291,82 @@ def test_jwt_signing_methods() -> None:
         load_rules("go"), "go1.24") if f.field == "padding"}  # fmt: skip
     assert padding == {("PSS",)}
     assert ("qcv.go.jwt.parse", "algorithm") not in got
+
+
+def test_jwt_token_struct_when_new_with_claims_is_inlined() -> None:
+    """NewWithClaims is small enough to inline: what is left is the Token it fills, whose
+    Method field holds the signing method's package variable (and its itab)."""
+    v5 = "github.com/golang-jwt/jwt/v5"
+    itab = f"*{v5}.SigningMethodRSAPSS__implements__{v5}.SigningMethod__itab"
+    got = _apply(
+        {"struct": f"{v5}.Token",
+         "fields": {"Method": [{"sym": itab}, {"sym": f"{v5}.SigningMethodPS512"}]}},
+    )  # fmt: skip
+    assert got[("qcv.go.jwt.token", "algorithm")] == ("RSA",)
+    assert got[("qcv.go.jwt.token", "padding")] == ("PSS",)
+    assert got[("qcv.go.jwt.token", "hash_algorithm")] == ("SHA-512",)
+
+
+# Facts as Ghidra lists them for a callee it has no Go signature for (go1.25.3, linux-amd64,
+# dossier 0019): every slice is three words, pointer, length, capacity.
+_WORDS_SCRYPT = [[{"fn": "runtime.newobject"}], [{"int": 2}], [{"int": 2}],
+                 [{"fn": "runtime.newobject"}], [{"int": 16}], [{"int": 16}],
+                 [{"int": 32768}], [{"int": 8}], [{"int": 1}], [{"int": 32}]]  # fmt: skip
+
+
+def test_machine_words_are_regrouped_into_go_parameters() -> None:
+    got = _apply(
+        {"callee": "golang.org/x/crypto/scrypt.Key", "args": _WORDS_SCRYPT},
+        {"callee": "golang.org/x/crypto/bcrypt.GenerateFromPassword",
+         "args": [[{"ptr": 8}], [{"int": 2}], [{"int": 2}], [{"int": 12}]]},
+        {"callee": "golang.org/x/crypto/blowfish.NewCipher",
+         "args": [[], [{"int": 16}], [{"int": 16}]]},
+    )  # fmt: skip
+    assert got[("qcv.go.x.scrypt.key", "salt_size")] == (16,)
+    assert got[("qcv.go.x.scrypt.key", "parallelism")] == (1,)  # not salt's capacity
+    assert got[("qcv.go.x.scrypt.key", "output_size")] == (32,)
+    assert got[("qcv.go.x.bcrypt.generate", "iterations")] == (4096,)  # cost 12, not 2
+    assert got[("qcv.go.x.blowfish", "key_size")] == (16,)
+    (finding,) = [
+        f
+        for f in apply_rules(
+            [{"callee": "golang.org/x/crypto/scrypt.Key", "args": _WORDS_SCRYPT}], load_rules("go")
+        )
+        if f.field == "parallelism"
+    ]
+    assert finding.raw == json.dumps(_WORDS_SCRYPT)  # the engine's own list is kept
+
+
+def test_words_out_of_source_order_are_not_read() -> None:
+    """argon2.deriveKey takes 17 words: on amd64 two slices and the small integers go to the
+    stack while `time` and `memory` still take registers, so word order is not source order.
+    Nothing is read (the call is still listed), rather than a word read as the wrong parameter."""
+    from cbom_binary_scanner._internal.params.apply import unclassified_calls
+
+    words = [[{"int": 2}], [{"fn": "runtime.newobject"}], [{"int": 2}], [{"int": 2}],
+             [{"fn": "runtime.newobject"}], [{"int": 16}], [{"int": 16}], [{"int": 3}],
+             [{"int": 65536}], [], [], [], [], [], [], [{"int": 4}]]  # fmt: skip
+    fact = {"callee": "golang.org/x/crypto/argon2.deriveKey", "args": words}
+    assert not [k for k in _apply(fact) if k[0].startswith("qcv.go.x.argon2")]
+    assert [g.symbol for g in unclassified_calls([fact], load_rules("go"))] == [
+        "golang.org/x/crypto/argon2.deriveKey"
+    ]
+    # The same call where Ghidra knew the signature: argon2id, read as IDKey would be.
+    typed = _apply(
+        {"callee": "golang.org/x/crypto/argon2.deriveKey",
+         "args": [[{"int": 2}], [{"len": 2}], [{"len": 16}], [{"len": 0}], [{"len": 0}],
+                  [{"int": 3}], [{"int": 65536}], [{"int": 4}], [{"int": 32}]]},
+    )  # fmt: skip
+    assert typed[("qcv.go.x.argon2.derive_id", "algorithm")] == ("Argon2id",)
+    assert typed[("qcv.go.x.argon2.derive_id", "memory_cost")] == (64 * 1024 * 1024,)
+    assert typed[("qcv.go.x.argon2.derive_id", "output_size")] == (32,)
+    assert ("qcv.go.x.argon2.derive_i", "algorithm") not in typed
+
+
+def test_a_word_count_matching_neither_layout_reads_nothing() -> None:
+    got = _apply({"callee": "golang.org/x/crypto/scrypt.Key", "args": _WORDS_SCRYPT[:8]})
+    assert ("qcv.go.x.scrypt.key", "parallelism") not in got
+    assert got[("qcv.go.x.scrypt.key", "algorithm")] == ("scrypt",)
 
 
 def test_a_crypto_call_without_a_rule_is_reported_not_dropped() -> None:

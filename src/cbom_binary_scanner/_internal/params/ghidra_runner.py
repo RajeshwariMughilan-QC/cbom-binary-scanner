@@ -25,10 +25,12 @@ import tempfile
 import time
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from functools import cache
 from importlib import resources
 from pathlib import Path
 
 from cbom_binary_scanner._internal.params.binary_roots import binary_roots
+from cbom_binary_scanner._internal.params.rules import load_rules
 
 SCRIPT = "CryptoFacts.java"
 # The call graph for call-site reachability, in the same session (dossier 0027).
@@ -64,6 +66,19 @@ def _script_dir() -> Path:
 def script_digest() -> str:
     both = b"".join((_script_dir() / name).read_bytes() for name in (SCRIPT, GRAPH_SCRIPT))
     return hashlib.sha256(both).hexdigest()[:16]
+
+
+@cache
+def watched_structs() -> str:
+    """The struct types a Go rule reads (`crypto/tls.Config`, golang-jwt's `Token`), joined by
+    commas: CryptoFacts.java reports the field stores into each."""
+    return ",".join(sorted({r.struct for r in load_rules("go").rules if r.struct}))
+
+
+def cache_key(digest: str, options: GhidraOptions) -> str:
+    """A cached run's name: the binary, both scripts, which functions, which structs."""
+    structs = hashlib.sha256(watched_structs().encode()).hexdigest()[:8]
+    return f"{digest}-{script_digest()}-{_callers_key(options)}-{structs}"
 
 
 def _read_graph(path: Path) -> dict[str, object] | None:
@@ -131,7 +146,7 @@ def run_ghidra(binary: Path, options: GhidraOptions) -> GhidraRun:
             "not_found", 0.0, "Ghidra not found: pass --ghidra-home or set GHIDRA_HOME"
         )
     digest = hashlib.sha256(binary.read_bytes()).hexdigest()
-    cached = _cache_dir(options) / f"{digest}-{script_digest()}-{_callers_key(options)}.jsonl"
+    cached = _cache_dir(options) / f"{cache_key(digest, options)}.jsonl"
     cached_graph = cached.with_suffix(".graph.json")
     if cached.is_file():
         facts_cached, graph_cached = _read_facts(cached), _read_graph(cached_graph)
@@ -162,6 +177,7 @@ def run_ghidra(binary: Path, options: GhidraOptions) -> GhidraRun:
             SCRIPT,
             str(facts),
             options.callers,
+            watched_structs(),
             "-postScript",
             GRAPH_SCRIPT,
             str(graph),

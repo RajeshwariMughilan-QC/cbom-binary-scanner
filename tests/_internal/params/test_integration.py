@@ -128,7 +128,7 @@ def test_the_runner_serves_a_cached_run(monkeypatch: pytest.MonkeyPatch, tmp_pat
     (home / "support").mkdir(parents=True)
     options = GhidraOptions(home=home, cache_dir=tmp_path / "cache")
     digest = hashlib.sha256(_GO.read_bytes()).hexdigest()
-    key = f"{digest}-{ghidra_runner.script_digest()}-{ghidra_runner._callers_key(options)}.jsonl"
+    key = f"{ghidra_runner.cache_key(digest, options)}.jsonl"
     (tmp_path / "cache").mkdir()
     (tmp_path / "cache" / key).write_text(json.dumps(_FACTS[0]) + "\n", encoding="utf-8")
     run = run_ghidra(_GO, options)

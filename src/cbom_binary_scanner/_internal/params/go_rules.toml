@@ -484,6 +484,72 @@ unit = "bytes"
 decode = "int"
 
 [[rule]]
+id = "qcv.go.x.argon2.derive_id"
+origin = "qclairvoyance"
+algorithm = "Argon2id"
+kind = "kdf"
+operation = "derive"
+symbols = ["golang.org/x/crypto/argon2.deriveKey"]
+when = [{ arg = 1, int = 2 }]
+note = "IDKey inlined: deriveKey(argon2id=2, password, salt, secret, data []byte, time, memory uint32, threads uint8, keyLen uint32)"
+[[rule.param]]
+arg = 3
+field = "salt_size"
+unit = "bytes"
+decode = "slice_len"
+[[rule.param]]
+arg = 6
+field = "iterations"
+decode = "int"
+[[rule.param]]
+arg = 7
+field = "memory_cost"
+unit = "bytes"
+decode = "kib_bytes"
+[[rule.param]]
+arg = 8
+field = "parallelism"
+decode = "int"
+[[rule.param]]
+arg = 9
+field = "output_size"
+unit = "bytes"
+decode = "int"
+
+[[rule]]
+id = "qcv.go.x.argon2.derive_i"
+origin = "qclairvoyance"
+algorithm = "Argon2i"
+kind = "kdf"
+operation = "derive"
+symbols = ["golang.org/x/crypto/argon2.deriveKey"]
+when = [{ arg = 1, int = 1 }]
+note = "Key inlined: deriveKey(argon2i=1, password, salt, secret, data []byte, time, memory uint32, threads uint8, keyLen uint32)"
+[[rule.param]]
+arg = 3
+field = "salt_size"
+unit = "bytes"
+decode = "slice_len"
+[[rule.param]]
+arg = 6
+field = "iterations"
+decode = "int"
+[[rule.param]]
+arg = 7
+field = "memory_cost"
+unit = "bytes"
+decode = "kib_bytes"
+[[rule.param]]
+arg = 8
+field = "parallelism"
+decode = "int"
+[[rule.param]]
+arg = 9
+field = "output_size"
+unit = "bytes"
+decode = "int"
+
+[[rule]]
 id = "qcv.go.x.argon2.key"
 origin = "qclairvoyance"
 algorithm = "Argon2i"
@@ -724,6 +790,102 @@ field = "padding"
 decode = "jwt_padding"
 [[rule.param]]
 arg = 1
+field = "curve"
+decode = "jwt_curve"
+
+[[rule]]
+id = "qcv.go.jwt.token"
+origin = "qclairvoyance"
+kind = "signature"
+operation = "sign"
+struct = "github.com/golang-jwt/jwt/v5.Token"
+note = "New / NewWithClaims inlined: the Token it builds holds the SigningMethod in Method"
+[[rule.struct_field]]
+name = "Method"
+field = "algorithm"
+decode = "jwt_algorithm"
+[[rule.struct_field]]
+name = "Method"
+field = "hash_algorithm"
+decode = "jwt_hash"
+[[rule.struct_field]]
+name = "Method"
+field = "padding"
+decode = "jwt_padding"
+[[rule.struct_field]]
+name = "Method"
+field = "curve"
+decode = "jwt_curve"
+
+[[rule]]
+id = "qcv.go.jwt.token_v4"
+origin = "qclairvoyance"
+kind = "signature"
+operation = "sign"
+struct = "github.com/golang-jwt/jwt/v4.Token"
+note = "New / NewWithClaims inlined: the Token it builds holds the SigningMethod in Method"
+[[rule.struct_field]]
+name = "Method"
+field = "algorithm"
+decode = "jwt_algorithm"
+[[rule.struct_field]]
+name = "Method"
+field = "hash_algorithm"
+decode = "jwt_hash"
+[[rule.struct_field]]
+name = "Method"
+field = "padding"
+decode = "jwt_padding"
+[[rule.struct_field]]
+name = "Method"
+field = "curve"
+decode = "jwt_curve"
+
+[[rule]]
+id = "qcv.go.jwt.token_v3"
+origin = "qclairvoyance"
+kind = "signature"
+operation = "sign"
+struct = "github.com/golang-jwt/jwt.Token"
+note = "New / NewWithClaims inlined: the Token it builds holds the SigningMethod in Method"
+[[rule.struct_field]]
+name = "Method"
+field = "algorithm"
+decode = "jwt_algorithm"
+[[rule.struct_field]]
+name = "Method"
+field = "hash_algorithm"
+decode = "jwt_hash"
+[[rule.struct_field]]
+name = "Method"
+field = "padding"
+decode = "jwt_padding"
+[[rule.struct_field]]
+name = "Method"
+field = "curve"
+decode = "jwt_curve"
+
+[[rule]]
+id = "qcv.go.jwt.token_dgrijalva"
+origin = "qclairvoyance"
+kind = "signature"
+operation = "sign"
+struct = "github.com/dgrijalva/jwt-go.Token"
+note = "New / NewWithClaims inlined: the Token it builds holds the SigningMethod in Method"
+[[rule.struct_field]]
+name = "Method"
+field = "algorithm"
+decode = "jwt_algorithm"
+[[rule.struct_field]]
+name = "Method"
+field = "hash_algorithm"
+decode = "jwt_hash"
+[[rule.struct_field]]
+name = "Method"
+field = "padding"
+decode = "jwt_padding"
+[[rule.struct_field]]
+name = "Method"
 field = "curve"
 decode = "jwt_curve"
 
