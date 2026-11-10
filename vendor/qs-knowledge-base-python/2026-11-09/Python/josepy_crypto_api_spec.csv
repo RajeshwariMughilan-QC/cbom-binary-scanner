@@ -1,0 +1,12 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+josepy,josepy.JWS,josepy.JWS.sign,decision_point,jwt,,"josepy/raw_sources/2.2.0/src/josepy/jws.py:310 sign(cls, payload, **kwargs)",,,
+josepy,josepy.jws.JWS,josepy.jws.JWS.sign,decision_point,jwt,,"josepy/raw_sources/2.2.0/src/josepy/jws.py:310 sign(cls, payload, **kwargs)",,,
+josepy,josepy.JWS,josepy.JWS.verify,event,,verify,"josepy/raw_sources/2.2.0/src/josepy/jws.py:305 verify(self, key)",,,0
+josepy,josepy,josepy.JWKRSA,decision_point,factory,,"josepy/raw_sources/2.2.0/src/josepy/jwk.py:168 class JWKRSA(self, *args, **kwargs)",RSA,function_name,
+josepy,josepy.JWKRSA,josepy.JWKRSA.load,decision_point,factory,,"josepy/raw_sources/2.2.0/src/josepy/jwk.py:110 load(cls, data, password, backend) (inherited by JWKRSA)",RSA,function_name,
+josepy,josepy,josepy.JWKEC,decision_point,factory,,"josepy/raw_sources/2.2.0/src/josepy/jwk.py:285 class JWKEC(self, *args, **kwargs)",EC,function_name,
+josepy,josepy.JWKEC,josepy.JWKEC.load,decision_point,factory,,"josepy/raw_sources/2.2.0/src/josepy/jwk.py:110 load(cls, data, password, backend) (inherited by JWKEC)",EC,function_name,
+josepy,josepy,josepy.JWKOct,decision_point,factory,,josepy/raw_sources/2.2.0/src/josepy/jwk.py:144 class JWKOct,HMAC,function_name,
+josepy,josepy.JWKOct,josepy.JWKOct.load,decision_point,factory,,"josepy/raw_sources/2.2.0/src/josepy/jwk.py:110 load(cls, data, password, backend) (inherited by JWKOct)",HMAC,function_name,
+josepy,josepy.JWK,josepy.JWK.load,decision_point,factory,,"josepy/raw_sources/2.2.0/src/josepy/jwk.py:110 load(cls, data, password, backend)",,,
+josepy,josepy.jwa.JWASignature,josepy.jwa.JWASignature.sign,event,,sign,"josepy/raw_sources/2.2.0/src/josepy/jwa.py:64 sign(self, key, msg)",,,0

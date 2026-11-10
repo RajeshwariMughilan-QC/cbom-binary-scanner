@@ -124,6 +124,8 @@ from cbom_binary_scanner._internal.params.ghidra_runner import (
 from cbom_binary_scanner._internal.params.jvm_api import is_jvm_crypto_api
 from cbom_binary_scanner._internal.params.report import ParameterReport, build_report
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
+from cbom_binary_scanner._internal.python.analyze import analyze_python_file
+from cbom_binary_scanner._internal.python.resolver import nuitka_evidence
 from cbom_binary_scanner._internal.result import ScanResult
 from cbom_binary_scanner._internal.x1.ciphersuites import decompose
 from cbom_binary_scanner._internal.x1.compiled import CURVE_SCAN_PROFILES
@@ -1040,6 +1042,24 @@ def _analyze_one_file(
         native_evidence, native_coverage, native_fingerprints = _analyze_native_bytes(
             data, artifact_path, extracted.containment, tmp_dir, logger, id_counter
         )
+        runtime = extracted.runtime
+        compiled = nuitka_evidence(
+            data,
+            artifact_path=artifact_path,
+            containment=extracted.containment.as_tuple(),
+            next_id=lambda: _next_id(id_counter),
+        )
+        if compiled is not None:  # a Nuitka-compiled program: its candidates (dossier 0024)
+            runtime = runtime or "nuitka"
+            evidence.extend(compiled[0])
+            coverage.append(
+                CoverageRecord(
+                    CoverageFlag.PYTHON_COMPILED_CANDIDATES,
+                    detail=f"{extracted.containment.render()}: {compiled[1]}",
+                )
+            )
+        if runtime:  # part of a Python bundle (dossier 0024, decision 5)
+            native_evidence = _runtime_provided(native_evidence, runtime)
         evidence.extend(native_evidence)
         coverage.extend(native_coverage)
         fingerprints.extend(native_fingerprints)
@@ -1069,7 +1089,49 @@ def _analyze_one_file(
                     )
                 )
 
+    if AnalyzerTarget.MANAGED_PYTHON in plan.targets:  # .pyc / .py (dossier 0024)
+        containment_chain = extracted.containment.as_tuple()
+        python_result = analyze_python_file(
+            data,
+            member=containment_chain[-1] if containment_chain else extracted.local_path.name,
+            module=extracted.module,
+            is_package=extracted.containment.as_tuple()[-1].endswith("/__init__.pyc"),
+            bundled=bool(extracted.runtime),
+            artifact_path=artifact_path,
+            containment=containment_chain,
+            next_id=lambda: _next_id(id_counter),
+        )
+        evidence.extend(python_result.evidence)
+        coverage.extend(python_result.coverage)
+        if parameter_reports is not None:
+            parameter_reports.extend(python_result.reports)
+
     return evidence, coverage, fingerprints
+
+
+_RUNTIME_NAMES = {
+    "pyinstaller": "CPython runtime and native libraries bundled by PyInstaller",
+    "nuitka": "CPython runtime and native libraries linked by Nuitka",
+}
+
+
+def _runtime_provided(records: list[EvidenceRecord], runtime: str) -> list[EvidenceRecord]:
+    """Native findings inside a Python bundle are the interpreter's and its bundled libraries'
+    (`_hashlib`, `_ssl`, libcrypto, HACL* in libpython), not the application's: kept, and
+    marked runtime-provided (dossier 0024, decision 5). The application's algorithms come from
+    its bytecode or constants."""
+    provider = ProvidedBy(
+        name=_RUNTIME_NAMES.get(runtime, runtime), ecosystem="python", scope="runtime"
+    )
+    return [
+        replace(
+            r,
+            provided_by=provider
+            if r.provided_by is None
+            else replace(r.provided_by, scope="runtime"),
+        )
+        for r in records
+    ]
 
 
 def _expected_library_basenames(library_names: tuple[str, ...]) -> set[str]:
@@ -1508,7 +1570,14 @@ def scan_artifact(
                 continue
 
             file_evidence, file_coverage, file_fingerprints = _analyze_one_file(
-                extracted_file, plan, data, str(path), tmp_dir, logger, id_counter, bytecode_reports
+                extracted_file,
+                plan,
+                data,
+                str(path),
+                tmp_dir,
+                logger,
+                id_counter,
+                bytecode_reports,
             )
             evidence.extend(file_evidence)
             coverage.extend(file_coverage)

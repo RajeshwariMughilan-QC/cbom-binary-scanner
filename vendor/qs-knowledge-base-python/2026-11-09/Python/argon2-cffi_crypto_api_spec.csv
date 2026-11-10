@@ -1,0 +1,5 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+argon2-cffi,argon2,argon2.PasswordHasher,decision_point,kdf,,"argon2-cffi/raw_sources/25.1.0/src/argon2/_password_hasher.py:38 class PasswordHasher(self, time_cost, memory_cost, parallelism, hash_len, salt_len, encoding, type)",Argon2id,function_name,
+argon2-cffi,argon2.PasswordHasher,argon2.PasswordHasher.hash,event,,password_hash,"argon2-cffi/raw_sources/25.1.0/src/argon2/_password_hasher.py:176 hash(self, password, *, salt)",,,0
+argon2-cffi,argon2.low_level,argon2.low_level.hash_secret,decision_point,kdf,,"argon2-cffi/raw_sources/25.1.0/src/argon2/low_level.py:52 hash_secret(secret, salt, time_cost, memory_cost, parallelism, hash_len, type, version)",Argon2,function_name,
+argon2-cffi,argon2.low_level,argon2.low_level.hash_secret_raw,decision_point,kdf,,"argon2-cffi/raw_sources/25.1.0/src/argon2/low_level.py:123 hash_secret_raw(secret, salt, time_cost, memory_cost, parallelism, hash_len, type, version)",Argon2,function_name,

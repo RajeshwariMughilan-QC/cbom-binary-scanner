@@ -1,0 +1,11 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+python-gnupg,gnupg,gnupg.GPG,decision_point,factory,,"python-gnupg/raw_sources/0.5.7/gnupg.py:1072 class GPG(self, gpgbinary, gnupghome, verbose, use_agent, keyring, options, secret_keyring, env, encoding)",,,
+python-gnupg,gnupg.GPG,gnupg.GPG.gen_key_input,decision_point,keygen,,"python-gnupg/raw_sources/0.5.7/gnupg.py:2020 gen_key_input(self, **kwargs)",,,0
+python-gnupg,gnupg.GPG,gnupg.GPG.encrypt,event,,encrypt,"python-gnupg/raw_sources/0.5.7/gnupg.py:2214 encrypt(self, data, recipients, **kwargs)",OpenPGP,function_name,0
+python-gnupg,gnupg.GPG,gnupg.GPG.encrypt_file,event,,encrypt,"python-gnupg/raw_sources/0.5.7/gnupg.py:2136 encrypt_file(self, fileobj_or_path, recipients, hidden_recipients, sign, always_trust, passphrase, armor, output, symmetric, extra_args)",OpenPGP,function_name,0
+python-gnupg,gnupg.GPG,gnupg.GPG.decrypt,event,,decrypt,"python-gnupg/raw_sources/0.5.7/gnupg.py:2244 decrypt(self, message, **kwargs)",OpenPGP,function_name,0
+python-gnupg,gnupg.GPG,gnupg.GPG.decrypt_file,event,,decrypt,"python-gnupg/raw_sources/0.5.7/gnupg.py:2267 decrypt_file(self, fileobj_or_path, always_trust, passphrase, output, extra_args)",OpenPGP,function_name,0
+python-gnupg,gnupg.GPG,gnupg.GPG.sign,event,,sign,"python-gnupg/raw_sources/0.5.7/gnupg.py:1388 sign(self, message, **kwargs)",OpenPGP,function_name,0
+python-gnupg,gnupg.GPG,gnupg.GPG.sign_file,event,,sign,"python-gnupg/raw_sources/0.5.7/gnupg.py:1443 sign_file(self, fileobj_or_path, keyid, passphrase, clearsign, detach, binary, output, extra_args)",OpenPGP,function_name,0
+python-gnupg,gnupg.GPG,gnupg.GPG.verify,event,,verify,"python-gnupg/raw_sources/0.5.7/gnupg.py:1521 verify(self, data, **kwargs)",OpenPGP,function_name,0
+python-gnupg,gnupg.GPG,gnupg.GPG.verify_file,event,,verify,"python-gnupg/raw_sources/0.5.7/gnupg.py:1543 verify_file(self, fileobj_or_path, data_filename, close_file, extra_args)",OpenPGP,function_name,0

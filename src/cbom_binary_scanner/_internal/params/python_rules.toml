@@ -1,0 +1,451 @@
+# Python call-site parameter rules written here (dossier 0024): what the knowledge base's
+# decision points and sonar-cryptography's Python rules leave out. Loaded after
+# python_rules_pqca.toml and python_rules_kb.toml (params/rules.py RULE_FILES["python"]).
+#
+# Symbols are the names python/facts.py resolves: a method on an object a call made is
+# `<maker>.<method>` (`ssl.create_default_context.set_ciphers`), an attribute assignment
+# `<owner>.<attribute>=` with the stored value as argument 1.
+
+# --- ssl: attribute stores and calls on a context (stdlib; typeshed ssl.pyi names) ---------
+
+[[rule]]
+id = "py.ssl.minimum_version"
+origin = "python_rules.toml"
+algorithm = "TLS"
+operation = "config"
+symbols = ["ssl.SSLContext.minimum_version=", "ssl.create_default_context.minimum_version="]
+note = "ctx.minimum_version = ssl.TLSVersion.TLSv1_2: the lowest version the context offers"
+[[rule.param]]
+arg = 1
+field = "tls_versions"
+decode = "py_tls"
+
+[[rule]]
+id = "py.ssl.maximum_version"
+origin = "python_rules.toml"
+algorithm = "TLS"
+operation = "config"
+symbols = ["ssl.SSLContext.maximum_version=", "ssl.create_default_context.maximum_version="]
+[[rule.param]]
+arg = 1
+field = "tls_versions"
+decode = "py_tls"
+
+[[rule]]
+id = "py.ssl.default_context_ciphers"
+origin = "python_rules.toml"
+algorithm = "TLS"
+operation = "config"
+symbols = ["ssl.create_default_context.set_ciphers", "ssl._create_unverified_context.set_ciphers"]
+[[rule.param]]
+arg = 1
+keyword = "cipherlist"
+field = "cipher_suites"
+decode = "openssl_cipher_list"
+
+[[rule]]
+id = "py.ssl.ecdh_curve"
+origin = "python_rules.toml"
+algorithm = "TLS"
+operation = "config"
+symbols = ["ssl.SSLContext.set_ecdh_curve", "ssl.create_default_context.set_ecdh_curve"]
+[[rule.param]]
+arg = 1
+keyword = "curve_name"
+field = "tls_groups"
+decode = "openssl_groups_list"
+
+# --- operating-system randomness ------------------------------------------------------------
+
+[[rule]]
+id = "py.os.urandom"
+origin = "python_rules.toml"
+algorithm = "OS-RNG"
+operation = "generate"
+symbols = ["os.urandom", "secrets.token_bytes", "secrets.token_hex", "secrets.token_urlsafe",
+           "Crypto.Random.get_random_bytes", "Cryptodome.Random.get_random_bytes"]
+note = "os.urandom(32), secrets.token_bytes(32): bytes from the OS generator (getrandom)"
+[[rule.param]]
+arg = 1
+keyword = "nbytes"
+field = "output_size"
+decode = "py_int"
+unit = "bytes"
+
+[[rule]]
+id = "py.random.system_random"
+origin = "python_rules.toml"
+algorithm = "OS-RNG"
+operation = "generate"
+symbols = ["random.SystemRandom", "secrets.SystemRandom"]
+
+# --- hmac / hashlib calls the KB lists as events, or not at all -------------------------------
+
+[[rule]]
+id = "py.hmac.digest"
+origin = "python_rules.toml"
+algorithm = "HMAC"
+operation = "mac"
+symbols = ["hmac.digest"]
+[[rule.param]]
+arg = 3
+keyword = "digest"
+field = "hash_algorithm"
+decode = "py_hash"
+
+[[rule]]
+id = "py.hashlib.file_digest"
+origin = "python_rules.toml"
+operation = "digest"
+symbols = ["hashlib.file_digest"]
+[[rule.param]]
+arg = 2
+keyword = "digest"
+field = "algorithm"
+decode = "py_hash"
+
+# --- pyca/cryptography key generation on AEAD / Fernet classes (classmethods) ---------------
+
+[[rule]]
+id = "py.pyca.aesgcm.generate_key"
+origin = "python_rules.toml"
+algorithm = "AES-GCM"
+operation = "keygen"
+symbols = ["cryptography.hazmat.primitives.ciphers.aead.AESGCM.generate_key"]
+[[rule.param]]
+arg = 1
+keyword = "bit_length"
+field = "key_size"
+decode = "py_int"
+unit = "bits"
+
+[[rule]]
+id = "py.pyca.aesccm.generate_key"
+origin = "python_rules.toml"
+algorithm = "AES-CCM"
+operation = "keygen"
+symbols = ["cryptography.hazmat.primitives.ciphers.aead.AESCCM.generate_key"]
+[[rule.param]]
+arg = 1
+keyword = "bit_length"
+field = "key_size"
+decode = "py_int"
+unit = "bits"
+
+[[rule]]
+id = "py.pyca.aessiv.generate_key"
+origin = "python_rules.toml"
+algorithm = "AES-SIV"
+operation = "keygen"
+symbols = ["cryptography.hazmat.primitives.ciphers.aead.AESSIV.generate_key"]
+[[rule.param]]
+arg = 1
+keyword = "bit_length"
+field = "key_size"
+decode = "py_int"
+unit = "bits"
+
+[[rule]]
+id = "py.pyca.chacha20poly1305.generate_key"
+origin = "python_rules.toml"
+algorithm = "ChaCha20-Poly1305"
+operation = "keygen"
+symbols = ["cryptography.hazmat.primitives.ciphers.aead.ChaCha20Poly1305.generate_key"]
+
+[[rule]]
+id = "py.pyca.fernet.generate_key"
+origin = "python_rules.toml"
+algorithm = "AES-128-CBC"
+operation = "keygen"
+symbols = ["cryptography.fernet.Fernet.generate_key"]
+note = "Fernet: AES-128-CBC with HMAC-SHA256 (the Fernet specification)"
+
+# --- paramiko (LGPL-2.1) and jwcrypto (LGPL-3.0): API and keyword names from their public
+# --- documentation only, no KB row, code or text from them (dossier 0024, decision 1) -----
+
+[[rule]]
+id = "py.paramiko.rsakey.generate"
+origin = "python_rules.toml (paramiko docs: RSAKey.generate(bits, progress_func=None))"
+algorithm = "RSA"
+operation = "keygen"
+symbols = ["paramiko.RSAKey.generate", "paramiko.rsakey.RSAKey.generate"]
+[[rule.param]]
+arg = 1
+keyword = "bits"
+field = "key_size"
+decode = "py_int"
+unit = "bits"
+
+[[rule]]
+id = "py.paramiko.dsskey.generate"
+origin = "python_rules.toml (paramiko docs: DSSKey.generate(bits=1024, progress_func=None))"
+algorithm = "DSA"
+operation = "keygen"
+symbols = ["paramiko.DSSKey.generate", "paramiko.dsskey.DSSKey.generate"]
+[[rule.param]]
+arg = 1
+keyword = "bits"
+field = "key_size"
+decode = "py_int"
+unit = "bits"
+
+[[rule]]
+id = "py.paramiko.ecdsakey.generate"
+origin = "python_rules.toml (paramiko docs: ECDSAKey.generate(curve=..., progress_func=None, bits=None))"
+algorithm = "ECDSA"
+operation = "keygen"
+symbols = ["paramiko.ECDSAKey.generate", "paramiko.ecdsakey.ECDSAKey.generate"]
+[[rule.param]]
+arg = 1
+keyword = "curve"
+field = "curve"
+decode = "py_curve"
+[[rule.param]]
+arg = 3
+keyword = "bits"
+field = "key_size"
+decode = "py_int"
+unit = "bits"
+
+[[rule]]
+id = "py.paramiko.keys"
+origin = "python_rules.toml (paramiko docs: key classes)"
+symbols = ["paramiko.Ed25519Key", "paramiko.ed25519key.Ed25519Key"]
+algorithm = "Ed25519"
+
+[[rule]]
+id = "py.jwcrypto.jwk.generate"
+origin = "python_rules.toml (jwcrypto docs: JWK.generate(kty=..., size=..., crv=...))"
+operation = "keygen"
+symbols = ["jwcrypto.jwk.JWK.generate"]
+[[rule.param]]
+arg = -1
+keyword = "size"
+field = "key_size"
+decode = "py_int"
+unit = "bits"
+[[rule.param]]
+arg = -1
+keyword = "crv"
+field = "curve"
+decode = "py_curve"
+
+[[rule]]
+id = "py.jwcrypto.jws.add_signature"
+origin = "python_rules.toml (jwcrypto docs: JWS.add_signature(key, alg=None, protected=None, header=None))"
+operation = "sign"
+symbols = ["jwcrypto.jws.JWS.add_signature"]
+[[rule.param]]
+arg = 2
+keyword = "alg"
+field = "algorithm"
+decode = "jose_alg"
+
+# --- PyCryptodome: keyword-only arguments the KB's `generate(**kwargs)` signature hides, and
+# --- modules the KB does not list (PyCryptodome API documentation) ------------------------
+
+[[rule]]
+id = "py.pycryptodome.ecc.generate.curve"
+origin = "python_rules.toml (PyCryptodome docs: ECC.generate(**kwargs), keyword curve)"
+extends = "kb.py.Crypto_PublicKey_ECC_generate"
+[[rule.param]]
+arg = -1
+keyword = "curve"
+field = "curve"
+decode = "py_curve"
+
+[[rule]]
+id = "py.pycryptodomex.ecc.generate.curve"
+origin = "python_rules.toml (PyCryptodome docs: ECC.generate(**kwargs), keyword curve)"
+extends = "kb.py.Cryptodome_PublicKey_ECC_generate"
+[[rule.param]]
+arg = -1
+keyword = "curve"
+field = "curve"
+decode = "py_curve"
+
+[[rule]]
+id = "py.pycryptodome.keccak"
+origin = "python_rules.toml (PyCryptodome docs: keccak.new(data=None, digest_bytes=None, digest_bits=None))"
+algorithm = "Keccak"
+operation = "digest"
+symbols = ["Crypto.Hash.keccak.new", "Cryptodome.Hash.keccak.new"]
+[[rule.param]]
+arg = -1
+keyword = "digest_bits"
+field = "output_size"
+decode = "py_int"
+unit = "bits"
+[[rule.param]]
+arg = -1
+keyword = "digest_bytes"
+field = "output_size"
+decode = "py_int"
+unit = "bytes"
+
+[[rule]]
+id = "py.pycryptodome.md4"
+origin = "python_rules.toml (PyCryptodome docs: Crypto.Hash.MD4)"
+algorithm = "MD4"
+operation = "digest"
+symbols = ["Crypto.Hash.MD4.new", "Cryptodome.Hash.MD4.new"]
+
+[[rule]]
+id = "py.pycryptodome.md2"
+origin = "python_rules.toml (PyCryptodome docs: Crypto.Hash.MD2)"
+algorithm = "MD2"
+operation = "digest"
+symbols = ["Crypto.Hash.MD2.new", "Cryptodome.Hash.MD2.new"]
+
+[[rule]]
+id = "py.pycryptodome.arc2"
+origin = "python_rules.toml (PyCryptodome docs: ARC2.new(key, mode, *args, **kwargs))"
+algorithm = "RC2"
+symbols = ["Crypto.Cipher.ARC2.new", "Cryptodome.Cipher.ARC2.new"]
+[[rule.param]]
+arg = 1
+keyword = "key"
+field = "key_size"
+decode = "py_len"
+unit = "bytes"
+[[rule.param]]
+arg = 2
+keyword = "mode"
+field = "mode"
+decode = "py_mode"
+
+
+# --- passlib: `<hash>.using(**kwds)` takes its cost as a keyword (passlib documentation) ----
+
+[[rule]]
+id = "py.passlib.using.rounds"
+origin = "python_rules.toml (passlib docs: PasswordHash.using(rounds=...))"
+operation = "derive"
+symbols = [
+    "passlib.hash.pbkdf2_sha1.using", "passlib.hash.pbkdf2_sha256.using",
+    "passlib.hash.pbkdf2_sha512.using", "passlib.hash.bcrypt.using",
+    "passlib.hash.bcrypt_sha256.using", "passlib.hash.argon2.using", "passlib.hash.scrypt.using",
+    "passlib.hash.sha256_crypt.using", "passlib.hash.sha512_crypt.using",
+    "passlib.hash.sha1_crypt.using", "passlib.hash.md5_crypt.using",
+]
+[[rule.param]]
+arg = -1
+keyword = "rounds"
+field = "iterations"
+decode = "py_int"
+[[rule.param]]
+arg = -1
+keyword = "salt_size"
+field = "salt_size"
+decode = "py_int"
+unit = "bytes"
+
+# --- hashlib.blake2b / blake2s: the KB row is a re-export with no signature (typeshed
+# --- hashlib.pyi: blake2b(data=b"", *, digest_size=64, key=b"", salt=b"", ...)) -------------
+
+[[rule]]
+id = "py.hashlib.blake2b.digest_size"
+origin = "python_rules.toml (typeshed hashlib.pyi)"
+extends = "kb.py.hashlib_blake2b"
+[[rule.param]]
+arg = -1
+keyword = "digest_size"
+field = "output_size"
+decode = "py_int"
+unit = "bytes"
+
+[[rule]]
+id = "py.hashlib.blake2s.digest_size"
+origin = "python_rules.toml (typeshed hashlib.pyi)"
+extends = "kb.py.hashlib_blake2s"
+[[rule.param]]
+arg = -1
+keyword = "digest_size"
+field = "output_size"
+decode = "py_int"
+unit = "bytes"
+
+# --- JOSE / passlib / python-gnupg arguments the KB signatures hide behind **kwargs ------------
+
+[[rule]]
+id = "py.josepy.jws.sign.alg"
+origin = "python_rules.toml (josepy docs: JWS.sign(payload, key=..., alg=jose.RS256))"
+operation = "sign"
+symbols = ["josepy.JWS.sign", "josepy.jws.JWS.sign"]
+[[rule.param]]
+arg = -1
+keyword = "alg"
+field = "algorithm"
+decode = "jose_alg"
+
+[[rule]]
+id = "py.passlib.cryptcontext.schemes"
+origin = "python_rules.toml (passlib docs: CryptContext(schemes=[...]))"
+operation = "derive"
+symbols = ["passlib.context.CryptContext"]
+[[rule.param]]
+arg = 1
+keyword = "schemes"
+field = "algorithm"
+decode = "py_name"
+
+[[rule]]
+id = "py.gnupg.gen_key_input"
+origin = "python_rules.toml (python-gnupg docs: GPG.gen_key_input(key_type='RSA', key_length=2048))"
+operation = "keygen"
+symbols = ["gnupg.GPG.gen_key_input"]
+[[rule.param]]
+arg = -1
+keyword = "key_type"
+field = "algorithm"
+decode = "py_name"
+[[rule.param]]
+arg = -1
+keyword = "key_length"
+field = "key_size"
+decode = "py_int"
+unit = "bits"
+
+# --- pyca CMAC: the argument is the block cipher, not the algorithm or a hash ---------------
+# `cmac.CMAC(algorithms.AES(key))` is CMAC; AES is its own call site (with its key size), as
+# mbedTLS's `mbedtls_cipher_cmac_starts` is CMAC beside the cipher's own info call. sonar's
+# NEW_CMAC reads the cipher as "the algorithm", which renamed the MAC to AES in the inventory
+# (crypto-bench/studies/pyparams p03); the KB rule read it as a hash.
+
+[[rule]]
+id = "py.pyca.cmac"
+origin = "qs-knowledge-base:Python/cryptography + qclairvoyance"
+replaces = "kb.py.cryptography_hazmat_primitives_cmac_CMAC"
+symbols = ["cryptography.hazmat.primitives.cmac.CMAC"]
+algorithm = "CMAC"
+operation = "mac"
+note = "CMAC(algorithm: BlockCipherAlgorithm): the cipher is reported at its own call site"
+
+[[rule]]
+id = "py.pyca.cmac.sonar_withdrawn"
+origin = "qclairvoyance"
+replaces = "pqca.py.pycamac.new_cmac"
+disabled = true
+
+# --- pyca Hash: the argument is the hash itself ----------------------------------------------
+# `hashes.Hash(hashes.SHA256())` is a SHA-256 hashing context. Read as a `hash_algorithm`
+# parameter (KB and sonar both did), the call named no algorithm and its value attached to no
+# asset (mitmproxy 12.3.1, aioquic). Read as the algorithm, it does.
+
+[[rule]]
+id = "py.pyca.hash"
+origin = "qs-knowledge-base:Python/cryptography + qclairvoyance"
+replaces = "kb.py.cryptography_hazmat_primitives_hashes_Hash"
+symbols = ["cryptography.hazmat.primitives.hashes.Hash"]
+operation = "digest"
+[[rule.param]]
+arg = 1
+keyword = "algorithm"
+field = "algorithm"
+decode = "py_hash"
+
+[[rule]]
+id = "py.pyca.hash.sonar_withdrawn"
+origin = "qclairvoyance"
+replaces = "pqca.py.pycahash.hash_wrapper"
+disabled = true

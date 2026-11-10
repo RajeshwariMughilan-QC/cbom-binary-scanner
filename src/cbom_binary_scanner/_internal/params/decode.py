@@ -35,6 +35,7 @@ from cbom_binary_scanner._internal.params.go_constants_generated import (
     TLS_VERSIONS,
 )
 from cbom_binary_scanner._internal.params.jvm_decode import JVM_DECODERS
+from cbom_binary_scanner._internal.params.python_decode import PYTHON_DECODERS
 from cbom_binary_scanner._internal.params.rules import RuleSet
 from cbom_binary_scanner._internal.params.win_constants_generated import (
     ALG_IDS,
@@ -147,6 +148,43 @@ def _as_ints(values: Sequence[Value], rules: RuleSet) -> list[Decoded]:
 
 def _slice_len(values: Sequence[Value], rules: RuleSet) -> list[Decoded]:
     return list(_ints(values, "len"))
+
+
+def _kib_bytes(values: Sequence[Value], rules: RuleSet) -> list[Decoded]:
+    """A memory size in KiB (Argon2's `memory`) -> bytes, the unit `memory_cost` is kept in."""
+    return [n * 1024 for n in _ints(values) if n > 0]
+
+
+def _pow2(values: Sequence[Value], rules: RuleSet) -> list[Decoded]:
+    """A log2 cost (bcrypt's `cost`, 4..31) -> the rounds it stands for."""
+    return [1 << n for n in _ints(values) if 0 < n < 63]
+
+
+# A golang-jwt signing method, by the package variable passed (`jwt.SigningMethodPS512`):
+# (algorithm, hash, padding, curve). The names are RFC 7518's `alg` values.
+_JWT_METHODS: dict[str, tuple[str, str, str, str]] = {
+    **{f"HS{n}": ("HMAC", f"SHA-{n}", "", "") for n in (256, 384, 512)},
+    **{f"RS{n}": ("RSA", f"SHA-{n}", "PKCS1v15", "") for n in (256, 384, 512)},
+    **{f"PS{n}": ("RSA", f"SHA-{n}", "PSS", "") for n in (256, 384, 512)},
+    "ES256": ("ECDSA", "SHA-256", "", "P-256"),
+    "ES384": ("ECDSA", "SHA-384", "", "P-384"),
+    "ES512": ("ECDSA", "SHA-512", "", "P-521"),
+    "EdDSA": ("Ed25519", "", "", ""),
+    "None": ("none", "", "", ""),
+}
+
+
+def _jwt_part(part: int) -> Callable[[Sequence[Value], RuleSet], list[Decoded]]:
+    def decode(values: Sequence[Value], rules: RuleSet) -> list[Decoded]:
+        out: list[Decoded] = []
+        for name in _names(values):
+            method = name.rsplit(".", 1)[-1].removeprefix("SigningMethod")
+            fields = _JWT_METHODS.get(method)
+            if fields and fields[part]:
+                out.append(fields[part])
+        return out
+
+    return decode
 
 
 # --- C (dossier 0020) -------------------------------------------------------------------------
@@ -315,6 +353,12 @@ def schannel_protocols(values: Sequence[Value], rules: RuleSet) -> list[Decoded]
 DECODE: dict[str, Callable[[Sequence[Value], RuleSet], list[Decoded]]] = {
     "int": _as_ints,
     "slice_len": _slice_len,
+    "kib_bytes": _kib_bytes,
+    "pow2": _pow2,
+    "jwt_algorithm": _jwt_part(0),
+    "jwt_hash": _jwt_part(1),
+    "jwt_padding": _jwt_part(2),
+    "jwt_curve": _jwt_part(3),
     "crypto_hash": _table(CRYPTO_HASH),
     "hash_func": hash_func,
     "curve_value": curve_value,
@@ -347,6 +391,7 @@ DECODE: dict[str, Callable[[Sequence[Value], RuleSet], list[Decoded]]] = {
     "schannel_protocols": schannel_protocols,
     **JVM_DECODERS,  # JCA / JSSE / Android names (params/jvm_decode.py, dossier 0023)
     **DOTNET_DECODERS,  # .NET enums and property names (params/dotnet_decode.py, dossier 0023)
+    **PYTHON_DECODERS,  # Python constants, objects and names (params/python_decode.py, 0024)
 }
 
 

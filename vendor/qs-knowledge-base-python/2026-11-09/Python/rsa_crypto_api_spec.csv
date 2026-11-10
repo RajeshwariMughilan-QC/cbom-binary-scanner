@@ -1,0 +1,10 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+rsa,rsa,rsa.newkeys,decision_point,keygen,,"rsa/raw_sources/4.9.1/rsa/key.py:786 newkeys(nbits, accurate, poolsize, exponent)",RSA,function_name,
+rsa,rsa,rsa.encrypt,event,,encrypt,"rsa/raw_sources/4.9.1/rsa/pkcs1.py:172 encrypt(message, pub_key)",RSA/ECB/PKCS1Padding,function_name,
+rsa,rsa,rsa.decrypt,event,,decrypt,"rsa/raw_sources/4.9.1/rsa/pkcs1.py:204 decrypt(crypto, priv_key)",RSA/ECB/PKCS1Padding,function_name,
+rsa,rsa,rsa.sign,event,,sign,"rsa/raw_sources/4.9.1/rsa/pkcs1.py:320 sign(message, priv_key, hash_method)",RSA,function_name,
+rsa,rsa,rsa.sign_hash,event,,sign,"rsa/raw_sources/4.9.1/rsa/pkcs1.py:287 sign_hash(hash_value, priv_key, hash_method)",RSA,function_name,
+rsa,rsa,rsa.verify,event,,verify,"rsa/raw_sources/4.9.1/rsa/pkcs1.py:342 verify(message, signature, pub_key)",RSA,function_name,
+rsa,rsa,rsa.PrivateKey,decision_point,factory,,"rsa/raw_sources/4.9.1/rsa/key.py:383 class PrivateKey(self, n, e, d, p, q)",RSA,function_name,
+rsa,rsa,rsa.PublicKey,decision_point,factory,,rsa/raw_sources/4.9.1/rsa/key.py:218 class PublicKey,RSA,function_name,
+rsa,rsa.PublicKey,rsa.PublicKey.load_pkcs1_openssl_pem,decision_point,factory,,"rsa/raw_sources/4.9.1/rsa/key.py:344 load_pkcs1_openssl_pem(cls, keyfile)",RSA,function_name,

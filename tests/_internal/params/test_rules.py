@@ -15,14 +15,21 @@ import pytest
 
 from cbom_binary_scanner._internal.params.apply import apply_rules, has_receiver, plain_symbol
 from cbom_binary_scanner._internal.params.go_api import load_go_api
+from cbom_binary_scanner._internal.params.go_source_api import add_go_source, parameter_types
 from cbom_binary_scanner._internal.params.rules import RuleError, load_rules, merge, parse_rule
 from cbom_binary_scanner._internal.params.validate import validate_rules
 
 REPO = Path(__file__).resolve().parents[3]
 
 
+def _newest(name: str) -> Path:
+    return sorted((REPO / "vendor" / name).iterdir())[-1]
+
+
 def _go_api() -> Any:
-    return load_go_api(sorted((REPO / "vendor" / "go-crypto-api").iterdir())[-1] / "api")
+    """Go's own listing plus the vendored x/crypto and JWT source."""
+    api = load_go_api(_newest("go-crypto-api") / "api")
+    return add_go_source(api, _newest("go-thirdparty-crypto"))
 
 
 def _script(name: str) -> Any:
@@ -41,10 +48,56 @@ def _script(name: str) -> Any:
 def test_every_rule_in_force_matches_gos_api() -> None:
     report = validate_rules(load_rules("go").rules, _go_api())
     assert report.problems == []
-    # Only golang.org/x/crypto is outside the standard library's listing.
-    assert all(
-        "golang.org/x/crypto/" in u or u.endswith("(unexported)") for u in report.unverifiable
-    )
+    # x/crypto and the JWT libraries are checked against their vendored source, so only
+    # unexported aliases (no listing names them) are left unchecked.
+    assert all(u.endswith("(unexported)") for u in report.unverifiable)
+
+
+@pytest.mark.parametrize(
+    ("params", "types"),
+    [
+        (
+            "password, salt []byte, time, memory uint32, threads uint8, keyLen uint32",
+            ("[]uint8", "[]uint8", "uint32", "uint32", "uint8", "uint32"),
+        ),
+        ("hash func() hash.Hash, secret, salt []byte", ("func() hash.Hash", "[]uint8", "[]uint8")),
+        ("method SigningMethod, opts ...TokenOption", ("SigningMethod", "...TokenOption")),
+        ("[]byte, int", ("[]uint8", "int")),  # unnamed: kept, spelled as the listing does
+        ("", ()),
+    ],
+)
+def test_go_source_parameters_read_as_the_listing_writes_them(
+    params: str, types: tuple[str, ...]
+) -> None:
+    assert parameter_types(params) == types
+
+
+def test_a_rule_reading_past_an_x_crypto_signature_is_caught() -> None:
+    too_far = parse_rule(
+        {"id": "t.far", "origin": "test", "symbols": ["golang.org/x/crypto/hkdf.Expand"],
+         "param": [{"arg": 4, "field": "key_size", "unit": "bytes"}]},
+        "test",
+    )  # fmt: skip
+    assert validate_rules((too_far,), _go_api()).problems == [
+        "t.far: golang.org/x/crypto/hkdf.Expand has 3 arguments, rule reads 4"
+    ]
+
+
+def test_go_api_coverage_of_the_knowledge_bases_decision_points() -> None:
+    script = _script("param_api_coverage")
+    found = {lib: script.coverage(f"go:{lib}") for lib in ("go_std", "go_x_crypto", "golang-jwt")}
+    # Named by the knowledge base but not in Go: the listing and vendored source decide.
+    assert found["go_std"].kb_errors == ("crypto/hkdf.New",)
+    assert found["go_x_crypto"].kb_errors == ("golang.org/x/crypto/hkdf.Key",)
+    # The known gaps (2026-11-09): arguments the schema records that no rule reads yet.
+    assert set(found["go_std"].missing) == {
+        "crypto/cipher.NewGCMWithNonceSize",
+        "crypto/cipher.NewGCMWithTagSize",
+        "crypto/dsa.GenerateParameters",
+    }
+    assert found["go_x_crypto"].missing == ("golang.org/x/crypto/xts.NewCipher",)
+    assert found["golang-jwt"].missing == ()
+    assert sum(len(c.covered) for c in found.values()) >= 30  # 2026-11-09
 
 
 @pytest.mark.parametrize("generator", ["generate_go_param_rules", "generate_go_param_constants"])
@@ -191,13 +244,57 @@ def test_an_unread_argument_reports_nothing() -> None:
     assert got[("pqca.go.rsa.generate_key", "algorithm")] == ("RSA",)
 
 
+def test_x_crypto_password_hashes_and_ciphers() -> None:
+    """golang.org/x/crypto decision points the KB lists (Go catch-up): Argon2 memory arrives in
+    KiB and is kept in bytes, bcrypt's cost is log2 of the rounds."""
+    got = _apply(
+        {"callee": "golang.org/x/crypto/argon2.IDKey",
+         "args": [[], [{"len": 16}], [{"int": 3}], [{"int": 65536}], [{"int": 4}], [{"int": 32}]]},
+        {"callee": "golang.org/x/crypto/bcrypt.GenerateFromPassword", "args": [[], [{"int": 12}]]},
+        {"callee": "golang.org/x/crypto/scrypt.Key",
+         "args": [[], [{"len": 16}], [{"int": 32768}], [{"int": 8}], [{"int": 1}], [{"int": 32}]]},
+        {"callee": "golang.org/x/crypto/chacha20poly1305.NewX", "args": [[{"len": 32}]]},
+        {"callee": "golang.org/x/crypto/blowfish.NewCipher", "args": [[{"len": 16}]]},
+    )  # fmt: skip
+    assert got[("qcv.go.x.argon2.idkey", "algorithm")] == ("Argon2id",)
+    assert got[("qcv.go.x.argon2.idkey", "iterations")] == (3,)
+    assert got[("qcv.go.x.argon2.idkey", "memory_cost")] == (64 * 1024 * 1024,)
+    assert got[("qcv.go.x.argon2.idkey", "parallelism")] == (4,)
+    assert got[("qcv.go.x.argon2.idkey", "output_size")] == (32,)
+    assert got[("qcv.go.x.bcrypt.generate", "iterations")] == (4096,)
+    assert got[("qcv.go.x.scrypt.key", "parallelism")] == (1,)
+    assert ("qcv.go.x.scrypt.key", "memory_cost") not in got  # needs N and r together
+    assert got[("qcv.go.x.chacha20poly1305.newx", "nonce_size")] == ("24",)
+    assert got[("qcv.go.x.blowfish", "key_size")] == (16,)
+
+
+def test_jwt_signing_methods() -> None:
+    """golang-jwt: the method is a package variable; its name gives the algorithm, hash,
+    padding and curve. The library's own Parse has no algorithm argument."""
+    v5 = "github.com/golang-jwt/jwt/v5"
+    got = _apply(
+        {"callee": f"{v5}.NewWithClaims", "args": [[{"sym": f"{v5}.SigningMethodES384"}], []]},
+        {"callee": f"{v5}.Parse", "args": [[], [], []]},
+    )  # fmt: skip
+    rule = "qcv.go.jwt.new_with_claims"
+    assert got[(rule, "algorithm")] == ("ECDSA",)
+    assert got[(rule, "curve")] == ("P-384",)
+    assert got[(rule, "hash_algorithm")] == ("SHA-384",)
+    padding = {f.values for f in apply_rules(
+        [{"callee": "github.com/dgrijalva/jwt-go.New",
+          "args": [[{"sym": "github.com/dgrijalva/jwt-go.SigningMethodPS512"}]]}],
+        load_rules("go"), "go1.24") if f.field == "padding"}  # fmt: skip
+    assert padding == {("PSS",)}
+    assert ("qcv.go.jwt.parse", "algorithm") not in got
+
+
 def test_a_crypto_call_without_a_rule_is_reported_not_dropped() -> None:
     from cbom_binary_scanner._internal.params.apply import unclassified_calls
 
     facts: list[dict[str, object]] = [
         {"callee": c, "caller": "main.main", "args": [[{"int": 1}]]}
         for c in (
-            "golang.org/x/crypto/chacha20poly1305.New",  # no rule: a gap, reported
+            "golang.org/x/crypto/salsa20.XORKeyStream",  # no rule: a gap, reported
             "crypto/x509.(*Certificate).Verify",
             "crypto/internal/fips140/sha256.New",  # the library's own internals: not API
             "crypto/rsa.GenerateKey",  # has a rule
@@ -206,7 +303,7 @@ def test_a_crypto_call_without_a_rule_is_reported_not_dropped() -> None:
     ]
     gaps = unclassified_calls(facts, load_rules("go"))
     assert [g.symbol for g in gaps] == [
-        "golang.org/x/crypto/chacha20poly1305.New",
+        "golang.org/x/crypto/salsa20.XORKeyStream",
         "crypto/x509.(*Certificate).Verify",
     ]
     assert gaps[0].raw == '[[{"int": 1}]]'

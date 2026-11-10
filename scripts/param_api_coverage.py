@@ -5,6 +5,13 @@ chooses an algorithm or a parameter), minus accessors, and which of them a rule 
 name, through the macro it is (`openssl.<api>.via.<function>`), or through the API it is an
 alias of. Seconds, no binaries.
 
+Go (dossier 0019): the knowledge base's Go decision points (standard library, x/crypto,
+golang-jwt). Covered means a rule reads an argument or struct field. Explained: the call takes
+no argument but randomness (`sha3.New256`, `ecdh.P256`), or `go_api.NO_PARAMETER` says why no
+argument chooses a parameter; anything else is missing. A decision point Go's API does not have
+(checked against the listing and the vendored module source) is a knowledge-base error: listed,
+and left out of the denominator.
+
     python scripts/param_api_coverage.py                  # every library with rules
     python scripts/param_api_coverage.py --library openssl --min 90
 """
@@ -29,7 +36,15 @@ from cbom_binary_scanner._internal.params.dotnet_api import (  # noqa: E402
 from cbom_binary_scanner._internal.params.dotnet_api_generated import (  # noqa: E402
     DOTNET_DECISIONS,
 )
+from cbom_binary_scanner._internal.params.go_api import (  # noqa: E402
+    NO_PARAMETER as GO_NO_PARAMETER,
+)
+from cbom_binary_scanner._internal.params.go_api import GoApi, load_go_api  # noqa: E402
+from cbom_binary_scanner._internal.params.go_source_api import add_go_source  # noqa: E402
 from cbom_binary_scanner._internal.params.jvm_api import no_parameter  # noqa: E402
+from cbom_binary_scanner._internal.params.python_api import (  # noqa: E402
+    NO_PARAMETER as PYTHON_NO_PARAMETER,
+)
 from cbom_binary_scanner._internal.params.rules import load_rules  # noqa: E402
 
 # Library -> (rules language, rule-id prefix). Extended as each workstream adds rules.
@@ -46,6 +61,34 @@ LIBRARIES = {
     "android-keystore": ("jvm", "java"),
     # .NET (dossier 0023): the BCL; rules (`Namespace/Type.Method`) generated from the KB.
     "dotnet": ("dotnet", "qs.dotnet"),
+    # Go (dossier 0019): standard library, golang.org/x/crypto, golang-jwt.
+    **{f"go:{lib}": ("go", "pqca.go") for lib in ("go_std", "go_x_crypto", "golang-jwt")},
+    # Python (dossier 0024): the KB's Python libraries (paramiko / jwcrypto excluded, decision 1).
+    **{
+        f"python:{lib}": ("python", "kb.py")
+        for lib in (
+            "argon2-cffi",
+            "authlib",
+            "bcrypt",
+            "cryptography",
+            "ecdsa",
+            "josepy",
+            "liboqs-python",
+            "m2crypto",
+            "passlib",
+            "pgpy",
+            "pycryptodome",
+            "pyjwt",
+            "pynacl",
+            "pyopenssl",
+            "pysodium",
+            "python-gnupg",
+            "python-jose",
+            "rsa",
+            "stdlib",
+            "tink",
+        )
+    },
 }
 
 # Not choices: reading or freeing an object, comparing, sizing.
@@ -61,6 +104,7 @@ class Coverage:
     covered: tuple[str, ...]
     explained: tuple[str, ...]
     missing: tuple[str, ...]
+    kb_errors: tuple[str, ...] = ()  # decision points the library's API does not have
 
     @property
     def percent(self) -> float:
@@ -83,11 +127,47 @@ def java_decision_points(library: str) -> list[str]:
     return list(dict.fromkeys(names))
 
 
+def go_api() -> GoApi:
+    api = load_go_api(_latest("go-crypto-api") / "api")
+    return add_go_source(api, _latest("go-thirdparty-crypto"))
+
+
+def go_decision_points(library: str) -> list[str]:
+    """Linker-style names; the KB writes golang-jwt v3 by its package name (`jwt.Parse`)."""
+    name = library.split(":", 1)[1]
+    path = _latest("qs-knowledge-base-go") / "Go" / f"{name}_crypto_api_spec.csv"
+    with open(path, encoding="utf-8") as f:
+        names = [r["function_name"] for r in csv.DictReader(f) if r["role"] == "decision_point"]
+    names = [f"github.com/golang-jwt/{n}" if n.startswith("jwt.") else n for n in names]
+    return list(dict.fromkeys(names))
+
+
+def _in_go_api(api: GoApi, name: str) -> bool:
+    package, _, member = name.rpartition(".")
+    return name in api.funcs or name in api.variables or (package, member) in api.type_kinds
+
+
+def _only_randomness(params: tuple[str, ...]) -> bool:
+    return all(p == "io.Reader" for p in params)
+
+
+def python_decision_points(library: str) -> list[str]:
+    name = library.split(":", 1)[1]
+    path = _latest("qs-knowledge-base-python") / "Python" / f"{name}_crypto_api_spec.csv"
+    with open(path, encoding="utf-8") as f:
+        names = [r["function_name"] for r in csv.DictReader(f) if r["role"] == "decision_point"]
+    return list(dict.fromkeys(names))
+
+
 def decision_points(library: str) -> list[str]:
+    if LIBRARIES[library][0] == "python":
+        return python_decision_points(library)
     if LIBRARIES[library][0] == "jvm":
         return java_decision_points(library)
     if LIBRARIES[library][0] == "dotnet":
         return sorted(DOTNET_DECISIONS)
+    if LIBRARIES[library][0] == "go":
+        return go_decision_points(library)
     path = _latest("qs-knowledge-base") / "C" / "crypto_api_spec" / f"{library}_crypto_api_spec.csv"
     with open(path, encoding="utf-8") as f:
         names = [r["function_name"] for r in csv.DictReader(f) if r["role"] == "decision_point"]
@@ -106,8 +186,16 @@ def coverage(library: str) -> Coverage:
     reads = {s for r in rules if r.params for s in r.symbols}
     kb_note = {s: r.note for r in rules if r.id.startswith("qs.") for s in r.symbols}
 
+    # Python: covered means a rule reads an argument; a rule whose call is itself the algorithm
+    # (`hashlib.sha256`, `ec.SECP384R1`, `Ed25519PrivateKey.generate`) is explained by that.
+    states = {s for r in rules if r.algorithm or r.implies for s in r.symbols}
+
+    if language == "go":  # a struct rule (`crypto/tls.Config`) reads fields, not arguments
+        reads |= {r.struct for r in rules if r.struct_fields}
+        states |= {r.struct for r in rules if r.struct and (r.algorithm or r.implies)}
+
     def covered(api: str) -> bool:
-        if language == "dotnet":
+        if language in ("dotnet", "python", "go"):
             return api in reads
         if api in API_ALIASES:
             return covered(API_ALIASES[api])
@@ -118,8 +206,24 @@ def coverage(library: str) -> Coverage:
         )
 
     points = decision_points(library)
+    kb_errors: tuple[str, ...] = ()
+    no_choice: set[str] = set()  # Go calls whose only arguments are randomness, if any
+    if language == "go":
+        api_listing = go_api()
+        kb_errors = tuple(p for p in points if not _in_go_api(api_listing, p))
+        points = [p for p in points if p not in kb_errors]
+        no_choice = {
+            p
+            for p in points
+            if p in api_listing.variables
+            or (p in api_listing.funcs and _only_randomness(api_listing.funcs[p].params))
+        }
 
     def explained(api: str) -> bool:
+        if language == "python":
+            return api in states or api in PYTHON_NO_PARAMETER
+        if language == "go":
+            return api in no_choice or api in GO_NO_PARAMETER
         if language == "dotnet":
             return dotnet_no_parameter(api) is not None or "argument" not in kb_note.get(
                 api, "argument"
@@ -132,6 +236,7 @@ def coverage(library: str) -> Coverage:
         tuple(p for p in points if covered(p)),
         tuple(p for p in points if not covered(p) and explained(p)),
         tuple(p for p in points if not covered(p) and not explained(p)),
+        kb_errors,
     )
 
 
@@ -155,7 +260,14 @@ def main(argv: list[str]) -> int:
         )
         for api in c.explained:
             reason = (
-                EXPLAINED.get(api)
+                PYTHON_NO_PARAMETER.get(api)
+                or GO_NO_PARAMETER.get(api)
+                or (
+                    "the call names the algorithm; no argument chooses a parameter"
+                    if LIBRARIES[library][0] in ("python", "go")
+                    else ""
+                )
+                or EXPLAINED.get(api)
                 or no_parameter(api)
                 or dotnet_no_parameter(api)
                 or kb_reason(library, api)
@@ -163,6 +275,8 @@ def main(argv: list[str]) -> int:
             print(f"  explained  {api}: {reason}")
         for api in c.missing:
             print(f"  MISSING    {api}")
+        for api in c.kb_errors:
+            print(f"  KB ERROR   {api}: not in the library's API (left out of the count)")
         failed |= c.percent < args.min
     return 1 if failed else 0
 

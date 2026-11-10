@@ -32,7 +32,7 @@ _FACTS: tuple[dict[str, object], ...] = (
      "args": [[{"sym": "crypto/rand.Reader"}], [{"int": 3072}]]},
     {"caller": "main.main", "struct": "crypto/tls.Config", "address": "004d0600",
      "fields": {"MinVersion": [{"int": 772}]}},
-    {"caller": "main.main", "callee": "golang.org/x/crypto/chacha20poly1305.New",
+    {"caller": "main.main", "callee": "golang.org/x/crypto/salsa20.XORKeyStream",
      "address": "004d0700", "args": [[{"len": 32}]]},
 )  # fmt: skip
 
@@ -89,7 +89,7 @@ def test_with_the_flag_parameters_reach_components_and_extras(recorded: list[Pat
     (tls,) = [s for s in unmatched if s["api"] == "crypto/tls.Config"]
     assert tls["parameters"]["tls_versions"]["values"] == ["TLS 1.3"]
     (gap,) = internal["unclassified_crypto_calls"]
-    assert gap["api"] == "golang.org/x/crypto/chacha20poly1305.New"
+    assert gap["api"] == "golang.org/x/crypto/salsa20.XORKeyStream"
     assert internal["parameter_runs"][0]["status"] == "ok"
     document: Any = emit_cbom(result).cyclonedx_1_7
     properties = document["metadata"]["properties"]
@@ -143,4 +143,4 @@ def test_the_summary_prints_parameters(
     out = capsys.readouterr().out
     assert "call-site parameters (ghidra" in out
     assert "RSA: key_size = 3072 bits" in out
-    assert "no rule: golang.org/x/crypto/chacha20poly1305.New" in out
+    assert "no rule: golang.org/x/crypto/salsa20.XORKeyStream" in out

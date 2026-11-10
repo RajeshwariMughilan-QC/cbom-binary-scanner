@@ -113,6 +113,7 @@ USAGE_ORDER: tuple[str, ...] = (
     "referenced",
     "linked",
     "library-internal",
+    "runtime-provided",
     "present",
     "declared",
     "configured",
@@ -138,6 +139,12 @@ def usage_of(record: EvidenceRecord) -> tuple[str, str]:
         return (
             "library-internal",
             "the call is inside the crypto library's own code, not the application's",
+        )
+    if record.provided_by is not None and record.provided_by.scope == "runtime":
+        return (
+            "runtime-provided",
+            f"provided by the bundled runtime ({record.provided_by.name}); not evidence the "
+            "application uses it",
         )
     if tier is SpecificAlgorithmTier.CALL_SITE:
         return "called", "a call to this API appears in the code"

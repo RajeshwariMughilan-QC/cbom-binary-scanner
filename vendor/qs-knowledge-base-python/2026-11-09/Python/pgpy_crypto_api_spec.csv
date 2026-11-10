@@ -1,0 +1,9 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+pgpy,pgpy.PGPKey,pgpy.PGPKey.new,decision_point,keygen,,"pgpy/raw_sources/0.6.0/pgpy/pgp.py:1588 new(cls, key_algorithm, key_size, created)",,,
+pgpy,pgpy.PGPMessage,pgpy.PGPMessage.new,decision_point,factory,,"pgpy/raw_sources/0.6.0/pgpy/pgp.py:1097 new(cls, message, **kwargs)",OpenPGP,function_name,
+pgpy,pgpy.PGPKey,pgpy.PGPKey.encrypt,event,,encrypt,"pgpy/raw_sources/0.6.0/pgpy/pgp.py:2499 encrypt(self, message, sessionkey, **prefs)",,,0
+pgpy,pgpy.PGPKey,pgpy.PGPKey.decrypt,event,,decrypt,"pgpy/raw_sources/0.6.0/pgpy/pgp.py:2567 decrypt(self, message)",,,0
+pgpy,pgpy.PGPKey,pgpy.PGPKey.sign,event,,sign,"pgpy/raw_sources/0.6.0/pgpy/pgp.py:2007 sign(self, subject, **prefs)",,,0
+pgpy,pgpy.PGPKey,pgpy.PGPKey.verify,event,,verify,"pgpy/raw_sources/0.6.0/pgpy/pgp.py:2414 verify(self, subject, signature)",,,0
+pgpy,pgpy.PGPMessage,pgpy.PGPMessage.encrypt,event,,encrypt,"pgpy/raw_sources/0.6.0/pgpy/pgp.py:1189 encrypt(self, passphrase, sessionkey, **prefs)",,,0
+pgpy,pgpy.PGPMessage,pgpy.PGPMessage.decrypt,event,,decrypt,"pgpy/raw_sources/0.6.0/pgpy/pgp.py:1239 decrypt(self, passphrase)",,,0

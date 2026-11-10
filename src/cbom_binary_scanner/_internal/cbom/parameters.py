@@ -65,6 +65,8 @@ _DESCRIBES = {
     "cipher_suites": "TLS cipher suites allowed",
     "algorithm": "algorithm named by an argument (candidates)",
     "parameter_set": "named parameter set of the algorithm",
+    "memory_cost": "memory cost (scrypt block size r; Argon2 / libsodium memory)",
+    "parallelism": "parallelism (scrypt p; Argon2 lanes)",
 }
 
 
@@ -203,3 +205,4 @@ def called_from(sites: Sequence[CallSite]) -> str | None:
         return None
     shown = ", ".join(calls[:3]) + (f" and {len(calls) - 3} more" if len(calls) > 3 else "")
     return f"called: Ghidra found the call {shown}"
+

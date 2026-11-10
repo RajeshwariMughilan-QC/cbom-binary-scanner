@@ -144,14 +144,57 @@ arg = 1
 field = "hash_algorithm"
 decode = "hash_func"
 
+# PQCA's EXPAND names both packages with one signature, but only crypto/hkdf.Expand takes a
+# keyLength (4th); golang.org/x/crypto/hkdf.Expand(hash, pseudorandomKey, info) returns an
+# io.Reader and the length is however much the caller reads. Reading a 4th argument there
+# reports a stray register as the key size. Split in two (found by the source check against
+# vendor/go-thirdparty-crypto, 2026-11-09).
 [[rule]]
-id = "qcv.go.hkdf.expand.hash"
-origin = "qclairvoyance"
-extends = "pqca.go.hkdf.expand"
+id = "qcv.go.hkdf.expand"
+origin = "pqca/sonar-cryptography@bee9964:GoCryptoHKDF.EXPAND + qclairvoyance"
+replaces = "pqca.go.hkdf.expand"
+context_kind = "KDF"
+algorithm = "HKDF"
+kind = "key"
+operation = "derive"
+symbols = ["crypto/hkdf.Expand"]
+since = "go1.24"
+note = "Expand[H hash.Hash](h func() H, pseudorandomKey []byte, info string, keyLength int); generic: a binary's call passes a hidden dictionary first"
+[[rule.param]]
+arg = 4
+field = "key_size"
+unit = "bytes"
+decode = "int"
 [[rule.param]]
 arg = 1
 field = "hash_algorithm"
 decode = "hash_func"
+[[rule.link]]
+arg = 1
+rules = ["pqca.go.hash.*"]
+[[rule.link]]
+arg = 2
+rules = ["pqca.go.hkdf.extract"]
+
+[[rule]]
+id = "qcv.go.x.hkdf.expand"
+origin = "qclairvoyance"
+context_kind = "KDF"
+algorithm = "HKDF"
+kind = "key"
+operation = "derive"
+symbols = ["golang.org/x/crypto/hkdf.Expand"]
+note = "Expand(hash func() hash.Hash, pseudorandomKey, info []byte) io.Reader: no length argument"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "hash_func"
+[[rule.link]]
+arg = 1
+rules = ["pqca.go.hash.*"]
+[[rule.link]]
+arg = 2
+rules = ["pqca.go.hkdf.extract"]
 
 [[rule]]
 id = "qcv.go.hkdf.new.hash"
@@ -400,3 +443,299 @@ origin = "qclairvoyance"
 extends = "pqca.go.ed25519.sign"
 unexported_symbols = ["crypto/ed25519.sign"]
 note = "Go 1.24-1.25 inline Sign into sign(signature, privateKey, message, domPrefixPure, \"\"): a binary calls sign"
+
+# --- golang.org/x/crypto beyond PQCA's set (Go catch-up, 2026-11-09) --------------------------
+# Decision points the QuantShield KB lists (Go/crypto_api_spec/go_x_crypto_crypto_api_spec.csv)
+# that had no rule. x/crypto is outside Go's API listing: every symbol and argument position
+# below was checked by hand against golang.org/x/crypto v0.58.0's source on 2026-11-09 (the
+# automatic check, as test_rules.py does for the standard library, needs x/crypto vendored).
+# Not added: `hkdf.Key`, which the KB lists but x/crypto does not have (New, Extract, Expand).
+
+[[rule]]
+id = "qcv.go.x.argon2.idkey"
+origin = "qclairvoyance"
+algorithm = "Argon2id"
+kind = "kdf"
+operation = "derive"
+symbols = ["golang.org/x/crypto/argon2.IDKey"]
+note = "IDKey(password, salt []byte, time, memory uint32, threads uint8, keyLen uint32); memory in KiB"
+[[rule.param]]
+arg = 2
+field = "salt_size"
+unit = "bytes"
+decode = "slice_len"
+[[rule.param]]
+arg = 3
+field = "iterations"
+decode = "int"
+[[rule.param]]
+arg = 4
+field = "memory_cost"
+unit = "bytes"
+decode = "kib_bytes"
+[[rule.param]]
+arg = 5
+field = "parallelism"
+decode = "int"
+[[rule.param]]
+arg = 6
+field = "output_size"
+unit = "bytes"
+decode = "int"
+
+[[rule]]
+id = "qcv.go.x.argon2.key"
+origin = "qclairvoyance"
+algorithm = "Argon2i"
+kind = "kdf"
+operation = "derive"
+symbols = ["golang.org/x/crypto/argon2.Key"]
+note = "Key(password, salt []byte, time, memory uint32, threads uint8, keyLen uint32): Argon2i"
+[[rule.param]]
+arg = 2
+field = "salt_size"
+unit = "bytes"
+decode = "slice_len"
+[[rule.param]]
+arg = 3
+field = "iterations"
+decode = "int"
+[[rule.param]]
+arg = 4
+field = "memory_cost"
+unit = "bytes"
+decode = "kib_bytes"
+[[rule.param]]
+arg = 5
+field = "parallelism"
+decode = "int"
+[[rule.param]]
+arg = 6
+field = "output_size"
+unit = "bytes"
+decode = "int"
+
+[[rule]]
+id = "qcv.go.x.bcrypt.generate"
+origin = "qclairvoyance"
+algorithm = "bcrypt"
+kind = "kdf"
+operation = "derive"
+symbols = ["golang.org/x/crypto/bcrypt.GenerateFromPassword"]
+note = "GenerateFromPassword(password []byte, cost int): cost is log2 of the rounds"
+[[rule.param]]
+arg = 2
+field = "iterations"
+decode = "pow2"
+
+[[rule]]
+id = "qcv.go.x.scrypt.key"
+origin = "qclairvoyance"
+algorithm = "scrypt"
+kind = "kdf"
+operation = "derive"
+symbols = ["golang.org/x/crypto/scrypt.Key"]
+note = "Key(password, salt []byte, N, r, p, keyLen int); memory (128 * N * r) needs two arguments: not read yet"
+[[rule.param]]
+arg = 2
+field = "salt_size"
+unit = "bytes"
+decode = "slice_len"
+[[rule.param]]
+arg = 5
+field = "parallelism"
+decode = "int"
+[[rule.param]]
+arg = 6
+field = "output_size"
+unit = "bytes"
+decode = "int"
+
+[[rule]]
+id = "qcv.go.x.chacha20poly1305.new"
+origin = "qclairvoyance"
+algorithm = "ChaCha20-Poly1305"
+kind = "cipher"
+operation = ""
+symbols = ["golang.org/x/crypto/chacha20poly1305.New"]
+implies = { key_size = 256, nonce_size = 12, tag_size = 16 }
+
+[[rule]]
+id = "qcv.go.x.chacha20poly1305.newx"
+origin = "qclairvoyance"
+algorithm = "XChaCha20-Poly1305"
+kind = "cipher"
+operation = ""
+symbols = ["golang.org/x/crypto/chacha20poly1305.NewX"]
+implies = { key_size = 256, nonce_size = 24, tag_size = 16 }
+
+[[rule]]
+id = "qcv.go.x.chacha20.new"
+origin = "qclairvoyance"
+algorithm = "ChaCha20"
+kind = "cipher"
+operation = ""
+symbols = ["golang.org/x/crypto/chacha20.NewUnauthenticatedCipher"]
+note = "NewUnauthenticatedCipher(key, nonce []byte): a 24-byte nonce selects XChaCha20"
+implies = { key_size = 256 }
+[[rule.param]]
+arg = 2
+field = "nonce_size"
+unit = "bytes"
+decode = "slice_len"
+
+[[rule]]
+id = "qcv.go.x.ed25519.generate_key"
+origin = "qclairvoyance"
+algorithm = "Ed25519"
+kind = "signature"
+operation = "keygen"
+symbols = ["golang.org/x/crypto/ed25519.GenerateKey", "golang.org/x/crypto/ed25519.NewKeyFromSeed"]
+
+[[rule]]
+id = "qcv.go.x.nacl_box.generate_key"
+origin = "qclairvoyance"
+algorithm = "X25519"
+kind = "key-agreement"
+operation = "keygen"
+symbols = ["golang.org/x/crypto/nacl/box.GenerateKey"]
+note = "NaCl box: Curve25519 + XSalsa20-Poly1305"
+
+[[rule]]
+id = "qcv.go.x.blake2b.256"
+origin = "qclairvoyance"
+algorithm = "BLAKE2b-256"
+kind = "digest"
+operation = "digest"
+symbols = ["golang.org/x/crypto/blake2b.New256", "golang.org/x/crypto/blake2b.Sum256"]
+
+[[rule]]
+id = "qcv.go.x.blake2b.512"
+origin = "qclairvoyance"
+algorithm = "BLAKE2b-512"
+kind = "digest"
+operation = "digest"
+symbols = ["golang.org/x/crypto/blake2b.New512", "golang.org/x/crypto/blake2b.Sum512"]
+
+[[rule]]
+id = "qcv.go.x.blake2s.256"
+origin = "qclairvoyance"
+algorithm = "BLAKE2s-256"
+kind = "digest"
+operation = "digest"
+symbols = ["golang.org/x/crypto/blake2s.New256", "golang.org/x/crypto/blake2s.Sum256"]
+
+[[rule]]
+id = "qcv.go.x.keccak256"
+origin = "qclairvoyance"
+algorithm = "Keccak-256"
+kind = "digest"
+operation = "digest"
+symbols = ["golang.org/x/crypto/sha3.NewLegacyKeccak256"]
+
+[[rule]]
+id = "qcv.go.x.ripemd160"
+origin = "qclairvoyance"
+algorithm = "RIPEMD-160"
+kind = "digest"
+operation = "digest"
+symbols = ["golang.org/x/crypto/ripemd160.New"]
+
+[[rule]]
+id = "qcv.go.x.md4"
+origin = "qclairvoyance"
+algorithm = "MD4"
+kind = "digest"
+operation = "digest"
+symbols = ["golang.org/x/crypto/md4.New"]
+
+[[rule]]
+id = "qcv.go.x.blowfish"
+origin = "qclairvoyance"
+algorithm = "Blowfish"
+kind = "cipher"
+operation = ""
+symbols = ["golang.org/x/crypto/blowfish.NewCipher"]
+[[rule.param]]
+arg = 1
+field = "key_size"
+unit = "bytes"
+decode = "slice_len"
+
+[[rule]]
+id = "qcv.go.x.twofish"
+origin = "qclairvoyance"
+algorithm = "Twofish"
+kind = "cipher"
+operation = ""
+symbols = ["golang.org/x/crypto/twofish.NewCipher"]
+[[rule.param]]
+arg = 1
+field = "key_size"
+unit = "bytes"
+decode = "slice_len"
+
+[[rule]]
+id = "qcv.go.x.cast5"
+origin = "qclairvoyance"
+algorithm = "CAST5"
+kind = "cipher"
+operation = ""
+symbols = ["golang.org/x/crypto/cast5.NewCipher"]
+implies = { key_size = 128 }
+
+[[rule]]
+id = "qcv.go.x.xts"
+origin = "qclairvoyance"
+kind = "cipher"
+operation = ""
+symbols = ["golang.org/x/crypto/xts.NewCipher"]
+note = "NewCipher(cipherFunc func([]byte) (cipher.Block, error), key []byte): two keys of half the length"
+implies = { mode = "XTS" }
+
+# --- golang-jwt (Go catch-up, 2026-11-09) -----------------------------------------------------
+# The signing method is a package variable (`jwt.SigningMethodPS512`) passed as the first
+# argument; checked against golang-jwt v5.3.1, v4.5.2 and dgrijalva/jwt-go v3.2.0 on 2026-11-09.
+# CryptoFacts.java decompiles these packages' callers (CRYPTO_API).
+
+[[rule]]
+id = "qcv.go.jwt.new_with_claims"
+origin = "qclairvoyance"
+kind = "signature"
+operation = "sign"
+symbols = [
+    "github.com/golang-jwt/jwt/v5.NewWithClaims", "github.com/golang-jwt/jwt/v4.NewWithClaims",
+    "github.com/golang-jwt/jwt.NewWithClaims", "github.com/dgrijalva/jwt-go.NewWithClaims",
+    "github.com/golang-jwt/jwt/v5.New", "github.com/golang-jwt/jwt/v4.New",
+    "github.com/golang-jwt/jwt.New", "github.com/dgrijalva/jwt-go.New",
+]
+note = "NewWithClaims(method SigningMethod, claims Claims, ...) / New(method SigningMethod, ...)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jwt_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jwt_hash"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "jwt_padding"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "jwt_curve"
+
+[[rule]]
+id = "qcv.go.jwt.parse"
+origin = "qclairvoyance"
+kind = "signature"
+operation = "verify"
+symbols = [
+    "github.com/golang-jwt/jwt/v5.Parse", "github.com/golang-jwt/jwt/v4.Parse",
+    "github.com/golang-jwt/jwt.Parse", "github.com/dgrijalva/jwt-go.Parse",
+    "github.com/golang-jwt/jwt/v5.ParseWithClaims", "github.com/golang-jwt/jwt/v4.ParseWithClaims",
+    "github.com/golang-jwt/jwt.ParseWithClaims", "github.com/dgrijalva/jwt-go.ParseWithClaims",
+]
+note = "the accepted algorithms come from the key function or a WithValidMethods option at run time"

@@ -63,6 +63,9 @@ _PERMITTED_LICENCE_MARKERS = (
     # terms -- vendored unmodified with their LICENSE, read only by the generator for API names,
     # argument positions and value sets; nothing EPL-covered is edited, compiled in or shipped.
     "EPL-2.0",
+    # CPython's opcode tables and magic-number history (dossier 0024): the PSF License, a
+    # permissive BSD-style licence; read by the generator only (ast / regular expressions).
+    "PSF-2.0",
 )
 
 # A private source is read from a clone at one commit: `git:<repo>@<40-hex commit>:<path>`.

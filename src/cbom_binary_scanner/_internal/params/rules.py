@@ -38,6 +38,8 @@ RULE_FILES = {
     "c": ("c_rules_openssl.toml", "c_rules_windows.toml", "c_rules_mbedtls.toml", "c_rules.toml"),
     "jvm": ("jvm_rules_pqca.toml", "jvm_rules.toml"),  # JVM and Dalvik (dossier 0023)
     "dotnet": ("dotnet_rules_kb.toml", "dotnet_rules.toml"),  # .NET CIL (dossier 0023)
+    # Python bytecode and source (dossier 0024)
+    "python": ("python_rules_pqca.toml", "python_rules_kb.toml", "python_rules.toml"),
 }
 
 # Header constants a `when = [{arg = 4, const = "..."}]` may name, per language: hand-written
@@ -55,11 +57,16 @@ def _param(raw: dict[str, object], where: str) -> ParamSpec:
         field=str(raw["field"]),
         decode=str(raw.get("decode", "int")),
         unit=str(raw.get("unit", "")),
+        keyword=str(raw.get("keyword", "")),
     )
     _check(spec.field in FIELDS, where, f"unknown field {spec.field!r}")
     _check(_known_decoder(spec.decode), where, f"unknown decoder {spec.decode!r}")
     _check(spec.unit in UNITS, where, f"unknown unit {spec.unit!r}")
-    _check(spec.arg >= 0, where, "arg counts from 1 (0 = receiver)")
+    _check(
+        spec.arg >= 0 or (spec.arg == -1 and bool(spec.keyword)),
+        where,
+        "arg counts from 1 (0 = receiver; -1 = keyword-only, with keyword)",
+    )
     _check(spec.field != "key_size" or bool(spec.unit), where, "key_size needs a unit")
     return spec
 

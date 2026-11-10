@@ -157,3 +157,46 @@ def load_go_api(api_dir: Path) -> GoApi:
             elif tm := _TYPE.match(rest):
                 api.type_kinds.setdefault((pkg, tm.group("type")), tm.group("kind"))
     return api
+
+
+# Knowledge-base decision points whose call has arguments, none of which chooses a parameter
+# the schema records -- and why. Read by scripts/param_api_coverage.py; a call taking no
+# arguments, or only an io.Reader (randomness), needs no entry.
+_CIPHER_FROM_BLOCK = "the cipher and key size come from the Block argument (a linked rule)"
+_MODE_IV = _CIPHER_FROM_BLOCK + "; the IV is one block long"
+_TLS_CONFIG = "the *Config argument is read by the crypto/tls.Config struct rule"
+_SEED = "the seed is fixed at 32 bytes; the call names the algorithm"
+_JWT_PARSE = (
+    "the algorithm comes from the token's header at run time and the key from the Keyfunc; "
+    "the binary holds no value for it"
+)
+NO_PARAMETER: dict[str, str] = {
+    "crypto/cipher.NewGCM": _CIPHER_FROM_BLOCK,
+    "crypto/cipher.NewGCMWithRandomNonce": _CIPHER_FROM_BLOCK,
+    "crypto/cipher.NewCBCEncrypter": _MODE_IV,
+    "crypto/cipher.NewCBCDecrypter": _MODE_IV,
+    "crypto/cipher.NewCTR": _MODE_IV,
+    "crypto/cipher.NewOFB": _MODE_IV,
+    "crypto/cipher.NewCFBEncrypter": _MODE_IV,
+    "crypto/cipher.NewCFBDecrypter": _MODE_IV,
+    "crypto/ed25519.NewKeyFromSeed": _SEED,
+    "golang.org/x/crypto/ed25519.NewKeyFromSeed": _SEED,
+    "crypto/dsa.GenerateKey": "the sizes are in the *PrivateKey's Parameters (GenerateParameters)",
+    "crypto/tls.Dial": _TLS_CONFIG,
+    "crypto/tls.DialWithDialer": _TLS_CONFIG,
+    "crypto/tls.Listen": _TLS_CONFIG,
+    "crypto/tls.Client": _TLS_CONFIG,
+    "crypto/tls.Server": _TLS_CONFIG,
+    "crypto/tls.NewListener": _TLS_CONFIG,
+    "golang.org/x/crypto/chacha20poly1305.New": "the key is fixed at 32 bytes",
+    "golang.org/x/crypto/chacha20poly1305.NewX": "the key is fixed at 32 bytes",
+    "golang.org/x/crypto/blake2b.New256": "the key is an optional MAC key; the size is the name",
+    "golang.org/x/crypto/blake2b.New512": "the key is an optional MAC key; the size is the name",
+    "golang.org/x/crypto/blake2s.New256": "the key is an optional MAC key; the size is the name",
+    "golang.org/x/crypto/cast5.NewCipher": "the key is fixed at 16 bytes",
+    **{
+        f"github.com/golang-jwt/jwt{v}.{f}": _JWT_PARSE
+        for v in ("", "/v4", "/v5")
+        for f in ("Parse", "ParseWithClaims")
+    },
+}

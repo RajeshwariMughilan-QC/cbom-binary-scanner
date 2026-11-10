@@ -3,8 +3,10 @@
 For every rule in force: each named function, method or variable exists in the Go release the
 listing covers; each interface method a glob stands for exists; each argument position exists
 in the function's signature and its Go type suits the decoder (a key size read as a slice's
-length must be a slice); each struct field exists. APIs outside the standard library
-(`golang.org/x/crypto/...`) cannot be checked this way and are returned separately.
+length must be a slice); each struct field exists. Modules outside the standard library
+(golang.org/x/crypto, the JWT libraries) are checked the same way once their vendored source
+is added to the `GoApi` (`go_source_api.add_go_source`); a symbol in a package nothing covers
+is returned separately.
 
 Run by the test suite (tests/_internal/params/test_rules.py), not at scan time.
 """
@@ -28,18 +30,31 @@ _DECODER_TYPES: dict[str, re.Pattern[str]] = {
     "tls_curve_ids": re.compile(r"^\[\]CurveID$"),
     "tls_version": re.compile(r"^uint16$"),
     "tls_cipher_suites": re.compile(r"^\[\]uint16$"),
+    "kib_bytes": re.compile(r"^uint32$"),  # Argon2's memory, in KiB
+    "pow2": re.compile(r"^int$"),  # bcrypt's cost, a log2
+    # A golang-jwt SigningMethod value (the interface, as New/NewWithClaims take it).
+    **{
+        f"jwt_{part}": re.compile(r"^SigningMethod$")
+        for part in ("algorithm", "hash", "padding", "curve")
+    },
 }
 
 
 @dataclass
 class Report:
     problems: list[str] = field(default_factory=list)
-    unverifiable: list[str] = field(default_factory=list)  # outside the standard library
+    unverifiable: list[str] = field(default_factory=list)  # in a package no listing covers
     since: dict[str, str] = field(default_factory=dict)  # rule id -> first Go release
 
 
-def _in_stdlib(symbol: str) -> bool:
-    return symbol.startswith("crypto")
+def _package_of(symbol: str) -> str:
+    """`github.com/golang-jwt/jwt/v5.(*Parser).Parse` -> `github.com/golang-jwt/jwt/v5`."""
+    head, slash, tail = symbol.rpartition("/")
+    return head + slash + tail.split(".", 1)[0]
+
+
+def _covered(symbol: str, api: GoApi) -> bool:
+    return symbol.startswith("crypto") or _package_of(symbol) in api.packages
 
 
 def validate_rules(rules: tuple[Rule, ...], api: GoApi) -> Report:
@@ -47,7 +62,7 @@ def validate_rules(rules: tuple[Rule, ...], api: GoApi) -> Report:
     for rule in rules:
         where = rule.id
         for symbol in rule.symbols:
-            if not _in_stdlib(symbol):
+            if not _covered(symbol, api):
                 report.unverifiable.append(f"{where}: {symbol}")
                 continue
             if symbol in api.variables:
@@ -107,3 +122,4 @@ def validate_rules(rules: tuple[Rule, ...], api: GoApi) -> Report:
                         f"not readable as {field_spec.decode}"
                     )
     return report
+

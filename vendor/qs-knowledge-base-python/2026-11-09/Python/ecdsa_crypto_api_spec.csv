@@ -1,0 +1,17 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.generate,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:810 generate(cls, curve, entropy, hashfunc)",ECDSA,function_name,
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.from_pem,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:931 from_pem(cls, string, hashfunc, valid_curve_encodings)",ECDSA,function_name,
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.from_der,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:983 from_der(cls, string, hashfunc, valid_curve_encodings)",ECDSA,function_name,
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.from_string,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:885 from_string(cls, string, curve, hashfunc)",ECDSA,function_name,
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.from_secret_exponent,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:834 from_secret_exponent(cls, secexp, curve, hashfunc)",ECDSA,function_name,
+ecdsa,ecdsa.VerifyingKey,ecdsa.VerifyingKey.from_pem,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:284 from_pem(cls, string, hashfunc, valid_encodings, valid_curve_encodings)",ECDSA,function_name,
+ecdsa,ecdsa.VerifyingKey,ecdsa.VerifyingKey.from_der,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:326 from_der(cls, string, hashfunc, valid_encodings, valid_curve_encodings)",ECDSA,function_name,
+ecdsa,ecdsa.VerifyingKey,ecdsa.VerifyingKey.from_string,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:219 from_string(cls, string, curve, hashfunc, validate_point, valid_encodings)",ECDSA,function_name,
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.sign,event,,sign,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:1457 sign(self, data, entropy, hashfunc, sigencode, k, allow_truncate)",,,0
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.sign_deterministic,event,,sign,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:1315 sign_deterministic(self, data, hashfunc, sigencode, extra_entropy)",,,0
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.sign_digest,event,,sign,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:1539 sign_digest(self, digest, entropy, sigencode, k, allow_truncate)",,,0
+ecdsa,ecdsa.SigningKey,ecdsa.SigningKey.sign_digest_deterministic,event,,sign,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:1378 sign_digest_deterministic(self, digest, hashfunc, sigencode, extra_entropy, allow_truncate)",,,0
+ecdsa,ecdsa.VerifyingKey,ecdsa.VerifyingKey.verify,event,,verify,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:629 verify(self, signature, data, hashfunc, sigdecode, allow_truncate)",,,0
+ecdsa,ecdsa.VerifyingKey,ecdsa.VerifyingKey.verify_digest,event,,verify,"ecdsa/raw_sources/0.19.2/src/ecdsa/keys.py:687 verify_digest(self, signature, digest, sigdecode, allow_truncate)",,,0
+ecdsa,ecdsa,ecdsa.ECDH,decision_point,factory,,"ecdsa/raw_sources/0.19.2/src/ecdsa/ecdh.py:45 class ECDH(self, curve, private_key, public_key)",ECDH,function_name,
+ecdsa,ecdsa.ECDH,ecdsa.ECDH.generate_sharedsecret_bytes,event,,key_agreement,ecdsa/raw_sources/0.19.2/src/ecdsa/ecdh.py:302 generate_sharedsecret_bytes(self),,,0

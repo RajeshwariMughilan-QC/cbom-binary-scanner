@@ -107,6 +107,21 @@ class CoverageFlag(Enum):
     # A `.class` file routed as MANAGED_JVM whose bytes didn't parse as a
     # well-formed classfile — an honest per-file gap, not a silent skip.
     MANAGED_CLASS_PARSE_FAILED = "managedClassParseFailed"
+    # Python (dossier 0024): a PyInstaller or Nuitka executable was opened (`detail`: its
+    # Python version and what was read); its interpreter's and bundled native libraries'
+    # algorithms are marked runtime-provided.
+    PYTHON_BUNDLE = "pythonBundle"
+    # A `.pyc` (or a bundle) whose magic is a Python this reader does not decode: Python 2
+    # (decision 3) or a 3.x line newer than the decoded range. Recognised, not read.
+    PYTHON_UNSUPPORTED_VERSION = "pythonUnsupportedVersion"
+    # Python bytecode or a bundle whose bytes did not parse (malformed, truncated, over a
+    # limit): `detail` says where. Never a crash, never a guess.
+    PYTHON_PARSE_FAILED = "pythonParseFailed"
+    # A PyInstaller 4.x-5.x `--key` bundle: its PYZ entries are encrypted and not read.
+    PYTHON_ENCRYPTED_ARCHIVE = "pythonEncryptedArchive"
+    # Nuitka: modules compiled to C keep no bytecode; their constants give per-module
+    # candidates (crypto modules and names referenced), not exact call-site values.
+    PYTHON_COMPILED_CANDIDATES = "pythonCompiledCandidates"
     # M5 (composition/library fingerprinting, `_internal/composition/`): a
     # third-party crypto library was identified with a real version string
     # (either a full banner literal, or a bare semver corroborated by a
@@ -254,6 +269,9 @@ class CoverageFlag(Enum):
 COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
     {
         CoverageFlag.TRUNCATED,
+        CoverageFlag.PYTHON_UNSUPPORTED_VERSION,
+        CoverageFlag.PYTHON_PARSE_FAILED,
+        CoverageFlag.PYTHON_ENCRYPTED_ARCHIVE,
         CoverageFlag.GO_BUILDINFO_STRIPPED,
         CoverageFlag.GO_UNRECOGNIZED_CRYPTO_PACKAGE,
         CoverageFlag.PARAMETER_ANALYSIS_FAILED,
@@ -320,6 +338,8 @@ COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.ISO_IMAGE,
         CoverageFlag.RPM_PACKAGE,
         CoverageFlag.DOTNET_SINGLE_FILE_BUNDLE,
+        CoverageFlag.PYTHON_BUNDLE,
+        CoverageFlag.PYTHON_COMPILED_CANDIDATES,
         CoverageFlag.MANAGED_NO_CRYPTO_RESOLVED,
         CoverageFlag.NATIVE_DELEGATION_RESOLVED,
         CoverageFlag.LIBRARY_FINGERPRINT_RESOLVED,

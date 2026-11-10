@@ -59,6 +59,7 @@ jobs:
       - run: python scripts/generate_ciphersuites.py --check
       - run: python scripts/generate_capa_constants.py --check
       - run: python scripts/generate_vocabulary.py --check
+      - run: python scripts/generate_python_tables.py --check
       # Needs corpus/build to regenerate; without it, reports a skip (exit 0).
       - run: python scripts/harvest_symbols.py --check
       - run: python scripts/compile_x1.py --check

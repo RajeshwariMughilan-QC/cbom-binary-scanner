@@ -1,0 +1,9 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+m2crypto,M2Crypto.EVP,M2Crypto.EVP.Cipher,decision_point,factory,,"m2crypto/raw_sources/0.50.0/M2Crypto/EVP.py:116 class Cipher(self, alg, key, iv, op, key_as_bytes, d, salt, i, padding)",,,
+m2crypto,M2Crypto.EVP,M2Crypto.EVP.MessageDigest,decision_point,factory,,"m2crypto/raw_sources/0.50.0/M2Crypto/EVP.py:36 class MessageDigest(self, algo)",,,
+m2crypto,M2Crypto.EVP,M2Crypto.EVP.HMAC,decision_point,factory,,"m2crypto/raw_sources/0.50.0/M2Crypto/EVP.py:79 class HMAC(self, key, algo)",HMAC,function_name,
+m2crypto,M2Crypto.EVP,M2Crypto.EVP.hmac,decision_point,factory,,"m2crypto/raw_sources/0.50.0/M2Crypto/EVP.py:109 hmac(key, data, algo)",HMAC,function_name,
+m2crypto,M2Crypto.EVP,M2Crypto.EVP.pbkdf2,decision_point,kdf,,"m2crypto/raw_sources/0.50.0/M2Crypto/EVP.py:23 pbkdf2(password, salt, iter, keylen)",PBKDF2-SHA-1,function_name,
+m2crypto,M2Crypto.RSA,M2Crypto.RSA.gen_key,decision_point,factory,,"m2crypto/raw_sources/0.50.0/M2Crypto/RSA.py:363 gen_key(bits, e, callback)",RSA,function_name,
+m2crypto,M2Crypto.SSL,M2Crypto.SSL.Context,decision_point,tls,,"m2crypto/raw_sources/0.50.0/M2Crypto/SSL/Context.py:42 class Context(self, protocol, weak_crypto, post_connection_check)",,,
+m2crypto,M2Crypto.SSL.Context,M2Crypto.SSL.Context.set_cipher_list,decision_point,tls,,"m2crypto/raw_sources/0.50.0/M2Crypto/SSL/Context.py:339 set_cipher_list(self, cipher_list)",,,0

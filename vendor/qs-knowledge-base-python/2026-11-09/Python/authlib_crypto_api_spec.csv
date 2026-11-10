@@ -1,0 +1,7 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+authlib,authlib.jose.jwt,authlib.jose.jwt.encode,decision_point,jwt,,"authlib/raw_sources/1.8.0/authlib/jose/rfc7519/jwt.py:53 encode(self, header, payload, key, check)",,,
+authlib,authlib.jose,authlib.jose.JsonWebToken,decision_point,jwt,,"authlib/raw_sources/1.8.0/authlib/jose/rfc7519/jwt.py:20 class JsonWebToken(self, algorithms, private_headers)",,,
+authlib,authlib.jose,authlib.jose.JsonWebSignature,decision_point,jwt,,"authlib/raw_sources/1.8.0/authlib/jose/rfc7515/jws.py:19 class JsonWebSignature(self, algorithms, private_headers)",,,
+authlib,authlib.jose,authlib.jose.JsonWebEncryption,decision_point,jwt,,"authlib/raw_sources/1.8.0/authlib/jose/rfc7516/jwe.py:25 class JsonWebEncryption(self, algorithms, private_headers)",,,
+authlib,authlib.jose.JsonWebSignature,authlib.jose.JsonWebSignature.serialize_compact,decision_point,jwt,,"authlib/raw_sources/1.8.0/authlib/jose/rfc7515/jws.py:52 serialize_compact(self, protected, payload, key)",,,0
+authlib,authlib.jose.JsonWebEncryption,authlib.jose.JsonWebEncryption.serialize_compact,decision_point,jwt,,"authlib/raw_sources/1.8.0/authlib/jose/rfc7516/jwe.py:66 serialize_compact(self, protected, payload, key, sender_key)",,,0

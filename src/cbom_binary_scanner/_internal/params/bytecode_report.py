@@ -17,12 +17,16 @@ single algorithm is passed on; several candidates pass nothing.
 from __future__ import annotations
 
 import dataclasses
+import json
 from collections.abc import Callable, Iterable, Sequence
 
 from cbom_binary_scanner._internal.params.apply import (
     ParamFinding,
     UnclassifiedCall,
     apply_rules,
+    matching_rules,
+    passed_arguments,
+    plain_symbol,
     unclassified_calls,
 )
 from cbom_binary_scanner._internal.params.report import ParameterReport
@@ -53,6 +57,15 @@ def link_algorithms(facts: Sequence[Fact], findings: list[ParamFinding]) -> list
         if fact is None or not finding.algorithm:
             continue
         for site in _sites(fact, "site"):
+            algorithm.setdefault((finding.caller, site), finding.algorithm)
+    # An object passed into a call that has an algorithm belongs to it, unless it has its own:
+    # `Cipher(algorithms.AES(k), modes.GCM(iv))` makes the GCM object's nonce AES's. After the
+    # loop above, so an object's own algorithm always wins.
+    for finding in findings:
+        fact = by_call.get((finding.caller, finding.address))
+        if fact is None or not finding.algorithm:
+            continue
+        for site in _argument_sites(fact):
             algorithm.setdefault((finding.caller, site), finding.algorithm)
     for _ in range(4):  # builder -> spec -> generator chains are a few steps deep
         changed = False
@@ -134,6 +147,38 @@ def build_bytecode_report(
     rules = load_rules(language)
     findings = one_site_per_call(link_algorithms(facts, apply_rules(facts, rules)))
     unclassified: list[UnclassifiedCall] = unclassified_calls(facts, rules, is_api)
+    # A rule reads an argument the call passes, yet nothing came of it: the binary does not fix
+    # the value (`hashlib.new(sys.argv[1])`, `Cipher.getInstance(name)`). With no finding the
+    # call would vanish; listed with its raw arguments, as a call no rule reads is.
+    found = {(f.caller, f.address) for f in findings}
+    made_by_rule = {  # objects a rule-read call made: what they carry is read at that call
+        (str(fact.get("caller", "")), site)
+        for fact in facts
+        if matching_rules(fact, rules)
+        for site in _sites(fact, "site")
+    }
+    for fact in facts:
+        callee = fact.get("callee")
+        key = (str(fact.get("caller", "")), str(fact.get("address", "")))
+        if not isinstance(callee, str) or key in found:
+            continue
+        unread = [
+            values
+            for values in passed_arguments(fact, rules)
+            if not values
+            or not all(
+                (key[0], v["site"]) in made_by_rule if "site" in v else "call" in v for v in values
+            )
+        ]
+        if unread:
+            unclassified.append(
+                UnclassifiedCall(
+                    symbol=plain_symbol(callee),
+                    caller=key[0],
+                    address=key[1],
+                    raw=json.dumps(fact.get("args", [])),
+                )
+            )
     return ParameterReport(
         file=file,
         engine="bytecode",

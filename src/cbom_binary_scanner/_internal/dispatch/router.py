@@ -16,6 +16,8 @@ from pathlib import Path
 
 from cbom_binary_scanner._internal.dispatch.pe import PeManagedStatus, classify_pe
 from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord
+from cbom_binary_scanner._internal.python.magic import classify as classify_pyc_magic
+from cbom_binary_scanner._internal.python.source import MAX_SOURCE_BYTES, classify_source
 
 _MAGIC_READ_SIZE = 8
 # Bounded scan window for marker-string heuristics (Go/Rust/GraalVM) and for
@@ -53,6 +55,7 @@ class AnalyzerTarget(Enum):
     MANAGED_JVM = "managed_jvm"
     MANAGED_DOTNET = "managed_dotnet"
     MANAGED_DEX = "managed_dex"
+    MANAGED_PYTHON = "managed_python"  # .pyc bytecode or a .py script (dossier 0024)
     NATIVE = "native"
 
 
@@ -192,6 +195,25 @@ def route(path: Path, *, display_name: str | None = None) -> WorkPlan:
         return _route_native(
             path, reason="Unix ar archive (static library, .a) — scanned as native"
         )
+
+    pyc = classify_pyc_magic(head[:4])
+    if pyc is not None:
+        version = f"{pyc.version[0]}.{pyc.version[1]}"
+        return WorkPlan(
+            (AnalyzerTarget.MANAGED_PYTHON,),
+            reason=(
+                f"Python bytecode (.pyc magic {pyc.magic}, Python {version}, {pyc.status.value})"
+            ),
+        )
+
+    if path.stat().st_size <= MAX_SOURCE_BYTES:
+        name = display_name or path.name
+        verdict = classify_source(path.read_bytes(), name.rsplit("/", 1)[-1])
+        if verdict.is_python:
+            return WorkPlan(
+                (AnalyzerTarget.MANAGED_PYTHON,),
+                reason="Python source (a python shebang, or text that compiles; dossier 0024)",
+            )
 
     return WorkPlan(
         (),

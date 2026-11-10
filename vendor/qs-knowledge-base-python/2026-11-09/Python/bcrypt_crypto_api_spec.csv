@@ -1,0 +1,5 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+bcrypt,bcrypt,bcrypt.hashpw,event,,password_hash,"bcrypt/raw_sources/5.0.0/src/bcrypt/__init__.pyi:2 hashpw(password, salt)",bcrypt,function_name,
+bcrypt,bcrypt,bcrypt.gensalt,decision_point,kdf,,"bcrypt/raw_sources/5.0.0/src/bcrypt/__init__.pyi:1 gensalt(rounds, prefix)",bcrypt,function_name,
+bcrypt,bcrypt,bcrypt.checkpw,event,,password_verify,"bcrypt/raw_sources/5.0.0/src/bcrypt/__init__.pyi:3 checkpw(password, hashed_password)",bcrypt,function_name,
+bcrypt,bcrypt,bcrypt.kdf,decision_point,kdf,,"bcrypt/raw_sources/5.0.0/src/bcrypt/__init__.pyi:4 kdf(password, salt, desired_key_bytes, rounds, ignore_few_rounds)",bcrypt-pbkdf,function_name,

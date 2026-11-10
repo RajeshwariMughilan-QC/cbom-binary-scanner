@@ -594,9 +594,13 @@ public class CryptoFacts extends GhidraScript {
     }
 
     static final java.util.regex.Pattern CRYPTO_API =
-        java.util.regex.Pattern.compile("^(crypto(/(?!internal/)[\\w/]+)?|golang\\.org/x/crypto/[\\w/]+)\\..*");
+        java.util.regex.Pattern.compile("^(crypto(/(?!internal/)[\\w/]+)?|golang\\.org/x/crypto/[\\w/]+"
+            + "|github\\.com/golang-jwt/jwt(/v\\d+)?|github\\.com/dgrijalva/jwt-go(/v\\d+)?)\\..*");
+    // JWT libraries choose the signing algorithm (dossier 0019 catch-up): their callers are the
+    // application, their own code is not.
     static final java.util.regex.Pattern CRYPTO_IMPL =
-        java.util.regex.Pattern.compile("^(crypto[./]|golang\\.org/x/crypto/|vendor/golang\\.org/x/crypto/).*");
+        java.util.regex.Pattern.compile("^(crypto[./]|golang\\.org/x/crypto/|vendor/golang\\.org/x/crypto/"
+            + "|github\\.com/golang-jwt/|github\\.com/dgrijalva/jwt-go).*");
 
     /** Functions that call crypto API or reference a watched struct's type descriptor. */
     Set<Function> cryptoCallers(Set<String> watched) {

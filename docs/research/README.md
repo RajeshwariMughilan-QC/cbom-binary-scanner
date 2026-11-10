@@ -140,3 +140,15 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
   Android, .NET from existing knowledge bases (sonar-cryptography Java rules, CrySL, CodeQL JCA, the
   QuantShield KB): bytecode facts through the shared rules engine, same call_sites as Go and C. JCA +
   Android: 0 unexplained gaps; bench 98 sites: padding 22/22, hash 11/11, mode 10/10, 0 wrong.
+- [0024 — Python: scripts, bytecode, PyInstaller, Nuitka](0024-python-scripts-bytecode-pyinstaller-nuitka.md)
+  — plan approved 2026-11-09, in progress. Own bounds-checked marshal reader and per-version opcode
+  tables generated from CPython (PSF-2.0; every GPL bytecode tool rejected), `.py` / `.pyc`
+  (3.0-3.15) / PyInstaller / Nuitka facts through the shared rules engine; rules from the KB's
+  Python folder and sonar-cryptography's Python rules. Reader vs each interpreter's own `dis`
+  over its stdlib: 0 disagreements. Integration notes: `0024-integration-notes.md`.
+- [0025 — C call-site parameters, liboqs](0025-c-liboqs-call-site-parameters.md) — plan approved
+  2026-11-09: string-keyed post-quantum KEM / signature names (`OQS_KEM_new("ML-KEM-768")`),
+  per-algorithm exports and the oqs-provider route, with release families for meaning.
+- [0026 — C call-site parameters, libsodium and libargon2](0026-c-libsodium-libargon2-call-site-parameters.md)
+  — plan approved 2026-11-09: algorithm from the import name, password-hash costs
+  (`opslimit` / `memlimit`, Argon2 `t_cost` / `m_cost` / parallelism) read at the call.

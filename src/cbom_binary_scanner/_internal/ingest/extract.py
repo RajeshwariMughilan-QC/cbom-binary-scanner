@@ -17,6 +17,7 @@ Safety:
 
 from __future__ import annotations
 
+import dataclasses
 import importlib.util
 import io
 import json
@@ -39,6 +40,7 @@ from cbom_binary_scanner._internal.ingest.dotnet_bundle import (
     entry_bytes,
     read_bundle,
 )
+from cbom_binary_scanner._internal.ingest.python_bundle import bundle_parts, iter_parts
 
 _ZIP_MAGIC = b"PK\x03\x04"
 _ZIP_EMPTY_MAGIC = b"PK\x05\x06"  # an empty zip archive's local-file-header-less magic
@@ -76,6 +78,10 @@ class ExtractedFile:
     containment: ContainmentChain
     local_path: Path
     size_bytes: int
+    # Python bundles (dossier 0024): "pyinstaller" / "nuitka" on the executable and every part
+    # of it; `module` is a bundled .pyc's dotted module name.
+    runtime: str = ""
+    module: str = ""
 
 
 @dataclass(frozen=True)
@@ -963,6 +969,65 @@ def _extract_dotnet_bundle(
     return results
 
 
+_PYTHON_BUNDLE_MAX_BYTES = 1024**3  # an executable larger than this is not opened as a bundle
+
+
+def _extract_python_bundle(
+    path: Path,
+    chain: ContainmentChain,
+    budget: _Budget,
+    out_dir: Path,
+    depth: int,
+) -> list[ExtractedFile]:
+    """The executable (marked) and every part of its PyInstaller / Nuitka bundle (dossier
+    0024): module pycs, bundled native libraries and data files, each recursed into."""
+    size = path.stat().st_size
+    if size > _PYTHON_BUNDLE_MAX_BYTES:
+        return []
+    parts = bundle_parts(path.read_bytes())
+    if parts is None:
+        return []
+    results = [ExtractedFile(chain, path, size, runtime=parts.kind)]
+    for part, content in iter_parts(parts):
+        part_chain = chain.descend(part.name)
+        if not budget.charge(len(content)):
+            break
+        if len(content) > budget.limits.max_entry_bytes:
+            budget.coverage.append(
+                CoverageRecord(
+                    CoverageFlag.TRUNCATED,
+                    detail=f"entry exceeds max_entry_bytes: {part_chain.render()}",
+                )
+            )
+            continue
+        written = _write_member(io.BytesIO(content), budget, out_dir, len(content))
+        member = ExtractedFile(part_chain, written, len(content), parts.kind, part.module)
+        if part.module:
+            results.append(member)
+        else:
+            results.extend(
+                dataclasses.replace(f, runtime=parts.kind)
+                for f in _member_and_contents(member, budget, out_dir, depth + 1)
+            )
+    budget.coverage.append(CoverageRecord(CoverageFlag.PYTHON_BUNDLE, detail=parts.detail))
+    if parts.encrypted:
+        budget.coverage.append(
+            CoverageRecord(
+                CoverageFlag.PYTHON_ENCRYPTED_ARCHIVE,
+                detail=f"{chain.render()}: encrypted PYZ entries are not read",
+            )
+        )
+    if parts.problems:
+        shown = "; ".join(parts.problems[:5])
+        more = f" (+{len(parts.problems) - 5} more)" if len(parts.problems) > 5 else ""
+        budget.coverage.append(
+            CoverageRecord(
+                CoverageFlag.PYTHON_PARSE_FAILED, detail=f"{chain.render()}: {shown}{more}"
+            )
+        )
+    return results
+
+
 def _maybe_recurse(
     path: Path,
     chain: ContainmentChain,
@@ -1000,6 +1065,9 @@ def _maybe_recurse(
     if _looks_like_executable(head):
         # An executable is never a tar, and its payload, if any, is a bundle.
         bundled = _extract_dotnet_bundle(path, chain, budget, out_dir, depth)
+        if bundled:
+            return bundled
+        bundled = _extract_python_bundle(path, chain, budget, out_dir, depth)
         if bundled:
             return bundled
     elif tarfile.is_tarfile(path):

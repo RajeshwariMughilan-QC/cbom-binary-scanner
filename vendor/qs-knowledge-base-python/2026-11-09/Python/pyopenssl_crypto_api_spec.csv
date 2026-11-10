@@ -1,0 +1,9 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+pyopenssl,OpenSSL.SSL,OpenSSL.SSL.Context,decision_point,tls,,"pyopenssl/raw_sources/26.4.0/src/OpenSSL/SSL.py:878 class Context(self, method)",,,
+pyopenssl,OpenSSL.SSL.Context,OpenSSL.SSL.Context.set_min_proto_version,decision_point,tls,,"pyopenssl/raw_sources/26.4.0/src/OpenSSL/SSL.py:954 set_min_proto_version(self, version)",,,0
+pyopenssl,OpenSSL.SSL.Context,OpenSSL.SSL.Context.set_max_proto_version,decision_point,tls,,"pyopenssl/raw_sources/26.4.0/src/OpenSSL/SSL.py:968 set_max_proto_version(self, version)",,,0
+pyopenssl,OpenSSL.SSL.Context,OpenSSL.SSL.Context.set_cipher_list,decision_point,tls,,"pyopenssl/raw_sources/26.4.0/src/OpenSSL/SSL.py:1500 set_cipher_list(self, cipher_list)",,,0
+pyopenssl,OpenSSL.SSL.Context,OpenSSL.SSL.Context.set_tls13_ciphersuites,decision_point,tls,,"pyopenssl/raw_sources/26.4.0/src/OpenSSL/SSL.py:1523 set_tls13_ciphersuites(self, ciphersuites)",,,0
+pyopenssl,OpenSSL.SSL,OpenSSL.SSL.Connection,decision_point,tls,,"pyopenssl/raw_sources/26.4.0/src/OpenSSL/SSL.py:1970 class Connection(self, context, socket)",,,1
+pyopenssl,OpenSSL.SSL.Connection,OpenSSL.SSL.Connection.do_handshake,event,,tls_handshake,pyopenssl/raw_sources/26.4.0/src/OpenSSL/SSL.py:2478 do_handshake(self),,,0
+pyopenssl,OpenSSL.crypto.PKey,OpenSSL.crypto.PKey.generate_key,decision_point,factory,,"pyopenssl/raw_sources/26.4.0/src/OpenSSL/crypto.py:335 generate_key(self, type, bits)",,,0

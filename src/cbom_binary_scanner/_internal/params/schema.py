@@ -28,6 +28,13 @@ C (dossier 0020), the same schema:
 Every Go rule is validated against Go's own API listing (`vendor/go-crypto-api`) by
 `params/validate.py`: the function must exist, the argument position must exist, and its Go
 type must suit the decoder.
+
+Python (dossier 0024), the same schema: `python_rules_pqca.toml` (GENERATED from
+sonar-cryptography's Python rules), `python_rules_kb.toml` (GENERATED from the knowledge base's
+Python decision points) and `python_rules.toml` (written here). Symbols are dotted names as the
+bytecode resolves them (`cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key`);
+a method on an object a call made is `<maker>.<method>`; an attribute assignment is a `store`
+fact on `<owner>.<attribute>=` (`ssl.SSLContext.minimum_version=`), its value argument 1.
 """
 
 from __future__ import annotations
@@ -53,6 +60,10 @@ FIELDS = frozenset(
         "cipher_suites",
         "algorithm",  # an argument that names the algorithm: EVP_CIPHER_fetch(NULL, "AES-256-GCM")
         "parameter_set",  # a named parameter set: LMS_SHA256_M32_H10, LMOTS_SHA256_N32_W8
+        # Password-hash / KDF costs beyond the iteration count (dossier 0024, decision 8):
+        # scrypt's block size r and Argon2's memory in KiB; scrypt's p and Argon2's lanes.
+        "memory_cost",
+        "parallelism",
     }
 )
 
@@ -63,6 +74,12 @@ DECODERS = frozenset(
     {
         "int",  # the value itself
         "slice_len",  # a Go slice argument: its length
+        "kib_bytes",  # a memory size in KiB (Argon2) -> bytes
+        "pow2",  # a log2 cost (bcrypt) -> rounds
+        "jwt_algorithm",  # a golang-jwt SigningMethod variable -> algorithm (PS512 -> RSA)
+        "jwt_hash",  # ... its hash (SHA-512)
+        "jwt_padding",  # ... its RSA padding (PSS, PKCS1v15)
+        "jwt_curve",  # ... its curve (ES384 -> P-384)
         "crypto_hash",  # a crypto.Hash number -> hash name (5 -> SHA-256)
         "hash_func",  # a hash constructor passed as a value (sha256.New) -> hash name
         "curve_value",  # an elliptic.Curve / ecdh.Curve value -> curve name
@@ -150,6 +167,20 @@ DECODERS = frozenset(
         "dotnet_tls_protocols",  # SslProtocols / SecurityProtocolType flags -> TLS 1.x
         "dotnet_length",  # a count or a byte[]'s length
         "dotnet_algorithm_name",  # a CryptoConfig name -> algorithm
+        # Python (dossier 0024); params/python_decode.py. Values from python/facts.py:
+        # {"int"}, {"str"}, {"len"} (a bytes constant), {"name": "Crypto.Cipher.AES.MODE_GCM"}
+        # (a dotted constant), {"call": "...hashes.SHA256"} (an object a call made).
+        "py_int",  # an int constant
+        "py_len",  # a bytes constant's length
+        "py_symbol",  # a dotted constant -> what it stands for (the KB's constants table)
+        "py_hash",  # "sha256", hashlib.sha256, hashes.SHA256(), Crypto.Hash.SHA256 -> SHA-256
+        "py_curve",  # "P-256", "secp256r1", ec.SECP256R1() -> P-256
+        "py_mode",  # AES.MODE_GCM, modes.GCM(...) -> GCM
+        "py_object",  # an object a call made -> that call's rule's algorithm (algorithms.AES)
+        "py_tls",  # ssl.TLSVersion.TLSv1_2, ssl.PROTOCOL_TLSv1_2, SSL.TLS1_2_VERSION -> TLS 1.2
+        "jose_alg",  # a JOSE "alg" name (RS256, ES384, HS256, EdDSA, RSA-OAEP-256) -> algorithm
+        "oqs_mechanism",  # a liboqs mechanism name ("ML-KEM-768") -> as written
+        "py_name",  # a library's own algorithm name ("bcrypt", key_type="RSA") -> as written
     }
 )
 
@@ -186,6 +217,9 @@ class ParamSpec:
     field: str
     decode: str = "int"
     unit: str = ""
+    # Python (dossier 0024): the parameter's name. A call that passed it by keyword is read
+    # there first (`kwargs`), else at position `arg`; `arg = -1` is keyword-only.
+    keyword: str = ""
 
 
 @dataclass(frozen=True)

@@ -11,6 +11,12 @@ Facts are JSON lines, one per call or per struct value, written by
 `args` is in the order the engine sees the call: a method's receiver first, a generic
 instantiation's hidden dictionary before the Go parameters. Both are accounted for here, so a
 rule's `arg` always counts the Go signature's own parameters.
+
+Python facts (`python/facts.py`, dossier 0024) carry `"lang": "python"`: `args` are the
+positional arguments only (no receiver, no dictionary) and `kwargs` the keyword ones; a
+parameter with a `keyword` is read from `kwargs` first. An attribute store
+(`"kind": "store"`, callee `ssl.SSLContext.minimum_version=`) is read like a call whose one
+argument is the stored value.
 """
 
 from __future__ import annotations
@@ -23,7 +29,7 @@ from dataclasses import dataclass
 from cbom_binary_scanner._internal.params.decode import Decoded, Value, as_c_int, decode
 from cbom_binary_scanner._internal.params.go_constants_generated import TLS_DEFAULT_GROUPS
 from cbom_binary_scanner._internal.params.rules import RuleSet
-from cbom_binary_scanner._internal.params.schema import Rule
+from cbom_binary_scanner._internal.params.schema import ParamSpec, Rule
 
 _GENERIC = re.compile(r"\[[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*\]")
 
@@ -73,15 +79,50 @@ def has_receiver(symbol: str) -> bool:
     return last.count(".") >= 2
 
 
-def _offset(callee: str, plain: str) -> int:
+def _offset(callee: str, plain: str, call: dict[str, object] | None = None) -> int:
     """Arguments before the signature's own: a generic instantiation's dictionary (the
-    callee carries `[...]`), then a method's receiver."""
+    callee carries `[...]`), then a method's receiver. Python facts list neither."""
+    if call is not None and call.get("lang") == "python":
+        return 0
     return (1 if _GENERIC.search(callee) else 0) + (1 if has_receiver(plain) else 0)
+
+
+def _spec_values(
+    call: dict[str, object], spec: ParamSpec, args: list[list[Value]], offset: int
+) -> list[Value]:
+    """The values of the argument a parameter spec names: by keyword where the call passed it
+    so (Python), else by position."""
+    kwargs = call.get("kwargs")
+    if spec.keyword and isinstance(kwargs, dict) and spec.keyword in kwargs:
+        values = kwargs[spec.keyword]
+        return values if isinstance(values, list) else []
+    if spec.arg < 1:
+        return []
+    index = spec.arg - 1 + offset
+    return args[index] if index < len(args) else []
 
 
 def _arguments(call: dict[str, object]) -> list[list[Value]]:
     args = call.get("args", [])
     return args if isinstance(args, list) else []
+
+
+def passed_arguments(call: dict[str, object], rules: RuleSet) -> list[list[Value]]:
+    """The values of every argument a matching rule reads and the call passes (an empty list:
+    passed, value not known). Used to report a decision point whose choice the binary does not
+    fix (`hashlib.new(sys.argv[1])`) instead of dropping it."""
+    callee = str(call.get("callee", ""))
+    plain = plain_symbol(callee)
+    offset = _offset(callee, plain, call)
+    args = _arguments(call)
+    kwargs = call.get("kwargs")
+    out = []
+    for rule in matching_rules(call, rules):
+        for spec in rule.params:
+            by_keyword = spec.keyword and isinstance(kwargs, dict) and spec.keyword in kwargs
+            if by_keyword or (spec.arg > 0 and spec.arg - 1 + offset < len(args)):
+                out.append(_spec_values(call, spec, args, offset))
+    return out
 
 
 def _holds(call: dict[str, object], rule: Rule) -> bool:
@@ -131,12 +172,11 @@ def _from_call(call: dict[str, object], rule: Rule, rules: RuleSet) -> Iterable[
     callee = str(call["callee"])
     plain = plain_symbol(callee)
     args = _arguments(call)
-    offset = _offset(callee, plain)
+    offset = _offset(callee, plain, call)
     algorithm = rule.algorithm
     for spec in rule.params:  # an argument that names the algorithm, when it names one
-        if spec.field == "algorithm" and spec.arg > 0:
-            index = spec.arg - 1 + offset
-            named = decode(spec.decode, args[index] if index < len(args) else [], rules)
+        if spec.field == "algorithm" and (spec.arg > 0 or spec.keyword):
+            named = decode(spec.decode, _spec_values(call, spec, args, offset), rules)
             if len(named) == 1:
                 algorithm = str(named[0])
     common: dict[str, str] = {
@@ -156,15 +196,14 @@ def _from_call(call: dict[str, object], rule: Rule, rules: RuleSet) -> Iterable[
     for field, value in rule.implies:
         yield ParamFinding(**common, field=field, values=(value,), unit="", source="implied")
     for spec in rule.params:
-        if spec.arg == 0:
+        if spec.arg == 0 and not spec.keyword:
             # The receiver: its value, or -- for an interface method -- the concrete method's own
             # name (`(*x25519Curve).GenerateKey` is X25519 whatever the receiver holds).
             values: list[Value] = (args[0] if has_receiver(plain) and args else []) + [
                 {"sym": callee}
             ]
         else:
-            index = spec.arg - 1 + offset
-            values = args[index] if index < len(args) else []
+            values = _spec_values(call, spec, args, offset)
         decoded = decode(spec.decode, values, rules)
         if decoded:
             yield ParamFinding(
@@ -241,7 +280,7 @@ def _linked(
             continue
         callee = str(fact["callee"])
         plain = plain_symbol(callee)
-        offset = _offset(callee, plain)
+        offset = _offset(callee, plain, fact)
         args = _arguments(fact)
         caller = str(fact.get("caller", ""))
         for link in rule.links:
@@ -313,3 +352,4 @@ def unclassified_calls(
                 )
             )
     return out
+

@@ -27,6 +27,7 @@ generated:
 	python scripts/generate_ciphersuites.py --check
 	python scripts/generate_capa_constants.py --check
 	python scripts/generate_vocabulary.py --check
+	python scripts/generate_python_tables.py --check
 	python scripts/harvest_symbols.py --check
 	python scripts/compile_x1.py --check
 

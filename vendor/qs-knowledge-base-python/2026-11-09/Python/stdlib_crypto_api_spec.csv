@@ -1,0 +1,32 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+stdlib,hashlib,hashlib.md5,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:69 openssl_md5(data, *, usedforsecurity, string)",MD5,function_name,
+stdlib,hashlib,hashlib.sha1,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:72 openssl_sha1(data, *, usedforsecurity, string)",SHA-1,function_name,
+stdlib,hashlib,hashlib.sha224,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:75 openssl_sha224(data, *, usedforsecurity, string)",SHA-224,function_name,
+stdlib,hashlib,hashlib.sha256,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:78 openssl_sha256(data, *, usedforsecurity, string)",SHA-256,function_name,
+stdlib,hashlib,hashlib.sha384,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:81 openssl_sha384(data, *, usedforsecurity, string)",SHA-384,function_name,
+stdlib,hashlib,hashlib.sha512,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:84 openssl_sha512(data, *, usedforsecurity, string)",SHA-512,function_name,
+stdlib,hashlib,hashlib.sha3_224,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:87 openssl_sha3_224(data, *, usedforsecurity, string)",SHA3-224,function_name,
+stdlib,hashlib,hashlib.sha3_256,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:90 openssl_sha3_256(data, *, usedforsecurity, string)",SHA3-256,function_name,
+stdlib,hashlib,hashlib.sha3_384,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:93 openssl_sha3_384(data, *, usedforsecurity, string)",SHA3-384,function_name,
+stdlib,hashlib,hashlib.sha3_512,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:96 openssl_sha3_512(data, *, usedforsecurity, string)",SHA3-512,function_name,
+stdlib,hashlib,hashlib.blake2b,decision_point,factory,,re-export of _blake2.blake2b (alias in this library),BLAKE2b,function_name,
+stdlib,hashlib,hashlib.blake2s,decision_point,factory,,re-export of _blake2.blake2s (alias in this library),BLAKE2s,function_name,
+stdlib,hashlib,hashlib.shake_128,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:99 openssl_shake_128(data, *, usedforsecurity, string)",SHAKE128,function_name,
+stdlib,hashlib,hashlib.shake_256,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:102 openssl_shake_256(data, *, usedforsecurity, string)",SHAKE256,function_name,
+stdlib,hashlib,hashlib.new,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/hashlib.pyi:92 new(name, data, *, usedforsecurity)",,,
+stdlib,hashlib,hashlib.pbkdf2_hmac,decision_point,kdf,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:122 pbkdf2_hmac(hash_name, password, salt, iterations, dklen)",PBKDF2,function_name,
+stdlib,hashlib,hashlib.scrypt,decision_point,kdf,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:125 scrypt(password, *, salt, n, r, p, maxmem, dklen)",scrypt,function_name,
+stdlib,hashlib._Hash,hashlib._Hash.update,event,,digest,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:36 update(self, obj)",,,0
+stdlib,hashlib._Hash,hashlib._Hash.digest,event,,digest,stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:34 digest(self),,,0
+stdlib,hashlib._Hash,hashlib._Hash.hexdigest,event,,digest,stdlib/raw_sources/typeshed-2026-10-08/stdlib/_hashlib.pyi:35 hexdigest(self),,,0
+stdlib,hmac,hmac.new,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/hmac.pyi:17 new(key, msg, digestmod)",HMAC,function_name,
+stdlib,hmac,hmac.HMAC,decision_point,factory,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/hmac.pyi:21 class HMAC(self, key, msg, digestmod)",HMAC,function_name,
+stdlib,hmac,hmac.digest,event,,mac,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/hmac.pyi:33 digest(key, msg, digest)",HMAC,function_name,
+stdlib,secrets,secrets.token_bytes,event,,random,stdlib/raw_sources/typeshed-2026-10-08/stdlib/secrets.pyi:15 token_bytes(nbytes),,,
+stdlib,secrets,secrets.token_hex,event,,random,stdlib/raw_sources/typeshed-2026-10-08/stdlib/secrets.pyi:16 token_hex(nbytes),,,
+stdlib,secrets,secrets.token_urlsafe,event,,random,stdlib/raw_sources/typeshed-2026-10-08/stdlib/secrets.pyi:17 token_urlsafe(nbytes),,,
+stdlib,os,os.urandom,event,,random,stdlib/raw_sources/typeshed-2026-10-08/stdlib/os/__init__.pyi:1759 urandom(size),,,
+stdlib,ssl,ssl.SSLContext,decision_point,tls,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/ssl.pyi:374 class SSLContext(cls, protocol, *args, **kwargs)",,,
+stdlib,ssl,ssl.create_default_context,decision_point,tls,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/ssl.pyi:447 create_default_context(purpose, *, cafile, capath, cadata)",TLS,function_name,
+stdlib,ssl.SSLContext,ssl.SSLContext.set_ciphers,decision_point,tls,,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/ssl.pyi:422 set_ciphers(self, cipherlist)",,,0
+stdlib,ssl.SSLContext,ssl.SSLContext.wrap_socket,event,,tls_handshake,"stdlib/raw_sources/typeshed-2026-10-08/stdlib/ssl.pyi:429 wrap_socket(self, sock, server_side, do_handshake_on_connect, suppress_ragged_eofs, server_hostname, session)",,,0

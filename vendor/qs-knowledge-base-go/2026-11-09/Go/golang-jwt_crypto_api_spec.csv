@@ -1,0 +1,13 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+golang-jwt,github.com/golang-jwt/jwt/v4,github.com/golang-jwt/jwt/v4.NewWithClaims,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,github.com/golang-jwt/jwt/v4,github.com/golang-jwt/jwt/v4.New,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,github.com/golang-jwt/jwt/v4,github.com/golang-jwt/jwt/v4.Parse,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,github.com/golang-jwt/jwt/v4,github.com/golang-jwt/jwt/v4.ParseWithClaims,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,github.com/golang-jwt/jwt/v5,github.com/golang-jwt/jwt/v5.NewWithClaims,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,github.com/golang-jwt/jwt/v5,github.com/golang-jwt/jwt/v5.New,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,github.com/golang-jwt/jwt/v5,github.com/golang-jwt/jwt/v5.Parse,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,github.com/golang-jwt/jwt/v5,github.com/golang-jwt/jwt/v5.ParseWithClaims,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,jwt,jwt.NewWithClaims,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,jwt,jwt.New,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,jwt,jwt.Parse,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,
+golang-jwt,jwt,jwt.ParseWithClaims,decision_point,jwt,,the signing method is a constant (jwt.SigningMethodHS256),,,

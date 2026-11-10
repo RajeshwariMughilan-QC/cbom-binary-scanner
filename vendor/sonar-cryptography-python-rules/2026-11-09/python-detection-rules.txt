@@ -1,0 +1,1856 @@
+==== python/src/main/java/com/ibm/plugin/rules/detection/PythonBaseDetectionRule.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection;
+
+import com.ibm.common.IObserver;
+import com.ibm.engine.detection.Finding;
+import com.ibm.engine.executive.DetectionExecutive;
+import com.ibm.engine.language.python.PythonScanContext;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.RuleSets;
+import com.ibm.mapper.model.INode;
+import com.ibm.mapper.reorganizer.IReorganizerRule;
+import com.ibm.plugin.PythonAggregator;
+import com.ibm.plugin.translation.PythonTranslationProcess;
+import com.ibm.plugin.translation.reorganizer.PythonReorganizerRules;
+import com.ibm.rules.IReportableDetectionRule;
+import com.ibm.rules.issue.Issue;
+import java.util.Collections;
+import java.util.List;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.PythonCheck;
+import org.sonar.plugins.python.api.PythonVisitorCheck;
+import org.sonar.plugins.python.api.PythonVisitorContext;
+import org.sonar.plugins.python.api.symbols.Symbol;
+import org.sonar.plugins.python.api.tree.CallExpression;
+import org.sonar.plugins.python.api.tree.Tree;
+
+public abstract class PythonBaseDetectionRule extends PythonVisitorCheck
+        implements IObserver<Finding<PythonCheck, Tree, Symbol, PythonVisitorContext>>,
+                IReportableDetectionRule<Tree> {
+
+    private final boolean isInventory;
+    @Nonnull protected final PythonTranslationProcess pythonTranslationProcess;
+    @Nonnull protected final List<IDetectionRule<Tree>> detectionRules;
+
+    protected PythonBaseDetectionRule() {
+        this.isInventory = false;
+        this.detectionRules = RuleSets.rulesOf(PythonDetectionRules.class);
+        this.pythonTranslationProcess =
+                new PythonTranslationProcess(PythonReorganizerRules.rules());
+    }
+
+    protected PythonBaseDetectionRule(
+            final boolean isInventory,
+            @Nonnull List<IDetectionRule<Tree>> detectionRules,
+            @Nonnull List<IReorganizerRule> reorganizerRules) {
+        this.isInventory = isInventory;
+        this.detectionRules = detectionRules;
+        this.pythonTranslationProcess = new PythonTranslationProcess(reorganizerRules);
+    }
+
+    @Override
+    public void visitCallExpression(@Nonnull CallExpression tree) {
+        detectionRules.forEach(
+                rule -> {
+                    DetectionExecutive<PythonCheck, Tree, Symbol, PythonVisitorContext>
+                            detectionExecutive =
+                                    PythonAggregator.getLanguageSupport()
+                                            .createDetectionExecutive(
+                                                    tree,
+                                                    rule,
+                                                    new PythonScanContext(this.getContext()));
+                    detectionExecutive.subscribe(this);
+                    detectionExecutive.start();
+                });
+        super.visitCallExpression(tree); // Necessary to visit children nodes of this CallExpression
+    }
+
+    /**
+     * Updates the output file with the translated nodes resulting from a finding.
+     *
+     * @param finding A finding containing detection store information.
+     */
+    @Override
+    public void update(@Nonnull Finding<PythonCheck, Tree, Symbol, PythonVisitorContext> finding) {
+        List<INode> nodes = pythonTranslationProcess.initiate(finding.detectionStore());
+        if (isInventory) {
+            PythonAggregator.addNodes(nodes);
+        }
+        // report
+        this.report(finding.getMarkerTree(), nodes)
+                .forEach(
+                        issue ->
+                                finding.detectionStore()
+                                        .getScanContext()
+                                        .reportIssue(this, issue.tree(), issue.message()));
+    }
+
+    @Override
+    @Nonnull
+    public List<Issue<Tree>> report(
+            @Nonnull Tree markerTree, @Nonnull List<INode> translatedNodes) {
+        // override by higher level rule, to report an issue
+        return Collections.emptyList();
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/PythonDetectionRules.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection;
+
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.RuleSets;
+import com.ibm.plugin.rules.detection.aead.PycaAEAD;
+import com.ibm.plugin.rules.detection.aead.PycaAES;
+import com.ibm.plugin.rules.detection.asymmetric.PycaDSA;
+import com.ibm.plugin.rules.detection.asymmetric.PycaDiffieHellman;
+import com.ibm.plugin.rules.detection.asymmetric.PycaEllipticCurve;
+import com.ibm.plugin.rules.detection.asymmetric.PycaRSA;
+import com.ibm.plugin.rules.detection.asymmetric.PycaSign;
+import com.ibm.plugin.rules.detection.fernet.PycaFernet;
+import com.ibm.plugin.rules.detection.hash.PycaHashWrapper;
+import com.ibm.plugin.rules.detection.kdf.PycaKDF;
+import com.ibm.plugin.rules.detection.keyagreement.PycaKeyAgreement;
+import com.ibm.plugin.rules.detection.mac.PycaMAC;
+import com.ibm.plugin.rules.detection.symmetric.PycaCipher;
+import com.ibm.plugin.rules.detection.wrapping.PycaWrapping;
+import java.util.List;
+import java.util.stream.Stream;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+public final class PythonDetectionRules extends DetectionRuleSet<Tree> {
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return Stream.of(
+                        // rules
+                        RuleSets.rulesOf(PycaKeyAgreement.class).stream(),
+                        RuleSets.rulesOf(PycaSign.class).stream(),
+                        RuleSets.rulesOf(PycaEllipticCurve.class).stream(),
+                        RuleSets.rulesOf(PycaRSA.class).stream(),
+                        RuleSets.rulesOf(PycaDiffieHellman.class).stream(),
+                        RuleSets.rulesOf(PycaDSA.class).stream(),
+                        RuleSets.rulesOf(PycaAEAD.class).stream(),
+                        RuleSets.rulesOf(PycaAES.class).stream(),
+                        RuleSets.rulesOf(PycaCipher.class).stream(),
+                        RuleSets.rulesOf(PycaHashWrapper.class).stream(),
+                        RuleSets.rulesOf(PycaMAC.class).stream(),
+                        RuleSets.rulesOf(PycaWrapping.class).stream(),
+                        RuleSets.rulesOf(PycaKDF.class).stream(),
+                        RuleSets.rulesOf(PycaFernet.class).stream())
+                .flatMap(i -> i)
+                .toList();
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/aead/PycaAEAD.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.aead;
+
+import com.ibm.engine.model.CipherAction;
+import com.ibm.engine.model.KeyAction;
+import com.ibm.engine.model.context.CipherContext;
+import com.ibm.engine.model.context.SecretKeyContext;
+import com.ibm.engine.model.factory.CipherActionFactory;
+import com.ibm.engine.model.factory.KeyActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaAEAD extends DetectionRuleSet<Tree> {
+
+    private static final String TYPE =
+            "cryptography.hazmat.primitives.ciphers.aead.ChaCha20Poly1305";
+
+    private static final IDetectionRule<Tree> ENCRYPT_CHACHA20POLY1305 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("encrypt")
+                    .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.ENCRYPT))
+                    .withAnyParameters()
+                    .buildForContext(new CipherContext(Map.of("algorithm", "ChaCha20Poly1305")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> DECRYPT_CHACHA20POLY1305 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("decrypt")
+                    .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.DECRYPT))
+                    .withAnyParameters()
+                    .buildForContext(new CipherContext(Map.of("algorithm", "ChaCha20Poly1305")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> GENERATION_CHACHA20POLY1305 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("generate_key")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(
+                            new SecretKeyContext(
+                                    Map.of("algorithm", "ChaCha20Poly1305", "kind", "AEAD")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(
+                            List.of(ENCRYPT_CHACHA20POLY1305, DECRYPT_CHACHA20POLY1305));
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(GENERATION_CHACHA20POLY1305);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/aead/PycaAES.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.aead;
+
+import com.ibm.engine.model.CipherAction;
+import com.ibm.engine.model.Size;
+import com.ibm.engine.model.context.CipherContext;
+import com.ibm.engine.model.context.SecretKeyContext;
+import com.ibm.engine.model.factory.CipherActionFactory;
+import com.ibm.engine.model.factory.KeySizeFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaAES extends DetectionRuleSet<Tree> {
+
+    private static final List<String> aesAlgorithms =
+            Arrays.asList("AESGCM", "AESGCMIV", "AESOCB3", "AESSIV", "AESCCM");
+
+    private static final String AEAD_TYPE_PREFIX = "cryptography.hazmat.primitives.ciphers.aead.";
+
+    private static @Nonnull IDetectionRule<Tree> encryptAES(String aesAlgorithm) {
+        return new DetectionRuleBuilder<Tree>()
+                .createDetectionRule()
+                .forObjectTypes(AEAD_TYPE_PREFIX + aesAlgorithm)
+                .forMethods("encrypt")
+                .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.ENCRYPT))
+                .withAnyParameters()
+                .buildForContext(
+                        new CipherContext(Map.of("algorithm", aesAlgorithm, "kind", "AEAD")))
+                .inBundle(() -> "Pyca")
+                .withoutDependingDetectionRules();
+    }
+
+    private static @Nonnull IDetectionRule<Tree> decryptAES(String aesAlgorithm) {
+        return new DetectionRuleBuilder<Tree>()
+                .createDetectionRule()
+                .forObjectTypes(AEAD_TYPE_PREFIX + aesAlgorithm)
+                .forMethods("decrypt")
+                .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.DECRYPT))
+                .withAnyParameters()
+                .buildForContext(
+                        new CipherContext(Map.of("algorithm", aesAlgorithm, "kind", "AEAD")))
+                .inBundle(() -> "Pyca")
+                .withoutDependingDetectionRules();
+    }
+
+    private static @Nonnull List<IDetectionRule<Tree>> generationRulesAES() {
+        LinkedList<IDetectionRule<Tree>> rules = new LinkedList<>();
+        for (String aesAlgorithm : aesAlgorithms) {
+            rules.add(
+                    new DetectionRuleBuilder<Tree>()
+                            .createDetectionRule()
+                            .forObjectTypes(AEAD_TYPE_PREFIX + aesAlgorithm)
+                            .forMethods("generate_key")
+                            .withMethodParameter("int")
+                            .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BIT))
+                            .buildForContext(
+                                    new SecretKeyContext(
+                                            Map.of("algorithm", aesAlgorithm, "kind", "AEAD")))
+                            .inBundle(() -> "Pyca")
+                            .withDependingDetectionRules(
+                                    List.of(decryptAES(aesAlgorithm), encryptAES(aesAlgorithm))));
+        }
+        return rules;
+    }
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return generationRulesAES();
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/asymmetric/PycaDSA.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.asymmetric;
+
+import static com.ibm.engine.detection.MethodMatcher.ANY;
+
+import com.ibm.engine.model.KeyAction;
+import com.ibm.engine.model.SignatureAction;
+import com.ibm.engine.model.Size;
+import com.ibm.engine.model.context.PrivateKeyContext;
+import com.ibm.engine.model.context.PublicKeyContext;
+import com.ibm.engine.model.context.SignatureContext;
+import com.ibm.engine.model.factory.KeyActionFactory;
+import com.ibm.engine.model.factory.KeySizeFactory;
+import com.ibm.engine.model.factory.SignatureActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.RuleSets;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import com.ibm.plugin.rules.detection.hash.PycaHash;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaDSA extends DetectionRuleSet<Tree> {
+
+    private static final String TYPE = "cryptography.hazmat.primitives.asymmetric.dsa";
+
+    private static final IDetectionRule<Tree> SIGN_DSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE + ".generate_private_key")
+                    .forMethods("sign")
+                    .shouldBeDetectedAs(new SignatureActionFactory<>(SignatureAction.Action.SIGN))
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(
+                            "cryptography.hazmat.primitives.*") // This "type" accepts both hashes
+                    // and pre-hashes
+                    .addDependingDetectionRules(
+                            RuleSets.rulesOf(
+                                    PycaHash.class)) // The parameter of sign can either be an
+                    // immediate
+                    // hash, or a hash enclosed in the pre-hash
+                    .buildForContext(new SignatureContext(Map.of("algorithm", "DSA")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> GENERATION_DSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("generate_private_key")
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BIT))
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "DSA")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(List.of(SIGN_DSA));
+
+    private static final IDetectionRule<Tree> PUBLIC_NUMBERS_DSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("DSAPublicNumbers")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(new PublicKeyContext(Map.of("algorithm", "DSA")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> PRIVATE_NUMBERS_DSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("DSAPrivateNumbers")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "DSA")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(GENERATION_DSA, PUBLIC_NUMBERS_DSA, PRIVATE_NUMBERS_DSA);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/asymmetric/PycaDiffieHellman.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.asymmetric;
+
+import static com.ibm.engine.detection.MethodMatcher.ANY;
+
+import com.ibm.engine.model.KeyAction;
+import com.ibm.engine.model.Size;
+import com.ibm.engine.model.context.PrivateKeyContext;
+import com.ibm.engine.model.context.PublicKeyContext;
+import com.ibm.engine.model.factory.KeyActionFactory;
+import com.ibm.engine.model.factory.KeySizeFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaDiffieHellman extends DetectionRuleSet<Tree> {
+
+    private static final String TYPE = "cryptography.hazmat.primitives.asymmetric.dh";
+
+    // The key size does not yet appear in PycaDiffieHellmanGenerateTestFile because
+    //  of the TraceSymbol problem documented on the Github issue
+    private static final IDetectionRule<Tree> GENERATE_PARAMETERS_DH =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("generate_parameters")
+                    .withMethodParameter(ANY)
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BIT))
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "DH")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> GENERATION_DH =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE + ".generate_parameters")
+                    .forMethods("generate_private_key")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(
+                            new PrivateKeyContext(
+                                    Map.of(
+                                            "algorithm", "DH",
+                                            "includePublicKey", "true")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(List.of(GENERATE_PARAMETERS_DH));
+
+    private static final IDetectionRule<Tree> PUBLIC_NUMBERS_DH =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("DHPublicNumbers")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(new PublicKeyContext(Map.of("algorithm", "DH")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> PRIVATE_NUMBERS_DH =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("DHPrivateNumbers")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(new PublicKeyContext(Map.of("algorithm", "DH")))
+                    .inBundle(() -> "CryptographyDiffieHellman")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(GENERATION_DH, PUBLIC_NUMBERS_DH, PRIVATE_NUMBERS_DH);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/asymmetric/PycaEllipticCurve.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.asymmetric;
+
+import static com.ibm.engine.detection.MethodMatcher.ANY;
+
+import com.ibm.engine.model.KeyAction;
+import com.ibm.engine.model.SignatureAction;
+import com.ibm.engine.model.context.KeyAgreementContext;
+import com.ibm.engine.model.context.PrivateKeyContext;
+import com.ibm.engine.model.context.PublicKeyContext;
+import com.ibm.engine.model.context.SignatureContext;
+import com.ibm.engine.model.factory.AlgorithmFactory;
+import com.ibm.engine.model.factory.CurveFactory;
+import com.ibm.engine.model.factory.KeyActionFactory;
+import com.ibm.engine.model.factory.SignatureActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.RuleSets;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import com.ibm.plugin.rules.detection.hash.PycaHash;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaEllipticCurve extends DetectionRuleSet<Tree> {
+
+    private static final String TYPE = "cryptography.hazmat.primitives.asymmetric.ec";
+    private static final String GENERATE_METHOD = "generate_private_key";
+
+    // ECDSA is the only algorithm accepted as in the sign/verify functions (it is the only subclass
+    // of EllipticCurveSignatureAlgorithm)
+    private static final IDetectionRule<Tree> ECDSA_EC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("ECDSA")
+                    .withMethodParameter(
+                            "cryptography.hazmat.primitives.*") // This "type" accepts both hashes
+                    // and pre-hashes
+                    .addDependingDetectionRules(
+                            RuleSets.rulesOf(
+                                    PycaHash.class)) // The parameter of ECDSA can either be an
+                    // immediate
+                    // hash, or a hash enclosed in the pre-hash function
+                    .buildForContext(new SignatureContext(Map.of("algorithm", "ECDSA")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    public static final IDetectionRule<Tree> KEY_EXCHANGE_EC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE + "." + GENERATE_METHOD)
+                    .forMethods("exchange")
+                    .withMethodParameter(TYPE + ".*")
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter(ANY)
+                    .buildForContext(new KeyAgreementContext(Map.of("algorithm", "EC")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> SIGN_EC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE + "." + GENERATE_METHOD)
+                    .forMethods("sign")
+                    .shouldBeDetectedAs(new SignatureActionFactory<>(SignatureAction.Action.SIGN))
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(TYPE + ".*")
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .addDependingDetectionRules(List.of(ECDSA_EC))
+                    .buildForContext(new SignatureContext(Map.of("algorithm", "EC")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> GENERATION_EC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods(GENERATE_METHOD)
+                    .withMethodParameter(ANY)
+                    .shouldBeDetectedAs(new CurveFactory<>())
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "EC")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(List.of(SIGN_EC, KEY_EXCHANGE_EC));
+
+    private static final IDetectionRule<Tree> DERIVATION_EC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("derive_private_key")
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .shouldBeDetectedAs(new CurveFactory<>())
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "EC")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(List.of(SIGN_EC, KEY_EXCHANGE_EC));
+
+    // Private numbers relies on information (the curve) given by the public key
+    // For now; we only use it as a depending detection rule of PRIVATE_NUMBERS_EC
+    private static final IDetectionRule<Tree> PRIVATE_NUMBERS_EC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("EllipticCurvePrivateNumbers")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "EC")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> PUBLIC_NUMBERS_EC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(TYPE)
+                    .forMethods("EllipticCurvePublicNumbers")
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .buildForContext(new PublicKeyContext(Map.of("algorithm", "EC")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(List.of(PRIVATE_NUMBERS_EC));
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(GENERATION_EC, DERIVATION_EC, PUBLIC_NUMBERS_EC);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/asymmetric/PycaRSA.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.asymmetric;
+
+import static com.ibm.engine.detection.MethodMatcher.ANY;
+
+import com.ibm.engine.model.CipherAction;
+import com.ibm.engine.model.KeyAction;
+import com.ibm.engine.model.SignatureAction;
+import com.ibm.engine.model.Size;
+import com.ibm.engine.model.context.CipherContext;
+import com.ibm.engine.model.context.PrivateKeyContext;
+import com.ibm.engine.model.context.PublicKeyContext;
+import com.ibm.engine.model.context.SignatureContext;
+import com.ibm.engine.model.factory.CipherActionFactory;
+import com.ibm.engine.model.factory.KeyActionFactory;
+import com.ibm.engine.model.factory.KeySizeFactory;
+import com.ibm.engine.model.factory.SignatureActionFactory;
+import com.ibm.engine.model.factory.ValueActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.RuleSets;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import com.ibm.plugin.rules.detection.hash.PycaHash;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaRSA extends DetectionRuleSet<Tree> {
+
+    private static final String PADDING_TYPE = "cryptography.hazmat.primitives.asymmetric.padding";
+    private static final String HASH_TYPE = "cryptography.hazmat.primitives.*";
+    private static final String RSA_TYPE = "cryptography.hazmat.primitives.asymmetric.rsa";
+
+    private static final IDetectionRule<Tree> MGF1 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(PADDING_TYPE)
+                    .forMethods("MGF1")
+                    .shouldBeDetectedAs(new ValueActionFactory<>("MGF1"))
+                    .withMethodParameter(HASH_TYPE) // This "type" accepts both hashes
+                    // and pre-hashes
+                    .addDependingDetectionRules(RuleSets.rulesOf(PycaHash.class))
+                    .buildForContext(new SignatureContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> PSS =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(PADDING_TYPE)
+                    .forMethods("PSS")
+                    .shouldBeDetectedAs(new ValueActionFactory<>("RSA-PSS"))
+                    .withMethodParameter(ANY)
+                    .addDependingDetectionRules(List.of(MGF1))
+                    .withMethodParameter(ANY)
+                    .buildForContext(new SignatureContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> PKCS1v15 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(PADDING_TYPE)
+                    .forMethods("PKCS1v15")
+                    .shouldBeDetectedAs(
+                            new ValueActionFactory<>(
+                                    "PKCS1v15")) // this is necessary to capture something to
+                    // trigger the translation
+                    .withAnyParameters()
+                    .buildForContext(new SignatureContext(Map.of("kind", "padding")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> OAEP =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(PADDING_TYPE)
+                    .forMethods("OAEP")
+                    .shouldBeDetectedAs(new ValueActionFactory<>("OAEP"))
+                    .withMethodParameter(ANY)
+                    // .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    // .asChildOfParameterWithId(-1)
+                    .addDependingDetectionRules(List.of(MGF1))
+                    .withMethodParameter(HASH_TYPE) // This "type" accepts both hashes
+                    // and pre-hashes
+                    .addDependingDetectionRules(
+                            RuleSets.rulesOf(
+                                    PycaHash.class)) // The parameter of sign can either be an
+                    // immediate
+                    // hash, or a hash enclosed in the pre-hash
+                    .withMethodParameter(ANY)
+                    .buildForContext(new CipherContext(Map.of("kind", "padding")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> SIGN_RSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(
+                            "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key")
+                    .forMethods("sign")
+                    .shouldBeDetectedAs(new SignatureActionFactory<>(SignatureAction.Action.SIGN))
+                    .withMethodParameter(ANY)
+                    .withMethodParameter("cryptography.hazmat.primitives.asymmetric.padding.*")
+                    .addDependingDetectionRules(
+                            List.of(
+                                    PSS,
+                                    PKCS1v15)) // For signatures, padding can only be PSS or PKCSv15
+                    .withMethodParameter(
+                            HASH_TYPE) // This "type" accepts both hashes and pre-hashes
+                    .addDependingDetectionRules(
+                            RuleSets.rulesOf(
+                                    PycaHash.class)) // The parameter of sign can either be an
+                    // immediate
+                    // hash, or a hash enclosed in the pre-hash
+                    .buildForContext(new SignatureContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> DECRYPT_RSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(
+                            "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key")
+                    .forMethods("decrypt")
+                    .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.DECRYPT))
+                    .withMethodParameter(ANY)
+                    .withMethodParameter("cryptography.hazmat.primitives.asymmetric.padding.*")
+                    .addDependingDetectionRules(
+                            List.of(
+                                    OAEP,
+                                    PKCS1v15)) // For encryption/decryption, padding can only be
+                    // OAEP or PKCSv15
+                    .buildForContext(new CipherContext(Map.of("algorithm", "RSA")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> GENERATION_RSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(RSA_TYPE)
+                    .forMethods("generate_private_key")
+                    .withMethodParameter(ANY)
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BIT))
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "RSA")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(List.of(SIGN_RSA /*,VERIFY_RSA*/, DECRYPT_RSA));
+
+    private static final IDetectionRule<Tree> PUBLIC_NUMBERS_RSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(RSA_TYPE)
+                    .forMethods("RSAPublicNumbers")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(new PublicKeyContext(Map.of("algorithm", "RSA")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(List.of(SIGN_RSA /*, VERIFY_RSA*/, DECRYPT_RSA));
+
+    private static final IDetectionRule<Tree> PRIVATE_NUMBERS_RSA =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(RSA_TYPE)
+                    .forMethods("RSAPrivateNumbers")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "RSA")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(List.of(SIGN_RSA /*, VERIFY_RSA*/, DECRYPT_RSA));
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(GENERATION_RSA, PUBLIC_NUMBERS_RSA, PRIVATE_NUMBERS_RSA);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/asymmetric/PycaSign.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.asymmetric;
+
+import com.ibm.engine.model.KeyAction;
+import com.ibm.engine.model.context.PrivateKeyContext;
+import com.ibm.engine.model.factory.KeyActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaSign extends DetectionRuleSet<Tree> {
+
+    private static final IDetectionRule<Tree> SIGN_ED25519 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(
+                            "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey")
+                    .forMethods("generate")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withoutParameters()
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "Ed25519")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> SIGN_ED448 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(
+                            "cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey")
+                    .forMethods("generate")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withoutParameters()
+                    .buildForContext(new PrivateKeyContext(Map.of("algorithm", "Ed448")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(SIGN_ED25519, SIGN_ED448);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/fernet/PycaFernet.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.fernet;
+
+import com.ibm.engine.model.CipherAction;
+import com.ibm.engine.model.KeyAction;
+import com.ibm.engine.model.context.CipherContext;
+import com.ibm.engine.model.context.KeyContext;
+import com.ibm.engine.model.factory.CipherActionFactory;
+import com.ibm.engine.model.factory.KeyActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaFernet extends DetectionRuleSet<Tree> {
+
+    private static @Nonnull List<IDetectionRule<Tree>> encryptDecryptFernet() {
+        List<String> methodNames =
+                List.of("encrypt", "encrypt_at_time", "decrypt", "decrypt_at_time");
+        List<String> objectNames = List.of("Fernet", "MultiFernet");
+        List<IDetectionRule<Tree>> rules = new LinkedList<>();
+
+        for (String method : methodNames) {
+            for (String object : objectNames) {
+                rules.add(
+                        new DetectionRuleBuilder<Tree>()
+                                .createDetectionRule()
+                                .forObjectTypes("cryptography.fernet." + object)
+                                .forMethods(method)
+                                .shouldBeDetectedAs(
+                                        new CipherActionFactory<>(
+                                                method.startsWith("encrypt")
+                                                        ? CipherAction.Action.ENCRYPT
+                                                        : CipherAction.Action.DECRYPT))
+                                .withAnyParameters()
+                                .buildForContext(new CipherContext(Map.of("algorithm", "Fernet")))
+                                .inBundle(() -> "Pyca")
+                                .withoutDependingDetectionRules());
+            }
+        }
+        return rules;
+    }
+
+    private static final IDetectionRule<Tree> GENERATION_FERNET =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.fernet.Fernet")
+                    .forMethods("generate_key")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withAnyParameters()
+                    .buildForContext(new KeyContext(Map.of("algorithm", "Fernet")))
+                    .inBundle(() -> "Pyca")
+                    .withDependingDetectionRules(encryptDecryptFernet());
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(GENERATION_FERNET);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/hash/PycaHash.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.hash;
+
+import com.ibm.engine.model.context.DigestContext;
+import com.ibm.engine.model.factory.AlgorithmFactory;
+import com.ibm.engine.model.factory.ValueActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaHash extends DetectionRuleSet<Tree> {
+
+    @SuppressWarnings("java:S2386")
+    public static final List<String> hashes =
+            Arrays.asList(
+                    "SHA1",
+                    "SHA512_224",
+                    "SHA512_256",
+                    "SHA224",
+                    "SHA256",
+                    "SHA384",
+                    "SHA512",
+                    "SHA3_224",
+                    "SHA3_256",
+                    "SHA3_384",
+                    "SHA3_512",
+                    "SHAKE128",
+                    "SHAKE256",
+                    "MD5",
+                    "BLAKE2b",
+                    "BLAKE2s",
+                    "SM3");
+
+    private static @Nonnull List<IDetectionRule<Tree>> hashesRules() {
+        LinkedList<IDetectionRule<Tree>> rules = new LinkedList<>();
+        for (final String hash : PycaHash.hashes) {
+            rules.add(
+                    new DetectionRuleBuilder<Tree>()
+                            .createDetectionRule()
+                            .forObjectTypes("cryptography.hazmat.primitives.hashes")
+                            .forMethods(hash)
+                            .shouldBeDetectedAs(new ValueActionFactory<>(hash))
+                            .withAnyParameters()
+                            .buildForContext(new DigestContext())
+                            .inBundle(() -> "Pyca")
+                            .withoutDependingDetectionRules());
+        }
+        return rules;
+    }
+
+    private static final IDetectionRule<Tree> PRE_HASH =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.asymmetric.utils")
+                    .forMethods("Prehashed")
+                    .withMethodParameter("cryptography.hazmat.primitives.hashes.*")
+                    .addDependingDetectionRules(hashesRules())
+                    .buildForContext(new DigestContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    // Detects hashes.Hash(hashes.SHA256()) and similar direct hash-computation usages.
+    static final IDetectionRule<Tree> HASH_WRAPPER =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.hashes")
+                    .forMethods("Hash")
+                    .withMethodParameter("cryptography.hazmat.primitives.hashes.*")
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .buildForContext(new DigestContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        final List<IDetectionRule<Tree>> hashAndPrehashRules = new LinkedList<>(hashesRules());
+        hashAndPrehashRules.add(PRE_HASH);
+        return hashAndPrehashRules;
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/hash/PycaHashWrapper.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.hash;
+
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import java.util.List;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+public final class PycaHashWrapper extends DetectionRuleSet<Tree> {
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(PycaHash.HASH_WRAPPER);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/kdf/PycaKDF.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.kdf;
+
+import static com.ibm.engine.detection.MethodMatcher.ANY;
+
+import com.ibm.engine.model.AlgorithmParameter;
+import com.ibm.engine.model.Size;
+import com.ibm.engine.model.context.KeyDerivationFunctionContext;
+import com.ibm.engine.model.factory.AlgorithmFactory;
+import com.ibm.engine.model.factory.AlgorithmParameterFactory;
+import com.ibm.engine.model.factory.KeySizeFactory;
+import com.ibm.engine.model.factory.ModeFactory;
+import com.ibm.engine.model.factory.ValueActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaKDF extends DetectionRuleSet<Tree> {
+
+    private static final String HASH_TYPE = "cryptography.hazmat.primitives.hashes.*";
+    private static final String KDF_TYPE_PREFIX = "cryptography.hazmat.primitives.kdf.";
+
+    private static final IDetectionRule<Tree> X963KDF =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "x963kdf")
+                    .forMethods("X963KDF")
+                    .withMethodParameter(HASH_TYPE) // Accepts only hashes (not pre-hashes)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter(ANY)
+                    .buildForContext(new KeyDerivationFunctionContext(Map.of("kind", "x963")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> KBKDFCMAC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "kbkdf")
+                    .forMethods("KBKDFCMAC")
+                    .withMethodParameter("cryptography.hazmat.primitives.ciphers.algorithms.*")
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter(ANY)
+                    .shouldBeDetectedAs(new ModeFactory<>())
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .buildForContext(new KeyDerivationFunctionContext(Map.of("kind", "cmac")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> KBKDFHMAC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "kbkdf")
+                    .forMethods("KBKDFHMAC")
+                    .withMethodParameter(HASH_TYPE) // Accepts only hashes (not pre-hashes)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter(ANY)
+                    .shouldBeDetectedAs(new ModeFactory<>())
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .buildForContext(new KeyDerivationFunctionContext(Map.of("kind", "hmac")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> HKDF_EXPAND =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "hkdf")
+                    .forMethods("HKDFExpand")
+                    .withMethodParameter(HASH_TYPE) // Accepts only hashes (not pre-hashes)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter(ANY)
+                    .buildForContext(new KeyDerivationFunctionContext(Map.of("kind", "hkdf")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> HKDF =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "hkdf")
+                    .forMethods("HKDF")
+                    .withMethodParameter(HASH_TYPE) // Accepts only hashes (not pre-hashes)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .buildForContext(new KeyDerivationFunctionContext(Map.of("kind", "hkdf")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> CONCAT_KDF_HMAC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "concatkdf")
+                    .forMethods("ConcatKDFHMAC")
+                    .withMethodParameter(HASH_TYPE) // Accepts only hashes (not pre-hashes)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(ANY)
+                    .buildForContext(new KeyDerivationFunctionContext(Map.of("kind", "concatkdf")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> CONCAT_KDF =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "concatkdf")
+                    .forMethods("ConcatKDFHash")
+                    .withMethodParameter(HASH_TYPE) // Accepts only hashes (not pre-hashes)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter(ANY)
+                    .buildForContext(new KeyDerivationFunctionContext(Map.of("kind", "concatkdf")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> SCRYPT =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "scrypt")
+                    .forMethods("Scrypt")
+                    .shouldBeDetectedAs(new ValueActionFactory<>("Scrypt"))
+                    .withMethodParameter(ANY)
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter("int")
+                    .withMethodParameter("int")
+                    .withMethodParameter("int")
+                    .buildForContext(new KeyDerivationFunctionContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> PBKDF2 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(KDF_TYPE_PREFIX + "pbkdf2")
+                    .forMethods("PBKDF2HMAC")
+                    .withMethodParameter(HASH_TYPE) // Accepts only hashes (not pre-hashes)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(new KeySizeFactory<>(Size.UnitType.BYTE))
+                    .asChildOfParameterWithId(0)
+                    .withMethodParameter(ANY)
+                    .withMethodParameter("int")
+                    .shouldBeDetectedAs(
+                            new AlgorithmParameterFactory<>(AlgorithmParameter.Kind.ITERATIONS))
+                    .asChildOfParameterWithId(0)
+                    .buildForContext(new KeyDerivationFunctionContext(Map.of("kind", "pbkdf2")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(
+                PBKDF2,
+                SCRYPT,
+                CONCAT_KDF,
+                CONCAT_KDF_HMAC,
+                HKDF,
+                HKDF_EXPAND,
+                KBKDFHMAC,
+                KBKDFCMAC,
+                X963KDF);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/keyagreement/PycaKeyAgreement.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.keyagreement;
+
+import com.ibm.engine.model.KeyAction;
+import com.ibm.engine.model.context.KeyAgreementContext;
+import com.ibm.engine.model.factory.KeyActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaKeyAgreement extends DetectionRuleSet<Tree> {
+
+    private static final IDetectionRule<Tree> GENERATION_X25519 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes(
+                            "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey")
+                    .forMethods("generate")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withoutParameters()
+                    .buildForContext(new KeyAgreementContext(Map.of("algorithm", "x25519")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> GENERATION_X448 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey")
+                    .forMethods("generate")
+                    .shouldBeDetectedAs(new KeyActionFactory<>(KeyAction.Action.GENERATION))
+                    .withoutParameters()
+                    .buildForContext(new KeyAgreementContext(Map.of("algorithm", "x448")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(GENERATION_X25519, GENERATION_X448);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/mac/PycaMAC.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.mac;
+
+import static com.ibm.engine.detection.MethodMatcher.ANY;
+
+import com.ibm.engine.model.context.MacContext;
+import com.ibm.engine.model.factory.AlgorithmFactory;
+import com.ibm.engine.model.factory.ValueActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaMAC extends DetectionRuleSet<Tree> {
+
+    private static final IDetectionRule<Tree> NEW_CMAC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.cmac")
+                    .forMethods("CMAC")
+                    .withMethodParameter("cryptography.hazmat.primitives.ciphers.algorithms.*")
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .buildForContext(new MacContext(Map.of("kind", "cmac")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> NEW_HMAC =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.hmac")
+                    .forMethods("HMAC")
+                    .withMethodParameter(ANY)
+                    .withMethodParameter(
+                            "cryptography.hazmat.primitives.hashes.*") // Accepts only hashes (not
+                    // pre-hashes)
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .buildForContext(new MacContext(Map.of("kind", "hmac")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> NEW_POLY1305 =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.poly1305")
+                    .forMethods("Poly1305")
+                    .shouldBeDetectedAs(new ValueActionFactory<>("Poly1305"))
+                    .withAnyParameters()
+                    .buildForContext(new MacContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(NEW_CMAC, NEW_HMAC, NEW_POLY1305);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/padding/PycaPadding.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.padding;
+
+import com.ibm.engine.model.Size;
+import com.ibm.engine.model.context.CipherContext;
+import com.ibm.engine.model.factory.BlockSizeFactory;
+import com.ibm.engine.model.factory.ValueActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import com.ibm.plugin.rules.detection.symmetric.PycaCipher;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaPadding extends DetectionRuleSet<Tree> {
+
+    private static final List<String> paddings = Arrays.asList("PKCS7", "ANSIX923");
+
+    private static @Nonnull List<IDetectionRule<Tree>> newPadding() {
+        final LinkedList<IDetectionRule<Tree>> rules = new LinkedList<>();
+
+        for (String padding : paddings) {
+            rules.add(
+                    new DetectionRuleBuilder<Tree>()
+                            .createDetectionRule()
+                            .forObjectTypes("cryptography.hazmat.primitives.padding")
+                            .forMethods(padding)
+                            .shouldBeDetectedAs(new ValueActionFactory<>(padding))
+                            .withMethodParameter("int")
+                            .shouldBeDetectedAs(new BlockSizeFactory<>(Size.UnitType.BIT))
+                            .asChildOfParameterWithId(0)
+                            .buildForContext(new CipherContext(Map.of("kind", "padding")))
+                            .inBundle(() -> "Pyca")
+                            .withoutDependingDetectionRules());
+        }
+        // When the block size is specified using a `block_size` attribute
+        for (String padding : paddings) {
+            for (String cipherAlgorithm : PycaCipher.blockCiphers) {
+                rules.add(
+                        new DetectionRuleBuilder<Tree>()
+                                .createDetectionRule()
+                                .forObjectTypes("cryptography.hazmat.primitives.padding")
+                                .forMethods(padding)
+                                .shouldBeDetectedAs(new ValueActionFactory<>(padding))
+                                .withMethodParameter(
+                                        "cryptography.hazmat.primitives.ciphers.algorithms."
+                                                + cipherAlgorithm
+                                                + ".block_size")
+                                .shouldBeDetectedAs(new BlockSizeFactory<>(Size.UnitType.BIT))
+                                .asChildOfParameterWithId(0)
+                                .buildForContext(new CipherContext(Map.of("kind", "padding")))
+                                .inBundle(() -> "Pyca")
+                                .withoutDependingDetectionRules());
+            }
+        }
+        return rules;
+    }
+
+    // It should be better to only detect Padding when it actually gets implied (i.e. there is
+    // `padder.update` function call). However, it does not bring much, and creates problems
+    // because the type handler may not distinguish an `encryptor.update` from `padder.update`.
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return newPadding();
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/symmetric/PycaCipher.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.symmetric;
+
+import com.ibm.engine.model.CipherAction;
+import com.ibm.engine.model.context.CipherContext;
+import com.ibm.engine.model.factory.AlgorithmFactory;
+import com.ibm.engine.model.factory.CipherActionFactory;
+import com.ibm.engine.model.factory.ModeFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.RuleSets;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import com.ibm.plugin.rules.detection.padding.PycaPadding;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings({"java:S2386", "java:S1192"})
+public final class PycaCipher extends DetectionRuleSet<Tree> {
+
+    public static final List<String> blockCiphers =
+            Arrays.asList(
+                    "AES",
+                    "AES128",
+                    "AES256",
+                    "Camellia",
+                    "TripleDES",
+                    "CAST5",
+                    "SEED",
+                    "SM4",
+                    "Blowfish",
+                    "IDEA");
+    public static final List<String> streamCiphers = Arrays.asList("ChaCha20", "ARC4");
+
+    public static final List<String> modes =
+            Arrays.asList("CBC", "CTR", "OFB", "CFB", "CFB8", "GCM", "XTS", "ECB");
+
+    private static final IDetectionRule<Tree> ENCRYPT_CIPHER =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.ciphers.Cipher")
+                    .forMethods("encryptor")
+                    .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.ENCRYPT))
+                    .withAnyParameters()
+                    .buildForContext(new CipherContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> DECRYPT_CIPHER =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.ciphers.Cipher")
+                    .forMethods("decryptor")
+                    .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.DECRYPT))
+                    .withAnyParameters()
+                    .buildForContext(new CipherContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static @Nonnull List<IDetectionRule<Tree>> followingNewCipherRules() {
+        final List<IDetectionRule<Tree>> encryptionRules =
+                new LinkedList<>(List.of(DECRYPT_CIPHER, ENCRYPT_CIPHER));
+        encryptionRules.addAll(RuleSets.rulesOf(PycaPadding.class));
+        return encryptionRules;
+    }
+
+    private static final IDetectionRule<Tree> NEW_CIPHER =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.ciphers")
+                    .forMethods("Cipher")
+                    .withMethodParameter("cryptography.hazmat.primitives.ciphers.algorithms.*")
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .addDependingDetectionRules(followingNewCipherRules())
+                    .withMethodParameter("cryptography.hazmat.primitives.ciphers.modes.*")
+                    .shouldBeDetectedAs(new ModeFactory<>())
+                    .asChildOfParameterWithId(0)
+                    .buildForContext(new CipherContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> STREAM_CIPHER =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.ciphers")
+                    .forMethods("Cipher")
+                    .withMethodParameter("cryptography.hazmat.primitives.ciphers.algorithms.*")
+                    .shouldBeDetectedAs(new AlgorithmFactory<>())
+                    .addDependingDetectionRules(followingNewCipherRules())
+                    .withMethodParameter("None")
+                    .shouldBeDetectedAs(new ModeFactory<>())
+                    .asChildOfParameterWithId(0)
+                    .buildForContext(new CipherContext())
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(NEW_CIPHER, STREAM_CIPHER);
+    }
+}
+==== python/src/main/java/com/ibm/plugin/rules/detection/wrapping/PycaWrapping.java ====
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) 2024 PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.ibm.plugin.rules.detection.wrapping;
+
+import com.ibm.engine.model.CipherAction;
+import com.ibm.engine.model.context.CipherContext;
+import com.ibm.engine.model.factory.CipherActionFactory;
+import com.ibm.engine.rule.DetectionRuleSet;
+import com.ibm.engine.rule.IDetectionRule;
+import com.ibm.engine.rule.builder.DetectionRuleBuilder;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nonnull;
+import org.sonar.plugins.python.api.tree.Tree;
+
+@SuppressWarnings("java:S1192")
+public final class PycaWrapping extends DetectionRuleSet<Tree> {
+
+    private static final IDetectionRule<Tree> AES_KEY_WRAP =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.keywrap")
+                    .forMethods("aes_key_wrap")
+                    .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.WRAP))
+                    .withAnyParameters()
+                    .buildForContext(new CipherContext(Map.of("algorithm", "AES")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    private static final IDetectionRule<Tree> AES_KEY_WRAP_WITH_PADDING =
+            new DetectionRuleBuilder<Tree>()
+                    .createDetectionRule()
+                    .forObjectTypes("cryptography.hazmat.primitives.keywrap")
+                    .forMethods("aes_key_wrap_with_padding")
+                    .shouldBeDetectedAs(new CipherActionFactory<>(CipherAction.Action.WRAP))
+                    .withAnyParameters()
+                    .buildForContext(new CipherContext(Map.of("algorithm", "AES")))
+                    .inBundle(() -> "Pyca")
+                    .withoutDependingDetectionRules();
+
+    @Nonnull
+    @Override
+    protected List<IDetectionRule<Tree>> buildRules() {
+        return List.of(AES_KEY_WRAP, AES_KEY_WRAP_WITH_PADDING);
+    }
+}

@@ -1,0 +1,5 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+pyjwt,jwt,jwt.encode,decision_point,jwt,,"pyjwt/raw_sources/2.15.1/jwt/api_jwt.py:92 encode(self, payload, key, algorithm, headers, json_encoder, sort_headers)",,,
+pyjwt,jwt,jwt.decode,decision_point,jwt,,"pyjwt/raw_sources/2.15.1/jwt/api_jwt.py:305 decode(self, jwt, key, algorithms, options, verify, detached_payload, audience, subject, issuer, leeway, **kwargs)",,,
+pyjwt,jwt,jwt.decode_complete,decision_point,jwt,,"pyjwt/raw_sources/2.15.1/jwt/api_jwt.py:176 decode_complete(self, jwt, key, algorithms, options, verify, detached_payload, audience, issuer, subject, leeway, **kwargs)",,,
+pyjwt,jwt,jwt.PyJWK,decision_point,jwt,,"pyjwt/raw_sources/2.15.1/jwt/api_jwk.py:19 class PyJWK(self, jwk_data, algorithm)",,,

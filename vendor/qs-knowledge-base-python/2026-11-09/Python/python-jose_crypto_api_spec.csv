@@ -1,0 +1,7 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+python-jose,jose.jwt,jose.jwt.encode,decision_point,jwt,,"python-jose/raw_sources/3.5.0/jose/jwt.py:24 encode(claims, key, algorithm, headers, access_token)",,,
+python-jose,jose.jwt,jose.jwt.decode,decision_point,jwt,,"python-jose/raw_sources/3.5.0/jose/jwt.py:66 decode(token, key, algorithms, options, audience, issuer, subject, access_token)",,,
+python-jose,jose.jws,jose.jws.sign,decision_point,jwt,,"python-jose/raw_sources/3.5.0/jose/jws.py:16 sign(payload, key, headers, algorithm)",,,
+python-jose,jose.jws,jose.jws.verify,decision_point,jwt,,"python-jose/raw_sources/3.5.0/jose/jws.py:52 verify(token, key, algorithms, verify)",,,
+python-jose,jose.jwe,jose.jwe.encrypt,decision_point,jwt,,"python-jose/raw_sources/3.5.0/jose/jwe.py:14 encrypt(plaintext, key, encryption, algorithm, zip, cty, kid)",,,
+python-jose,jose.jwk,jose.jwk.construct,decision_point,jwt,,"python-jose/raw_sources/3.5.0/jose/jwk.py:63 construct(key_data, algorithm)",,,

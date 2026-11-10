@@ -273,6 +273,44 @@ _GO_SOURCE_FILES = (
     "crypto/tls/cipher_suites.go",
     "crypto/tls/defaults.go",
 )
+# Go modules outside the standard library that go_rules.toml names: (module path, GitHub repo,
+# tag, files declaring the ruled functions). x/crypto is pinned to the release the rules were
+# checked against by hand; each JWT major version the rules name is pinned to its latest tag.
+_JWT_FILES = ("token.go", "parser.go", "signing_method.go")
+_GO_THIRDPARTY: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
+    (
+        "golang.org/x/crypto",
+        "golang/crypto",
+        "v0.58.0",
+        (
+            "argon2/argon2.go",
+            "bcrypt/bcrypt.go",
+            "blake2b/blake2b.go",
+            "blake2s/blake2s.go",
+            "blowfish/cipher.go",
+            "cast5/cast5.go",
+            "chacha20/chacha_generic.go",
+            "chacha20poly1305/chacha20poly1305.go",
+            "chacha20poly1305/xchacha20poly1305.go",
+            "ed25519/ed25519.go",
+            "hkdf/hkdf.go",
+            "md4/md4.go",
+            "nacl/box/box.go",
+            "pbkdf2/pbkdf2.go",
+            "ripemd160/ripemd160.go",
+            "scrypt/scrypt.go",
+            "sha3/hashes.go",
+            "sha3/legacy_hash.go",
+            "sha3/shake.go",
+            "twofish/twofish.go",
+            "xts/xts.go",
+        ),
+    ),
+    ("github.com/golang-jwt/jwt/v5", "golang-jwt/jwt", "v5.3.1", _JWT_FILES),
+    ("github.com/golang-jwt/jwt/v4", "golang-jwt/jwt", "v4.5.2", _JWT_FILES),
+    ("github.com/golang-jwt/jwt", "golang-jwt/jwt", "v3.2.2", _JWT_FILES),
+    ("github.com/dgrijalva/jwt-go", "dgrijalva/jwt-go", "v3.2.0", _JWT_FILES),
+)
 
 
 # OpenSSL's public headers at the releases the C parameter rules cover (dossier 0020): 1.1.1w,
@@ -293,6 +331,35 @@ def _openssl_header_files() -> tuple[tuple[str, str], ...]:
         base = f"https://raw.githubusercontent.com/openssl/openssl/{tag}/include/openssl/"
         ssl = "ssl.h" if version.startswith("1.") else "ssl.h.in"  # 3.x generates ssl.h
         out += [(f"{version}/{name}", base + name) for name in (*_OPENSSL_HEADERS, ssl)]
+    return tuple(out)
+
+
+# CPython's opcode tables and magic-number history (dossier 0024): the last release of every 3.x
+# line, plus main for the newest magic numbers. PSF-2.0. Read by
+# scripts/generate_python_tables.py with `ast` / regular expressions only.
+_CPYTHON_TAGS = (
+    "v3.0.1", "v3.1.5", "v3.2.6", "v3.3.7", "v3.4.10", "v3.5.10", "v3.6.15", "v3.7.17",
+    "v3.8.20", "v3.9.25", "v3.10.22", "v3.11.18", "v3.12.16", "v3.13.18", "v3.14.10", "v3.15.2",
+)  # fmt: skip
+_CPYTHON_MAIN = "3dee86d70560329437c2e774a1a89a3c57b14119"
+
+
+def _cpython_table_files() -> tuple[tuple[str, str], ...]:
+    raw = "https://raw.githubusercontent.com/python/cpython"
+    out = []
+    for tag in _CPYTHON_TAGS:
+        minor = int(tag.split(".")[1])
+        paths = (
+            ("Lib/opcode.py", "Lib/_opcode_metadata.py",
+             "Include/internal/pycore_opcode_metadata.h")
+            if minor >= 13
+            else ("Lib/opcode.py", "Include/opcode.h")
+        )  # fmt: skip
+        out += [(f"{tag}/{p}", f"{raw}/{tag}/{p}") for p in paths]
+    bootstrap = "Lib/importlib/_bootstrap_external.py"
+    out.append((f"v3.12.16/{bootstrap}", f"{raw}/v3.12.16/{bootstrap}"))
+    for p in ("Include/internal/pycore_magic_number.h", "LICENSE"):
+        out.append((f"{_CPYTHON_MAIN}/{p}", f"{raw}/{_CPYTHON_MAIN}/{p}"))
     return tuple(out)
 
 
@@ -399,6 +466,15 @@ _MINGW_HEADERS = ("wincrypt.h", "bcrypt.h", "ncrypt.h", "schannel.h", "sspi.h")
 
 def _qs_kb_url(path: str) -> str:
     return f"git:{_QS_KB_REPO}@{_QS_KB_COMMIT}:joern-scanner/knowledge_base/{path}"
+
+
+# Dossier 0024: the KB's Python decision points for the libraries whose licences permit it.
+# paramiko (LGPL-2.1) and jwcrypto (LGPL-3.0) are left out (decision 1); `raw_sources` too.
+_KB_PYTHON_LIBRARIES = (
+    "argon2-cffi", "authlib", "bcrypt", "cryptography", "ecdsa", "josepy", "liboqs-python",
+    "m2crypto", "passlib", "pgpy", "pycryptodome", "pyjwt", "pynacl", "pyopenssl", "pysodium",
+    "python-gnupg", "python-jose", "rsa", "stdlib", "tink",
+)  # fmt: skip
 
 
 # W4 (dossier 0023): managed-code API knowledge, each pinned to one commit.
@@ -814,6 +890,35 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="go-thirdparty-crypto",
+        license_note="BSD-3-Clause (golang.org/x/crypto); MIT (golang-jwt/jwt, dgrijalva/jwt-go)",
+        why=(
+            "Ground truth for the Go parameter rules outside the standard library (dossier "
+            "0019): x/crypto and the JWT libraries have no api/go1*.txt listing, so the files "
+            "declaring each ruled function are vendored and params/go_source_api.py reads their "
+            "signatures. A rule naming a missing function or a wrong argument position then "
+            "fails the test suite instead of relying on a hand check. Laid out like Go's module "
+            "cache (<module>@<version>/<path>); pinned to release tags."
+        ),
+        files=tuple(
+            item
+            for module, repo, tag, paths in _GO_THIRDPARTY
+            for item in (
+                *(
+                    (
+                        f"{module}@{tag}/{path}",
+                        f"https://raw.githubusercontent.com/{repo}/{tag}/{path}",
+                    )
+                    for path in paths
+                ),
+                (
+                    f"{module}@{tag}/LICENSE",
+                    f"https://raw.githubusercontent.com/{repo}/{tag}/LICENSE",
+                ),
+            )
+        ),
+    ),
+    Source(
         name="capa-rules",
         license_note="Apache-2.0 (mandiant/capa-rules)",
         why=(
@@ -1194,6 +1299,16 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="cpython-bytecode-tables",
+        license_note="PSF-2.0 (LICENSE at the pinned main commit)",
+        why=(
+            "Dossier 0024: every CPython 3.x line's opcode numbers, argument kinds, inline cache "
+            "sizes and the full pyc magic-number history, for the scanner's own bytecode reader. "
+            "Read by scripts/generate_python_tables.py; the scanner never parses these files."
+        ),
+        files=_cpython_table_files(),
+    ),
+    Source(
         name="mingw-w64-crypto-headers",
         license_note="public domain (each header: 'placed in the Public Domain'; DISCLAIMER.PD)",
         why=(
@@ -1256,6 +1371,75 @@ SOURCES: tuple[Source, ...] = (
         ),
     ),
     Source(
+        name="sonar-cryptography-python-rules",
+        license_note="Apache-2.0 (cbomkit/sonar-cryptography LICENSE.txt)",
+        why=(
+            "Dossier 0024: PQCA / cbomkit's Python detection rules -- pyca/cryptography's "
+            "ciphers, hashes, KDFs, MACs, key generation, padding and key wrapping: which call "
+            "carries which algorithm or size in which argument. Read by "
+            "scripts/generate_python_param_rules.py."
+        ),
+        files=(
+            (
+                "LICENSE.txt",
+                f"https://raw.githubusercontent.com/cbomkit/sonar-cryptography/{_SONAR_JAVA_COMMIT}/LICENSE.txt",
+            ),
+        ),
+        derived=(
+            DerivedFile(
+                path="python-detection-rules.txt",
+                url=f"https://codeload.github.com/cbomkit/sonar-cryptography/zip/{_SONAR_JAVA_COMMIT}",
+                derive=_zip_tree("python/src/main/java/com/ibm/plugin/rules/detection/", ".java"),
+                method="vendor_fetch._zip_tree(python/.../rules/detection/, .java)",
+            ),
+        ),
+    ),
+    Source(
+        name="qs-knowledge-base-python",
+        license_note=(
+            "QClairVoyance internal (QuantShield-Code-Scanner, the company's own work); rows "
+            "describe Apache-2.0 / BSD / MIT / PSF-2.0 libraries (dossier 0024, section 1); "
+            "paramiko and jwcrypto (LGPL) left out"
+        ),
+        why=(
+            "Dossier 0024: the knowledge base's Python decision points (signatures with "
+            "parameter names, algorithm hints) and its dotted-constant table -- the rules' "
+            "source, the API coverage denominator and the py_symbol decoder's names."
+        ),
+        files=(
+            *(
+                (
+                    f"Python/{lib}_crypto_api_spec.csv",
+                    _qs_kb_url(f"Python/crypto_api_spec/{lib}_crypto_api_spec.csv"),
+                )
+                for lib in _KB_PYTHON_LIBRARIES
+            ),
+            (
+                "Python/python_constants.csv",
+                _qs_kb_url("Python/crypto_api_spec/python_constants.csv"),
+            ),
+        ),
+    ),
+    Source(
+        name="qs-knowledge-base-go",
+        license_note=(
+            "QClairVoyance internal (QuantShield-Code-Scanner, the company's own work); rows "
+            "describe BSD-3-Clause (Go standard library, golang.org/x/crypto) and MIT "
+            "(golang-jwt) libraries"
+        ),
+        why=(
+            "Dossier 0019: the knowledge base's Go decision points (standard library, x/crypto, "
+            "golang-jwt) -- the denominator of scripts/param_api_coverage.py's Go coverage."
+        ),
+        files=tuple(
+            (
+                f"Go/{lib}_crypto_api_spec.csv",
+                _qs_kb_url(f"Go/crypto_api_spec/{lib}_crypto_api_spec.csv"),
+            )
+            for lib in ("go_std", "go_x_crypto", "golang-jwt")
+        ),
+    ),
+    Source(
         name="crysl-rules",
         license_note=(
             "EPL-2.0 (each rule set's LICENSE and pom.xml); vendored unmodified, read only by the "
@@ -1295,7 +1479,10 @@ SOURCES: tuple[Source, ...] = (
                 "JCA.qll",
                 f"https://raw.githubusercontent.com/github/codeql/{_CODEQL_COMMIT}/java/ql/lib/experimental/quantum/JCA.qll",
             ),
-            ("LICENSE", f"https://raw.githubusercontent.com/github/codeql/{_CODEQL_COMMIT}/LICENSE"),
+            (
+                "LICENSE",
+                f"https://raw.githubusercontent.com/github/codeql/{_CODEQL_COMMIT}/LICENSE",
+            ),
         ),
     ),
     Source(

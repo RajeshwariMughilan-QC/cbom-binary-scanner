@@ -1,0 +1,13 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+liboqs-python,oqs,oqs.KeyEncapsulation,decision_point,factory,,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:361 class KeyEncapsulation(self, alg_name, secret_key)",,,
+liboqs-python,oqs.KeyEncapsulation,oqs.KeyEncapsulation.generate_keypair,event,,keygen,liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:482 generate_keypair(self),,,0
+liboqs-python,oqs,oqs.Signature,decision_point,factory,,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:601 class Signature(self, alg_name, secret_key)",,,
+liboqs-python,oqs.Signature,oqs.Signature.generate_keypair,event,,keygen,liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:693 generate_keypair(self),,,0
+liboqs-python,oqs,oqs.StatefulSignature,decision_point,factory,,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:999 class StatefulSignature(self, alg_name, secret_key)",,,
+liboqs-python,oqs.StatefulSignature,oqs.StatefulSignature.generate_keypair,event,,keygen,liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:1119 generate_keypair(self),,,0
+liboqs-python,oqs.KeyEncapsulation,oqs.KeyEncapsulation.encap_secret,event,,encapsulate,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:504 encap_secret(self, public_key)",,,0
+liboqs-python,oqs.KeyEncapsulation,oqs.KeyEncapsulation.decap_secret,event,,decapsulate,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:531 decap_secret(self, ciphertext)",,,0
+liboqs-python,oqs.Signature,oqs.Signature.sign,event,,sign,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:717 sign(self, message)",,,0
+liboqs-python,oqs.Signature,oqs.Signature.verify,event,,verify,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:749 verify(self, message, signature, public_key)",,,0
+liboqs-python,oqs.StatefulSignature,oqs.StatefulSignature.sign,event,,sign,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:1155 sign(self, message)",,,0
+liboqs-python,oqs.StatefulSignature,oqs.StatefulSignature.verify,event,,verify,"liboqs-python/raw_sources/0.16.0.1/oqs/oqs.py:1195 verify(self, message, signature, public_key)",,,0

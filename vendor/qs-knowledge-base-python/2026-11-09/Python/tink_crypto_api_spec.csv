@@ -1,0 +1,13 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+tink,tink,tink.new_keyset_handle,decision_point,factory,,tink/raw_sources/1.16.1/tink/_keyset_handle.py:302 new_keyset_handle(key_template),,,
+tink,tink.KeysetHandle,tink.KeysetHandle.primitive,decision_point,factory,,"tink/raw_sources/1.16.1/tink/_keyset_handle.py:267 primitive(self, primitive_class)",,,0
+tink,tink.aead.Aead,tink.aead.Aead.encrypt,event,,encrypt,"tink/raw_sources/1.16.1/tink/aead/_aead.py:30 encrypt(self, plaintext, associated_data)",,,0
+tink,tink.aead.Aead,tink.aead.Aead.decrypt,event,,decrypt,"tink/raw_sources/1.16.1/tink/aead/_aead.py:47 decrypt(self, ciphertext, associated_data)",,,0
+tink,tink.daead.DeterministicAead,tink.daead.DeterministicAead.encrypt_deterministically,event,,encrypt,"tink/raw_sources/1.16.1/tink/daead/_deterministic_aead.py:45 encrypt_deterministically(self, plaintext, associated_data)",,,0
+tink,tink.daead.DeterministicAead,tink.daead.DeterministicAead.decrypt_deterministically,event,,decrypt,"tink/raw_sources/1.16.1/tink/daead/_deterministic_aead.py:50 decrypt_deterministically(self, ciphertext, associated_data)",,,0
+tink,tink.mac.Mac,tink.mac.Mac.compute_mac,event,,mac,"tink/raw_sources/1.16.1/tink/mac/_mac.py:27 compute_mac(self, data)",,,0
+tink,tink.mac.Mac,tink.mac.Mac.verify_mac,event,,mac,"tink/raw_sources/1.16.1/tink/mac/_mac.py:41 verify_mac(self, mac_value, data)",,,0
+tink,tink.signature.PublicKeySign,tink.signature.PublicKeySign.sign,event,,sign,"tink/raw_sources/1.16.1/tink/signature/_public_key_sign.py:32 sign(self, data)",,,0
+tink,tink.signature.PublicKeyVerify,tink.signature.PublicKeyVerify.verify,event,,verify,"tink/raw_sources/1.16.1/tink/signature/_public_key_verify.py:32 verify(self, signature, data)",,,0
+tink,tink.hybrid.HybridEncrypt,tink.hybrid.HybridEncrypt.encrypt,event,,encrypt,"tink/raw_sources/1.16.1/tink/hybrid/_hybrid_encrypt.py:53 encrypt(self, plaintext, context_info)",,,0
+tink,tink.hybrid.HybridDecrypt,tink.hybrid.HybridDecrypt.decrypt,event,,decrypt,"tink/raw_sources/1.16.1/tink/hybrid/_hybrid_decrypt.py:53 decrypt(self, ciphertext, context_info)",,,0
