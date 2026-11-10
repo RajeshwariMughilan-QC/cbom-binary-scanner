@@ -50,6 +50,7 @@ from cbom_binary_scanner._internal.x1.derivations import (
     compute_sha512_initial_hash,
     compute_sha512_round_constants,
     compute_sha512t_initial_words,
+    rows_doubled,
 )
 from cbom_binary_scanner._internal.x1.des_tables_generated import (
     DES_SBOXES_FIPS46_3,
@@ -654,7 +655,12 @@ SHA256_COMPRESSION = DetectionProfile(
     symbols=(),
     oids=(),  # a compression function is not itself a registered algorithm
     big_integer_constants=(),
-    fixed_byte_markers=(FixedByteMarker("round_constants", compute_sha256_round_constants()),),
+    fixed_byte_markers=(
+        FixedByteMarker("round_constants", compute_sha256_round_constants()),
+        FixedByteMarker(
+            "round_constants_rows_doubled", rows_doubled(compute_sha256_round_constants())
+        ),
+    ),
     sources=(
         "FIPS 180-4 §4.2.2 — K{256}, the first 32 bits of the fractional parts of "
         "the cube roots of the first 64 primes, derived in x1/derivations.py and "
@@ -672,7 +678,12 @@ SHA512_COMPRESSION = DetectionProfile(
     symbols=(),
     oids=(),
     big_integer_constants=(),
-    fixed_byte_markers=(FixedByteMarker("round_constants", compute_sha512_round_constants()),),
+    fixed_byte_markers=(
+        FixedByteMarker("round_constants", compute_sha512_round_constants()),
+        FixedByteMarker(
+            "round_constants_rows_doubled", rows_doubled(compute_sha512_round_constants())
+        ),
+    ),
     sources=(
         "FIPS 180-4 §4.2.3 — K{512}, the first 64 bits of the fractional parts of "
         "the cube roots of the first 80 primes, derived in x1/derivations.py and "

@@ -113,6 +113,10 @@ class ApiMarkerHit:
 # name tables and Mach-O string tables all delimit names with non-identifier
 # bytes (NUL, mostly), so one pass yields every name the binary carries.
 _IDENTIFIER_RE = re.compile(rb"[A-Za-z_][A-Za-z0-9_]{2,}")
+# A source file's name, as an ELF FILE symbol stores it (`aes_encrypt_function_name_decoy.c`).
+_SOURCE_FILE_RE = re.compile(
+    rb"(?<![\w.])([A-Za-z_][A-Za-z0-9_]{2,})\.(?:c|cc|cpp|cxx|h|hpp|s|S|asm|m|mm|rs|go)\x00"
+)
 # Toolchain decorations in front of a C name: PE import thunks; any further
 # leading underscores (Mach-O, 32-bit PE, and internal `__name` aliases such
 # as OpenSSL's `__KeccakF1600`) are stripped after these.
@@ -164,6 +168,11 @@ def symbol_tokens(data: bytes) -> frozenset[str]:
     large the vocabulary (per-marker search took 1.2 s for 214 symbols on 21 MiB).
     """
     tokens: set[bytes] = set(_IDENTIFIER_RE.findall(data))
+    # A source file's name names no code: a stem seen nowhere but in front of a source
+    # extension is not a name (dossier 0028).
+    for stem in set(_SOURCE_FILE_RE.findall(data)):
+        if not re.search(rb"(?<![\w.])" + re.escape(stem) + rb"(?![\w.])", data):
+            tokens.discard(stem)
     for token in tuple(tokens):
         if token.startswith(_ITANIUM_PREFIXES):
             tokens.update(itanium_markers(token))

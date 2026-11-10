@@ -562,10 +562,30 @@ def attribute_symbol_table(names: Iterable[str]) -> list[tuple[str, str]]:
             else [name]
         )
         for marker in markers:
+            if _is_hash(marker):
+                continue
             ref = registry_ref_of(marker)
             if ref is not None and not _is_bare_name(marker, ref):
                 hits.append((ref, marker))
     return hits
+
+
+# A name component that is a hash, not a word: Rust's legacy mangling ends each path in
+# `17h<16 hex digits>` (`_ZN3std2io5stdio6_print17h413cf9406508a52bE`), and its digits split
+# into parts a rule can match (`a52b` was read as A5/2, dossier 0028). Any long hex run that
+# mixes digits and letters is treated the same.
+_RUST_HASH = re.compile(r"h[0-9a-f]{16}")
+_HEX_RUN = re.compile(r"[0-9a-f]{12,}")
+
+
+def _is_hash(marker: str) -> bool:
+    if _RUST_HASH.fullmatch(marker):
+        return True
+    return bool(
+        _HEX_RUN.fullmatch(marker)
+        and any(c.isdigit() for c in marker)
+        and any(c.isalpha() for c in marker)
+    )
 
 
 _GCC_CLONE = re.compile(r"\.(?:isra|part|constprop|cold|lto_priv|localalias)(?:\.\d+)*$")

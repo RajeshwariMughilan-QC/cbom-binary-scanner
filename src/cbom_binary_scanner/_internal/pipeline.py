@@ -35,6 +35,8 @@ from cbom_binary_scanner._internal.dynamic.plan import (
 from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
 from cbom_binary_scanner._internal.evidence import (
     COMPILED_IN_TABLE,
+    NAME_ONLY_SYMBOL,
+    SHARED_INITIAL_VALUE,
     CertificateMaterial,
     Confidence,
     CoverageFlag,
@@ -87,7 +89,7 @@ from cbom_binary_scanner._internal.managed.native_delegation import find_native_
 from cbom_binary_scanner._internal.managed.reflection import analyze_reflection
 from cbom_binary_scanner._internal.managed.resolver import analyze_managed_classes
 from cbom_binary_scanner._internal.native.bignum_scanner import scan_bignum_constants
-from cbom_binary_scanner._internal.native.binary_image import BinaryImage, read_image
+from cbom_binary_scanner._internal.native.binary_image import BinaryImage, ImageKind, read_image
 from cbom_binary_scanner._internal.native.constants import scan_constants
 from cbom_binary_scanner._internal.native.go_buildinfo import (
     GoBuildInfo,
@@ -718,6 +720,105 @@ def _mark_oid_table_only(evidence: list[EvidenceRecord]) -> list[str]:
     return sorted(marked)
 
 
+# Go runtime packages that implement a crypto primitive for the runtime's own use: every Go
+# 1.22+ binary carries ChaCha8 as the runtime's random generator (`math/rand/v2`, map seeds).
+_GO_RUNTIME_CRYPTO = {
+    "internal/chacha8rand.": "Go runtime random generator (internal/chacha8rand)",
+}
+
+
+def _go_runtime_provided(records: list[EvidenceRecord]) -> list[EvidenceRecord]:
+    """Findings inside a Go runtime package are the runtime's, not the application's: kept
+    and marked runtime-provided (dossier 0028, decision 2)."""
+    out = []
+    for record in records:
+        symbol = record.location.function or ""
+        name = next((n for p, n in _GO_RUNTIME_CRYPTO.items() if symbol.startswith(p)), None)
+        if name is not None and record.provided_by is None:
+            record = replace(
+                record, provided_by=ProvidedBy(name=name, ecosystem="golang", scope="runtime")
+            )
+        out.append(record)
+    return out
+
+
+# A SHA-2 initial value proves only "this family or the hash that shares it" (RFC 7693 2.6;
+# BLAKE3 reuses SHA-256's too). It is withdrawn only when the file shows a hash that shares
+# it (BLAKE2, BLAKE3, Argon2's BLAKE2b, or the value's own symbol names BLAKE) and nothing else
+# of the SHA-2 family: round constants, an API name, a library. The sharer must be seen:
+# CRYPTOGAMS assembly (OpenSSL, LibreSSL, ring) stores K256/K512 interleaved, which the table
+# profile does not match, so "no round constants found" alone also dropped real SHA-2.
+_IV_SHARERS = ("blake2", "blake3", "argon2")
+_SHARED_IV_FAMILY = {
+    "sha-256": frozenset({"sha-256", "sha-224"}),
+    "sha-512": frozenset({"sha-512", "sha-384", "sha-512/224", "sha-512/256"}),
+}
+
+
+def _mark_shared_iv_only(evidence: list[EvidenceRecord]) -> list[str]:
+    """Mark SHA-256/SHA-512 records whose only basis is the shared initial value (dossier
+    0028). Returns the marked names, sorted. Modifies in place."""
+    other = {
+        hypothesis_name(r.hypothesis).lower()
+        for r in evidence
+        if not (r.detection_method or "").startswith("yara:initial_hash")
+    }
+    sharer_seen = any(n.startswith(_IV_SHARERS) for n in other)
+    marked: set[str] = set()
+    for index, record in enumerate(evidence):
+        name = hypothesis_name(record.hypothesis).lower()
+        family = _SHARED_IV_FAMILY.get(name)
+        if family is None or not (record.detection_method or "").startswith("yara:initial_hash"):
+            continue
+        own_symbol = (record.location.function or "").lower()
+        if family & other or not (sharer_seen or "blake" in own_symbol):
+            continue
+        evidence[index] = replace(record, finding_type=SHARED_INITIAL_VALUE)
+        marked.add(name)
+    return sorted(marked)
+
+
+_NAME_CHANNELS = ("api-symbol:", "symbol-rule:")
+
+
+def _mark_name_only(evidence: list[EvidenceRecord], data: bytes) -> list[str]:
+    """Mark a name finding that is a program's own function and nothing else (dossier 0028).
+
+    `aes_encrypt` defined in an executable, not imported, exported or dynamic, the one name
+    for its algorithm, with no constant, instruction or version string for that algorithm
+    anywhere in the file, is a name, not an implementation. A statically linked library
+    brings many names and its tables; an import names a library that implements it. Only a
+    linked ELF or PE image's static symbol table can say which names are its own. Returns
+    the marked names, sorted. Modifies in place."""
+    image = read_image(data)
+    if image is None or image.kind not in (ImageKind.EXECUTABLE, ImageKind.SHARED):
+        return []
+    own = {s.name for s in image.symtab if s.is_defined_here}
+    interface = (
+        {s.name for s in image.dynsym}
+        | {i.name for i in image.imports if i.name}
+        | {e.name for e in image.exports}
+    )
+    corroborated = {
+        _base_key(hypothesis_name(r.hypothesis))
+        for r in evidence
+        if not (r.detection_method or "").startswith(_NAME_CHANNELS)
+    }
+    marked: set[str] = set()
+    for index, record in enumerate(evidence):
+        method = record.detection_method or ""
+        if not method.startswith(_NAME_CHANNELS) or " (+" in method:
+            continue  # not a name, or several names for the algorithm
+        name = method.split(":", 1)[1]
+        if name not in own or name in interface or name.startswith("_Z") or "::" in name:
+            continue
+        if _base_key(hypothesis_name(record.hypothesis)) in corroborated:
+            continue
+        evidence[index] = replace(record, finding_type=NAME_ONLY_SYMBOL)
+        marked.add(name)
+    return sorted(marked)
+
+
 def analyze_artifact_config(
     data: bytes,
     artifact_path: str,
@@ -984,7 +1085,9 @@ def _analyze_native_bytes(
 
     # Read once: the package mapping and the GODEBUG check both need them.
     go_names = read_go_names(data)
-    evidence[native_start:] = _name_from_go_functions(evidence[native_start:], data, go_names)
+    evidence[native_start:] = _go_runtime_provided(
+        _name_from_go_functions(evidence[native_start:], data, go_names)
+    )
     go_evidence, go_coverage = _promote_go_symbol_hits(
         data, go_names, artifact_path, containment.as_tuple(), id_counter
     )
@@ -1010,6 +1113,17 @@ def _analyze_native_bytes(
             CoverageRecord(
                 flag, detail=_composition_coverage_detail(composition_result.fingerprints)
             )
+        )
+
+    shared_iv = _mark_shared_iv_only(evidence)
+    if shared_iv:
+        coverage.append(
+            CoverageRecord(CoverageFlag.SHARED_INITIAL_VALUE_ONLY, detail=", ".join(shared_iv))
+        )
+    name_only = _mark_name_only(evidence, data)
+    if name_only:
+        coverage.append(
+            CoverageRecord(CoverageFlag.NAME_ONLY_CRYPTO_SYMBOLS, detail=", ".join(name_only))
         )
 
     return evidence, coverage, fingerprints

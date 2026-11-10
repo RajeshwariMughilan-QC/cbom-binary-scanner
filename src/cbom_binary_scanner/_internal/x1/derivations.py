@@ -145,6 +145,14 @@ def compute_sha512_round_constants() -> bytes:
     return _sha2_round_constants(80, 64)
 
 
+def rows_doubled(table: bytes, row: int = 16) -> bytes:
+    """`table` with each `row`-byte row written twice: the layout CRYPTOGAMS x86-64 assembly
+    (OpenSSL, LibreSSL, BoringSSL, ring) gives K256 and K512 so one 32-byte AVX2 load fills
+    both lanes. Measured in ring 0.17 (dossier 0028): K256 rows 0,1,2,3,0,1,2,3,4,...; K512
+    rows 0,1,0,1,2,3,... The plain-table marker cannot match it."""
+    return b"".join(table[i : i + row] * 2 for i in range(0, len(table), row))
+
+
 # FIPS 180-4 §5.3.1: SHA-1's initial hash values are five *fixed* 32-bit
 # words, not derived from a mathematical formula the way SHA-2's are — a
 # fixed protocol constant cited directly to its defining standard, the same

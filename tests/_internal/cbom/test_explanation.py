@@ -137,9 +137,14 @@ def test_every_go_occurrence_is_placed_and_explained(go_cbom) -> None:  # type: 
         for occurrence in component.occurrences:
             assert occurrence.tier and occurrence.method and occurrence.confidence
             assert occurrence.usage in USAGE_ORDER
-            assert occurrence.section == ".text"
             assert occurrence.offset is not None and occurrence.address is not None
-            assert occurrence.symbol
+            if (occurrence.method or "").startswith("yara:"):
+                # A constant table (Go's AVX2 K256, rows doubled, dossier 0028) is data, in an
+                # unnamed read-only object.
+                assert occurrence.section == ".rdata"
+            else:
+                assert occurrence.section == ".text"
+                assert occurrence.symbol
 
 
 def test_the_go_runtime_map_hash_is_not_reported_as_aes(go_cbom) -> None:  # type: ignore[no-untyped-def]
@@ -162,8 +167,8 @@ def test_go_package_hit_reports_its_function_not_the_pclntab(go_cbom) -> None:  
 def test_two_agreeing_tiers_are_named_in_the_confidence_basis(go_cbom) -> None:  # type: ignore[no-untyped-def]
     (sha256,) = [c for c in go_cbom.components if c.name == "sha-256"]
     assert sha256.confidence_basis == (
-        "2 independent tiers agree (n2_metadata, n3c_instruction_constants; "
-        "corroboration 1) -> very_high"
+        "3 independent tiers agree (n2_metadata, n3_constants, n3c_instruction_constants; "
+        "corroboration 2) -> very_high"
     )
 
 
@@ -178,7 +183,7 @@ def test_cyclonedx_carries_the_explanation(go_cbom) -> None:  # type: ignore[no-
     (sha256,) = [c for c in components if c["name"] == "sha-256"]
     properties = {p["name"]: p["value"] for p in sha256["properties"]}
     assert properties["cbom:usage"] == "linked"
-    assert properties["cbom:confidence_basis"].startswith("2 independent tiers agree")
+    assert properties["cbom:confidence_basis"].startswith("3 independent tiers agree")
     context = sha256["evidence"]["occurrences"][0]["additionalContext"]
     assert "method=insn-constants:sha256-round-constants" in context
     assert "usage=linked" in context

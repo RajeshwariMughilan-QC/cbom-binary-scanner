@@ -21,6 +21,8 @@ from cbom_binary_scanner._internal.confidence import escalate, score
 from cbom_binary_scanner._internal.correlator.schema import CryptographicAsset
 from cbom_binary_scanner._internal.evidence import (
     COMPILED_IN_TABLE,
+    NAME_ONLY_SYMBOL,
+    SHARED_INITIAL_VALUE,
     AlgorithmFamily,
     Confidence,
     EvidenceRecord,
@@ -89,8 +91,8 @@ def collapse_occurrences(evidence: tuple[EvidenceRecord, ...]) -> tuple[Cryptogr
     groups: dict[AssetKey, list[EvidenceRecord]] = {}
     order: list[AssetKey] = []
     for record in evidence:
-        if record.finding_type == COMPILED_IN_TABLE:
-            continue  # kept in `evidence` for audit; a table entry is not a finding
+        if record.finding_type in (COMPILED_IN_TABLE, NAME_ONLY_SYMBOL, SHARED_INITIAL_VALUE):
+            continue  # kept in `evidence` for audit; a table entry or a bare name is not a finding
         key = asset_key(
             record.hypothesis,
             record.parameters.key_size,

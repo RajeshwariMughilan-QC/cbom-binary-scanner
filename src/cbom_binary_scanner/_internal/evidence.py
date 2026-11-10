@@ -137,6 +137,16 @@ class CoverageFlag(Enum):
     # nothing shows it implements them. Recorded with `finding_type =
     # COMPILED_IN_TABLE` and kept out of the asset list; `detail` lists them.
     COMPILED_IN_OID_TABLE = "compiledInOidTable"
+    # A crypto-looking name that is one of the program's own functions (`aes_encrypt` defined
+    # in the executable, not imported or exported), the only evidence for its algorithm: a
+    # name is not an implementation (dossier 0028). Recorded with `finding_type =
+    # NAME_ONLY_SYMBOL` and kept out of the asset list; `detail` lists the names.
+    NAME_ONLY_CRYPTO_SYMBOLS = "nameOnlyCryptoSymbols"
+    # A SHA-2 initial hash value with nothing else of that SHA-2 family in the file: BLAKE2s and
+    # BLAKE3 start from SHA-256's values, BLAKE2b from SHA-512's, and every SHA-2
+    # implementation also needs its round constants (dossier 0028). Recorded with
+    # `finding_type = SHARED_INITIAL_VALUE`, kept out of the asset list.
+    SHARED_INITIAL_VALUE_ONLY = "sharedInitialValueOnly"
     # M4 (`_internal/artifact_config/`): a file was recognized as a
     # cert/keystore-shaped blob (a PEM/DER marker, JKS magic, a PKCS12 SEQUENCE)
     # but the underlying library couldn't parse it — malformed input, not a
@@ -314,6 +324,10 @@ COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
 )
 # `EvidenceRecord.finding_type` of an OID-table entry no other tier corroborates.
 COMPILED_IN_TABLE = "compiledInTable"
+# `EvidenceRecord.finding_type` of a program's own crypto-looking function name, uncorroborated.
+NAME_ONLY_SYMBOL = "nameOnlySymbol"
+# `EvidenceRecord.finding_type` of a SHA-2 initial value another hash family shares, uncorroborated.
+SHARED_INITIAL_VALUE = "sharedInitialValue"
 
 COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
     {
@@ -345,6 +359,8 @@ COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.LIBRARY_FINGERPRINT_RESOLVED,
         CoverageFlag.LIBRARY_PRESENCE_VERSION_UNKNOWN,
         CoverageFlag.COMPILED_IN_OID_TABLE,
+        CoverageFlag.NAME_ONLY_CRYPTO_SYMBOLS,
+        CoverageFlag.SHARED_INITIAL_VALUE_ONLY,
         CoverageFlag.KEYSTORE_DEFAULT_PASSWORD,
         CoverageFlag.DYNAMIC_SANDBOX_LIMITS_UNAVAILABLE,
     }

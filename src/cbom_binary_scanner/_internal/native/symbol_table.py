@@ -17,7 +17,12 @@ from cbom_binary_scanner._internal.native.ar_archive import (
     is_archive,
     read_symbols,
 )
-from cbom_binary_scanner._internal.native.binary_image import BinaryImage, ImageFormat, read_image
+from cbom_binary_scanner._internal.native.binary_image import (
+    BinaryImage,
+    ImageFormat,
+    SymbolKind,
+    read_image,
+)
 from cbom_binary_scanner._internal.native.macho import lief_available, looks_like_macho, parse_macho
 
 
@@ -50,10 +55,15 @@ def symbol_table(data: bytes) -> SymbolTable:
 def image_names(image: BinaryImage | None) -> frozenset[str]:
     """Symbol names of one image.
 
-    ELF: named `.symtab` and `.dynsym` entries (stripped objects keep `.dynsym`).
+    ELF: named `.symtab` and `.dynsym` entries (stripped objects keep `.dynsym`), not source
+    file (`aes_encrypt_function_name_decoy.c`) or section entries: they name no code.
     PE: import and export names."""
     if image is None:
         return frozenset()
     if image.format is ImageFormat.ELF:
-        return frozenset(s.name for s in image.symtab + image.dynsym if s.name)
+        return frozenset(
+            s.name
+            for s in image.symtab + image.dynsym
+            if s.name and s.kind not in (SymbolKind.FILE, SymbolKind.SECTION)
+        )
     return frozenset(image.imported_names) | frozenset(e.name for e in image.exports)
