@@ -21,6 +21,12 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 
+from cbom_binary_scanner._internal.params.reachability import (
+    NOT_ANALYSED,
+    UNKNOWN,
+    Reach,
+    summarise,
+)
 from cbom_binary_scanner._internal.params.report import ParameterReport
 
 CallSite = dict[str, object]
@@ -93,6 +99,7 @@ def call_sites(reports: Sequence[ParameterReport]) -> list[CallSite]:
     for report in reports:
         for f in report.findings:
             key = (report.file, f.rule_id, f.symbol, f.caller, f.address)
+            verdict = report.reach.get(f.caller, Reach(UNKNOWN, NOT_ANALYSED))
             site = sites.setdefault(
                 key,
                 {
@@ -104,6 +111,9 @@ def call_sites(reports: Sequence[ParameterReport]) -> list[CallSite]:
                     "file": report.file,
                     "rule": f.rule_id,
                     "parameters": {},
+                    # Is the function this call is in reached from the entry points? (0027)
+                    "reached": verdict.state,
+                    "reached_basis": verdict.basis,
                 },
             )
             if f.field == "algorithm" and (f.source == "symbol" or f.exact):
@@ -199,10 +209,15 @@ def promoted(sites: Sequence[CallSite], primitive: str | None) -> dict[str, str]
 
 def called_from(sites: Sequence[CallSite]) -> str | None:
     """A crypto call found in code that is not the crypto library's own is direct evidence the
-    algorithm is called: the usage basis naming where, or None when there is no such call."""
+    algorithm is called: the usage basis naming where, or None when there is no such call.
+    Whether that code is reached is each call site's `reached` (dossier 0027)."""
     calls = sorted({f"{s['api']} in {s['caller']}" for s in sites if s.get("caller")})
     if not calls:
         return None
     shown = ", ".join(calls[:3]) + (f" and {len(calls) - 3} more" if len(calls) > 3 else "")
-    return f"called: Ghidra found the call {shown}"
+    return f"called: a call appears in the code: {shown}"
 
+
+def reached(sites: Sequence[CallSite]) -> str | None:
+    """The component's reach from its call sites' (`reachability.summarise`)."""
+    return summarise(str(s.get("reached", UNKNOWN)) for s in sites)

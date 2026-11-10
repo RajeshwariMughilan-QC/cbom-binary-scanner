@@ -66,6 +66,12 @@ from cbom_binary_scanner._internal.ingest.extract import (
 )
 from cbom_binary_scanner._internal.managed.cil_facts import cil_facts
 from cbom_binary_scanner._internal.managed.cilfile import build_cil_methods_by_rid
+from cbom_binary_scanner._internal.managed.class_reach import (
+    android_entry_classes,
+    class_reach,
+    dotnet_class_infos,
+    jvm_class_infos,
+)
 from cbom_binary_scanner._internal.managed.classfile import ParsedClass, parse_class
 from cbom_binary_scanner._internal.managed.dex_resolver import (
     analyze_dex_group,
@@ -125,6 +131,7 @@ from cbom_binary_scanner._internal.params.jvm_api import is_jvm_crypto_api
 from cbom_binary_scanner._internal.params.report import ParameterReport, build_report
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 from cbom_binary_scanner._internal.python.analyze import analyze_python_file
+from cbom_binary_scanner._internal.python.reach import PythonUnit, python_reach
 from cbom_binary_scanner._internal.python.resolver import nuitka_evidence
 from cbom_binary_scanner._internal.result import ScanResult
 from cbom_binary_scanner._internal.x1.ciphersuites import decompose
@@ -1017,6 +1024,7 @@ def _analyze_one_file(
     logger: Logger,
     id_counter: list[int],
     parameter_reports: list[ParameterReport] | None = None,
+    python_units: list[tuple[str, PythonUnit, list[ParameterReport]]] | None = None,
 ) -> tuple[list[EvidenceRecord], list[CoverageRecord], list[LibraryFingerprint]]:
     evidence: list[EvidenceRecord] = []
     fingerprints: list[LibraryFingerprint] = []
@@ -1083,11 +1091,15 @@ def _analyze_one_file(
             coverage.extend(cil_result.coverage)
             if parameter_reports is not None:  # call-site parameters (dossier 0023)
                 unit = "!/".join(containment_chain) or Path(artifact_path).name
-                parameter_reports.append(
-                    build_bytecode_report(
-                        unit, cil_facts(cil_methods), is_dotnet_crypto_api, "dotnet"
-                    )
+                report = build_bytecode_report(
+                    unit, cil_facts(cil_methods), is_dotnet_crypto_api, "dotnet"
                 )
+                callers = {f.caller for f in report.findings}  # reached? (dossier 0027)
+                if callers:
+                    infos, owner_of = dotnet_class_infos(metadata, cil_methods)
+                    reach = class_reach(infos, callers, owner_of=owner_of)
+                    report = replace(report, reach=reach)
+                parameter_reports.append(report)
 
     if AnalyzerTarget.MANAGED_PYTHON in plan.targets:  # .pyc / .py (dossier 0024)
         containment_chain = extracted.containment.as_tuple()
@@ -1100,13 +1112,41 @@ def _analyze_one_file(
             artifact_path=artifact_path,
             containment=containment_chain,
             next_id=lambda: _next_id(id_counter),
+            entry=extracted.entry,
         )
         evidence.extend(python_result.evidence)
         coverage.extend(python_result.coverage)
         if parameter_reports is not None:
             parameter_reports.extend(python_result.reports)
+        if python_units is not None and python_result.unit is not None:
+            # One bundle is one program: its members share the executable's chain entry.
+            program = containment_chain[0] if extracted.runtime and containment_chain else ""
+            key = program or "!/".join(containment_chain) or extracted.local_path.name
+            python_units.append((key, python_result.unit, python_result.reports))
 
     return evidence, coverage, fingerprints
+
+
+def _with_python_reach(
+    reports: list[ParameterReport],
+    units: list[tuple[str, PythonUnit, list[ParameterReport]]],
+) -> list[ParameterReport]:
+    """Each Python report with its callers' reachability, computed over the whole program it
+    belongs to -- a bundle's modules together, a loose file alone (python/reach.py, 0027)."""
+    programs: dict[str, list[tuple[PythonUnit, list[ParameterReport]]]] = {}
+    for key, unit, unit_reports in units:
+        programs.setdefault(key, []).append((unit, unit_reports))
+    verdicts: dict[int, ParameterReport] = {}
+    for members in programs.values():
+        program_reports = [r for _, rs in members for r in rs]
+        callers = {f.caller for r in program_reports for f in r.findings}
+        if not callers:
+            continue
+        reach = python_reach([u for u, _ in members], callers)
+        for report in program_reports:
+            mine = {f.caller: reach[f.caller] for f in report.findings if f.caller in reach}
+            verdicts[id(report)] = replace(report, reach=mine)
+    return [verdicts.get(id(r), r) for r in reports]
 
 
 _RUNTIME_NAMES = {
@@ -1218,7 +1258,11 @@ def _analyze_managed_jvm_group(
     coverage.extend(resolver_result.coverage)
     if parameter_reports is not None:  # call sites, in the report Go and C use (dossier 0023)
         unit = "!/".join(containment_chain) or Path(artifact_path).name
-        parameter_reports.append(build_bytecode_report(unit, jvm_facts(classes), is_jvm_crypto_api))
+        report = build_bytecode_report(unit, jvm_facts(classes), is_jvm_crypto_api)
+        callers = {f.caller for f in report.findings}  # reached from the jar's roots? (0027)
+        if callers:
+            report = replace(report, reach=class_reach(jvm_class_infos(classes), callers))
+        parameter_reports.append(report)
 
     reflection_result = analyze_reflection(classes, artifact_path, containment_chain)
     evidence.extend(reflection_result.evidence)
@@ -1281,12 +1325,20 @@ def _analyze_managed_dex_group(
         return evidence, coverage
 
     dex_blobs = [data for _extracted_file, data in group]
-    result = analyze_dex_group(dex_blobs, artifact_path, containment_chain)
+    manifests = [s for s in siblings if s.containment.as_tuple()[-1:] == ("AndroidManifest.xml",)]
+    entries = (
+        android_entry_classes(manifests[0].local_path.read_bytes()) if manifests else frozenset()
+    )
+    result = analyze_dex_group(dex_blobs, artifact_path, containment_chain, entries)
     evidence.extend(result.evidence)
     coverage.extend(result.coverage)
     if parameter_reports is not None:  # call sites, in the report Go and C use (dossier 0023)
         unit = "!/".join(containment_chain) or Path(artifact_path).name
-        parameter_reports.append(build_bytecode_report(unit, result.facts, is_jvm_crypto_api))
+        report = build_bytecode_report(unit, result.facts, is_jvm_crypto_api)
+        callers = {f.caller for f in report.findings}  # reached from the manifest? (0027)
+        if callers and result.class_infos:
+            report = replace(report, reach=class_reach(result.class_infos, callers))
+        parameter_reports.append(report)
 
     for delegation in result.native_delegations:
         expected = _expected_library_basenames(delegation.library_names)
@@ -1532,6 +1584,7 @@ def scan_artifact(
         jvm_groups: dict[tuple[str, ...], list[tuple[ExtractedFile, bytes]]] = {}
         # Bytecode call-site parameters (no Ghidra needed): always on, like the bytecode scan.
         bytecode_reports: list[ParameterReport] = []
+        python_units: list[tuple[str, PythonUnit, list[ParameterReport]]] = []
         # Same deferred-grouping reasoning as jvm_groups, applied to
         # classes.dex/classesN.dex — a multidex APK's dex files all need to
         # resolve through one shared androguard Analysis (see
@@ -1578,6 +1631,7 @@ def scan_artifact(
                 logger,
                 id_counter,
                 bytecode_reports,
+                python_units,
             )
             evidence.extend(file_evidence)
             coverage.extend(file_coverage)
@@ -1638,5 +1692,5 @@ def scan_artifact(
         files_skipped=tuple(files_skipped),
         assets=correlate(final_evidence, final_coverage, tuple(fingerprints), disabled_directives),
         dynamic=dynamic_summary,
-        parameters=parameter_reports + tuple(bytecode_reports),
+        parameters=parameter_reports + tuple(_with_python_reach(bytecode_reports, python_units)),
     )

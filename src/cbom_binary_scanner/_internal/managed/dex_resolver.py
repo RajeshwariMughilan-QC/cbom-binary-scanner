@@ -25,8 +25,8 @@ from __future__ import annotations
 
 import importlib.util
 import re
-from collections.abc import Callable
-from dataclasses import dataclass, replace
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 from cbom_binary_scanner._internal.cbom.crypto_registry import lookup
@@ -45,6 +45,7 @@ from cbom_binary_scanner._internal.evidence import (
     build_algorithm_evidence,
     build_family_evidence,
 )
+from cbom_binary_scanner._internal.managed.class_reach import ClassInfo, dex_class_infos
 from cbom_binary_scanner._internal.managed.dex_facts import dex_method_facts
 from cbom_binary_scanner._internal.managed.dex_parameters import DexSite, walk_parameters
 from cbom_binary_scanner._internal.managed.jca_parameters import (
@@ -379,6 +380,8 @@ class DexResolverResult:
     native_delegations: tuple[DexNativeDelegation, ...]
     # Facts for the call-site parameter rules (`dex_facts.py`, dossier 0023).
     facts: tuple[dict[str, object], ...] = ()
+    # Class-level reachability inputs (managed/class_reach.py, dossier 0027).
+    class_infos: Mapping[str, ClassInfo] = field(default_factory=dict)
 
 
 def _internal_name(class_name: str) -> str:
@@ -397,6 +400,7 @@ def analyze_dex_group(
     dex_blobs: list[bytes],
     artifact_path: str,
     containment_chain: tuple[str, ...],
+    entry_classes: frozenset[str] = frozenset(),
 ) -> DexResolverResult:
     """Resolve crypto call sites across all `classes*.dex` from one archive.
 
@@ -536,4 +540,5 @@ def analyze_dex_group(
         coverage=tuple(coverage),
         native_delegations=tuple(delegations),
         facts=tuple(facts),
+        class_infos=dex_class_infos(analysis, entry_classes) if facts else {},
     )

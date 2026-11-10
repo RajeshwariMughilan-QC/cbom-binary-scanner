@@ -152,3 +152,8 @@ Sequential, never renumbered. A dossier may be superseded by a later one, which 
 - [0026 — C call-site parameters, libsodium and libargon2](0026-c-libsodium-libargon2-call-site-parameters.md)
   — plan approved 2026-11-09: algorithm from the import name, password-hash costs
   (`opslimit` / `memlimit`, Argon2 `t_cost` / `m_cost` / parallelism) read at the call.
+- [0027 — Call-site reachability, every language](0027-call-site-reachability-all-languages.md)
+  — 2026-11-10: each call site gets `reached` yes / no / unknown from one model -- Ghidra's call
+  graph for compiled code (roots from the headers), class-level RTA over constant pools / tokens
+  for JVM / Android / .NET, the bytecode walker for Python. Against execution: 0 executed call
+  sites marked unreached in any language; reflection / dlsym / getattr give `unknown`.

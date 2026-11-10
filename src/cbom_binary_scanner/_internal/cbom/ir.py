@@ -133,6 +133,9 @@ class CbomComponent:
     # once across them (`key_size`: `4096 bits`). Empty when the pass did not run or found none.
     call_sites: tuple[dict[str, object], ...] = ()
     parameter_summary: tuple[tuple[str, str], ...] = ()
+    # Whether any call site is reached from the entry points: yes / no / unknown (dossier 0027);
+    # None without call sites. `usage` keeps its meaning: `called` = a call appears in the code.
+    reached: str | None = None
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -177,6 +180,7 @@ class CbomComponent:
             "confidence_basis": self.confidence_basis,
             "parameter_summary": dict(self.parameter_summary),
             "call_sites": list(self.call_sites),
+            "reached": self.reached,
         }
 
 

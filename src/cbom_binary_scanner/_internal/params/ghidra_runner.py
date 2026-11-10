@@ -28,7 +28,11 @@ from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
 
+from cbom_binary_scanner._internal.params.binary_roots import binary_roots
+
 SCRIPT = "CryptoFacts.java"
+# The call graph for call-site reachability, in the same session (dossier 0027).
+GRAPH_SCRIPT = "ReachGraph.java"
 DEFAULT_TIMEOUT_SECONDS = 7200
 
 
@@ -50,6 +54,7 @@ class GhidraRun:
     detail: str = ""
     cached: bool = False
     facts: tuple[dict[str, object], ...] = field(default=(), repr=False)
+    graph: dict[str, object] | None = field(default=None, repr=False)  # ReachGraph.java output
 
 
 def _script_dir() -> Path:
@@ -57,7 +62,18 @@ def _script_dir() -> Path:
 
 
 def script_digest() -> str:
-    return hashlib.sha256((_script_dir() / SCRIPT).read_bytes()).hexdigest()[:16]
+    both = b"".join((_script_dir() / name).read_bytes() for name in (SCRIPT, GRAPH_SCRIPT))
+    return hashlib.sha256(both).hexdigest()[:16]
+
+
+def _read_graph(path: Path) -> dict[str, object] | None:
+    if not path.is_file():
+        return None
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8", errors="replace"))
+    except json.JSONDecodeError:
+        return None
+    return loaded if isinstance(loaded, dict) else None
 
 
 def find_ghidra(options: GhidraOptions) -> Path | None:
@@ -116,14 +132,21 @@ def run_ghidra(binary: Path, options: GhidraOptions) -> GhidraRun:
         )
     digest = hashlib.sha256(binary.read_bytes()).hexdigest()
     cached = _cache_dir(options) / f"{digest}-{script_digest()}-{_callers_key(options)}.jsonl"
+    cached_graph = cached.with_suffix(".graph.json")
     if cached.is_file():
-        return GhidraRun("ok", 0.0, "cached", cached=True, facts=_read_facts(cached))
+        facts_cached, graph_cached = _read_facts(cached), _read_graph(cached_graph)
+        return GhidraRun("ok", 0.0, "cached", cached=True, facts=facts_cached, graph=graph_cached)
 
     # Best-effort cleanup: on Windows a killed Ghidra's Java can hold its files a moment longer,
     # and a leftover scratch folder must not turn a timeout into a crash.
     with tempfile.TemporaryDirectory(prefix="cbom-ghidra-", ignore_cleanup_errors=True) as scratch:
         work = Path(scratch)
         facts = work / "facts.jsonl"
+        graph = work / "graph.json"
+        roots = work / "roots.txt"
+        spec = binary_roots(binary)
+        if spec is not None:
+            roots.write_text(spec.to_text(), encoding="utf-8")
         log = work / "ghidra.log"
         command = [
             str(_launcher(home)),
@@ -139,6 +162,10 @@ def run_ghidra(binary: Path, options: GhidraOptions) -> GhidraRun:
             SCRIPT,
             str(facts),
             options.callers,
+            "-postScript",
+            GRAPH_SCRIPT,
+            str(graph),
+            *([str(roots)] if spec is not None else []),
         ]
         with open(log, "wb") as out:
             process = subprocess.Popen(  # noqa: S603 — argv built here, no shell
@@ -166,7 +193,11 @@ def run_ghidra(binary: Path, options: GhidraOptions) -> GhidraRun:
             )
         cached.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(facts, cached)
-        return GhidraRun("ok", time.monotonic() - started, facts=_read_facts(facts))
+        if graph.is_file():
+            shutil.copyfile(graph, cached_graph)
+        return GhidraRun(
+            "ok", time.monotonic() - started, facts=_read_facts(facts), graph=_read_graph(graph)
+        )
 
 
 def callers_of(names: Iterable[str], options: GhidraOptions) -> GhidraOptions:

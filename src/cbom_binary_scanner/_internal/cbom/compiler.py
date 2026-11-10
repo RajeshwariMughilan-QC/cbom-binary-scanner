@@ -481,6 +481,7 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
                 confidence_basis=_confidence_basis(asset),
                 call_sites=tuple(sites),
                 parameter_summary=call_parameters.summary(sites),
+                reached=call_parameters.reached(sites),
                 parameter_set_identifier=component.parameter_set_identifier
                 or settled.get("key_size"),
                 padding=component.padding or _cyclonedx_padding(settled.get("padding")),

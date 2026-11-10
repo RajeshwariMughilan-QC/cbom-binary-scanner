@@ -9,7 +9,8 @@ the run did not happen.
 from __future__ import annotations
 
 import dataclasses
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 
 from cbom_binary_scanner._internal.params.apply import (
     ParamFinding,
@@ -19,6 +20,8 @@ from cbom_binary_scanner._internal.params.apply import (
 )
 from cbom_binary_scanner._internal.params.c_api import is_c_crypto_api, normalise
 from cbom_binary_scanner._internal.params.ghidra_runner import GhidraRun
+from cbom_binary_scanner._internal.params.native_reach import native_reach
+from cbom_binary_scanner._internal.params.reachability import Reach
 from cbom_binary_scanner._internal.params.rules import load_rules
 
 
@@ -34,6 +37,9 @@ class ParameterReport:
     findings: tuple[ParamFinding, ...] = ()
     unclassified: tuple[UnclassifiedCall, ...] = ()
     language: str = "go"  # whose rules were applied: params/rules.py RULE_FILES
+    # Whether each calling function is reached from the entry points (params/reachability.py,
+    # dossier 0027): caller -> Reach. A caller not in it is `unknown` (not analysed).
+    reach: Mapping[str, Reach] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -47,6 +53,7 @@ class ParameterReport:
             "go_release": self.go_release,
             "findings": [dataclasses.asdict(f) | {"exact": f.exact} for f in self.findings],
             "unclassified_calls": [dataclasses.asdict(u) for u in self.unclassified],
+            "reach": {c: dataclasses.asdict(r) for c, r in sorted(self.reach.items())},
         }
 
 
@@ -88,6 +95,16 @@ def build_report(
             file, "ghidra", run.status, run.detail, run.seconds, run.cached, release,
             language=language,
         )  # fmt: skip
+    report = _ghidra_report(file, run, release, language, abi)
+    callers = {f.caller for f in report.findings}
+    if run.graph is not None and callers:  # reached from the binary's roots? (dossier 0027)
+        report = dataclasses.replace(report, reach=native_reach(run.graph, callers, language))
+    return report
+
+
+def _ghidra_report(
+    file: str, run: GhidraRun, release: str, language: str, abi: frozenset[str] | set[str]
+) -> ParameterReport:
     rules = load_rules(language)
     if language == "c":
         facts = tuple(_c_names(fact) | {"abi": sorted(abi)} for fact in run.facts)

@@ -15,7 +15,7 @@ or defines, not how they are called.
 from __future__ import annotations
 
 import struct
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from cbom_binary_scanner._internal.confidence import score
 from cbom_binary_scanner._internal.evidence import (
@@ -168,6 +168,11 @@ class DotNetMetadata:
     # to resolve `ldstr` operand tokens against — `None` if the stream
     # isn't present at all (an assembly with no string literals anywhere).
     user_strings_offset: int | None = None
+    # For reachability (managed/class_reach.py, dossier 0027): each TypeDef row's Flags (ECMA-335
+    # II.23.1.15; VisibilityMask 0x7: 1 Public, 2 NestedPublic) and the CLI header's
+    # EntryPointToken (II.25.3.3; 0 for a library).
+    type_def_flags: tuple[int, ...] = ()
+    entry_point_token: int = 0
 
 
 def read_user_string(data: bytes, us_stream_offset: int | None, index: int) -> str:
@@ -323,7 +328,10 @@ def _parse_dotnet_metadata(data: bytes) -> DotNetMetadata | None:
     metadata_offset = image.rva_to_offset(metadata_rva)
     if metadata_offset is None or metadata_offset + metadata_size > len(data):
         return None
-    return _parse_metadata_root(data, metadata_offset, image)
+    parsed = _parse_metadata_root(data, metadata_offset, image)
+    # ... Flags(4) at +16, EntryPointToken(4) at +20 (ECMA-335 II.25.3.3).
+    (entry_point,) = struct.unpack_from("<I", data, cor20_offset + 20)
+    return replace(parsed, entry_point_token=entry_point) if parsed is not None else None
 
 
 def _parse_metadata_root(data: bytes, offset: int, image: BinaryImage) -> DotNetMetadata | None:
@@ -459,6 +467,7 @@ def _parse_tables(
 
     type_defs: list[DotNetTypeReference] = []
     type_def_method_lists: list[int] = []
+    type_def_flags: list[int] = []
     type_def_or_ref_width = coded_index_width(2, (_TYPEDEF_TABLE, _TYPEREF_TABLE, _TYPESPEC_TABLE))
     field_list_width = simple_index_width(_FIELD_TABLE)
     method_list_width = simple_index_width(_METHODDEF_TABLE)
@@ -473,6 +482,7 @@ def _parse_tables(
         if pos + count * type_def_row_size <= len(data):
             for i in range(count):
                 row_pos = pos + i * type_def_row_size
+                type_def_flags.append(struct.unpack_from("<I", data, row_pos)[0])
                 name_idx = read_index(row_pos + 4, str_width)
                 ns_idx = read_index(row_pos + 4 + str_width, str_width)
                 type_defs.append(
@@ -660,6 +670,7 @@ def _parse_tables(
         methods_by_rid=methods_by_rid,
         member_refs_by_rid=member_refs_by_rid,
         user_strings_offset=us_offset,
+        type_def_flags=tuple(type_def_flags),
     )
 
 

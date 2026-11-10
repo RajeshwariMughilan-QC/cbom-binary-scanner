@@ -82,6 +82,7 @@ class ExtractedFile:
     # of it; `module` is a bundled .pyc's dotted module name.
     runtime: str = ""
     module: str = ""
+    entry: bool = False  # a bundle's script entry (reachability roots, dossier 0027)
 
 
 @dataclass(frozen=True)
@@ -1001,7 +1002,9 @@ def _extract_python_bundle(
             )
             continue
         written = _write_member(io.BytesIO(content), budget, out_dir, len(content))
-        member = ExtractedFile(part_chain, written, len(content), parts.kind, part.module)
+        member = ExtractedFile(
+            part_chain, written, len(content), parts.kind, part.module, entry=part.entry
+        )
         if part.module:
             results.append(member)
         else:

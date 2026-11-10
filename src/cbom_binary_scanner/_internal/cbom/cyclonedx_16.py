@@ -148,6 +148,8 @@ def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
                 "value": "; ".join(f"{k}={v}" for k, v in component.parameter_summary),
             }
         )
+    if component.reached is not None:  # any call site reached from the entry points (0027)
+        properties.append({"name": "cbom:reached", "value": component.reached})
     for site in component.call_sites:
         properties.append({"name": "cbom:call_site", "value": json.dumps(site, sort_keys=True)})
     if component.protocol_disabled_features:

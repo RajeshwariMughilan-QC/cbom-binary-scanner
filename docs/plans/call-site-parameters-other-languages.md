@@ -209,6 +209,21 @@ crypto calls from source (`crypto.createCipheriv('aes-256-gcm', ...)`, `openssl_
 'AES-256-CBC', ...)`, `OpenSSL::Cipher.new('aes-256-gcm')`). KB: `JavaScript/`, `PHP/`, `Ruby/`.
 Dossier after Python lands; scope (which bundle formats) decided then.
 
+### Scope of v1 (decided 2026-11-10)
+Deferred to the next product version, not dropped: **W5 Rust** and **W6 Apple** (CommonCrypto,
+Security.framework, CryptoKit; no macOS machine to build or measure on). Their binaries are still
+scanned by the native layers in v1; v2 adds their call-site parameters and reachability.
+
+Every language in v1 is done in full -- call-site parameters and reachability, each with its
+dossier, rules from sources, execution truth, a held-out set and real apps (user, 2026-11-10);
+script bundles (W8) included.
+
+v1 order from here: finish reachability (dossier 0027) and the commits -> precision audit and a
+negative-control gate -> W3 liboqs, libsodium + libargon2, NSS (MPL-2.0 decision pending),
+s2n-tls -> W3b C++ -> W4 BouncyCastle, Tink, JOSE / jasypt / Spring, real apps -> keys,
+keystores, certificates -> W7 research -> W8 script bundles -> crypto-bench re-run and scoring
+-> hardware-instruction attribution (off in the pipeline until then).
+
 ### Order agreed 2026-11-09
 Land mbedTLS (W3) -> Go catch-up (API coverage in `param_api_coverage.py`, stack `tls.Config`,
 method signatures, ARM64 field address; dossier 0019) -> reachability label (dossier 0018) ->

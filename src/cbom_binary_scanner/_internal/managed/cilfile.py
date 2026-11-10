@@ -23,6 +23,17 @@ from cbom_binary_scanner._internal.managed.dotnet_metadata import (
 
 # Metadata token top-byte table tags this module resolves directly.
 _METHODDEF_TOKEN_TAG = 0x06
+# Opcodes whose operand is a metadata token naming a method, field or type (ECMA-335 Partition
+# III, operand types InlineMethod, InlineField, InlineType, InlineTok): jmp, call, callvirt,
+# newobj, ldftn, ldvirtftn; ldfld, ldflda, stfld, ldsfld, ldsflda, stsfld; cpobj, ldobj, castclass,
+# isinst, unbox, stobj, box, newarr, ldelema, ldelem, stelem, unbox.any, refanyval, mkrefany,
+# ldtoken, initobj, constrained., sizeof.
+TOKEN_OPCODES = frozenset(
+    {0x27, 0x28, 0x6F, 0x73, 0xFE06, 0xFE07}
+    | {0x7B, 0x7C, 0x7D, 0x7E, 0x7F, 0x80}
+    | {0x70, 0x71, 0x74, 0x75, 0x79, 0x81, 0x8C, 0x8D, 0x8F, 0xA3, 0xA4, 0xA5, 0xC2, 0xC6}
+    | {0xD0, 0xFE15, 0xFE16, 0xFE1C}
+)
 _MEMBERREF_TOKEN_TAG = 0x0A
 _USER_STRING_TOKEN_TAG = 0x70
 
@@ -66,6 +77,10 @@ class Insn:
     # the operand stack at join points with these.
     branch_targets: tuple[int, ...] = ()
     ends_flow: bool = False
+    # The metadata token operand of an instruction that names a method, field or type (ECMA-335
+    # Partition III: InlineMethod / InlineField / InlineType / InlineTok): what the code can
+    # reach, for reachability (managed/class_reach.py, dossier 0027).
+    token: int | None = None
 
 
 @dataclass(frozen=True)
@@ -130,6 +145,10 @@ def _disassemble(data: bytes, metadata: DotNetMetadata, code: bytes) -> tuple[In
         if length is None:
             break
         insn = _decode(data, metadata, code, offset, opcode, opcode_len)
+        if opcode in TOKEN_OPCODES:
+            token = _read_u32(code, offset + opcode_len)
+            if token is not None:
+                insn = replace(insn, token=token)
         targets, ends = _branch_info(opcode, opcode_len, code, offset, length)
         if targets or ends:
             insn = replace(insn, branch_targets=targets, ends_flow=ends)

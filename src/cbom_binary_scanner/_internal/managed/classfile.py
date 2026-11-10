@@ -38,6 +38,7 @@ _CONSTANT_INVOKE_DYNAMIC = 18
 _CONSTANT_MODULE = 19
 _CONSTANT_PACKAGE = 20
 
+ACC_PUBLIC = 0x0001
 ACC_STATIC = 0x0008
 ACC_FINAL = 0x0010
 ACC_NATIVE = 0x0100
@@ -130,6 +131,11 @@ class ParsedClass:
     super_class: str | None
     fields: tuple[ParsedField, ...]
     methods: tuple[ParsedMethod, ...]
+    # For reachability (managed/jvm_reach.py, dossier 0027): ACC_PUBLIC, and every class the
+    # constant pool names (JVMS 4.4.1 CONSTANT_Class: the owners of every method, field and
+    # method-handle reference, `new`, `ldc Foo.class`, the superclass) -- all the code can touch.
+    is_public: bool = True
+    referenced_classes: frozenset[str] = frozenset()
 
 
 class _Cursor:
@@ -193,7 +199,7 @@ def _parse_class(data: bytes) -> ParsedClass | None:
         i: c.data[0] for i, c in raw_pool.items() if c.tag == _CONSTANT_INVOKE_DYNAMIC
     }
 
-    cursor.u2()  # access_flags — not needed
+    class_flags = cursor.u2()
     this_class_index = cursor.u2()
     super_class_index = cursor.u2()
     this_class = class_names.get(this_class_index)
@@ -221,9 +227,23 @@ def _parse_class(data: bytes) -> ParsedClass | None:
         recipes = _concat_recipes(bootstraps, raw_pool, member_refs, string_values, int_values)
         methods = tuple(_with_recipes(method, recipes) for method in methods)
 
+    referenced = {_class_of(name) for name in class_names.values()} - {this_class, ""}
     return ParsedClass(
-        this_class=this_class, super_class=super_class, fields=fields, methods=methods
+        this_class=this_class,
+        super_class=super_class,
+        fields=fields,
+        methods=methods,
+        is_public=bool(class_flags & ACC_PUBLIC),
+        referenced_classes=frozenset(referenced),
     )
+
+
+def _class_of(name: str) -> str:
+    """A CONSTANT_Class name as a class: `[Lcom/x/Y;` -> `com/x/Y`; `[I` (no class) -> ``."""
+    if not name.startswith("["):
+        return name
+    element = name.lstrip("[")
+    return element[1:-1] if element.startswith("L") and element.endswith(";") else ""
 
 
 _STRING_CONCAT_FACTORY = "java/lang/invoke/StringConcatFactory"
