@@ -34,7 +34,10 @@ _OPAQUE: StackEntry = ()
 # excluded: unlike `castclass` (same value or throws), it can produce a
 # `null` distinct from the original, so treating it as identity would be
 # dishonest.
-_PASSTHROUGH_OPCODES = frozenset({op.CASTCLASS, op.BOX, op.UNBOX_ANY})
+# conv.i4 / conv.i8 / conv.i (0x69, 0x6A, 0xD3) sign-extend, so a constant keeps its value: C#
+# passes `5` to a `long` parameter as `ldc.i4.5; conv.i8` (dossier 0033). The unsigned and
+# narrowing conversions can change a constant and stay opaque.
+_PASSTHROUGH_OPCODES = frozenset({op.CASTCLASS, op.BOX, op.UNBOX_ANY, 0x69, 0x6A, 0xD3})
 
 
 # Non-literal values share the string-tuple representation, told apart by a NUL prefix no

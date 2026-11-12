@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fixture for the .NET library rules (dossier 0033 part B4): built with
+       `dotnet build -c Release` (SDK 8.0.400); the packages are needed only to compile. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>LibUsage</AssemblyName>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+    <Deterministic>true</Deterministic>
+    <NoWarn>NU1608</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NSec.Cryptography" Version="24.4.0" />
+    <PackageReference Include="Sodium.Core" Version="1.4.0" />
+    <PackageReference Include="libsodium" Version="1.0.20.1" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
+  </ItemGroup>
+</Project>

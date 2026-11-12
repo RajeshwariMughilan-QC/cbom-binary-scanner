@@ -186,6 +186,60 @@ rules read are taken: the key managers, the `*Parameters` classes, `KeyTemplates
 - **Measured:** `TinkUsage` was compiled against tink 1.24.0 (with protobuf), as a class file and
   as DEX. Each gives 4 of 4 sites correct, 0 wrong and nothing unread.
 
+## B4. Done: NSec, libsodium-core (Sodium.Core), Microsoft.IdentityModel.Tokens (2026-11-12)
+
+The C# sources are vendored from GitHub release tags with the MIT licence at each tag:
+
+| Library | Releases |
+|---|---|
+| NSec | 24.4.0, 26.4.0 |
+| libsodium-core | v1.3.5, v1.4.0 |
+| IdentityModel (credential classes only) | 7.7.1, 8.23.0 |
+
+The rules come from `scripts/generate_dotnet_param_rules_libs.py`, which has a C# reader for
+classes, constructors, methods, getters, consts, enums and namespaces. They are written to
+`params/dotnet_rules_libs.toml`.
+
+- **No algorithm table:**
+  - A libsodium binding is what the libsodium functions its code calls are, read through
+    this scanner's own unscoped libsodium rules.
+  - Functions shared with sibling classes are set aside first, which is how Ed25519ph and
+    Ed25519 are told apart.
+  - The fields those rules imply, where every function agrees, come along: HMAC's hash,
+    AES-256-GCM's key / nonce / tag.
+  - Unscoped means `crypto_pwhash_str` is "Argon2". The binding does not say which libsodium
+    release it runs against (Argon2i before 1.0.15, Argon2id after).
+- **NSec algorithm properties:** `AeadAlgorithm.Aes256Gcm` compiles to a call of
+  `get_Aes256Gcm`, and that call is the site.
+  - Sizes come from the literal the property passes its class's constructor, by the
+    constructor's own parameter names: `new Sha512(256 / 8)` gives `hashSize` → output size,
+    and `macSize` → tag size.
+  - A size the constructor takes as a parameter is never filled from libsodium's default.
+    `HmacSha512`'s key is NSec's 64 bytes, not libsodium's 32.
+- **Sodium.Core:**
+  - Every public static method gets the algorithm of the functions it (or the overloads it
+    forwards to) calls.
+  - Its own parameters that reach a libsodium argument are read as the libsodium rule reads
+    them: `opsLimit` → iterations, `memLimit` → memory in bytes, `(int)alg` → the algorithm.
+    `ArgonAlgorithm`'s members are libsodium's own constants.
+  - `PasswordHash`'s `StrengthArgon` gives one rule per enum value. Each applies only when the
+    argument is exactly that value (`when`), with the limits its `switch` case assigns: for
+    example, Moderate is 6 passes and 128 MiB.
+- **IdentityModel:** the `SigningCredentials(key, algorithm)` / `EncryptingCredentials(key, alg,
+  enc)` constructors, by the documented parameter (`<param name="algorithm">`). The value is a
+  JOSE name or an XML-DSig URI, decoded as the JVM and Python rules decode them.
+- **CIL walker fix:** `conv.i4` / `conv.i8` / `conv.i` now keep a constant. Before, C#'s `5` for
+  a `long` parameter (`ldc.i4.5; conv.i8`) was lost. The unsigned and narrowing conversions stay
+  opaque.
+- **Not read:**
+  - NSec's `Argon2Parameters` / `ScryptParameters`: structs filled by field stores.
+  - Sodium.Core's scrypt strengths: the libsodium rule derives N/r/p from opslimit together
+    with memlimit.
+  - HKDF in NSec: it calls no libsodium function directly.
+  - A JWE's `enc`: one algorithm per call site.
+- **Measured:** `LibUsage.dll` was built with SDK 8.0.400 against NSec 24.4.0, Sodium.Core 1.4.0
+  and IdentityModel 8.23.0. It gives 11 of 11 sites correct, 0 wrong and nothing unread.
+
 ## B. Plan
 
 The KB (`Java/crypto_api_spec/java_crypto_api_spec.csv`, commit `cd86e31`) was harvested from

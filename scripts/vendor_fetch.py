@@ -808,6 +808,43 @@ def _jvm_library_licences(name: str) -> tuple[tuple[str, str], ...]:
     return tuple((f"{r}/LICENSE.txt", licence.format(release=r)) for r in releases)
 
 
+# .NET libraries (dossier 0033): each library's C# sources at pinned release tags from GitHub,
+# only the files the rules read, and the licence at the tag.
+_DOTNET_LIBRARY_SOURCES: dict[str, tuple[str, tuple[str, ...], str, frozenset[str], str]] = {
+    # name -> (GitHub repo, tags, path prefix, file names (empty: every .cs under the prefix),
+    #          licence path)
+    "nsec": ("ektrah/nsec", ("24.4.0", "26.4.0"), "src/Cryptography/", frozenset(), "LICENSE"),
+    "libsodium-core": (
+        "ektrah/libsodium-core", ("v1.3.5", "v1.4.0"), "src/Sodium.Core/", frozenset(), "LICENSE"
+    ),
+    "identitymodel": (
+        "AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+        ("7.7.1", "8.23.0"),
+        "src/Microsoft.IdentityModel.Tokens/",
+        frozenset({"SigningCredentials.cs", "EncryptingCredentials.cs", "SecurityAlgorithms.cs"}),
+        "LICENSE.txt",
+    ),
+}  # fmt: skip
+
+
+def _dotnet_library(name: str) -> tuple[tuple[tuple[str, str], ...], tuple[DerivedFile, ...]]:
+    repo, tags, prefix, names, licence = _DOTNET_LIBRARY_SOURCES[name]
+    files = tuple(
+        (f"{tag}/LICENSE.txt", f"https://raw.githubusercontent.com/{repo}/{tag}/{licence}")
+        for tag in tags
+    )
+    derived = tuple(
+        DerivedFile(
+            f"{tag}/sources.cs",
+            f"https://github.com/{repo}/archive/refs/tags/{tag}.zip",
+            _zip_named(names, prefix) if names else _zip_tree(prefix, ".cs"),
+            f"vendor_fetch.{'_zip_named' if names else '_zip_tree'}({prefix})",
+        )
+        for tag in tags
+    )
+    return files, derived
+
+
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
 # repository): per-library crypto API specs with each API's role, argument-position tables
 # checked against real headers, TLS group aliases. Read with `git show` at one commit, so the
@@ -1866,6 +1903,39 @@ SOURCES: tuple[Source, ...] = (
         ),
         files=_jvm_library_licences("tink"),
         derived=_jvm_library_derived("tink"),
+    ),
+    Source(
+        name="nsec-sources",
+        license_note="MIT (NSec LICENSE at each release tag)",
+        why=(
+            "Dossier 0033: the algorithm properties (AeadAlgorithm.Aes256Gcm, ...), the classes "
+            "they return, the libsodium functions those call and the sizes their constructors "
+            "are given. Read by scripts/generate_dotnet_param_rules_libs.py; never at scan time."
+        ),
+        files=_dotnet_library("nsec")[0],
+        derived=_dotnet_library("nsec")[1],
+    ),
+    Source(
+        name="libsodium-core-sources",
+        license_note="MIT (libsodium-core LICENSE at each release tag)",
+        why=(
+            "Dossier 0033: each public method's libsodium calls, PasswordHash's strength enums "
+            "and the limits each maps to. Read by scripts/generate_dotnet_param_rules_libs.py; "
+            "never at scan time."
+        ),
+        files=_dotnet_library("libsodium-core")[0],
+        derived=_dotnet_library("libsodium-core")[1],
+    ),
+    Source(
+        name="identitymodel-sources",
+        license_note="MIT (identitymodel-extensions-for-dotnet LICENSE.txt at each release tag)",
+        why=(
+            "Dossier 0033: the SigningCredentials / EncryptingCredentials constructors' "
+            "algorithm parameters. Read by scripts/generate_dotnet_param_rules_libs.py; never at "
+            "scan time."
+        ),
+        files=_dotnet_library("identitymodel")[0],
+        derived=_dotnet_library("identitymodel")[1],
     ),
     Source(
         name="sonar-cryptography-java-rules",
