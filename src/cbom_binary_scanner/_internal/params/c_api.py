@@ -151,10 +151,7 @@ NO_PARAMETER: dict[str, str] = {
     # s2n-tls (dossier 0029): generated with the policy table, each with its reason.
     **s2n_decode.document()["no_parameter"],
     # Botan (dossier 0031): the KB's dotted names as the qualified names calls carry.
-    **{
-        name.replace(".", "::"): why
-        for name, why in _botan_tables()["no_parameter"].items()
-    },
+    **{name.replace(".", "::"): why for name, why in _botan_tables()["no_parameter"].items()},
     # Qt (dossier 0031): already qualified by the generator.
     **qt_decode.document()["no_parameter"],
 }

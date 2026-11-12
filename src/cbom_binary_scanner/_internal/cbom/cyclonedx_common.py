@@ -65,7 +65,7 @@ def _purl(ecosystem: str, name: str, version: object) -> str:
         return f"pkg:maven/{quote(group, safe='.')}/{quote(artifact, safe='.')}{at}"
     if ecosystem == "go":
         return f"pkg:golang/{quote(name, safe='/.')}{at}"
-    if ecosystem in ("pypi", "npm", "nuget", "cargo"):
+    if ecosystem in ("pypi", "npm", "nuget", "cargo", "gem"):
         return f"pkg:{ecosystem}/{quote(name, safe='.')}{at}"
     return f"pkg:generic/{quote(name, safe='.')}{at}"
 

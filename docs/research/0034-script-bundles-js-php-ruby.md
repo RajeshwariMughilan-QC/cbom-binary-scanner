@@ -224,3 +224,52 @@ Decided 2026-11-12:
     missing.
   - The rules report 25 sites (stub defaults, named arguments, password constants, sodium
     limits). `app.phar` reports the same 25.
+
+## F. Milestone 3 done: Ruby `openssl` / `digest` and `.gem` (2026-11-12)
+
+- **Reader:** `scripts/ruby_facts.py` (tree-sitter-ruby) writes facts in the same shape.
+  - **Names:** constant paths (`OpenSSL::PKey::RSA.generate`); callers are `Module::Class#method`
+    or `Module.method`; a method on an object a call made is `<maker>#method`.
+  - **Setters:** `c.iv_len = 12` is a store `<maker>#iv_len=` of its value. The setter takes the
+    algorithm of the object it sets.
+  - **Values:** constants and locals assigned once; `+` and integer folding (`2**14`).
+    Interpolated strings are not literals.
+  - **Arguments:** keyword arguments are keyed by name; symbols stay symbols (`:TLS1_2`);
+    constant names stay names (`OpenSSL::PKey::RSA::PKCS1_OAEP_PADDING`). A digest built in
+    place keeps its first argument, so `sign(OpenSSL::Digest.new("SHA256"), data)` has
+    SHA-256 as its hash.
+- **Rules:** `scripts/generate_ruby_param_rules.py` produces `params/ruby_rules.toml` (39 rules)
+  and `ruby_tables_generated.json`. Sources are vendored in `vendor/ruby-api-sources`.
+  - **The rbs signatures** at rbs v3.4.4 / v4.2.0 (BSD-2-Clause), for `openssl.rbs` and
+    `digest.rbs`: positions and keyword names from the declared parameter names, which must
+    agree in both releases. Their doc comments give the meanings (for example "lower bound on
+    the supported SSL/TLS protocol version" for `min_version=`).
+  - **ruby/openssl** at v3.3.0 / v4.0.2 (BSD-2-Clause): `lib/openssl/pkey.rb`, which defines
+    the RSA padding constants (`PKCS1_OAEP_PADDING = 4`, read into the table), plus `ossl_ssl.c`
+    (`:TLS1_2` is `TLS1_2_VERSION`), `ossl_kdf.c` and `ossl_cipher.c`.
+  - **Digest classes:** a `Digest::<NAME>` class gets a rule only when the scanner's C rules
+    have OpenSSL's `EVP_<name>` getter for it. `Digest::SHA2` (which takes a bit length) and
+    `RMD160` have none, so they get no rule.
+- **`.gem`:** a gem is a tar, so the existing tar/gzip extraction opens it. Its code comes from
+  `data.tar.gz`.
+  - `metadata.gz` is the specification RubyGems wrote. Its `name` and `version` become a
+    library (`pkg:gem/<name>@<version>`, `scripts/gem_metadata.py`). Only those two lines are
+    read; the YAML is never loaded as objects.
+  - `metadata.gz` and `checksums.yaml.gz` are known files, so they raise no gap.
+  - **Any archive:** an archive the extractor opened (`data.tar.gz`, a tarball in a tarball)
+    no longer raises `unrecognizedFormat` for itself. Its members are what was read.
+- **Execution truth:** `tests/fixtures/scripts/ruby/app/lib/vault.rb` ran in `ruby:3.3` under
+  `truth_hook.rb`. That hook prepends modules that record each call's positional and keyword
+  arguments, with the caller's line.
+  - 25 calls. Every literal value the facts claim equals what Ruby received: 0 wrong, 0
+    missing.
+  - Two of the recorded calls are made by the library itself, on the caller's line.
+    `RSA.new(3072)` calls `generate` (pkey.rb, `def new`), and `Digest::SHA512.hexdigest`
+    calls `Digest.new` (digest.rbs). Their arguments are checked against the call written in
+    the source.
+  - The rules report 23 sites (key sizes, curve, cipher, nonce length, digests, HMAC,
+    PBKDF2 / scrypt / HKDF parameters, OAEP, signature hashes, RSA-PSS, TLS 1.2–1.3, the
+    cipher suite). `vault-1.0.0.gem`, built by `gem build`, reports the same 23 and names
+    itself `vault 1.0.0`.
+  - **Removed from the fixture:** `auth_tag_len=` on a GCM encryption raised an error under
+    OpenSSL 3, so the line no longer appears.

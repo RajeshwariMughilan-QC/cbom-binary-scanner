@@ -20,6 +20,7 @@ from cbom_binary_scanner._internal.managed.jar_metadata import is_jar_metadata
 from cbom_binary_scanner._internal.python.magic import classify as classify_pyc_magic
 from cbom_binary_scanner._internal.python.source import MAX_SOURCE_BYTES, classify_source
 from cbom_binary_scanner._internal.scripts.detect import MAX_SCRIPT_BYTES, script_language
+from cbom_binary_scanner._internal.scripts.gem_metadata import is_gem_member
 
 _MAGIC_READ_SIZE = 8
 # Bounded scan window for marker-string heuristics (Go/Rust/GraalVM) and for
@@ -230,6 +231,9 @@ def route(path: Path, *, display_name: str | None = None) -> WorkPlan:
     if display_name and is_jar_metadata(display_name):
         # Read for bundled libraries in pipeline.py; not code, so not a gap (jar_metadata.py).
         return WorkPlan((), reason="JVM archive metadata (META-INF)")
+    if display_name and is_gem_member(tuple(display_name.split("!/"))):
+        # Read for the gem's name and version in pipeline.py (scripts/gem_metadata.py).
+        return WorkPlan((), reason="RubyGems package metadata")
 
     return WorkPlan(
         (),

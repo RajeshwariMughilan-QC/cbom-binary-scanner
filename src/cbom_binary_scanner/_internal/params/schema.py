@@ -267,6 +267,10 @@ DECODERS = frozenset(
         "php_password_algo",  # PASSWORD_ARGON2ID -> Argon2id
         "php_sodium_limit",  # SODIUM_CRYPTO_PWHASH_OPSLIMIT_* -> libsodium's value
         "php_sodium_alg",  # SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13 -> Argon2id
+        # Ruby (params/ruby_decode.py, dossier 0034)
+        "ruby_digest",  # "SHA256", OpenSSL::Digest.new("SHA256"), Digest::SHA256 -> SHA-256
+        "ruby_tls_version",  # :TLS1_2 / OpenSSL::SSL::TLS1_2_VERSION -> TLS 1.2
+        "ruby_rsa_padding",  # OpenSSL::PKey::RSA::PKCS1_OAEP_PADDING -> OAEP
         "oqs_mechanism",  # a liboqs mechanism name ("ML-KEM-768") -> as written
         "py_name",  # a library's own algorithm name ("bcrypt", key_type="RSA") -> as written
     }

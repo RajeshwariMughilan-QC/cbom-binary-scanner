@@ -62,6 +62,10 @@ def analyze_script_file(
         from cbom_binary_scanner._internal.scripts.php_facts import php_facts
 
         parsed = php_facts(data, member)
+    elif language == "ruby":
+        from cbom_binary_scanner._internal.scripts.ruby_facts import ruby_facts
+
+        parsed = ruby_facts(data, member)
     else:
         result.coverage.append(CoverageRecord(
             CoverageFlag.SCRIPT_NOT_READ, detail=f"{unit}: {language} is not read yet"

@@ -137,10 +137,11 @@ from cbom_binary_scanner._internal.params.report import ParameterReport, build_r
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 from cbom_binary_scanner._internal.python.analyze import analyze_python_file
 from cbom_binary_scanner._internal.python.reach import PythonUnit, python_reach
-from cbom_binary_scanner._internal.scripts.analyze import analyze_script_file
-from cbom_binary_scanner._internal.scripts.detect import script_language
 from cbom_binary_scanner._internal.python.resolver import nuitka_evidence
 from cbom_binary_scanner._internal.result import ScanResult
+from cbom_binary_scanner._internal.scripts import gem_metadata
+from cbom_binary_scanner._internal.scripts.analyze import analyze_script_file
+from cbom_binary_scanner._internal.scripts.detect import script_language
 from cbom_binary_scanner._internal.x1.ciphersuites import decompose
 from cbom_binary_scanner._internal.x1.compiled import CURVE_SCAN_PROFILES
 from cbom_binary_scanner._internal.x1.group_profiles import GROUP_PROFILES
@@ -1775,6 +1776,15 @@ def scan_artifact(
             plan = route(
                 extracted_file.local_path, display_name=extracted_file.containment.render()
             )
+            if extracted_file.containment.as_tuple() in expanded_archives:
+                # An archive the extractor opened (a gem's `data.tar.gz`, a tarball in a
+                # tarball): its members are analysed, so it was read, not unrecognised.
+                plan = replace(
+                    plan,
+                    coverage=tuple(
+                        c for c in plan.coverage if c.flag is not CoverageFlag.UNRECOGNIZED_FORMAT
+                    ),
+                )
             data = extracted_file.local_path.read_bytes()
 
             if AnalyzerTarget.MANAGED_JVM in plan.targets:
@@ -1823,6 +1833,14 @@ def scan_artifact(
 
         libraries = _bundled_jvm_libraries(siblings_by_parent)
         fingerprints.extend(libraries)
+        fingerprints.extend(
+            fp
+            for f in extraction.files
+            if f.containment.parts[-1:] == (gem_metadata.METADATA,)
+            and gem_metadata.is_gem_member(f.containment.as_tuple())
+            for fp in [gem_metadata.library_from_metadata(f.local_path.read_bytes())]
+            if fp is not None
+        )
 
         for parent_key, dex_group in dex_groups.items():
             dex_evidence, dex_coverage = _analyze_managed_dex_group(

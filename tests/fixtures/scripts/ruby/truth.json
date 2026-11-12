@@ -1,0 +1,287 @@
+[
+  {
+    "api": "OpenSSL::PKey::RSA.new",
+    "file": "vault.rb",
+    "line": 12,
+    "args": [
+      3072
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::PKey::RSA.generate",
+    "file": "vault.rb",
+    "line": 12,
+    "args": [
+      3072
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::PKey::RSA.generate",
+    "file": "vault.rb",
+    "line": 13,
+    "args": [
+      2048
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::PKey::EC.generate",
+    "file": "vault.rb",
+    "line": 14,
+    "args": [
+      "prime256v1"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::Cipher.new",
+    "file": "vault.rb",
+    "line": 18,
+    "args": [
+      "aes-256-gcm"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::Cipher.new#iv_len=",
+    "file": "vault.rb",
+    "line": 21,
+    "args": [
+      12
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::Digest.new",
+    "file": "vault.rb",
+    "line": 22,
+    "args": [
+      "SHA384"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::Digest::SHA512.hexdigest",
+    "file": "vault.rb",
+    "line": 23,
+    "args": [
+      "data"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::Digest.new",
+    "file": "vault.rb",
+    "line": 23,
+    "args": [
+
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "Digest::SHA256.hexdigest",
+    "file": "vault.rb",
+    "line": 24,
+    "args": [
+      "data"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::HMAC.hexdigest",
+    "file": "vault.rb",
+    "line": 25,
+    "args": [
+      "SHA256",
+      "key",
+      "data"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::KDF.pbkdf2_hmac",
+    "file": "vault.rb",
+    "line": 29,
+    "args": [
+      "pw"
+    ],
+    "kwargs": {
+      "salt": "saltsaltsaltsalt",
+      "iterations": 600000,
+      "length": 32,
+      "hash": "sha256"
+    }
+  },
+  {
+    "api": "OpenSSL::KDF.scrypt",
+    "file": "vault.rb",
+    "line": 30,
+    "args": [
+      "pw"
+    ],
+    "kwargs": {
+      "salt": "saltsaltsaltsalt",
+      "N": 16384,
+      "r": 8,
+      "p": 2,
+      "length": 64
+    }
+  },
+  {
+    "api": "OpenSSL::KDF.hkdf",
+    "file": "vault.rb",
+    "line": 31,
+    "args": [
+      "ikm"
+    ],
+    "kwargs": {
+      "salt": "salt",
+      "info": "info",
+      "length": 48,
+      "hash": "SHA384"
+    }
+  },
+  {
+    "api": "OpenSSL::PKCS5.pbkdf2_hmac",
+    "file": "vault.rb",
+    "line": 32,
+    "args": [
+      "pw",
+      "saltsaltsaltsalt",
+      210000,
+      64,
+      "sha512"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::KDF.pbkdf2_hmac",
+    "file": "vault.rb",
+    "line": 32,
+    "args": [
+      "pw"
+    ],
+    "kwargs": {
+      "salt": "saltsaltsaltsalt",
+      "iterations": 210000,
+      "length": 64,
+      "hash": "sha512"
+    }
+  },
+  {
+    "api": "OpenSSL::PKey::RSA.generate",
+    "file": "vault.rb",
+    "line": 36,
+    "args": [
+      2048
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::PKey::RSA#public_encrypt",
+    "file": "vault.rb",
+    "line": 37,
+    "args": [
+      "secret",
+      4
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::PKey::RSA#private_decrypt",
+    "file": "vault.rb",
+    "line": 38,
+    "args": [
+      null,
+      4
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::Digest.new",
+    "file": "vault.rb",
+    "line": 39,
+    "args": [
+      "SHA256"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::PKey::RSA#sign",
+    "file": "vault.rb",
+    "line": 39,
+    "args": [
+      {
+        "digest": "SHA256"
+      },
+      "message"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::PKey::RSA#sign_pss",
+    "file": "vault.rb",
+    "line": 40,
+    "args": [
+      "SHA384",
+      "message"
+    ],
+    "kwargs": {
+      "salt_length": {
+        "symbol": "digest"
+      },
+      "mgf1_hash": "SHA384"
+    }
+  },
+  {
+    "api": "OpenSSL::SSL::SSLContext.new#min_version=",
+    "file": "vault.rb",
+    "line": 45,
+    "args": [
+      {
+        "symbol": "TLS1_2"
+      }
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::SSL::SSLContext.new#max_version=",
+    "file": "vault.rb",
+    "line": 46,
+    "args": [
+      772
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "OpenSSL::SSL::SSLContext.new#ciphers=",
+    "file": "vault.rb",
+    "line": 47,
+    "args": [
+      "ECDHE-RSA-AES128-GCM-SHA256"
+    ],
+    "kwargs": {
+    }
+  }
+]

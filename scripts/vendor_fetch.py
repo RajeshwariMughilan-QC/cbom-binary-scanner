@@ -979,6 +979,38 @@ def _php_files() -> tuple[tuple[str, str], ...]:
     return tuple(files)
 
 
+# Ruby (dossier 0034): ruby/rbs's signatures for the openssl and digest libraries (each method's
+# positional and keyword parameters, with the RDoc Ruby's own sources carry) and ruby/openssl's
+# C sources where constants and attribute setters are defined, at two release tags each;
+# BSD-2-Clause (either project's BSDL) or Ruby's licence.
+_RBS_TAGS = ("v3.4.4", "v4.2.0")
+_RUBY_OPENSSL_TAGS = ("v3.3.0", "v4.0.2")
+_RUBY_OPENSSL_SOURCES = (
+    "lib/openssl/pkey.rb",
+    "ext/openssl/ossl_pkey_rsa.c",
+    "ext/openssl/ossl_ssl.c",
+    "ext/openssl/ossl_kdf.c",
+    "ext/openssl/ossl_cipher.c",
+)
+
+
+def _ruby_files() -> tuple[tuple[str, str], ...]:
+    raw = "https://raw.githubusercontent.com/ruby"
+    files = [
+        (f"rbs-{tag}/{lib}.rbs", f"{raw}/rbs/{tag}/stdlib/{lib}/0/{lib}.rbs")
+        for tag in _RBS_TAGS
+        for lib in ("openssl", "digest")
+    ]
+    files += [(f"rbs-{tag}/BSDL", f"{raw}/rbs/{tag}/BSDL") for tag in _RBS_TAGS]
+    files += [
+        (f"openssl-{tag}/{path.rsplit('/', 1)[1]}", f"{raw}/openssl/{tag}/{path}")
+        for tag in _RUBY_OPENSSL_TAGS
+        for path in _RUBY_OPENSSL_SOURCES
+    ]
+    files += [(f"openssl-{tag}/BSDL", f"{raw}/openssl/{tag}/BSDL") for tag in _RUBY_OPENSSL_TAGS]
+    return tuple(files)
+
+
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
 # repository): per-library crypto API specs with each API's role, argument-position tables
 # checked against real headers, TLS group aliases. Read with `git show` at one commit, so the
@@ -2037,6 +2069,16 @@ SOURCES: tuple[Source, ...] = (
         ),
         files=_jvm_library_licences("tink"),
         derived=_jvm_library_derived("tink"),
+    ),
+    Source(
+        name="ruby-api-sources",
+        license_note="BSD-2-Clause (ruby/rbs and ruby/openssl BSDL, at each tag)",
+        why=(
+            "Dossier 0034: Ruby's openssl / digest API as ruby/rbs declares it (positional and "
+            "keyword parameters, RDoc) and ruby/openssl's C sources for its constants and "
+            "setters. Read by scripts/generate_ruby_param_rules.py; never at scan time."
+        ),
+        files=_ruby_files(),
     ),
     Source(
         name="php-api-sources",
