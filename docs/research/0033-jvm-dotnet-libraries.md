@@ -39,6 +39,58 @@ Work started by another agent in this repository and reviewed here; fixes noted.
    `KeyGenParameterSpec.Builder.setBlockModes(KeyProperties.BLOCK_MODE_GCM)` reads `GCM` from DEX
    (it did from class files). The test that pinned the gap (0024) now requires the value.
 
+## B1. Done: Spring Security crypto, rules read from its sources (2026-11-12)
+
+The knowledge base's Java rows are reflection dumps with name-pattern role labels, so they
+serve as an index only. The rules come from the library itself.
+`vendor/spring-security-crypto-sources/` holds the rule packages of the 5.8.16, 6.5.11 and 7.1.2
+`-sources.jar` from Maven Central, with each release tag's Apache-2.0 `LICENSE.txt`.
+`scripts/generate_jvm_param_rules_libs.py` reads them and writes `params/jvm_rules_libs.toml`
+and `params/jvm_lib_tables_generated.json`.
+
+- **Positions** come from each overload's declared parameter names, at every release. If two
+  overloads of one arity can't be told apart by declared type, the build stops; a static-field
+  parameter must have its own enum type. BCrypt's `strength` is read at both of its positions
+  (`(int, SecureRandom)` / `(BCryptVersion, int)`).
+- **Meaning** is checked against code or Javadoc that must match in every release, and the
+  rule's note records it:
+  - Argon2: `withMemoryAsKB(this.memory)` (memory is in KiB).
+  - scrypt: "this is N" / "this is r" (memory = 128·N·r).
+  - bcrypt: "the log rounds" (rounds = 2^strength).
+  - PBKDF2: `secretKeyFactoryAlgorithm.name()` → `SecretKeyFactory.getInstance`.
+  - `AesBytesEncryptor`: `newCipher(this.toString())`, where the enum's string is the Cipher
+    transformation, and `SecretKeySpec(..., "AES")`.
+- **Fixed values** are taken from the code by a capture group. For example, the 256-bit key
+  comes from `new PBEKeySpec(..., 1024, 256)`, implied only where the call passes through a
+  constructor that takes a `password`. A `SecretKey` constructor keeps its own key size.
+- **Presets** are read from their bodies, with literals, the class's `static final`
+  constants and `1 << n` resolved:
+  - `defaultsForSpringSecurity_v*()`;
+  - `Encryptors.stronger/standard/delux/text/queryableText`, through one factory hop and the
+    constructor's own `this(...)` delegation;
+  - a constructor that is alone at its arity and only delegates.
+
+  A preset must read the same in every release that has it. Where a release has the member
+  but its body could not be read, the rule is dropped.
+- **Scanner changes:**
+  - Class files and DEX now pass a `getstatic` / `sget-object` argument as a static-field
+    value (`{"sym": owner.FIELD}`).
+  - New decoders: `jca_hash_static` (an enum constant's JCA name → hash), and
+    `static_jca_mode` / `static_jca_padding` (enum constant → its wrapped transformation, via
+    the generated table).
+- **Bug fixed on the way:** the DEX walker shifted `const/high16` literals left by 16 bits even
+  though androguard (≥ 4.1.4, the pinned minimum) already does. So `1 << 16` in Android code was
+  read as `1 << 32`, a wrong value.
+- **Measured:** `tests/fixtures/managed/java_src/SpringPasswords.java` was compiled with
+  javac 21 against spring-security-crypto 6.5.11 and run through d8 35.0.0. It has 13 call
+  sites covering every constructor family, preset and encryptor factory. The class file and
+  the DEX each give 13/13 sites with all values correct, 0 wrong and nothing unread.
+- **Not read, by design:**
+  - `AesBytesEncryptor(password, salt, ivGenerator)`: it shares arity 3 with the `SecretKey`
+    overload, and a call's symbol carries no descriptor.
+  - `BCryptPasswordEncoder()`: `this(-1)`, where -1 means "default"; not interpreted.
+  - `Pbkdf2PasswordEncoder` hash width.
+
 ## B. Plan
 
 The KB (`Java/crypto_api_spec/java_crypto_api_spec.csv`, commit `cd86e31`) was harvested from

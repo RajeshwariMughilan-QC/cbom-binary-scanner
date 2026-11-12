@@ -39,6 +39,7 @@ def _values(arg: Arg) -> list[dict[str, object]]:
         + [{"int": n} for n in arg.ints]
         + [{"len": n} for n in arg.array_lengths]
         + [{"site": n} for n in arg.sites]
+        + [{"sym": f} for f in arg.static_fields]  # a static field: dossier 0033
     )
 
 

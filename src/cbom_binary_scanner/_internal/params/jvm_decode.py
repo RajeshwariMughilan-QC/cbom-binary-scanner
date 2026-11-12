@@ -9,8 +9,11 @@ scanner's (dossiers 0019-0021): PKCS7, OAEP, PSS, PKCS1v15, none; SHA-256; P-256
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Callable, Sequence
+from functools import cache
+from importlib import resources
 from typing import Any
 
 Value = dict[str, object]
@@ -134,6 +137,41 @@ def jca_hash(values: Sequence[Value], rules: Any) -> list[Decoded]:
     return out
 
 
+def jca_hash_static(values: Sequence[Value], rules: Any) -> list[Decoded]:
+    """The hash an enum constant's name fixes, when the argument is a `getstatic` of it
+    (`Pbkdf2PasswordEncoder$SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256` -> SHA-256). The
+    rule's argument position has the enum's type, so the constant's name is the JCA name the
+    enum wraps; it is read as `jca_hash` reads a string. Anything else: nothing."""
+    names = [s.rsplit(".", 1)[-1] for v in values if isinstance(s := v.get("sym"), str)]
+    return jca_hash([{"str": n} for n in names], rules)
+
+
+@cache
+def _enum_strings() -> dict[str, str]:
+    """`owner/Class$Enum.CONSTANT` -> the string the constant wraps, read from each library's
+    enum declaration by scripts/generate_jvm_param_rules_libs.py (dossier 0033)."""
+    package = resources.files("cbom_binary_scanner._internal.params")
+    text = package.joinpath("jvm_lib_tables_generated.json").read_text(encoding="utf-8")
+    table: dict[str, str] = json.loads(text)["enum_strings"]
+    return table
+
+
+def _static_strings(values: Sequence[Value]) -> list[Value]:
+    table = _enum_strings()
+    return [{"str": table[s]} for v in values if isinstance(s := v.get("sym"), str) and s in table]
+
+
+def static_jca_mode(values: Sequence[Value], rules: Any) -> list[Decoded]:
+    """An enum constant that wraps a transformation (`AesBytesEncryptor.CipherAlgorithm.GCM`
+    is "AES/GCM/NoPadding"): its mode. A constant not in the generated table: nothing."""
+    return jca_mode(_static_strings(values), rules)
+
+
+def static_jca_padding(values: Sequence[Value], rules: Any) -> list[Decoded]:
+    """As `static_jca_mode`, the transformation's padding."""
+    return jca_padding(_static_strings(values), rules)
+
+
 def jca_curve(values: Sequence[Value], rules: Any) -> list[Decoded]:
     """`secp256r1` / `prime256v1` / `NIST P-256` -> P-256; other curves as written."""
     return [
@@ -207,6 +245,9 @@ JVM_DECODERS: dict[str, Callable[[Sequence[Value], Any], list[Decoded]]] = {
     "jca_mode": jca_mode,
     "jca_padding": jca_padding,
     "jca_hash": jca_hash,
+    "jca_hash_static": jca_hash_static,
+    "static_jca_mode": static_jca_mode,
+    "static_jca_padding": static_jca_padding,
     "jca_curve": jca_curve,
     "jca_tls_protocol": jca_tls_protocol,
     "jca_cipher_suites": jca_cipher_suites,

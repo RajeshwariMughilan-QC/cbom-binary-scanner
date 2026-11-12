@@ -140,6 +140,7 @@ class Arg:
     ints: tuple[int, ...] = ()
     array_lengths: tuple[int, ...] = ()
     sites: tuple[int, ...] = ()
+    static_fields: tuple[str, ...] = ()  # `owner/Class.FIELD` (an enum constant): 0033
 
 
 @dataclass

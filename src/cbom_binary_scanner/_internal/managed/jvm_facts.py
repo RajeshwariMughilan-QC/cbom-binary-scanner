@@ -35,6 +35,7 @@ from cbom_binary_scanner._internal.managed.flow import (
     make_chain_resolver,
     simulate,
     site_ids_of,
+    static_fields_of,
 )
 from cbom_binary_scanner._internal.managed.jca_parameters import (
     BUILDER_CLASSES,
@@ -78,6 +79,7 @@ def values(entry: StackEntry) -> list[dict[str, object]]:
         + [{"int": n} for n in int_values_of(entry)]
         + [{"len": n} for n in array_lengths_of(entry)]
         + [{"site": n} for n in site_ids_of(entry)]
+        + [{"sym": f} for f in static_fields_of(entry)]  # a static field: dossier 0033
     )
 
 

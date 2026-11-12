@@ -223,6 +223,24 @@ def _zip_named(names: frozenset[str], prefix: str = "") -> Callable[[bytes], byt
     return derive
 
 
+def _jar_tree(prefixes: tuple[str, ...], suffix: str = ".java") -> Callable[[bytes], bytes]:
+    """Every member of a Maven sources jar under one of `prefixes` ending in `suffix`, in path
+    order after `==== <path> ====` lines (a jar has no top folder to drop, unlike a GitHub
+    archive). Line endings normalised."""
+
+    def derive(archive: bytes) -> bytes:
+        out = []
+        with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+            for path in sorted(zipped.namelist()):
+                if path.startswith(prefixes) and path.endswith(suffix):
+                    body = zipped.read(path).replace(b"\r\n", b"\n")
+                    out.append(f"==== {path} ====\n".encode())
+                    out.append(body if body.endswith(b"\n") else body + b"\n")
+        return b"".join(out)
+
+    return derive
+
+
 def _csv_rows(keep: Callable[[dict[str, str]], bool]) -> Callable[[bytes], bytes]:
     """The rows of a CSV that `keep` accepts, header first (line endings normalised)."""
 
@@ -693,6 +711,45 @@ def _botan_derived() -> tuple[DerivedFile, ...]:
         )
         for tag in _BOTAN_TAGS
     )
+
+
+# JVM / .NET libraries (dossier 0033): each library's own sources at pinned releases, from Maven
+# Central's `-sources.jar`, only the packages whose classes the rules read, and the licence. The
+# rules' argument positions and meanings come from these declarations and their code.
+_MAVEN = "https://repo1.maven.org/maven2"
+_JVM_LIBRARY_SOURCES: dict[str, tuple[str, tuple[str, ...], tuple[str, ...], str]] = {
+    # name -> (Maven path, releases, package prefixes, licence URL with {release}). The licence
+    # comes from the project at the release tag: not every sources jar carries one (5.8.16).
+    "spring-security-crypto": (
+        "org/springframework/security/spring-security-crypto",
+        ("5.8.16", "6.5.11", "7.1.2"),
+        tuple(f"org/springframework/security/crypto/{p}/"
+              for p in ("argon2", "bcrypt", "scrypt", "password", "encrypt")),
+        "https://raw.githubusercontent.com/spring-projects/spring-security/{release}/LICENSE.txt",
+    ),
+}  # fmt: skip
+
+
+def _jvm_library_derived(name: str) -> tuple[DerivedFile, ...]:
+    path, releases, prefixes, _ = _JVM_LIBRARY_SOURCES[name]
+    artifact = path.rsplit("/", 1)[1]
+    out: list[DerivedFile] = []
+    for release in releases:
+        url = f"{_MAVEN}/{path}/{release}/{artifact}-{release}-sources.jar"
+        out.append(
+            DerivedFile(
+                f"{release}/sources.java",
+                url,
+                _jar_tree(prefixes),
+                "vendor_fetch._jar_tree(the rule packages)",
+            )
+        )
+    return tuple(out)
+
+
+def _jvm_library_licences(name: str) -> tuple[tuple[str, str], ...]:
+    _, releases, _, licence = _JVM_LIBRARY_SOURCES[name]
+    return tuple((f"{r}/LICENSE.txt", licence.format(release=r)) for r in releases)
 
 
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
@@ -1685,6 +1742,18 @@ SOURCES: tuple[Source, ...] = (
         ),
         files=_botan_files(),
         derived=_botan_derived(),
+    ),
+    Source(
+        name="spring-security-crypto-sources",
+        license_note="Apache-2.0 (spring-security-crypto META-INF/LICENSE.txt, at each release)",
+        why=(
+            "Dossier 0033: the password encoders' and encryptors' declarations and code -- which "
+            "parameter is the cost, the memory (and in what unit), the salt / hash length, the "
+            "PBKDF2 hash -- at three releases. Read by scripts/generate_jvm_param_rules_libs.py; "
+            "never at scan time."
+        ),
+        files=_jvm_library_licences("spring-security-crypto"),
+        derived=_jvm_library_derived("spring-security-crypto"),
     ),
     Source(
         name="sonar-cryptography-java-rules",

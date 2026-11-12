@@ -46,6 +46,7 @@ if TYPE_CHECKING:
 _INT = "\x00i:"
 _SITE = "\x00o:"
 _ARRAY = "\x00a:"
+_FIELD = "\x00f:"  # a static field `owner/Class.NAME` (flow.py's marker too)
 _STRINGS = "\x00s[]"  # this register holds a String[]; its other values are the elements
 _STRING_ARRAY_TYPE = "[Ljava/lang/String;"
 _STRING = "Ljava/lang/String;"
@@ -107,6 +108,7 @@ def _arg(values: frozenset[str]) -> Arg:
         ints=tuple(int(v[len(_INT) :]) for v in ordered if v.startswith(_INT)),
         array_lengths=tuple(int(v[len(_ARRAY) :]) for v in ordered if v.startswith(_ARRAY)),
         sites=tuple(int(v[len(_SITE) :]) for v in ordered if v.startswith(_SITE)),
+        static_fields=tuple(v[len(_FIELD) :] for v in ordered if v.startswith(_FIELD)),
     )
 
 
@@ -160,10 +162,23 @@ class _Pass:
         if name.startswith("const") and len(operands) >= 2 and operands[1][0].name == "LITERAL":
             register = _register(operands[0])
             if register is not None:
+                # androguard (>= 4.1.4) already applies `const/high16`'s `<< 16` (and the wide
+                # form's `<< 48`) to the literal: shifting it again made 1 << 16 read as 1 << 32.
                 value = int(operands[1][1])
-                if name == "const/high16":
-                    value <<= 16
                 regs[register] = frozenset({f"{_INT}{value}"})
+            return frozenset()
+        if name == "sget-object" and len(operands) >= 2:
+            # `sget-object vA, Lowner;->NAME Ltype;`: the register holds that static field (an
+            # enum constant passed on, as `SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256`).
+            register = _register(operands[0])
+            if register is not None:
+                target = str(operands[1][2]).split(" ", 1)[0]
+                owner, _, field_name = target.partition("->")
+                regs[register] = (
+                    frozenset({f"{_FIELD}{_internal(owner)}.{field_name}"})
+                    if field_name
+                    else frozenset()
+                )
             return frozenset()
         if name.startswith("move-result"):
             register = _register(operands[0])

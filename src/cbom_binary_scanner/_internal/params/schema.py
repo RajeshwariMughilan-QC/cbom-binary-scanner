@@ -208,6 +208,9 @@ DECODERS = frozenset(
         "jca_mode",  # "AES/GCM/NoPadding" -> GCM
         "jca_padding",  # "AES/CBC/PKCS5Padding" -> PKCS7; "SHA256withRSA" -> PKCS1v15
         "jca_hash",  # "HmacSHA256", "PBKDF2WithHmacSHA1", "SHA256withRSA" -> the hash
+        "jca_hash_static",  # an enum constant (getstatic) named like jca_hash reads: its hash
+        "static_jca_mode",  # an enum constant wrapping a transformation (generated table)
+        "static_jca_padding",  # ... its padding
         "jca_curve",  # "secp256r1" -> P-256
         "jca_tls_protocol",  # "TLSv1.3" -> TLS 1.3
         "jca_cipher_suites",  # JSSE suite names, as written

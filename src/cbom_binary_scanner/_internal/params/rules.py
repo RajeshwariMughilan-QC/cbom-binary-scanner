@@ -48,7 +48,8 @@ RULE_FILES = {
         "cpp_rules_qt.toml",
         "c_rules.toml",
     ),
-    "jvm": ("jvm_rules_pqca.toml", "jvm_rules.toml"),  # JVM and Dalvik (dossier 0023)
+    # JVM and Dalvik (dossier 0023); library APIs read from their own sources (0033)
+    "jvm": ("jvm_rules_pqca.toml", "jvm_rules.toml", "jvm_rules_libs.toml"),
     "dotnet": ("dotnet_rules_kb.toml", "dotnet_rules.toml"),  # .NET CIL (dossier 0023)
     # Python bytecode and source (dossier 0024)
     "python": ("python_rules_pqca.toml", "python_rules_kb.toml", "python_rules.toml"),

@@ -50,6 +50,9 @@ _OPAQUE: StackEntry = ()
 _INT = "\x00i:"
 _SITE = "\x00o:"
 _ARRAY = "\x00a:"
+# A static field read (`getstatic`): an enum constant or a library constant passed as an
+# argument (`SecretKeyFactoryAlgorithm.PBKDF2WithHmacSHA256`, `JWSAlgorithm.RS256`; dossier 0033).
+_FIELD = "\x00f:"
 _MAX_CONCAT_RESULTS = 16
 
 
@@ -68,6 +71,11 @@ def int_values_of(entry: StackEntry) -> tuple[int, ...]:
 
 def site_ids_of(entry: StackEntry) -> tuple[int, ...]:
     return tuple(int(v[len(_SITE) :]) for v in entry if v.startswith(_SITE))
+
+
+def static_fields_of(entry: StackEntry) -> tuple[str, ...]:
+    """`owner/Class.FIELD` of each static field the value may be."""
+    return tuple(v[len(_FIELD) :] for v in entry if v.startswith(_FIELD))
 
 
 def array_lengths_of(entry: StackEntry) -> tuple[int, ...]:
@@ -331,7 +339,12 @@ def simulate(
                 stack.append(_OPAQUE)
             continue
         if insn.kind is InsnKind.GETSTATIC:
-            stack.append(_OPAQUE)  # field-constant resolution not yet implemented
+            member = insn.member
+            stack.append(
+                (f"{_FIELD}{member.owner_internal_name}.{member.member_name}",)
+                if member is not None
+                else _OPAQUE
+            )
             continue
         if insn.kind is InsnKind.ARETURN:
             continue  # doesn't push; callers inspect stack_before at this yield
