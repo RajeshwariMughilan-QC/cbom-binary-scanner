@@ -85,8 +85,9 @@ def has_receiver(symbol: str) -> bool:
 
 def _offset(callee: str, plain: str, call: dict[str, object] | None = None) -> int:
     """Arguments before the signature's own: a generic instantiation's dictionary (the
-    callee carries `[...]`), then a method's receiver. Python facts list neither."""
-    if call is not None and call.get("lang") == "python":
+    callee carries `[...]`), then a method's receiver. Python and script-language facts
+    (dossier 0034) list neither: their dotted callees are names, not Go-style methods."""
+    if call is not None and call.get("lang") in ("python", "javascript", "php", "ruby"):
         return 0
     return (1 if _GENERIC.search(callee) else 0) + (1 if has_receiver(plain) else 0)
 

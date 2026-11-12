@@ -137,6 +137,8 @@ from cbom_binary_scanner._internal.params.report import ParameterReport, build_r
 from cbom_binary_scanner._internal.ports import Logger, TempDirFactory
 from cbom_binary_scanner._internal.python.analyze import analyze_python_file
 from cbom_binary_scanner._internal.python.reach import PythonUnit, python_reach
+from cbom_binary_scanner._internal.scripts.analyze import analyze_script_file
+from cbom_binary_scanner._internal.scripts.detect import script_language
 from cbom_binary_scanner._internal.python.resolver import nuitka_evidence
 from cbom_binary_scanner._internal.result import ScanResult
 from cbom_binary_scanner._internal.x1.ciphersuites import decompose
@@ -1262,6 +1264,23 @@ def _analyze_one_file(
             program = containment_chain[0] if extracted.runtime and containment_chain else ""
             key = program or "!/".join(containment_chain) or extracted.local_path.name
             python_units.append((key, python_result.unit, python_result.reports))
+
+    if AnalyzerTarget.SCRIPT in plan.targets:  # JavaScript / PHP / Ruby source (dossier 0034)
+        containment_chain = extracted.containment.as_tuple()
+        member = containment_chain[-1] if containment_chain else extracted.local_path.name
+        language = script_language(member.rsplit("/", 1)[-1], data[:65536]) or ""
+        script_result = analyze_script_file(
+            data,
+            language=language,
+            member=member,
+            artifact_path=artifact_path,
+            containment=containment_chain,
+            next_id=lambda: _next_id(id_counter),
+        )
+        evidence.extend(script_result.evidence)
+        coverage.extend(script_result.coverage)
+        if parameter_reports is not None:
+            parameter_reports.extend(script_result.reports)
 
     return evidence, coverage, fingerprints
 

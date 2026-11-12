@@ -26,6 +26,15 @@ dependencies = [
     # Mach-O reader. Apache-2.0, vendor/lief-licence. Ships py.typed and full
     # .pyi stubs, so no mypy override is needed.
     "lief>=1.0.0",
+    # Script languages inside artifacts (dossier 0034): a syntax tree for JavaScript /
+    # TypeScript, PHP and Ruby source. MIT (each wheel's own LICENSE), prebuilt abi3 wheels, no
+    # system dependency, under 1 MB together. Only the tree: aliases, constants, rules and
+    # reachability are this package's own, as for Python's `ast`.
+    "tree-sitter>=0.25",
+    "tree-sitter-javascript>=0.25",
+    "tree-sitter-typescript>=0.23",
+    "tree-sitter-php>=0.25",
+    "tree-sitter-ruby>=0.23",
 ]
 
 [project.scripts]

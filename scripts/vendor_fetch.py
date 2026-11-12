@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import tarfile
 import tempfile
 import urllib.request
 import zipfile
@@ -242,6 +243,29 @@ def _jar_tree(prefixes: tuple[str, ...], suffix: str = ".java") -> Callable[[byt
                     body = zipped.read(path).replace(b"\r\n", b"\n")
                     out.append(f"==== {path} ====\n".encode())
                     out.append(body if body.endswith(b"\n") else body + b"\n")
+        return b"".join(out)
+
+    return derive
+
+
+def _tgz_named(names: tuple[str, ...]) -> Callable[[bytes], bytes]:
+    """The files `names` (paths below the archive's top folder) of an npm `.tgz`, in the given
+    order after `==== <path> ====` lines; one alone (a licence) byte for byte. Line endings
+    normalised."""
+
+    def derive(archive: bytes) -> bytes:
+        with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
+            members = {
+                m.name.split("/", 1)[1]: m for m in tar.getmembers() if m.isfile() and "/" in m.name
+            }
+            out = []
+            for name in names:
+                handle = tar.extractfile(members[name])
+                assert handle is not None
+                body = handle.read().replace(b"\r\n", b"\n")
+                if len(names) > 1:
+                    out.append(f"==== {name} ====\n".encode())
+                out.append(body if body.endswith(b"\n") else body + b"\n")
         return b"".join(out)
 
     return derive
@@ -843,6 +867,39 @@ def _dotnet_library(name: str) -> tuple[tuple[tuple[str, str], ...], tuple[Deriv
         for tag in tags
     )
     return files, derived
+
+
+# Node's crypto API as declared in DefinitelyTyped's `@types/node` (MIT): every overload's
+# parameter names, the options interfaces and their JSDoc (dossier 0034). One release per
+# active Node line.
+_TYPES_NODE = ("18.19.130", "20.19.43", "22.20.5", "24.19.2")
+
+
+# Node's own API documentation (MIT, Node's LICENSE) at the matching release tags: where
+# @types/node's JSDoc leaves a unit out (generateKey's `length`), Node's doc says it.
+_NODE_DOCS = ("v18.20.8", "v20.19.5", "v22.20.0", "v24.10.0")
+
+
+def _node_docs_files() -> tuple[tuple[str, str], ...]:
+    raw = "https://raw.githubusercontent.com/nodejs/node"
+    return tuple(
+        (f"{tag}/{name}", f"{raw}/{tag}/{path}")
+        for tag in _NODE_DOCS
+        for name, path in (("crypto.md", "doc/api/crypto.md"), ("tls.md", "doc/api/tls.md"),
+                           ("webcrypto.md", "doc/api/webcrypto.md"), ("LICENSE.txt", "LICENSE"))
+    )  # fmt: skip
+
+
+def _types_node_derived() -> tuple[DerivedFile, ...]:
+    out: list[DerivedFile] = []
+    for version in _TYPES_NODE:
+        url = f"https://registry.npmjs.org/@types/node/-/node-{version}.tgz"
+        out.append(DerivedFile(f"{version}/declarations.d.ts", url,
+                               _tgz_named(("crypto.d.ts", "tls.d.ts")),
+                               "vendor_fetch._tgz_named(crypto.d.ts, tls.d.ts)"))
+        out.append(DerivedFile(f"{version}/LICENSE.txt", url, _tgz_named(("LICENSE",)),
+                               "vendor_fetch._tgz_named(LICENSE)"))
+    return tuple(out)
 
 
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
@@ -1903,6 +1960,26 @@ SOURCES: tuple[Source, ...] = (
         ),
         files=_jvm_library_licences("tink"),
         derived=_jvm_library_derived("tink"),
+    ),
+    Source(
+        name="node-api-docs",
+        license_note="MIT (Node.js LICENSE at each release tag)",
+        why=(
+            "Dossier 0034: Node's crypto and tls documentation -- what each parameter means "
+            "where the declarations' JSDoc does not say (generateKey's `length` is in bits). "
+            "Read by scripts/generate_js_param_rules.py; never at scan time."
+        ),
+        files=_node_docs_files(),
+    ),
+    Source(
+        name="types-node",
+        license_note="MIT (DefinitelyTyped @types/node LICENSE, in each package)",
+        why=(
+            "Dossier 0034: Node's crypto and tls API as declared -- each overload's parameter "
+            "names, the options interfaces and the JSDoc that says what each means. Read by "
+            "scripts/generate_js_param_rules.py; never at scan time."
+        ),
+        derived=_types_node_derived(),
     ),
     Source(
         name="nsec-sources",

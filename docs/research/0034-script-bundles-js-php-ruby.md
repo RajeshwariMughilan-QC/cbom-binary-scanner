@@ -1,0 +1,188 @@
+# 0034 — Script bundles: JavaScript, PHP and Ruby inside artifacts (W8)
+
+Status: **research dossier, for decision** (2026-11-12). Nothing is implemented yet. Part B
+below lists the decisions the scope needs; the plan in part C follows from them.
+
+## Why
+
+JavaScript, PHP and Ruby ship as source code. For a binary scanner they matter only inside an
+artifact the scanner meets: a Node single-executable app, a `pkg` / Bun / Deno binary, an
+Electron `.asar`, a PHP `.phar`, a Ruby gem or packed Ruby, or plain script files in an archive
+or image layer. This is the same problem dossier 0024 solved for Python: find the embedded
+scripts, then read their crypto calls from source. Examples of such calls:
+
+- `crypto.createCipheriv('aes-256-gcm', …)`
+- `openssl_encrypt($d, 'AES-256-CBC', …)`
+- `OpenSSL::Cipher.new('aes-256-gcm')`
+
+The v1 scope (plan, "Scope of v1") counts these languages in full: call-site parameters and
+reachability, rules from sources, execution truth, a held-out set and real apps.
+
+## A. Research
+
+### A1. Prior art
+
+| Work | Language | What it is | Numbers / relevance |
+|---|---|---|---|
+| JScamd, Jia et al., USENIX Security 2026 ([listing](https://www.usenix.org/conference/usenixsecurity26/presentation/jia-shijie)) | JavaScript | Static taint analysis for crypto API misuse | Abstract and numbers not yet public. The closest work: misuse detection, not inventory. |
+| Mitchell, *Checking cryptographic API specifications in JavaScript* (PhD, Royal Holloway; [record](https://pure.royalholloway.ac.uk/en/publications/checking-cryptographic-api-specifications-in-javascript/)) | JavaScript | Checks WebCrypto calls against the W3C specification | Specification-driven, the same principle as our "rules from the library's own definition" |
+| LICMA, Wickert & Mezini (TU Darmstadt) | Python | AST plus backward analysis for crypto rules | Python only; already the model for dossier 0024 |
+| CryptoGuard ([arXiv 1806.06881](https://arxiv.org/pdf/1806.06881)), CogniCrypt, the "Are we there yet" evaluation | Java | Misuse detectors with slicing / data flow | Java; the precision lessons (NDSS 2024, *Towards precise reporting*) apply |
+| ESEM 2026, LIPIcs vol. 394 paper 53 ([pdf](https://drops.dagstuhl.de/storage/00lipics/lipics-vol394-esem2026/LIPIcs.ESEM.2026.53/LIPIcs.ESEM.2026.53.pdf)) | Python, Java, Go | Crypto-usage classification for PQC readiness | 14,508 GitHub repositories; **no JS/PHP/Ruby** |
+| Vendor SAST rules (Datadog, Fluid Attacks, Xygeni) | PHP | Rules on `mcrypt_*` and `openssl_encrypt` IV/mode | Pattern lists, no published precision |
+
+**Gap:** no published tool or study inventories crypto (with parameters) in JS, PHP or Ruby, and
+none does it inside packaged binaries. There is no number to compare against, so ours will be
+the first. The evaluation therefore needs execution truth (part C3), not a comparison.
+
+### A2. Where the scripts are: bundle formats
+
+| Format | How it stores scripts | Specification source | Stability |
+|---|---|---|---|
+| Plain files (`.js` `.mjs` `.cjs` `.ts`, `.php`, `.rb`) in an archive, image layer or directory | as files | — | — |
+| Electron `.asar` | Pickle-framed size, a JSON header (`files` tree with offset / size, optional `integrity`), then the files concatenated, uncompressed | `@electron/asar` (MIT) README and source | stable since 2014 |
+| Node single-executable app (Node ≥ 20) | a `NODE_SEA_BLOB` resource (PE resource / ELF note / Mach-O `NODE_SEA` segment) with the sentinel `NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2`; one CommonJS script plus assets | Node docs; `src/node_sea.cc` (MIT) | versioned blob, same sentinel in v20–v26 |
+| `pkg` (vercel, archived at 5.8.1; maintained fork `@yao-pkg/pkg`) | `PAYLOAD` / `PRELUDE` placeholders patched with offsets; a `/snapshot/` virtual filesystem, sources optionally compiled to V8 bytecode | pkg / `@yao-pkg/pkg` source (MIT) | changes across versions; bytecode-only files have no source |
+| `nexe` | resources appended after a sentinel | nexe source (MIT) | small user base |
+| Bun `--compile` | runtime plus a module graph (`/$bunfs/root/…`) appended with a trailer | `oven-sh/bun` `src/StandaloneModuleGraph.zig` (MIT) | changes with Bun releases |
+| Deno `compile` | 1.6–1.33: appended bundle; to 1.46: appended eszip plus `d3n0l4nd` trailer; ≥ 1.46: eszip in an object section | Deno source (MIT); DenoDig documents each variant | four layouts |
+| PHP `.phar` | stub ending in `__HALT_COMPILER();`, a manifest, the files (each optionally zlib/bzip2), an MD5/SHA signature; also tar- and zip-based phars | PHP manual "Phar File Format"; Kaitai `phar_without_stub` spec (CC0) | stable |
+| Ruby `.gem` | a tar holding `data.tar.gz` (the sources) and `metadata.gz` | RubyGems source (MIT/Ruby) | stable |
+| Traveling Ruby | plain directories (a Ruby runtime plus the app) | — | plain files |
+| OCRAN (OCRA fork, Windows) | an exe stub plus an appended LZMA-compressed file table, extracted to temp at launch | OCRAN source (MIT) | one active fork |
+| Tebako (successor of ruby-packer) | a DwarFS image inside the executable | Tebako / DwarFS (GPL-3 / MIT parts) | reading DwarFS needs its own reader |
+
+Minified bundles (webpack, esbuild) are common inside asar, SEA and pkg. They rename local
+variables but keep property names, so `require("crypto").createCipheriv("aes-256-gcm", …)` keeps
+its callee and string argument. Module aliasing (`const c = require("crypto")`) needs
+import / alias resolution, the same need the Python reader met.
+
+### A3. Parser
+
+There is no pure-Python parser for all three languages. Pure-Python options are esprima-python
+(ES2017, unmaintained), phply (PHP 5) and nothing for Ruby.
+
+**tree-sitter** is the established choice, licences checked from the wheels' own metadata and
+LICENSE files (2026-11-12):
+
+| Wheel | Version | Licence | Windows x64 wheel |
+|---|---|---|---|
+| `tree-sitter` | 0.26.1 | MIT | 131 KB |
+| `tree-sitter-javascript` | 0.25.0 | MIT | 63 KB |
+| `tree-sitter-typescript` | 0.23.2 | MIT | 278 KB |
+| `tree-sitter-php` | 0.25.1 | MIT | 211 KB |
+| `tree-sitter-ruby` | 0.23.1 | MIT | 180 KB |
+
+That is under 1 MB in all, with prebuilt abi3 wheels and no system dependency. The grammars
+give a concrete syntax tree; the rules and the constant / alias resolution are ours, as for
+Python.
+
+### A4. What to read: APIs and libraries
+
+The knowledge base's JS/PHP/Ruby specs are hand-written lists (17 JS libraries, 7 PHP, 8 Ruby,
+about 1,000 rows), so as in 0033 they are an index only. Rules come from each API's own
+definition:
+
+| Language | Core API (definition read) | Libraries (sources / type definitions read) |
+|---|---|---|
+| JavaScript / TypeScript | Node `crypto` (`createCipheriv`, `createHash`, `createHmac`, `pbkdf2`, `scrypt`, `generateKeyPair(Sync)`, `createSign`, `sign`, `createECDH`, `hkdf`, `tls.createSecureContext` options); WebCrypto `subtle.*` | crypto-js, node-forge, jsonwebtoken, jose, bcrypt / bcryptjs, argon2, tweetnacl / libsodium-wrappers, @noble/*, elliptic, node-rsa, openpgp |
+| PHP | `openssl_*`, `hash` / `hash_hmac` / `hash_pbkdf2`, `password_hash` (+ `PASSWORD_*` options), `sodium_*`, `mcrypt_*` (legacy) | phpseclib, firebase/php-jwt, defuse/php-encryption, paragonie/halite |
+| Ruby | `OpenSSL::Cipher` / `Digest` / `HMAC` / `PKey` / `KDF` / `SSL::SSLContext`, `Digest::*` | bcrypt-ruby, ruby-jwt, rbnacl |
+
+The core APIs' definitions are Node's `doc/api/crypto.md` and `lib/crypto.js`, PHP's stub files
+(`ext/openssl/openssl.stub.php` and the others carry signatures and parameter names), and Ruby's
+`ext/openssl` C sources and RBS signatures (`rbs` / `gem_rbs_collection`).
+
+## B. Decisions needed
+
+Decided 2026-11-12:
+- **Formats:** stable formats plus pkg, Bun and Deno, as recommended in 1. nexe, OCRAN and
+  Tebako are deferred.
+- **Runtimes:** execution truth for PHP and Ruby runs in the official Docker images.
+
+- **Parser:** tree-sitter as a core dependency. Ghidra reads machine code; these apps' crypto
+  calls are script text inside the artifact, so they need a source parser, as Python needed
+  `ast`. tree-sitter only builds the syntax tree: alias and constant resolution, rules and
+  reachability stay ours. Its reliability is measured on the real samples, as the share of
+  nodes in error regions, reported per file as a coverage gap.
+
+1. **Bundle formats in v1.**
+   - Recommended: plain files, asar, Node SEA, phar and `.gem` (stable, specified formats), plus
+     pkg, Bun and Deno (each read from its own source for the versions that matter).
+   - Deferred: nexe, OCRAN and Tebako (DwarFS), unless real samples demand them.
+   - V8-bytecode-only `pkg` / bytenode files are reported as a coverage gap, never guessed at.
+2. **The parser dependency.** tree-sitter plus four grammars (MIT, under 1 MB) as a core
+   dependency, so these languages work in every install. Or as an optional extra, with a
+   coverage gap when it is absent.
+3. **Library breadth.** The core APIs of all three languages first, then the libraries listed
+   in A4 in the order of use measured on real samples.
+4. **Execution truth.** Node runs locally (v20.19). PHP and Ruby would run in the official Docker
+   images (`php:8.x-cli`, `ruby:3.x`; a few hundred MB on C:, which was nearly full). Or install
+   PHP / Ruby in WSL instead.
+
+## C. Plan (after the decisions)
+
+1. Bundle readers in `ingest/`, each with a coverage entry naming the format, version and file
+   count, and a gap for unreadable parts.
+2. A tree-sitter reader per language: imports / requires and aliases, string and number
+   constants (concatenation, `const` / `define()` / Ruby constants), and object receivers
+   (`cipher = OpenSSL::Cipher.new(...)` then `cipher.key_len = …`). Facts are in the same shape
+   as the Python reader's, read by the shared engine (`params/apply.py`, `bytecode_report.py`).
+3. Rules generated from the definitions in A4, vendored with licences. The decoders are reused:
+   OpenSSL cipher names, `jose_alg`, hash names.
+4. Execution truth: a crypto-bench generator per language whose programs log the parameters
+   they really use at run time, then are bundled in each in-scope format. The score is 0 wrong
+   and recall per format, plus a held-out set.
+5. Real apps: Electron apps (VS Code, MIT), composer.phar / phpunit.phar, a Node SEA and a pkg
+   CLI, a gem set. Numbers go in this dossier.
+6. Reachability, as dossier 0027 does for Python: callers reached from the bundle's entry
+   point.
+
+## D. Milestone 1 done: JavaScript / TypeScript core, asar, Node SEA (2026-11-12)
+
+- **Reader:** `scripts/js_facts.py` walks the tree-sitter JavaScript / TypeScript tree and
+  writes facts in the Python facts' shape, read by the shared rules engine.
+  - **Resolves:** `require` / `import` aliases and destructuring, the WebCrypto global and
+    `crypto.webcrypto.subtle` aliases.
+  - **Constants:** names assigned exactly once in a scope, string `+` (with numbers, as JS
+    does), and integer `+ - * / ** <<`.
+  - **Objects:** methods on objects a call made (`<maker>.<method>`). Chained calls keep apart
+    by end offset.
+  - **Option objects:** keyed by argument position (`2.modulusLength`, `1.hash.name`).
+  - **Call results passed on are data:** a key derived by `scryptSync` and passed to
+    `createCipheriv` is not folded into the cipher, unlike Python's composed objects.
+- **Rules:** `scripts/generate_js_param_rules.py` produces `params/js_rules.toml` (30 rules) from
+  `@types/node` 18.19.130 / 20.19.43 / 22.20.5 / 24.19.2 (`vendor/types-node`).
+  - **Positions:** from the declared parameter names; they must agree across every overload and
+    version. An option must be a property of an interface (or inline type) the parameter's type
+    names.
+  - **Meanings:** checked against the newest JSDoc or Node's own `crypto.md` / `tls.md` /
+    `webcrypto.md` at v24.10.0 (`vendor/node-api-docs`, MIT). 18.x's `generateKey` JSDoc never
+    states the unit; Node's doc does.
+  - **WebCrypto per method family:** `length` is the AES key size in `generateKey` but AES-CTR's
+    counter width in `encrypt`, so `encrypt` / `decrypt` read only the algorithm name.
+  - **Decoders** (`params/js_decode.py`): Node's names go to OpenSSL, so they are spelled
+    through the scanner's own OpenSSL getter rules. `crypto.constants.RSA_*` are OpenSSL's
+    macros.
+- **Engine and walker fixes:** script facts carry `lang`, so the Go method-receiver offset never
+  applies to dotted JS names.
+- **Bundles** (`ingest/script_bundles.py`):
+  - **asar:** the Pickle-framed JSON header. Unpacked files and links are counted, not read.
+  - **Node SEA:** found only with the fuse set to `:1`. The blob layout is read from Node's
+    `src/node_sea.cc` at v20.19.5 and v22.20.0; v22 adds one header byte, so both are tried and
+    a parse must validate. A V8-snapshot main script is a gap.
+  - **New coverage flags:** `scriptBundle`, `scriptParseErrors`, `scriptNotRead`.
+- **Execution truth:** `tests/fixtures/scripts/node/app` ran under `truth_hook.js` on Node 20.19.
+  - 24 recorded calls. Every value the facts claim equals what Node received: 0 wrong, 0
+    missing, over 40 literal / constant arguments checked.
+  - The rules report 26 call sites with the expected algorithms and parameters.
+  - The same files inside an asar report the same. `app.asar` was packed by `@electron/asar`
+    3.2.17 itself (headers with `integrity` blocks): the reader returns both files byte for byte,
+    an independent check of the reader.
+  - The truth found two real gaps, both fixed: `"aes-" + 256 + "-gcm"`, and
+    `crypto.webcrypto.subtle.digest(...)` losing its argument to the receiver offset.
+- **Not yet:**
+  - **A real SEA build** (~80 MB) is measured outside the repository; only the blob layout is
+    unit-tested.
+  - Webpack module-id resolution, reachability, `https` options, and JS libraries
+    (milestone 5).

@@ -19,6 +19,7 @@ from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord
 from cbom_binary_scanner._internal.managed.jar_metadata import is_jar_metadata
 from cbom_binary_scanner._internal.python.magic import classify as classify_pyc_magic
 from cbom_binary_scanner._internal.python.source import MAX_SOURCE_BYTES, classify_source
+from cbom_binary_scanner._internal.scripts.detect import MAX_SCRIPT_BYTES, script_language
 
 _MAGIC_READ_SIZE = 8
 # Bounded scan window for marker-string heuristics (Go/Rust/GraalVM) and for
@@ -57,6 +58,7 @@ class AnalyzerTarget(Enum):
     MANAGED_DOTNET = "managed_dotnet"
     MANAGED_DEX = "managed_dex"
     MANAGED_PYTHON = "managed_python"  # .pyc bytecode or a .py script (dossier 0024)
+    SCRIPT = "script"  # JavaScript / TypeScript, PHP, Ruby source (dossier 0034)
     NATIVE = "native"
 
 
@@ -206,6 +208,15 @@ def route(path: Path, *, display_name: str | None = None) -> WorkPlan:
                 f"Python bytecode (.pyc magic {pyc.magic}, Python {version}, {pyc.status.value})"
             ),
         )
+
+    if path.stat().st_size <= MAX_SCRIPT_BYTES:  # before Python: `x = 1` is both
+        name = display_name or path.name
+        language = script_language(name.rsplit("/", 1)[-1], path.read_bytes()[:65536])
+        if language is not None:
+            return WorkPlan(
+                (AnalyzerTarget.SCRIPT,),
+                reason=f"{language} source (by its extension or shebang; dossier 0034)",
+            )
 
     if path.stat().st_size <= MAX_SOURCE_BYTES:
         name = display_name or path.name

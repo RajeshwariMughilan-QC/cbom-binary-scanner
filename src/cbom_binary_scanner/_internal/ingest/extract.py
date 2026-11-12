@@ -29,6 +29,7 @@ import subprocess
 import tarfile
 import zipfile
 import zlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import IO
@@ -41,6 +42,12 @@ from cbom_binary_scanner._internal.ingest.dotnet_bundle import (
     read_bundle,
 )
 from cbom_binary_scanner._internal.ingest.python_bundle import bundle_parts, iter_parts
+from cbom_binary_scanner._internal.ingest.script_bundles import (
+    BundleParts,
+    looks_like_asar,
+    read_asar,
+    read_node_sea,
+)
 
 _ZIP_MAGIC = b"PK\x03\x04"
 _ZIP_EMPTY_MAGIC = b"PK\x05\x06"  # an empty zip archive's local-file-header-less magic
@@ -1031,6 +1038,58 @@ def _extract_python_bundle(
     return results
 
 
+_SCRIPT_BUNDLE_MAX_BYTES = 1024**3
+
+
+def _extract_script_bundle(
+    path: Path,
+    chain: ContainmentChain,
+    budget: _Budget,
+    out_dir: Path,
+    depth: int,
+    reader: Callable[[bytes], BundleParts | None],
+    *,
+    keep_self: bool,
+) -> list[ExtractedFile]:
+    """The files of an Electron asar or a Node single-executable app (dossier 0034), each
+    recursed into; `keep_self`: the container is also analysed (a SEA's runtime)."""
+    if path.stat().st_size > _SCRIPT_BUNDLE_MAX_BYTES:
+        return []
+    parts = reader(path.read_bytes())
+    if parts is None:
+        return []
+    results = [ExtractedFile(chain, path, path.stat().st_size)] if keep_self else []
+    for name, content in parts.files:
+        part_chain = chain.descend(name)
+        if not budget.charge(len(content)):
+            break
+        if len(content) > budget.limits.max_entry_bytes:
+            budget.coverage.append(
+                CoverageRecord(
+                    CoverageFlag.TRUNCATED,
+                    detail=f"entry exceeds max_entry_bytes: {part_chain.render()}",
+                )
+            )
+            continue
+        written = _write_member(io.BytesIO(content), budget, out_dir, len(content))
+        results.extend(
+            _member_and_contents(
+                ExtractedFile(part_chain, written, len(content)), budget, out_dir, depth + 1
+            )
+        )
+    if parts.detail:
+        budget.coverage.append(
+            CoverageRecord(CoverageFlag.SCRIPT_BUNDLE, detail=f"{chain.render()}: {parts.detail}")
+        )
+    if parts.problems:
+        shown = "; ".join(parts.problems[:5])
+        more = f" (+{len(parts.problems) - 5} more)" if len(parts.problems) > 5 else ""
+        budget.coverage.append(
+            CoverageRecord(CoverageFlag.SCRIPT_NOT_READ, detail=f"{chain.render()}: {shown}{more}")
+        )
+    return results or ([ExtractedFile(chain, path, path.stat().st_size)] if keep_self else [])
+
+
 def _maybe_recurse(
     path: Path,
     chain: ContainmentChain,
@@ -1057,6 +1116,10 @@ def _maybe_recurse(
     # one is preempted by a check that's actually specific to the format.
     if _looks_like_zip(head):
         return _extract_zip(path, chain, budget, out_dir, depth)
+    if looks_like_asar(head):  # Electron app archive (dossier 0034)
+        return _extract_script_bundle(
+            path, chain, budget, out_dir, depth, read_asar, keep_self=False
+        )
     if _looks_like_zstd(head):
         return _extract_zstd_tar(path, chain, budget, out_dir, depth)
     if _looks_like_ar(head) and _looks_like_deb(path):
@@ -1071,6 +1134,11 @@ def _maybe_recurse(
         if bundled:
             return bundled
         bundled = _extract_python_bundle(path, chain, budget, out_dir, depth)
+        if bundled:
+            return bundled
+        bundled = _extract_script_bundle(  # Node single-executable app (dossier 0034)
+            path, chain, budget, out_dir, depth, read_node_sea, keep_self=True
+        )
         if bundled:
             return bundled
     elif tarfile.is_tarfile(path):

@@ -122,6 +122,13 @@ class CoverageFlag(Enum):
     # Nuitka: modules compiled to C keep no bytecode; their constants give per-module
     # candidates (crypto modules and names referenced), not exact call-site values.
     PYTHON_COMPILED_CANDIDATES = "pythonCompiledCandidates"
+    # Script languages (dossier 0034): a JavaScript / TypeScript / PHP / Ruby file the grammar
+    # could not fully parse (`detail`: the share of bytes in error regions), or one over the
+    # size limit / not text. What did parse is still read; nothing is guessed.
+    # An Electron asar or a Node single-executable app was opened (`detail`: what it held).
+    SCRIPT_BUNDLE = "scriptBundle"
+    SCRIPT_PARSE_ERRORS = "scriptParseErrors"
+    SCRIPT_NOT_READ = "scriptNotRead"
     # M5 (composition/library fingerprinting, `_internal/composition/`): a
     # third-party crypto library was identified with a real version string
     # (either a full banner literal, or a bare semver corroborated by a
@@ -285,6 +292,8 @@ COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.PYTHON_UNSUPPORTED_VERSION,
         CoverageFlag.PYTHON_PARSE_FAILED,
         CoverageFlag.PYTHON_ENCRYPTED_ARCHIVE,
+        CoverageFlag.SCRIPT_PARSE_ERRORS,
+        CoverageFlag.SCRIPT_NOT_READ,
         CoverageFlag.GO_BUILDINFO_STRIPPED,
         CoverageFlag.GO_UNRECOGNIZED_CRYPTO_PACKAGE,
         CoverageFlag.PARAMETER_ANALYSIS_FAILED,
@@ -357,6 +366,7 @@ COVERAGE_INFORMATIONAL: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.RPM_PACKAGE,
         CoverageFlag.DOTNET_SINGLE_FILE_BUNDLE,
         CoverageFlag.PYTHON_BUNDLE,
+        CoverageFlag.SCRIPT_BUNDLE,
         CoverageFlag.PYTHON_COMPILED_CANDIDATES,
         CoverageFlag.MANAGED_NO_CRYPTO_RESOLVED,
         CoverageFlag.NATIVE_DELEGATION_RESOLVED,

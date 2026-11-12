@@ -1,0 +1,279 @@
+[
+ {
+  "api": "crypto.generateKeyPairSync",
+  "file": "main.js",
+  "line": 15,
+  "args": [
+   "rsa",
+   {
+    "modulusLength": 3072
+   }
+  ]
+ },
+ {
+  "api": "crypto.generateKeyPairSync",
+  "file": "main.js",
+  "line": 16,
+  "args": [
+   "ec",
+   {
+    "namedCurve": "prime256v1"
+   }
+  ]
+ },
+ {
+  "api": "crypto.generateKeyPairSync",
+  "file": "main.js",
+  "line": 17,
+  "args": [
+   "rsa-pss",
+   {
+    "modulusLength": 2048,
+    "hashAlgorithm": "sha384",
+    "saltLength": 32
+   }
+  ]
+ },
+ {
+  "api": "crypto.generateKeyPairSync",
+  "file": "main.js",
+  "line": 18,
+  "args": [
+   "ed25519"
+  ]
+ },
+ {
+  "api": "crypto.generateKeySync",
+  "file": "main.js",
+  "line": 19,
+  "args": [
+   "hmac",
+   {
+    "length": 512
+   }
+  ]
+ },
+ {
+  "api": "crypto.createCipheriv",
+  "file": "main.js",
+  "line": 25,
+  "args": [
+   "aes-256-gcm",
+   null,
+   null,
+   {
+    "authTagLength": 12
+   }
+  ]
+ },
+ {
+  "api": "crypto.createCipheriv",
+  "file": "main.js",
+  "line": 27,
+  "args": [
+   "chacha20-poly1305",
+   null,
+   null,
+   {
+    "authTagLength": 16
+   }
+  ]
+ },
+ {
+  "api": "crypto.createHash",
+  "file": "main.js",
+  "line": 28,
+  "args": [
+   "sha3-256"
+  ]
+ },
+ {
+  "api": "crypto.createHmac",
+  "file": "main.js",
+  "line": 29,
+  "args": [
+   "sha512",
+   null
+  ]
+ },
+ {
+  "api": "crypto.pbkdf2Sync",
+  "file": "main.js",
+  "line": 33,
+  "args": [
+   "pw",
+   "saltsaltsaltsalt",
+   600000,
+   32,
+   "sha256"
+  ]
+ },
+ {
+  "api": "crypto.scryptSync",
+  "file": "main.js",
+  "line": 34,
+  "args": [
+   "pw",
+   "saltsaltsaltsalt",
+   64,
+   {
+    "N": 16384,
+    "r": 8,
+    "p": 2
+   }
+  ]
+ },
+ {
+  "api": "crypto.hkdfSync",
+  "file": "main.js",
+  "line": 35,
+  "args": [
+   "sha384",
+   "ikm",
+   "salt",
+   "info",
+   48
+  ]
+ },
+ {
+  "api": "crypto.generateKeyPairSync",
+  "file": "main.js",
+  "line": 39,
+  "args": [
+   "rsa",
+   {
+    "modulusLength": 2048
+   }
+  ]
+ },
+ {
+  "api": "crypto.publicEncrypt",
+  "file": "main.js",
+  "line": 40,
+  "args": [
+   {
+    "padding": 4,
+    "oaepHash": "sha256"
+   },
+   null
+  ]
+ },
+ {
+  "api": "crypto.privateDecrypt",
+  "file": "main.js",
+  "line": 44,
+  "args": [
+   {
+    "padding": 4,
+    "oaepHash": "sha256"
+   },
+   null
+  ]
+ },
+ {
+  "api": "crypto.createSign",
+  "file": "main.js",
+  "line": 48,
+  "args": [
+   "RSA-SHA256"
+  ]
+ },
+ {
+  "api": "crypto.createECDH",
+  "file": "main.js",
+  "line": 49,
+  "args": [
+   "secp384r1"
+  ]
+ },
+ {
+  "api": "crypto.webcrypto.subtle.generateKey",
+  "file": "main.js",
+  "line": 54,
+  "args": [
+   {
+    "name": "AES-GCM",
+    "length": 128
+   },
+   true,
+   {
+    "0": "encrypt"
+   }
+  ]
+ },
+ {
+  "api": "crypto.webcrypto.subtle.generateKey",
+  "file": "main.js",
+  "line": 55,
+  "args": [
+   {
+    "name": "RSA-PSS",
+    "modulusLength": 2048,
+    "hash": "SHA-384"
+   },
+   true,
+   {
+    "0": "sign",
+    "1": "verify"
+   }
+  ]
+ },
+ {
+  "api": "crypto.webcrypto.subtle.generateKey",
+  "file": "main.js",
+  "line": 60,
+  "args": [
+   {
+    "name": "ECDSA",
+    "namedCurve": "P-521"
+   },
+   true,
+   {
+    "0": "sign"
+   }
+  ]
+ },
+ {
+  "api": "crypto.webcrypto.subtle.digest",
+  "file": "main.js",
+  "line": 61,
+  "args": [
+   "SHA-512",
+   null
+  ]
+ },
+ {
+  "api": "tls.createSecureContext",
+  "file": "main.js",
+  "line": 65,
+  "args": [
+   {
+    "minVersion": "TLSv1.3",
+    "ciphers": "TLS_AES_256_GCM_SHA384"
+   }
+  ]
+ },
+ {
+  "api": "crypto.scryptSync",
+  "file": "store.js",
+  "line": 7,
+  "args": [
+   "passphrase",
+   "pepperpepperpepp",
+   24,
+   {
+    "cost": 16384
+   }
+  ]
+ },
+ {
+  "api": "crypto.createCipheriv",
+  "file": "store.js",
+  "line": 8,
+  "args": [
+   "aes-192-cbc",
+   null,
+   null
+  ]
+ }
+]

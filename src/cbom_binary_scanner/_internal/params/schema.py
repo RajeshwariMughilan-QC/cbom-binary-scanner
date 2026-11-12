@@ -251,6 +251,15 @@ DECODERS = frozenset(
         "py_object",  # an object a call made -> that call's rule's algorithm (algorithms.AES)
         "py_tls",  # ssl.TLSVersion.TLSv1_2, ssl.PROTOCOL_TLSv1_2, SSL.TLS1_2_VERSION -> TLS 1.2
         "jose_alg",  # a JOSE "alg" name (RS256, ES384, HS256, EdDSA, RSA-OAEP-256) -> algorithm
+        # JavaScript (params/js_decode.py, dossier 0034)
+        "node_openssl_name",  # a cipher / digest name Node hands OpenSSL ("aes-256-gcm")
+        "node_sign_digest",  # createSign("RSA-SHA256") -> SHA-256
+        "node_key_type",  # generateKeyPair("rsa-pss") -> RSA-PSS
+        "node_rsa_padding",  # crypto.constants.RSA_PKCS1_OAEP_PADDING -> OAEP
+        "node_curve",  # "prime256v1" -> P-256
+        "node_cipher_list",  # a TLS cipher string
+        "node_groups_list",  # a TLS groups / ecdhCurve string
+        "webcrypto_name",  # a WebCrypto algorithm name ("AES-GCM", "RSASSA-PKCS1-v1_5")
         "oqs_mechanism",  # a liboqs mechanism name ("ML-KEM-768") -> as written
         "py_name",  # a library's own algorithm name ("bcrypt", key_type="RSA") -> as written
     }
