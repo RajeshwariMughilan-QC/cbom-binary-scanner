@@ -100,6 +100,7 @@ class CbomComponent:
     certificate_key_algorithm: str | None = None
     certificate_key_size_bits: int | None = None
     certificate_self_signed: bool | None = None
+    certificate_purpose: str | None = None  # dossier 0032
     # M4: populated when asset_type == "related-crypto-material".
     related_material_type: str | None = None
     related_material_size_bits: int | None = None
@@ -166,6 +167,7 @@ class CbomComponent:
             "certificate_key_algorithm": self.certificate_key_algorithm,
             "certificate_key_size_bits": self.certificate_key_size_bits,
             "certificate_self_signed": self.certificate_self_signed,
+            "certificate_purpose": self.certificate_purpose,
             "related_material_type": self.related_material_type,
             "related_material_size_bits": self.related_material_size_bits,
             "related_material_format": self.related_material_format,

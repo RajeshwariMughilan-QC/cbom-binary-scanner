@@ -21,6 +21,7 @@ from cbom_binary_scanner._internal.artifact_config.certificates import (
     parse_x509_certificate,
     pem_key_algorithms,
 )
+from cbom_binary_scanner._internal.artifact_config.der_scan import find_der_material
 from cbom_binary_scanner._internal.artifact_config.haproxy_config import parse_haproxy_config
 from cbom_binary_scanner._internal.artifact_config.include_resolver import IncludeContext
 from cbom_binary_scanner._internal.artifact_config.java_security import (
@@ -34,6 +35,13 @@ from cbom_binary_scanner._internal.artifact_config.keystores import (
 )
 from cbom_binary_scanner._internal.artifact_config.nginx_config import parse_nginx_config
 from cbom_binary_scanner._internal.artifact_config.openssl_config import parse_openssl_config
+from cbom_binary_scanner._internal.artifact_config.signatures import (
+    apk_signers,
+    is_jar_signature,
+    jar_signers,
+    pe_signature_range,
+    pe_signers,
+)
 from cbom_binary_scanner._internal.artifact_config.spring_config import (
     parse_spring_boot_ssl_properties,
     parse_spring_security_xml,
@@ -219,6 +227,50 @@ def _sniff_server_config(
     return None
 
 
+_PEM_KEY_MARKERS = (
+    b"-----BEGIN PRIVATE KEY-----",
+    b"-----BEGIN RSA PRIVATE KEY-----",
+    b"-----BEGIN EC PRIVATE KEY-----",
+    b"-----BEGIN DSA PRIVATE KEY-----",
+    b"-----BEGIN ENCRYPTED PRIVATE KEY-----",
+    b"-----BEGIN PUBLIC KEY-----",
+)
+_EXECUTABLE_MAGIC = (b"MZ", b"\x7fELF", b"\xfe\xed\xfa\xce", b"\xfe\xed\xfa\xcf",
+                     b"\xce\xfa\xed\xfe", b"\xcf\xfa\xed\xfe")  # fmt: skip
+
+
+def _signed_or_compiled_material(data: bytes, filename: str) -> ArtifactConfigResult | None:
+    """Dossier 0032. A JAR / APK v1 signature member, an APK's signing block, or an executable:
+    its signature's certificates (code-signing / timestamping), DER certificates and keys
+    compiled into it (embedded), and -- as before -- PEM blocks in it. None: nothing found here,
+    the format sniffing below goes on."""
+    findings: list[ArtifactConfigFinding] = []
+    coverage: list[CoverageFlag] = []
+    if is_jar_signature(filename):
+        findings.extend(jar_signers(data))
+        source = "code_signing"
+    elif data[:4] == b"PK\x03\x04":
+        findings.extend(apk_signers(data))
+        source = "code_signing"
+    elif data.startswith(_EXECUTABLE_MAGIC):
+        signature = pe_signature_range(data)
+        findings.extend(pe_signers(data))
+        scan = find_der_material(data, "embedded", (signature,) if signature else ())
+        findings.extend(scan.findings)
+        if scan.truncated:
+            coverage.append(CoverageFlag.DER_SCAN_LIMIT_REACHED)
+        if PEM_CERTIFICATE_MARKER in data or any(m in data for m in _PEM_KEY_MARKERS):
+            pem_findings, pem_coverage = _parse_certificate_and_key_findings(data)
+            findings.extend(pem_findings)
+            coverage.extend(pem_coverage)
+        source = "certificate_or_key"
+    else:
+        return None
+    if not findings and not coverage:
+        return None
+    return ArtifactConfigResult(findings=tuple(findings), coverage=tuple(coverage), source=source)
+
+
 def find_artifact_config(
     data: bytes, filename: str, include: IncludeContext | None = None
 ) -> ArtifactConfigResult:
@@ -231,19 +283,14 @@ def find_artifact_config(
     if not data:
         return ArtifactConfigResult(findings=(), coverage=())
 
+    # --- Stage 0: signatures and DER compiled into executables and packages (dossier 0032) ---
+    signed = _signed_or_compiled_material(data, filename)
+    if signed is not None:
+        return signed
+
     # --- Stage 1: certificates, keystores, standalone keys (binary/PEM) ---
 
-    if PEM_CERTIFICATE_MARKER in data or any(
-        marker in data
-        for marker in (
-            b"-----BEGIN PRIVATE KEY-----",
-            b"-----BEGIN RSA PRIVATE KEY-----",
-            b"-----BEGIN EC PRIVATE KEY-----",
-            b"-----BEGIN DSA PRIVATE KEY-----",
-            b"-----BEGIN ENCRYPTED PRIVATE KEY-----",
-            b"-----BEGIN PUBLIC KEY-----",
-        )
-    ):
+    if PEM_CERTIFICATE_MARKER in data or any(marker in data for marker in _PEM_KEY_MARKERS):
         findings, coverage = _parse_certificate_and_key_findings(data)
         return ArtifactConfigResult(
             findings=tuple(findings), coverage=tuple(coverage), source="certificate_or_key"

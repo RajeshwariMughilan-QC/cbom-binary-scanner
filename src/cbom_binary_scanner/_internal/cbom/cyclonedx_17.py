@@ -204,6 +204,13 @@ def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
                 "value": str(component.certificate_self_signed),
             }
         )
+    if component.certificate_purpose is not None:  # dossier 0032
+        properties.append(
+            {
+                "name": "cbom:certificate_purpose",
+                "value": component.certificate_purpose,
+            }
+        )
     return properties
 
 

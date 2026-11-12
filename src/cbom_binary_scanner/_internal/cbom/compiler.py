@@ -371,6 +371,7 @@ def _build_certificate_component(
         certificate_key_algorithm=hypothesis.key_algorithm,
         certificate_key_size_bits=hypothesis.key_size_bits,
         certificate_self_signed=hypothesis.self_signed,
+        certificate_purpose=hypothesis.purpose,
     )
 
 

@@ -177,6 +177,9 @@ class CoverageFlag(Enum):
     CONFIG_INCLUDE_UNRESOLVED = "configIncludeUnresolved"
     # A depth or file-count limit ended include expansion early.
     CONFIG_LIMIT_REACHED = "configLimitReached"
+    # Dossier 0032: the embedded-DER scan of a binary stopped at its bound (positions tried or
+    # findings kept); more certificates or keys may be in it.
+    DER_SCAN_LIMIT_REACHED = "derScanLimitReached"
     # Gap-closure roadmap Phase 1: the optional `androguard` dependency (the
     # `android` extra) isn't installed — a `classes.dex` is recognized and
     # routed to `AnalyzerTarget.MANAGED_DEX` but cannot actually be analyzed
@@ -308,6 +311,7 @@ COVERAGE_GAPS: frozenset[CoverageFlag] = frozenset(
         CoverageFlag.ARTIFACT_CONFIG_NOT_RECOGNIZED,
         CoverageFlag.CONFIG_INCLUDE_UNRESOLVED,
         CoverageFlag.CONFIG_LIMIT_REACHED,
+        CoverageFlag.DER_SCAN_LIMIT_REACHED,
         CoverageFlag.ANDROID_LIB_MISSING,
         CoverageFlag.MACHO_LIB_MISSING,
         CoverageFlag.DISASM_LIB_MISSING,
@@ -605,6 +609,9 @@ class CertificateMaterial:
     key_algorithm: str | None = None  # e.g. "RSA", "EC"
     key_size_bits: int | None = None
     self_signed: bool | None = None
+    # Why the binary carries it (dossier 0032): "code-signing" / "timestamping" (a file's
+    # signature), "embedded" (DER compiled in); None for a certificate found as a file.
+    purpose: str | None = None
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -618,6 +625,7 @@ class CertificateMaterial:
             "key_algorithm": self.key_algorithm,
             "key_size_bits": self.key_size_bits,
             "self_signed": self.self_signed,
+            "purpose": self.purpose,
         }
 
 
