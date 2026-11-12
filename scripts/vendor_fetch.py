@@ -19,6 +19,7 @@ import csv
 import hashlib
 import io
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -510,6 +511,138 @@ def _liboqs_files() -> tuple[tuple[str, str], ...]:
     return tuple(out)
 
 
+# libsodium (dossier 0026): every 1.0.x tag, so the generator can check that the releases sharing
+# a soname agree. Tags from 1.0.17 on carry a `-RELEASE` suffix (GitHub tags API, 2026-11-12).
+_LIBSODIUM_RELEASES = tuple(f"1.0.{n}" for n in range(23))
+
+
+def _libsodium_tag(release: str) -> str:
+    return release if int(release.rsplit(".", 1)[1]) <= 16 else f"{release}-RELEASE"
+
+
+def _libsodium_files() -> tuple[tuple[str, str], ...]:
+    """`<release>/configure.ac` (libtool version -> soname) and LICENSE at each tag."""
+    out: list[tuple[str, str]] = []
+    for release in _LIBSODIUM_RELEASES:
+        base = f"https://raw.githubusercontent.com/jedisct1/libsodium/{_libsodium_tag(release)}/"
+        out += [(f"{release}/{path}", base + path) for path in ("configure.ac", "LICENSE")]
+    return tuple(out)
+
+
+def _libsodium_derived() -> tuple[DerivedFile, ...]:
+    """Per tag, from the source archive: every public header in one file, and the two pwhash
+    sources whose behaviour the generator encodes (the `_str` default, scrypt's pickparams)."""
+    out: list[DerivedFile] = []
+    for release in _LIBSODIUM_RELEASES:
+        url = (
+            f"https://github.com/jedisct1/libsodium/archive/refs/tags/{_libsodium_tag(release)}.zip"
+        )
+        out += [
+            DerivedFile(f"{release}/sodium-headers.h", url,
+                        _zip_tree("src/libsodium/include/sodium/", ".h"),
+                        "vendor_fetch._zip_tree(src/libsodium/include/sodium/, .h)"),
+            DerivedFile(f"{release}/pwhash-sources.c", url,
+                        _zip_tree("src/libsodium/crypto_pwhash/", "pwhash.c"),
+                        "vendor_fetch._zip_tree(src/libsodium/crypto_pwhash/, pwhash.c)"),
+            DerivedFile(f"{release}/pwhash-scrypt-sources.c", url,
+                        _zip_tree("src/libsodium/crypto_pwhash/scryptsalsa208sha256/",
+                                  "pwhash_scryptsalsa208sha256.c"),
+                        "vendor_fetch._zip_tree(src/libsodium/crypto_pwhash/"
+                        "scryptsalsa208sha256/, pwhash_scryptsalsa208sha256.c)"),
+            DerivedFile(f"{release}/pwhash-argon2-sources.c", url,
+                        _zip_tree("src/libsodium/crypto_pwhash/argon2/pwhash_argon2", ".c"),
+                        "vendor_fetch._zip_tree(src/libsodium/crypto_pwhash/argon2/"
+                        "pwhash_argon2, .c)"),
+        ]  # fmt: skip
+    return tuple(out)
+
+
+# The Argon2 reference implementation (dossier 0026): the first tag with `argon2_hash`'s version
+# argument and today's context layout, the first with Argon2id, the one every distribution ships.
+_ARGON2_TAGS = ("20160406", "20161029", "20190702")
+
+
+def _argon2_files() -> tuple[tuple[str, str], ...]:
+    out: list[tuple[str, str]] = []
+    for tag in _ARGON2_TAGS:
+        base = f"https://raw.githubusercontent.com/P-H-C/phc-winner-argon2/{tag}/"
+        paths = ("include/argon2.h", "src/argon2.c", "Makefile", "LICENSE")
+        out += [(f"{tag}/{p}", base + p) for p in paths]
+    return tuple(out)
+
+
+# s2n-tls (dossier 0029): the security-policy sources at the last patch of each minor line, and
+# the policy-name lines of every tag from v1.3.0 (the aliases' history). Tags from the GitHub
+# tags API, 2026-11-12; v1.7.1 was never tagged.
+_S2N_FULL = ("v1.3.56", "v1.4.18", "v1.5.27", "v1.6.4", "v1.7.13")
+_S2N_LAST_PATCH = {"1.3": 56, "1.4": 18, "1.5": 27, "1.6": 4, "1.7": 13}
+_S2N_SOURCES = (
+    "tls/s2n_security_policies.c", "tls/s2n_cipher_preferences.c", "tls/s2n_ecc_preferences.c",
+    "tls/s2n_kem_preferences.c", "tls/s2n_cipher_suites.c", "tls/s2n_kem.c",
+    "crypto/s2n_ecc_evp.c", "CMakeLists.txt", "LICENSE",
+)  # fmt: skip
+
+
+def _s2n_tags() -> tuple[str, ...]:
+    tags = [
+        f"v{minor}.{patch}" for minor, last in _S2N_LAST_PATCH.items() for patch in range(last + 1)
+    ]
+    return tuple(t for t in tags if t != "v1.7.1")
+
+
+def _s2n_files() -> tuple[tuple[str, str], ...]:
+    out: list[tuple[str, str]] = []
+    for tag in _S2N_FULL:
+        base = f"https://raw.githubusercontent.com/aws/s2n-tls/{tag}/"
+        out += [(f"{tag}/{path}", base + path) for path in _S2N_SOURCES]
+    return tuple(out)
+
+
+def _lines_matching(pattern: str) -> Callable[[bytes], bytes]:
+    """The upstream text's lines matching `pattern` (a regex), in order (endings normalised)."""
+    compiled = re.compile(pattern.encode())
+
+    def derive(text: bytes) -> bytes:
+        lines = text.replace(b"\r\n", b"\n").split(b"\n")
+        return b"".join(line + b"\n" for line in lines if compiled.search(line))
+
+    return derive
+
+
+def _s2n_aliases() -> tuple[DerivedFile, ...]:
+    """Per tag, the `{ .version = "<name>", .security_policy = &<policy> ... }` lines."""
+    return tuple(
+        DerivedFile(
+            f"aliases/{tag}.txt",
+            f"https://raw.githubusercontent.com/aws/s2n-tls/{tag}/tls/s2n_security_policies.c",
+            _lines_matching(r'\.version\s*=\s*"[^"]+"\s*,\s*\.security_policy\s*='),
+            "vendor_fetch._lines_matching(the .version / .security_policy table lines)",
+        )
+        for tag in _s2n_tags()
+    )
+
+
+# NSS (dossier 0030): the headers that hold the numbers its APIs take -- PKCS#11 mechanisms
+# (pkcs11t.h, NSS's own in pkcs11n.h), SECOidTag, HASH_HashType, TLS suite ids and versions, SSL
+# options -- at 3.28 (oldest of the current layout), 3.79, 3.98 (Ubuntu 24.04), 3.101 (ESR) and
+# 3.133 (newest RTM tag, 2026-11-12). MPL-2.0: the files are kept with their notices (COPYING).
+_NSS_TAGS = ("NSS_3_28_RTM", "NSS_3_79_RTM", "NSS_3_98_RTM", "NSS_3_101_RTM", "NSS_3_133_RTM")
+_NSS_HEADERS = (
+    "lib/util/secoidt.h", "lib/util/hasht.h", "lib/util/pkcs11t.h", "lib/util/pkcs11n.h",
+    "lib/ssl/sslproto.h", "lib/ssl/ssl.h", "lib/ssl/sslt.h", "lib/pk11wrap/pk11pub.h",
+    "lib/cryptohi/keythi.h", "lib/cryptohi/cryptohi.h", "lib/cryptohi/keyhi.h",
+    "lib/cryptohi/sechash.h", "COPYING",
+)  # fmt: skip
+
+
+def _nss_files() -> tuple[tuple[str, str], ...]:
+    return tuple(
+        (f"{tag}/{path}", f"https://raw.githubusercontent.com/mozilla/nss/{tag}/{path}")
+        for tag in _NSS_TAGS
+        for path in _NSS_HEADERS
+    )
+
+
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
 # repository): per-library crypto API specs with each API's role, argument-position tables
 # checked against real headers, TLS group aliases. Read with `git show` at one commit, so the
@@ -531,6 +664,14 @@ _QS_KB_FILES = (
     "C/crypto_api_spec/mbedtls_psa_crypto_api_spec.csv",
     # W3 (dossier 0025): liboqs (MIT).
     "C/crypto_api_spec/liboqs_crypto_api_spec.csv",
+    # W3 (dossier 0026): libsodium (ISC) and libargon2 (CC0-1.0 OR Apache-2.0, as Apache-2.0).
+    "C/crypto_api_spec/libsodium_crypto_api_spec.csv",
+    "C/crypto_api_spec/libargon2_crypto_api_spec.csv",
+    "common/kdf_cost_arguments.csv",
+    # W3 (dossier 0029): s2n-tls (Apache-2.0).
+    "C/crypto_api_spec/s2n_crypto_api_spec.csv",
+    # W3 (dossier 0030): NSS (MPL-2.0, vendored with notices).
+    "C/crypto_api_spec/nss_crypto_api_spec.csv",
 )
 
 # mingw-w64's Windows SDK headers for the W2 rules (dossier 0021): the CALG_* compositions,
@@ -1434,6 +1575,52 @@ SOURCES: tuple[Source, ...] = (
         files=_liboqs_files(),
     ),
     Source(
+        name="libsodium-api-headers",
+        license_note="ISC (libsodium LICENSE, at each tag)",
+        why=(
+            "Dossier 0026: libsodium's exports, size and cost macros (*_KEYBYTES, *_OPSLIMIT_*, "
+            "*_MEMLIMIT_*, *_ALG_*, *_PRIMITIVE) per release, the libtool version that fixes the "
+            "soname, and the pwhash sources behind crypto_pwhash_str's default and scrypt's "
+            "parameter choice. Read by scripts/generate_c_param_rules_sodium.py; never at scan "
+            "time."
+        ),
+        files=_libsodium_files(),
+        derived=_libsodium_derived(),
+    ),
+    Source(
+        name="argon2-api-headers",
+        license_note="CC0-1.0 OR Apache-2.0 (phc-winner-argon2 LICENSE); taken under Apache-2.0",
+        why=(
+            "Dossier 0026: libargon2's prototypes, argon2_type / argon2_version values, "
+            "argon2_context's layout and the soname (Makefile ABI_VERSION). Read by "
+            "scripts/generate_c_param_rules_sodium.py; never at scan time."
+        ),
+        files=_argon2_files(),
+    ),
+    Source(
+        name="s2n-tls-policies",
+        license_note="Apache-2.0 (s2n-tls LICENSE, at each tag)",
+        why=(
+            "Dossier 0029: s2n-tls's security policies -- each policy name's minimum TLS version, "
+            "cipher suites (IANA names), curves and post-quantum groups -- at the last patch of "
+            "each minor line, and every tag's policy-name table (the aliases' history). Read by "
+            "scripts/generate_c_param_rules_s2n.py; never at scan time."
+        ),
+        files=_s2n_files(),
+        derived=_s2n_aliases(),
+    ),
+    Source(
+        name="nss-api-headers",
+        license_note="MPL-2.0 (NSS COPYING, at each tag; files kept with their notices)",
+        why=(
+            "Dossier 0030: the numbers NSS's APIs take -- CKM_* mechanisms, SECOidTag, "
+            "HASH_HashType, TLS suite ids, SSL versions and options -- and the prototypes they "
+            "go to, at five releases. Read by scripts/generate_c_param_rules_nss.py; never at "
+            "scan time."
+        ),
+        files=_nss_files(),
+    ),
+    Source(
         name="sonar-cryptography-java-rules",
         license_note="Apache-2.0 (cbomkit/sonar-cryptography LICENSE.txt)",
         why=(
@@ -1638,10 +1825,24 @@ def fetch(url: str) -> bytes:
             check=True,
         ).stdout
         return shown.replace(b"\r\n", b"\n")
+    if url in _FETCHED:  # one source archive feeds several derived files
+        return _FETCHED[url]
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
-    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:  # noqa: S310
-        payload: bytes = response.read()
+    for attempt in range(4):  # large archives over a slow link: retry a timed-out read
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:  # noqa: S310
+                payload: bytes = response.read()
+            break
+        except TimeoutError:
+            if attempt == 3:
+                raise
+    if url.endswith(".zip"):
+        _FETCHED.clear()  # keep only the latest archive in memory
+        _FETCHED[url] = payload
     return payload
+
+
+_FETCHED: dict[str, bytes] = {}
 
 
 def snapshot_dir(source: Source, date: str) -> Path:

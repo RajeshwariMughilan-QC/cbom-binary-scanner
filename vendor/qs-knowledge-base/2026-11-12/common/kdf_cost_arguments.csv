@@ -1,0 +1,115 @@
+function_name,cost_kind,argument,argc,declaration
+PKCS5_PBKDF2_HMAC,iterations,5,,"openssl evp.h: (pass, passlen, salt, saltlen, int iter, digest, keylen, out)"
+wolfSSL_PKCS5_PBKDF2_HMAC,iterations,5,,wolfssl/openssl/evp.h: same as OpenSSL's PKCS5_PBKDF2_HMAC
+EVP_PBE_scrypt,scrypt_n,5,,"openssl evp.h: (pass, passlen, salt, saltlen, uint64_t N, r, p, maxmem, key, keylen)"
+EVP_PBE_scrypt,scrypt_p,7,,openssl evp.h: p is the 7th argument
+wolfSSL_EVP_PBE_scrypt,scrypt_n,5,,wolfssl/openssl/evp.h: same as OpenSSL's EVP_PBE_scrypt
+wolfSSL_EVP_PBE_scrypt,scrypt_p,7,,wolfssl/openssl/evp.h: same as OpenSSL's EVP_PBE_scrypt
+crypto_pwhash,argon2_passes,6,,"libsodium crypto_pwhash.h: (out, outlen, passwd, passwdlen, salt, opslimit, size_t memlimit, alg)"
+crypto_pwhash,argon2_memory_bytes,7,,libsodium crypto_pwhash.h: memlimit in bytes
+crypto_pwhash_argon2i,argon2_passes,6,,libsodium crypto_pwhash_argon2i.h: as crypto_pwhash
+crypto_pwhash_argon2i,argon2_memory_bytes,7,,libsodium crypto_pwhash_argon2i.h: as crypto_pwhash
+crypto_pwhash_argon2id,argon2_passes,6,,libsodium crypto_pwhash_argon2id.h: as crypto_pwhash
+crypto_pwhash_argon2id,argon2_memory_bytes,7,,libsodium crypto_pwhash_argon2id.h: as crypto_pwhash
+crypto_pwhash_str,argon2_passes,4,,"libsodium crypto_pwhash.h: (out, passwd, passwdlen, opslimit, size_t memlimit)"
+crypto_pwhash_str,argon2_memory_bytes,5,,libsodium crypto_pwhash.h: memlimit in bytes
+crypto_pwhash_str_alg,argon2_passes,4,,"libsodium crypto_pwhash.h: (out, passwd, passwdlen, opslimit, memlimit, alg)"
+crypto_pwhash_str_alg,argon2_memory_bytes,5,,libsodium crypto_pwhash.h: memlimit in bytes
+crypto_pwhash_argon2i_str,argon2_passes,4,,libsodium crypto_pwhash_argon2i.h: as crypto_pwhash_str
+crypto_pwhash_argon2i_str,argon2_memory_bytes,5,,libsodium crypto_pwhash_argon2i.h: as crypto_pwhash_str
+crypto_pwhash_argon2id_str,argon2_passes,4,,libsodium crypto_pwhash_argon2id.h: as crypto_pwhash_str
+crypto_pwhash_argon2id_str,argon2_memory_bytes,5,,libsodium crypto_pwhash_argon2id.h: as crypto_pwhash_str
+mbedtls_pkcs5_pbkdf2_hmac,iterations,6,,"mbedtls pkcs5.h: (ctx, password, plen, salt, slen, unsigned int iteration_count, key_length, output)"
+wc_PBKDF2,iterations,6,,"wolfssl pwdbased.h: (output, passwd, pLen, salt, sLen, int iterations, kLen, typeH)"
+wc_PBKDF2_ex,iterations,6,,wolfssl pwdbased.h: as wc_PBKDF2 plus heap and devId
+wc_scrypt,scrypt_log2_n,6,,"wolfssl pwdbased.h: (output, passwd, passLen, salt, saltLen, int cost, blockSize, parallel, dkLen) - cost is log2(N)"
+wc_scrypt,scrypt_p,8,,wolfssl pwdbased.h: parallel
+wc_scrypt_ex,scrypt_n,6,,"wolfssl pwdbased.h: (output, passwd, passLen, salt, saltLen, word32 iterations, blockSize, parallel, dkLen) - iterations is N"
+wc_scrypt_ex,scrypt_p,8,,wolfssl pwdbased.h: parallel
+gcry_kdf_derive,iterations,7,,"libgcrypt gcrypt.h: (passphrase, passphraselen, algo, subalgo, salt, saltlen, unsigned long iterations, keysize, keybuffer) - an iteration count for PBKDF2 only"
+PK11_CreatePBEV2AlgorithmID,iterations,5,,"nss pk11pub.h: (pbeAlgTag, cipherAlgTag, prfAlgTag, keyLength, int iteration, salt)"
+CryptoPP.PKCS5_PBKDF2_HMAC.DeriveKey,iterations,8,,"cryptopp pwdbased.h: (derived, derivedLen, byte purpose, secret, secretLen, salt, saltLen, unsigned int iterations, timeInSeconds)"
+CryptoPP.Scrypt.DeriveKey,scrypt_n,7,,"cryptopp scrypt.h: (derived, derivedLen, secret, secretLen, salt, saltLen, word64 cost, blockSize, parallelization) - cost is N"
+CryptoPP.Scrypt.DeriveKey,scrypt_p,9,,cryptopp scrypt.h: parallelization
+Botan.Argon2,argon2_memory_kib,2,,"botan argon2.h: Argon2(uint8_t family, size_t M, size_t t, size_t p) - M in KiB"
+Botan.Argon2,argon2_passes,3,,botan argon2.h: t
+Botan.Scrypt,scrypt_n,1,,"botan scrypt.h: Scrypt(size_t N, size_t r, size_t p)"
+Botan.Scrypt,scrypt_p,3,,botan scrypt.h: p
+javax.crypto.spec.PBEKeySpec.<init>,iterations,3,3,"jdk PBEKeySpec(char[] password, byte[] salt, int iterationCount) - parameter types from java_crypto_api_spec.csv"
+javax.crypto.spec.PBEKeySpec.<init>,iterations,3,4,"jdk PBEKeySpec(char[] password, byte[] salt, int iterationCount, int keyLength) - parameter types from java_crypto_api_spec.csv"
+javax.crypto.spec.PBEParameterSpec.<init>,iterations,2,,"jdk PBEParameterSpec(byte[] salt, int iterationCount[, AlgorithmParameterSpec]) - parameter types from java_crypto_api_spec.csv"
+org.bouncycastle.crypto.generators.PKCS5S2ParametersGenerator.init,iterations,3,3,"bouncycastle PKCS5S2ParametersGenerator.init(byte[] password, byte[] salt, int iterationCount) - parameter types from java_crypto_api_spec.csv"
+org.spongycastle.crypto.generators.PKCS5S2ParametersGenerator.init,iterations,3,3,spongycastle: as Bouncy Castle - parameter types from java_crypto_api_spec.csv
+org.bouncycastle.crypto.params.Argon2Parameters$Builder.withIterations,argon2_passes,1,1,bouncycastle Argon2Parameters.Builder withIterations(int) - parameter types from java_crypto_api_spec.csv
+org.bouncycastle.crypto.params.Argon2Parameters$Builder.withMemoryAsKB,argon2_memory_kib,1,1,bouncycastle Argon2Parameters.Builder withMemoryAsKB(int) - parameter types from java_crypto_api_spec.csv
+org.bouncycastle.crypto.params.Argon2Parameters$Builder.withMemoryPowOfTwo,argon2_memory_log2_kib,1,1,bouncycastle Argon2Parameters.Builder withMemoryPowOfTwo(int) - memory is 2^n KiB - parameter types from java_crypto_api_spec.csv
+org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.<init>,bcrypt_cost,1,1,spring BCryptPasswordEncoder(int strength) - parameter types from java_crypto_api_spec.csv
+org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.<init>,bcrypt_cost,1|2,2,"spring BCryptPasswordEncoder(int strength, SecureRandom) / (BCryptVersion, int strength) - parameter types from java_crypto_api_spec.csv"
+org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.<init>,bcrypt_cost,2,3,"spring BCryptPasswordEncoder(BCryptVersion, int strength, SecureRandom) - parameter types from java_crypto_api_spec.csv"
+org.springframework.security.crypto.password.Pbkdf2PasswordEncoder.<init>,iterations,3,4,"spring Pbkdf2PasswordEncoder(CharSequence secret, int saltLength, int iterations, SecretKeyFactoryAlgorithm | int hashWidth) - parameter types from java_crypto_api_spec.csv"
+org.springframework.security.crypto.scrypt.SCryptPasswordEncoder.<init>,scrypt_n,1,5,"spring SCryptPasswordEncoder(int cpuCost, int memoryCost, int parallelization, int keyLength, int saltLength) - cpuCost is N - parameter types from java_crypto_api_spec.csv"
+org.springframework.security.crypto.scrypt.SCryptPasswordEncoder.<init>,scrypt_p,3,5,spring SCryptPasswordEncoder: parallelization - parameter types from java_crypto_api_spec.csv
+org.springframework.security.crypto.argon2.Argon2PasswordEncoder.<init>,argon2_memory_kib,4,5,"spring Argon2PasswordEncoder(int saltLength, int hashLength, int parallelism, int memory, int iterations) - memory in KiB - parameter types from java_crypto_api_spec.csv"
+org.springframework.security.crypto.argon2.Argon2PasswordEncoder.<init>,argon2_passes,5,5,spring Argon2PasswordEncoder: iterations - parameter types from java_crypto_api_spec.csv
+hashlib.pbkdf2_hmac,iterations,4|iterations,,"stdlib pbkdf2_hmac(hash_name, password, salt, iterations, dklen) - typeshed _hashlib.pyi (Phase 17.4)"
+hashlib.scrypt,scrypt_n,n,,"stdlib scrypt(password, *, salt, n, r, p, maxmem, dklen) - keyword-only"
+hashlib.scrypt,scrypt_p,p,,stdlib scrypt: p (keyword-only)
+cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC,iterations,4|iterations,,"cryptography PBKDF2HMAC(algorithm, length, salt, iterations, backend) - bindings/_rust/openssl/kdf.pyi"
+cryptography.hazmat.primitives.kdf.scrypt.Scrypt,scrypt_n,3|n,,"cryptography Scrypt(salt, length, n, r, p, backend)"
+cryptography.hazmat.primitives.kdf.scrypt.Scrypt,scrypt_p,5|p,,cryptography Scrypt: p
+cryptography.hazmat.primitives.kdf.argon2.Argon2id,argon2_passes,iterations,,"cryptography Argon2id(*, salt, length, iterations, lanes, memory_cost, ad, secret) - keyword-only; memory_cost in KiB"
+cryptography.hazmat.primitives.kdf.argon2.Argon2id,argon2_memory_kib,memory_cost,,cryptography Argon2id: memory_cost (KiB)
+Crypto.Protocol.KDF.PBKDF2,iterations,4|count,,"pycryptodome PBKDF2(password, salt, dkLen, count, prf, hmac_hash_module) - Protocol/KDF.pyi"
+Cryptodome.Protocol.KDF.PBKDF2,iterations,4|count,,pycryptodome (Cryptodome): as Crypto
+Crypto.Protocol.KDF.scrypt,scrypt_n,4|N,,"pycryptodome scrypt(password, salt, key_len, N, r, p, num_keys)"
+Crypto.Protocol.KDF.scrypt,scrypt_p,6|p,,pycryptodome scrypt: p
+Cryptodome.Protocol.KDF.scrypt,scrypt_n,4|N,,pycryptodome (Cryptodome): as Crypto
+Cryptodome.Protocol.KDF.scrypt,scrypt_p,6|p,,pycryptodome (Cryptodome): as Crypto
+Crypto.Protocol.KDF.bcrypt,bcrypt_cost,2|cost,,"pycryptodome bcrypt(password, cost, salt)"
+Cryptodome.Protocol.KDF.bcrypt,bcrypt_cost,2|cost,,pycryptodome (Cryptodome): as Crypto
+bcrypt.gensalt,bcrypt_cost,1|rounds,,"bcrypt gensalt(rounds, prefix) - bcrypt/__init__.pyi"
+argon2.PasswordHasher,argon2_passes,1|time_cost,,"argon2-cffi PasswordHasher(time_cost, memory_cost, parallelism, hash_len, salt_len, encoding, type) - memory_cost in KiB"
+argon2.PasswordHasher,argon2_memory_kib,2|memory_cost,,argon2-cffi PasswordHasher: memory_cost (KiB)
+argon2.low_level.hash_secret,argon2_passes,3|time_cost,,"argon2-cffi hash_secret(secret, salt, time_cost, memory_cost, parallelism, hash_len, type, version)"
+argon2.low_level.hash_secret,argon2_memory_kib,4|memory_cost,,argon2-cffi hash_secret: memory_cost (KiB)
+argon2.low_level.hash_secret_raw,argon2_passes,3|time_cost,,argon2-cffi hash_secret_raw: as hash_secret
+argon2.low_level.hash_secret_raw,argon2_memory_kib,4|memory_cost,,argon2-cffi hash_secret_raw: as hash_secret
+nacl.pwhash.argon2id.kdf,argon2_passes,4|opslimit,,"pynacl argon2id.kdf(size, password, salt, opslimit, memlimit, encoder) - memlimit in bytes"
+nacl.pwhash.argon2id.kdf,argon2_memory_bytes,5|memlimit,,pynacl argon2id.kdf: memlimit (bytes)
+nacl.pwhash.argon2id.str,argon2_passes,2|opslimit,,"pynacl argon2id.str(password, opslimit, memlimit)"
+nacl.pwhash.argon2id.str,argon2_memory_bytes,3|memlimit,,pynacl argon2id.str: memlimit (bytes)
+passlib.hash.pbkdf2_sha1.using,iterations,rounds,,"passlib pbkdf2_sha1.using(rounds=...) - PBKDF2 iterations (18.4)"
+passlib.hash.pbkdf2_sha256.using,iterations,rounds,,"passlib pbkdf2_sha256.using(rounds=...) - PBKDF2 iterations (18.4)"
+passlib.hash.pbkdf2_sha512.using,iterations,rounds,,"passlib pbkdf2_sha512.using(rounds=...) - PBKDF2 iterations (18.4)"
+passlib.hash.bcrypt.using,bcrypt_cost,rounds,,"passlib bcrypt.using(rounds=...) - the bcrypt cost"
+passlib.hash.bcrypt_sha256.using,bcrypt_cost,rounds,,"passlib bcrypt_sha256.using(rounds=...) - the bcrypt cost"
+passlib.hash.argon2.using,argon2_passes,time_cost|rounds,,"passlib argon2.using(time_cost=..., memory_cost=...) - rounds is an alias of time_cost"
+passlib.hash.argon2.using,argon2_memory_kib,memory_cost,,"passlib argon2.using: memory_cost in KiB"
+passlib.hash.scrypt.using,scrypt_log2_n,rounds,,"passlib scrypt.using(rounds=...) - rounds is log2(N), range(1, 32)"
+M2Crypto.EVP.pbkdf2,iterations,3|iter,,"M2Crypto EVP.pbkdf2(password, salt, iter, keylen) - HMAC-SHA-1"
+argon2i_hash_raw,argon2_passes,1,,"libargon2 argon2.h: argon2i_hash_raw(t_cost, m_cost, parallelism, pwd, pwdlen, salt, saltlen, ...) - t_cost is the number of passes"
+argon2i_hash_raw,argon2_memory_kib,2,,libargon2 argon2.h: m_cost is memory in KiB
+argon2i_hash_encoded,argon2_passes,1,,"libargon2 argon2.h: argon2i_hash_encoded(t_cost, m_cost, parallelism, pwd, pwdlen, salt, saltlen, ...) - t_cost is the number of passes"
+argon2i_hash_encoded,argon2_memory_kib,2,,libargon2 argon2.h: m_cost is memory in KiB
+argon2d_hash_raw,argon2_passes,1,,"libargon2 argon2.h: argon2d_hash_raw(t_cost, m_cost, parallelism, pwd, pwdlen, salt, saltlen, ...) - t_cost is the number of passes"
+argon2d_hash_raw,argon2_memory_kib,2,,libargon2 argon2.h: m_cost is memory in KiB
+argon2d_hash_encoded,argon2_passes,1,,"libargon2 argon2.h: argon2d_hash_encoded(t_cost, m_cost, parallelism, pwd, pwdlen, salt, saltlen, ...) - t_cost is the number of passes"
+argon2d_hash_encoded,argon2_memory_kib,2,,libargon2 argon2.h: m_cost is memory in KiB
+argon2id_hash_raw,argon2_passes,1,,"libargon2 argon2.h: argon2id_hash_raw(t_cost, m_cost, parallelism, pwd, pwdlen, salt, saltlen, ...) - t_cost is the number of passes"
+argon2id_hash_raw,argon2_memory_kib,2,,libargon2 argon2.h: m_cost is memory in KiB
+argon2id_hash_encoded,argon2_passes,1,,"libargon2 argon2.h: argon2id_hash_encoded(t_cost, m_cost, parallelism, pwd, pwdlen, salt, saltlen, ...) - t_cost is the number of passes"
+argon2id_hash_encoded,argon2_memory_kib,2,,libargon2 argon2.h: m_cost is memory in KiB
+argon2_hash,argon2_passes,1,,"libargon2 argon2.h: argon2_hash(t_cost, m_cost, parallelism, pwd, pwdlen, salt, saltlen, ...) - t_cost is the number of passes"
+argon2_hash,argon2_memory_kib,2,,libargon2 argon2.h: m_cost is memory in KiB
+gnutls_pbkdf2,iterations,4,,"gnutls crypto.h: (mac, key, salt, unsigned iter_count, output, length)"
+BCryptDeriveKeyPBKDF2,iterations,6,,"windows bcrypt.h: (hPrf, pbPassword, cbPassword, pbSalt, cbSalt, ULONGLONG cIterations, pbDerivedKey, cbDerivedKey, dwFlags)"
+QPasswordDigestor.deriveKeyPbkdf2,iterations,4,,"qt qpassworddigestor.h: (algorithm, password, salt, int iterations, quint64 dkLen)"
+QPasswordDigestor.deriveKeyPbkdf1,iterations,4,,"qt qpassworddigestor.h: (algorithm, password, salt, int iterations, quint64 dkLen)"
+CCKeyDerivationPBKDF,iterations,7,,"apple CommonKeyDerivation.h: (algorithm, password, passwordLen, salt, saltLen, prf, unsigned rounds, derivedKey, derivedKeyLen)"
+pkcs_5_alg2,iterations,5,,"libtomcrypt tomcrypt_pk.h: (password, password_len, salt, salt_len, int iteration_count, hash_idx, out, outlen)"
+pbkdf2_hmac_sha256,iterations,3,,"nettle pbkdf2.h: (key_length, key, unsigned iterations, salt_length, salt, length, dst)"
+nettle_pbkdf2_hmac_sha256,iterations,3,,"nettle pbkdf2.h: as pbkdf2_hmac_sha256"
+pbkdf2_hmac_sha1,iterations,3,,"nettle pbkdf2.h: (key_length, key, unsigned iterations, salt_length, salt, length, dst)"
+nettle_pbkdf2_hmac_sha1,iterations,3,,"nettle pbkdf2.h: as pbkdf2_hmac_sha1"
+pbkdf2_hmac_sha512,iterations,3,,"nettle pbkdf2.h: (key_length, key, unsigned iterations, salt_length, salt, length, dst)"
+nettle_pbkdf2_hmac_sha512,iterations,3,,"nettle pbkdf2.h: as pbkdf2_hmac_sha512"

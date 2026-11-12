@@ -1,0 +1,1318 @@
+{
+ "ckm": {
+  "0": {
+   "algorithm": "RSA",
+   "keygen": "1"
+  },
+  "1": {
+   "algorithm": "RSA",
+   "padding": "PKCS1v15"
+  },
+  "100": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA3-384",
+   "padding": "PSS"
+  },
+  "101": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA3-512",
+   "padding": "PSS"
+  },
+  "102": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA3-224",
+   "padding": "PKCS1v15"
+  },
+  "103": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA3-224",
+   "padding": "PSS"
+  },
+  "13": {
+   "algorithm": "RSA",
+   "padding": "PSS"
+  },
+  "1360": {
+   "algorithm": "Camellia",
+   "keygen": "1"
+  },
+  "1361": {
+   "algorithm": "Camellia",
+   "mode": "ECB"
+  },
+  "1362": {
+   "algorithm": "Camellia",
+   "mode": "CBC"
+  },
+  "1365": {
+   "algorithm": "Camellia",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "1368": {
+   "algorithm": "Camellia",
+   "mode": "CTR"
+  },
+  "1376": {
+   "algorithm": "ARIA",
+   "keygen": "1"
+  },
+  "1377": {
+   "algorithm": "ARIA",
+   "mode": "ECB"
+  },
+  "1378": {
+   "algorithm": "ARIA",
+   "mode": "CBC"
+  },
+  "1381": {
+   "algorithm": "ARIA",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "14": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-1",
+   "padding": "PSS"
+  },
+  "15": {
+   "algorithm": "ML-KEM",
+   "keygen": "1"
+  },
+  "16": {
+   "algorithm": "DSA",
+   "keygen": "1"
+  },
+  "1616": {
+   "algorithm": "SEED",
+   "keygen": "1"
+  },
+  "1617": {
+   "algorithm": "SEED",
+   "mode": "ECB"
+  },
+  "1618": {
+   "algorithm": "SEED",
+   "mode": "CBC"
+  },
+  "1621": {
+   "algorithm": "SEED",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "16417": {
+   "algorithm": "ChaCha20-Poly1305"
+  },
+  "16426": {
+   "algorithm": "HKDF"
+  },
+  "16427": {
+   "algorithm": "HKDF"
+  },
+  "17": {
+   "algorithm": "DSA"
+  },
+  "18": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA-1"
+  },
+  "19": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA-224"
+  },
+  "20": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA-256"
+  },
+  "21": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA-384"
+  },
+  "22": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA-512"
+  },
+  "23": {
+   "algorithm": "ML-KEM"
+  },
+  "24": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA3-224"
+  },
+  "25": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA3-256"
+  },
+  "256": {
+   "algorithm": "RC2",
+   "keygen": "1"
+  },
+  "257": {
+   "algorithm": "RC2",
+   "mode": "ECB"
+  },
+  "258": {
+   "algorithm": "RC2",
+   "mode": "CBC"
+  },
+  "26": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA3-384"
+  },
+  "261": {
+   "algorithm": "RC2",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "27": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA3-512"
+  },
+  "272": {
+   "algorithm": "RC4",
+   "keygen": "1"
+  },
+  "273": {
+   "algorithm": "RC4"
+  },
+  "28": {
+   "algorithm": "ML-DSA",
+   "keygen": "1"
+  },
+  "288": {
+   "algorithm": "DES",
+   "keygen": "1"
+  },
+  "289": {
+   "algorithm": "DES",
+   "mode": "ECB"
+  },
+  "29": {
+   "algorithm": "ML-DSA"
+  },
+  "290": {
+   "algorithm": "DES",
+   "mode": "CBC"
+  },
+  "293": {
+   "algorithm": "DES",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "3": {
+   "algorithm": "RSA"
+  },
+  "304": {
+   "algorithm": "3DES",
+   "keygen": "1"
+  },
+  "305": {
+   "algorithm": "3DES",
+   "keygen": "1"
+  },
+  "306": {
+   "algorithm": "3DES",
+   "mode": "ECB"
+  },
+  "307": {
+   "algorithm": "3DES",
+   "mode": "CBC"
+  },
+  "310": {
+   "algorithm": "3DES",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "311": {
+   "algorithm": "CMAC"
+  },
+  "312": {
+   "algorithm": "CMAC"
+  },
+  "32": {
+   "algorithm": "DH",
+   "keygen": "1"
+  },
+  "33": {
+   "algorithm": "DH"
+  },
+  "338": {
+   "algorithm": "DES",
+   "mode": "CFB64"
+  },
+  "339": {
+   "algorithm": "DES",
+   "mode": "CFB8"
+  },
+  "3461563217": {
+   "algorithm": "AES",
+   "mode": "WRAP"
+  },
+  "3461563218": {
+   "algorithm": "AES",
+   "mode": "WRAP",
+   "padding": "PKCS7"
+  },
+  "3461563219": {
+   "algorithm": "HKDF",
+   "hash_algorithm": "SHA-1"
+  },
+  "3461563220": {
+   "algorithm": "HKDF",
+   "hash_algorithm": "SHA-256"
+  },
+  "3461563221": {
+   "algorithm": "HKDF",
+   "hash_algorithm": "SHA-384"
+  },
+  "3461563222": {
+   "algorithm": "HKDF",
+   "hash_algorithm": "SHA-512"
+  },
+  "3461563243": {
+   "algorithm": "ChaCha20",
+   "keygen": "1"
+  },
+  "3461563244": {
+   "algorithm": "ChaCha20-Poly1305"
+  },
+  "3461563249": {
+   "algorithm": "ChaCha20"
+  },
+  "3461563261": {
+   "algorithm": "Kyber",
+   "keygen": "1"
+  },
+  "3461563262": {
+   "algorithm": "Kyber"
+  },
+  "3461563264": {
+   "algorithm": "ML-KEM",
+   "keygen": "1"
+  },
+  "3461563265": {
+   "algorithm": "ML-KEM"
+  },
+  "35": {
+   "algorithm": "HashML-DSA",
+   "hash_algorithm": "SHA-224"
+  },
+  "36": {
+   "algorithm": "HashML-DSA",
+   "hash_algorithm": "SHA-256"
+  },
+  "37": {
+   "algorithm": "HashML-DSA",
+   "hash_algorithm": "SHA-384"
+  },
+  "38": {
+   "algorithm": "HashML-DSA",
+   "hash_algorithm": "SHA-512"
+  },
+  "39": {
+   "algorithm": "HashML-DSA",
+   "hash_algorithm": "SHA3-224"
+  },
+  "4": {
+   "algorithm": "RSA",
+   "hash_algorithm": "MD2",
+   "padding": "PKCS1v15"
+  },
+  "40": {
+   "algorithm": "HashML-DSA",
+   "hash_algorithm": "SHA3-256"
+  },
+  "41": {
+   "algorithm": "HashML-DSA",
+   "hash_algorithm": "SHA3-384"
+  },
+  "4160": {
+   "algorithm": "EC",
+   "keygen": "1"
+  },
+  "4161": {
+   "algorithm": "ECDSA"
+  },
+  "4162": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-1"
+  },
+  "4163": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-224"
+  },
+  "4164": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-256"
+  },
+  "4165": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-384"
+  },
+  "4166": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-512"
+  },
+  "4167": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA3-224"
+  },
+  "4168": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA3-256"
+  },
+  "4169": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA3-384"
+  },
+  "4170": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA3-512"
+  },
+  "4176": {
+   "algorithm": "ECDH"
+  },
+  "4177": {
+   "algorithm": "ECDH"
+  },
+  "4181": {
+   "algorithm": "EdDSA",
+   "keygen": "1"
+  },
+  "4183": {
+   "algorithm": "EdDSA"
+  },
+  "42": {
+   "algorithm": "HashML-DSA",
+   "hash_algorithm": "SHA3-512"
+  },
+  "4209": {
+   "algorithm": "AES",
+   "mode": "XTS"
+  },
+  "4210": {
+   "algorithm": "AES",
+   "keygen": "1",
+   "mode": "XTS"
+  },
+  "4224": {
+   "algorithm": "AES",
+   "keygen": "1"
+  },
+  "4225": {
+   "algorithm": "AES",
+   "mode": "ECB"
+  },
+  "4226": {
+   "algorithm": "AES",
+   "mode": "CBC"
+  },
+  "4229": {
+   "algorithm": "AES",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "4230": {
+   "algorithm": "AES",
+   "mode": "CTR"
+  },
+  "4231": {
+   "algorithm": "AES",
+   "mode": "GCM"
+  },
+  "4232": {
+   "algorithm": "AES",
+   "mode": "CCM"
+  },
+  "4233": {
+   "algorithm": "AES",
+   "mode": "CTS"
+  },
+  "4234": {
+   "algorithm": "CMAC"
+  },
+  "4235": {
+   "algorithm": "CMAC"
+  },
+  "4240": {
+   "algorithm": "Blowfish",
+   "keygen": "1"
+  },
+  "4241": {
+   "algorithm": "Blowfish",
+   "mode": "CBC"
+  },
+  "4242": {
+   "algorithm": "Twofish",
+   "keygen": "1"
+  },
+  "4243": {
+   "algorithm": "Twofish",
+   "mode": "CBC"
+  },
+  "4244": {
+   "algorithm": "Blowfish",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "4245": {
+   "algorithm": "Twofish",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "4645": {
+   "algorithm": "ChaCha20",
+   "keygen": "1"
+  },
+  "4646": {
+   "algorithm": "ChaCha20"
+  },
+  "48": {
+   "algorithm": "DH",
+   "keygen": "1"
+  },
+  "5": {
+   "algorithm": "RSA",
+   "hash_algorithm": "MD5",
+   "padding": "PKCS1v15"
+  },
+  "512": {
+   "algorithm": "MD2",
+   "digest": "1"
+  },
+  "513": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "MD2"
+  },
+  "514": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "MD2"
+  },
+  "528": {
+   "algorithm": "MD5",
+   "digest": "1"
+  },
+  "529": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "MD5"
+  },
+  "530": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "MD5"
+  },
+  "544": {
+   "algorithm": "SHA-1",
+   "digest": "1"
+  },
+  "545": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-1"
+  },
+  "546": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-1"
+  },
+  "576": {
+   "algorithm": "RIPEMD-160",
+   "digest": "1"
+  },
+  "577": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "RIPEMD-160"
+  },
+  "578": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "RIPEMD-160"
+  },
+  "592": {
+   "algorithm": "SHA-256",
+   "digest": "1"
+  },
+  "593": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-256"
+  },
+  "594": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-256"
+  },
+  "597": {
+   "algorithm": "SHA-224",
+   "digest": "1"
+  },
+  "598": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-224"
+  },
+  "599": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-224"
+  },
+  "6": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-1",
+   "padding": "PKCS1v15"
+  },
+  "608": {
+   "algorithm": "SHA-384",
+   "digest": "1"
+  },
+  "609": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-384"
+  },
+  "610": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-384"
+  },
+  "624": {
+   "algorithm": "SHA-512",
+   "digest": "1"
+  },
+  "625": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-512"
+  },
+  "626": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-512"
+  },
+  "64": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-256",
+   "padding": "PKCS1v15"
+  },
+  "65": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-384",
+   "padding": "PKCS1v15"
+  },
+  "66": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-512",
+   "padding": "PKCS1v15"
+  },
+  "67": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-256",
+   "padding": "PSS"
+  },
+  "68": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-384",
+   "padding": "PSS"
+  },
+  "688": {
+   "algorithm": "SHA3-256",
+   "digest": "1"
+  },
+  "689": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-256"
+  },
+  "69": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-512",
+   "padding": "PSS"
+  },
+  "690": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-256"
+  },
+  "693": {
+   "algorithm": "SHA3-224",
+   "digest": "1"
+  },
+  "694": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-224"
+  },
+  "695": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-224"
+  },
+  "70": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-224",
+   "padding": "PKCS1v15"
+  },
+  "704": {
+   "algorithm": "SHA3-384",
+   "digest": "1"
+  },
+  "705": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-384"
+  },
+  "706": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-384"
+  },
+  "71": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-224",
+   "padding": "PSS"
+  },
+  "72": {
+   "algorithm": "SHA-512/224",
+   "digest": "1"
+  },
+  "720": {
+   "algorithm": "SHA3-512",
+   "digest": "1"
+  },
+  "721": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-512"
+  },
+  "722": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-512"
+  },
+  "73": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-512/224"
+  },
+  "74": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-512/224"
+  },
+  "76": {
+   "algorithm": "SHA-512/256",
+   "digest": "1"
+  },
+  "77": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-512/256"
+  },
+  "78": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-512/256"
+  },
+  "8": {
+   "algorithm": "RSA",
+   "hash_algorithm": "RIPEMD-160",
+   "padding": "PKCS1v15"
+  },
+  "800": {
+   "algorithm": "CAST5",
+   "keygen": "1"
+  },
+  "801": {
+   "algorithm": "CAST5",
+   "mode": "ECB"
+  },
+  "802": {
+   "algorithm": "CAST5",
+   "mode": "CBC"
+  },
+  "805": {
+   "algorithm": "CAST5",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "816": {
+   "algorithm": "RC5",
+   "keygen": "1"
+  },
+  "817": {
+   "algorithm": "RC5",
+   "mode": "ECB"
+  },
+  "818": {
+   "algorithm": "RC5",
+   "mode": "CBC"
+  },
+  "821": {
+   "algorithm": "RC5",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "832": {
+   "algorithm": "IDEA",
+   "keygen": "1"
+  },
+  "833": {
+   "algorithm": "IDEA",
+   "mode": "ECB"
+  },
+  "834": {
+   "algorithm": "IDEA",
+   "mode": "CBC"
+  },
+  "837": {
+   "algorithm": "IDEA",
+   "mode": "CBC",
+   "padding": "PKCS7"
+  },
+  "8452": {
+   "algorithm": "AES",
+   "mode": "OFB"
+  },
+  "8453": {
+   "algorithm": "AES",
+   "mode": "CFB64"
+  },
+  "8454": {
+   "algorithm": "AES",
+   "mode": "CFB8"
+  },
+  "8455": {
+   "algorithm": "AES",
+   "mode": "CFB128"
+  },
+  "8456": {
+   "algorithm": "AES",
+   "mode": "CFB1"
+  },
+  "8457": {
+   "algorithm": "AES",
+   "mode": "WRAP"
+  },
+  "8458": {
+   "algorithm": "AES",
+   "mode": "WRAP",
+   "padding": "PKCS7"
+  },
+  "8459": {
+   "algorithm": "AES",
+   "mode": "WRAP"
+  },
+  "9": {
+   "algorithm": "RSA",
+   "padding": "OAEP"
+  },
+  "944": {
+   "algorithm": "PBKDF2"
+  },
+  "96": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA3-256",
+   "padding": "PKCS1v15"
+  },
+  "97": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA3-384",
+   "padding": "PKCS1v15"
+  },
+  "98": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA3-512",
+   "padding": "PKCS1v15"
+  },
+  "99": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA3-256",
+   "padding": "PSS"
+  }
+ },
+ "generated_by": "scripts/generate_c_param_rules_nss.py (dossier 0030)",
+ "hash_type": {
+  "1": "MD2",
+  "10": "SHA3-384",
+  "11": "SHA3-512",
+  "2": "MD5",
+  "3": "SHA-1",
+  "4": "SHA-256",
+  "5": "SHA-384",
+  "6": "SHA-512",
+  "7": "SHA-224",
+  "8": "SHA3-224",
+  "9": "SHA3-256"
+ },
+ "nss_api": [
+  "HASH_Begin",
+  "HASH_Create",
+  "HASH_End",
+  "HASH_HashBuf",
+  "HASH_Update",
+  "PK11_AEADOp",
+  "PK11_CipherOp",
+  "PK11_CreateContextBySymKey",
+  "PK11_CreateDigestContext",
+  "PK11_CreatePBEV2AlgorithmID",
+  "PK11_Decrypt",
+  "PK11_DigestBegin",
+  "PK11_DigestFinal",
+  "PK11_DigestOp",
+  "PK11_Encrypt",
+  "PK11_GenerateKeyPair",
+  "PK11_GenerateRandom",
+  "PK11_HashBuf",
+  "PK11_ImportSymKey",
+  "PK11_KeyGen",
+  "PK11_PrivDecrypt",
+  "PK11_PrivDecryptPKCS1",
+  "PK11_PubDerive",
+  "PK11_PubEncrypt",
+  "PK11_PubEncryptPKCS1",
+  "PK11_Sign",
+  "PK11_SignWithMechanism",
+  "PK11_TokenKeyGen",
+  "PK11_Verify",
+  "PK11_VerifyWithMechanism",
+  "SECKEY_CreateDHPrivateKey",
+  "SECKEY_CreateECPrivateKey",
+  "SECKEY_CreateRSAPrivateKey",
+  "SEC_SignData",
+  "SGN_Begin",
+  "SGN_Digest",
+  "SGN_End",
+  "SGN_NewContext",
+  "SGN_Update",
+  "SSL_CipherPrefSet",
+  "SSL_CipherPrefSetDefault",
+  "SSL_ImportFD",
+  "SSL_OptionSet",
+  "SSL_OptionSetDefault",
+  "SSL_VersionRangeSet",
+  "SSL_VersionRangeSetDefault",
+  "VFY_Begin",
+  "VFY_CreateContext",
+  "VFY_End",
+  "VFY_Update",
+  "VFY_VerifyData",
+  "VFY_VerifyDigest"
+ ],
+ "nss_decisions": [
+  "HASH_Create",
+  "PK11_CreateContextBySymKey",
+  "PK11_CreateDigestContext",
+  "PK11_CreatePBEV2AlgorithmID",
+  "PK11_GenerateKeyPair",
+  "PK11_ImportSymKey",
+  "PK11_KeyGen",
+  "PK11_TokenKeyGen",
+  "SECKEY_CreateDHPrivateKey",
+  "SECKEY_CreateECPrivateKey",
+  "SECKEY_CreateRSAPrivateKey",
+  "SGN_NewContext",
+  "SSL_CipherPrefSet",
+  "SSL_CipherPrefSetDefault",
+  "SSL_ImportFD",
+  "SSL_OptionSet",
+  "SSL_OptionSetDefault",
+  "SSL_VersionRangeSet",
+  "SSL_VersionRangeSetDefault",
+  "VFY_CreateContext"
+ ],
+ "oid": {
+  "1": {
+   "algorithm": "MD2",
+   "digest": "1"
+  },
+  "125": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA-1"
+  },
+  "16": {
+   "algorithm": "RSA"
+  },
+  "17": {
+   "algorithm": "RSA",
+   "hash_algorithm": "MD2",
+   "padding": "PKCS1v15"
+  },
+  "183": {
+   "algorithm": "AES-128-ECB"
+  },
+  "184": {
+   "algorithm": "AES-128-CBC"
+  },
+  "185": {
+   "algorithm": "AES-192-ECB"
+  },
+  "186": {
+   "algorithm": "AES-192-CBC"
+  },
+  "187": {
+   "algorithm": "AES-256-ECB"
+  },
+  "188": {
+   "algorithm": "AES-256-CBC"
+  },
+  "19": {
+   "algorithm": "RSA",
+   "hash_algorithm": "MD5",
+   "padding": "PKCS1v15"
+  },
+  "191": {
+   "algorithm": "SHA-256",
+   "digest": "1"
+  },
+  "192": {
+   "algorithm": "SHA-384",
+   "digest": "1"
+  },
+  "193": {
+   "algorithm": "SHA-512",
+   "digest": "1"
+  },
+  "194": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-256",
+   "padding": "PKCS1v15"
+  },
+  "195": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-384",
+   "padding": "PKCS1v15"
+  },
+  "196": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-512",
+   "padding": "PKCS1v15"
+  },
+  "197": {
+   "algorithm": "AES-128-WRAP"
+  },
+  "198": {
+   "algorithm": "AES-192-WRAP"
+  },
+  "199": {
+   "algorithm": "AES-256-WRAP"
+  },
+  "2": {
+   "algorithm": "MD4",
+   "digest": "1"
+  },
+  "20": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-1",
+   "padding": "PKCS1v15"
+  },
+  "201": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-1"
+  },
+  "202": {
+   "curve": "P-192"
+  },
+  "208": {
+   "curve": "P-256"
+  },
+  "218": {
+   "curve": "P-224"
+  },
+  "219": {
+   "curve": "secp256k1"
+  },
+  "220": {
+   "curve": "P-384"
+  },
+  "221": {
+   "curve": "P-521"
+  },
+  "277": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-224"
+  },
+  "278": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-256"
+  },
+  "279": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-384"
+  },
+  "280": {
+   "algorithm": "ECDSA",
+   "hash_algorithm": "SHA-512"
+  },
+  "288": {
+   "algorithm": "CAMELLIA-128-CBC"
+  },
+  "289": {
+   "algorithm": "CAMELLIA-192-CBC"
+  },
+  "290": {
+   "algorithm": "CAMELLIA-256-CBC"
+  },
+  "291": {
+   "algorithm": "PBKDF2"
+  },
+  "292": {
+   "algorithm": "PBES2"
+  },
+  "294": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-1"
+  },
+  "295": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-224"
+  },
+  "296": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-256"
+  },
+  "297": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-384"
+  },
+  "298": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA-512"
+  },
+  "3": {
+   "algorithm": "MD5",
+   "digest": "1"
+  },
+  "304": {
+   "algorithm": "RSA",
+   "padding": "OAEP"
+  },
+  "307": {
+   "algorithm": "RSA",
+   "padding": "PSS"
+  },
+  "308": {
+   "algorithm": "RSA",
+   "hash_algorithm": "SHA-224",
+   "padding": "PKCS1v15"
+  },
+  "309": {
+   "algorithm": "SHA-224",
+   "digest": "1"
+  },
+  "314": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA-224"
+  },
+  "315": {
+   "algorithm": "DSA",
+   "hash_algorithm": "SHA-256"
+  },
+  "318": {
+   "algorithm": "AES-128-GCM"
+  },
+  "319": {
+   "algorithm": "AES-192-GCM"
+  },
+  "320": {
+   "algorithm": "AES-256-GCM"
+  },
+  "327": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "MD5"
+  },
+  "346": {
+   "algorithm": "ChaCha20-Poly1305"
+  },
+  "355": {
+   "curve": "X25519"
+  },
+  "364": {
+   "algorithm": "SHA3-224",
+   "digest": "1"
+  },
+  "365": {
+   "algorithm": "SHA3-256",
+   "digest": "1"
+  },
+  "366": {
+   "algorithm": "SHA3-384",
+   "digest": "1"
+  },
+  "367": {
+   "algorithm": "SHA3-512",
+   "digest": "1"
+  },
+  "368": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-224"
+  },
+  "369": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-256"
+  },
+  "370": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-384"
+  },
+  "371": {
+   "algorithm": "HMAC",
+   "hash_algorithm": "SHA3-512"
+  },
+  "373": {
+   "algorithm": "Ed25519"
+  },
+  "388": {
+   "curve": "X25519"
+  },
+  "391": {
+   "algorithm": "ML-DSA-44"
+  },
+  "392": {
+   "algorithm": "ML-DSA-65"
+  },
+  "393": {
+   "algorithm": "ML-DSA-87"
+  },
+  "396": {
+   "algorithm": "ML-KEM-512"
+  },
+  "397": {
+   "algorithm": "ML-KEM-768"
+  },
+  "398": {
+   "algorithm": "ML-KEM-1024"
+  },
+  "4": {
+   "algorithm": "SHA-1",
+   "digest": "1"
+  },
+  "7": {
+   "algorithm": "DES-EDE3-CBC"
+  }
+ },
+ "releases": [
+  "NSS_3_28_RTM",
+  "NSS_3_79_RTM",
+  "NSS_3_98_RTM",
+  "NSS_3_101_RTM",
+  "NSS_3_133_RTM"
+ ],
+ "suite": {
+  "0": "TLS_NULL_WITH_NULL_NULL",
+  "1": "TLS_RSA_WITH_NULL_MD5",
+  "10": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+  "100": "TLS_RSA_EXPORT1024_WITH_RC4_56_SHA",
+  "101": "TLS_DHE_DSS_EXPORT1024_WITH_RC4_56_SHA",
+  "102": "TLS_DHE_DSS_WITH_RC4_128_SHA",
+  "103": "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256",
+  "106": "TLS_DHE_DSS_WITH_AES_256_CBC_SHA256",
+  "107": "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256",
+  "11": "TLS_DH_DSS_EXPORT_WITH_DES40_CBC_SHA",
+  "12": "TLS_DH_DSS_WITH_DES_CBC_SHA",
+  "13": "TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA",
+  "132": "TLS_RSA_WITH_CAMELLIA_256_CBC_SHA",
+  "133": "TLS_DH_DSS_WITH_CAMELLIA_256_CBC_SHA",
+  "134": "TLS_DH_RSA_WITH_CAMELLIA_256_CBC_SHA",
+  "135": "TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA",
+  "136": "TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA",
+  "137": "TLS_DH_ANON_WITH_CAMELLIA_256_CBC_SHA",
+  "14": "TLS_DH_RSA_EXPORT_WITH_DES40_CBC_SHA",
+  "15": "TLS_DH_RSA_WITH_DES_CBC_SHA",
+  "150": "TLS_RSA_WITH_SEED_CBC_SHA",
+  "156": "TLS_RSA_WITH_AES_128_GCM_SHA256",
+  "157": "TLS_RSA_WITH_AES_256_GCM_SHA384",
+  "158": "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+  "159": "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+  "16": "TLS_DH_RSA_WITH_3DES_EDE_CBC_SHA",
+  "162": "TLS_DHE_DSS_WITH_AES_128_GCM_SHA256",
+  "163": "TLS_DHE_DSS_WITH_AES_256_GCM_SHA384",
+  "17": "TLS_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA",
+  "170": "TLS_DHE_PSK_WITH_AES_128_GCM_SHA256",
+  "171": "TLS_DHE_PSK_WITH_AES_256_GCM_SHA384",
+  "18": "TLS_DHE_DSS_WITH_DES_CBC_SHA",
+  "19": "TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA",
+  "2": "TLS_RSA_WITH_NULL_SHA",
+  "20": "TLS_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA",
+  "21": "TLS_DHE_RSA_WITH_DES_CBC_SHA",
+  "22": "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
+  "23": "TLS_DH_anon_EXPORT_WITH_RC4_40_MD5",
+  "24": "TLS_DH_anon_WITH_RC4_128_MD5",
+  "25": "TLS_DH_anon_EXPORT_WITH_DES40_CBC_SHA",
+  "26": "TLS_DH_anon_WITH_DES_CBC_SHA",
+  "27": "TLS_DH_anon_WITH_3DES_EDE_CBC_SHA",
+  "28": "TLS_FORTEZZA_DMS_WITH_NULL_SHA",
+  "29": "TLS_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA",
+  "3": "TLS_RSA_EXPORT_WITH_RC4_40_MD5",
+  "30": "TLS_FORTEZZA_DMS_WITH_RC4_128_SHA",
+  "4": "TLS_RSA_WITH_RC4_128_MD5",
+  "47": "TLS_RSA_WITH_AES_128_CBC_SHA",
+  "48": "TLS_DH_DSS_WITH_AES_128_CBC_SHA",
+  "4865": "TLS_AES_128_GCM_SHA256",
+  "4866": "TLS_AES_256_GCM_SHA384",
+  "4867": "TLS_CHACHA20_POLY1305_SHA256",
+  "49": "TLS_DH_RSA_WITH_AES_128_CBC_SHA",
+  "49153": "TLS_ECDH_ECDSA_WITH_NULL_SHA",
+  "49154": "TLS_ECDH_ECDSA_WITH_RC4_128_SHA",
+  "49155": "TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA",
+  "49156": "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA",
+  "49157": "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA",
+  "49158": "TLS_ECDHE_ECDSA_WITH_NULL_SHA",
+  "49159": "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA",
+  "49160": "TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA",
+  "49161": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+  "49162": "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+  "49163": "TLS_ECDH_RSA_WITH_NULL_SHA",
+  "49164": "TLS_ECDH_RSA_WITH_RC4_128_SHA",
+  "49165": "TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA",
+  "49166": "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA",
+  "49167": "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA",
+  "49168": "TLS_ECDHE_RSA_WITH_NULL_SHA",
+  "49169": "TLS_ECDHE_RSA_WITH_RC4_128_SHA",
+  "49170": "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA",
+  "49171": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+  "49172": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+  "49173": "TLS_ECDH_anon_WITH_NULL_SHA",
+  "49174": "TLS_ECDH_anon_WITH_RC4_128_SHA",
+  "49175": "TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA",
+  "49176": "TLS_ECDH_anon_WITH_AES_128_CBC_SHA",
+  "49177": "TLS_ECDH_anon_WITH_AES_256_CBC_SHA",
+  "49187": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+  "49188": "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384",
+  "49191": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+  "49192": "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+  "49195": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+  "49196": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+  "49197": "TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256",
+  "49199": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+  "49200": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+  "49201": "TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256",
+  "5": "TLS_RSA_WITH_RC4_128_SHA",
+  "50": "TLS_DHE_DSS_WITH_AES_128_CBC_SHA",
+  "51": "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
+  "52": "TLS_DH_ANON_WITH_AES_128_CBC_SHA",
+  "52392": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+  "52393": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+  "52394": "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+  "52396": "TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256",
+  "52397": "TLS_DHE_PSK_WITH_CHACHA20_POLY1305_SHA256",
+  "53": "TLS_RSA_WITH_AES_256_CBC_SHA",
+  "53249": "TLS_ECDHE_PSK_WITH_AES_128_GCM_SHA256",
+  "53250": "TLS_ECDHE_PSK_WITH_AES_256_GCM_SHA384",
+  "54": "TLS_DH_DSS_WITH_AES_256_CBC_SHA",
+  "55": "TLS_DH_RSA_WITH_AES_256_CBC_SHA",
+  "56": "TLS_DHE_DSS_WITH_AES_256_CBC_SHA",
+  "57": "TLS_DHE_RSA_WITH_AES_256_CBC_SHA",
+  "58": "TLS_DH_ANON_WITH_AES_256_CBC_SHA",
+  "59": "TLS_RSA_WITH_NULL_SHA256",
+  "6": "TLS_RSA_EXPORT_WITH_RC2_CBC_40_MD5",
+  "60": "TLS_RSA_WITH_AES_128_CBC_SHA256",
+  "61": "TLS_RSA_WITH_AES_256_CBC_SHA256",
+  "64": "TLS_DHE_DSS_WITH_AES_128_CBC_SHA256",
+  "65": "TLS_RSA_WITH_CAMELLIA_128_CBC_SHA",
+  "65278": "TLS_RSA_FIPS_WITH_DES_CBC_SHA",
+  "65279": "TLS_RSA_FIPS_WITH_3DES_EDE_CBC_SHA",
+  "65281": "TLS_EN_RC4_128_WITH_MD5",
+  "65282": "TLS_EN_RC4_128_EXPORT40_WITH_MD5",
+  "65283": "TLS_EN_RC2_128_CBC_WITH_MD5",
+  "65284": "TLS_EN_RC2_128_CBC_EXPORT40_WITH_MD5",
+  "65285": "TLS_EN_IDEA_128_CBC_WITH_MD5",
+  "65286": "TLS_EN_DES_64_CBC_WITH_MD5",
+  "65287": "TLS_EN_DES_192_EDE3_CBC_WITH_MD5",
+  "65504": "TLS_RSA_OLDFIPS_WITH_3DES_EDE_CBC_SHA",
+  "65505": "TLS_RSA_OLDFIPS_WITH_DES_CBC_SHA",
+  "66": "TLS_DH_DSS_WITH_CAMELLIA_128_CBC_SHA",
+  "67": "TLS_DH_RSA_WITH_CAMELLIA_128_CBC_SHA",
+  "68": "TLS_DHE_DSS_WITH_CAMELLIA_128_CBC_SHA",
+  "69": "TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA",
+  "7": "TLS_RSA_WITH_IDEA_CBC_SHA",
+  "70": "TLS_DH_ANON_WITH_CAMELLIA_128_CBC_SHA",
+  "8": "TLS_RSA_EXPORT_WITH_DES40_CBC_SHA",
+  "9": "TLS_RSA_WITH_DES_CBC_SHA",
+  "98": "TLS_RSA_EXPORT1024_WITH_DES_CBC_SHA",
+  "99": "TLS_DHE_DSS_EXPORT1024_WITH_DES_CBC_SHA"
+ },
+ "version": {
+  "2": "SSL 2.0",
+  "768": "SSL 3.0",
+  "769": "TLS 1.0",
+  "770": "TLS 1.1",
+  "771": "TLS 1.2",
+  "772": "TLS 1.3"
+ }
+}

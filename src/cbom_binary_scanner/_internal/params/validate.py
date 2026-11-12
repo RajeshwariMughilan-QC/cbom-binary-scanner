@@ -32,6 +32,7 @@ _DECODER_TYPES: dict[str, re.Pattern[str]] = {
     "tls_cipher_suites": re.compile(r"^\[\]uint16$"),
     "kib_bytes": re.compile(r"^uint32$"),  # Argon2's memory, in KiB
     "pow2": re.compile(r"^int$"),  # bcrypt's cost, a log2
+    "scrypt_memory": re.compile(r"^int$"),  # scrypt's N, with r as `with_arg`
     # A golang-jwt SigningMethod value (the interface, as New/NewWithClaims take it).
     **{
         f"jwt_{part}": re.compile(r"^SigningMethod$")
@@ -92,6 +93,13 @@ def validate_rules(rules: tuple[Rule, ...], api: GoApi) -> Report:
                         f"{where}: {symbol} argument {spec.arg} is {go_type!r}, "
                         f"not readable as {spec.decode}"
                     )
+                if spec.with_arg and (
+                    spec.with_arg > len(func.params)
+                    or not _DECODER_TYPES[spec.decode].match(func.params[spec.with_arg - 1])
+                ):
+                    report.problems.append(
+                        f"{where}: {symbol} has no matching argument {spec.with_arg}"
+                    )
         for symbol in rule.unexported_symbols:
             report.unverifiable.append(f"{where}: {symbol} (unexported)")
             if rule.params:
@@ -122,4 +130,3 @@ def validate_rules(rules: tuple[Rule, ...], api: GoApi) -> Report:
                         f"not readable as {field_spec.decode}"
                     )
     return report
-

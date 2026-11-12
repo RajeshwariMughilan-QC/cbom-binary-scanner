@@ -72,6 +72,12 @@ FIELDS = frozenset(
 
 UNITS = frozenset({"", "bits", "bytes"})
 
+# Fields whose values are numbers: an implied value of one is reported as a number, as read ones.
+NUMERIC_FIELDS = frozenset(
+    {"key_size", "salt_size", "iterations", "output_size", "nonce_size", "tag_size",
+     "memory_cost", "parallelism"}
+)  # fmt: skip
+
 # How a recovered argument value becomes the field (params/decode.py implements each).
 DECODERS = frozenset(
     {
@@ -153,6 +159,37 @@ DECODERS = frozenset(
         "liboqs_parameter_set",  # "LMS_SHA256_H5_W1" -> itself (LMS, XMSS)
         "liboqs_edition",  # "ML-KEM-768" under liboqs.so.5 -> FIPS 203 draft
         "liboqs_hash",  # a HashSLH-DSA identifier -> its prehash
+        # libsodium / libargon2 (dossier 0026); params/sodium_decode.py. `:family` as liboqs.
+        "sodium_limit",  # a cost as a number or a limit function's result -> the number
+        "sodium_pwhash_alg",  # crypto_pwhash_ALG_* (1, 2, or crypto_pwhash_alg_*()) -> Argon2i/id
+        "sodium_scrypt_n",  # scrypt (opslimit, memlimit; with_arg) -> N, as libsodium picks it
+        "sodium_scrypt_p",  # ... -> p
+        "sodium_scrypt_memory",  # ... -> 128 * N * r bytes
+        "scrypt_memory",  # scrypt N (with_arg r) -> 128 * N * r bytes
+        "argon2_type",  # argon2_type (0 d, 1 i, 2 id) -> Argon2d / Argon2i / Argon2id
+        "argon2_version",  # ARGON2_VERSION_10 / _13 -> v1.0 / v1.3
+        "argon2_ctx_t_cost",  # an argon2_context on the stack -> t_cost (passes)
+        "argon2_ctx_memory",  # ... -> m_cost KiB, as bytes
+        "argon2_ctx_lanes",  # ... -> lanes
+        "argon2_ctx_version",  # ... -> v1.0 / v1.3
+        "argon2_ctx_outlen",  # ... -> output length
+        "argon2_ctx_saltlen",  # ... -> salt length
+        # s2n-tls (dossier 0029); params/s2n_decode.py. A security-policy name string ->
+        "s2n_policy_name",  # the name as written ("20240501", "default_tls13")
+        "s2n_policy_versions",  # the TLS versions it allows ("TLS 1.2, TLS 1.3")
+        "s2n_policy_suites",  # its cipher suites, IANA names, in order
+        "s2n_policy_groups",  # its post-quantum groups and curves, in order
+        # NSS (dossier 0030); params/nss_decode.py. A number at the call ->
+        "nss_ckm_algorithm",  # a CKM_* mechanism -> algorithm (CKM_AES_GCM -> AES)
+        "nss_ckm_mode",  # ... its mode (GCM)
+        "nss_ckm_padding",  # ... its padding (CKM_RSA_PKCS_OAEP -> OAEP)
+        "nss_ckm_hash",  # ... its hash (CKM_SHA256_HMAC -> SHA-256)
+        "nss_oid_algorithm",  # a SECOidTag -> algorithm (SEC_OID_SHA256 -> SHA-256)
+        "nss_oid_hash",  # ... its hash (SEC_OID_PKCS1_SHA384_WITH_RSA_ENCRYPTION -> SHA-384)
+        "nss_oid_padding",  # ... its padding
+        "nss_hash_type",  # a HASH_HashType -> hash
+        "nss_suite",  # a TLS suite id -> IANA name
+        "nss_version_range",  # an SSLVersionRange on the stack -> the versions it spans
         # JVM (dossier 0023); params/jvm_decode.py
         "jca_algorithm",  # "AES/GCM/NoPadding" -> AES (the JCA's own name)
         "jca_mode",  # "AES/GCM/NoPadding" -> GCM
@@ -229,6 +266,9 @@ class ParamSpec:
     # Python (dossier 0024): the parameter's name. A call that passed it by keyword is read
     # there first (`kwargs`), else at position `arg`; `arg = -1` is keyword-only.
     keyword: str = ""
+    # A parameter computed from two arguments (dossier 0026: scrypt's N, r, p from libsodium's
+    # opslimit and memlimit): the other argument's values reach the decoder as {"with": value}.
+    with_arg: int = 0
 
 
 @dataclass(frozen=True)
@@ -288,6 +328,9 @@ class Rule:
     implies: tuple[
         tuple[str, str], ...
     ] = ()  # (field, value) the call states by itself: GCM, P-256
+    # (field, unit) for an implied size (libsodium, dossier 0026: crypto_aead_xchacha20poly1305_
+    # ietf_* is a 256-bit key and a 24-byte nonce): the value is then a number in that unit.
+    implies_units: tuple[tuple[str, str], ...] = ()
     params: tuple[ParamSpec, ...] = ()
     struct_fields: tuple[StructFieldSpec, ...] = ()
     links: tuple[Link, ...] = ()

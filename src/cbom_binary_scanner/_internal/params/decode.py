@@ -37,6 +37,7 @@ from cbom_binary_scanner._internal.params.go_constants_generated import (
 from cbom_binary_scanner._internal.params.jvm_decode import JVM_DECODERS
 from cbom_binary_scanner._internal.params.python_decode import PYTHON_DECODERS
 from cbom_binary_scanner._internal.params.rules import RuleSet
+from cbom_binary_scanner._internal.params.s2n_decode import S2N_DECODERS
 from cbom_binary_scanner._internal.params.win_constants_generated import (
     ALG_IDS,
     CAPI_MODES,
@@ -392,6 +393,7 @@ DECODE: dict[str, Callable[[Sequence[Value], RuleSet], list[Decoded]]] = {
     **JVM_DECODERS,  # JCA / JSSE / Android names (params/jvm_decode.py, dossier 0023)
     **DOTNET_DECODERS,  # .NET enums and property names (params/dotnet_decode.py, dossier 0023)
     **PYTHON_DECODERS,  # Python constants, objects and names (params/python_decode.py, 0024)
+    **S2N_DECODERS,  # s2n-tls security policies (params/s2n_decode.py, dossier 0029)
 }
 
 
@@ -406,6 +408,14 @@ def decode(decoder: str, values: Sequence[Value], rules: RuleSet) -> list[Decode
             from cbom_binary_scanner._internal.params.liboqs_decode import decoder as liboqs
 
             function = liboqs(decoder)
+        if function is None:  # NSS decoders (dossier 0030)
+            from cbom_binary_scanner._internal.params.nss_decode import decoder as nss
+
+            function = nss(decoder)
+        if function is None:  # libsodium / libargon2 decoders (dossier 0026)
+            from cbom_binary_scanner._internal.params.sodium_decode import decoder as sodium
+
+            function = sodium(decoder)
         if function is None:
             raise KeyError(decoder)
     return list(dict.fromkeys(function(values, rules)))

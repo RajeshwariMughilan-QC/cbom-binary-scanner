@@ -23,6 +23,7 @@ argument is the stored value.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 from collections.abc import Callable, Iterable
@@ -32,7 +33,7 @@ from cbom_binary_scanner._internal.params.decode import Decoded, Value, as_c_int
 from cbom_binary_scanner._internal.params.go_constants_generated import TLS_DEFAULT_GROUPS
 from cbom_binary_scanner._internal.params.go_layouts_generated import GO_ARG_LAYOUTS
 from cbom_binary_scanner._internal.params.rules import RuleSet
-from cbom_binary_scanner._internal.params.schema import ParamSpec, Rule
+from cbom_binary_scanner._internal.params.schema import NUMERIC_FIELDS, ParamSpec, Rule
 
 _GENERIC = re.compile(r"\[[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*\]")
 
@@ -260,8 +261,11 @@ def _from_call(call: dict[str, object], rule: Rule, rules: RuleSet) -> Iterable[
         yield ParamFinding(
             **common, field="algorithm", values=(rule.algorithm,), unit="", source="symbol"
         )
+    units = dict(rule.implies_units)
     for field, value in rule.implies:
-        yield ParamFinding(**common, field=field, values=(value,), unit="", source="implied")
+        unit = units.get(field, "")
+        implied: str | int = int(value) if field in NUMERIC_FIELDS and value.isdigit() else value
+        yield ParamFinding(**common, field=field, values=(implied,), unit=unit, source="implied")
     for spec in rule.params:
         if spec.arg == 0 and not spec.keyword:
             # The receiver: its value, or -- for an interface method -- the concrete method's own
@@ -271,6 +275,9 @@ def _from_call(call: dict[str, object], rule: Rule, rules: RuleSet) -> Iterable[
             ]
         else:
             values = _spec_values(call, spec, args, offset)
+        if spec.with_arg:
+            other = dataclasses.replace(spec, arg=spec.with_arg, keyword="", with_arg=0)
+            values = values + [{"with": v} for v in _spec_values(call, other, args, offset)]
         decoded = decode(spec.decode, values, rules)
         if decoded:
             yield ParamFinding(

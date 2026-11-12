@@ -267,8 +267,9 @@ def test_x_crypto_password_hashes_and_ciphers() -> None:
     assert got[("qcv.go.x.argon2.idkey", "output_size")] == (32,)
     assert got[("qcv.go.x.bcrypt.generate", "iterations")] == (4096,)
     assert got[("qcv.go.x.scrypt.key", "parallelism")] == (1,)
-    assert ("qcv.go.x.scrypt.key", "memory_cost") not in got  # needs N and r together
-    assert got[("qcv.go.x.chacha20poly1305.newx", "nonce_size")] == ("24",)
+    assert got[("qcv.go.x.scrypt.key", "iterations")] == (32768,)  # N
+    assert got[("qcv.go.x.scrypt.key", "memory_cost")] == (128 * 32768 * 8,)  # 128 * N * r
+    assert got[("qcv.go.x.chacha20poly1305.newx", "nonce_size")] == (24,)
     assert got[("qcv.go.x.blowfish", "key_size")] == (16,)
 
 

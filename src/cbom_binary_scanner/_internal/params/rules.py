@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from functools import cache
 from importlib import resources
 
-from cbom_binary_scanner._internal.params import liboqs_tables, mbedtls_tables
+from cbom_binary_scanner._internal.params import liboqs_tables, mbedtls_tables, sodium_tables
 from cbom_binary_scanner._internal.params.c_constants_generated import HEADER_CONSTANTS
 from cbom_binary_scanner._internal.params.schema import (
     DECODERS,
@@ -40,6 +40,10 @@ RULE_FILES = {
         "c_rules_windows.toml",
         "c_rules_mbedtls.toml",
         "c_rules_liboqs.toml",
+        "c_rules_libsodium.toml",
+        "c_rules_argon2.toml",
+        "c_rules_s2n.toml",
+        "c_rules_nss.toml",
         "c_rules.toml",
     ),
     "jvm": ("jvm_rules_pqca.toml", "jvm_rules.toml"),  # JVM and Dalvik (dossier 0023)
@@ -64,7 +68,10 @@ def _param(raw: dict[str, object], where: str) -> ParamSpec:
         decode=str(raw.get("decode", "int")),
         unit=str(raw.get("unit", "")),
         keyword=str(raw.get("keyword", "")),
+        with_arg=int(raw.get("with_arg", 0)),  # type: ignore[call-overload]
     )
+    _check(spec.with_arg == 0 or spec.with_arg not in (spec.arg, -1), where, "bad with_arg")
+    _check(spec.with_arg >= 0, where, "bad with_arg")
     _check(spec.field in FIELDS, where, f"unknown field {spec.field!r}")
     _check(_known_decoder(spec.decode), where, f"unknown decoder {spec.decode!r}")
     _check(spec.unit in UNITS, where, f"unknown unit {spec.unit!r}")
@@ -90,7 +97,7 @@ def _known_decoder(name: str) -> bool:
 def library_families() -> frozenset[str]:
     """The release families of every library with per-release tables (mbedTLS 0022, liboqs
     0025)."""
-    return mbedtls_tables.families() | liboqs_tables.families()
+    return mbedtls_tables.families() | liboqs_tables.families() | sodium_tables.families()
 
 
 def _struct_field(raw: dict[str, object], where: str) -> StructFieldSpec:
@@ -122,7 +129,8 @@ def _check(ok: bool, where: str, message: str) -> None:
 _KNOWN_KEYS = {
     "id", "origin", "algorithm", "kind", "operation", "symbols", "symbol_globs",
     "unexported_symbols", "struct",
-    "implies", "param", "struct_field", "link", "when", "pointer_size", "arity", "context_kind",
+    "implies", "implies_units", "param", "struct_field", "link", "when", "pointer_size", "arity",
+    "context_kind",
     "library_abi",
     "extends", "replaces",
     "disabled", "note", "since",
@@ -140,6 +148,11 @@ def parse_rule(
     assert isinstance(implies, dict)
     for key in implies:
         _check(key in FIELDS, where, f"implies unknown field {key!r}")
+    implies_units = raw.get("implies_units", {})
+    assert isinstance(implies_units, dict)
+    for key, unit in implies_units.items():
+        _check(key in implies and unit in UNITS and bool(unit), where, f"bad unit for {key!r}")
+        _check(str(implies[key]).isdigit(), where, f"implied {key!r} with a unit is not a number")
     rule = Rule(
         id=str(raw["id"]),
         origin=str(raw["origin"]),
@@ -151,6 +164,7 @@ def parse_rule(
         unexported_symbols=tuple(raw.get("unexported_symbols", ())),  # type: ignore[arg-type]
         struct=str(raw.get("struct", "")),
         implies=tuple(sorted((str(k), str(v)) for k, v in implies.items())),
+        implies_units=tuple(sorted((str(k), str(v)) for k, v in implies_units.items())),
         params=tuple(_param(p, where) for p in raw.get("param", ())),  # type: ignore[attr-defined]
         struct_fields=tuple(_struct_field(f, where) for f in raw.get("struct_field", ())),  # type: ignore[attr-defined]
         links=tuple(
@@ -194,6 +208,7 @@ def merge(rules: list[Rule]) -> list[Rule]:
                 base,
                 origin=f"{base.origin} + {rule.origin}:{rule.id}",
                 implies=tuple(sorted(set(base.implies) | set(rule.implies))),
+                implies_units=tuple(sorted(set(base.implies_units) | set(rule.implies_units))),
                 unexported_symbols=base.unexported_symbols + rule.unexported_symbols,
                 params=base.params + rule.params,
                 struct_fields=base.struct_fields + rule.struct_fields,

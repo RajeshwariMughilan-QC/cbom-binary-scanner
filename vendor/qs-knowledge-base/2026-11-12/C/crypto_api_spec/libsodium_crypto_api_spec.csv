@@ -1,0 +1,190 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+libsodium,crypto_secretbox.h,crypto_secretbox_easy,event,,encrypt,the function name itself names the algorithm,XSalsa20-Poly1305,function_name,
+libsodium,crypto_secretbox.h,crypto_secretbox_detached,event,,encrypt,the function name itself names the algorithm,XSalsa20-Poly1305,function_name,
+libsodium,crypto_secretbox.h,crypto_secretbox,event,,encrypt,the function name itself names the algorithm,XSalsa20-Poly1305,function_name,
+libsodium,crypto_secretbox.h,crypto_secretbox_open_easy,event,,decrypt,the function name itself names the algorithm,XSalsa20-Poly1305,function_name,
+libsodium,crypto_secretbox.h,crypto_secretbox_open_detached,event,,decrypt,the function name itself names the algorithm,XSalsa20-Poly1305,function_name,
+libsodium,crypto_secretbox.h,crypto_secretbox_open,event,,decrypt,the function name itself names the algorithm,XSalsa20-Poly1305,function_name,
+libsodium,crypto_secretbox.h,crypto_secretbox_keygen,event,,keygen,the function name itself names the algorithm,XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_easy,event,,encrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_detached,event,,encrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box,event,,encrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_easy_afternm,event,,encrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_detached_afternm,event,,encrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_afternm,event,,encrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_seal,event,,encrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_open_easy,event,,decrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_open_detached,event,,decrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_open,event,,decrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_open_easy_afternm,event,,decrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_open_detached_afternm,event,,decrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_open_afternm,event,,decrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_seal_open,event,,decrypt,the function name itself names the algorithm (X25519 + XSalsa20-Poly1305),XSalsa20-Poly1305,function_name,
+libsodium,crypto_box.h,crypto_box_keypair,event,,keygen,the function name itself names the algorithm (crypto_box key pairs are X25519),X25519,function_name,
+libsodium,crypto_box.h,crypto_box_seed_keypair,event,,keygen,the function name itself names the algorithm (crypto_box key pairs are X25519),X25519,function_name,
+libsodium,crypto_box.h,crypto_box_beforenm,event,,key_agreement,computes the X25519 shared key that the *_afternm calls then use,X25519,function_name,
+libsodium,crypto_sign.h,crypto_sign,event,,sign,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign.h,crypto_sign_detached,event,,sign,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign.h,crypto_sign_open,event,,verify,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign.h,crypto_sign_verify_detached,event,,verify,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign.h,crypto_sign_keypair,event,,keygen,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign.h,crypto_sign_seed_keypair,event,,keygen,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519,event,,sign,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519_detached,event,,sign,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519_open,event,,verify,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519_verify_detached,event,,verify,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519_keypair,event,,keygen,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519_seed_keypair,event,,keygen,the function name itself names the algorithm,Ed25519,function_name,
+libsodium,crypto_sign.h,crypto_sign_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part signature on the state passed as argument 1,Ed25519,function_name,1
+libsodium,crypto_sign.h,crypto_sign_update,event,,sign,adds message data to the signature state,Ed25519,function_name,1
+libsodium,crypto_sign.h,crypto_sign_final_create,event,,sign,creates the signature from the state,Ed25519,function_name,1
+libsodium,crypto_sign.h,crypto_sign_final_verify,event,,verify,verifies a signature from the state,Ed25519,function_name,1
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519ph_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part signature on the state passed as argument 1,Ed25519,function_name,1
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519ph_update,event,,sign,adds message data to the signature state,Ed25519,function_name,1
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519ph_final_create,event,,sign,creates the signature from the state,Ed25519,function_name,1
+libsodium,crypto_sign_ed25519.h,crypto_sign_ed25519ph_final_verify,event,,verify,verifies a signature from the state,Ed25519,function_name,1
+libsodium,crypto_generichash.h,crypto_generichash,event,,digest,the function name itself names the algorithm (one-shot),BLAKE2b,function_name,
+libsodium,crypto_generichash.h,crypto_generichash_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part hash on the state passed as argument 1,BLAKE2b,function_name,1
+libsodium,crypto_generichash.h,crypto_generichash_update,event,,digest,adds data to the hash state,BLAKE2b,function_name,1
+libsodium,crypto_generichash.h,crypto_generichash_final,event,,digest,finishes the hash,BLAKE2b,function_name,1
+libsodium,crypto_generichash.h,crypto_generichash_keygen,event,,keygen,the function name itself names the algorithm,BLAKE2b,function_name,
+libsodium,crypto_pwhash.h,crypto_pwhash,decision_point,kdf,,Argon2 password hashing; the variant is its crypto_pwhash_ALG_* argument,,function_name,
+libsodium,crypto_pwhash.h,crypto_pwhash_str_alg,decision_point,kdf,,Argon2 password hashing; the variant is its crypto_pwhash_ALG_* argument,,function_name,
+libsodium,crypto_pwhash.h,crypto_pwhash_str,decision_point,kdf,,"Argon2 password hashing with the default variant, which is Argon2i in 1.0.12 and Argon2id in 1.0.22 - so only the family is certain",Argon2,function_name,
+libsodium,crypto_pwhash.h,crypto_pwhash_str_verify,event,,password_verify,the function name itself names the algorithm,Argon2,function_name,
+libsodium,crypto_pwhash_argon2i.h,crypto_pwhash_argon2i,decision_point,kdf,,the function name itself names the algorithm,Argon2i,function_name,
+libsodium,crypto_pwhash_argon2i.h,crypto_pwhash_argon2i_str,decision_point,kdf,,the function name itself names the algorithm,Argon2i,function_name,
+libsodium,crypto_pwhash_argon2i.h,crypto_pwhash_argon2i_str_verify,event,,password_verify,the function name itself names the algorithm,Argon2i,function_name,
+libsodium,crypto_pwhash_argon2id.h,crypto_pwhash_argon2id,decision_point,kdf,,the function name itself names the algorithm,Argon2id,function_name,
+libsodium,crypto_pwhash_argon2id.h,crypto_pwhash_argon2id_str,decision_point,kdf,,the function name itself names the algorithm,Argon2id,function_name,
+libsodium,crypto_pwhash_argon2id.h,crypto_pwhash_argon2id_str_verify,event,,password_verify,the function name itself names the algorithm,Argon2id,function_name,
+libsodium,randombytes.h,randombytes_buf,event,,random,draws from libsodium's CSPRNG (the operating system's generator; platform-dependent),DRBG,function_name,
+libsodium,randombytes.h,randombytes_random,event,,random,draws from libsodium's CSPRNG (the operating system's generator; platform-dependent),DRBG,function_name,
+libsodium,randombytes.h,randombytes_uniform,event,,random,draws from libsodium's CSPRNG (the operating system's generator; platform-dependent),DRBG,function_name,
+libsodium,randombytes.h,randombytes_buf_deterministic,event,,random,"deterministic random bytes from a seed (ChaCha20-based, per libsodium's documentation)",DRBG,function_name,
+libsodium,crypto_auth.h,crypto_auth,event,,mac,the function name itself names the algorithm (crypto_auth is HMAC-SHA-512/256),HMAC-SHA-512-256,function_name,
+libsodium,crypto_auth.h,crypto_auth_verify,event,,verify,the function name itself names the algorithm (crypto_auth is HMAC-SHA-512/256),HMAC-SHA-512-256,function_name,
+libsodium,crypto_auth.h,crypto_auth_keygen,event,,keygen,the function name itself names the algorithm,HMAC-SHA-512-256,function_name,
+libsodium,crypto_auth_hmacsha256.h,crypto_auth_hmacsha256,event,,mac,the function name itself names the algorithm (one-shot),HMAC-SHA-256,function_name,
+libsodium,crypto_auth_hmacsha256.h,crypto_auth_hmacsha256_verify,event,,verify,the function name itself names the algorithm,HMAC-SHA-256,function_name,
+libsodium,crypto_auth_hmacsha256.h,crypto_auth_hmacsha256_keygen,event,,keygen,the function name itself names the algorithm,HMAC-SHA-256,function_name,
+libsodium,crypto_auth_hmacsha256.h,crypto_auth_hmacsha256_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part MAC on the state passed as argument 1,HMAC-SHA-256,function_name,1
+libsodium,crypto_auth_hmacsha256.h,crypto_auth_hmacsha256_update,event,,mac,adds data to the MAC state,HMAC-SHA-256,function_name,1
+libsodium,crypto_auth_hmacsha256.h,crypto_auth_hmacsha256_final,event,,mac,finishes the MAC,HMAC-SHA-256,function_name,1
+libsodium,crypto_auth_hmacsha512.h,crypto_auth_hmacsha512,event,,mac,the function name itself names the algorithm (one-shot),HMAC-SHA-512,function_name,
+libsodium,crypto_auth_hmacsha512.h,crypto_auth_hmacsha512_verify,event,,verify,the function name itself names the algorithm,HMAC-SHA-512,function_name,
+libsodium,crypto_auth_hmacsha512.h,crypto_auth_hmacsha512_keygen,event,,keygen,the function name itself names the algorithm,HMAC-SHA-512,function_name,
+libsodium,crypto_auth_hmacsha512.h,crypto_auth_hmacsha512_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part MAC on the state passed as argument 1,HMAC-SHA-512,function_name,1
+libsodium,crypto_auth_hmacsha512.h,crypto_auth_hmacsha512_update,event,,mac,adds data to the MAC state,HMAC-SHA-512,function_name,1
+libsodium,crypto_auth_hmacsha512.h,crypto_auth_hmacsha512_final,event,,mac,finishes the MAC,HMAC-SHA-512,function_name,1
+libsodium,crypto_auth_hmacsha512256.h,crypto_auth_hmacsha512256,event,,mac,the function name itself names the algorithm (one-shot),HMAC-SHA-512-256,function_name,
+libsodium,crypto_auth_hmacsha512256.h,crypto_auth_hmacsha512256_verify,event,,verify,the function name itself names the algorithm,HMAC-SHA-512-256,function_name,
+libsodium,crypto_auth_hmacsha512256.h,crypto_auth_hmacsha512256_keygen,event,,keygen,the function name itself names the algorithm,HMAC-SHA-512-256,function_name,
+libsodium,crypto_auth_hmacsha512256.h,crypto_auth_hmacsha512256_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part MAC on the state passed as argument 1,HMAC-SHA-512-256,function_name,1
+libsodium,crypto_auth_hmacsha512256.h,crypto_auth_hmacsha512256_update,event,,mac,adds data to the MAC state,HMAC-SHA-512-256,function_name,1
+libsodium,crypto_auth_hmacsha512256.h,crypto_auth_hmacsha512256_final,event,,mac,finishes the MAC,HMAC-SHA-512-256,function_name,1
+libsodium,crypto_hash.h,crypto_hash,event,,digest,the function name itself names the algorithm (crypto_hash is SHA-512),SHA-512,function_name,
+libsodium,crypto_hash_sha256.h,crypto_hash_sha256,event,,digest,the function name itself names the algorithm (one-shot),SHA-256,function_name,
+libsodium,crypto_hash_sha256.h,crypto_hash_sha256_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part hash on the state passed as argument 1,SHA-256,function_name,1
+libsodium,crypto_hash_sha256.h,crypto_hash_sha256_update,event,,digest,adds data to the hash state,SHA-256,function_name,1
+libsodium,crypto_hash_sha256.h,crypto_hash_sha256_final,event,,digest,finishes the hash,SHA-256,function_name,1
+libsodium,crypto_hash_sha512.h,crypto_hash_sha512,event,,digest,the function name itself names the algorithm (one-shot),SHA-512,function_name,
+libsodium,crypto_hash_sha512.h,crypto_hash_sha512_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part hash on the state passed as argument 1,SHA-512,function_name,1
+libsodium,crypto_hash_sha512.h,crypto_hash_sha512_update,event,,digest,adds data to the hash state,SHA-512,function_name,1
+libsodium,crypto_hash_sha512.h,crypto_hash_sha512_final,event,,digest,finishes the hash,SHA-512,function_name,1
+libsodium,crypto_kx.h,crypto_kx_keypair,event,,keygen,the function name itself names the algorithm (crypto_kx key pairs are X25519),X25519,function_name,
+libsodium,crypto_kx.h,crypto_kx_seed_keypair,event,,keygen,the function name itself names the algorithm (crypto_kx key pairs are X25519),X25519,function_name,
+libsodium,crypto_kx.h,crypto_kx_client_session_keys,event,,key_agreement,derives session keys by X25519 key exchange (then BLAKE2b),X25519,function_name,
+libsodium,crypto_kx.h,crypto_kx_server_session_keys,event,,key_agreement,derives session keys by X25519 key exchange (then BLAKE2b),X25519,function_name,
+libsodium,crypto_secretstream_xchacha20poly1305.h,crypto_secretstream_xchacha20poly1305_keygen,event,,keygen,the function name itself names the algorithm,XChaCha20-Poly1305,function_name,
+libsodium,crypto_secretstream_xchacha20poly1305.h,crypto_secretstream_xchacha20poly1305_init_push,decision_point,init,,the function name itself names the algorithm; starts a stream on the state passed as argument 1,XChaCha20-Poly1305,function_name,1
+libsodium,crypto_secretstream_xchacha20poly1305.h,crypto_secretstream_xchacha20poly1305_init_pull,decision_point,init,,the function name itself names the algorithm; starts a stream on the state passed as argument 1,XChaCha20-Poly1305,function_name,1
+libsodium,crypto_secretstream_xchacha20poly1305.h,crypto_secretstream_xchacha20poly1305_push,event,,encrypt,encrypts one stream message,XChaCha20-Poly1305,function_name,1
+libsodium,crypto_secretstream_xchacha20poly1305.h,crypto_secretstream_xchacha20poly1305_pull,event,,decrypt,decrypts one stream message,XChaCha20-Poly1305,function_name,1
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_encrypt,event,,encrypt,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_encrypt_detached,event,,encrypt,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_decrypt,event,,decrypt,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_decrypt_detached,event,,decrypt,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_keygen,event,,keygen,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_ietf_encrypt,event,,encrypt,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_ietf_encrypt_detached,event,,encrypt,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_ietf_decrypt,event,,decrypt,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_ietf_decrypt_detached,event,,decrypt,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_chacha20poly1305.h,crypto_aead_chacha20poly1305_ietf_keygen,event,,keygen,the function name itself names the algorithm,ChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_xchacha20poly1305.h,crypto_aead_xchacha20poly1305_ietf_encrypt,event,,encrypt,the function name itself names the algorithm,XChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_xchacha20poly1305.h,crypto_aead_xchacha20poly1305_ietf_encrypt_detached,event,,encrypt,the function name itself names the algorithm,XChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_xchacha20poly1305.h,crypto_aead_xchacha20poly1305_ietf_decrypt,event,,decrypt,the function name itself names the algorithm,XChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_xchacha20poly1305.h,crypto_aead_xchacha20poly1305_ietf_decrypt_detached,event,,decrypt,the function name itself names the algorithm,XChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_xchacha20poly1305.h,crypto_aead_xchacha20poly1305_ietf_keygen,event,,keygen,the function name itself names the algorithm,XChaCha20-Poly1305,function_name,
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_encrypt,event,,encrypt,the function name itself names the algorithm,AES-256-GCM,function_name,
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_encrypt_detached,event,,encrypt,the function name itself names the algorithm,AES-256-GCM,function_name,
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_decrypt,event,,decrypt,the function name itself names the algorithm,AES-256-GCM,function_name,
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_decrypt_detached,event,,decrypt,the function name itself names the algorithm,AES-256-GCM,function_name,
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_keygen,event,,keygen,the function name itself names the algorithm,AES-256-GCM,function_name,
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_beforenm,decision_point,init,,the function name itself names the algorithm; expands the key into the state passed as argument 1,AES-256-GCM,function_name,1
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_encrypt_afternm,event,,encrypt,uses the precomputed key state passed as argument 9,AES-256-GCM,function_name,9
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_decrypt_afternm,event,,decrypt,uses the precomputed key state passed as argument 9,AES-256-GCM,function_name,9
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_encrypt_detached_afternm,event,,encrypt,uses the precomputed key state passed as argument 10,AES-256-GCM,function_name,10
+libsodium,crypto_aead_aes256gcm.h,crypto_aead_aes256gcm_decrypt_detached_afternm,event,,decrypt,uses the precomputed key state passed as argument 9,AES-256-GCM,function_name,9
+libsodium,crypto_onetimeauth.h,crypto_onetimeauth,event,,mac,the function name itself names the algorithm (crypto_onetimeauth is Poly1305),Poly1305,function_name,
+libsodium,crypto_onetimeauth.h,crypto_onetimeauth_verify,event,,verify,the function name itself names the algorithm,Poly1305,function_name,
+libsodium,crypto_onetimeauth.h,crypto_onetimeauth_keygen,event,,keygen,the function name itself names the algorithm,Poly1305,function_name,
+libsodium,crypto_onetimeauth.h,crypto_onetimeauth_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part MAC on the state passed as argument 1,Poly1305,function_name,1
+libsodium,crypto_onetimeauth.h,crypto_onetimeauth_update,event,,mac,adds data to the MAC state,Poly1305,function_name,1
+libsodium,crypto_onetimeauth.h,crypto_onetimeauth_final,event,,mac,finishes the MAC,Poly1305,function_name,1
+libsodium,crypto_onetimeauth_poly1305.h,crypto_onetimeauth_poly1305,event,,mac,the function name itself names the algorithm (crypto_onetimeauth is Poly1305),Poly1305,function_name,
+libsodium,crypto_onetimeauth_poly1305.h,crypto_onetimeauth_poly1305_verify,event,,verify,the function name itself names the algorithm,Poly1305,function_name,
+libsodium,crypto_onetimeauth_poly1305.h,crypto_onetimeauth_poly1305_keygen,event,,keygen,the function name itself names the algorithm,Poly1305,function_name,
+libsodium,crypto_onetimeauth_poly1305.h,crypto_onetimeauth_poly1305_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part MAC on the state passed as argument 1,Poly1305,function_name,1
+libsodium,crypto_onetimeauth_poly1305.h,crypto_onetimeauth_poly1305_update,event,,mac,adds data to the MAC state,Poly1305,function_name,1
+libsodium,crypto_onetimeauth_poly1305.h,crypto_onetimeauth_poly1305_final,event,,mac,finishes the MAC,Poly1305,function_name,1
+libsodium,crypto_shorthash.h,crypto_shorthash,event,,mac,the function name itself names the algorithm (keyed short hash; crypto_shorthash is SipHash-2-4),SipHash-2-4,function_name,
+libsodium,crypto_shorthash_siphash24.h,crypto_shorthash_siphash24,event,,mac,the function name itself names the algorithm (keyed short hash; crypto_shorthash is SipHash-2-4),SipHash-2-4,function_name,
+libsodium,crypto_shorthash_siphash24.h,crypto_shorthash_siphashx24,event,,mac,the function name itself names the algorithm (keyed short hash; crypto_shorthash is SipHash-2-4),SipHash-2-4,function_name,
+libsodium,crypto_shorthash.h,crypto_shorthash_keygen,event,,keygen,the function name itself names the algorithm,SipHash-2-4,function_name,
+libsodium,crypto_stream.h,crypto_stream,event,,encrypt,the function name itself names the algorithm (keystream),XSalsa20,function_name,
+libsodium,crypto_stream.h,crypto_stream_xor,event,,encrypt,the function name itself names the algorithm,XSalsa20,function_name,
+libsodium,crypto_stream.h,crypto_stream_keygen,event,,keygen,the function name itself names the algorithm,XSalsa20,function_name,
+libsodium,crypto_stream_xsalsa20.h,crypto_stream_xsalsa20,event,,encrypt,the function name itself names the algorithm (keystream),XSalsa20,function_name,
+libsodium,crypto_stream_xsalsa20.h,crypto_stream_xsalsa20_xor,event,,encrypt,the function name itself names the algorithm,XSalsa20,function_name,
+libsodium,crypto_stream_xsalsa20.h,crypto_stream_xsalsa20_xor_ic,event,,encrypt,the function name itself names the algorithm (explicit initial counter),XSalsa20,function_name,
+libsodium,crypto_stream_xsalsa20.h,crypto_stream_xsalsa20_keygen,event,,keygen,the function name itself names the algorithm,XSalsa20,function_name,
+libsodium,crypto_stream_salsa20.h,crypto_stream_salsa20,event,,encrypt,the function name itself names the algorithm (keystream),Salsa20,function_name,
+libsodium,crypto_stream_salsa20.h,crypto_stream_salsa20_xor,event,,encrypt,the function name itself names the algorithm,Salsa20,function_name,
+libsodium,crypto_stream_salsa20.h,crypto_stream_salsa20_xor_ic,event,,encrypt,the function name itself names the algorithm (explicit initial counter),Salsa20,function_name,
+libsodium,crypto_stream_salsa20.h,crypto_stream_salsa20_keygen,event,,keygen,the function name itself names the algorithm,Salsa20,function_name,
+libsodium,crypto_stream_chacha20.h,crypto_stream_chacha20,event,,encrypt,the function name itself names the algorithm (keystream),ChaCha20,function_name,
+libsodium,crypto_stream_chacha20.h,crypto_stream_chacha20_xor,event,,encrypt,the function name itself names the algorithm,ChaCha20,function_name,
+libsodium,crypto_stream_chacha20.h,crypto_stream_chacha20_xor_ic,event,,encrypt,the function name itself names the algorithm (explicit initial counter),ChaCha20,function_name,
+libsodium,crypto_stream_chacha20.h,crypto_stream_chacha20_keygen,event,,keygen,the function name itself names the algorithm,ChaCha20,function_name,
+libsodium,crypto_stream_chacha20.h,crypto_stream_chacha20_ietf,event,,encrypt,the function name itself names the algorithm (keystream),ChaCha20,function_name,
+libsodium,crypto_stream_chacha20.h,crypto_stream_chacha20_ietf_xor,event,,encrypt,the function name itself names the algorithm,ChaCha20,function_name,
+libsodium,crypto_stream_chacha20.h,crypto_stream_chacha20_ietf_xor_ic,event,,encrypt,the function name itself names the algorithm (explicit initial counter),ChaCha20,function_name,
+libsodium,crypto_stream_chacha20.h,crypto_stream_chacha20_ietf_keygen,event,,keygen,the function name itself names the algorithm,ChaCha20,function_name,
+libsodium,crypto_stream_xchacha20.h,crypto_stream_xchacha20,event,,encrypt,the function name itself names the algorithm (keystream),XChaCha20,function_name,
+libsodium,crypto_stream_xchacha20.h,crypto_stream_xchacha20_xor,event,,encrypt,the function name itself names the algorithm,XChaCha20,function_name,
+libsodium,crypto_stream_xchacha20.h,crypto_stream_xchacha20_xor_ic,event,,encrypt,the function name itself names the algorithm (explicit initial counter),XChaCha20,function_name,
+libsodium,crypto_stream_xchacha20.h,crypto_stream_xchacha20_keygen,event,,keygen,the function name itself names the algorithm,XChaCha20,function_name,
+libsodium,crypto_scalarmult.h,crypto_scalarmult,event,,key_agreement,the function name itself names the algorithm (X25519 scalar multiplication; crypto_scalarmult is curve25519),X25519,function_name,
+libsodium,crypto_scalarmult.h,crypto_scalarmult_base,event,,key_agreement,the function name itself names the algorithm (X25519 scalar multiplication; crypto_scalarmult is curve25519),X25519,function_name,
+libsodium,crypto_scalarmult_curve25519.h,crypto_scalarmult_curve25519,event,,key_agreement,the function name itself names the algorithm (X25519 scalar multiplication; crypto_scalarmult is curve25519),X25519,function_name,
+libsodium,crypto_scalarmult_curve25519.h,crypto_scalarmult_curve25519_base,event,,key_agreement,the function name itself names the algorithm (X25519 scalar multiplication; crypto_scalarmult is curve25519),X25519,function_name,
+libsodium,crypto_scalarmult_ed25519.h,crypto_scalarmult_ed25519,event,,group_operation,"raw edwards25519 scalar multiplication - a building block for other protocols, not a signature, so no algorithm is claimed",,,
+libsodium,crypto_scalarmult_ed25519.h,crypto_scalarmult_ed25519_noclamp,event,,group_operation,"raw edwards25519 scalar multiplication - a building block for other protocols, not a signature, so no algorithm is claimed",,,
+libsodium,crypto_scalarmult_ed25519.h,crypto_scalarmult_ed25519_base,event,,group_operation,"raw edwards25519 scalar multiplication - a building block for other protocols, not a signature, so no algorithm is claimed",,,
+libsodium,crypto_scalarmult_ed25519.h,crypto_scalarmult_ed25519_base_noclamp,event,,group_operation,"raw edwards25519 scalar multiplication - a building block for other protocols, not a signature, so no algorithm is claimed",,,
+libsodium,crypto_kdf.h,crypto_kdf_derive_from_key,decision_point,kdf,,the function name itself names the algorithm (crypto_kdf derives subkeys with BLAKE2b),BLAKE2b,function_name,
+libsodium,crypto_kdf_blake2b.h,crypto_kdf_blake2b_derive_from_key,decision_point,kdf,,the function name itself names the algorithm (crypto_kdf derives subkeys with BLAKE2b),BLAKE2b,function_name,
+libsodium,crypto_kdf.h,crypto_kdf_keygen,event,,keygen,the function name itself names the algorithm,BLAKE2b,function_name,
+libsodium,crypto_kdf_hkdf_sha256.h,crypto_kdf_hkdf_sha256_extract,decision_point,kdf,,the function name itself names the algorithm (HKDF extract step),HKDF-SHA-256,function_name,
+libsodium,crypto_kdf_hkdf_sha256.h,crypto_kdf_hkdf_sha256_expand,decision_point,kdf,,the function name itself names the algorithm (HKDF expand step),HKDF-SHA-256,function_name,
+libsodium,crypto_kdf_hkdf_sha256.h,crypto_kdf_hkdf_sha256_keygen,event,,keygen,the function name itself names the algorithm,HKDF-SHA-256,function_name,
+libsodium,crypto_kdf_hkdf_sha256.h,crypto_kdf_hkdf_sha256_extract_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part HKDF extract on the state passed as argument 1,HKDF-SHA-256,function_name,1
+libsodium,crypto_kdf_hkdf_sha256.h,crypto_kdf_hkdf_sha256_extract_update,event,,kdf,adds input keying material to the state,HKDF-SHA-256,function_name,1
+libsodium,crypto_kdf_hkdf_sha256.h,crypto_kdf_hkdf_sha256_extract_final,event,,kdf,finishes the HKDF extract,HKDF-SHA-256,function_name,1
+libsodium,crypto_kdf_hkdf_sha512.h,crypto_kdf_hkdf_sha512_extract,decision_point,kdf,,the function name itself names the algorithm (HKDF extract step),HKDF-SHA-512,function_name,
+libsodium,crypto_kdf_hkdf_sha512.h,crypto_kdf_hkdf_sha512_expand,decision_point,kdf,,the function name itself names the algorithm (HKDF expand step),HKDF-SHA-512,function_name,
+libsodium,crypto_kdf_hkdf_sha512.h,crypto_kdf_hkdf_sha512_keygen,event,,keygen,the function name itself names the algorithm,HKDF-SHA-512,function_name,
+libsodium,crypto_kdf_hkdf_sha512.h,crypto_kdf_hkdf_sha512_extract_init,decision_point,init,,the function name itself names the algorithm; starts a multi-part HKDF extract on the state passed as argument 1,HKDF-SHA-512,function_name,1
+libsodium,crypto_kdf_hkdf_sha512.h,crypto_kdf_hkdf_sha512_extract_update,event,,kdf,adds input keying material to the state,HKDF-SHA-512,function_name,1
+libsodium,crypto_kdf_hkdf_sha512.h,crypto_kdf_hkdf_sha512_extract_final,event,,kdf,finishes the HKDF extract,HKDF-SHA-512,function_name,1

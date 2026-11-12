@@ -1,6 +1,6 @@
 # 0026 — C call-site parameters, libsodium and libargon2: password-hash costs, release families for meaning
 
-**Written:** 2026-11-09. **Status:** plan approved 2026-11-09 (decisions in the last section).
+**Written:** 2026-11-09. **Status:** done 2026-11-12 (results in section 9; decisions in section 8).
 **For:** the optional `--ghidra`
 pass (`params/`), workstream W3 of `docs/plans/call-site-parameters-other-languages.md`, after
 liboqs (0025): which algorithm and which parameters a native binary's calls into libsodium
@@ -199,7 +199,7 @@ with or without a measured accuracy. The closest, Tippe & Berner, does it manual
   | `crypto_pwhash_argon2{i,id}_str(_needs_rehash)` | by name | arg 4 (2) | arg 5 (3) | 1 | |
   | `crypto_pwhash_scryptsalsa208sha256(_str)` | scrypt | N derived (3.3) | r derived | p derived | needs both args 6 + 7 (`_str`: 4 + 5): a two-argument decoder (question 2) |
   | `crypto_pwhash_scryptsalsa208sha256_ll` | scrypt | arg 5 (N) | arg 6 (r) | arg 7 (p) | salt_size arg 4, output_size arg 9 |
-  | `argon2{i,d,id}_hash_{raw,encoded}` | by name | arg 1 | arg 2, KiB | arg 3 | salt_size arg 7, output_size arg 9; version implied 0x13 |
+  | `argon2{i,d,id}_hash_{raw,encoded}` | by name | arg 1 | arg 2, KiB | arg 3 | salt_size arg 7, output_size arg 9 (`_raw`) / **arg 8** (`_encoded`, which has no hash buffer -- corrected 2026-11-12, found by the generator's prototype check); version implied 0x13 |
   | `argon2_hash` | arg 12 `argon2_type` | arg 1 | arg 2, KiB | arg 3 | salt_size arg 7, output_size arg 9, version arg 13 |
   | `argon2_ctx(ctx, type)`, `argon2{i,d,id}_ctx(ctx)` | arg 2 / by name | `mem` `t_cost` | `mem` `m_cost`, KiB | `mem` `lanes` | `mem` outlen, saltlen, version |
   | `crypto_generichash(_blake2b)` | BLAKE2b | | | | output_size arg 2, key_size arg 6 (bytes, 0 = unkeyed: `c_size` already treats 0 as "not given") |
@@ -365,7 +365,7 @@ pytest are green with OpenSSL, Windows, mbedTLS, liboqs and Go tests unchanged.
 - Ubuntu 24.04 packages: `apt-cache policy` / `rdepends` in WSL; binaries from `apt-get download`,
   imports read with `readelf -d` / `nm -D --undefined-only` (nothing installed).
 
-## Decisions (2026-11-09)
+## 8. Decisions (2026-11-09)
 
 The user agreed to all recommendations:
 
@@ -378,3 +378,62 @@ The user agreed to all recommendations:
 4. `memory_cost` is always in bytes; for scrypt it is 128 * N * r.
 5. The Argon2 version (0x10 / 0x13) goes in `parameter_set`.
 6. libsodium's ML-KEM-768 / X-Wing (after 1.0.20) are in this module.
+
+## 9. Results (2026-11-12)
+
+**Built.** `scripts/generate_c_param_rules_sodium.py` reads all 23 libsodium tags (1.0.0 -
+1.0.22) and Argon2 20160406 / 20161029 / 20190702 and writes `c_rules_libsodium.toml` (188
+rules: 32 argument rules, the per-family `crypto_pwhash_str` variants, 119 name-fixed export
+groups covering 364 exports), `c_rules_argon2.toml` (19 rules) and `sodium_tables_generated.json`.
+Families: `libsodium-so13` (1.0.0 - 1.0.5), `-so17` (1.0.6), `-so18` (1.0.7 - 1.0.14, Argon2i
+default from 1.0.9), `-so23` (1.0.15 - 1.0.18, Argon2id), `-so26` (1.0.19 - 1.0.22, Argon2id).
+
+**What the generator's checks found** (each stopped generation until resolved from the source):
+
+- `argon2{i,d,id}_hash_encoded` has no hash buffer: `hashlen` is argument **8**, not 9 as
+  section 4.2 first said (the table is corrected above).
+- libsodium <= 1.0.14 converts memlimit to KiB with `memlimit /= 1024U;` before the Argon2
+  call, from 1.0.15 inside it: bytes either way (the check accepts both forms, nothing else).
+- scrypt's `pickparams` is the same at every tag but for a `(size_t)` cast added in 1.0.1 (the
+  same value).
+- `crypto_scalarmult_ed25519` / `_ristretto255` sit under the generic `crypto_scalarmult`
+  prefix but are other primitives: generic resolution now accepts only known operation
+  suffixes and stops on anything else; group operations and constant accessors get no rule.
+- `crypto_aead_*_beforenm` is key-schedule precomputation, not key agreement (only
+  `crypto_box_beforenm` is).
+- 1.0.4 - 1.0.8 spell the IETF ChaCha20-Poly1305 nonce macro `..._IETF_NPUBBYTES`; found by the
+  corpus as a missed (never wrong) nonce size, then read.
+
+**Engine additions** (additive, for every language): `implies_units` (an implied size with its
+unit) and numeric implied values as numbers (`NUMERIC_FIELDS`); `ParamSpec.with_arg` (a value
+from two arguments). The Go `scrypt.Key` rule now reports N and 128 * N * r (decision 4, which
+its note had left open); the four Go rules with implied sizes gained their units.
+
+**1. API coverage** (`scripts/param_api_coverage.py`): libsodium **28/28**, libargon2 **11/11**
+KB decision points. KB events without a rule: the edwards25519 group operations and
+`randombytes_*` (no algorithm choice at the call; identified by the static scan).
+
+**2. Ground truth** (`crypto-bench/studies/cparams`, 13 programs s01 - s06, s08 - s10, a01 -
+a04; libsodium 1.0.14 / 1.0.18 / 1.0.20 / 1.0.22 and libargon2 20190702; x86-64 gcc -O0 / -O2 /
+-O2 stripped, aarch64 clang -O2; 148 binaries, all analysed):
+
+| | expectations | exact | wrong | missed |
+|---|--:|--:|--:|--:|
+| with the soname family | 1,256 | **1,256 (100%)** | **0** | 0 |
+| soname withheld (`--no-abi`) | 1,256 | 1,192 | 16 (*) | 48 (**) |
+
+(*) Without a soname, `crypto_pwhash_str` reports the family `Argon2` with its note instead of
+Argon2i / Argon2id: by design (decision in 4.3), scored as wrong only because the truth names the
+variant. (**) The generic limit functions (`crypto_pwhash_opslimit_moderate()` ...) return
+the running library's numbers, which differ between families: without a soname they stay
+unread, never guessed. Spurious values with the family: **0**. The whole C corpus (522 binaries at the time)
+stayed at 0 wrong.
+
+**3. Real programs**: Ubuntu 24.04, 75 packages from `apt-cache rdepends libsodium23
+libargon2-1`, 126 ELF files importing either library (`fetch_real_sodium.sh`). The Ghidra run
+over them was still going at the time of this commit (large binaries -- LibreOffice's
+`libmergedlo.so` is 88 MB; two hit the 30-minute limit and are reported as not analysed); its
+numbers are added to this dossier when it finishes.
+
+**Found in passing, not changed here:** the Python Argon2 rules (0024) report `memory_cost` in
+the library's own KiB with no unit, against decision 4 here (bytes) -- a follow-up.

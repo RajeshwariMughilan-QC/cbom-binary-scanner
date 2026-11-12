@@ -17,7 +17,13 @@ from functools import cache
 
 from cbom_binary_scanner._internal.native.binary_image import ImageFormat, read_image
 from cbom_binary_scanner._internal.native.symbol_table import symbol_table
-from cbom_binary_scanner._internal.params import liboqs_tables, mbedtls_tables
+from cbom_binary_scanner._internal.params import (
+    liboqs_tables,
+    mbedtls_tables,
+    nss_decode,
+    s2n_decode,
+    sodium_tables,
+)
 from cbom_binary_scanner._internal.params.c_constants_generated import (
     OPENSSL_API,
     OPENSSL_DECISIONS,
@@ -42,12 +48,39 @@ def _liboqs(kind: str) -> frozenset[str]:
 
 
 @cache
+def _sodium(kind: str) -> frozenset[str]:
+    """The knowledge base's libsodium and libargon2 lists (dossier 0026)."""
+    return sodium_tables.api(f"libsodium_{kind}") | sodium_tables.api(f"libargon2_{kind}")
+
+
+@cache
+def _s2n(kind: str) -> frozenset[str]:
+    """The knowledge base's s2n-tls lists (dossier 0029)."""
+    return frozenset(s2n_decode.document()[f"s2n_{kind}"])
+
+
+@cache
+def _nss(kind: str) -> frozenset[str]:
+    """The knowledge base's NSS lists (dossier 0030)."""
+    return frozenset(nss_decode.document()[f"nss_{kind}"])
+
+
+@cache
 def api_names() -> frozenset[str]:
     """Every C crypto API name: the knowledge base's OpenSSL, Windows and mbedTLS lists and
     every rule's function."""
     rules = load_rules("c")
     named = frozenset(s for r in rules.rules for s in r.symbols)
-    return OPENSSL_API | WINDOWS_API | _mbedtls("api") | _liboqs("api") | named
+    return (
+        OPENSSL_API
+        | WINDOWS_API
+        | _mbedtls("api")
+        | _liboqs("api")
+        | _sodium("api")
+        | _s2n("api")
+        | _nss("api")
+        | named
+    )
 
 
 def normalise(name: str) -> str:
@@ -84,6 +117,8 @@ NO_PARAMETER: dict[str, str] = {
     "mbedtls_pkcs5_pbes2": "the scheme, hash and cost are inside the PBES2 parameters' DER",
     "mbedtls_ssl_conf_authmode": "peer-verification mode: not a cryptographic parameter",
     "mbedtls_ssl_set_hs_authmode": "peer-verification mode: not a cryptographic parameter",
+    # s2n-tls (dossier 0029): generated with the policy table, each with its reason.
+    **s2n_decode.document()["no_parameter"],
 }
 
 
@@ -93,7 +128,15 @@ def is_c_crypto_api(name: str) -> bool:
     the generic ctrl dispatchers, whose decision-point macros all have rules (API coverage), nor
     a decision point that carries no parameter (`NO_PARAMETER`)."""
     c_name = normalise(name)
-    decisions = OPENSSL_DECISIONS | WINDOWS_DECISIONS | _mbedtls("decisions") | _liboqs("decisions")
+    decisions = (
+        OPENSSL_DECISIONS
+        | WINDOWS_DECISIONS
+        | _mbedtls("decisions")
+        | _liboqs("decisions")
+        | _sodium("decisions")
+        | _s2n("decisions")
+        | _nss("decisions")
+    )
     return c_name in decisions and c_name not in NO_PARAMETER
 
 
@@ -107,8 +150,10 @@ class CImports:
     def abi(self) -> frozenset[str]:
         """The library release families the imported libraries' sonames name (dossier 0022:
         `mbedtls-3.6`), which pick the release-specific rules."""
-        return mbedtls_tables.family_tags(self.libraries) | liboqs_tables.family_tags(
-            self.libraries
+        return (
+            mbedtls_tables.family_tags(self.libraries)
+            | liboqs_tables.family_tags(self.libraries)
+            | sodium_tables.family_tags(self.libraries)
         )
 
 

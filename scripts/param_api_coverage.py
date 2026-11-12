@@ -56,6 +56,10 @@ LIBRARIES = {
     "mbedtls": ("c", "mbedtls"),
     "mbedtls_psa": ("c", "mbedtls"),
     "liboqs": ("c", "liboqs"),  # dossier 0025
+    "libsodium": ("c", "sodium"),  # dossier 0026
+    "libargon2": ("c", "argon2"),  # dossier 0026
+    "s2n": ("c", "s2n"),  # dossier 0029
+    "nss": ("c", "nss"),  # dossier 0030
     # Java (dossier 0023): the knowledge base's library names, JVM rules (`owner.member`).
     "jdk_crypto_core": ("jvm", "java"),
     "javax_xml_crypto": ("jvm", "java"),

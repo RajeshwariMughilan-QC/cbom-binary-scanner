@@ -601,12 +601,22 @@ algorithm = "scrypt"
 kind = "kdf"
 operation = "derive"
 symbols = ["golang.org/x/crypto/scrypt.Key"]
-note = "Key(password, salt []byte, N, r, p, keyLen int); memory (128 * N * r) needs two arguments: not read yet"
+note = "Key(password, salt []byte, N, r, p, keyLen int): N is the cost, memory is 128 * N * r bytes"
 [[rule.param]]
 arg = 2
 field = "salt_size"
 unit = "bytes"
 decode = "slice_len"
+[[rule.param]]
+arg = 3
+field = "iterations"
+decode = "int"
+[[rule.param]]
+arg = 3
+field = "memory_cost"
+unit = "bytes"
+decode = "scrypt_memory"
+with_arg = 4
 [[rule.param]]
 arg = 5
 field = "parallelism"
@@ -625,6 +635,7 @@ kind = "cipher"
 operation = ""
 symbols = ["golang.org/x/crypto/chacha20poly1305.New"]
 implies = { key_size = 256, nonce_size = 12, tag_size = 16 }
+implies_units = { key_size = "bits", nonce_size = "bytes", tag_size = "bytes" }
 
 [[rule]]
 id = "qcv.go.x.chacha20poly1305.newx"
@@ -634,6 +645,7 @@ kind = "cipher"
 operation = ""
 symbols = ["golang.org/x/crypto/chacha20poly1305.NewX"]
 implies = { key_size = 256, nonce_size = 24, tag_size = 16 }
+implies_units = { key_size = "bits", nonce_size = "bytes", tag_size = "bytes" }
 
 [[rule]]
 id = "qcv.go.x.chacha20.new"
@@ -644,6 +656,7 @@ operation = ""
 symbols = ["golang.org/x/crypto/chacha20.NewUnauthenticatedCipher"]
 note = "NewUnauthenticatedCipher(key, nonce []byte): a 24-byte nonce selects XChaCha20"
 implies = { key_size = 256 }
+implies_units = { key_size = "bits" }
 [[rule.param]]
 arg = 2
 field = "nonce_size"
@@ -749,6 +762,7 @@ kind = "cipher"
 operation = ""
 symbols = ["golang.org/x/crypto/cast5.NewCipher"]
 implies = { key_size = 128 }
+implies_units = { key_size = "bits" }
 
 [[rule]]
 id = "qcv.go.x.xts"
