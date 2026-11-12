@@ -894,12 +894,89 @@ def _types_node_derived() -> tuple[DerivedFile, ...]:
     out: list[DerivedFile] = []
     for version in _TYPES_NODE:
         url = f"https://registry.npmjs.org/@types/node/-/node-{version}.tgz"
-        out.append(DerivedFile(f"{version}/declarations.d.ts", url,
-                               _tgz_named(("crypto.d.ts", "tls.d.ts")),
-                               "vendor_fetch._tgz_named(crypto.d.ts, tls.d.ts)"))
-        out.append(DerivedFile(f"{version}/LICENSE.txt", url, _tgz_named(("LICENSE",)),
-                               "vendor_fetch._tgz_named(LICENSE)"))
+        out.append(
+            DerivedFile(
+                f"{version}/declarations.d.ts",
+                url,
+                _tgz_named(("crypto.d.ts", "tls.d.ts")),
+                "vendor_fetch._tgz_named(crypto.d.ts, tls.d.ts)",
+            )
+        )
+        out.append(
+            DerivedFile(
+                f"{version}/LICENSE.txt",
+                url,
+                _tgz_named(("LICENSE",)),
+                "vendor_fetch._tgz_named(LICENSE)",
+            )
+        )
     return tuple(out)
+
+
+# PHP (dossier 0034): php-src's own function stubs (the signatures, defaults and `@cvalue`
+# constants each release builds its arginfo from) and ext/sodium's glue at three release tags,
+# PHP License 3.01; and the PHP manual pages for the functions read (CC BY 3.0, the PHP
+# Documentation Group) at one doc-en commit, as evidence of what each parameter means.
+_PHP_TAGS = ("php-8.1.31", "php-8.3.14", "php-8.4.27")
+_PHP_SOURCES = (
+    "ext/openssl/openssl.stub.php",
+    "ext/hash/hash.stub.php",
+    "ext/standard/basic_functions.stub.php",
+    "ext/sodium/libsodium.stub.php",
+    "ext/sodium/libsodium.c",
+)
+_PHP_DOC_COMMIT = "3e4d4fa6a24d0f04db6fa1f42905653bdd853905"
+_PHP_DOC_PAGES = tuple(
+    f"reference/{page}.xml"
+    for page in (
+        *(
+            f"openssl/functions/openssl-{f}"
+            for f in (
+                "encrypt",
+                "decrypt",
+                "pkey-new",
+                "csr-new",
+                "pbkdf2",
+                "sign",
+                "public-encrypt",
+                "private-decrypt",
+                "digest",
+            )
+        ),
+        "openssl/constants",
+        "hash/functions/hash",
+        "hash/functions/hash-hmac",
+        "hash/functions/hash-pbkdf2",
+        "hash/functions/hash-init",
+        "password/functions/password-hash",
+        "password/constants",
+        "strings/functions/crypt",
+        "strings/functions/md5",
+        "strings/functions/sha1",
+        "sodium/functions/sodium-crypto-pwhash",
+    )
+)
+
+
+def _php_files() -> tuple[tuple[str, str], ...]:
+    raw = "https://raw.githubusercontent.com/php"
+    files = [
+        (f"{tag}/{path.rsplit('/', 1)[1]}", f"{raw}/php-src/{tag}/{path}")
+        for tag in _PHP_TAGS
+        for path in _PHP_SOURCES
+    ]
+    files += [(f"{tag}/LICENSE.txt", f"{raw}/php-src/{tag}/LICENSE") for tag in _PHP_TAGS]
+    files += [
+        (
+            f"manual/{page.removeprefix('reference/').replace('/', '__')}",
+            f"{raw}/doc-en/{_PHP_DOC_COMMIT}/{page}",
+        )
+        for page in _PHP_DOC_PAGES
+    ]
+    files.append(
+        ("manual/LICENSE.txt", f"{raw}/doc-base/a331e55094ca170b73357fa461101ffa28e0c617/LICENSE")
+    )
+    return tuple(files)
 
 
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
@@ -1960,6 +2037,19 @@ SOURCES: tuple[Source, ...] = (
         ),
         files=_jvm_library_licences("tink"),
         derived=_jvm_library_derived("tink"),
+    ),
+    Source(
+        name="php-api-sources",
+        license_note=(
+            "php-src stubs and ext/sodium: PHP License 3.01 (LICENSE.txt per tag); the manual "
+            "pages: CC BY 3.0, the PHP Documentation Group (manual/LICENSE.txt)"
+        ),
+        why=(
+            "Dossier 0034: PHP's crypto functions as each release declares them (positions, "
+            "defaults, constants) and as the manual explains them. Read by "
+            "scripts/generate_php_param_rules.py; never at scan time."
+        ),
+        files=_php_files(),
     ),
     Source(
         name="node-api-docs",

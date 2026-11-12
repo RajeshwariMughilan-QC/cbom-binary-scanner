@@ -1,0 +1,265 @@
+[
+    {
+        "api": "openssl_pkey_new",
+        "file": "main.php",
+        "line": 12,
+        "args": [
+            {
+                "private_key_bits": 3072,
+                "private_key_type": 0
+            }
+        ]
+    },
+    {
+        "api": "openssl_pkey_new",
+        "file": "main.php",
+        "line": 13,
+        "args": [
+            {
+                "private_key_type": 3,
+                "curve_name": "prime256v1"
+            }
+        ]
+    },
+    {
+        "api": "openssl_encrypt",
+        "file": "main.php",
+        "line": 20,
+        "args": [
+            "data",
+            "aes-256-gcm",
+            null,
+            1,
+            null,
+            null,
+            "",
+            12
+        ]
+    },
+    {
+        "api": "openssl_decrypt",
+        "file": "main.php",
+        "line": 21,
+        "args": [
+            null,
+            "aes-256-gcm",
+            null,
+            1,
+            null,
+            null
+        ]
+    },
+    {
+        "api": "openssl_encrypt",
+        "file": "main.php",
+        "line": 22,
+        "args": [
+            "data",
+            "aes-128-cbc",
+            null,
+            0,
+            null
+        ]
+    },
+    {
+        "api": "openssl_digest",
+        "file": "main.php",
+        "line": 23,
+        "args": [
+            "data",
+            "sha512"
+        ]
+    },
+    {
+        "api": "hash",
+        "file": "main.php",
+        "line": 24,
+        "args": [
+            "sha3-256",
+            "data"
+        ]
+    },
+    {
+        "api": "hash_hmac",
+        "file": "main.php",
+        "line": 25,
+        "args": [
+            "sha384",
+            "data",
+            null
+        ]
+    },
+    {
+        "api": "md5",
+        "file": "main.php",
+        "line": 26,
+        "args": [
+            "data"
+        ]
+    },
+    {
+        "api": "sha1",
+        "file": "main.php",
+        "line": 27,
+        "args": [
+            "data"
+        ]
+    },
+    {
+        "api": "openssl_pbkdf2",
+        "file": "main.php",
+        "line": 32,
+        "args": [
+            "pw",
+            "saltsaltsaltsalt",
+            32,
+            600000
+        ]
+    },
+    {
+        "api": "openssl_pbkdf2",
+        "file": "main.php",
+        "line": 33,
+        "args": [
+            "pw",
+            "saltsaltsaltsalt",
+            64,
+            210000,
+            "sha512"
+        ]
+    },
+    {
+        "api": "hash_pbkdf2",
+        "file": "main.php",
+        "line": 34,
+        "args": [
+            "sha256",
+            "pw",
+            "saltsaltsaltsalt",
+            100000
+        ]
+    },
+    {
+        "api": "password_hash",
+        "file": "main.php",
+        "line": 35,
+        "args": [
+            "pw",
+            "argon2id",
+            {
+                "memory_cost": 65536,
+                "time_cost": 4,
+                "threads": 1
+            }
+        ]
+    },
+    {
+        "api": "password_hash",
+        "file": "main.php",
+        "line": 36,
+        "args": [
+            "pw",
+            "2y",
+            {
+                "cost": 12
+            }
+        ]
+    },
+    {
+        "api": "password_hash",
+        "file": "main.php",
+        "line": 37,
+        "args": [
+            "pw",
+            "2y"
+        ]
+    },
+    {
+        "api": "sodium_crypto_pwhash",
+        "file": "main.php",
+        "line": 38,
+        "args": [
+            32,
+            "pw",
+            null,
+            4,
+            67108864,
+            2
+        ]
+    },
+    {
+        "api": "openssl_pkey_new",
+        "file": "main.php",
+        "line": 43,
+        "args": [
+            {
+                "private_key_bits": 2048,
+                "private_key_type": 0
+            }
+        ]
+    },
+    {
+        "api": "openssl_public_encrypt",
+        "file": "main.php",
+        "line": 45,
+        "args": [
+            "secret",
+            null,
+            "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1nIM8F6rCoPDM\/re5p51\nuHOp8NcIw8j\/tBPNBMZyG9apocW72nkwoA58MkpQdJFNw+y94CwR7Q1PPYXIQaCd\nXWDZ0YiZKuRwoPt8o8hHqw3o5Kusnt5+wZExFzRLmDmGILhTnvE6SjRZvz6iF2xd\nVn4BCJfcD37NJAT6gBYVXc+UHdnVje7DiIWl6m1UODQAtNCtCl4J9minMCEqNDNH\nrhYSCKCnHd2bcGrmpGoYu3fzJ0T+X5\/MMpFKfSlYKrbHTQn1kgPz+mbbYJh7iqBc\npEM\/6+9pxNxGeTLuoXkA0XKmiLYMHWSvf\/QvpWxKl7wfUGxSP+KRNhun6ufUzIYK\ndQIDAQAB\n-----END PUBLIC KEY-----\n",
+            4
+        ]
+    },
+    {
+        "api": "openssl_private_decrypt",
+        "file": "main.php",
+        "line": 46,
+        "args": [
+            null,
+            null,
+            null,
+            4
+        ]
+    },
+    {
+        "api": "openssl_public_encrypt",
+        "file": "main.php",
+        "line": 47,
+        "args": [
+            "secret",
+            null,
+            "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1nIM8F6rCoPDM\/re5p51\nuHOp8NcIw8j\/tBPNBMZyG9apocW72nkwoA58MkpQdJFNw+y94CwR7Q1PPYXIQaCd\nXWDZ0YiZKuRwoPt8o8hHqw3o5Kusnt5+wZExFzRLmDmGILhTnvE6SjRZvz6iF2xd\nVn4BCJfcD37NJAT6gBYVXc+UHdnVje7DiIWl6m1UODQAtNCtCl4J9minMCEqNDNH\nrhYSCKCnHd2bcGrmpGoYu3fzJ0T+X5\/MMpFKfSlYKrbHTQn1kgPz+mbbYJh7iqBc\npEM\/6+9pxNxGeTLuoXkA0XKmiLYMHWSvf\/QvpWxKl7wfUGxSP+KRNhun6ufUzIYK\ndQIDAQAB\n-----END PUBLIC KEY-----\n"
+        ]
+    },
+    {
+        "api": "openssl_sign",
+        "file": "main.php",
+        "line": 48,
+        "args": [
+            "m",
+            null,
+            null,
+            8
+        ]
+    },
+    {
+        "api": "openssl_sign",
+        "file": "main.php",
+        "line": 49,
+        "args": [
+            "m",
+            null,
+            null
+        ]
+    },
+    {
+        "api": "sodium_crypto_aead_chacha20poly1305_ietf_encrypt",
+        "file": "main.php",
+        "line": 55,
+        "args": [
+            "m",
+            "ad",
+            null,
+            null
+        ]
+    }
+]

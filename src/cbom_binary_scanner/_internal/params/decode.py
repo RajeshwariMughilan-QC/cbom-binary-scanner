@@ -36,6 +36,7 @@ from cbom_binary_scanner._internal.params.go_constants_generated import (
     TLS_VERSIONS,
 )
 from cbom_binary_scanner._internal.params.js_decode import JS_DECODERS
+from cbom_binary_scanner._internal.params.php_decode import PHP_DECODERS
 from cbom_binary_scanner._internal.params.jvm_decode import JVM_DECODERS
 from cbom_binary_scanner._internal.params.python_decode import PYTHON_DECODERS
 from cbom_binary_scanner._internal.params.qt_decode import QT_DECODERS
@@ -398,6 +399,7 @@ DECODE: dict[str, Callable[[Sequence[Value], RuleSet], list[Decoded]]] = {
     **PYTHON_DECODERS,  # Python constants, objects and names (params/python_decode.py, 0024)
     **S2N_DECODERS,  # s2n-tls security policies (params/s2n_decode.py, dossier 0029)
     **JS_DECODERS,  # Node / WebCrypto names (params/js_decode.py, dossier 0034)
+    **PHP_DECODERS,  # PHP constants (params/php_decode.py, dossier 0034)
     **BOTAN_DECODERS,  # Botan algorithm names (params/botan_decode.py, dossier 0031)
     **QT_DECODERS,  # Qt enum numbers (params/qt_decode.py, dossier 0031)
 }

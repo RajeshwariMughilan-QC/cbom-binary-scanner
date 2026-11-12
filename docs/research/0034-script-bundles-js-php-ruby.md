@@ -186,3 +186,41 @@ Decided 2026-11-12:
     unit-tested.
   - Webpack module-id resolution, reachability, `https` options, and JS libraries
     (milestone 5).
+
+## E. Milestone 2 done: PHP core functions and `.phar` (2026-11-12)
+
+- **Reader:** `scripts/php_facts.py` (tree-sitter-php) writes facts in the same shape.
+  - **Names:** global functions by name; classes through `namespace` / `use` (`RSA::createKey`
+    becomes `phpseclib3\Crypt\RSA::createKey`); `new`; methods on objects a call made.
+  - **Values:** `const` / `define()` and variables assigned once; `.` and integer folding.
+  - **Arguments:** keyed arrays are keyed by position (`1.private_key_bits`); PHP 8 named
+    arguments are keyed by name. Interpolated strings are not literals.
+- **Rules:** `scripts/generate_php_param_rules.py` produces `params/php_rules.toml` (79 rules)
+  and `php_tables_generated.json`. Sources are vendored in `vendor/php-api-sources`.
+  - **php-src's `*.stub.php`** at php-8.1.31 / 8.3.14 / 8.4.27 (PHP License 3.01, with notices):
+    positions from the parameter names, which agree in every release. Stub defaults are implied
+    only for calls that omit the argument (rules limited by arity): `openssl_pbkdf2`'s
+    `digest_algo = "sha1"`, `openssl_sign`'s `OPENSSL_ALGO_SHA1`, the RSA functions'
+    `OPENSSL_PKCS1_PADDING`. Defaults that come from `openssl.cnf` are never implied.
+  - **Constants:** read through the stubs' `@cvalue`, the C macro each constant is
+    (`OPENSSL_PKCS1_OAEP_PADDING` → `RSA_PKCS1_OAEP_PADDING`; 8.3 and 8.4 agree).
+    `SODIUM_CRYPTO_*` constants go to libsodium's getter of the macro's name, so the existing
+    libsodium decoders read them.
+  - **Meanings:** checked against the PHP manual (doc-en commit `3e4d4fa`, CC BY 3.0). Examples:
+    "The cipher method"; "base-2 logarithm of the iteration count" for bcrypt's `cost`;
+    Argon2's `memory_cost` "in kibibytes".
+  - **`PASSWORD_DEFAULT`:** the manual says it "Currently is an alias for PASSWORD_BCRYPT".
+    The generator fails if that sentence ever disappears.
+  - **`sodium_*`:** `PHP_FUNCTION(sodium_X)` in `ext/sodium/libsodium.c` must call libsodium's
+    `X`. The algorithm is then that function's, from the scanner's own libsodium rules
+    (51 functions).
+- **phar:** read from php-src's format: stub, manifest, entries, raw-deflate / bzip2, CRC-32
+  checked. A phar written by PHP's own `Phar` class (`main.php` gzip-compressed) gives the file
+  back byte for byte.
+- **Execution truth:** `tests/fixtures/scripts/php/app/main.php` ran in `php:8.3-cli` under
+  `truth_hook.php`. That hook records each call's real arguments through `App\` namespace
+  wrappers, keeping by-reference outputs.
+  - 24 calls. Every literal value the facts claim equals what PHP received: 0 wrong, 0
+    missing.
+  - The rules report 25 sites (stub defaults, named arguments, password constants, sodium
+    limits). `app.phar` reports the same 25.

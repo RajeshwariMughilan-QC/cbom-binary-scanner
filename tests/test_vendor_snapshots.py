@@ -66,6 +66,12 @@ _PERMITTED_LICENCE_MARKERS = (
     # CPython's opcode tables and magic-number history (dossier 0024): the PSF License, a
     # permissive BSD-style licence; read by the generator only (ast / regular expressions).
     "PSF-2.0",
+    # PHP (dossier 0034; allowed by the user 2026-11-12): php-src's function stubs and sodium
+    # glue under the PHP License 3.01, a permissive BSD-style licence (keep the notice; a
+    # product may not be called "PHP"), and the PHP manual under CC BY 3.0 (attribution) --
+    # vendored unmodified with their licences, read only by the generator.
+    "PHP License 3.01",
+    "CC BY 3.0",
 )
 
 # A private source is read from a clone at one commit: `git:<repo>@<40-hex commit>:<path>`.

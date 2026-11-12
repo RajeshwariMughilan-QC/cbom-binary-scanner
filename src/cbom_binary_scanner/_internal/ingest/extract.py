@@ -45,8 +45,10 @@ from cbom_binary_scanner._internal.ingest.python_bundle import bundle_parts, ite
 from cbom_binary_scanner._internal.ingest.script_bundles import (
     BundleParts,
     looks_like_asar,
+    looks_like_phar,
     read_asar,
     read_node_sea,
+    read_phar,
 )
 
 _ZIP_MAGIC = b"PK\x03\x04"
@@ -1120,6 +1122,12 @@ def _maybe_recurse(
         return _extract_script_bundle(
             path, chain, budget, out_dir, depth, read_asar, keep_self=False
         )
+    if looks_like_phar(head):  # a PHP archive (dossier 0034): its files stand for it
+        bundled = _extract_script_bundle(
+            path, chain, budget, out_dir, depth, read_phar, keep_self=False
+        )
+        if bundled:
+            return bundled
     if _looks_like_zstd(head):
         return _extract_zstd_tar(path, chain, budget, out_dir, depth)
     if _looks_like_ar(head) and _looks_like_deb(path):

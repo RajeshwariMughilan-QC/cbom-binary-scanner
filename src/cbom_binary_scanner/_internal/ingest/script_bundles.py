@@ -7,6 +7,15 @@ concatenated. The JSON is a `files` tree; a file is `{"size": n, "offset": "<dec
 the start of the data (8 + the header Pickle's size); `"unpacked": true` files live beside the
 archive in `<name>.asar.unpacked/` and are not in it; `"link"` entries are symlinks.
 
+**phar** (php-src `ext/phar/phar.c` `phar_parse_pharfile`; checked against archives PHP's own
+`Phar` class wrote): the stub ends at `__HALT_COMPILER();`, optionally ` ?>` and a line end; then
+the manifest, little-endian: uint32 manifest length, uint32 file count, uint16 API version,
+uint32 flags, uint32 alias length + alias, uint32 metadata length + metadata; per file: uint32
+name length + name, uint32 size, uint32 timestamp, uint32 compressed size, uint32 CRC-32, uint32
+flags (0x1000 zlib raw deflate, 0x2000 bzip2), uint32 metadata length + metadata. The contents
+follow in manifest order; a signature (flags + `GBMB`) may end the file. Tar- and zip-based
+phars are read as tar / zip.
+
 **Node SEA** (Node `src/node_sea.cc`, `src/node_sea.h`, MIT, v20-v24): `postject` injects a
 `NODE_SEA_BLOB` resource and flips the fuse `NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2:0`
 to `:1`. The blob: uint32 magic 0x143da20, uint32 flags (1: no warning, 2: snapshot, 4: code
@@ -19,8 +28,10 @@ counts only when the code path is a UTF-8 path and every length fits.
 
 from __future__ import annotations
 
+import bz2
 import json
 import struct
+import zlib
 from dataclasses import dataclass, field
 
 ASAR_PREFIX = b"\x04\x00\x00\x00"
@@ -94,6 +105,77 @@ def read_asar(data: bytes) -> BundleParts | None:
         + (f", {unpacked} unpacked (beside the archive, not in it)" if unpacked else "")
         + (f", {links} links" if links else "")
     )
+    return parts
+
+
+_HALT = b"__HALT_COMPILER();"
+_PHAR_GZ, _PHAR_BZ2 = 0x1000, 0x2000
+
+
+def looks_like_phar(head: bytes) -> bool:
+    """A PHP stub's start; `read_phar` then finds `__HALT_COMPILER();` and checks the
+    manifest (a default stub is several KB, past the sniffed head)."""
+    return head.startswith((b"<?php", b"#!", b"<?"))
+
+
+def read_phar(data: bytes) -> BundleParts | None:
+    """The files of a phar's own (not tar / zip) format, or None when `data` is not one."""
+    halt = data.find(_HALT)
+    if halt < 0:
+        return None
+    at = halt + len(_HALT)
+    for suffix in (b" ?>\r\n", b" ?>\n", b" ?>", b"\r\n", b"\n"):
+        if data.startswith(suffix, at):
+            at += len(suffix)
+            break
+    if at + 18 > len(data):
+        return None
+    manifest_length, count = struct.unpack_from("<II", data, at)
+    end = at + 4 + manifest_length
+    if end > len(data) or count > _MAX_ENTRIES:
+        return None
+    pos = at + 14  # length, count, API version (2), flags
+    try:
+        (alias_length,) = struct.unpack_from("<I", data, pos)
+        pos += 4 + alias_length
+        (metadata_length,) = struct.unpack_from("<I", data, pos)
+        pos += 4 + metadata_length
+        entries = []
+        for _ in range(count):
+            (name_length,) = struct.unpack_from("<I", data, pos)
+            name = data[pos + 4 : pos + 4 + name_length].decode("utf-8")
+            pos += 4 + name_length
+            size, _, compressed, crc, flags, entry_meta = struct.unpack_from("<IIIIII", data, pos)
+            pos += 24 + entry_meta
+            entries.append((name, size, compressed, crc, flags))
+    except (struct.error, UnicodeDecodeError):
+        return None
+    if pos != end:
+        return None  # the manifest's own length must account for every entry
+    parts = BundleParts()
+    offset = end
+    for name, size, compressed, crc, flags in entries:
+        raw = data[offset : offset + compressed]
+        offset += compressed
+        if len(raw) != compressed:
+            parts.problems.append(f"{name}: truncated")
+            continue
+        try:
+            if flags & _PHAR_GZ:
+                content = zlib.decompress(raw, -15)
+            elif flags & _PHAR_BZ2:
+                content = bz2.decompress(raw)
+            else:
+                content = raw
+        except (zlib.error, OSError, ValueError):
+            parts.problems.append(f"{name}: did not decompress")
+            continue
+        if len(content) != size or zlib.crc32(content) & 0xFFFFFFFF != crc:
+            parts.problems.append(f"{name}: size / CRC-32 mismatch")
+            continue
+        if not name.endswith("/"):
+            parts.files.append((name.lstrip("/"), content))
+    parts.detail = f"phar: {len(parts.files)} files"
     return parts
 
 

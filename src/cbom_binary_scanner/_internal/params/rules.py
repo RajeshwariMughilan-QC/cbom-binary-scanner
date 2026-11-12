@@ -56,6 +56,7 @@ RULE_FILES = {
     "python": ("python_rules_pqca.toml", "python_rules_kb.toml", "python_rules.toml"),
     # JavaScript / TypeScript: Node crypto, tls and WebCrypto (dossier 0034)
     "javascript": ("js_rules.toml",),
+    "php": ("php_rules.toml",),  # PHP core functions (dossier 0034)
 }
 
 # Header constants a `when = [{arg = 4, const = "..."}]` may name, per language: hand-written

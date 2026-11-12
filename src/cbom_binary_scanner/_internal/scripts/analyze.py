@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import Any
 
 from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord, EvidenceRecord
 from cbom_binary_scanner._internal.params.bytecode_report import build_bytecode_report
@@ -53,14 +54,19 @@ def analyze_script_file(
             CoverageFlag.SCRIPT_NOT_READ, detail=f"{unit}: {len(data)} bytes, over the limit"
         ))  # fmt: skip
         return result
-    if language != "javascript":
+    if language == "javascript":
+        from cbom_binary_scanner._internal.scripts.js_facts import js_facts
+
+        parsed: Any = js_facts(data, member)
+    elif language == "php":
+        from cbom_binary_scanner._internal.scripts.php_facts import php_facts
+
+        parsed = php_facts(data, member)
+    else:
         result.coverage.append(CoverageRecord(
             CoverageFlag.SCRIPT_NOT_READ, detail=f"{unit}: {language} is not read yet"
         ))  # fmt: skip
         return result
-    from cbom_binary_scanner._internal.scripts.js_facts import js_facts
-
-    parsed = js_facts(data, member)
     if parsed.error_ratio > ERROR_REPORT_RATIO:
         result.coverage.append(CoverageRecord(
             CoverageFlag.SCRIPT_PARSE_ERRORS,

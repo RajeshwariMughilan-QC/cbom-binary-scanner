@@ -260,6 +260,13 @@ DECODERS = frozenset(
         "node_cipher_list",  # a TLS cipher string
         "node_groups_list",  # a TLS groups / ecdhCurve string
         "webcrypto_name",  # a WebCrypto algorithm name ("AES-GCM", "RSASSA-PKCS1-v1_5")
+        # PHP (params/php_decode.py, dossier 0034)
+        "php_key_type",  # OPENSSL_KEYTYPE_RSA -> RSA
+        "php_rsa_padding",  # OPENSSL_PKCS1_OAEP_PADDING -> OAEP
+        "php_openssl_algo",  # OPENSSL_ALGO_SHA256 / "sha256" -> SHA-256
+        "php_password_algo",  # PASSWORD_ARGON2ID -> Argon2id
+        "php_sodium_limit",  # SODIUM_CRYPTO_PWHASH_OPSLIMIT_* -> libsodium's value
+        "php_sodium_alg",  # SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13 -> Argon2id
         "oqs_mechanism",  # a liboqs mechanism name ("ML-KEM-768") -> as written
         "py_name",  # a library's own algorithm name ("bcrypt", key_type="RSA") -> as written
     }
