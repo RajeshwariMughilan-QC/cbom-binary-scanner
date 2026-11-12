@@ -1116,3 +1116,187 @@ symbols = ["org/springframework/security/crypto/encrypt/Encryptors.text"]
 implies = { mode = "CBC", padding = "PKCS7", key_size = "256" }
 implies_units = { key_size = "bits" }
 note = "spring-security-crypto preset, read from its body in 5.8.16, 6.5.11, 7.1.2"
+
+[[rule]]
+id = "lib.tink.KeyTemplates.get"
+origin = "library-sources"
+symbols = ["com/google/crypto/tink/KeyTemplates.get"]
+note = "tink 1.13.0, 1.24.0: the named template / Predefined constant's builder values (jvm_lib_tables_generated.json)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "tink_algorithm"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "tink_key_size"
+unit = "bits"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "tink_mode"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "tink_padding"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "tink_hash_algorithm"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "tink_curve"
+[[rule.param]]
+arg = 1
+field = "tag_size"
+decode = "tink_tag_size"
+unit = "bytes"
+[[rule.param]]
+arg = 1
+field = "nonce_size"
+decode = "tink_nonce_size"
+unit = "bytes"
+[[rule.param]]
+arg = 1
+field = "salt_size"
+decode = "tink_salt_size"
+unit = "bytes"
+
+[[rule]]
+id = "lib.tink.KeysetHandle.generateEntryFromParametersName"
+origin = "library-sources"
+symbols = ["com/google/crypto/tink/KeysetHandle.generateEntryFromParametersName"]
+note = "tink 1.13.0, 1.24.0: the named template / Predefined constant's builder values (jvm_lib_tables_generated.json)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "tink_algorithm"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "tink_key_size"
+unit = "bits"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "tink_mode"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "tink_padding"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "tink_hash_algorithm"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "tink_curve"
+[[rule.param]]
+arg = 1
+field = "tag_size"
+decode = "tink_tag_size"
+unit = "bytes"
+[[rule.param]]
+arg = 1
+field = "nonce_size"
+decode = "tink_nonce_size"
+unit = "bytes"
+[[rule.param]]
+arg = 1
+field = "salt_size"
+decode = "tink_salt_size"
+unit = "bytes"
+
+[[rule]]
+id = "lib.tink.KeysetHandle.generateEntryFromParameters"
+origin = "library-sources"
+symbols = ["com/google/crypto/tink/KeysetHandle.generateEntryFromParameters"]
+note = "tink 1.13.0, 1.24.0: the named template / Predefined constant's builder values (jvm_lib_tables_generated.json)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "tink_algorithm"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "tink_key_size"
+unit = "bits"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "tink_mode"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "tink_padding"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "tink_hash_algorithm"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "tink_curve"
+[[rule.param]]
+arg = 1
+field = "tag_size"
+decode = "tink_tag_size"
+unit = "bytes"
+[[rule.param]]
+arg = 1
+field = "nonce_size"
+decode = "tink_nonce_size"
+unit = "bytes"
+[[rule.param]]
+arg = 1
+field = "salt_size"
+decode = "tink_salt_size"
+unit = "bytes"
+
+[[rule]]
+id = "lib.tink.KeysetHandle.generateNew"
+origin = "library-sources"
+symbols = ["com/google/crypto/tink/KeysetHandle.generateNew"]
+note = "tink 1.13.0, 1.24.0: the named template / Predefined constant's builder values (jvm_lib_tables_generated.json)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "tink_algorithm"
+[[rule.param]]
+arg = 1
+field = "key_size"
+decode = "tink_key_size"
+unit = "bits"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "tink_mode"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "tink_padding"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "tink_hash_algorithm"
+[[rule.param]]
+arg = 1
+field = "curve"
+decode = "tink_curve"
+[[rule.param]]
+arg = 1
+field = "tag_size"
+decode = "tink_tag_size"
+unit = "bytes"
+[[rule.param]]
+arg = 1
+field = "nonce_size"
+decode = "tink_nonce_size"
+unit = "bytes"
+[[rule.param]]
+arg = 1
+field = "salt_size"
+decode = "tink_salt_size"
+unit = "bytes"

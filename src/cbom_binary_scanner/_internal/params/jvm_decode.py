@@ -156,6 +156,38 @@ def _enum_strings() -> dict[str, str]:
     return table
 
 
+@cache
+def _tables() -> dict[str, Any]:
+    package = resources.files("cbom_binary_scanner._internal.params")
+    text = package.joinpath("jvm_lib_tables_generated.json").read_text(encoding="utf-8")
+    loaded: dict[str, Any] = json.loads(text)
+    return loaded
+
+
+def _tink(field: str) -> Callable[[Sequence[Value], Any], list[Decoded]]:
+    """A Tink template name (`KeyTemplates.get("AES256_GCM")`) or Predefined constant
+    (`PredefinedAeadParameters.AES256_GCM`): one field of what its parameters builder sets,
+    read from Tink's sources by scripts/generate_jvm_param_rules_libs.py (dossier 0033)."""
+
+    def decode(values: Sequence[Value], rules: Any) -> list[Decoded]:
+        tink = _tables()["tink"]
+        out: list[Decoded] = []
+        for v in values:
+            text, sym = v.get("str"), v.get("sym")
+            entry = (
+                tink["names"].get(text)
+                if isinstance(text, str)
+                else tink["constants"].get(sym)
+                if isinstance(sym, str)
+                else None
+            )
+            if entry is not None and field in entry:
+                out.append(entry[field])
+        return out
+
+    return decode
+
+
 def _static_strings(values: Sequence[Value]) -> list[Value]:
     table = _enum_strings()
     return [{"str": table[s]} for v in values if isinstance(s := v.get("sym"), str) and s in table]
@@ -257,6 +289,15 @@ JVM_DECODERS: dict[str, Callable[[Sequence[Value], Any], list[Decoded]]] = {
     "static_jca_mode": static_jca_mode,
     "static_jca_padding": static_jca_padding,
     "jose_alg_static": jose_alg_static,
+    "tink_algorithm": _tink("algorithm"),
+    "tink_key_size": _tink("key_size"),
+    "tink_mode": _tink("mode"),
+    "tink_padding": _tink("padding"),
+    "tink_hash_algorithm": _tink("hash_algorithm"),
+    "tink_curve": _tink("curve"),
+    "tink_tag_size": _tink("tag_size"),
+    "tink_nonce_size": _tink("nonce_size"),
+    "tink_salt_size": _tink("salt_size"),
     "jca_curve": jca_curve,
     "jca_tls_protocol": jca_tls_protocol,
     "jca_cipher_suites": jca_cipher_suites,

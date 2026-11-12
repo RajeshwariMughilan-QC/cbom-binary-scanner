@@ -216,6 +216,21 @@ JOSE: dict[tuple[str, str], tuple[str, dict[str, list[object]]]] = {
     ),
 }
 
+TINK: dict[tuple[str, str], tuple[str, dict[str, list[object]]]] = {
+    # a template name / Predefined constant -> its key manager's parameters builder values
+    ("byName", "KeyTemplates.get"): (
+        "AES", {"key_size": [256], "mode": ["GCM"], "tag_size": [16], "nonce_size": [12]},
+    ),
+    ("entryByName", "KeysetHandle.generateEntryFromParametersName"): (
+        "ECDSA", {"hash_algorithm": ["SHA-512"], "curve": ["P-384"]},  # Tink's ECDSA_P384
+    ),
+    ("byConstant", "KeysetHandle.generateNew"): ("ChaCha20-Poly1305", {}),
+    ("signatureConstant", "KeysetHandle.generateNew"): (
+        "RSA",
+        {"key_size": [3072], "padding": ["PSS"], "hash_algorithm": ["SHA-256"], "salt_size": [32]},
+    ),
+}  # fmt: skip
+
 FIXTURES = REPO / "tests" / "fixtures"
 CASES = [
     (CLASS, EXPECTED),
@@ -226,6 +241,8 @@ CASES = [
     (FIXTURES / "native" / "commons_crypto_usage.dex", COMMONS),
     (FIXTURES / "managed" / "java_classes" / "JoseUsage.class", JOSE),
     (FIXTURES / "native" / "jose_usage.dex", JOSE),
+    (FIXTURES / "managed" / "java_classes" / "TinkUsage.class", TINK),
+    (FIXTURES / "native" / "tink_usage.dex", TINK),
 ]
 
 
@@ -316,3 +333,26 @@ public class Outer extends Base {
     assert ("a/b/Outer$Builder", "<init>", (("Alg", "alg"),)) in found
     assert ("a/b/Outer$Builder", "keyID", (("String", "id"),)) in found
     assert g.superclasses(files) == {"a/b/Outer": "a/b/Base"}
+
+
+def test_a_builder_chain_is_read_without_its_nested_calls() -> None:
+    chain = _generator()._chain
+    expr = (
+        "AesCtrHmacAeadParameters.builder().setAesKeySizeBytes(16).setHmacKeySizeBytes(32)"
+        ".setTagSizeBytes(16).setIvSizeBytes(16).setHashType(HashType.SHA256)"
+        ".setVariant(Variant.TINK).setParameters(Other.builder().setKeySizeBytes(99).build())"
+        ".build()"
+    )
+    cls, calls = chain(expr)
+    assert cls == "AesCtrHmacAeadParameters"
+    assert [name for name, _ in calls] == [
+        "setAesKeySizeBytes", "setHmacKeySizeBytes", "setTagSizeBytes", "setIvSizeBytes",
+        "setHashType", "setVariant", "setParameters", "build",
+    ]  # fmt: skip
+    fields = _generator()._tink_fields(cls, calls)
+    assert fields == {
+        "algorithm": "AES", "mode": "CTR", "key_size": 128, "tag_size": 16, "nonce_size": 16,
+        "hash_algorithm": "SHA-256",
+    }  # fmt: skip
+    assert chain("Ed25519Parameters.create(Variant.NO_PREFIX)") == ("Ed25519Parameters", [])
+    assert chain("someHelper(16)") is None

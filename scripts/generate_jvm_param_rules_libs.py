@@ -1019,6 +1019,242 @@ def _constructor_rule(
     return rule
 
 
+# --------------------------------------------------------------------------- Tink
+#
+# `KeyTemplates.get("AES256_GCM")`, `KeysetHandle.generateEntryFromParametersName(...)` look the
+# name up in the registry each key manager fills from its `namedParameters()`
+# (`result.put("AES256_GCM", PredefinedAeadParameters.AES256_GCM)`), and
+# `KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)` takes the constant itself.
+# The generator follows each name to its parameters builder (`AesGcmParameters.builder()
+# .setKeySizeBytes(32).setIvSizeBytes(12).setTagSizeBytes(16)...`) and reads the builder's
+# literal values. What a parameters class is (AES-GCM, ECDSA, ...) is the one table here; each
+# entry carries the JCA string or class in Tink's own primitives that shows it, which must be
+# in every vendored release.
+
+
+@dataclass(frozen=True)
+class TinkClass:
+    algorithm: str
+    fixed: tuple[tuple[str, str], ...]  # (field, value) the class fixes: AES-GCM's mode
+    evidence: str  # in Tink's primitives (subtle/, aead/internal/, mac/internal/)
+
+
+TINK = "com/google/crypto/tink/"
+_GCM = r'getInstance\("AES/GCM/NoPadding"'
+_CTR = r'"AES/CTR/NoPadding"'
+_CMAC = r"AES/ECB/NOPADDING|AES/ECB/NoPadding"
+TINK_CLASSES: dict[str, TinkClass] = {
+    "AesGcmParameters": TinkClass("AES", (("mode", "GCM"),), _GCM),
+    "AesGcmHkdfStreamingParameters": TinkClass("AES", (("mode", "GCM"),), _GCM),
+    "AesEaxParameters": TinkClass("AES", (("mode", "EAX"),), r"class AesEaxJce\b"),
+    "AesCtrHmacAeadParameters": TinkClass("AES", (("mode", "CTR"),), _CTR),
+    "AesCtrHmacStreamingParameters": TinkClass("AES", (("mode", "CTR"),), _CTR),
+    "ChaCha20Poly1305Parameters": TinkClass("ChaCha20-Poly1305", (), r'"ChaCha20-Poly1305"'),
+    "XChaCha20Poly1305Parameters": TinkClass("XChaCha20-Poly1305", (), r"class XChaCha20Poly1305"),
+    "AesSivParameters": TinkClass("AES-SIV", (), r"class AesSiv\b"),
+    "AesCmacParameters": TinkClass("CMAC", (), _CMAC),
+    "AesCmacPrfParameters": TinkClass("CMAC", (), _CMAC),
+    "HmacParameters": TinkClass("HMAC", (), r"class PrfHmacJce\b"),
+    "HmacPrfParameters": TinkClass("HMAC", (), r"class PrfHmacJce\b"),
+    "HkdfPrfParameters": TinkClass("HKDF", (), r"class Hkdf\b"),
+    "EcdsaParameters": TinkClass("ECDSA", (), r"withECDSA"),
+    "Ed25519Parameters": TinkClass("Ed25519", (), r"class Ed25519Sign\b"),
+    "RsaSsaPkcs1Parameters": TinkClass("RSA", (("padding", "PKCS1v15"),), r'\+ "withRSA"'),
+    "RsaSsaPssParameters": TinkClass("RSA", (("padding", "PSS"),), r'withRSA/PSS|"RSASSA-PSS"'),
+}  # fmt: skip
+
+# Builder setter -> (field, how its argument reads, priority among setters of one field). The
+# setters' own names say the unit; a derived AES key beats the input key material it comes from.
+_TINK_SETTERS: dict[str, tuple[str, str, int]] = {
+    "setKeySizeBytes": ("key_size", "bytes_to_bits", 1),
+    "setAesKeySizeBytes": ("key_size", "bytes_to_bits", 2),
+    "setDerivedKeySizeBytes": ("key_size", "bytes_to_bits", 3),
+    "setDerivedAesGcmKeySizeBytes": ("key_size", "bytes_to_bits", 3),
+    "setModulusSizeBits": ("key_size", "int", 1),
+    "setTagSizeBytes": ("tag_size", "int", 1),
+    "setHmacTagSizeBytes": ("tag_size", "int", 1),
+    "setIvSizeBytes": ("nonce_size", "int", 1),
+    "setSaltLengthBytes": ("salt_size", "int", 1),
+    "setHashType": ("hash_algorithm", "hash", 1),
+    "setHmacHashType": ("hash_algorithm", "hash", 1),
+    "setSigHashType": ("hash_algorithm", "hash", 1),
+    "setCurveType": ("curve", "curve", 1),
+}
+TINK_FIELDS: tuple[tuple[str, str], ...] = (  # (field, unit) the Tink rules read
+    ("algorithm", ""), ("key_size", "bits"), ("mode", ""), ("padding", ""),
+    ("hash_algorithm", ""), ("curve", ""), ("tag_size", "bytes"), ("nonce_size", "bytes"),
+    ("salt_size", "bytes"),
+)  # fmt: skip
+
+
+def _statement(text: str, start: int) -> str:
+    """`text` from `start` to the first `;` outside parentheses."""
+    depth = 0
+    for i in range(start, len(text)):
+        depth += {"(": 1, ")": -1, "{": 1, "}": -1}.get(text[i], 0)
+        if text[i] == ";" and depth == 0:
+            return text[start:i]
+    return text[start:]
+
+
+def _chain(expr: str) -> tuple[str, list[tuple[str, str]]] | None:
+    """`X.builder().setA(1).setB(Y.Z).build()` -> ("X", [("setA", "1"), ("setB", "Y.Z"),
+    ("build", "")]); `X.create(...)` -> ("X", []). Calls nested inside an argument are not the
+    chain's."""
+    m = re.match(r"\s*(\w+)\s*\.\s*(builder|create)\s*\(", expr)
+    if m is None:
+        return None
+    if m.group(2) == "create":
+        return m.group(1), []
+    calls: list[tuple[str, str]] = []
+    rest, name = expr[m.end() - 1 :], ""
+    while True:
+        depth, end = 0, -1
+        for i, ch in enumerate(rest):
+            depth += {"(": 1, ")": -1}.get(ch, 0)
+            if depth == 0:
+                end = i
+                break
+        if end < 0:
+            return None
+        if name:
+            calls.append((name, rest[1:end]))
+        rest = rest[end + 1 :]
+        following = re.match(r"\s*\.\s*(\w+)\s*\(", rest)
+        if following is None:
+            return m.group(1), calls
+        name, rest = following.group(1), rest[following.end() - 1 :]
+
+
+def _tink_expr(
+    expr: str, files: dict[str, str], depth: int = 0
+) -> tuple[str, list[tuple[str, str]]] | None:
+    """A parameters expression -> its class and builder calls, through `exceptionIsBug(() ->
+    ...)` and `Predefined*Parameters.NAME` constants."""
+    e = expr.strip()
+    if (lam := re.fullmatch(r"exceptionIsBug\(\s*\(\)\s*->\s*(.*)\)", e, re.S)) is not None:
+        e = lam.group(1).strip()
+    if (ref := re.fullmatch(r"(\w+Parameters)\.(\w+)", e)) is not None and depth < 3:
+        cls = next((c for c in files if c.endswith("/" + ref.group(1))), None)
+        if cls is None:
+            return None
+        found = _predefined(files[cls]).get(ref.group(2))
+        return _tink_expr(found, files, depth + 1) if found is not None else None
+    return _chain(e)
+
+
+def _predefined(text: str) -> dict[str, str]:
+    """A Predefined*Parameters class's constants, name -> initializer text."""
+    out = {}
+    for m in re.finditer(r"public\s+static\s+final\s+\w+\s+(\w+)\s*=", text):
+        out[m.group(1)] = _statement(text, m.end())
+    return out
+
+
+def _tink_fields(cls: str, calls: list[tuple[str, str]]) -> dict[str, object] | None:
+    known = TINK_CLASSES.get(cls)
+    if known is None:
+        return None
+    out: dict[str, object] = {"algorithm": known.algorithm, **dict(known.fixed)}
+    priority: dict[str, int] = {}
+    for setter, arg in calls:
+        if setter not in _TINK_SETTERS:
+            continue
+        field, kind, rank = _TINK_SETTERS[setter]
+        value: object = None
+        literal = _literal(arg)
+        name = arg.strip().rsplit(".", 1)[-1]
+        if kind in ("int", "bytes_to_bits") and isinstance(literal, int):
+            value = literal * 8 if kind == "bytes_to_bits" else literal
+        elif kind == "hash" and re.fullmatch(r"SHA\d+", name):
+            value = jca_hash([{"str": f"Hmac{name}"}], None)[0]  # the scanner's own spelling
+        elif kind == "curve" and (p := re.fullmatch(r"NIST_P(\d+)", name)):
+            value = f"P-{p.group(1)}"
+        if value is not None and rank >= priority.get(field, 0):
+            out[field] = value
+            priority[field] = rank
+    return out
+
+
+def _tink_tables(
+    releases: dict[str, tuple[dict[str, str], list[Member]]],
+) -> tuple[dict[str, dict[str, object]], dict[str, dict[str, object]]]:
+    """(template name -> fields, `Predefined*Parameters.NAME` symbol -> fields), the same in
+    every release that has it."""
+    names: dict[str, dict[str, object]] = {}
+    constants: dict[str, dict[str, object]] = {}
+    for release, (files, _) in releases.items():
+        primitives = "\n".join(
+            t for c, t in files.items()
+            if c.startswith((TINK + "subtle/", TINK + "aead/internal/", TINK + "mac/internal/"))
+        )  # fmt: skip
+        for cls, known in TINK_CLASSES.items():
+            if not re.search(known.evidence, primitives):
+                raise ValueError(f"{release}: {cls} evidence {known.evidence!r} not found")
+        for cls, text in files.items():
+            if cls.rsplit("/", 1)[1].startswith("Predefined") and cls.endswith("Parameters"):
+                for name, init in _predefined(text).items():
+                    read = _tink_expr(init, files)
+                    fields = _tink_fields(*read) if read else None
+                    if fields:
+                        _agree(constants, f"{cls}.{name}", fields, release)
+            if not cls.endswith("KeyManager"):
+                continue
+            m = re.search(r"namedParameters\(\)[^{;]*\{", text)
+            if m is None:
+                continue
+            body = _body(text, m.end() - 1)
+            for put in re.finditer(r"result\.put\(", body):
+                args = _call_args(body[put.start() :], "result.put")
+                if not args or len(args) != 2 or not re.fullmatch(r'"\w+"', args[0]):
+                    continue
+                read = _tink_expr(args[1], files)
+                fields = _tink_fields(*read) if read else None
+                if fields:
+                    _agree(names, args[0].strip('"'), fields, release)
+    return names, constants
+
+
+def _agree(
+    table: dict[str, dict[str, object]], key: str, fields: dict[str, object], release: str
+) -> None:
+    if table.setdefault(key, fields) != fields:
+        raise ValueError(f"{key}: {fields} in {release}, {table[key]} elsewhere")
+
+
+def _tink_rules(releases: dict[str, tuple[dict[str, str], list[Member]]]) -> list[dict[str, Any]]:
+    """The calls that take a template name or a Predefined constant, checked against each
+    release's declarations and bodies."""
+    calls = (  # (class, method, the declared parameter it reads, evidence in its body)
+        ("KeyTemplates", "get", ("String", "name"),
+         r"ParametersRegistry\.globalInstance\(\)\.get\(name\)"),
+        ("KeysetHandle", "generateEntryFromParametersName", ("String", "parametersName"),
+         r"ParametersRegistry\.globalInstance\(\)\.get\(parametersName\)"),
+        ("KeysetHandle", "generateEntryFromParameters", ("Parameters", "parameters"), ""),
+        ("KeysetHandle", "generateNew", ("Parameters", "parameters"), ""),
+    )  # fmt: skip
+    rules = []
+    for simple, method, (type_name, param), evidence in calls:
+        cls = TINK + simple
+        for release, (_, members) in releases.items():
+            found = [
+                m for m in members
+                if m.cls == cls and m.name == method and m.params[:1] == ((type_name, param),)
+            ]  # fmt: skip
+            if not found or (evidence and not any(re.search(evidence, m.body) for m in found)):
+                raise ValueError(f"{release}: {simple}.{method}({type_name} {param}) not read")
+        rules.append({
+            "id": f"lib.tink.{simple}.{method}", "symbols": [f"{cls}.{method}"],
+            "param": [
+                {"arg": 1, "field": f, "decode": f"tink_{f}", **({"unit": u} if u else {})}
+                for f, u in TINK_FIELDS
+            ],
+            "note": f"tink {', '.join(sorted(releases))}: the named template / Predefined "
+                    "constant's builder values (jvm_lib_tables_generated.json)",
+        })  # fmt: skip
+    return rules
+
+
 def render(rules: list[dict[str, Any]]) -> str:
     lines = ["# GENERATED by scripts/generate_jvm_param_rules_libs.py from vendor/*-sources (the",
              "# libraries' own declarations and code; dossier 0033). Do not edit.", ""]  # fmt: skip
@@ -1038,7 +1274,9 @@ def render(rules: list[dict[str, Any]]) -> str:
 def build() -> tuple[str, str]:
     rules: list[dict[str, Any]] = []
     tables: dict[str, str] = {}
-    for library in sorted({s.library for s in SPECS} | {c.library for c in CONFIGURABLES}):
+    tink: dict[str, Any] = {}
+    libraries = {s.library for s in SPECS} | {c.library for c in CONFIGURABLES} | {"tink"}
+    for library in sorted(libraries):
         root = base._latest(f"{library}-sources")
         releases = {d.name: read_members((d / "sources.java").read_text(encoding="utf-8"))
                     for d in sorted(root.iterdir()) if (d / "sources.java").is_file()}  # fmt: skip
@@ -1046,10 +1284,18 @@ def build() -> tuple[str, str]:
             rules += _rules_for(spec, releases, tables)
         for c in (c for c in CONFIGURABLES if c.library == library):
             rules += _configurable_rules(c, releases)
+        if library == "tink":
+            names, constants = _tink_tables(releases)
+            tink = {
+                "names": dict(sorted(names.items())),
+                "constants": dict(sorted(constants.items())),
+            }
+            rules += _tink_rules(releases)
     table_text = json.dumps(
         {
             "_generated_by": "scripts/generate_jvm_param_rules_libs.py (dossier 0033)",
             "enum_strings": dict(sorted(tables.items())),
+            "tink": tink,
         },
         indent=1,
     )

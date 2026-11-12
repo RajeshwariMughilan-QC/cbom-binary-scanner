@@ -149,6 +149,43 @@ licence (all Apache-2.0), and the rules are derived by `scripts/generate_jvm_par
 
   Class file and DEX agree on every site, with 0 wrong values and nothing unread.
 
+## B3. Done: Tink (2026-11-12)
+
+Tink 1.13.0 and 1.24.0 are vendored with the licence at each release tag. Only the files the
+rules read are taken: the key managers, the `*Parameters` classes, `KeyTemplates`,
+`KeysetHandle`, and the primitives in `subtle/`, `aead/internal/` and `mac/internal/`.
+
+- **Template names:** `KeyTemplates.get(name)` and
+  `KeysetHandle.generateEntryFromParametersName(name)` look `name` up in the registry
+  (`ParametersRegistry.globalInstance().get(name)`, checked in their bodies). Each key manager
+  fills that registry in `namedParameters()`.
+- **Constants:** `KeysetHandle.generateNew` / `generateEntryFromParameters` take a
+  `Predefined*Parameters` constant.
+- **How a name or constant is read:** the generator follows it, through `exceptionIsBug(() -> …)`,
+  to the parameters builder. It reads the builder's literal setter values:
+  - `setKeySizeBytes` and the derived / AES key-size setters → key size in bits (a derived AES key
+    wins over the input key material it comes from);
+  - `setModulusSizeBits` → key size;
+  - `setTagSizeBytes` → tag size; `setIvSizeBytes` → nonce size; `setSaltLengthBytes` → salt size;
+  - the hash setters → hash (in the scanner's own spelling); `setCurveType(NIST_P384)` → P-384.
+
+  A value that is not a literal is not read.
+- **Result:** 68 template names and 43 constants. Each must read the same in both releases or the
+  build stops. Tink's own choices come through as written, for example `ECDSA_P384` uses SHA-512.
+- **The one hand table:** parameters class → algorithm (and the mode or padding the class fixes).
+  Each entry is checked, at every release, against the JCA string or class in Tink's primitives
+  that implements it:
+  - `getInstance("AES/GCM/NoPadding")` for AES-GCM;
+  - `hash + "withRSA"` for RSA-PKCS1;
+  - `withRSA/PSS` for RSA-PSS;
+  - `withECDSA` for ECDSA;
+  - `class Ed25519Sign` for Ed25519.
+
+  Not mapped, and therefore not read: AES-GCM-SIV (only 1.24.0 has the evidence), X-AES-GCM, HPKE,
+  ECIES, JWT and key derivation.
+- **Measured:** `TinkUsage` was compiled against tink 1.24.0 (with protobuf), as a class file and
+  as DEX. Each gives 4 of 4 sites correct, 0 wrong and nothing unread.
+
 ## B. Plan
 
 The KB (`Java/crypto_api_spec/java_crypto_api_spec.csv`, commit `cd86e31`) was harvested from

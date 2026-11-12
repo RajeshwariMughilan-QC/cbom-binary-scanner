@@ -42,5 +42,632 @@
   "com/nimbusds/jose/JWSAlgorithm.RS512": "RS512",
   "org/springframework/security/crypto/encrypt/AesBytesEncryptor$CipherAlgorithm.CBC": "AES/CBC/PKCS5Padding",
   "org/springframework/security/crypto/encrypt/AesBytesEncryptor$CipherAlgorithm.GCM": "AES/GCM/NoPadding"
+ },
+ "tink": {
+  "names": {
+   "AES128_CTR_HMAC_SHA256": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 128,
+    "tag_size": 16,
+    "nonce_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "AES128_CTR_HMAC_SHA256_1MB": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 128,
+    "hash_algorithm": "SHA-256",
+    "tag_size": 32
+   },
+   "AES128_CTR_HMAC_SHA256_4KB": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 128,
+    "hash_algorithm": "SHA-256",
+    "tag_size": 32
+   },
+   "AES128_CTR_HMAC_SHA256_RAW": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 128,
+    "tag_size": 16,
+    "nonce_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "AES128_EAX": {
+    "algorithm": "AES",
+    "mode": "EAX",
+    "nonce_size": 16,
+    "key_size": 128,
+    "tag_size": 16
+   },
+   "AES128_EAX_RAW": {
+    "algorithm": "AES",
+    "mode": "EAX",
+    "nonce_size": 16,
+    "key_size": 128,
+    "tag_size": 16
+   },
+   "AES128_GCM": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "nonce_size": 12,
+    "key_size": 128,
+    "tag_size": 16
+   },
+   "AES128_GCM_HKDF_1MB": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "key_size": 128
+   },
+   "AES128_GCM_HKDF_4KB": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "key_size": 128
+   },
+   "AES128_GCM_RAW": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "nonce_size": 12,
+    "key_size": 128,
+    "tag_size": 16
+   },
+   "AES256_CMAC": {
+    "algorithm": "CMAC",
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "AES256_CMAC_PRF": {
+    "algorithm": "CMAC"
+   },
+   "AES256_CMAC_RAW": {
+    "algorithm": "CMAC",
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "AES256_CTR_HMAC_SHA256": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 256,
+    "tag_size": 32,
+    "nonce_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "AES256_CTR_HMAC_SHA256_1MB": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 256,
+    "hash_algorithm": "SHA-256",
+    "tag_size": 32
+   },
+   "AES256_CTR_HMAC_SHA256_4KB": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 256,
+    "hash_algorithm": "SHA-256",
+    "tag_size": 32
+   },
+   "AES256_CTR_HMAC_SHA256_RAW": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 256,
+    "tag_size": 32,
+    "nonce_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "AES256_EAX": {
+    "algorithm": "AES",
+    "mode": "EAX",
+    "nonce_size": 16,
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "AES256_EAX_RAW": {
+    "algorithm": "AES",
+    "mode": "EAX",
+    "nonce_size": 16,
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "AES256_GCM": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "nonce_size": 12,
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "AES256_GCM_HKDF_1MB": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "key_size": 256
+   },
+   "AES256_GCM_HKDF_4KB": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "key_size": 256
+   },
+   "AES256_GCM_RAW": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "nonce_size": 12,
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "AES256_SIV": {
+    "algorithm": "AES-SIV",
+    "key_size": 512
+   },
+   "AES256_SIV_RAW": {
+    "algorithm": "AES-SIV",
+    "key_size": 512
+   },
+   "AES_CMAC": {
+    "algorithm": "CMAC",
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "AES_CMAC_PRF": {
+    "algorithm": "CMAC"
+   },
+   "CHACHA20_POLY1305": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "CHACHA20_POLY1305_RAW": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "ECDSA_P256": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-256",
+    "curve": "P-256"
+   },
+   "ECDSA_P256_IEEE_P1363": {
+    "algorithm": "ECDSA",
+    "curve": "P-256",
+    "hash_algorithm": "SHA-256"
+   },
+   "ECDSA_P256_IEEE_P1363_WITHOUT_PREFIX": {
+    "algorithm": "ECDSA",
+    "curve": "P-256",
+    "hash_algorithm": "SHA-256"
+   },
+   "ECDSA_P256_RAW": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-256",
+    "curve": "P-256"
+   },
+   "ECDSA_P384": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-512",
+    "curve": "P-384"
+   },
+   "ECDSA_P384_IEEE_P1363": {
+    "algorithm": "ECDSA",
+    "curve": "P-384",
+    "hash_algorithm": "SHA-512"
+   },
+   "ECDSA_P384_SHA384": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-384",
+    "curve": "P-384"
+   },
+   "ECDSA_P384_SHA512": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-512",
+    "curve": "P-384"
+   },
+   "ECDSA_P521": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-512",
+    "curve": "P-521"
+   },
+   "ECDSA_P521_IEEE_P1363": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-512",
+    "curve": "P-521"
+   },
+   "ED25519": {
+    "algorithm": "Ed25519"
+   },
+   "ED25519WithRawOutput": {
+    "algorithm": "Ed25519"
+   },
+   "ED25519_RAW": {
+    "algorithm": "Ed25519"
+   },
+   "HKDF_SHA256": {
+    "algorithm": "HKDF",
+    "key_size": 256,
+    "hash_algorithm": "SHA-256"
+   },
+   "HMAC_SHA256_128BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "tag_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "HMAC_SHA256_128BITTAG_RAW": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "tag_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "HMAC_SHA256_256BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "tag_size": 32,
+    "hash_algorithm": "SHA-256"
+   },
+   "HMAC_SHA256_256BITTAG_RAW": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "tag_size": 32,
+    "hash_algorithm": "SHA-256"
+   },
+   "HMAC_SHA256_PRF": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "hash_algorithm": "SHA-256"
+   },
+   "HMAC_SHA512_128BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "tag_size": 16,
+    "hash_algorithm": "SHA-512"
+   },
+   "HMAC_SHA512_128BITTAG_RAW": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "tag_size": 16,
+    "hash_algorithm": "SHA-512"
+   },
+   "HMAC_SHA512_256BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "tag_size": 32,
+    "hash_algorithm": "SHA-512"
+   },
+   "HMAC_SHA512_256BITTAG_RAW": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "tag_size": 32,
+    "hash_algorithm": "SHA-512"
+   },
+   "HMAC_SHA512_512BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "tag_size": 64,
+    "hash_algorithm": "SHA-512"
+   },
+   "HMAC_SHA512_512BITTAG_RAW": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "tag_size": 64,
+    "hash_algorithm": "SHA-512"
+   },
+   "HMAC_SHA512_PRF": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "hash_algorithm": "SHA-512"
+   },
+   "RSA_SSA_PKCS1_3072_SHA256_F4": {
+    "algorithm": "RSA",
+    "padding": "PKCS1v15",
+    "hash_algorithm": "SHA-256",
+    "key_size": 3072
+   },
+   "RSA_SSA_PKCS1_3072_SHA256_F4_RAW": {
+    "algorithm": "RSA",
+    "padding": "PKCS1v15",
+    "hash_algorithm": "SHA-256",
+    "key_size": 3072
+   },
+   "RSA_SSA_PKCS1_3072_SHA256_F4_WITHOUT_PREFIX": {
+    "algorithm": "RSA",
+    "padding": "PKCS1v15",
+    "hash_algorithm": "SHA-256",
+    "key_size": 3072
+   },
+   "RSA_SSA_PKCS1_4096_SHA512_F4": {
+    "algorithm": "RSA",
+    "padding": "PKCS1v15",
+    "hash_algorithm": "SHA-512",
+    "key_size": 4096
+   },
+   "RSA_SSA_PKCS1_4096_SHA512_F4_RAW": {
+    "algorithm": "RSA",
+    "padding": "PKCS1v15",
+    "hash_algorithm": "SHA-512",
+    "key_size": 4096
+   },
+   "RSA_SSA_PSS_3072_SHA256_F4": {
+    "algorithm": "RSA",
+    "padding": "PSS",
+    "hash_algorithm": "SHA-256",
+    "salt_size": 32,
+    "key_size": 3072
+   },
+   "RSA_SSA_PSS_3072_SHA256_F4_RAW": {
+    "algorithm": "RSA",
+    "padding": "PSS",
+    "hash_algorithm": "SHA-256",
+    "salt_size": 32,
+    "key_size": 3072
+   },
+   "RSA_SSA_PSS_3072_SHA256_SHA256_32_F4": {
+    "algorithm": "RSA",
+    "padding": "PSS",
+    "hash_algorithm": "SHA-256",
+    "salt_size": 32,
+    "key_size": 3072
+   },
+   "RSA_SSA_PSS_4096_SHA512_F4": {
+    "algorithm": "RSA",
+    "padding": "PSS",
+    "hash_algorithm": "SHA-512",
+    "salt_size": 64,
+    "key_size": 4096
+   },
+   "RSA_SSA_PSS_4096_SHA512_F4_RAW": {
+    "algorithm": "RSA",
+    "padding": "PSS",
+    "hash_algorithm": "SHA-512",
+    "salt_size": 64,
+    "key_size": 4096
+   },
+   "RSA_SSA_PSS_4096_SHA512_SHA512_64_F4": {
+    "algorithm": "RSA",
+    "padding": "PSS",
+    "hash_algorithm": "SHA-512",
+    "salt_size": 64,
+    "key_size": 4096
+   },
+   "XCHACHA20_POLY1305": {
+    "algorithm": "XChaCha20-Poly1305"
+   },
+   "XCHACHA20_POLY1305_RAW": {
+    "algorithm": "XChaCha20-Poly1305"
+   }
+  },
+  "constants": {
+   "com/google/crypto/tink/aead/PredefinedAeadParameters.AES128_CTR_HMAC_SHA256": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 128,
+    "tag_size": 16,
+    "nonce_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/aead/PredefinedAeadParameters.AES128_EAX": {
+    "algorithm": "AES",
+    "mode": "EAX",
+    "nonce_size": 16,
+    "key_size": 128,
+    "tag_size": 16
+   },
+   "com/google/crypto/tink/aead/PredefinedAeadParameters.AES128_GCM": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "nonce_size": 12,
+    "key_size": 128,
+    "tag_size": 16
+   },
+   "com/google/crypto/tink/aead/PredefinedAeadParameters.AES256_CTR_HMAC_SHA256": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 256,
+    "tag_size": 32,
+    "nonce_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/aead/PredefinedAeadParameters.AES256_EAX": {
+    "algorithm": "AES",
+    "mode": "EAX",
+    "nonce_size": 16,
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "com/google/crypto/tink/aead/PredefinedAeadParameters.AES256_GCM": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "nonce_size": 12,
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "com/google/crypto/tink/aead/PredefinedAeadParameters.CHACHA20_POLY1305": {
+    "algorithm": "ChaCha20-Poly1305"
+   },
+   "com/google/crypto/tink/aead/PredefinedAeadParameters.XCHACHA20_POLY1305": {
+    "algorithm": "XChaCha20-Poly1305"
+   },
+   "com/google/crypto/tink/daead/PredefinedDeterministicAeadParameters.AES256_SIV": {
+    "algorithm": "AES-SIV",
+    "key_size": 512
+   },
+   "com/google/crypto/tink/mac/PredefinedMacParameters.AES_CMAC": {
+    "algorithm": "CMAC",
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "com/google/crypto/tink/mac/PredefinedMacParameters.AES_CMAC_NO_PREFIX": {
+    "algorithm": "CMAC",
+    "key_size": 256,
+    "tag_size": 16
+   },
+   "com/google/crypto/tink/mac/PredefinedMacParameters.HMAC_SHA256_128BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "tag_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/mac/PredefinedMacParameters.HMAC_SHA256_128BITTAG_NO_PREFIX": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "tag_size": 16,
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/mac/PredefinedMacParameters.HMAC_SHA256_256BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "tag_size": 32,
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/mac/PredefinedMacParameters.HMAC_SHA512_256BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "tag_size": 32,
+    "hash_algorithm": "SHA-512"
+   },
+   "com/google/crypto/tink/mac/PredefinedMacParameters.HMAC_SHA512_512BITTAG": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "tag_size": 64,
+    "hash_algorithm": "SHA-512"
+   },
+   "com/google/crypto/tink/prf/PredefinedPrfParameters.AES_CMAC_PRF": {
+    "algorithm": "CMAC"
+   },
+   "com/google/crypto/tink/prf/PredefinedPrfParameters.HKDF_SHA256": {
+    "algorithm": "HKDF",
+    "key_size": 256,
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/prf/PredefinedPrfParameters.HMAC_SHA256_PRF": {
+    "algorithm": "HMAC",
+    "key_size": 256,
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/prf/PredefinedPrfParameters.HMAC_SHA512_PRF": {
+    "algorithm": "HMAC",
+    "key_size": 512,
+    "hash_algorithm": "SHA-512"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ECDSA_P256": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-256",
+    "curve": "P-256"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ECDSA_P256_IEEE_P1363": {
+    "algorithm": "ECDSA",
+    "curve": "P-256",
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ECDSA_P256_IEEE_P1363_WITHOUT_PREFIX": {
+    "algorithm": "ECDSA",
+    "curve": "P-256",
+    "hash_algorithm": "SHA-256"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ECDSA_P256_NO_PREFIX": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-256",
+    "curve": "P-256"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ECDSA_P384": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-512",
+    "curve": "P-384"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ECDSA_P384_IEEE_P1363": {
+    "algorithm": "ECDSA",
+    "curve": "P-384",
+    "hash_algorithm": "SHA-512"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ECDSA_P521": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-512",
+    "curve": "P-521"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ECDSA_P521_IEEE_P1363": {
+    "algorithm": "ECDSA",
+    "hash_algorithm": "SHA-512",
+    "curve": "P-521"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ED25519": {
+    "algorithm": "Ed25519"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.ED25519WithRawOutput": {
+    "algorithm": "Ed25519"
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.RSA_SSA_PKCS1_3072_SHA256_F4": {
+    "algorithm": "RSA",
+    "padding": "PKCS1v15",
+    "hash_algorithm": "SHA-256",
+    "key_size": 3072
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.RSA_SSA_PKCS1_3072_SHA256_F4_WITHOUT_PREFIX": {
+    "algorithm": "RSA",
+    "padding": "PKCS1v15",
+    "hash_algorithm": "SHA-256",
+    "key_size": 3072
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.RSA_SSA_PKCS1_4096_SHA512_F4": {
+    "algorithm": "RSA",
+    "padding": "PKCS1v15",
+    "hash_algorithm": "SHA-512",
+    "key_size": 4096
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.RSA_SSA_PSS_3072_SHA256_SHA256_32_F4": {
+    "algorithm": "RSA",
+    "padding": "PSS",
+    "hash_algorithm": "SHA-256",
+    "salt_size": 32,
+    "key_size": 3072
+   },
+   "com/google/crypto/tink/signature/PredefinedSignatureParameters.RSA_SSA_PSS_4096_SHA512_SHA512_64_F4": {
+    "algorithm": "RSA",
+    "padding": "PSS",
+    "hash_algorithm": "SHA-512",
+    "salt_size": 64,
+    "key_size": 4096
+   },
+   "com/google/crypto/tink/streamingaead/PredefinedStreamingAeadParameters.AES128_CTR_HMAC_SHA256_1MB": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 128,
+    "hash_algorithm": "SHA-256",
+    "tag_size": 32
+   },
+   "com/google/crypto/tink/streamingaead/PredefinedStreamingAeadParameters.AES128_CTR_HMAC_SHA256_4KB": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 128,
+    "hash_algorithm": "SHA-256",
+    "tag_size": 32
+   },
+   "com/google/crypto/tink/streamingaead/PredefinedStreamingAeadParameters.AES128_GCM_HKDF_1MB": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "key_size": 128
+   },
+   "com/google/crypto/tink/streamingaead/PredefinedStreamingAeadParameters.AES128_GCM_HKDF_4KB": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "key_size": 128
+   },
+   "com/google/crypto/tink/streamingaead/PredefinedStreamingAeadParameters.AES256_CTR_HMAC_SHA256_1MB": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 256,
+    "hash_algorithm": "SHA-256",
+    "tag_size": 32
+   },
+   "com/google/crypto/tink/streamingaead/PredefinedStreamingAeadParameters.AES256_CTR_HMAC_SHA256_4KB": {
+    "algorithm": "AES",
+    "mode": "CTR",
+    "key_size": 256,
+    "hash_algorithm": "SHA-256",
+    "tag_size": 32
+   },
+   "com/google/crypto/tink/streamingaead/PredefinedStreamingAeadParameters.AES256_GCM_HKDF_1MB": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "key_size": 256
+   },
+   "com/google/crypto/tink/streamingaead/PredefinedStreamingAeadParameters.AES256_GCM_HKDF_4KB": {
+    "algorithm": "AES",
+    "mode": "GCM",
+    "key_size": 256
+   }
+  }
  }
 }

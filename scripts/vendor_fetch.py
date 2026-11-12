@@ -226,13 +226,19 @@ def _zip_named(names: frozenset[str], prefix: str = "") -> Callable[[bytes], byt
 def _jar_tree(prefixes: tuple[str, ...], suffix: str = ".java") -> Callable[[bytes], bytes]:
     """Every member of a Maven sources jar under one of `prefixes` ending in `suffix`, in path
     order after `==== <path> ====` lines (a jar has no top folder to drop, unlike a GitHub
-    archive). Line endings normalised."""
+    archive). Line endings normalised. A prefix written `re:<pattern>` matches the whole path
+    instead (Tink: only its key managers and parameters classes, not every file of a package)."""
+    plain = tuple(x for x in prefixes if not x.startswith("re:"))
+    patterns = [re.compile(x.removeprefix("re:")) for x in prefixes if x.startswith("re:")]
+
+    def keep(path: str) -> bool:
+        return path.startswith(plain) or any(r.fullmatch(path) for r in patterns)
 
     def derive(archive: bytes) -> bytes:
         out = []
         with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
             for path in sorted(zipped.namelist()):
-                if path.startswith(prefixes) and path.endswith(suffix):
+                if keep(path) and path.endswith(suffix):
                     body = zipped.read(path).replace(b"\r\n", b"\n")
                     out.append(f"==== {path} ====\n".encode())
                     out.append(body if body.endswith(b"\n") else body + b"\n")
@@ -754,6 +760,16 @@ _JVM_LIBRARY_SOURCES: dict[str, tuple[str, tuple[str, ...], tuple[str, ...], str
         ("0.9.3", "0.9.6"),
         ("org/jose4j/jwx/", "org/jose4j/jws/JsonWebSignature", "org/jose4j/jwe/JsonWebEncryption"),
         "https://bitbucket.org/b_c/jose4j/raw/jose4j-{release}/LICENSE",
+    ),
+    "tink": (
+        "com/google/crypto/tink/tink",
+        ("1.13.0", "1.24.0"),
+        ("com/google/crypto/tink/KeyTemplates.java", "com/google/crypto/tink/KeysetHandle.java",
+         r"re:com/google/crypto/tink/[a-z]+/\w+(KeyManager|Parameters)\.java",
+         # the primitives: where each key type reaches its JCA algorithm (the rules' evidence)
+         "com/google/crypto/tink/subtle/", "com/google/crypto/tink/aead/internal/",
+         "com/google/crypto/tink/mac/internal/"),
+        "https://raw.githubusercontent.com/tink-crypto/tink-java/v{release}/LICENSE",
     ),
 }  # fmt: skip
 
@@ -1838,6 +1854,18 @@ SOURCES: tuple[Source, ...] = (
         ),
         files=_jvm_library_licences("jose4j"),
         derived=_jvm_library_derived("jose4j"),
+    ),
+    Source(
+        name="tink-sources",
+        license_note="Apache-2.0 (tink-java LICENSE at each release tag)",
+        why=(
+            "Dossier 0033: Tink's named key templates (each key manager's namedParameters), the "
+            "Predefined*Parameters constants and their builders' values, and the primitives "
+            "that show each parameters class's algorithm -- at two releases. Read by "
+            "scripts/generate_jvm_param_rules_libs.py; never at scan time."
+        ),
+        files=_jvm_library_licences("tink"),
+        derived=_jvm_library_derived("tink"),
     ),
     Source(
         name="sonar-cryptography-java-rules",
