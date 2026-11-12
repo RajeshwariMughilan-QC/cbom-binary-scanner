@@ -718,8 +718,9 @@ def _botan_derived() -> tuple[DerivedFile, ...]:
 # rules' argument positions and meanings come from these declarations and their code.
 _MAVEN = "https://repo1.maven.org/maven2"
 _JVM_LIBRARY_SOURCES: dict[str, tuple[str, tuple[str, ...], tuple[str, ...], str]] = {
-    # name -> (Maven path, releases, package prefixes, licence URL with {release}). The licence
-    # comes from the project at the release tag: not every sources jar carries one (5.8.16).
+    # name -> (Maven path, releases, package prefixes, licence). The licence is a URL with
+    # {release} (the project at the release tag: not every sources jar carries one, Spring
+    # 5.8.16), or `jar:<member>` when each release's sources jar does.
     "spring-security-crypto": (
         "org/springframework/security/spring-security-crypto",
         ("5.8.16", "6.5.11", "7.1.2"),
@@ -727,11 +728,38 @@ _JVM_LIBRARY_SOURCES: dict[str, tuple[str, tuple[str, ...], tuple[str, ...], str
               for p in ("argon2", "bcrypt", "scrypt", "password", "encrypt")),
         "https://raw.githubusercontent.com/spring-projects/spring-security/{release}/LICENSE.txt",
     ),
+    "jasypt": (
+        "org/jasypt/jasypt",
+        ("1.9.0", "1.9.2", "1.9.3"),
+        tuple(f"org/jasypt/{p}/" for p in ("encryption/pbe", "digest", "util/text",
+                                           "util/password", "util/digest")),
+        "jar:META-INF/LICENSE.txt",
+    ),
+    "commons-crypto": (
+        "org/apache/commons/commons-crypto",
+        ("1.1.0", "1.2.0"),  # 1.0.0: no release tag carries its licence
+        ("org/apache/commons/crypto/cipher/", "org/apache/commons/crypto/utils/"),
+        "https://raw.githubusercontent.com/apache/commons-crypto/rel/commons-crypto-{release}/LICENSE.txt",
+    ),
+    "nimbus-jose-jwt": (
+        "com/nimbusds/nimbus-jose-jwt",
+        ("9.37.3", "10.10"),
+        ("com/nimbusds/jose/JWSHeader", "com/nimbusds/jose/JWEHeader",
+         "com/nimbusds/jose/JWSAlgorithm", "com/nimbusds/jose/JWEAlgorithm",
+         "com/nimbusds/jose/Algorithm", "com/nimbusds/jose/Header"),
+        "https://bitbucket.org/connect2id/nimbus-jose-jwt/raw/{release}/LICENSE.txt",
+    ),
+    "jose4j": (
+        "org/bitbucket/b_c/jose4j",
+        ("0.9.3", "0.9.6"),
+        ("org/jose4j/jwx/", "org/jose4j/jws/JsonWebSignature", "org/jose4j/jwe/JsonWebEncryption"),
+        "https://bitbucket.org/b_c/jose4j/raw/jose4j-{release}/LICENSE",
+    ),
 }  # fmt: skip
 
 
 def _jvm_library_derived(name: str) -> tuple[DerivedFile, ...]:
-    path, releases, prefixes, _ = _JVM_LIBRARY_SOURCES[name]
+    path, releases, prefixes, licence = _JVM_LIBRARY_SOURCES[name]
     artifact = path.rsplit("/", 1)[1]
     out: list[DerivedFile] = []
     for release in releases:
@@ -744,11 +772,23 @@ def _jvm_library_derived(name: str) -> tuple[DerivedFile, ...]:
                 "vendor_fetch._jar_tree(the rule packages)",
             )
         )
+        if licence.startswith("jar:"):
+            member = licence.removeprefix("jar:")
+            out.append(
+                DerivedFile(
+                    f"{release}/LICENSE.txt",
+                    url,
+                    _zip_member(member),
+                    f"vendor_fetch._zip_member({member})",
+                )
+            )
     return tuple(out)
 
 
 def _jvm_library_licences(name: str) -> tuple[tuple[str, str], ...]:
     _, releases, _, licence = _JVM_LIBRARY_SOURCES[name]
+    if licence.startswith("jar:"):
+        return ()  # derived from the sources jar
     return tuple((f"{r}/LICENSE.txt", licence.format(release=r)) for r in releases)
 
 
@@ -1745,7 +1785,7 @@ SOURCES: tuple[Source, ...] = (
     ),
     Source(
         name="spring-security-crypto-sources",
-        license_note="Apache-2.0 (spring-security-crypto META-INF/LICENSE.txt, at each release)",
+        license_note="Apache-2.0 (spring-security LICENSE.txt at each release tag)",
         why=(
             "Dossier 0033: the password encoders' and encryptors' declarations and code -- which "
             "parameter is the cost, the memory (and in what unit), the salt / hash length, the "
@@ -1754,6 +1794,50 @@ SOURCES: tuple[Source, ...] = (
         ),
         files=_jvm_library_licences("spring-security-crypto"),
         derived=_jvm_library_derived("spring-security-crypto"),
+    ),
+    Source(
+        name="jasypt-sources",
+        license_note="Apache-2.0 (jasypt sources jar META-INF/LICENSE.txt, at each release)",
+        why=(
+            "Dossier 0033: the PBE encryptors' and digesters' setters, the fields they set, the "
+            "fields' defaults and where the code uses them (Cipher / SecretKeyFactory / "
+            "MessageDigest, PBEParameterSpec), and the util classes that configure them -- at "
+            "three releases. Read by scripts/generate_jvm_param_rules_libs.py; never at scan time."
+        ),
+        derived=_jvm_library_derived("jasypt"),
+    ),
+    Source(
+        name="commons-crypto-sources",
+        license_note="Apache-2.0 (commons-crypto LICENSE.txt at each release tag)",
+        why=(
+            "Dossier 0033: the cipher factories' declarations and Javadoc -- the `transformation` "
+            "argument (algorithm/mode/padding) -- at two releases. Read by "
+            "scripts/generate_jvm_param_rules_libs.py; never at scan time."
+        ),
+        files=_jvm_library_licences("commons-crypto"),
+        derived=_jvm_library_derived("commons-crypto"),
+    ),
+    Source(
+        name="nimbus-jose-jwt-sources",
+        license_note="Apache-2.0 (nimbus-jose-jwt LICENSE.txt at each release tag)",
+        why=(
+            "Dossier 0033: the JWS / JWE header constructors' `alg` parameter and the "
+            "JWSAlgorithm / JWEAlgorithm constants' names, at two releases. Read by "
+            "scripts/generate_jvm_param_rules_libs.py; never at scan time."
+        ),
+        files=_jvm_library_licences("nimbus-jose-jwt"),
+        derived=_jvm_library_derived("nimbus-jose-jwt"),
+    ),
+    Source(
+        name="jose4j-sources",
+        license_note="Apache-2.0 (jose4j LICENSE at each release tag)",
+        why=(
+            "Dossier 0033: the `alg` / `enc` header setters and the classes that inherit them, "
+            "at two releases. Read by scripts/generate_jvm_param_rules_libs.py; never at scan "
+            "time."
+        ),
+        files=_jvm_library_licences("jose4j"),
+        derived=_jvm_library_derived("jose4j"),
     ),
     Source(
         name="sonar-cryptography-java-rules",

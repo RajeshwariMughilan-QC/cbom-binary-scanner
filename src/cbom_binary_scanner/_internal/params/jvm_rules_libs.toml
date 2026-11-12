@@ -2,6 +2,764 @@
 # libraries' own declarations and code; dossier 0033). Do not edit.
 
 [[rule]]
+id = "lib.commons-crypto.CryptoCipherFactory.getCryptoCipher.1"
+origin = "library-sources"
+symbols = ["org/apache/commons/crypto/cipher/CryptoCipherFactory.getCryptoCipher"]
+arity = 1
+note = "commons-crypto 1.1.0, 1.2.0; evidence: @param transformation\\s+algorithm/mode/padding; @param transformation the name of the transformation, e\\.g\\.,"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "jca_mode"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "jca_padding"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.commons-crypto.CryptoCipherFactory.getCryptoCipher.2"
+origin = "library-sources"
+symbols = ["org/apache/commons/crypto/cipher/CryptoCipherFactory.getCryptoCipher"]
+arity = 2
+note = "commons-crypto 1.1.0, 1.2.0; evidence: @param transformation\\s+algorithm/mode/padding; @param transformation the name of the transformation, e\\.g\\.,"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "jca_mode"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "jca_padding"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.commons-crypto.Utils.getCipherInstance.2"
+origin = "library-sources"
+symbols = ["org/apache/commons/crypto/utils/Utils.getCipherInstance"]
+arity = 2
+note = "commons-crypto 1.1.0, 1.2.0; evidence: @param transformation the name of the transformation, e\\.g\\.,; CryptoCipherFactory\\.getCryptoCipher\\(transformation"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "mode"
+decode = "jca_mode"
+[[rule.param]]
+arg = 1
+field = "padding"
+decode = "jca_padding"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEByteEncryptor.init"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEByteEncryptor.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEStringEncryptor.init"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEStringEncryptor.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEBigIntegerEncryptor.init"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEBigIntegerEncryptor.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEBigDecimalEncryptor.init"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEBigDecimalEncryptor.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEByteEncryptor.init"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEByteEncryptor.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEStringEncryptor.init"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEStringEncryptor.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEBigIntegerEncryptor.init"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEBigIntegerEncryptor.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEBigDecimalEncryptor.init"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEBigDecimalEncryptor.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEBigDecimalEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEBigDecimalEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: SecretKeyFactory\\.getInstance\\(\\s*this\\.algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEBigDecimalEncryptor.setKeyObtentionIterations"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEBigDecimalEncryptor.setKeyObtentionIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: PBEParameterSpec\\(\\w+(?:\\.\\w+)?, this\\.keyObtentionIterations\\)|\\{salt, this\\.keyObtentionIterations"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEBigIntegerEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEBigIntegerEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: SecretKeyFactory\\.getInstance\\(\\s*this\\.algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEBigIntegerEncryptor.setKeyObtentionIterations"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEBigIntegerEncryptor.setKeyObtentionIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: PBEParameterSpec\\(\\w+(?:\\.\\w+)?, this\\.keyObtentionIterations\\)|\\{salt, this\\.keyObtentionIterations"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEByteEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEByteEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: SecretKeyFactory\\.getInstance\\(\\s*this\\.algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEByteEncryptor.setKeyObtentionIterations"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEByteEncryptor.setKeyObtentionIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: PBEParameterSpec\\(\\w+(?:\\.\\w+)?, this\\.keyObtentionIterations\\)|\\{salt, this\\.keyObtentionIterations"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEStringEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEStringEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: SecretKeyFactory\\.getInstance\\(\\s*this\\.algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.PooledPBEStringEncryptor.setKeyObtentionIterations"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/PooledPBEStringEncryptor.setKeyObtentionIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: PBEParameterSpec\\(\\w+(?:\\.\\w+)?, this\\.keyObtentionIterations\\)|\\{salt, this\\.keyObtentionIterations"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEBigDecimalEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEBigDecimalEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: SecretKeyFactory\\.getInstance\\(\\s*this\\.algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEBigDecimalEncryptor.setKeyObtentionIterations"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEBigDecimalEncryptor.setKeyObtentionIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: PBEParameterSpec\\(\\w+(?:\\.\\w+)?, this\\.keyObtentionIterations\\)|\\{salt, this\\.keyObtentionIterations"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEBigIntegerEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEBigIntegerEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: SecretKeyFactory\\.getInstance\\(\\s*this\\.algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEBigIntegerEncryptor.setKeyObtentionIterations"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEBigIntegerEncryptor.setKeyObtentionIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: PBEParameterSpec\\(\\w+(?:\\.\\w+)?, this\\.keyObtentionIterations\\)|\\{salt, this\\.keyObtentionIterations"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEByteEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEByteEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: SecretKeyFactory\\.getInstance\\(\\s*this\\.algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEByteEncryptor.setKeyObtentionIterations"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEByteEncryptor.setKeyObtentionIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: PBEParameterSpec\\(\\w+(?:\\.\\w+)?, this\\.keyObtentionIterations\\)|\\{salt, this\\.keyObtentionIterations"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEStringEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEStringEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: SecretKeyFactory\\.getInstance\\(\\s*this\\.algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+[[rule.param]]
+arg = 1
+field = "hash_algorithm"
+decode = "jca_hash"
+
+[[rule]]
+id = "lib.jasypt.StandardPBEStringEncryptor.setKeyObtentionIterations"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jasypt/encryption/pbe/StandardPBEStringEncryptor.setKeyObtentionIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: PBEParameterSpec\\(\\w+(?:\\.\\w+)?, this\\.keyObtentionIterations\\)|\\{salt, this\\.keyObtentionIterations"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.AES256TextEncryptor.init.0"
+origin = "library-sources"
+algorithm = "PBEWithHMACSHA512AndAES_256"
+operation = "encrypt"
+symbols = ["org/jasypt/util/text/AES256TextEncryptor.<init>"]
+arity = 0
+implies = { hash_algorithm = "SHA-512", iterations = "1000" }
+note = "jasypt 1.9.3: read from the constructor's body and the StandardPBEByteEncryptor defaults; values a public method can change later are not implied"
+
+[[rule]]
+id = "lib.jasypt.BasicTextEncryptor.init.0"
+origin = "library-sources"
+algorithm = "PBEWithMD5AndDES"
+operation = "encrypt"
+symbols = ["org/jasypt/util/text/BasicTextEncryptor.<init>"]
+arity = 0
+implies = { hash_algorithm = "MD5", iterations = "1000" }
+note = "jasypt 1.9.0, 1.9.2, 1.9.3: read from the constructor's body and the StandardPBEByteEncryptor defaults; values a public method can change later are not implied"
+
+[[rule]]
+id = "lib.jasypt.StrongTextEncryptor.init.0"
+origin = "library-sources"
+algorithm = "PBEWithMD5AndTripleDES"
+operation = "encrypt"
+symbols = ["org/jasypt/util/text/StrongTextEncryptor.<init>"]
+arity = 0
+implies = { hash_algorithm = "MD5", iterations = "1000" }
+note = "jasypt 1.9.0, 1.9.2, 1.9.3: read from the constructor's body and the StandardPBEByteEncryptor defaults; values a public method can change later are not implied"
+
+[[rule]]
+id = "lib.jasypt.StandardByteDigester.init"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/StandardByteDigester.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.StandardStringDigester.init"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/StandardStringDigester.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.PooledByteDigester.init"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/PooledByteDigester.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.PooledStringDigester.init"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/PooledStringDigester.<init>"]
+note = "jasypt: tracked so its setters' findings belong to the object; no default implied (it may be configured later or by setConfig)"
+
+[[rule]]
+id = "lib.jasypt.PooledByteDigester.setAlgorithm"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/PooledByteDigester.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: MessageDigest\\.getInstance\\(this\\.algorithm\\)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "lib.jasypt.PooledByteDigester.setIterations"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/PooledByteDigester.setIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: i < \\(this\\.iterations - 1\\)"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.PooledByteDigester.setSaltSizeBytes"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/PooledByteDigester.setSaltSizeBytes"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: generateSalt\\(this\\.saltSizeBytes\\)"
+[[rule.param]]
+arg = 1
+field = "salt_size"
+decode = "int"
+unit = "bytes"
+
+[[rule]]
+id = "lib.jasypt.PooledStringDigester.setAlgorithm"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/PooledStringDigester.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: MessageDigest\\.getInstance\\(this\\.algorithm\\)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "lib.jasypt.PooledStringDigester.setIterations"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/PooledStringDigester.setIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: i < \\(this\\.iterations - 1\\)"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.PooledStringDigester.setSaltSizeBytes"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/PooledStringDigester.setSaltSizeBytes"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: generateSalt\\(this\\.saltSizeBytes\\)"
+[[rule.param]]
+arg = 1
+field = "salt_size"
+decode = "int"
+unit = "bytes"
+
+[[rule]]
+id = "lib.jasypt.StandardByteDigester.setAlgorithm"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/StandardByteDigester.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: MessageDigest\\.getInstance\\(this\\.algorithm\\)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "lib.jasypt.StandardByteDigester.setIterations"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/StandardByteDigester.setIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: i < \\(this\\.iterations - 1\\)"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.StandardByteDigester.setSaltSizeBytes"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/StandardByteDigester.setSaltSizeBytes"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: generateSalt\\(this\\.saltSizeBytes\\)"
+[[rule.param]]
+arg = 1
+field = "salt_size"
+decode = "int"
+unit = "bytes"
+
+[[rule]]
+id = "lib.jasypt.StandardStringDigester.setAlgorithm"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/StandardStringDigester.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: MessageDigest\\.getInstance\\(this\\.algorithm\\)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "lib.jasypt.StandardStringDigester.setIterations"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/StandardStringDigester.setIterations"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: i < \\(this\\.iterations - 1\\)"
+[[rule.param]]
+arg = 1
+field = "iterations"
+decode = "int"
+
+[[rule]]
+id = "lib.jasypt.StandardStringDigester.setSaltSizeBytes"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/digest/StandardStringDigester.setSaltSizeBytes"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: generateSalt\\(this\\.saltSizeBytes\\)"
+[[rule.param]]
+arg = 1
+field = "salt_size"
+decode = "int"
+unit = "bytes"
+
+[[rule]]
+id = "lib.jasypt.Digester.setAlgorithm"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/util/digest/Digester.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: MessageDigest\\.getInstance\\(this\\.algorithm\\)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "lib.jasypt.ConfigurablePasswordEncryptor.setAlgorithm"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/util/password/ConfigurablePasswordEncryptor.setAlgorithm"]
+arity = 1
+note = "jasypt 1.9.0, 1.9.2, 1.9.3; field used: MessageDigest\\.getInstance\\(this\\.algorithm\\)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "lib.jasypt.Digester.init.0"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/util/digest/Digester.<init>"]
+arity = 0
+implies = { iterations = "1", salt_size = "0" }
+implies_units = { salt_size = "bytes" }
+note = "jasypt 1.9.0, 1.9.2, 1.9.3: read from the constructor's body and the StandardByteDigester defaults; values a public method can change later are not implied"
+
+[[rule]]
+id = "lib.jasypt.Digester.init.1"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/util/digest/Digester.<init>"]
+arity = 1
+implies = { iterations = "1", salt_size = "0" }
+implies_units = { salt_size = "bytes" }
+note = "jasypt 1.9.0, 1.9.2, 1.9.3: read from the constructor's body and the StandardByteDigester defaults; values a public method can change later are not implied"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "lib.jasypt.Digester.init.2"
+origin = "library-sources"
+operation = "digest"
+symbols = ["org/jasypt/util/digest/Digester.<init>"]
+arity = 2
+implies = { iterations = "1", salt_size = "0" }
+implies_units = { salt_size = "bytes" }
+note = "jasypt 1.9.0, 1.9.2, 1.9.3: read from the constructor's body and the StandardByteDigester defaults; values a public method can change later are not implied"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jca_algorithm"
+
+[[rule]]
+id = "lib.jasypt.BasicPasswordEncryptor.init.0"
+origin = "library-sources"
+algorithm = "MD5"
+operation = "digest"
+symbols = ["org/jasypt/util/password/BasicPasswordEncryptor.<init>"]
+arity = 0
+implies = { iterations = "1000", salt_size = "8" }
+implies_units = { salt_size = "bytes" }
+note = "jasypt 1.9.0, 1.9.2, 1.9.3: read from the constructor's body and the StandardByteDigester defaults; values a public method can change later are not implied"
+
+[[rule]]
+id = "lib.jasypt.StrongPasswordEncryptor.init.0"
+origin = "library-sources"
+algorithm = "SHA-256"
+operation = "digest"
+symbols = ["org/jasypt/util/password/StrongPasswordEncryptor.<init>"]
+arity = 0
+implies = { iterations = "100000", salt_size = "16" }
+implies_units = { salt_size = "bytes" }
+note = "jasypt 1.9.0, 1.9.2, 1.9.3: read from the constructor's body and the StandardByteDigester defaults; values a public method can change later are not implied"
+
+[[rule]]
+id = "lib.jose4j.JsonWebStructure.setAlgorithmHeaderValue.1"
+origin = "library-sources"
+symbols = ["org/jose4j/jwx/JsonWebStructure.setAlgorithmHeaderValue", "org/jose4j/jwe/JsonWebEncryption.setAlgorithmHeaderValue", "org/jose4j/jws/JsonWebSignature.setAlgorithmHeaderValue"]
+arity = 1
+note = "jose4j 0.9.3, 0.9.6; evidence: setHeader\\(HeaderParameterNames\\.ALGORITHM, alg\\)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg"
+
+[[rule]]
+id = "lib.jose4j.JsonWebEncryption.setEncryptionMethodHeaderParameter.1"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["org/jose4j/jwe/JsonWebEncryption.setEncryptionMethodHeaderParameter"]
+arity = 1
+note = "jose4j 0.9.3, 0.9.6; evidence: setHeader\\(HeaderParameterNames\\.ENCRYPTION_METHOD, enc\\)"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg"
+
+[[rule]]
+id = "lib.nimbus-jose-jwt.JWSHeader.init.1"
+origin = "library-sources"
+operation = "sign"
+symbols = ["com/nimbusds/jose/JWSHeader.<init>"]
+arity = 1
+note = "nimbus-jose-jwt 10.10, 9.37.3; evidence: @param alg\\s+The JWS algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg_static"
+
+[[rule]]
+id = "lib.nimbus-jose-jwt.JWSHeader.init.13"
+origin = "library-sources"
+operation = "sign"
+symbols = ["com/nimbusds/jose/JWSHeader.<init>"]
+arity = 13
+note = "nimbus-jose-jwt 10.10, 9.37.3; evidence: @param alg\\s+The JWS algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg_static"
+
+[[rule]]
+id = "lib.nimbus-jose-jwt.JWSHeader.init.14"
+origin = "library-sources"
+operation = "sign"
+symbols = ["com/nimbusds/jose/JWSHeader.<init>"]
+arity = 14
+note = "nimbus-jose-jwt 10.10, 9.37.3; evidence: @param alg\\s+The JWS algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg_static"
+
+[[rule]]
+id = "lib.nimbus-jose-jwt.JWSHeader$Builder.init.1"
+origin = "library-sources"
+operation = "sign"
+symbols = ["com/nimbusds/jose/JWSHeader$Builder.<init>"]
+arity = 1
+note = "nimbus-jose-jwt 10.10, 9.37.3; evidence: @param alg\\s+The JWS algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg_static"
+
+[[rule]]
+id = "lib.nimbus-jose-jwt.JWEHeader.init.2"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["com/nimbusds/jose/JWEHeader.<init>"]
+arity = 2
+note = "nimbus-jose-jwt 10.10, 9.37.3; evidence: @param alg\\s+The JWE algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg_static"
+
+[[rule]]
+id = "lib.nimbus-jose-jwt.JWEHeader.init.23"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["com/nimbusds/jose/JWEHeader.<init>"]
+arity = 23
+note = "nimbus-jose-jwt 10.10, 9.37.3; evidence: @param alg\\s+The JWE algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg_static"
+
+[[rule]]
+id = "lib.nimbus-jose-jwt.JWEHeader.init.26"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["com/nimbusds/jose/JWEHeader.<init>"]
+arity = 26
+note = "nimbus-jose-jwt 10.10; evidence: @param alg\\s+The JWE algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg_static"
+
+[[rule]]
+id = "lib.nimbus-jose-jwt.JWEHeader$Builder.init.2"
+origin = "library-sources"
+operation = "encrypt"
+symbols = ["com/nimbusds/jose/JWEHeader$Builder.<init>"]
+arity = 2
+note = "nimbus-jose-jwt 10.10, 9.37.3; evidence: @param alg\\s+The JWE algorithm"
+[[rule.param]]
+arg = 1
+field = "algorithm"
+decode = "jose_alg_static"
+
+[[rule]]
 id = "lib.spring-security-crypto.Argon2PasswordEncoder.init.5"
 origin = "library-sources"
 algorithm = "Argon2id"

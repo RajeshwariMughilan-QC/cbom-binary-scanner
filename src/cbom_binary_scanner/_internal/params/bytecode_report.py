@@ -58,6 +58,19 @@ def link_algorithms(facts: Sequence[Fact], findings: list[ParamFinding]) -> list
             continue
         for site in _sites(fact, "site"):
             algorithm.setdefault((finding.caller, site), finding.algorithm)
+    # A call on an object whose argument names the algorithm names the object's, when the call
+    # that made it named none (Jasypt: `new StandardPBEStringEncryptor()` then
+    # `enc.setAlgorithm("PBEWithMD5AndDES")`). Several names for one object: none (dossier 0033).
+    named: dict[tuple[str, int], set[str]] = {}
+    for finding in findings:
+        fact = by_call.get((finding.caller, finding.address))
+        if fact is None or finding.field != "algorithm" or finding.source != "argument":
+            continue
+        for site in _sites(fact, "receiver"):
+            named.setdefault((finding.caller, site), set()).add(finding.algorithm)
+    for key, names in named.items():
+        if len(names) == 1 and key not in algorithm:
+            algorithm[key] = next(iter(names))
     # An object passed into a call that has an algorithm belongs to it, unless it has its own:
     # `Cipher(algorithms.AES(k), modes.GCM(iv))` makes the GCM object's nonce AES's. After the
     # loop above, so an object's own algorithm always wins.

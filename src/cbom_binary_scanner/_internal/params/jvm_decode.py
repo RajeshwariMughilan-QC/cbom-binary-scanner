@@ -167,6 +167,14 @@ def static_jca_mode(values: Sequence[Value], rules: Any) -> list[Decoded]:
     return jca_mode(_static_strings(values), rules)
 
 
+def jose_alg_static(values: Sequence[Value], rules: Any) -> list[Decoded]:
+    """A JOSE algorithm constant (Nimbus `JWSAlgorithm.RS256`, which wraps "RS256"): named as
+    Python's `jose_alg` names the string."""
+    from cbom_binary_scanner._internal.params.python_decode import jose_alg
+
+    return jose_alg(_static_strings(values), rules)
+
+
 def static_jca_padding(values: Sequence[Value], rules: Any) -> list[Decoded]:
     """As `static_jca_mode`, the transformation's padding."""
     return jca_padding(_static_strings(values), rules)
@@ -248,6 +256,7 @@ JVM_DECODERS: dict[str, Callable[[Sequence[Value], Any], list[Decoded]]] = {
     "jca_hash_static": jca_hash_static,
     "static_jca_mode": static_jca_mode,
     "static_jca_padding": static_jca_padding,
+    "jose_alg_static": jose_alg_static,
     "jca_curve": jca_curve,
     "jca_tls_protocol": jca_tls_protocol,
     "jca_cipher_suites": jca_cipher_suites,

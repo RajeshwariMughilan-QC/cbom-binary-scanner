@@ -91,6 +91,64 @@ and `params/jvm_lib_tables_generated.json`.
   - `BCryptPasswordEncoder()`: `this(-1)`, where -1 means "default"; not interpreted.
   - `Pbkdf2PasswordEncoder` hash width.
 
+## B2. Done: Jasypt, Commons Crypto, Spongy Castle, Nimbus JOSE+JWT, jose4j (2026-11-12)
+
+Same method as B1: each library's sources are vendored at pinned releases with the release's
+licence (all Apache-2.0), and the rules are derived by `scripts/generate_jvm_param_rules_libs.py`.
+
+- **Jasypt** (1.9.0, 1.9.2, 1.9.3): configurable objects. From the sources, the generator reads:
+  - which field each setter assigns (`this.algorithm = algorithm;`);
+  - where the code uses that field: `SecretKeyFactory.getInstance(this.algorithm…)`,
+    `PBEParameterSpec(…, this.keyObtentionIterations)`, `MessageDigest.getInstance(this.algorithm)`,
+    `generateSalt(this.saltSizeBytes)`;
+  - each field's default (`= DEFAULT_ALGORITHM`, resolved);
+  - the classes whose setters only delegate (String / BigInteger / Pooled variants);
+  - the util classes whose constructors configure a core object.
+
+  How each kind of call is read:
+  - **Util classes** imply the defaults overridden by their literal setter calls:
+    - `BasicTextEncryptor`: PBEWithMD5AndDES, 1000 iterations.
+    - `StrongPasswordEncryptor`: SHA-256, 100,000 iterations, 16-byte salt.
+    - `Digester`: 1 iteration, no salt.
+
+    A value that a public method of the util class can change later is not implied.
+    `ConfigurablePasswordEncryptor` (with `setConfig`) therefore implies nothing.
+  - **A bare `new StandardPBEStringEncryptor()`** claims no default. It may be configured later,
+    elsewhere or by `setConfig`, so its rule only makes the object tracked.
+  - **Engine addition:** a call whose argument names the algorithm (`enc.setAlgorithm(...)`)
+    names the object's algorithm, so the object's other setters carry it. When an object is
+    given two different names, it gets neither.
+  - PBE salt size is not reported: the code overwrites it with the cipher's block size.
+- **Commons Crypto** (1.1.0, 1.2.0; 1.0.0 has no tagged licence): the `transformation` argument
+  of `CryptoCipherFactory.getCryptoCipher` and `Utils.getCipherInstance`, documented as
+  "algorithm/mode/padding". It is read as `Cipher.getInstance`'s is.
+- **Spongy Castle**: BouncyCastle with the package renamed to `org/spongycastle/`. The
+  lightweight-API tables now take both prefixes. A class compiled against
+  `com.madgag.spongycastle:core` 1.58.0.0 gives AES-GCM and HmacSHA256.
+- **Nimbus JOSE+JWT** (9.37.3, 10.10): the `JWSHeader` / `JWEHeader` constructors and their
+  nested `Builder`s, where the Javadoc says "`alg`: The JWS/JWE algorithm".
+  - The `JWSAlgorithm` / `JWEAlgorithm` constants (`RS256 = new JWSAlgorithm("RS256", …)`)
+    are read into the generated table, giving 39 constants.
+  - Names are given as Python's JOSE rules give them (`jose_alg`: RS256 → RSA-SHA-256).
+  - Not read: a JWE header's content encryption (`enc`). It shares the call with `alg`, and a
+    call site has a single algorithm field.
+- **jose4j** (0.9.3, 0.9.6): `setAlgorithmHeaderValue(alg)` →
+  `setHeader(HeaderParameterNames.ALGORITHM, alg)`, plus `setEncryptionMethodHeaderParameter`.
+  The setter is declared on `JsonWebStructure`, but compiled code names the subclass. The
+  generator reads `extends` and lists every subclass that does not redeclare it.
+- **Reader:** nested classes are read as `Outer$Inner`, with comments and strings masked;
+  superclasses come from `extends` and imports.
+- **Measured:** each library has a class compiled with javac against the real jar, and its d8
+  DEX build:
+
+  | Library | Sites |
+  |---|---|
+  | Jasypt | 15 |
+  | Commons Crypto | 2 |
+  | JOSE (Nimbus + jose4j) | 6 |
+
+  Class file and DEX agree on every site, with 0 wrong values and nothing unread.
+
 ## B. Plan
 
 The KB (`Java/crypto_api_spec/java_crypto_api_spec.csv`, commit `cd86e31`) was harvested from

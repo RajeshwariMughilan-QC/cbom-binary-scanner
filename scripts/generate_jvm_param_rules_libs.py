@@ -41,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import generate_c_param_rules as base
 
+from cbom_binary_scanner._internal.params.decode import decode as run_decoder
 from cbom_binary_scanner._internal.params.jvm_decode import jca_hash, jca_mode, jca_padding
 
 ROOT = base.ROOT
@@ -94,27 +95,75 @@ def _params(text: str) -> tuple[tuple[str, str], ...]:
     return tuple(out)
 
 
+def _masked(text: str) -> str:
+    """Comments and string literals as spaces, so positions still line up with `text`."""
+    return re.sub(
+        r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"',
+        lambda m: " " * len(m.group()),
+        text,
+        flags=re.S,
+    )
+
+
+def _class_spans(clean: str, cls: str) -> list[tuple[int, int, str]]:
+    """(start, end, internal name) of every class / enum / interface body in a file; a nested
+    one is `Outer$Inner`."""
+    masked = _masked(clean)
+    package = cls.rsplit("/", 1)[0]
+    spans: list[tuple[int, int, str]] = []
+    for d in re.finditer(r"(?<![\w.@])(?:class|enum|interface)\s+(\w+)[^;{]*\{", masked):
+        start = d.end() - 1
+        end = start + len(_body(masked, start))
+        parents = [s for s in spans if s[0] < start < s[1]]
+        parent = min(parents, key=lambda s: s[1] - s[0]) if parents else None
+        name = f"{parent[2]}${d.group(1)}" if parent else f"{package}/{d.group(1)}"
+        spans.append((start, end, name))
+    return spans
+
+
+def superclasses(files: dict[str, str]) -> dict[str, str]:
+    """Each vendored top-level class -> the class it `extends` (imported or same package)."""
+    out: dict[str, str] = {}
+    for cls, text in files.items():
+        masked = _masked(text)
+        simple = cls.rsplit("/", 1)[1]
+        m = re.search(rf"\bclass\s+{simple}\b(?:<[^{{]*?>)?\s+extends\s+([\w.]+)", masked)
+        if m is None:
+            continue
+        parent = m.group(1)
+        imported = re.search(rf"^import\s+([\w.]+\.{re.escape(parent)});", masked, re.M)
+        if imported:
+            out[cls] = imported.group(1).replace(".", "/")
+        elif "." in parent:
+            out[cls] = parent.replace(".", "/")
+        else:
+            out[cls] = f"{cls.rsplit('/', 1)[0]}/{parent}"
+    return out
+
+
 def read_members(sources: str) -> tuple[dict[str, str], list[Member]]:
-    """Every public constructor and method of every top-level class in a vendored sources file;
-    also each file's text by internal class name."""
+    """Every public constructor and method of every class (nested ones as `Outer$Inner`) in a
+    vendored sources file; also each file's text by internal class name."""
     files: dict[str, str] = {}
     members: list[Member] = []
     parts = re.split(r"^==== (\S+) ====\n", sources, flags=re.M)
     for path, text in zip(parts[1::2], parts[2::2], strict=True):
         cls = path.removesuffix(".java")
         files[cls] = text
-        simple = cls.rsplit("/", 1)[1]
         clean = _strip_comments(text)
+        spans = _class_spans(clean, cls)
         pattern = (
             r"(/\*\*(?:(?!\*/).)*\*/\s*)?(?:@\w+(?:\([^)]*\))?\s*)*public\s+(static\s+)?(?:final\s+)?"
             r"(?:<[^>]+>\s+)?(?:([\w.<>\[\], ?]+?)\s+)?(\w+)\s*\(([^)]*)\)\s*(?:throws [\w., ]+)?\{"
         )
         for m in re.finditer(pattern, clean, re.S):
             ret, name = m.group(3), m.group(4)
-            if ret is None and name != simple:
+            inside = [s for s in spans if s[0] < m.start(4) < s[1]]
+            owner = min(inside, key=lambda s: s[1] - s[0])[2] if inside else cls
+            if ret is None and name != owner.rsplit("/", 1)[1].rsplit("$", 1)[-1]:
                 continue  # neither a constructor of this class nor a method
             members.append(Member(
-                cls, "<init>" if ret is None else name, _params(m.group(5)),
+                owner, "<init>" if ret is None else name, _params(m.group(5)),
                 bool(m.group(2)), m.group(1) or "", _body(clean, m.end() - 1),
             ))  # fmt: skip
     return files, members
@@ -213,6 +262,8 @@ class Spec:
     presets: tuple[str, ...] = ()  # static factories whose body returns `new <cls>(literals...)`
     factories: tuple[str, ...] = ()  # the same, in another class: `pkg/Class.method`
     enums: tuple[str, ...] = ()  # nested enums whose constants wrap a string (`static_*`)
+    # classes whose `public static final X NAME = new X("string", ...)` constants wrap a string
+    constant_classes: tuple[str, ...] = ()
     extracts: tuple[Extract, ...] = ()
 
 
@@ -266,7 +317,54 @@ SPECS: tuple[Spec, ...] = (
                           r"Hex\.decode\(salt\), \d+, (\d+)\)", "password"),)),
 )  # fmt: skip
 
-_STATIC_DECODERS = frozenset({"jca_hash_static", "static_jca_mode", "static_jca_padding"})
+# Apache Commons Crypto: its factories take a JCA transformation ("AES/CBC/PKCS5Padding"),
+# read as `Cipher.getInstance`'s is (jvm_rules_pqca.toml): no operation, the same decoders.
+_COMMONS = "org/apache/commons/crypto/"
+_TRANSFORMATION = tuple(
+    Param("transformation", f, d)
+    for f, d in (("algorithm", "jca_algorithm"), ("mode", "jca_mode"), ("padding", "jca_padding"),
+                 ("hash_algorithm", "jca_hash"))
+)  # fmt: skip
+SPECS += (
+    Spec("commons-crypto", _COMMONS + "cipher/CryptoCipherFactory", "getCryptoCipher",
+         _TRANSFORMATION, "", "",
+         (r"@param transformation\s+algorithm/mode/padding",
+          r"@param transformation the name of the transformation, e\.g\.,")),
+    Spec("commons-crypto", _COMMONS + "utils/Utils", "getCipherInstance", _TRANSFORMATION, "", "",
+         (r"@param transformation the name of the transformation, e\.g\.,",
+          r"CryptoCipherFactory\.getCryptoCipher\(transformation")),
+)  # fmt: skip
+
+# JOSE (dossier 0033): the JWS / JWE `alg` a header is built with, named as Python's JOSE rules
+# name it (`jose_alg`). Nimbus passes constants (`JWSAlgorithm.RS256 = new JWSAlgorithm("RS256",
+# ...)`, read into the table); jose4j passes the string (`AlgorithmIdentifiers.RSA_USING_SHA256`
+# is a compile-time constant, inlined). A JWE header's content encryption (`enc`) has no field of
+# its own beside `alg` at the same call: not read (the dossier lists it).
+_NIMBUS = "com/nimbusds/jose/"
+_JOSE4J = "org/jose4j/"
+SPECS += (*(
+    Spec("nimbus-jose-jwt", _NIMBUS + cls, "<init>",
+         (Param("alg", "algorithm", "jose_alg_static", java_type=types),), "", op,
+         (rf"@param alg\s+The {kind} algorithm",),
+         constant_classes=(_NIMBUS + table,))
+    for cls, types, op, kind, table in (
+        ("JWSHeader", "JWSAlgorithm", "sign", "JWS", "JWSAlgorithm"),
+        ("JWSHeader$Builder", "JWSAlgorithm", "sign", "JWS", "JWSAlgorithm"),
+        ("JWEHeader", "JWEAlgorithm|Algorithm", "encrypt", "JWE", "JWEAlgorithm"),
+        ("JWEHeader$Builder", "JWEAlgorithm", "encrypt", "JWE", "JWEAlgorithm"),
+    )
+),
+    Spec("jose4j", _JOSE4J + "jwx/JsonWebStructure", "setAlgorithmHeaderValue",
+         (Param("alg", "algorithm", "jose_alg"),), "", "",
+         (r"setHeader\(HeaderParameterNames\.ALGORITHM, alg\)",)),
+    Spec("jose4j", _JOSE4J + "jwe/JsonWebEncryption", "setEncryptionMethodHeaderParameter",
+         (Param("enc", "algorithm", "jose_alg"),), "", "encrypt",
+         (r"setHeader\(HeaderParameterNames\.ENCRYPTION_METHOD, enc\)",)),
+)  # fmt: skip
+
+_STATIC_DECODERS = frozenset(
+    {"jca_hash_static", "static_jca_mode", "static_jca_padding", "jose_alg_static"}
+)
 
 
 # --------------------------------------------------------------------------- building
@@ -307,9 +405,11 @@ def _readable_as(decode: str, java_type: str, type_name: str) -> bool:
     """Whether a value of declared `type_name` could be read by `decode` (int decoders take
     integral constants; a static-field decoder takes its own enum only)."""
     if decode in _STATIC_DECODERS:
-        return type_name.rsplit(".", 1)[-1] == java_type
+        return type_name.rsplit(".", 1)[-1] in java_type.split("|")
     if decode in ("int", "kib_bytes", "pow2", "scrypt_memory"):
         return bool(_INTEGRAL.match(type_name))
+    if decode in ("jca_algorithm", "jca_hash", "jca_mode", "jca_padding", "jose_alg"):
+        return type_name == "String"
     raise ValueError(f"no declared-type check for decoder {decode!r}")
 
 
@@ -424,10 +524,41 @@ def _rules_for(
     presets: dict[str, dict[str, Any]] = {}
     extracted: dict[str, dict[str, str]] = {}
     simple = spec.cls.rsplit("/", 1)[1]
+    heirs: dict[str, list[str]] = {}
     for release, (files, members) in releases.items():
-        text = files.get(spec.cls)
+        text = files.get(spec.cls.split("$", 1)[0])  # a nested class is in its outer's file
         if text is None:
             continue
+        for constant_class in spec.constant_classes:
+            source = files.get(constant_class)
+            if source is None:
+                raise ValueError(f"{release}: {constant_class} not vendored")
+            simple_name = constant_class.rsplit("/", 1)[1]
+            found = re.findall(
+                rf"public\s+static\s+final\s+{simple_name}\s+(\w+)\s*=\s*new\s+{simple_name}"
+                rf'\(\s*"([^"]+)"',
+                source,
+            )
+            if not found:
+                raise ValueError(f"{release} {constant_class}: no constants read")
+            for constant, value in found:
+                key = f"{constant_class}.{constant}"
+                if tables.setdefault(key, value) != value:
+                    raise ValueError(f"{key}: {value!r} in {release}, {tables[key]!r} elsewhere")
+        if spec.member != "<init>":
+            # Subclasses that do not redeclare the method: compiled calls name the receiver's
+            # static type (`JsonWebSignature.setAlgorithmHeaderValue`), not the declaring class.
+            parents = superclasses(files)
+            for cls in parents:
+                chain, seen = cls, set()
+                while chain in parents and chain not in seen:
+                    seen.add(chain)
+                    chain = parents[chain]
+                    if chain == spec.cls:
+                        overrides = any(m.cls == cls and m.name == spec.member for m in members)
+                        if not overrides:
+                            heirs.setdefault(cls, []).append(release)
+                        break
         for pattern in spec.evidence:
             if not re.search(pattern, text):
                 raise ValueError(f"{release} {spec.cls}: evidence {pattern!r} not found")
@@ -494,9 +625,10 @@ def _rules_for(
                 if p.with_name:
                     entry["with_arg"] = positions[p.with_name][0]
                 params.append(entry)
+        symbols = [spec.cls, *sorted(heirs)]
         rule: dict[str, Any] = {
             "id": f"lib.{spec.library}.{simple}.{spec.member.strip('<>')}.{arity}",
-            "symbols": [f"{spec.cls}.{spec.member}"], "arity": arity,
+            "symbols": [f"{s}.{spec.member}" for s in symbols], "arity": arity,
             "algorithm": spec.algorithm, "operation": spec.operation, "param": params,
             "note": f"{spec.library} {', '.join(sorted(set(seen_in[arity])))}; evidence: "
                     + "; ".join(spec.evidence),
@@ -615,13 +747,287 @@ def _implied(
     return decoded[0] if len(decoded) == 1 else None
 
 
+# --------------------------------------------------------------------------- configurable objects
+#
+# A library object configured by setters (Jasypt: `enc.setAlgorithm("PBEWithMD5AndDES")`,
+# `enc.setKeyObtentionIterations(1000)`). From the sources: which field each setter assigns
+# (`this.algorithm = algorithm;`), where the code uses that field (the `uses` pattern), the
+# field's default (`private String algorithm = DEFAULT_ALGORITHM;`), the classes whose setters
+# only delegate to the core's (`this.byteEncryptor.setAlgorithm(algorithm)`), and the classes
+# whose constructors build one and call its setters (`BasicTextEncryptor`). A bare
+# `new StandardPBEStringEncryptor()` implies no default -- it may be configured later, elsewhere
+# or by `setConfig` -- its rule only makes the object tracked, so its setters' findings belong
+# to it. A configuring class's constructor implies a value only when nothing public on that
+# class can change it afterwards.
+
+
+@dataclass(frozen=True)
+class Setter:
+    method: str
+    params: tuple[Param, ...]  # each on the setter's one parameter, by the core's name for it
+    uses: str  # where the core's code uses the field (must match in every release)
+
+
+@dataclass(frozen=True)
+class Configurable:
+    library: str
+    core: str
+    wrappers: tuple[str, ...]  # classes whose setters delegate to the core's
+    setters: tuple[Setter, ...]
+    operation: str
+    configured_by: tuple[str, ...]  # classes whose constructors build and configure one
+
+
+JASYPT = "org/jasypt/"
+_PBE = JASYPT + "encryption/pbe/"
+_DIGEST = JASYPT + "digest/"
+CONFIGURABLES: tuple[Configurable, ...] = (
+    Configurable("jasypt", _PBE + "StandardPBEByteEncryptor",
+        tuple(_PBE + c for c in ("StandardPBEStringEncryptor", "StandardPBEBigIntegerEncryptor",
+                                 "StandardPBEBigDecimalEncryptor", "PooledPBEByteEncryptor",
+                                 "PooledPBEStringEncryptor", "PooledPBEBigIntegerEncryptor",
+                                 "PooledPBEBigDecimalEncryptor")),
+        (Setter("setAlgorithm", (Param("algorithm", "algorithm", "jca_algorithm"),
+                                 Param("algorithm", "hash_algorithm", "jca_hash")),
+                r"SecretKeyFactory\.getInstance\(\s*this\.algorithm"),
+         Setter("setKeyObtentionIterations",
+                (Param("keyObtentionIterations", "iterations", "int"),),
+                r"PBEParameterSpec\(\w+(?:\.\w+)?, this\.keyObtentionIterations\)"
+                r"|\{salt, this\.keyObtentionIterations")),
+        "encrypt",
+        tuple(JASYPT + "util/text/" + c
+              for c in ("BasicTextEncryptor", "StrongTextEncryptor", "AES256TextEncryptor"))),
+    Configurable("jasypt", _DIGEST + "StandardByteDigester",
+        tuple(_DIGEST + c for c in ("StandardStringDigester", "PooledByteDigester",
+                                    "PooledStringDigester")),
+        (Setter("setAlgorithm", (Param("algorithm", "algorithm", "jca_algorithm"),),
+                r"MessageDigest\.getInstance\(this\.algorithm\)"),
+         Setter("setIterations", (Param("iterations", "iterations", "int"),),
+                r"i < \(this\.iterations - 1\)"),
+         Setter("setSaltSizeBytes", (Param("saltSizeBytes", "salt_size", "int", "bytes"),),
+                r"generateSalt\(this\.saltSizeBytes\)")),
+        "digest",
+        tuple(JASYPT + c for c in ("util/password/BasicPasswordEncryptor",
+                                   "util/password/StrongPasswordEncryptor",
+                                   "util/password/ConfigurablePasswordEncryptor",
+                                   "util/digest/Digester"))),
+)  # fmt: skip
+
+
+def _java_value(text: str, constants: dict[str, str], depth: int = 0) -> int | str | None:
+    """A string literal, an int expression, or a constant resolving to one; else None."""
+    t = text.strip()
+    if m := re.fullmatch(r'"([^"\\]*)"', t):
+        return m.group(1)
+    if t in constants and depth < 5:
+        return _java_value(constants[t], constants, depth + 1)
+    value = _literal(t)
+    return value if isinstance(value, int) else None
+
+
+def _instance_fields(text: str) -> dict[str, str]:
+    """A class's instance fields with an initializer, name -> initializer text."""
+    return dict(re.findall(r"private\s+(?:final\s+)?[\w<>\[\]]+\s+(\w+)\s*=\s*([^;]+);", text))
+
+
+def _decoded(p: Param, value: int | str) -> str | int | None:
+    """What the scanner's own decoder makes of a value the code fixes."""
+    raw: dict[str, object] = {"int": value} if isinstance(value, int) else {"str": value}
+    out = run_decoder(p.decode, [raw], None)  # type: ignore[arg-type]
+    return out[0] if len(out) == 1 else None
+
+
+def _one_param(m: Member, setter: Setter, where: str) -> str:
+    if len(m.params) != 1:
+        raise ValueError(f"{where}: {setter.method} takes {m.params}")
+    type_name, name = m.params[0]
+    for p in setter.params:
+        if not _readable_as(p.decode, p.java_type, type_name):
+            raise ValueError(f"{where}: {setter.method}({type_name}) is not read by {p.decode}")
+    return name
+
+
+def _configurable_rules(
+    c: Configurable, releases: dict[str, tuple[dict[str, str], list[Member]]]
+) -> list[dict[str, Any]]:
+    simple = {cls: cls.rsplit("/", 1)[1] for cls in (c.core, *c.wrappers, *c.configured_by)}
+    setters = {s.method: s for s in c.setters}
+    defaults: dict[str, dict[str, object]] = {}  # setter -> release -> default value
+    has_setter: dict[tuple[str, str], list[str]] = {}  # (class, setter) -> releases
+    constructors: dict[tuple[str, int], dict[str, Any]] = {}  # (class, arity) -> release -> read
+    for release, (files, members) in releases.items():
+        core_text = files.get(c.core)
+        if core_text is None:
+            raise ValueError(f"{release}: {c.core} not vendored")
+        fields, constants = _instance_fields(core_text), _constants(core_text)
+        for s in c.setters:
+            own = [m for m in members if m.cls == c.core and m.name == s.method]
+            if len(own) != 1:
+                raise ValueError(f"{release} {c.core}: {len(own)} {s.method}")
+            name = _one_param(own[0], s, f"{release} {c.core}")
+            if any(p.name != name for p in s.params):
+                raise ValueError(f"{release} {c.core}.{s.method}: parameter is {name!r}")
+            assigned = re.search(rf"this\.(\w+)\s*=\s*{name}\s*;", own[0].body)
+            if assigned is None:
+                raise ValueError(f"{release} {c.core}.{s.method}: assigns no field")
+            if not re.search(s.uses, core_text):
+                raise ValueError(f"{release} {c.core}: {s.uses!r} not found")
+            initial = fields.get(assigned.group(1))
+            value = _java_value(initial, constants) if initial is not None else None
+            defaults.setdefault(s.method, {})[release] = value
+            has_setter.setdefault((c.core, s.method), []).append(release)
+        made = "|".join(re.escape(simple[x]) for x in (c.core, *c.wrappers))
+        for cls in (*c.wrappers, *c.configured_by):
+            text = files.get(cls)
+            if text is None:
+                continue  # not in this release (Pooled*: 1.9.2+)
+            for s in c.setters:
+                for m in (m for m in members if m.cls == cls and m.name == s.method):
+                    name = _one_param(m, s, f"{release} {cls}")
+                    if not re.search(rf"\.{s.method}\(\s*{name}\s*\)", m.body):
+                        raise ValueError(f"{release} {cls}.{s.method}: does not delegate")
+                    if not re.search(rf"new\s+(?:{made})\s*\(", text):
+                        raise ValueError(f"{release} {cls}: makes no {c.core}")
+                    has_setter.setdefault((cls, s.method), []).append(release)
+        for cls in c.configured_by:
+            for m in (m for m in members if m.cls == cls and m.name == "<init>"):
+                read = _constructor_reads(
+                    m, members, files.get(cls, ""), made, c, defaults, release
+                )
+                if read is not None:
+                    key = (cls, len(m.params))
+                    seen = constructors.setdefault(key, {}).setdefault(release, read)
+                    if seen != read:
+                        raise ValueError(f"{release} {cls}: overloads of one arity differ")
+    for cls in (*c.wrappers, *c.configured_by):
+        if not any(cls in files for files, _ in releases.values()):
+            raise ValueError(f"{cls}: in no vendored release")
+    rules: list[dict[str, Any]] = []
+    for cls in (c.core, *c.wrappers):
+        if any(cls in files for files, _ in releases.values()):
+            rules.append({
+                "id": f"lib.{c.library}.{simple[cls]}.init", "symbols": [f"{cls}.<init>"],
+                "operation": c.operation,
+                "note": f"{c.library}: tracked so its setters' findings belong to the object; "
+                        "no default implied (it may be configured later or by setConfig)",
+            })  # fmt: skip
+    for (cls, method), seen_in in sorted(has_setter.items()):
+        s = setters[method]
+        rules.append({
+            "id": f"lib.{c.library}.{simple[cls]}.{method}", "symbols": [f"{cls}.{method}"],
+            "arity": 1, "operation": c.operation,
+            "param": [_param_entry(p, 1) for p in s.params],
+            "note": f"{c.library} {', '.join(sorted(set(seen_in)))}; field used: {s.uses}",
+        })  # fmt: skip
+    for (cls, arity), per_release in sorted(constructors.items()):
+        values = list(per_release.values())
+        if any(v != values[0] for v in values):
+            raise ValueError(f"{cls} ({arity}): differs between releases {per_release}")
+        rule = _constructor_rule(c, cls, simple[cls], arity, values[0], sorted(per_release))
+        if rule is not None:
+            rules.append(rule)
+    return rules
+
+
+def _param_entry(p: Param, arg: int) -> dict[str, Any]:
+    entry: dict[str, Any] = {"arg": arg, "field": p.field, "decode": p.decode}
+    if p.unit:
+        entry["unit"] = p.unit
+    return entry
+
+
+def _constructor_reads(
+    m: Member,
+    members: list[Member],
+    text: str,
+    made: str,
+    c: Configurable,
+    defaults: dict[str, dict[str, object]],
+    release: str,
+) -> dict[str, Any] | None:
+    """What a configuring constructor fixes: per setter, a value (the core's default, or the
+    literal it passes), a position (it passes its own parameter), or nothing (unread / can be
+    changed later through the class)."""
+    new = re.search(rf"this\.(\w+)\s*=\s*new\s+(?:{made})\s*\(\s*\)", m.body)
+    if new is None:
+        return None
+    var = new.group(1)
+    public = [o for o in members if o.cls == m.cls and o.name != "<init>"]
+    changeable = {
+        call for o in public for call in re.findall(rf"this\.{var}\.(set\w+)\s*\(", o.body)
+    }
+    configurable_later = "setConfig" in changeable
+    own = {name: i + 1 for i, (_, name) in enumerate(m.params)}
+    constants = _constants(text)
+    values: dict[str, object] = {s.method: defaults[s.method][release] for s in c.setters}
+    explicit: set[str] = set()
+    positions: dict[str, int] = {}
+    for call in re.finditer(rf"this\.{var}\.(set\w+)\s*\(", m.body):
+        method = call.group(1)
+        if method not in values:
+            continue
+        args = _call_args(m.body[call.start() :], f"this.{var}.{method}")
+        if args is None or len(args) != 1:
+            values[method] = None
+            continue
+        explicit.add(method)
+        if args[0] in own:
+            positions[method] = own[args[0]]
+            values[method] = None
+        else:
+            values[method] = _java_value(args[0], constants)
+    fixed = {
+        method: value
+        for method, value in values.items()
+        if value is not None
+        and method not in changeable
+        and (method in explicit or not configurable_later)
+    }
+    return {"fixed": fixed, "positions": positions}
+
+
+def _constructor_rule(
+    c: Configurable, cls: str, simple: str, arity: int, read: dict[str, Any], seen: list[str]
+) -> dict[str, Any] | None:
+    setters = {s.method: s for s in c.setters}
+    rule: dict[str, Any] = {"implies": {}, "implies_units": {}, "param": []}
+    for method, value in sorted(read["fixed"].items()):
+        for p in setters[method].params:
+            decoded = _decoded(p, value)
+            if decoded is None:
+                continue
+            if p.field == "algorithm":
+                rule["algorithm"] = str(decoded)
+            else:
+                rule["implies"][p.field] = str(decoded)
+                if p.unit:
+                    rule["implies_units"][p.field] = p.unit
+    for method, position in sorted(read["positions"].items()):
+        rule["param"] += [_param_entry(p, position) for p in setters[method].params]
+    if not (rule["implies"] or rule["param"] or "algorithm" in rule):
+        return None
+    for key in ("implies", "implies_units", "param"):
+        if not rule[key]:
+            del rule[key]
+    rule.update({
+        "id": f"lib.{c.library}.{simple}.init.{arity}", "symbols": [f"{cls}.<init>"],
+        "arity": arity, "operation": c.operation,
+        "note": f"{c.library} {', '.join(seen)}: read from the constructor's body and the "
+                f"{c.core.rsplit('/', 1)[1]} defaults; values a public method can change later "
+                "are not implied",
+    })  # fmt: skip
+    return rule
+
+
 def render(rules: list[dict[str, Any]]) -> str:
     lines = ["# GENERATED by scripts/generate_jvm_param_rules_libs.py from vendor/*-sources (the",
              "# libraries' own declarations and code; dossier 0033). Do not edit.", ""]  # fmt: skip
     keys = ("algorithm", "operation", "symbols", "arity", "implies", "implies_units", "note")
     for rule in rules:
         lines += ["[[rule]]", f"id = {base._toml_value(rule['id'])}", 'origin = "library-sources"']
-        lines += [f"{k} = {base._toml_value(rule[k])}" for k in keys if k in rule]
+        lines += [
+            f"{k} = {base._toml_value(rule[k])}" for k in keys if rule.get(k) not in (None, "")
+        ]
         for p in rule.get("param", []):
             lines.append("[[rule.param]]")
             lines.extend(f"{k} = {base._toml_value(v)}" for k, v in p.items())
@@ -632,12 +1038,14 @@ def render(rules: list[dict[str, Any]]) -> str:
 def build() -> tuple[str, str]:
     rules: list[dict[str, Any]] = []
     tables: dict[str, str] = {}
-    for library in sorted({s.library for s in SPECS}):
+    for library in sorted({s.library for s in SPECS} | {c.library for c in CONFIGURABLES}):
         root = base._latest(f"{library}-sources")
         releases = {d.name: read_members((d / "sources.java").read_text(encoding="utf-8"))
                     for d in sorted(root.iterdir()) if (d / "sources.java").is_file()}  # fmt: skip
         for spec in (s for s in SPECS if s.library == library):
             rules += _rules_for(spec, releases, tables)
+        for c in (c for c in CONFIGURABLES if c.library == library):
+            rules += _configurable_rules(c, releases)
     table_text = json.dumps(
         {
             "_generated_by": "scripts/generate_jvm_param_rules_libs.py (dossier 0033)",

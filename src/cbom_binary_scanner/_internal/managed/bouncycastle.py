@@ -19,7 +19,9 @@ callers skip them (`is_bouncycastle_jvm_class`, `is_bouncycastle_namespace`).
 
 from __future__ import annotations
 
-JVM_PACKAGE_PREFIX = "org/bouncycastle/"
+# Spongy Castle (com.madgag.spongycastle, for old Android) is BouncyCastle with the package
+# renamed org.bouncycastle -> org.spongycastle: the same classes, so the same tables.
+JVM_PACKAGE_PREFIXES = ("org/bouncycastle/", "org/spongycastle/")
 DOTNET_NAMESPACE_PREFIX = "Org.BouncyCastle"
 STATIC_FACTORY = "newInstance"
 
@@ -165,7 +167,7 @@ def _simple(name: str) -> str:
 
 
 def is_bouncycastle_jvm_class(internal_name: str) -> bool:
-    return internal_name.startswith(JVM_PACKAGE_PREFIX)
+    return internal_name.startswith(JVM_PACKAGE_PREFIXES)
 
 
 def is_bouncycastle_namespace(namespace: str) -> bool:

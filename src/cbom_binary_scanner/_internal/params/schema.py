@@ -211,6 +211,7 @@ DECODERS = frozenset(
         "jca_hash_static",  # an enum constant (getstatic) named like jca_hash reads: its hash
         "static_jca_mode",  # an enum constant wrapping a transformation (generated table)
         "static_jca_padding",  # ... its padding
+        "jose_alg_static",  # a JOSE algorithm constant (JWSAlgorithm.RS256) -> as jose_alg
         "jca_curve",  # "secp256r1" -> P-256
         "jca_tls_protocol",  # "TLSv1.3" -> TLS 1.3
         "jca_cipher_suites",  # JSSE suite names, as written

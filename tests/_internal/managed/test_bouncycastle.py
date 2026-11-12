@@ -56,6 +56,24 @@ def test_namespace_and_package_predicates() -> None:
     assert bc.is_bouncycastle_namespace("Org.BouncyCastle.Crypto.Engines")
     assert bc.is_bouncycastle_namespace("Org.BouncyCastle")
     assert not bc.is_bouncycastle_namespace("Org.BouncyCastleX")
+    # Spongy Castle: BouncyCastle repackaged as org.spongycastle (dossier 0033)
+    assert bc.is_bouncycastle_jvm_class("org/spongycastle/crypto/engines/AESEngine")
+
+
+def test_spongy_castle_lightweight_api_end_to_end() -> None:
+    """A class compiled against com.madgag.spongycastle:core 1.58.0.0 (java_src/SpongyUsage)."""
+    import logging
+    import tempfile
+    from pathlib import Path
+
+    from cbom_binary_scanner._internal import pipeline
+
+    path = Path(__file__).resolve().parents[2] / "fixtures/managed/java_classes/SpongyUsage.class"
+    result = pipeline.scan_artifact(
+        path, logger=logging.getLogger("test"), temp_dir_factory=tempfile.TemporaryDirectory
+    )
+    found = [(hypothesis_name(e.hypothesis), e.parameters.mode) for e in result.evidence]
+    assert found == [("AES", "GCM"), ("HmacSHA256", None)]
 
 
 def test_tracked_jvm_classes_keeps_only_known_bouncycastle_types() -> None:

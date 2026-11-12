@@ -19,7 +19,10 @@ import pytest
 
 from cbom_binary_scanner._internal import pipeline
 from cbom_binary_scanner._internal.cbom.parameters import call_sites
+from cbom_binary_scanner._internal.params.apply import apply_rules
+from cbom_binary_scanner._internal.params.bytecode_report import link_algorithms
 from cbom_binary_scanner._internal.params.jvm_decode import jca_hash_static
+from cbom_binary_scanner._internal.params.rules import load_rules
 
 REPO = Path(__file__).resolve().parents[3]
 CLASS = REPO / "tests" / "fixtures" / "managed" / "java_classes" / "SpringPasswords.class"
@@ -154,8 +157,84 @@ EXPECTED: dict[tuple[str, str], tuple[str, dict[str, list[object]]]] = {
 }  # fmt: skip
 
 
-@pytest.mark.parametrize("path", [CLASS, DEX], ids=["class", "dex"])
-def test_spring_password_encoders_report_the_values_passed(path: Path) -> None:
+JASYPT: dict[tuple[str, str], tuple[str, dict[str, list[object]]]] = {
+    # util classes: the constructor configures a core object; the core's defaults otherwise
+    ("basicText", "BasicTextEncryptor.<init>"): (
+        "PBEWithMD5AndDES", {"hash_algorithm": ["MD5"], "iterations": [1000]},
+    ),
+    ("strongText", "StrongTextEncryptor.<init>"): (
+        "PBEWithMD5AndTripleDES", {"hash_algorithm": ["MD5"], "iterations": [1000]},
+    ),
+    ("aes256Text", "AES256TextEncryptor.<init>"): (
+        "PBEWithHMACSHA512AndAES_256", {"hash_algorithm": ["SHA-512"], "iterations": [1000]},
+    ),
+    ("basicPassword", "BasicPasswordEncryptor.<init>"): (
+        "MD5", {"iterations": [1000], "salt_size": [8]},
+    ),
+    ("strongPassword", "StrongPasswordEncryptor.<init>"): (
+        "SHA-256", {"iterations": [100000], "salt_size": [16]},
+    ),
+    # Digester: iterations / salt fixed by its constants; the algorithm can be set later, so it
+    # is the argument's, or the setter's -- passed to the object's other findings
+    ("utilDigesterNamed", "Digester.<init>"): ("SHA-384", {"iterations": [1], "salt_size": [0]}),
+    ("utilDigesterSet", "Digester.<init>"): ("SHA-256", {"iterations": [1], "salt_size": [0]}),
+    ("utilDigesterSet", "Digester.setAlgorithm"): ("SHA-256", {}),
+    ("configurablePassword", "ConfigurablePasswordEncryptor.setAlgorithm"): ("SHA-1", {}),
+    # core objects configured by setters: setAlgorithm names the object's algorithm
+    ("configuredPbe", "StandardPBEStringEncryptor.setAlgorithm"): (
+        "PBEWithHMACSHA256AndAES_128", {"hash_algorithm": ["SHA-256"]},
+    ),
+    ("configuredPbe", "StandardPBEStringEncryptor.setKeyObtentionIterations"): (
+        "PBEWithHMACSHA256AndAES_128", {"iterations": [5000]},
+    ),
+    ("pooledPbe", "PooledPBEStringEncryptor.setAlgorithm"): (
+        "PBEWithSHA1AndDESede", {"hash_algorithm": ["SHA-1"]},
+    ),
+    ("digester", "StandardStringDigester.setAlgorithm"): ("SHA-512", {}),
+    ("digester", "StandardStringDigester.setIterations"): ("SHA-512", {"iterations": [50000]}),
+    ("digester", "StandardStringDigester.setSaltSizeBytes"): ("SHA-512", {"salt_size": [32]}),
+    # `unconfiguredPbe`: no site -- a bare StandardPBEStringEncryptor claims no default
+}  # fmt: skip
+
+COMMONS: dict[tuple[str, str], tuple[str, dict[str, list[object]]]] = {
+    # the transformation, read as Cipher.getInstance's is
+    ("ctr", "CryptoCipherFactory.getCryptoCipher"): ("AES", {"mode": ["CTR"], "padding": ["none"]}),
+    ("cbc", "Utils.getCipherInstance"): ("AES", {"mode": ["CBC"], "padding": ["PKCS7"]}),
+}
+
+JOSE: dict[tuple[str, str], tuple[str, dict[str, list[object]]]] = {
+    # named as Python's JOSE rules name them (jose_alg); a JWE header's `enc` is not read
+    ("nimbusRs256", "JWSHeader.<init>"): ("RSA-SHA-256", {}),
+    ("nimbusBuilderEs256", "JWSHeader$Builder.<init>"): ("ECDSA-P-256-SHA-256", {}),
+    ("nimbusJwe", "JWEHeader.<init>"): ("RSA-OAEP-SHA-256", {}),
+    # jose4j: inherited setter, called through the subclass; inlined string constants
+    ("jose4jPs256", "JsonWebSignature.setAlgorithmHeaderValue"): ("RSA-PSS-SHA-256", {}),
+    ("jose4jJwe", "JsonWebEncryption.setAlgorithmHeaderValue"): ("AES-256-KW", {}),
+    ("jose4jJwe", "JsonWebEncryption.setEncryptionMethodHeaderParameter"): (
+        "AES-128-CBC-HMAC-SHA-256",
+        {},
+    ),
+}
+
+FIXTURES = REPO / "tests" / "fixtures"
+CASES = [
+    (CLASS, EXPECTED),
+    (DEX, EXPECTED),
+    (FIXTURES / "managed" / "java_classes" / "JasyptUsage.class", JASYPT),
+    (FIXTURES / "native" / "jasypt_usage.dex", JASYPT),
+    (FIXTURES / "managed" / "java_classes" / "CommonsCryptoUsage.class", COMMONS),
+    (FIXTURES / "native" / "commons_crypto_usage.dex", COMMONS),
+    (FIXTURES / "managed" / "java_classes" / "JoseUsage.class", JOSE),
+    (FIXTURES / "native" / "jose_usage.dex", JOSE),
+]
+
+
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    CASES,
+    ids=[f"{p.stem}-{p.suffix[1:]}" for p, _ in CASES],
+)
+def test_library_calls_report_the_values_passed(path: Path, expected: dict[Any, Any]) -> None:
     result = pipeline.scan_artifact(
         path, logger=logging.getLogger("test"), temp_dir_factory=tempfile.TemporaryDirectory
     )
@@ -167,5 +246,73 @@ def test_spring_password_encoders_report_the_values_passed(path: Path) -> None:
         )
         for s in call_sites(reports)
     }
-    assert got == EXPECTED
+    assert got == expected
     assert [u.symbol for r in reports for u in r.unclassified] == []
+
+
+def _fact(callee: str, address: str, *args: list[dict[str, object]], **extra: object) -> Any:
+    return {"caller": "C.m", "callee": callee, "address": address, "args": list(args), **extra}
+
+
+def test_a_setter_names_its_object_algorithm_only_when_it_names_one() -> None:
+    enc = "org/jasypt/encryption/pbe/StandardPBEStringEncryptor"
+
+    def iterations_algorithm(*names: str) -> str:
+        facts = [_fact(f"{enc}.<init>", "1", site=[1])]
+        facts += [
+            _fact(f"{enc}.setAlgorithm", str(10 + i), [{"str": n}], receiver=[1])
+            for i, n in enumerate(names)
+        ]
+        facts.append(_fact(f"{enc}.setKeyObtentionIterations", "20", [{"int": 4000}], receiver=[1]))
+        findings = link_algorithms(facts, apply_rules(facts, load_rules("jvm")))
+        (found,) = [f for f in findings if f.field == "iterations"]
+        return found.algorithm
+
+    assert iterations_algorithm("PBEWithMD5AndDES") == "PBEWithMD5AndDES"
+    assert iterations_algorithm("PBEWithMD5AndDES", "PBEWithSHA1AndDESede") == ""  # two: none
+    assert iterations_algorithm() == ""  # no setter: no default claimed
+
+
+def test_a_configuring_constructor_implies_only_what_cannot_change_later() -> None:
+    g = _generator()
+    c = g.CONFIGURABLES[1]  # the digester
+    core = g.Member(c.core, "setAlgorithm", (("String", "algorithm"),), False, "", "")
+    util = "p/Util"
+    ctor = g.Member(
+        util,
+        "<init>",
+        (),
+        False,
+        "",
+        "{ this.d = new StandardByteDigester(); this.d.setIterations(7); }",
+    )
+    setter = g.Member(util, "setIterations", (("int", "n"),), False, "",
+                      "{ this.d.setIterations(n); }")  # fmt: skip
+    defaults = {"setAlgorithm": {"r": "MD5"}, "setIterations": {"r": 1000},
+                "setSaltSizeBytes": {"r": 8}}  # fmt: skip
+    made = "StandardByteDigester"
+    read = g._constructor_reads(ctor, [core, ctor], "", made, c, defaults, "r")
+    assert read["fixed"] == {"setAlgorithm": "MD5", "setIterations": 7, "setSaltSizeBytes": 8}
+    read = g._constructor_reads(ctor, [core, ctor, setter], "", made, c, defaults, "r")
+    assert "setIterations" not in read["fixed"]  # a public setter can change it
+
+
+def test_the_reader_names_nested_classes_and_finds_superclasses() -> None:
+    g = _generator()
+    source = """==== a/b/Outer.java ====
+package a.b;
+/** The class names below are in a comment: class Fake { */
+public class Outer extends Base {
+    public Outer(int size) { this.s = "class Nope {"; }
+    public static class Builder {
+        public Builder(final Alg alg) { }
+        public Builder keyID(String id) { return this; }
+    }
+}
+"""
+    files, members = g.read_members(source)
+    found = {(m.cls, m.name, m.params) for m in members}
+    assert ("a/b/Outer", "<init>", (("int", "size"),)) in found
+    assert ("a/b/Outer$Builder", "<init>", (("Alg", "alg"),)) in found
+    assert ("a/b/Outer$Builder", "keyID", (("String", "id"),)) in found
+    assert g.superclasses(files) == {"a/b/Outer": "a/b/Base"}
