@@ -116,3 +116,37 @@ def _script(name: str) -> Any:
 
 def test_generated_js_rules_are_current() -> None:
     assert _script("generate_js_param_rules").main(["--check"]) == 0
+
+
+def test_bundler_require_forms_name_the_module() -> None:
+    calls = _calls(
+        """
+        var __require = import.meta.require;
+        var a = __require("crypto");
+        var b = import.meta.require("node:crypto");
+        var c = module.require("crypto");
+        a.createHash("sha256"); b.createHash("sha384"); c.createHash("sha512");
+        """
+    )
+    assert [(c, a) for c, a, _ in calls] == [
+        ("crypto.createHash", [[{"str": "sha256"}]]),
+        ("crypto.createHash", [[{"str": "sha384"}]]),
+        ("crypto.createHash", [[{"str": "sha512"}]]),
+    ]
+
+
+def test_a_function_written_before_the_var_it_reads() -> None:
+    """Bundlers hoist functions above the `var`s they read; by the time a call runs, a name
+    assigned once holds its value. One assigned twice stays unknown."""
+    calls = _calls(
+        """
+        function f() { crypto.generateKeyPairSync("rsa", { modulusLength: BITS }); g(TWICE); }
+        var crypto = require("crypto");
+        var BITS = 1024 * 3;
+        var TWICE = 1; TWICE = 2;
+        function g(x) { crypto.createHash(x); }
+        """
+    )
+    assert calls[0] == ("crypto.generateKeyPairSync", [[{"str": "rsa"}], []],
+                        {"2.modulusLength": [{"int": 3072}]})  # fmt: skip
+    assert ("crypto.createHash", [[]], {}) in calls

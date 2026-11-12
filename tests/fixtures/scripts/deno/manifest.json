@@ -1,0 +1,60 @@
+{
+ "web-1.45.5-linux.cut": {
+  "deno": "1.45.5",
+  "build": "deno compile --output d main.ts (tests/fixtures/scripts/deno/web)",
+  "binary_bytes": 83514657,
+  "binary_sha256": "62d5c526773d444a53d39e473cb7f89235fbd68084f6b61a4695239be9cff4ba",
+  "cut_from": 83511856,
+  "cut_to": 83514657
+ },
+ "web-1.46.3-linux.cut": {
+  "deno": "1.46.3",
+  "build": "deno compile --output d main.ts (tests/fixtures/scripts/deno/web)",
+  "binary_bytes": 86682467,
+  "binary_sha256": "52eca0acd6081aa6e00fecd79315e07ac90b1d8d9019bb44bc981a860e1fe78b",
+  "cut_from": 86679664,
+  "cut_to": 86682455
+ },
+ "web-2.0.0-linux.cut": {
+  "deno": "2.0.0",
+  "build": "deno compile --output d main.ts (tests/fixtures/scripts/deno/web)",
+  "binary_bytes": 87165785,
+  "binary_sha256": "65fc77a94f0743bc0c36bc30389f6da1dfee08b5f30e165c35ebadf5c3366b0d",
+  "cut_from": 87163056,
+  "cut_to": 87165773
+ },
+ "web-2.1.4-linux.cut": {
+  "deno": "2.1.4",
+  "build": "deno compile --output d main.ts (tests/fixtures/scripts/deno/web)",
+  "binary_bytes": 90501517,
+  "binary_sha256": "fd2b263a9e0fb8fff847107e7ee17aeeed0b94c8da8504eb3a386dc2fc448fc1",
+  "cut_from": 90498056,
+  "cut_to": 90501505
+ },
+ "web-2.2.0-linux.cut": {
+  "deno": "2.2.0",
+  "build": "deno compile --output d main.ts (tests/fixtures/scripts/deno/web)",
+  "binary_bytes": 79359623,
+  "binary_sha256": "41c2c361580ebbd1b17b6deed304baa9b15d7cbe0bc14f2319c60902b6b8335e",
+  "cut_from": 79356592,
+  "cut_to": 79359611
+ },
+ "web-2.9.8-linux.cut": {
+  "deno": "2.9.8",
+  "build": "deno compile --output d main.ts (tests/fixtures/scripts/deno/web)",
+  "binary_bytes": 104995576,
+  "binary_sha256": "b6652251c2f942da8314d8be40af9ef18676bca7347f4d5204a0ca18e07cc661",
+  "cut_from": 104989370,
+  "cut_to": 104992759
+ },
+ "runtime-2.9.8.window": {
+  "deno": "2.9.8",
+  "build": "4 KiB of the runtime around its first `d3n0l4nd` (web-2.9.8 binary)",
+  "binary_sha256": "b6652251c2f942da8314d8be40af9ef18676bca7347f4d5204a0ca18e07cc661",
+  "cut_from": 4242624
+ },
+ "web-2.9.8-linux.head": {
+  "deno": "2.9.8",
+  "build": "the first 64 bytes (ELF header) of the same binary"
+ }
+}

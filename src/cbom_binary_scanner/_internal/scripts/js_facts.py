@@ -54,6 +54,8 @@ Fact = dict[str, object]
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
 _MAX_DEPTH = 400  # nesting the walk follows; deeper (generated) code is cut, not crashed on
 _GLOBAL_PREFIXES = ("window.", "self.", "globalThis.", "global.")
+_REQUIRE_FORMS = ("require", "import", "import.meta.require", "module.require")
+_REQUIRE = "<require>"  # a Binding.callee: the name is a require function
 _FUNCTIONS = frozenset({
     "function_declaration", "function_expression", "function", "arrow_function",
     "method_definition", "generator_function_declaration", "generator_function",
@@ -94,6 +96,7 @@ class _Scope:
     name: str  # the caller label of the function this scope is
     counts: dict[str, int] = field(default_factory=dict)  # assignments per name
     names: dict[str, Binding] = field(default_factory=dict)
+    declarators: list[tree_sitter.Node] = field(default_factory=list)  # in source order
 
     def lookup(self, name: str) -> Binding | None:
         scope: _Scope | None = self
@@ -198,6 +201,7 @@ class _Walker:
             if child.type in _FUNCTIONS:
                 continue  # its own scope, counted when entered
             if child.type == "variable_declarator":
+                scope.declarators.append(child)
                 for name in self._pattern_names(child.child_by_field_name("name")):
                     scope.counts[name] = scope.counts.get(name, 0) + 1
             elif child.type in ("assignment_expression", "augmented_assignment_expression"):
@@ -312,13 +316,23 @@ class _Walker:
 
     # --- names --------------------------------------------------------------------------------
 
-    def _require(self, node: tree_sitter.Node) -> str:
+    def _is_require(self, fn: tree_sitter.Node, scope: _Scope) -> bool:
+        """`require`, `import()`, `import.meta.require` / `module.require`, or a name bound
+        once to one of them (a bundler's `var __require = import.meta.require`)."""
+        if _text(fn) in _REQUIRE_FORMS:
+            return True
+        if fn.type == "identifier":
+            binding = scope.lookup(_text(fn))
+            return binding is not None and binding.callee == _REQUIRE
+        return False
+
+    def _require(self, node: tree_sitter.Node, scope: _Scope) -> str:
         """`require("crypto")` / `import("node:crypto")` -> "crypto"; else ""."""
         if node.type != "call_expression":
             return ""
         fn = node.child_by_field_name("function")
         args = node.child_by_field_name("arguments")
-        if fn is None or args is None or _text(fn) not in ("require", "import"):
+        if fn is None or args is None or not self._is_require(fn, scope):
             return ""
         first = args.named_children[0] if args.named_children else None
         text = _string(first) if first is not None else None
@@ -332,7 +346,7 @@ class _Walker:
         if t == "identifier":
             binding = scope.lookup(_text(node))
             if binding is not None and binding.callee:
-                return binding.callee
+                return "" if binding.callee == _REQUIRE else binding.callee
             if binding is None and _text(node) == "crypto" and "crypto" not in self._declared:
                 return "crypto"  # the WebCrypto global (browsers, Node >= 19)
             return ""
@@ -345,10 +359,10 @@ class _Walker:
             for prefix in _GLOBAL_PREFIXES:
                 if text.startswith(prefix + "crypto"):
                     return "crypto" + text[len(prefix) + len("crypto") :].replace("?.", ".")
-            base = self._dotted(obj, scope) or self._require(obj)
+            base = self._dotted(obj, scope) or self._require(obj, scope)
             return f"{base}.{_text(prop)}" if base else ""
         if t == "call_expression":
-            return self._require(node)
+            return self._require(node, scope)
         return ""
 
     def _call_name(self, node: tree_sitter.Node, scope: _Scope) -> tuple[str, list[int]]:
@@ -394,7 +408,17 @@ class _Walker:
         scope = _Scope(None, "<module>")
         self._count(root, scope)
         self._declared = set(scope.counts)
+        self._predeclare(scope)
         self._walk(root, scope, 0)
+
+    def _predeclare(self, scope: _Scope) -> None:
+        """Bind every name declared once in this scope before walking it: a function may be
+        written before the `var` it reads (bundlers hoist `function`s; a call runs after the
+        assignment). The walk binds each again, in order, to the same value."""
+        for node in scope.declarators:
+            names = self._pattern_names(node.child_by_field_name("name"))
+            if names and all(scope.counts.get(n) == 1 for n in names):
+                self._declare(node, scope)
 
     def _walk(self, node: tree_sitter.Node, scope: _Scope, depth: int) -> None:
         if depth > _MAX_DEPTH:
@@ -411,6 +435,7 @@ class _Walker:
                 body = child.child_by_field_name("body")
                 if body is not None:
                     self._count(body, inner)
+                    self._predeclare(inner)
                     self._walk(body, inner, depth + 1)
                 continue
             if t == "import_statement":
@@ -464,6 +489,9 @@ class _Walker:
         if name is None or value is None:
             return
         if name.type == "identifier":
+            if self._is_require(value, scope):
+                scope.names[_text(name)] = Binding(callee=_REQUIRE)
+                return
             dotted = self._dotted(value, scope)
             if dotted:
                 scope.names[_text(name)] = Binding(callee=dotted)
@@ -485,7 +513,7 @@ class _Walker:
 
     def _fact(self, node: tree_sitter.Node, scope: _Scope) -> None:
         callee, receiver = self._call_name(node, scope)
-        if not callee or self._require(node):
+        if not callee or self._require(node, scope):
             return
         self.functions.setdefault(scope.name, set()).add(callee)
         args_node = node.child_by_field_name("arguments")

@@ -1,4 +1,5 @@
-"""Script bundles (dossier 0034): Electron `.asar` archives and Node single-executable apps.
+"""Script bundles (dossier 0034): Electron `.asar`, PHP `.phar`, Node single-executable apps, and
+the executables `bun build --compile` writes (see `read_bun_graph`).
 
 **asar** (`@electron/asar`, MIT: `src/disk.ts`, `src/pickle.ts`): a Chromium Pickle holding the
 header's size (payload 4 bytes: `04 00 00 00`, then the uint32 size), then the header Pickle
@@ -245,3 +246,111 @@ def read_node_sea(data: bytes) -> BundleParts | None:
                 return parts
         start = data.find(SEA_MAGIC, start + 1)
     return BundleParts(problems=["the SEA fuse is set but no blob was read"])
+
+
+# --- Bun `build --compile` ------------------------------------------------------------------
+BUN_TRAILER = b"\n---- Bun! ----\n"
+_BUN_ROOTS = ("/$bunfs/root/", "B:/~BUN/root/", "/$bunfs/", "B:/~BUN/")
+# Per-file record layouts, from `CompiledModuleGraphFile` at each release: the number of
+# StringPointers (name, contents, sourcemap[, bytecode[, module_info, bytecode_origin_path]])
+# and the byte holding the `Loader`. Each was confirmed on binaries the release compiled.
+_BUN_LAYOUTS = (
+    (32, 3, 24, "Bun 1.1"),  # name, contents, sourcemap; loader (Zig placed it last)
+    (36, 4, 33, "Bun 1.2-1.3"),  # ..., bytecode; encoding, loader, module_format[, side]
+    (52, 6, 49, "Bun 1.4"),  # ..., module_info, bytecode_origin_path; encoding, loader, ...
+)
+_BUN_LOADER_EXT = {0: ".jsx", 1: ".js", 2: ".ts", 3: ".tsx"}  # options.Loader: jsx, js, ts, tsx
+_BUN_UTF16 = 2  # Encoding.utf16 since 1.4; 1.2-1.3 declared `utf8 = 2` but never wrote it
+
+
+def _bun_offsets(data: bytes, trailer: int) -> tuple[int, int, int, int] | None:
+    """(graph start, graph end, modules offset, modules length) from the `Offsets` before the
+    trailer: `byte_count: usize, modules_ptr: {u32, u32}, entry_point_id: u32` then, since
+    1.3, `compile_exec_argv_ptr` (and 1.4's flags in its padding): 24 or 32 bytes."""
+    found = []
+    for size in (24, 32):
+        at = trailer - size
+        if at < 0:
+            continue
+        count, mod_off, mod_len = struct.unpack_from("<QII", data, at)
+        if mod_len > 0 and mod_off + mod_len <= count <= at:
+            found.append((at - count, at, mod_off, mod_len))
+    return found[0] if len(found) == 1 else None
+
+
+def _bun_records(graph: bytes, mod_off: int, mod_len: int) -> tuple[str, list[bytes]] | None:
+    """The layout whose every record names a `/$bunfs/` path inside the graph."""
+    matches = []
+    for stride, pointers, _, label in _BUN_LAYOUTS:
+        if mod_len % stride:
+            continue
+        records = [graph[mod_off + i : mod_off + i + stride] for i in range(0, mod_len, stride)]
+        ok = True
+        for record in records:
+            fields = struct.unpack_from(f"<{2 * pointers}I", record)
+            name_off, name_len, body_off, body_len = fields[:4]
+            name = graph[name_off : name_off + name_len]
+            if not (
+                0 < name_len <= 4096
+                and name_off + name_len <= len(graph)
+                and body_off + body_len <= len(graph)
+                and name.startswith((b"/$bunfs/", b"B:/~BUN/"))
+            ):
+                ok = False
+                break
+        if ok:
+            matches.append((label, records))
+    return matches[0] if len(matches) == 1 else None
+
+
+def read_bun_graph(data: bytes) -> BundleParts | None:
+    """The modules of an executable `bun build --compile` wrote, or None.
+
+    Bun (`src/StandaloneModuleGraph.zig`, MIT; v1.1.0, v1.2.0, v1.3.0, and its Rust port in 1.4)
+    appends, or puts in a `.bun` section / `__BUN` segment: the module graph's strings and
+    records, then `Offsets`, then the trailer `\\n---- Bun! ----\\n` (on Linux a uint64 total
+    follows). The trailer string is also in the runtime itself, so the last one whose `Offsets`
+    and records check out is the graph.
+    """
+    trailer = data.rfind(BUN_TRAILER)
+    while trailer != -1:
+        offsets = _bun_offsets(data, trailer)
+        if offsets is not None:
+            start, end, mod_off, mod_len = offsets
+            graph = data[start:end]
+            layout = _bun_records(graph, mod_off, mod_len)
+            if layout is not None:
+                return _bun_parts(graph, *layout)
+        trailer = data.rfind(BUN_TRAILER, 0, trailer)
+    if data[-24:-8] == BUN_TRAILER:
+        # Where a compiled ELF ends (trailer, then the uint64 total). The runtime alone also
+        # holds the trailer and `/$bunfs/` strings, but never there.
+        return BundleParts(problems=["a Bun module-graph trailer ends the file; no graph read"])
+    return None
+
+
+def _bun_parts(graph: bytes, label: str, records: list[bytes]) -> BundleParts:
+    stride, pointers, loader_at, _ = next(x for x in _BUN_LAYOUTS if x[3] == label)
+    parts = BundleParts()
+    for record in records:
+        fields = struct.unpack_from(f"<{2 * pointers}I", record)
+        name_off, name_len, body_off, body_len = fields[:4]
+        raw_name = graph[name_off : name_off + name_len].decode("utf-8", "replace")
+        name = next((raw_name[len(r) :] for r in _BUN_ROOTS if raw_name.startswith(r)), raw_name)
+        body = graph[body_off : body_off + body_len]
+        loader = record[loader_at]
+        if pointers >= 4 and record[loader_at - 1] == _BUN_UTF16 and stride == 52:
+            body = body.decode("utf-16-le", "replace").encode("utf-8")
+        ext = _BUN_LOADER_EXT.get(loader)
+        if ext is not None and not name.lower().endswith(
+            (".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx")
+        ):
+            name += ext  # the entry point is named after the executable (`/$bunfs/root/app`)
+        if not body:
+            bytecode = fields[6:8] if pointers >= 4 else (0, 0)
+            if bytecode[1]:
+                parts.problems.append(f"{name}: compiled to bytecode only, no source")
+            continue
+        parts.files.append((name, body))
+    parts.detail = f"Bun executable ({label} module graph): {len(parts.files)} files"
+    return parts

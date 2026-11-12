@@ -273,3 +273,54 @@ Decided 2026-11-12:
     itself `vault 1.0.0`.
   - **Removed from the fixture:** `auth_tag_len=` on a GCM encryption raised an error under
     OpenSSL 3, so the line no longer appears.
+
+## G. Milestone 4 (part): Bun and Deno executables (2026-11-13)
+
+Both readers were written from each tool's source at several releases and checked on binaries
+the official Docker images compiled (`oven/bun`, `denoland/deno`). The fixtures are the data
+blocks cut from those binaries; `manifest.json` beside them records each build command, the
+full binary's SHA-256 and the cut offsets.
+
+- **Bun** (`bun build --compile`; `src/StandaloneModuleGraph.zig` at v1.1.0 / v1.2.0 / v1.3.0,
+  its Rust port on main), `ingest/script_bundles.py` `read_bun_graph`.
+  - The graph (strings and per-file records), then `Offsets`, then the trailer
+    `
+---- Bun! ----
+`. It is appended (ELF, then a uint64 total) or held in a `.bun`
+    section / `__BUN` segment. The reader does not depend on the container.
+  - `Offsets` is 24 bytes to 1.2 and 32 from 1.3. A record has 3, 4 or 6 string pointers
+    (32 / 36 / 52 bytes: 1.1, 1.2-1.3, 1.4). In every release `name` and `contents` come
+    first, then encoding and loader bytes.
+  - The trailer string is also in the runtime, so the last occurrence whose `Offsets` and
+    records check out is taken. A plain `bun` runtime gives nothing, and no false gap.
+  - **Checked on:** 7 binaries (1.1.0, 1.2.0, 1.3.0 and 1.4.4; Linux, plus Windows from
+    1.2), 3 multi-file graphs, and 3 `--bytecode` builds (Bun keeps the source beside the
+    bytecode).
+  - **Bundled code:** Bun rewrites `require` to `__require = import.meta.require`, `const`
+    to `var`, and (in 1.1) writes functions before the `var`s they read.
+    - Before the fix, 1.1 lost 3 of the 22 call sites and 1.3 / 1.4 lost all of them.
+    - The JS walker now treats `import.meta.require`, `module.require` and a name bound once
+      to one of them as `require`. It also binds every name declared once in a scope before
+      walking that scope.
+    - After the fix, each binary gives the 24 sites of `main.js` + `store.js`.
+- **Deno** (`deno compile`; `cli/standalone/binary.rs` at v1.46.3 / v2.0.0 / v2.2.0 /
+  v2.9.8, eszip `src/v2.rs` at 0.75.0 / 0.79.1), `ingest/deno_compile.py`.
+  - **Three layouts:**
+    - to 1.45, appended, ending in `d3n0l4nd` and four big-endian offsets;
+    - 1.46-2.0, the same block (eszip, metadata, npm VFS) in a `d3n0l4nd` section;
+    - from 2.1 (not 2.2, as the release notes suggested), Deno's own serialization.
+  - **2.1+:** the middle stores change between minor releases, so the VFS is found from its
+    own lengths, which must land exactly on the closing magic. Local modules are VFS files.
+    Remote (https / jsr) modules are reported as not read.
+  - **Checked on:** binaries from 1.45.5, 1.46.3, 2.0.0, 2.1.4, 2.2.0 and 2.9.8.
+    - The `node:crypto` app gives the source's 9 call sites from every release (2.1 stores
+      the transpiled module with an inline source map; the sites are the same).
+    - The WebCrypto app's sections are the test fixtures.
+  - The runtime's own `d3n0l4nd` strings give nothing.
+- **Still open in milestone 4:**
+  - `pkg` (vercel 5.8.1, `@yao-pkg/pkg` 6.x). Its format is read from `lib/producer.ts`:
+    ASCII placeholders patched with the payload and prelude positions; the prelude holds the
+    VFS JSON `{path: {0: bytecode, 1: source, ...: [offset, length]}}`; optional
+    GZip / Brotli / Zstd.
+  - Building real `pkg` samples needs `npx pkg`, which waits for approval.
+  - Bytecode-only `pkg` files will be a coverage gap.

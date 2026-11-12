@@ -36,6 +36,7 @@ from typing import IO
 
 from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord
 from cbom_binary_scanner._internal.ingest.containment import ContainmentChain
+from cbom_binary_scanner._internal.ingest.deno_compile import read_deno_compile
 from cbom_binary_scanner._internal.ingest.dotnet_bundle import (
     BundleEntry,
     entry_bytes,
@@ -47,6 +48,7 @@ from cbom_binary_scanner._internal.ingest.script_bundles import (
     looks_like_asar,
     looks_like_phar,
     read_asar,
+    read_bun_graph,
     read_node_sea,
     read_phar,
 )
@@ -1146,6 +1148,16 @@ def _maybe_recurse(
             return bundled
         bundled = _extract_script_bundle(  # Node single-executable app (dossier 0034)
             path, chain, budget, out_dir, depth, read_node_sea, keep_self=True
+        )
+        if bundled:
+            return bundled
+        bundled = _extract_script_bundle(  # `bun build --compile` (dossier 0034)
+            path, chain, budget, out_dir, depth, read_bun_graph, keep_self=True
+        )
+        if bundled:
+            return bundled
+        bundled = _extract_script_bundle(  # `deno compile` (dossier 0034)
+            path, chain, budget, out_dir, depth, read_deno_compile, keep_self=True
         )
         if bundled:
             return bundled
