@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import re
 import sys
 from dataclasses import dataclass
@@ -60,6 +61,9 @@ LIBRARIES = {
     "libargon2": ("c", "argon2"),  # dossier 0026
     "s2n": ("c", "s2n"),  # dossier 0029
     "nss": ("c", "nss"),  # dossier 0030
+    # C++ (dossier 0031): the KB's dotted names, as the qualified names the rules use.
+    "botan": ("c", "botan"),
+    "qt": ("c", "qt"),
     # Java (dossier 0023): the knowledge base's library names, JVM rules (`owner.member`).
     "jdk_crypto_core": ("jvm", "java"),
     "javax_xml_crypto": ("jvm", "java"),
@@ -164,7 +168,27 @@ def python_decision_points(library: str) -> list[str]:
     return list(dict.fromkeys(names))
 
 
+def cpp_decision_points(library: str) -> list[str]:
+    """Botan / Qt: the KB's decision points under their qualified C++ names."""
+    tables = json.loads(
+        (
+            Path(__file__).resolve().parents[1]
+            / "src"
+            / "cbom_binary_scanner"
+            / "_internal"
+            / "params"
+            / f"{library}_tables_generated.json"
+        ).read_text("utf-8")
+    )
+    names: dict[str, str] = tables["kb_names"]
+    explained: dict[str, str] = tables["no_parameter"]
+    points = set(names.values()) | {n.replace(".", "::") for n in explained}
+    return sorted(points)
+
+
 def decision_points(library: str) -> list[str]:
+    if library in ("botan", "qt"):
+        return cpp_decision_points(library)
     if LIBRARIES[library][0] == "python":
         return python_decision_points(library)
     if LIBRARIES[library][0] == "jvm":

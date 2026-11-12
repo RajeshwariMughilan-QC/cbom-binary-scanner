@@ -204,6 +204,25 @@ def _zip_tree(prefix: str, suffix: str) -> Callable[[bytes], bytes]:
     return derive
 
 
+def _zip_named(names: frozenset[str], prefix: str = "") -> Callable[[bytes], bytes]:
+    """Every file under `prefix` whose base name is in `names`, from a GitHub source archive,
+    concatenated in path order after `==== <path> ====` lines -- for headers a project moves
+    between directories across releases (Botan's x25519 / ed25519). Line endings normalised."""
+
+    def derive(archive: bytes) -> bytes:
+        out = []
+        with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+            members = {n.split("/", 1)[1]: n for n in zipped.namelist() if "/" in n}
+            for path in sorted(members):
+                if path.startswith(prefix) and path.rsplit("/", 1)[-1] in names:
+                    body = zipped.read(members[path]).replace(b"\r\n", b"\n")
+                    out.append(f"==== {path} ====\n".encode())
+                    out.append(body if body.endswith(b"\n") else body + b"\n")
+        return b"".join(out)
+
+    return derive
+
+
 def _csv_rows(keep: Callable[[dict[str, str]], bool]) -> Callable[[bytes], bytes]:
     """The rows of a CSV that `keep` accepts, header first (line endings normalised)."""
 
@@ -643,6 +662,39 @@ def _nss_files() -> tuple[tuple[str, str], ...]:
     )
 
 
+# Botan 3 (dossier 0031): the headers of the classes the C++ rules read, from each tag's source
+# archive (their directories move between releases), and the licence. BSD-2-Clause.
+_BOTAN_TAGS = ("3.0.0", "3.4.0", "3.6.1", "3.10.0", "3.14.1")
+_BOTAN_HEADERS = frozenset({
+    "block_cipher.h", "stream_cipher.h", "cipher_mode.h", "aead.h", "hash.h", "mac.h", "kdf.h",
+    "pbkdf.h", "pwdhash.h", "pbkdf2.h", "argon2.h", "scrypt.h", "ec_group.h", "pk_algs.h",
+    "pubkey.h", "rsa.h", "dh.h", "dsa.h", "ecdsa.h", "ecdh.h", "ed25519.h", "x25519.h",
+    "curve25519.h", "auto_rng.h", "system_rng.h",
+})  # fmt: skip
+
+
+def _botan_files() -> tuple[tuple[str, str], ...]:
+    return tuple(
+        (
+            f"{tag}/license.txt",
+            f"https://raw.githubusercontent.com/randombit/botan/{tag}/license.txt",
+        )
+        for tag in _BOTAN_TAGS
+    )
+
+
+def _botan_derived() -> tuple[DerivedFile, ...]:
+    return tuple(
+        DerivedFile(
+            f"{tag}/botan-headers.h",
+            f"https://github.com/randombit/botan/archive/refs/tags/{tag}.zip",
+            _zip_named(_BOTAN_HEADERS, "src/lib/"),
+            "vendor_fetch._zip_named(_BOTAN_HEADERS, src/lib/)",
+        )
+        for tag in _BOTAN_TAGS
+    )
+
+
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
 # repository): per-library crypto API specs with each API's role, argument-position tables
 # checked against real headers, TLS group aliases. Read with `git show` at one commit, so the
@@ -672,6 +724,8 @@ _QS_KB_FILES = (
     "C/crypto_api_spec/s2n_crypto_api_spec.csv",
     # W3 (dossier 0030): NSS (MPL-2.0, vendored with notices).
     "C/crypto_api_spec/nss_crypto_api_spec.csv",
+    # W4 (dossier 0031): Botan (BSD-2-Clause). Qt's rows (LGPL / GPL headers) stay out.
+    "Cpp/crypto_api_spec/botan_crypto_api_spec.csv",
 )
 
 # mingw-w64's Windows SDK headers for the W2 rules (dossier 0021): the CALG_* compositions,
@@ -1619,6 +1673,18 @@ SOURCES: tuple[Source, ...] = (
             "scan time."
         ),
         files=_nss_files(),
+    ),
+    Source(
+        name="botan-api-headers",
+        license_note="BSD-2-Clause (Botan license.txt, at each tag)",
+        why=(
+            "Dossier 0031: the declarations of Botan 3's factories, key constructors and "
+            "public-key operation classes -- which parameter is the algorithm name, the key "
+            "size, the padding -- at five releases. Read by "
+            "scripts/generate_cpp_param_rules_botan.py; never at scan time."
+        ),
+        files=_botan_files(),
+        derived=_botan_derived(),
     ),
     Source(
         name="sonar-cryptography-java-rules",

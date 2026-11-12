@@ -190,6 +190,19 @@ DECODERS = frozenset(
         "nss_hash_type",  # a HASH_HashType -> hash
         "nss_suite",  # a TLS suite id -> IANA name
         "nss_version_range",  # an SSLVersionRange on the stack -> the versions it spans
+        # Botan 3 (dossier 0031); params/botan_decode.py. A Botan algorithm name ->
+        "botan_algorithm",  # "AES-256/GCM" -> AES; "HMAC(SHA-256)" -> HMAC
+        "botan_mode",  # ... GCM
+        "botan_padding",  # "AES-128/CBC/PKCS7" -> PKCS7; "PSS(SHA-256)" -> PSS
+        "botan_key_size",  # "AES-256/GCM" -> 256 (bits)
+        "botan_hash",  # "HMAC(SHA-256)", "PSS(SHA-256)" -> SHA-256
+        "botan_curve",  # "secp384r1" -> P-384
+        "botan_key_bits",  # create_private_key's params "3072" -> 3072
+        "botan_key_curve",  # create_private_key's params "secp384r1" -> P-384
+        # Qt 6 (dossier 0031); params/qt_decode.py: enum numbers derived from Qt's headers
+        "qt_hash",  # QCryptographicHash::Algorithm (4 -> SHA-256)
+        "qt_ssl_protocol",  # QSsl::SslProtocol (7 -> TLS 1.2, TLS 1.3)
+        "qt_key_algorithm",  # QSsl::KeyAlgorithm (1 -> RSA)
         # JVM (dossier 0023); params/jvm_decode.py
         "jca_algorithm",  # "AES/GCM/NoPadding" -> AES (the JCA's own name)
         "jca_mode",  # "AES/GCM/NoPadding" -> GCM

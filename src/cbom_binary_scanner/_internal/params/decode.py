@@ -16,6 +16,7 @@ import re
 from collections.abc import Callable, Sequence
 
 from cbom_binary_scanner._internal.artifact_config.tls_policy import parse_cipher_list
+from cbom_binary_scanner._internal.params.botan_decode import BOTAN_DECODERS
 from cbom_binary_scanner._internal.params.c_constants_generated import (
     GROUP_ALIASES,
     NID_CURVES,
@@ -36,6 +37,7 @@ from cbom_binary_scanner._internal.params.go_constants_generated import (
 )
 from cbom_binary_scanner._internal.params.jvm_decode import JVM_DECODERS
 from cbom_binary_scanner._internal.params.python_decode import PYTHON_DECODERS
+from cbom_binary_scanner._internal.params.qt_decode import QT_DECODERS
 from cbom_binary_scanner._internal.params.rules import RuleSet
 from cbom_binary_scanner._internal.params.s2n_decode import S2N_DECODERS
 from cbom_binary_scanner._internal.params.win_constants_generated import (
@@ -394,6 +396,8 @@ DECODE: dict[str, Callable[[Sequence[Value], RuleSet], list[Decoded]]] = {
     **DOTNET_DECODERS,  # .NET enums and property names (params/dotnet_decode.py, dossier 0023)
     **PYTHON_DECODERS,  # Python constants, objects and names (params/python_decode.py, 0024)
     **S2N_DECODERS,  # s2n-tls security policies (params/s2n_decode.py, dossier 0029)
+    **BOTAN_DECODERS,  # Botan algorithm names (params/botan_decode.py, dossier 0031)
+    **QT_DECODERS,  # Qt enum numbers (params/qt_decode.py, dossier 0031)
 }
 
 

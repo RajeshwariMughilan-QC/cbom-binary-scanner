@@ -1,0 +1,143 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg,versions
+botan,aead.h,Botan.AEAD_Mode.create,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,aead.h,Botan.AEAD_Mode.create_or_throw,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,cipher_mode.h,Botan.AEAD_Mode.finish,event,,cipher_operation,inherited from Cipher_Mode,,,0,master;3.4.0;3.0.0
+botan,cipher_mode.h,Botan.AEAD_Mode.process,event,,cipher_operation,inherited from Cipher_Mode,,,0,master;3.4.0;3.0.0
+botan,(base class),Botan.AEAD_Mode.set_key,decision_point,init,,inherited from Cipher_Mode,,,0,
+botan,cipher_mode.h,Botan.AEAD_Mode.start,decision_point,init,,inherited from Cipher_Mode,,,0,master;3.4.0;3.0.0
+botan,cipher_mode.h,Botan.AEAD_Mode.update,event,,cipher_operation,inherited from Cipher_Mode,,,0,master;3.4.0;3.0.0
+botan,argon2.h,Botan.Argon2,decision_point,constructor,,parameterised_constructor:crypto_class,Argon2,class_name,,master;3.4.0;3.0.0
+botan,argon2.h,Botan.Argon2.derive_key,event,,password_hash,,,,0,master;3.4.0;3.0.0
+botan,(base class),Botan.AutoSeeded_RNG,decision_point,constructor,,added in review: declared in a base-class header,DRBG,class_name,,
+botan,rng.h,Botan.AutoSeeded_RNG.next_byte,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.AutoSeeded_RNG.next_nonzero_byte,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.AutoSeeded_RNG.random_array,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master
+botan,rng.h,Botan.AutoSeeded_RNG.random_vec,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.AutoSeeded_RNG.randomize,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.AutoSeeded_RNG.randomize_with_input,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.AutoSeeded_RNG.randomize_with_ts_input,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.BlockCipher.create,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.BlockCipher.create_or_throw,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.BlockCipher.decrypt,event,,decrypt,,,,0,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.BlockCipher.decrypt_n,event,,decrypt,,,,0,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.BlockCipher.decrypt_n_xex,event,,decrypt,,,,0,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.BlockCipher.encrypt,event,,encrypt,,,,0,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.BlockCipher.encrypt_n,event,,encrypt,,,,0,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.BlockCipher.encrypt_n_xex,event,,encrypt,,,,0,master;3.4.0;3.0.0
+botan,(base class),Botan.BlockCipher.set_key,decision_point,init,,added in review: declared in a base-class header,,,0,
+botan,cipher_mode.h,Botan.Cipher_Mode.create,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,cipher_mode.h,Botan.Cipher_Mode.create_or_throw,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,cipher_mode.h,Botan.Cipher_Mode.finish,event,,cipher_operation,,,,0,master;3.4.0;3.0.0
+botan,cipher_mode.h,Botan.Cipher_Mode.process,event,,cipher_operation,,,,0,master;3.4.0;3.0.0
+botan,(base class),Botan.Cipher_Mode.set_key,decision_point,init,,added in review: declared in a base-class header,,,0,
+botan,cipher_mode.h,Botan.Cipher_Mode.start,decision_point,init,,init,,,0,master;3.4.0;3.0.0
+botan,cipher_mode.h,Botan.Cipher_Mode.update,event,,cipher_operation,,,,0,master;3.4.0;3.0.0
+botan,curve25519.h,Botan.Curve25519_PrivateKey,decision_point,constructor,,parameterised_constructor:crypto_class,Curve25519,class_name,,3.4.0;3.0.0
+botan,curve25519.h,Botan.Curve25519_PrivateKey.agree,event,,key_agreement,,Curve25519,class_name,0,3.4.0;3.0.0
+botan,curve25519.h,Botan.Curve25519_PublicKey,decision_point,constructor,,parameterised_constructor:crypto_class,Curve25519,class_name,,3.4.0;3.0.0
+botan,dh.h,Botan.DH_PrivateKey,decision_point,constructor,,parameterised_constructor:crypto_class,DH,class_name,,master;3.4.0;3.0.0
+botan,dh.h,Botan.DH_PublicKey,decision_point,constructor,,parameterised_constructor:crypto_class,DH,class_name,,master;3.4.0;3.0.0
+botan,dsa.h,Botan.DSA_PrivateKey,decision_point,constructor,,parameterised_constructor:crypto_class,DSA,class_name,,master;3.4.0;3.0.0
+botan,dsa.h,Botan.DSA_PublicKey,decision_point,constructor,,parameterised_constructor:crypto_class,DSA,class_name,,master;3.4.0;3.0.0
+botan,ecdh.h,Botan.ECDH_PrivateKey,decision_point,constructor,,parameterised_constructor:crypto_class,ECDH,class_name,,master;3.4.0;3.0.0
+botan,ecdh.h,Botan.ECDH_PublicKey,decision_point,constructor,,parameterised_constructor:crypto_class,ECDH,class_name,,master;3.4.0;3.0.0
+botan,ecdsa.h,Botan.ECDSA_PrivateKey,decision_point,constructor,,parameterised_constructor:crypto_class,ECDSA,class_name,,master;3.4.0;3.0.0
+botan,ecdsa.h,Botan.ECDSA_PublicKey,decision_point,constructor,,parameterised_constructor:crypto_class,ECDSA,class_name,,master;3.4.0;3.0.0
+botan,ec_group.h,Botan.EC_Group,decision_point,constructor,,parameterised_constructor,,,,master;3.4.0;3.0.0
+botan,ec_group.h,Botan.EC_Group.from_name,decision_point,factory,,factory:name_lookup,,,,master
+botan,ed25519.h,Botan.Ed25519_PrivateKey,decision_point,constructor,,parameterised_constructor:crypto_class,Ed25519,class_name,,master;3.4.0;3.0.0
+botan,ed25519.h,Botan.Ed25519_PublicKey,decision_point,constructor,,parameterised_constructor:crypto_class,Ed25519,class_name,,master;3.4.0;3.0.0
+botan,hash.h,Botan.HashFunction.create,decision_point,factory,,algorithm_class_by_name,,,,master;3.4.0;3.0.0
+botan,hash.h,Botan.HashFunction.create_or_throw,decision_point,factory,,algorithm_class_by_name,,,,master;3.4.0;3.0.0
+botan,(base class),Botan.HashFunction.final,event,,digest,added in review: declared in a base-class header,,,0,
+botan,(base class),Botan.HashFunction.process,event,,digest,added in review: declared in a base-class header,,,0,
+botan,(base class),Botan.HashFunction.update,event,,digest,added in review: declared in a base-class header,,,0,
+botan,kdf.h,Botan.KDF.create,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,kdf.h,Botan.KDF.create_or_throw,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,kdf.h,Botan.KDF.derive_key,event,,key_derivation,,,,0,master;3.4.0;3.0.0
+botan,kdf.h,Botan.KDF.kdf,event,,key_derivation,,,,0,master;3.4.0;3.0.0
+botan,mac.h,Botan.MessageAuthenticationCode.create,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,mac.h,Botan.MessageAuthenticationCode.create_or_throw,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,(base class),Botan.MessageAuthenticationCode.final,event,,mac,added in review: declared in a base-class header,,,0,
+botan,(base class),Botan.MessageAuthenticationCode.set_key,decision_point,init,,added in review: declared in a base-class header,,,0,
+botan,mac.h,Botan.MessageAuthenticationCode.start,decision_point,init,,init,,,0,master;3.4.0;3.0.0
+botan,(base class),Botan.MessageAuthenticationCode.update,event,,mac,added in review: declared in a base-class header,,,0,
+botan,mac.h,Botan.MessageAuthenticationCode.verify_mac,event,,verify,,,,0,master;3.4.0;3.0.0
+botan,pbkdf.h,Botan.PBKDF.create,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,pbkdf.h,Botan.PBKDF.create_or_throw,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,pbkdf.h,Botan.PBKDF.derive_key,event,,key_derivation,,,,0,master;3.4.0;3.0.0
+botan,pbkdf.h,Botan.PBKDF.get_pbkdf,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,pbkdf.h,Botan.PBKDF.get_s2k,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,pbkdf.h,Botan.PBKDF.pbkdf,event,,key_derivation,,,,0,master;3.4.0;3.0.0
+botan,pbkdf.h,Botan.PBKDF.pbkdf_iterations,event,,key_derivation,,,,0,master;3.4.0;3.0.0
+botan,pbkdf.h,Botan.PBKDF.pbkdf_timed,event,,key_derivation,,,,0,master;3.4.0;3.0.0
+botan,pbkdf2.h,Botan.PBKDF2,decision_point,constructor,,parameterised_constructor:crypto_class,PBKDF2,class_name,,master;3.4.0;3.0.0
+botan,pbkdf2.h,Botan.PBKDF2.derive_key,event,,password_hash,,,,0,master;3.4.0;3.0.0
+botan,pbkdf2.h,Botan.PKCS5_PBKDF2,decision_point,constructor,,parameterised_constructor:crypto_class,PBKDF2,class_name,,master;3.4.0;3.0.0
+botan,pbkdf2.h,Botan.PKCS5_PBKDF2.pbkdf,event,,key_derivation,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Decryptor.decrypt,event,,decrypt,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Decryptor.decrypt_or_random,event,,decrypt,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Decryptor_EME,decision_point,constructor,,parameterised_constructor,,,,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Encryptor.encrypt,event,,encrypt,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Encryptor_EME,decision_point,constructor,,parameterised_constructor,,,,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_KEM_Decryptor,decision_point,constructor,,parameterised_constructor,,,,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_KEM_Decryptor.decrypt,event,,decapsulate,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_KEM_Encryptor,decision_point,constructor,,parameterised_constructor,,,,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_KEM_Encryptor.encrypt,event,,encapsulate,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Key_Agreement,decision_point,constructor,,parameterised_constructor,,,,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Key_Agreement.derive_key,event,,key_derivation,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Signer,decision_point,constructor,,parameterised_constructor,,,,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Signer.sign_message,event,,sign,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Signer.signature,event,,sign,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Signer.update,event,,sign,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Verifier,decision_point,constructor,,parameterised_constructor,,,,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Verifier.check_signature,event,,verify,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Verifier.update,event,,verify,,,,0,master;3.4.0;3.0.0
+botan,pubkey.h,Botan.PK_Verifier.verify_message,event,,verify,,,,0,master;3.4.0;3.0.0
+botan,pwdhash.h,Botan.PasswordHash.derive_key,event,,password_hash,,,,0,master;3.4.0;3.0.0
+botan,pwdhash.h,Botan.PasswordHash.hash,event,,password_hash,,,,0,master;3.4.0;3.0.0
+botan,pwdhash.h,Botan.PasswordHashFamily.create,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,pwdhash.h,Botan.PasswordHashFamily.create_or_throw,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,rsa.h,Botan.RSA_PrivateKey,decision_point,constructor,,parameterised_constructor:crypto_class,RSA,class_name,,master;3.4.0;3.0.0
+botan,rsa.h,Botan.RSA_PublicKey,decision_point,constructor,,parameterised_constructor:crypto_class,RSA,class_name,,master;3.4.0;3.0.0
+botan,rng.h,Botan.RandomNumberGenerator.next_byte,event,,random,,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.RandomNumberGenerator.next_nonzero_byte,event,,random,,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.RandomNumberGenerator.random_array,event,,random,,DRBG,class_name,0,master
+botan,rng.h,Botan.RandomNumberGenerator.random_vec,event,,random,,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.RandomNumberGenerator.randomize,event,,random,,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.RandomNumberGenerator.randomize_with_input,event,,random,,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.RandomNumberGenerator.randomize_with_ts_input,event,,random,,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,scrypt.h,Botan.Scrypt,decision_point,constructor,,parameterised_constructor:crypto_class,Scrypt,class_name,,master;3.4.0;3.0.0
+botan,scrypt.h,Botan.Scrypt.derive_key,event,,password_hash,,,,0,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.cipher,event,,cipher_operation,config_setter,,,0,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.cipher1,event,,cipher_operation,config_setter,,,0,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.create,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.create_or_throw,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.decrypt,event,,decrypt,config_setter,,,0,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.encipher,event,,cipher_operation,config_setter,,,0,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.encrypt,event,,encrypt,config_setter,,,0,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.keystream_bytes,event,,cipher_operation,config_setter,,,0,master;3.4.0;3.0.0
+botan,stream_cipher.h,Botan.StreamCipher.set_iv,decision_point,init,,init,,,0,master;3.4.0;3.0.0
+botan,(base class),Botan.StreamCipher.set_key,decision_point,init,,added in review: declared in a base-class header,,,0,
+botan,stream_cipher.h,Botan.StreamCipher.write_keystream,event,,cipher_operation,config_setter,,,0,master;3.4.0;3.0.0
+botan,(base class),Botan.System_RNG,decision_point,constructor,,added in review: declared in a base-class header,DRBG,class_name,,
+botan,rng.h,Botan.System_RNG.next_byte,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.System_RNG.next_nonzero_byte,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.System_RNG.random_array,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master
+botan,rng.h,Botan.System_RNG.random_vec,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.System_RNG.randomize,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.System_RNG.randomize_with_input,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,rng.h,Botan.System_RNG.randomize_with_ts_input,event,,random,inherited from RandomNumberGenerator,DRBG,class_name,0,master;3.4.0;3.0.0
+botan,block_cipher.h,Botan.Tweakable_Block_Cipher.set_tweak,decision_point,init,,init,,,0,master;3.4.0;3.0.0
+botan,x25519.h,Botan.X25519_PrivateKey,decision_point,constructor,,parameterised_constructor:crypto_class,X25519,class_name,,master
+botan,x25519.h,Botan.X25519_PrivateKey.agree,event,,key_agreement,,X25519,class_name,0,master
+botan,x25519.h,Botan.X25519_PublicKey,decision_point,constructor,,parameterised_constructor:crypto_class,X25519,class_name,,master
+botan,pk_algs.h,Botan.create_ec_private_key,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,pk_algs.h,Botan.create_private_key,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,ed25519.h,Botan.ed25519_gen_keypair,event,,keygen,,Ed25519,class_name,0,master;3.4.0;3.0.0
+botan,ed25519.h,Botan.ed25519_sign,event,,sign,,Ed25519,class_name,0,master;3.4.0;3.0.0
+botan,ed25519.h,Botan.ed25519_verify,event,,verify,,Ed25519,class_name,0,master;3.4.0;3.0.0
+botan,pk_algs.h,Botan.load_private_key,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,pk_algs.h,Botan.load_public_key,decision_point,factory,,factory:name_lookup,,,,master;3.4.0;3.0.0
+botan,pbkdf2.h,Botan.pbkdf2,event,,key_derivation,,,,,master;3.4.0;3.0.0
+botan,system_rng.h,Botan.system_rng,event,,random,,DRBG,class_name,,master;3.4.0;3.0.0

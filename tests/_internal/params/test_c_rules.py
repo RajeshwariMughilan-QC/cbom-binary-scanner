@@ -74,7 +74,7 @@ def test_every_rule_reads_arguments_its_function_has() -> None:
         r
         for r in load_rules("c").rules
         if not r.id.startswith(
-            ("win.", "mbedtls.", "liboqs.", "sodium.", "argon2.", "s2n.", "nss.")
+            ("win.", "mbedtls.", "liboqs.", "sodium.", "argon2.", "s2n.", "nss.", "botan.", "qt.")
         )
     ]
     for (

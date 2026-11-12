@@ -19,6 +19,7 @@ from cbom_binary_scanner._internal.params.apply import (
     unclassified_calls,
 )
 from cbom_binary_scanner._internal.params.c_api import is_c_crypto_api, normalise
+from cbom_binary_scanner._internal.params.cpp_abi import cpp_arguments
 from cbom_binary_scanner._internal.params.ghidra_runner import GhidraRun
 from cbom_binary_scanner._internal.params.native_reach import native_reach
 from cbom_binary_scanner._internal.params.reachability import Reach
@@ -59,11 +60,13 @@ class ParameterReport:
 
 def _c_names(fact: dict[str, object]) -> dict[str, object]:
     """A C fact with the callee and function-valued arguments in their C spelling (Mach-O's
-    leading `_`, an ELF symbol version), so rules match whatever the binary format wrote."""
-    out = dict(fact)
-    if isinstance(fact.get("callee"), str):
-        out["callee"] = normalise(str(fact["callee"]))
-    args = fact.get("args")
+    leading `_`, an ELF symbol version), so rules match whatever the binary format wrote. A C++
+    call (`qname`, dossier 0031) is named by its qualified name, its words regrouped into the
+    declared parameters."""
+    out = cpp_arguments(dict(fact))
+    if isinstance(out.get("callee"), str):
+        out["callee"] = normalise(str(out["callee"]))
+    args = out.get("args")
     if isinstance(args, list):
         out["args"] = [
             [{k: normalise(v) if k in ("fn", "sym") and isinstance(v, str) else v

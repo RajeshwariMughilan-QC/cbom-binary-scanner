@@ -12,8 +12,11 @@ is reported as not analysed rather than half-analysed.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from functools import cache
+from importlib import resources
+from typing import Any
 
 from cbom_binary_scanner._internal.native.binary_image import ImageFormat, read_image
 from cbom_binary_scanner._internal.native.symbol_table import symbol_table
@@ -21,6 +24,7 @@ from cbom_binary_scanner._internal.params import (
     liboqs_tables,
     mbedtls_tables,
     nss_decode,
+    qt_decode,
     s2n_decode,
     sodium_tables,
 )
@@ -28,6 +32,7 @@ from cbom_binary_scanner._internal.params.c_constants_generated import (
     OPENSSL_API,
     OPENSSL_DECISIONS,
 )
+from cbom_binary_scanner._internal.params.cpp_abi import itanium_qualified
 from cbom_binary_scanner._internal.params.rules import load_rules
 from cbom_binary_scanner._internal.params.win_constants_generated import (
     WINDOWS_API,
@@ -60,6 +65,27 @@ def _s2n(kind: str) -> frozenset[str]:
 
 
 @cache
+def _botan(kind: str) -> frozenset[str]:
+    """The knowledge base's Botan lists, as qualified C++ names (dossier 0031)."""
+    return frozenset(_botan_tables()[f"botan_{kind}"])
+
+
+@cache
+def _botan_tables() -> dict[str, Any]:
+    package = resources.files("cbom_binary_scanner._internal.params")
+    loaded: dict[str, Any] = json.loads(
+        package.joinpath("botan_tables_generated.json").read_text(encoding="utf-8")
+    )
+    return loaded
+
+
+@cache
+def _qt(kind: str) -> frozenset[str]:
+    """The knowledge base's Qt lists, as qualified C++ names (dossier 0031)."""
+    return frozenset(qt_decode.document()[f"qt_{kind}"])
+
+
+@cache
 def _nss(kind: str) -> frozenset[str]:
     """The knowledge base's NSS lists (dossier 0030)."""
     return frozenset(nss_decode.document()[f"nss_{kind}"])
@@ -79,13 +105,18 @@ def api_names() -> frozenset[str]:
         | _sodium("api")
         | _s2n("api")
         | _nss("api")
+        | _botan("api")
+        | _qt("api")
         | named
     )
 
 
 def normalise(name: str) -> str:
     """A symbol as a binary spells it -> the C name: `EVP_sha256@OPENSSL_3.0.0`, Mach-O's
-    `_EVP_sha256` and PE's `__imp_EVP_sha256` are all `EVP_sha256`."""
+    `_EVP_sha256` and PE's `__imp_EVP_sha256` are all `EVP_sha256`; a mangled C++ name its
+    qualified name (`_ZN5Botan11Cipher_Mode6createE...` -> `Botan::Cipher_Mode::create`)."""
+    if name.startswith(("_Z", "__Z")):
+        return itanium_qualified(name) or name
     name = name.split("@", 1)[0] or name
     for prefix in ("__imp_", "_"):
         if name.startswith(prefix) and name[len(prefix) :] in api_names():
@@ -119,6 +150,13 @@ NO_PARAMETER: dict[str, str] = {
     "mbedtls_ssl_set_hs_authmode": "peer-verification mode: not a cryptographic parameter",
     # s2n-tls (dossier 0029): generated with the policy table, each with its reason.
     **s2n_decode.document()["no_parameter"],
+    # Botan (dossier 0031): the KB's dotted names as the qualified names calls carry.
+    **{
+        name.replace(".", "::"): why
+        for name, why in _botan_tables()["no_parameter"].items()
+    },
+    # Qt (dossier 0031): already qualified by the generator.
+    **qt_decode.document()["no_parameter"],
 }
 
 
@@ -136,6 +174,8 @@ def is_c_crypto_api(name: str) -> bool:
         | _sodium("decisions")
         | _s2n("decisions")
         | _nss("decisions")
+        | _botan("decisions")
+        | _qt("decisions")
     )
     return c_name in decisions and c_name not in NO_PARAMETER
 

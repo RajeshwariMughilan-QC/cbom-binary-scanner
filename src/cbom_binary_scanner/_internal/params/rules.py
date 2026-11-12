@@ -44,6 +44,8 @@ RULE_FILES = {
         "c_rules_argon2.toml",
         "c_rules_s2n.toml",
         "c_rules_nss.toml",
+        "cpp_rules_botan.toml",
+        "cpp_rules_qt.toml",
         "c_rules.toml",
     ),
     "jvm": ("jvm_rules_pqca.toml", "jvm_rules.toml"),  # JVM and Dalvik (dossier 0023)

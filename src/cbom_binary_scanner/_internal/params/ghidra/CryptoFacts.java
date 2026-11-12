@@ -43,6 +43,7 @@ import ghidra.program.model.mem.MemoryAccessException;
 import ghidra.program.model.mem.MemoryBlock;
 import ghidra.program.model.pcode.*;
 import ghidra.program.model.symbol.ExternalReference;
+import ghidra.program.model.symbol.Namespace;
 import ghidra.program.model.symbol.Reference;
 import ghidra.program.model.symbol.SourceType;
 import ghidra.program.model.symbol.Symbol;
@@ -163,6 +164,20 @@ public class CryptoFacts extends GhidraScript {
         long[] refs = new long[op.getNumInputs() - 1];
         for (int i = 1; i < op.getNumInputs(); i++) refs[i - 1] = op.getInput(i).getOffset();
         try { return cpool.getRecord(refs); } catch (Exception e) { return null; }
+    }
+
+    /** C++ (dossier 0031): a callee inside a namespace or class gets `"qname"` (its qualified
+     *  name, `Botan::Cipher_Mode::create` -- `callee` alone is `create`, shared by many classes)
+     *  and `"sig"` (the demangled prototype, which tells overloads apart and gives the parameter
+     *  types the word layout comes from). Empty for C, whose functions are global. */
+    String qualified(PcodeOp call) {
+        if (call.getOpcode() != PcodeOp.CALL) return "";
+        Function f = getFunctionAt(call.getInput(0).getAddress());
+        if (f == null) return "";
+        if (f.isThunk()) { Function t = f.getThunkedFunction(true); if (t != null) f = t; }
+        String q = qname(f);
+        if (q == null) return "";
+        return ", \"qname\": \"" + esc(q) + "\", \"sig\": \"" + esc(f.getPrototypeString(false, false)) + "\"";
     }
 
     String calleeName(PcodeOp call) {
@@ -628,6 +643,22 @@ public class CryptoFacts extends GhidraScript {
         return n;
     }
 
+    /** One of the API names: by its C spelling, or -- C++ (dossier 0031) -- its qualified name. */
+    static boolean named(Function f, Set<String> api) {
+        String q = qname(f);
+        return api.contains(cName(f.getName(), api)) || (q != null && api.contains(q));
+    }
+
+    /** `Botan::Cipher_Mode::create` for a function in a namespace or class (an import's library
+     *  namespace dropped); null for a plain C function. */
+    static String qname(Function f) {
+        Namespace ns = f.getParentNamespace();
+        if (ns == null || ns.isGlobal()) return null;
+        String q = f.getName(true);
+        if (f.isExternal() && q.contains("::")) q = q.substring(q.indexOf("::") + 2);
+        return q.contains("::") ? q : null;
+    }
+
     /** `@callers-of-file:<path>` (C and other native code): functions that call one of the API
      *  names listed in the file, one per line -- through a PLT thunk, an import-table slot or
      *  directly. A function that is itself one of the names (the library's own code) is not a
@@ -640,10 +671,9 @@ public class CryptoFacts extends GhidraScript {
             // A wrapper compiled to one jump (`return EC_KEY_new_by_curve_name(nid)` at -O2) is a
             // thunk of the API: its callers make the call, with their own arguments.
             Function t = g.isThunk() ? g.getThunkedFunction(true) : null;
-            if (api.contains(cName(g.getName(), api)) || (t != null && api.contains(cName(t.getName(), api))))
-                targets.add(g.getEntryPoint());
+            if (named(g, api) || (t != null && named(t, api))) targets.add(g.getEntryPoint());
         }
-        for (Function g : fm.getExternalFunctions()) if (api.contains(cName(g.getName(), api))) targets.add(g.getEntryPoint());
+        for (Function g : fm.getExternalFunctions()) if (named(g, api)) targets.add(g.getEntryPoint());
         for (Symbol s : currentProgram.getSymbolTable().getAllSymbols(false))
             if (api.contains(cName(s.getName(), api))) targets.add(s.getAddress());
         // Import-table slots keep a placeholder label (PTR_CryptGenKey_1400081c8); their external
@@ -708,7 +738,7 @@ public class CryptoFacts extends GhidraScript {
                     String callee = calleeName(op);
                     if (callee == null) continue;
                     StringBuilder line = new StringBuilder("{\"caller\": \"" + esc(f.getName()) + "\", \"callee\": \"" + esc(callee)
-                        + "\", \"address\": \"" + op.getSeqnum().getTarget()
+                        + "\"" + qualified(op) + ", \"address\": \"" + op.getSeqnum().getTarget()
                         + "\", \"ptr\": " + currentProgram.getDefaultPointerSize() + ", \"args\": [");
                     for (int i = 1; i < op.getNumInputs(); i++) {
                         Set<String> vals = new LinkedHashSet<>();
