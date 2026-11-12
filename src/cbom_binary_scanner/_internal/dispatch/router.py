@@ -16,6 +16,7 @@ from pathlib import Path
 
 from cbom_binary_scanner._internal.dispatch.pe import PeManagedStatus, classify_pe
 from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord
+from cbom_binary_scanner._internal.managed.jar_metadata import is_jar_metadata
 from cbom_binary_scanner._internal.python.magic import classify as classify_pyc_magic
 from cbom_binary_scanner._internal.python.source import MAX_SOURCE_BYTES, classify_source
 
@@ -214,6 +215,10 @@ def route(path: Path, *, display_name: str | None = None) -> WorkPlan:
                 (AnalyzerTarget.MANAGED_PYTHON,),
                 reason="Python source (a python shebang, or text that compiles; dossier 0024)",
             )
+
+    if display_name and is_jar_metadata(display_name):
+        # Read for bundled libraries in pipeline.py; not code, so not a gap (jar_metadata.py).
+        return WorkPlan((), reason="JVM archive metadata (META-INF)")
 
     return WorkPlan(
         (),

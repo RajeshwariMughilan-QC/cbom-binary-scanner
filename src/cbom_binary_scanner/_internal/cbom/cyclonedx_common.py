@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from importlib.metadata import PackageNotFoundError, version
+from urllib.parse import quote
 
 from cbom_binary_scanner._internal.cbom.ir import CbomDocument
 
@@ -54,6 +55,42 @@ def metadata(doc: CbomDocument, timestamp: str) -> dict[str, object]:
         assert isinstance(properties, list)
         properties.extend({"name": n, "value": json.dumps(v, sort_keys=True)} for n, v in extras)
     return result
+
+
+def _purl(ecosystem: str, name: str, version: object) -> str:
+    """Package URL (purl spec): maven `group:artifact`, golang module path, generic otherwise."""
+    at = f"@{quote(str(version), safe='')}" if version else ""
+    if ecosystem == "maven" and ":" in name:
+        group, artifact = name.split(":", 1)
+        return f"pkg:maven/{quote(group, safe='.')}/{quote(artifact, safe='.')}{at}"
+    if ecosystem == "go":
+        return f"pkg:golang/{quote(name, safe='/.')}{at}"
+    if ecosystem in ("pypi", "npm", "nuget", "cargo"):
+        return f"pkg:{ecosystem}/{quote(name, safe='.')}{at}"
+    return f"pkg:generic/{quote(name, safe='.')}{at}"
+
+
+def library_components(doc: CbomDocument) -> list[dict[str, object]]:
+    """The libraries the artifact contains or links, as CycloneDX `library` components."""
+    out: list[dict[str, object]] = []
+    for index, lib in enumerate(doc.libraries, start=1):
+        name, ecosystem, ver = str(lib["name"]), str(lib["ecosystem"]), lib.get("version")
+        component: dict[str, object] = {
+            "type": "library",
+            "bom-ref": f"library-{index}",
+            "name": name.split(":", 1)[1] if ecosystem == "maven" and ":" in name else name,
+        }
+        if ecosystem == "maven" and ":" in name:
+            component["group"] = name.split(":", 1)[0]
+        if ver:
+            component["version"] = str(ver)
+        component["purl"] = _purl(ecosystem, name, ver)
+        component["properties"] = [
+            {"name": "cbom:library_source", "value": str(lib["source"])},
+            {"name": "cbom:confidence", "value": str(lib["confidence"])},
+        ]
+        out.append(component)
+    return out
 
 
 def compositions(doc: CbomDocument) -> list[dict[str, object]]:

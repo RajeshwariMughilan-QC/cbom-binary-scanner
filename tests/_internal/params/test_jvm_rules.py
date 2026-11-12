@@ -203,14 +203,15 @@ def test_bytecode_call_sites_carry_linked_parameters(path: Path) -> None:
         "hash_algorithm": ["SHA-256"],
     }
     assert params("keySpecLength", "Cipher.getInstance") == {"mode": ["CBC"], "padding": ["PKCS7"]}
-    # A call whose argument no reader recovered is listed, not dropped. Known DEX gap
-    # (2026-11-09): the varargs array of `setBlockModes("GCM")` is not read from DEX.
-    expected = (
-        {"android/security/keystore/KeyGenParameterSpec$Builder.setBlockModes"}
-        if path == DEX
-        else set()
-    )
-    assert {u.symbol for u in unclassified} == expected
+    # The varargs array of `setBlockModes(KeyProperties.BLOCK_MODE_GCM)` is read from DEX too
+    # (`String[]` via filled-new-array / aput-object; a gap until 2026-11-12): nothing unread.
+    assert {u.symbol for u in unclassified} == set()
+    modes = [
+        s["parameters"]["mode"]["values"]
+        for (caller, api), s in by.items()
+        if caller == "androidKeystoreAes" and "mode" in s.get("parameters", {})
+    ]
+    assert modes == ([["GCM"]] if path == DEX else [])  # the Android method is in the DEX
 
 
 def test_android_keystore_builder_size_is_the_generators() -> None:

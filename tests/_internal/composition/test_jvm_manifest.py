@@ -51,5 +51,20 @@ def test_folded_continuation_line_is_unfolded_before_the_key_is_looked_up() -> N
 
 
 def test_lf_only_manifest_still_parses() -> None:
-    manifest = b"Manifest-Version: 1.0\nBundle-Version: 2.0.0\n"
+    manifest = b"Manifest-Version: 1.0\nBundle-SymbolicName: bcpkix\nBundle-Version: 2.0.0\n"
     assert find_bouncycastle_version(manifest) == "2.0.0"
+
+
+def test_another_bundles_version_is_not_bouncycastles() -> None:
+    # Every OSGi bundle has a Bundle-Version; reading it from any manifest reported e.g.
+    # jackson-databind 2.17.0 as BouncyCastle 2.17.0.
+    manifest = (
+        b"Manifest-Version: 1.0\nBundle-SymbolicName: com.fasterxml.jackson.core.jackson-databind\n"
+        b"Bundle-Name: Jackson-databind\nBundle-Version: 2.17.0\n"
+    )
+    assert find_bouncycastle_version(manifest) is None
+
+
+def test_vendor_header_identifies_bouncycastle() -> None:
+    manifest = b"Bundle-Vendor: Legion of the Bouncy Castle Inc.\nBundle-Version: 1.70.0\n"
+    assert find_bouncycastle_version(manifest) == "1.70.0"

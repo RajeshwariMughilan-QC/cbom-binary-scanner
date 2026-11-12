@@ -34,6 +34,14 @@ from cbom_binary_scanner._internal.evidence import (
     build_algorithm_evidence,
 )
 from cbom_binary_scanner._internal.managed import jvm_opcodes as op
+from cbom_binary_scanner._internal.managed.bouncycastle import (
+    STATIC_FACTORY,
+    algorithm_class,
+    hmac_name,
+    is_hmac_class,
+    mode_class,
+    tracked_jvm_classes,
+)
 from cbom_binary_scanner._internal.managed.classfile import (
     Insn,
     InsnKind,
@@ -127,24 +135,75 @@ def _argument(entry: StackEntry) -> Arg:
     )
 
 
-def _walk_method(instructions: tuple[Insn, ...], resolve_chain: ResolveChain) -> dict[int, _Site]:
+def _bouncycastle_owners(instructions: tuple[Insn, ...]) -> frozenset[str]:
+    """The BouncyCastle lightweight-API classes this method constructs or calls."""
+    owners: set[str] = set()
+    for insn in instructions:
+        if insn.kind is InsnKind.NEW and insn.text:
+            owners.add(insn.text)
+        elif insn.kind is InsnKind.INVOKE and insn.member is not None:
+            owners.add(insn.member.owner_internal_name)
+    return tracked_jvm_classes(frozenset(owners))
+
+
+def _bouncycastle_site(
+    sites: dict[int, _Site],
+    owner: str,
+    site_ids: tuple[int, ...],
+    arguments: list[Arg],
+    insn: Insn,
+) -> None:
+    """`new AESEngine()` names an algorithm; `new GCMBlockCipher(engine)` adds a mode to the
+    engine it wraps; `new HMac(digest)` turns its digest into an HMAC (managed/bouncycastle.py)."""
+    named = algorithm_class(owner)
+    if named is not None:
+        algorithm, operation = named
+        for site_id in site_ids:
+            sites[site_id] = _Site(site_id, insn, operation, (algorithm,))
+        return
+    wrapped = [s for s in (arguments[0].sites if arguments else ()) if s in sites]
+    mode = mode_class(owner)
+    if mode is not None:
+        for site_id in wrapped:
+            sites[site_id].parameters.add_mode(mode)
+    elif is_hmac_class(owner):
+        for site_id in wrapped:
+            digest = sites[site_id]
+            if digest.operation == "message_digest":
+                digest.operation = "mac"
+                digest.algorithms = tuple(hmac_name(a) for a in digest.algorithms)
+
+
+def _walk_method(
+    instructions: tuple[Insn, ...],
+    resolve_chain: ResolveChain,
+    *,
+    follow_bouncycastle: bool = True,
+) -> dict[int, _Site]:
     """Crypto objects a method creates, with the parameters later calls set.
 
     One pass over `flow.simulate`. Each created object is tagged with its
     instruction, and the tag follows the value, so `kpg.initialize(2048)` finds
     its `getInstance("RSA")`. Objects stored in fields or built elsewhere get no size.
+
+    `follow_bouncycastle` is off for BouncyCastle's own classes: its engines constructing
+    each other is the library's implementation, not an application's use.
     """
     sites: dict[int, _Site] = {}
     constructed: dict[int, tuple[str, SiteParameters]] = {}  # parameter objects by `new` index
     tag_calls: dict[tuple[str, str], bool] = dict.fromkeys(CRYPTO_FACTORY_METHODS, False)
     tag_calls.update(dict.fromkeys(DEFAULT_ALGORITHM_FACTORIES, False))
     tag_calls.update(dict.fromkeys(INHERITING_CALLS, True))
+    bc_owners = _bouncycastle_owners(instructions) if follow_bouncycastle else frozenset()
+    # BouncyCastle 1.73+ static factories: `AESEngine.newInstance()`,
+    # `GCMBlockCipher.newInstance(engine)`
+    tag_calls.update({(o, STATIC_FACTORY): False for o in bc_owners})
 
     for idx, insn, stack_before in simulate(
         instructions,
         resolve_chain,
         tag_calls=tag_calls,
-        tag_new=TRACKED_CLASSES,
+        tag_new=TRACKED_CLASSES | bc_owners,
         inherit_owners=BUILDER_CLASSES,
     ):
         if insn.kind is not InsnKind.INVOKE or insn.member is None:
@@ -171,6 +230,10 @@ def _walk_method(instructions: tuple[Insn, ...], resolve_chain: ResolveChain) ->
         elif key in DEFAULT_ALGORITHM_FACTORIES:
             operation, algorithm = DEFAULT_ALGORITHM_FACTORIES[key]
             sites[idx] = _Site(idx, insn, operation, (algorithm,))
+        elif owner in bc_owners and name == "<init>":
+            _bouncycastle_site(sites, owner, receivers, arguments, insn)
+        elif owner in bc_owners and name == STATIC_FACTORY and not has_receiver:
+            _bouncycastle_site(sites, owner, (idx,), arguments, insn)
         elif name == "<init>" and owner in TRACKED_CLASSES:
             for site_id in receivers:
                 if owner in PARAMETER_SPECS or owner in BUILDER_CLASSES:
@@ -266,7 +329,12 @@ def analyze_managed_classes(
         )
         for method in parsed_class.methods:
             for site in sorted(
-                _walk_method(method.instructions, resolve_chain).values(), key=lambda s: s.index
+                _walk_method(
+                    method.instructions,
+                    resolve_chain,
+                    follow_bouncycastle=not provider_internal,
+                ).values(),
+                key=lambda s: s.index,
             ):
                 if site.unresolved or not site.algorithms:
                     member = site.insn.member
@@ -303,6 +371,11 @@ def analyze_managed_classes(
                                 operation=site.operation,
                                 parameters=replace(
                                     parameters,
+                                    # a BouncyCastle mode wrapper (`GCMBlockCipher(engine)`)
+                                    mode=parameters.mode
+                                    or (
+                                        site.parameters.modes[0] if site.parameters.modes else None
+                                    ),
                                     key_size=key_size,
                                     curve=site.parameters.curves[0]
                                     if site.parameters.curves

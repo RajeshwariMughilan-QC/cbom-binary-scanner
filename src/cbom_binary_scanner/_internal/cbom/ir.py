@@ -207,6 +207,9 @@ class CbomDocument:
     "incomplete" when any coverage gap fired, otherwise "unknown" — a static
     scan can find what is there, never prove nothing else is."""
 
+    libraries: tuple[dict[str, object], ...] = ()
+    """Identified libraries (`result.library_dict`): CycloneDX `library` components."""
+
     # The Ghidra pass (`--ghidra`), when it ran: one run record per binary (status, time, Go
     # release), the call sites no component matches (a TLS config, a curve by name), and the
     # crypto calls no rule interprets -- each with its raw arguments.
@@ -220,6 +223,7 @@ class CbomDocument:
             "subject_name": self.subject_name,
             "coverage": [{"flag": c.flag, "detail": c.detail, "gap": c.gap} for c in self.coverage],
             "aggregate": self.aggregate,
+            "libraries": list(self.libraries),
             "parameter_runs": list(self.parameter_runs),
             "unmatched_call_sites": list(self.unmatched_call_sites),
             "unclassified_crypto_calls": list(self.unclassified_crypto_calls),

@@ -46,6 +46,8 @@ if TYPE_CHECKING:
 _INT = "\x00i:"
 _SITE = "\x00o:"
 _ARRAY = "\x00a:"
+_STRINGS = "\x00s[]"  # this register holds a String[]; its other values are the elements
+_STRING_ARRAY_TYPE = "[Ljava/lang/String;"
 _STRING = "Ljava/lang/String;"
 _SPEC_PARAMETER = "Ljava/security/spec/AlgorithmParameterSpec;"
 _MAX_PASSES = 6  # a join-heavy method converges in two or three; bounded against hostile code
@@ -186,9 +188,36 @@ class _Pass:
             if dest is not None and size is not None and str(operands[2][2]) == "[B":
                 lengths = _arg(regs.get(size, frozenset())).ints
                 regs[dest] = frozenset(f"{_ARRAY}{n}" for n in lengths)
+            elif dest is not None and str(operands[2][2]) == _STRING_ARRAY_TYPE:
+                regs[dest] = frozenset({_STRINGS})  # its elements arrive by aput-object
             elif dest is not None:
                 regs[dest] = frozenset()
             return frozenset()
+        if name == "aput-object" and len(operands) >= 2:
+            # `aput-object vElem, vArray, vIndex`: a String[] (a varargs `setBlockModes("GCM")`)
+            # holds the strings stored in it -- its values are theirs.
+            source, array = _register(operands[0]), _register(operands[1])
+            if (
+                source is not None
+                and array is not None
+                and _STRINGS in regs.get(array, frozenset())
+            ):
+                elements = {v for v in regs.get(source, frozenset()) if not v.startswith("\x00")}
+                regs[array] = regs[array] | elements
+            return frozenset()
+        if name.startswith("filled-new-array") and operands:
+            # `filled-new-array {v1, v2}, [Ljava/lang/String;` then move-result-object: the array
+            # of those registers' strings (what d8 emits for a short varargs call).
+            if str(operands[-1][2]) != _STRING_ARRAY_TYPE:
+                return frozenset()
+            elements = {
+                v
+                for operand in operands[:-1]
+                if (r := _register(operand)) is not None
+                for v in regs.get(r, frozenset())
+                if not v.startswith("\x00")
+            }
+            return frozenset({_STRINGS, *elements})
         if name.startswith("invoke-"):
             return self._invoke(ins, offset, operands, regs, record=record)
         if not name.startswith(_NO_DESTINATION_PREFIXES) and operands:

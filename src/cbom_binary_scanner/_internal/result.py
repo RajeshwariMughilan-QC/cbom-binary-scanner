@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from cbom_binary_scanner._internal.composition.scanner import LibraryFingerprint
 from cbom_binary_scanner._internal.correlator.schema import CryptographicAsset
 from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
 from cbom_binary_scanner._internal.evidence import CoverageRecord, EvidenceRecord
@@ -28,6 +29,8 @@ class ScanResult:
     # `coverage` records say why). Defaulted, so a static-only scan is unchanged.
     parameters: tuple[ParameterReport, ...] = ()  # the optional Ghidra pass (`--ghidra`): one
     # report per Go binary it ran on, including runs that failed. Empty when not requested.
+    libraries: tuple[LibraryFingerprint, ...] = ()  # every library identified (jar metadata,
+    # Go build info, version strings), once each -- the CBOM's `library` components.
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -39,4 +42,15 @@ class ScanResult:
             "assets": [a.to_dict() for a in self.assets],
             "dynamic": None if self.dynamic is None else self.dynamic.to_dict(),
             "parameters": [p.to_dict() for p in self.parameters],
+            "libraries": [library_dict(fp) for fp in self.libraries],
         }
+
+
+def library_dict(fp: LibraryFingerprint) -> dict[str, object]:
+    return {
+        "name": fp.name,
+        "ecosystem": fp.ecosystem,
+        "version": fp.version,
+        "confidence": fp.confidence.value,
+        "source": fp.source,
+    }

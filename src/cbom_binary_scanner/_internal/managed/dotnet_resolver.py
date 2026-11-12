@@ -32,6 +32,13 @@ from cbom_binary_scanner._internal.evidence import (
     build_algorithm_evidence,
 )
 from cbom_binary_scanner._internal.managed import cil_opcodes as op
+from cbom_binary_scanner._internal.managed.bouncycastle import (
+    algorithm_class,
+    hmac_name,
+    is_bouncycastle_namespace,
+    is_hmac_class,
+    mode_class,
+)
 from cbom_binary_scanner._internal.managed.cil_flow import (
     ResolveChain,
     StackEntry,
@@ -148,17 +155,58 @@ def _creation_parameters(algorithm: str, owner: str, arguments: list[Arg]) -> Si
     return found
 
 
+def _is_bouncycastle_type(owner: str, namespace: str) -> bool:
+    return is_bouncycastle_namespace(namespace) and bool(
+        algorithm_class(owner) or mode_class(owner) or is_hmac_class(owner)
+    )
+
+
+def _bouncycastle_owners(method: CilMethod) -> frozenset[str]:
+    """The BouncyCastle lightweight-API types this method constructs (managed/bouncycastle.py).
+    Empty inside BouncyCastle itself: its own engines are its implementation, not a use."""
+    if is_bouncycastle_namespace(method.owner_namespace):
+        return frozenset()
+    return frozenset(
+        insn.member.owner_name
+        for insn in method.instructions
+        if insn.opcode == op.NEWOBJ
+        and insn.member is not None
+        and _is_bouncycastle_type(insn.member.owner_name, insn.member.owner_namespace)
+    )
+
+
+def _bouncycastle_site(sites: dict[int, _Site], idx: int, owner: str, arguments: list[Arg]) -> None:
+    """`new AesEngine()` names an algorithm; `new GcmBlockCipher(engine)` adds a mode to the
+    engine it wraps; `new HMac(digest)` turns its digest into an HMAC."""
+    named = algorithm_class(owner)
+    if named is not None:
+        sites[idx] = _Site(idx, named[0], named[1])
+        return
+    wrapped = [s for s in (arguments[0].sites if arguments else ()) if s in sites]
+    mode = mode_class(owner)
+    if mode is not None:
+        for site_id in wrapped:
+            sites[site_id].parameters.add_mode(mode)
+    elif is_hmac_class(owner):
+        for site_id in wrapped:
+            digest = sites[site_id]
+            if digest.operation == "message_digest":
+                digest.operation = "mac"
+                digest.algorithm = hmac_name(digest.algorithm)
+
+
 def _walk_sites(method: CilMethod, resolve_chain: ResolveChain) -> dict[int, _Site]:
     sites: dict[int, _Site] = {}
     tag_calls: dict[tuple[str, str], bool] = {(t, "Create"): False for t in FACTORY_TYPES}
     tag_calls.update({(t, m): False for t in PQC_TYPES for m in PQC_FACTORY_METHODS})
     literal_calls: dict[tuple[str, str], str | None] = dict.fromkeys(PASSTHROUGH_CALLS)
+    bc_owners = _bouncycastle_owners(method)
 
     for idx, insn, stack_before in simulate(
         method.instructions,
         resolve_chain,
         tag_calls=tag_calls,
-        tag_new=frozenset(CONSTRUCTED_TYPES),
+        tag_new=frozenset(CONSTRUCTED_TYPES) | bc_owners,
         literal_calls=literal_calls,
         name_getter_owners=NAME_GETTER_OWNERS,
     ):
@@ -175,7 +223,14 @@ def _walk_sites(method: CilMethod, resolve_chain: ResolveChain) -> dict[int, _Si
         if member.signature.has_this and not is_new and len(stack_before) > count:
             receivers = site_ids_of(stack_before[-count - 1])
 
-        if is_new and name == ".ctor" and _is_crypto_type(owner, namespace, CONSTRUCTED_TYPES):
+        if (
+            is_new
+            and name == ".ctor"
+            and owner in bc_owners
+            and is_bouncycastle_namespace(namespace)
+        ):
+            _bouncycastle_site(sites, idx, owner, arguments)
+        elif is_new and name == ".ctor" and _is_crypto_type(owner, namespace, CONSTRUCTED_TYPES):
             algorithm = CONSTRUCTED_TYPES[owner]
             sites[idx] = _Site(
                 idx,

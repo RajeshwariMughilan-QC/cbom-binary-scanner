@@ -35,6 +35,7 @@ from cbom_binary_scanner._internal.dynamic.plan import (
 from cbom_binary_scanner._internal.dynamic.summary import DynamicRunSummary
 from cbom_binary_scanner._internal.evidence import (
     COMPILED_IN_TABLE,
+    CONFIDENCE_ORDER,
     NAME_ONLY_SYMBOL,
     SHARED_INITIAL_VALUE,
     CertificateMaterial,
@@ -66,6 +67,7 @@ from cbom_binary_scanner._internal.ingest.extract import (
     ExtractLimits,
     extract_recursive,
 )
+from cbom_binary_scanner._internal.managed import jar_metadata
 from cbom_binary_scanner._internal.managed.cil_facts import cil_facts
 from cbom_binary_scanner._internal.managed.cilfile import build_cil_methods_by_rid
 from cbom_binary_scanner._internal.managed.class_reach import (
@@ -85,6 +87,7 @@ from cbom_binary_scanner._internal.managed.dotnet_metadata import (
 )
 from cbom_binary_scanner._internal.managed.dotnet_resolver import analyze_cil_methods
 from cbom_binary_scanner._internal.managed.jvm_facts import jvm_facts
+from cbom_binary_scanner._internal.managed.jvm_obfuscation import renaming_detail
 from cbom_binary_scanner._internal.managed.native_delegation import find_native_delegations
 from cbom_binary_scanner._internal.managed.reflection import analyze_reflection
 from cbom_binary_scanner._internal.managed.resolver import analyze_managed_classes
@@ -1173,6 +1176,12 @@ def _analyze_one_file(
     config_evidence, config_coverage = _promote_artifact_config_hits(
         config_result, artifact_path, extracted.containment.as_tuple(), id_counter
     )
+    if jar_metadata.is_jar_metadata(extracted.containment.render()):
+        # `pom.properties`, `web.xml`: config-shaped by name, but known bookkeeping, so not a
+        # config the scanner failed to read (managed/jar_metadata.py).
+        config_coverage = [
+            c for c in config_coverage if c.flag is not CoverageFlag.ARTIFACT_CONFIG_NOT_RECOGNIZED
+        ]
     evidence.extend(config_evidence)
     coverage.extend(config_coverage)
 
@@ -1322,6 +1331,7 @@ def _expected_library_basenames(library_names: tuple[str, ...]) -> set[str]:
 
 
 _MANIFEST_MEMBER_NAME = "META-INF/MANIFEST.MF"
+_CLASSFILE_MAGIC = b"\xca\xfe\xba\xbe"
 
 
 def _find_manifest_sibling(siblings: list[ExtractedFile]) -> ExtractedFile | None:
@@ -1382,6 +1392,11 @@ def _analyze_managed_jvm_group(
     if not parsed_classes:
         return evidence, coverage, fingerprints
     classes = tuple(parsed_classes)
+
+    renamed = renaming_detail([c.this_class for c in classes])
+    if renamed is not None:
+        unit = "!/".join(containment_chain) or Path(artifact_path).name
+        coverage.append(CoverageRecord(CoverageFlag.OBFUSCATION, detail=f"{unit}: {renamed}"))
 
     resolver_result = analyze_managed_classes(classes, artifact_path, containment_chain)
     evidence.extend(resolver_result.evidence)
@@ -1721,6 +1736,7 @@ def scan_artifact(
         # dex_resolver.analyze_dex_group), not one at a time.
         dex_groups: dict[tuple[str, ...], list[tuple[ExtractedFile, bytes]]] = {}
         siblings_by_parent: dict[tuple[str, ...], list[ExtractedFile]] = {}
+        expanded_archives = {f.containment.as_tuple()[:-1] for f in extraction.files}
 
         for extracted_file in extraction.files:
             parent_key = extracted_file.containment.as_tuple()[:-1]
@@ -1743,6 +1759,12 @@ def scan_artifact(
             data = extracted_file.local_path.read_bytes()
 
             if AnalyzerTarget.MANAGED_JVM in plan.targets:
+                if not data.startswith(_CLASSFILE_MAGIC) and (
+                    extracted_file.containment.as_tuple() in expanded_archives
+                ):
+                    # A nested jar the extractor already opened: its classes are analysed
+                    # as members. Parsing the zip itself as a class was a false parse-failure gap.
+                    continue
                 jvm_groups.setdefault(parent_key, []).append((extracted_file, data))
                 coverage.extend(plan.coverage)
                 continue
@@ -1780,6 +1802,9 @@ def scan_artifact(
             coverage.extend(group_coverage)
             fingerprints.extend(group_fingerprints)
 
+        libraries = _bundled_jvm_libraries(siblings_by_parent)
+        fingerprints.extend(libraries)
+
         for parent_key, dex_group in dex_groups.items():
             dex_evidence, dex_coverage = _analyze_managed_dex_group(
                 dex_group,
@@ -1790,6 +1815,8 @@ def scan_artifact(
             )
             evidence.extend(dex_evidence)
             coverage.extend(dex_coverage)
+
+        evidence = _unique_evidence_ids(evidence)
 
         # Needs the extracted files on disk, so inside the extraction lifetime too.
         parameter_reports, parameter_coverage = _run_ghidra_pass(ghidra, extraction.files, logger)
@@ -1823,4 +1850,69 @@ def scan_artifact(
         assets=correlate(final_evidence, final_coverage, tuple(fingerprints), disabled_directives),
         dynamic=dynamic_summary,
         parameters=parameter_reports + tuple(_with_python_reach(bytecode_reports, python_units)),
+        libraries=_library_inventory(fingerprints),
     )
+
+
+def _unique_evidence_ids(evidence: list[EvidenceRecord]) -> list[EvidenceRecord]:
+    """Each record with an id no earlier record has.
+
+    Producers number per unit (`m2-1` restarts for every jar, `m2-dotnet-cil-1` for every
+    assembly), so two jars in one war both had an `m2-1`, and the CBOM compiler's id lookup
+    then gave one jar's finding the other's parameters (RSA reported with AES's GCM mode)."""
+    seen: set[str] = set()
+    out: list[EvidenceRecord] = []
+    for record in evidence:
+        new_id, n = record.evidence_id, 1
+        while new_id in seen:
+            n += 1
+            new_id = f"{record.evidence_id}~{n}"
+        seen.add(new_id)
+        out.append(record if new_id == record.evidence_id else replace(record, evidence_id=new_id))
+    return out
+
+
+def _bundled_jvm_libraries(
+    siblings_by_parent: dict[tuple[str, ...], list[ExtractedFile]],
+) -> list[LibraryFingerprint]:
+    """Libraries each extracted archive declares in its `META-INF/` (managed/jar_metadata.py).
+
+    The scanned file's own members sit under a one-part parent key; deeper keys are nested
+    archives (`WEB-INF/lib/x.jar`), whose manifest names the library they are."""
+    found: list[LibraryFingerprint] = []
+    for parent_key, siblings in siblings_by_parent.items():
+        members = [
+            (s.containment.parts[-1], s.local_path)
+            for s in siblings
+            if s.containment.parts
+            and (
+                s.containment.parts[-1] == jar_metadata.MANIFEST
+                or jar_metadata.is_pom_properties(s.containment.parts[-1])
+            )
+        ]
+        if not members:
+            continue
+        found.extend(
+            jar_metadata.bundled_libraries(
+                [(member, local.read_bytes()) for member, local in members],
+                archive_is_subject=len(parent_key) <= 1,
+            )
+        )
+    return found
+
+
+def _library_inventory(
+    fingerprints: list[LibraryFingerprint],
+) -> tuple[LibraryFingerprint, ...]:
+    """Every library found, once per (ecosystem, name, version), most confident first.
+
+    A versioned entry makes an unversioned one of the same name redundant."""
+    best: dict[tuple[str, str, str | None], LibraryFingerprint] = {}
+    for fp in fingerprints:
+        key = (fp.ecosystem, fp.name, fp.version)
+        rank = CONFIDENCE_ORDER.index
+        if key not in best or rank(fp.confidence) > rank(best[key].confidence):
+            best[key] = fp
+    versioned = {(e, n) for e, n, v in best if v is not None}
+    kept = [fp for (e, n, v), fp in best.items() if v is not None or (e, n) not in versioned]
+    return tuple(sorted(kept, key=lambda fp: (fp.ecosystem, fp.name.lower(), fp.version or "")))

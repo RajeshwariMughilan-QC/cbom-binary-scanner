@@ -37,7 +37,7 @@ from cbom_binary_scanner._internal.evidence import (
     SpecificAlgorithmTier,
     hypothesis_name,
 )
-from cbom_binary_scanner._internal.result import ScanResult
+from cbom_binary_scanner._internal.result import ScanResult, library_dict
 
 # `EvidenceRecord.operation` -> CycloneDX `cryptoFunctions` enum values this
 # operation unambiguously implies. Deliberately omits any operation whose
@@ -508,6 +508,7 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
         subject_name=PurePath(result.artifact_path).name or None,
         coverage=tuple(coverage),
         aggregate="incomplete" if any(c.gap for c in coverage) else "unknown",
+        libraries=tuple(library_dict(fp) for fp in result.libraries),
         parameter_runs=tuple(
             {k: v for k, v in r.to_dict().items() if k not in ("findings", "unclassified_calls")}
             for r in result.parameters

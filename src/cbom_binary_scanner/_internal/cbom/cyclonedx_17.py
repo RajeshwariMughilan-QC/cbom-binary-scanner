@@ -264,6 +264,9 @@ def to_cyclonedx_1_7(doc: CbomDocument, *, serial_number: str, timestamp: str) -
         "serialNumber": f"urn:uuid:{serial_number}",
         "version": 1,
         "metadata": cyclonedx_common.metadata(doc, timestamp),
-        "components": [_component(c) for c in doc.components],
+        "components": [
+            *(_component(c) for c in doc.components),
+            *cyclonedx_common.library_components(doc),
+        ],
         "compositions": cyclonedx_common.compositions(doc),
     }
