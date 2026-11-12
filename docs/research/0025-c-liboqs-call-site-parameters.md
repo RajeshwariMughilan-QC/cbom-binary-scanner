@@ -1,6 +1,6 @@
 # 0025 — C call-site parameters, liboqs (Open Quantum Safe): string-keyed algorithms, release families for meaning
 
-**Written:** 2026-11-09. **Status:** plan approved 2026-11-09 (decisions in section 8); queued after mbedTLS and the Go catch-up. **For:** the optional
+**Written:** 2026-11-09. **Status:** done 2026-11-11 (results in section 9); plan approved 2026-11-09 (decisions in section 8). **For:** the optional
 `--ghidra` pass (`params/`), workstream W3 of `docs/plans/call-site-parameters-other-languages.md`,
 next library after mbedTLS / PSA (0022): which post-quantum KEM, signature scheme and parameter set
 a native binary's calls into liboqs (`liboqs.so.N`) choose -- `OQS_KEM_new("ML-KEM-768")`,
@@ -289,3 +289,73 @@ The user agreed to all recommendations:
 4. Real programs: Fedora / CentOS Stream / openSUSE packages downloaded and unpacked in WSL,
    nothing installed.
 5. A new pinned vendor source per release; the existing `vendor/liboqs` is left as it is.
+
+## 9. Results (2026-11-11)
+
+### 9.1 What was built
+
+- `vendor/liboqs-api-headers/2026-11-10/<release>/` (MIT): 10 tags 0.7.2 - 0.16.0, 335 files --
+  generic and per-family headers, `docs/algorithms/*/*.yml`, `src/CMakeLists.txt`, LICENSE.txt;
+  the families per tag read from each tag's tree. The KB snapshot `qs-knowledge-base/2026-11-10`
+  adds `liboqs_crypto_api_spec.csv` (4 decision points, 13 events).
+- `scripts/generate_c_param_rules_liboqs.py --check` -> `c_rules_liboqs.toml` (2,076 rules) and
+  `liboqs_tables_generated.json`. Identifier -> algorithm, edition (`nist-round` /
+  `spec-version`: `FIPS 203 draft`, `FIPS 203`, `NIST round 4, 2025-08-22`), parameter set
+  (LMS, XMSS, XMSS^MT), prehash (`HashSLH-DSA-*`). A final name a release binds to the draft
+  implementation (0.10's ML-KEM, 0.10 - 0.11's ML-DSA, `#define ..._keypair ..._ipd_keypair`)
+  takes the draft's parameter set. Exports read per release: 0.16.0 1,635 + 12 family-level,
+  as section 3.4 predicted.
+- Families are sonames (`liboqs-so2` ... `liboqs-so9`); 0.12 / 0.13 (`.so.7`) and 0.15 / 0.16
+  (`.so.9`) share one, whose table keeps what both agree on (FrodoKEM's edition under `.so.9`
+  stays unread). **Not done:** narrowing a shared soname by a release-unique import (section 3.3).
+- Scan time: `params/liboqs_tables.py`, `params/liboqs_decode.py` (`liboqs_algorithm`,
+  `_parameter_set`, `_edition`, `_hash`, each `:family`), field `edition`; `c_api.abi` and the
+  rule loader take mbedTLS's and liboqs's families. A name no release defines is reported as
+  written (inventory); probes have no rule (decision 2).
+- Decision 3: a shared object exporting `OSSL_provider_init` is an OpenSSL provider; every
+  finding in it is `provider_internal` (usage `library-internal`).
+- API coverage (`param_api_coverage.py`, test-asserted): KB decision points 4 / 4.
+
+### 9.2 Ground truth (`crypto-bench/studies/cparams`, q01 - q08)
+
+13 liboqs builds (`build_liboqs.sh`: every release x86-64 gcc, 0.10.1 / 0.12.0 / 0.16.0 also
+aarch64 clang; shared, every algorithm, XMSS / LMS key generation on), 129 binaries (x86-64
+-O0 / -O2 / -O2 stripped and aarch64 -O2 where built, else x86-64 -O2), Ghidra 12.1.4.
+
+| | expectations | exact | wrong | missed |
+|---|--:|--:|--:|--:|
+| all (soname family from DT_NEEDED) | 382 | **366 (96%)** | **0** | 16 |
+| of which `edition` | 83 | 83 | 0 | 0 |
+| x86-64 -O0 / -O2 / -O2 stripped / aarch64 -O2 | 67 / 181 / 67 / 67 | 67 / 171 / 64 / 64 | 0 | 0 / 10 / 3 / 3 |
+| q07 run-time names (no value may be reported) | 19 | 19 | 0 | 0 |
+
+Spurious values: 0. The 16 misses are all q08 (a name through a helper's parameter) at -O2: the
+helper passes its first parameter unchanged in the register to `OQS_KEM_new`, whose prototype
+Ghidra does not know, so the decompiled call has no argument (at -O0 both candidates are found).
+The OpenSSL / mbedTLS helpers (c08, m08) are not affected. Fix: give Ghidra the argument counts of
+the ruled functions before decompiling -- the same engine step 0019 lists for Go; it changes
+CryptoFacts.java for every language and needs the full corpus re-run.
+
+`--no-abi` (the `any` tables only): no edition is claimed where releases disagree (ML-KEM-768,
+ML-DSA-65: withheld). The scorer pools a program's calls per function, so q02 / q03's withheld
+edition is counted "wrong" (32) beside the other call's correct value; per call it is "not
+claimed". 5 values beyond the truth: Dilithium2 under 0.15 / 0.16 reported as round 3.1 -- what
+the name meant in every release that defined it, though those two no longer accept it.
+
+### 9.3 Real programs
+
+Fedora 43 and openSUSE Tumbleweed, unpacked in WSL (nothing installed): the only package
+depending on liboqs in either is oqs-provider (Fedora 43 `liboqs` 0.12.0-5 + `oqsprovider`
+0.8.0-3, `.so.7`; Tumbleweed `liboqs9` 0.16.0 + `oqs-provider` 0.11.0.32, `.so.9`).
+
+| binary | family | call sites | arguments read | value recovered | unclassified |
+|---|---|--:|--:|--:|--:|
+| oqsprovider 0.8.0 (Fedora 43) | liboqs-so7 | 32 | 59 (both) | 26 (44%, both) | 0 |
+| oqsprovider 0.11.0 (Tumbleweed) | liboqs-so9 | 19 | | | 0 |
+
+Its own `OQS_KEM_new` / `OQS_SIG_new` calls stay unread, as section 6 expected: the name comes
+through `oqsx_key_new`'s parameter from macro-generated callers or a table. Its capability set
+comes from the static scan (oqsprovider 0.8.0: 21 assets -- ML-KEM-512/768/1024,
+ML-DSA-44/65/87, Falcon, BIKE, FrodoKEM, X25519MLKEM768 ...), now all `library-internal`
+(decision 3). Static liboqs consumers (OQS-OpenSSH, oqs-demos) were not in the repositories.
+

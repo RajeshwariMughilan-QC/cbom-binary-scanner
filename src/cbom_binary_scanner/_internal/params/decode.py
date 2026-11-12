@@ -402,6 +402,10 @@ def decode(decoder: str, values: Sequence[Value], rules: RuleSet) -> list[Decode
         from cbom_binary_scanner._internal.params.mbedtls_decode import decoder as mbedtls
 
         function = mbedtls(decoder)
+        if function is None:  # liboqs identifier decoders (dossier 0025)
+            from cbom_binary_scanner._internal.params.liboqs_decode import decoder as liboqs
+
+            function = liboqs(decoder)
         if function is None:
             raise KeyError(decoder)
     return list(dict.fromkeys(function(values, rules)))

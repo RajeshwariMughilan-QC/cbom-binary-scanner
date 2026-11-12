@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from functools import cache
 from importlib import resources
 
-from cbom_binary_scanner._internal.params import mbedtls_tables
+from cbom_binary_scanner._internal.params import liboqs_tables, mbedtls_tables
 from cbom_binary_scanner._internal.params.c_constants_generated import HEADER_CONSTANTS
 from cbom_binary_scanner._internal.params.schema import (
     DECODERS,
@@ -35,7 +35,13 @@ from cbom_binary_scanner._internal.params.schema import (
 # Load order: generated knowledge first, then ours, which may extend or replace it.
 RULE_FILES = {
     "go": ("go_rules_pqca.toml", "go_rules.toml"),
-    "c": ("c_rules_openssl.toml", "c_rules_windows.toml", "c_rules_mbedtls.toml", "c_rules.toml"),
+    "c": (
+        "c_rules_openssl.toml",
+        "c_rules_windows.toml",
+        "c_rules_mbedtls.toml",
+        "c_rules_liboqs.toml",
+        "c_rules.toml",
+    ),
     "jvm": ("jvm_rules_pqca.toml", "jvm_rules.toml"),  # JVM and Dalvik (dossier 0023)
     "dotnet": ("dotnet_rules_kb.toml", "dotnet_rules.toml"),  # .NET CIL (dossier 0023)
     # Python bytecode and source (dossier 0024)
@@ -77,8 +83,14 @@ def _known_decoder(name: str) -> bool:
     base, separator, family = name.partition(":")
     if not separator:
         return name in DECODERS
-    known = family == mbedtls_tables.ANY or family in mbedtls_tables.families()
+    known = family == mbedtls_tables.ANY or family in library_families()
     return base in DECODERS and known
+
+
+def library_families() -> frozenset[str]:
+    """The release families of every library with per-release tables (mbedTLS 0022, liboqs
+    0025)."""
+    return mbedtls_tables.families() | liboqs_tables.families()
 
 
 def _struct_field(raw: dict[str, object], where: str) -> StructFieldSpec:
@@ -158,7 +170,7 @@ def parse_rule(
     )
     _check(rule.operation in OPERATIONS, where, f"unknown operation {rule.operation!r}")
     _check(not (rule.extends and rule.replaces), where, "extends or replaces, not both")
-    unknown_abi = set(rule.library_abi) - mbedtls_tables.families()
+    unknown_abi = set(rule.library_abi) - library_families()
     _check(not unknown_abi, where, f"unknown library_abi {sorted(unknown_abi)}")
     standalone = not rule.extends and not rule.disabled
     _check(

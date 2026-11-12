@@ -781,6 +781,16 @@ def _mark_shared_iv_only(evidence: list[EvidenceRecord]) -> list[str]:
 _NAME_CHANNELS = ("api-symbol:", "symbol-rule:")
 
 
+def _is_openssl_provider(data: bytes) -> bool:
+    """A loadable OpenSSL 3 provider: a shared object exporting `OSSL_provider_init`."""
+    image = read_image(data)
+    if image is None:
+        return False
+    exported = {e.name for e in image.exports}
+    exported |= {s.name for s in image.dynsym if s.is_defined_here}
+    return "OSSL_provider_init" in exported
+
+
 def _mark_name_only(evidence: list[EvidenceRecord], data: bytes) -> list[str]:
     """Mark a name finding that is a program's own function and nothing else (dossier 0028).
 
@@ -1120,6 +1130,12 @@ def _analyze_native_bytes(
         coverage.append(
             CoverageRecord(CoverageFlag.SHARED_INITIAL_VALUE_ONLY, detail=", ".join(shared_iv))
         )
+    if _is_openssl_provider(data):
+        # An OpenSSL provider module (oqs-provider, dossier 0025 decision 3): the algorithms it
+        # names are what it provides to applications, not a use of its own.
+        evidence[native_start:] = [
+            replace(r, provider_internal=True) for r in evidence[native_start:]
+        ]
     name_only = _mark_name_only(evidence, data)
     if name_only:
         coverage.append(

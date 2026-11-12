@@ -70,8 +70,12 @@ def test_every_rule_reads_arguments_its_function_has() -> None:
     base = generator._latest("openssl-api-headers")
     headers = [generator.read_headers(base / r, r) for r in generator.RELEASES]
     problems = []
-    openssl = [r for r in load_rules("c").rules if not r.id.startswith(("win.", "mbedtls."))]
-    for rule in openssl:  # Windows / mbedTLS rules: checked against their headers elsewhere
+    openssl = [
+        r for r in load_rules("c").rules if not r.id.startswith(("win.", "mbedtls.", "liboqs."))
+    ]
+    for (
+        rule
+    ) in openssl:  # Windows / mbedTLS / liboqs rules: checked against their headers elsewhere
         for symbol in rule.symbols:
             counts = [h.functions[symbol] for h in headers if symbol in h.functions]
             if not counts:

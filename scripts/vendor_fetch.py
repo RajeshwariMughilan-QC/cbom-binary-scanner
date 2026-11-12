@@ -436,6 +436,80 @@ def _mbedtls_header_files() -> tuple[tuple[str, str], ...]:
     return tuple(out)
 
 
+# liboqs (dossier 0025): one tag per soname, plus the second release of each shared soname.
+# The algorithm families each tag ships, read from the tag's tree (GitHub git/trees API,
+# 2026-11-10); every family has `src/<kind>/<f>/<kind>_<f>.h` and `docs/algorithms/<kind>/<f>.yml`.
+_LIBOQS_FAMILIES: dict[str, dict[str, tuple[str, ...]]] = {
+    "0.7.2": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ntru", "ntruprime",
+                "saber"),
+        "sig": ("dilithium", "falcon", "picnic", "rainbow", "sphincs"),
+    },
+    "0.8.0": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ntruprime"),
+        "sig": ("dilithium", "falcon", "sphincs"),
+    },
+    "0.9.2": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ntruprime"),
+        "sig": ("dilithium", "falcon", "sphincs"),
+    },
+    "0.10.1": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ml_kem", "ntruprime"),
+        "sig": ("dilithium", "falcon", "ml_dsa", "sphincs"),
+    },
+    "0.11.0": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ml_kem", "ntruprime"),
+        "sig": ("cross", "dilithium", "falcon", "mayo", "ml_dsa", "sphincs"),
+        "sig_stfl": ("lms", "xmss"),
+    },
+    "0.12.0": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ml_kem", "ntruprime"),
+        "sig": ("cross", "dilithium", "falcon", "mayo", "ml_dsa", "sphincs"),
+        "sig_stfl": ("lms", "xmss"),
+    },
+    "0.13.0": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ml_kem", "ntruprime"),
+        "sig": ("cross", "dilithium", "falcon", "mayo", "ml_dsa", "sphincs", "uov"),
+        "sig_stfl": ("lms", "xmss"),
+    },
+    "0.14.0": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ml_kem", "ntruprime"),
+        "sig": ("cross", "dilithium", "falcon", "mayo", "ml_dsa", "snova", "sphincs", "uov"),
+        "sig_stfl": ("lms", "xmss"),
+    },
+    "0.15.0": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ml_kem", "ntru",
+                "ntruprime"),
+        "sig": ("cross", "falcon", "mayo", "ml_dsa", "slh_dsa", "snova", "sphincs", "uov"),
+        "sig_stfl": ("lms", "xmss"),
+    },
+    "0.16.0": {
+        "kem": ("bike", "classic_mceliece", "frodokem", "hqc", "kyber", "ml_kem", "ntru",
+                "ntruprime"),
+        "sig": ("cross", "falcon", "mayo", "ml_dsa", "mqom", "slh_dsa", "snova", "uov"),
+        "sig_stfl": ("lms", "xmss"),
+    },
+}  # fmt: skip
+
+
+def _liboqs_files() -> tuple[tuple[str, str], ...]:
+    """`<release>/`: the generic and per-family headers, the per-family algorithm yml, the
+    CMake file with the soname, LICENSE.txt."""
+    out: list[tuple[str, str]] = []
+    for release, kinds in _LIBOQS_FAMILIES.items():
+        base = f"https://raw.githubusercontent.com/open-quantum-safe/liboqs/{release}/"
+        paths = ["LICENSE.txt", "src/CMakeLists.txt"]
+        for kind, families in kinds.items():
+            paths.append(f"src/{kind}/{kind}.h")
+            for family in families:
+                paths += [f"src/{kind}/{family}/{kind}_{family}.h",
+                          f"docs/algorithms/{kind}/{family}.yml"]  # fmt: skip
+            if "lms" in families:
+                paths.append("src/sig_stfl/lms/sig_stfl_lms_wrap.h")
+        out += [(f"{release}/{path}", base + path) for path in paths]
+    return tuple(out)
+
+
 # The QuantShield source-scanner knowledge base (the user's own earlier work, a private
 # repository): per-library crypto API specs with each API's role, argument-position tables
 # checked against real headers, TLS group aliases. Read with `git show` at one commit, so the
@@ -455,6 +529,8 @@ _QS_KB_FILES = (
     # W3 (dossier 0022): mbedTLS (Apache-2.0 OR GPL-2.0-or-later, taken under Apache-2.0).
     "C/crypto_api_spec/mbedtls_crypto_api_spec.csv",
     "C/crypto_api_spec/mbedtls_psa_crypto_api_spec.csv",
+    # W3 (dossier 0025): liboqs (MIT).
+    "C/crypto_api_spec/liboqs_crypto_api_spec.csv",
 )
 
 # mingw-w64's Windows SDK headers for the W2 rules (dossier 0021): the CALG_* compositions,
@@ -1345,6 +1421,17 @@ SOURCES: tuple[Source, ...] = (
             "scripts/generate_c_param_rules_mbedtls.py; the scanner never parses headers."
         ),
         files=_mbedtls_header_files(),
+    ),
+    Source(
+        name="liboqs-api-headers",
+        license_note="MIT (liboqs LICENSE.txt, at each tag)",
+        why=(
+            "Dossier 0025: liboqs's algorithm identifiers per release -- the OQS_KEM_alg_* / "
+            "OQS_SIG_alg_* / OQS_SIG_STFL_alg_* strings, the per-algorithm exports, each "
+            "family's documented parameter sets and edition (docs/algorithms/*.yml), and the "
+            "soname. Read by scripts/generate_c_param_rules_liboqs.py; never at scan time."
+        ),
+        files=_liboqs_files(),
     ),
     Source(
         name="sonar-cryptography-java-rules",

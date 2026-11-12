@@ -1,0 +1,6271 @@
+{
+ "families": {
+  "liboqs-so2": [
+   "0.7.2"
+  ],
+  "liboqs-so3": [
+   "0.8.0"
+  ],
+  "liboqs-so4": [
+   "0.9.2"
+  ],
+  "liboqs-so5": [
+   "0.10.1"
+  ],
+  "liboqs-so6": [
+   "0.11.0"
+  ],
+  "liboqs-so7": [
+   "0.12.0",
+   "0.13.0"
+  ],
+  "liboqs-so8": [
+   "0.14.0"
+  ],
+  "liboqs-so9": [
+   "0.15.0",
+   "0.16.0"
+  ]
+ },
+ "generated_by": "scripts/generate_c_param_rules_liboqs.py (dossier 0025)",
+ "liboqs_api": [
+  "OQS_KEM_decaps",
+  "OQS_KEM_encaps",
+  "OQS_KEM_encaps_derand",
+  "OQS_KEM_keypair",
+  "OQS_KEM_keypair_derand",
+  "OQS_KEM_new",
+  "OQS_SIG_STFL_SECRET_KEY_new",
+  "OQS_SIG_STFL_keypair",
+  "OQS_SIG_STFL_new",
+  "OQS_SIG_STFL_sign",
+  "OQS_SIG_STFL_verify",
+  "OQS_SIG_keypair",
+  "OQS_SIG_new",
+  "OQS_SIG_sign",
+  "OQS_SIG_sign_with_ctx_str",
+  "OQS_SIG_verify",
+  "OQS_SIG_verify_with_ctx_str"
+ ],
+ "liboqs_decisions": [
+  "OQS_KEM_new",
+  "OQS_SIG_STFL_SECRET_KEY_new",
+  "OQS_SIG_STFL_new",
+  "OQS_SIG_new"
+ ],
+ "sonames": {
+  "liboqs.so.2": [
+   "liboqs-so2"
+  ],
+  "liboqs.so.3": [
+   "liboqs-so3"
+  ],
+  "liboqs.so.4": [
+   "liboqs-so4"
+  ],
+  "liboqs.so.5": [
+   "liboqs-so5"
+  ],
+  "liboqs.so.6": [
+   "liboqs-so6"
+  ],
+  "liboqs.so.7": [
+   "liboqs-so7"
+  ],
+  "liboqs.so.8": [
+   "liboqs-so8"
+  ],
+  "liboqs.so.9": [
+   "liboqs-so9"
+  ]
+ },
+ "tables": {
+  "any": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3"
+   },
+   "BIKE-L5": {
+    "algorithm": "BIKE-L5",
+    "edition": "NIST round 4, 5.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f"
+   },
+   "Dilithium2": {
+    "algorithm": "Dilithium2",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium2-AES": {
+    "algorithm": "Dilithium2-AES",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3": {
+    "algorithm": "Dilithium3",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3-AES": {
+    "algorithm": "Dilithium3-AES",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5": {
+    "algorithm": "Dilithium5",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5-AES": {
+    "algorithm": "Dilithium5-AES",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512"
+   },
+   "Falcon-padded-1024": {
+    "algorithm": "Falcon-padded-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-512": {
+    "algorithm": "Falcon-padded-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "FireSaber-KEM": {
+    "algorithm": "FireSaber-KEM",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE"
+   },
+   "HQC-1": {
+    "algorithm": "HQC-1",
+    "edition": "NIST round 4, 2025-08-22"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256"
+   },
+   "HQC-3": {
+    "algorithm": "HQC-3",
+    "edition": "NIST round 4, 2025-08-22"
+   },
+   "HQC-5": {
+    "algorithm": "HQC-5",
+    "edition": "NIST round 4, 2025-08-22"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber1024-90s": {
+    "algorithm": "Kyber1024-90s",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber512-90s": {
+    "algorithm": "Kyber512-90s",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "Kyber768-90s": {
+    "algorithm": "Kyber768-90s",
+    "edition": "NIST round 3"
+   },
+   "LMS_SHA256_H10_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W1"
+   },
+   "LMS_SHA256_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2"
+   },
+   "LMS_SHA256_H10_W2_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2_H10_W2"
+   },
+   "LMS_SHA256_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H5_W8"
+   },
+   "LMS_SHA256_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H5_W8"
+   },
+   "LMS_SHA256_H15_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W1"
+   },
+   "LMS_SHA256_H15_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W2"
+   },
+   "LMS_SHA256_H15_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W4"
+   },
+   "LMS_SHA256_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H10_W8"
+   },
+   "LMS_SHA256_H15_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H5_W8"
+   },
+   "LMS_SHA256_H20_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W1"
+   },
+   "LMS_SHA256_H20_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W2"
+   },
+   "LMS_SHA256_H20_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W4"
+   },
+   "LMS_SHA256_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H10_W8"
+   },
+   "LMS_SHA256_H20_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H15_W8"
+   },
+   "LMS_SHA256_H20_W8_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H5_W8"
+   },
+   "LMS_SHA256_H25_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W1"
+   },
+   "LMS_SHA256_H25_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W2"
+   },
+   "LMS_SHA256_H25_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W4"
+   },
+   "LMS_SHA256_H25_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W8"
+   },
+   "LMS_SHA256_H5_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W1"
+   },
+   "LMS_SHA256_H5_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W2"
+   },
+   "LMS_SHA256_H5_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W4"
+   },
+   "LMS_SHA256_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8"
+   },
+   "LMS_SHA256_H5_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8_H5_W8"
+   },
+   "LightSaber-KEM": {
+    "algorithm": "LightSaber-KEM",
+    "edition": "NIST round 3"
+   },
+   "MAYO-1": {
+    "algorithm": "MAYO-1"
+   },
+   "MAYO-2": {
+    "algorithm": "MAYO-2"
+   },
+   "MAYO-3": {
+    "algorithm": "MAYO-3"
+   },
+   "MAYO-5": {
+    "algorithm": "MAYO-5"
+   },
+   "ML-DSA-44": {
+    "algorithm": "ML-DSA-44"
+   },
+   "ML-DSA-44-ipd": {
+    "algorithm": "ML-DSA-44",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-65": {
+    "algorithm": "ML-DSA-65"
+   },
+   "ML-DSA-65-ipd": {
+    "algorithm": "ML-DSA-65",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-87": {
+    "algorithm": "ML-DSA-87"
+   },
+   "ML-DSA-87-ipd": {
+    "algorithm": "ML-DSA-87",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-KEM-1024": {
+    "algorithm": "ML-KEM-1024"
+   },
+   "ML-KEM-1024-ipd": {
+    "algorithm": "ML-KEM-1024",
+    "edition": "FIPS 203 draft"
+   },
+   "ML-KEM-512": {
+    "algorithm": "ML-KEM-512"
+   },
+   "ML-KEM-512-ipd": {
+    "algorithm": "ML-KEM-512",
+    "edition": "FIPS 203 draft"
+   },
+   "ML-KEM-768": {
+    "algorithm": "ML-KEM-768"
+   },
+   "ML-KEM-768-ipd": {
+    "algorithm": "ML-KEM-768",
+    "edition": "FIPS 203 draft"
+   },
+   "NTRU-HPS-2048-509": {
+    "algorithm": "NTRU-HPS-2048-509",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-2048-677": {
+    "algorithm": "NTRU-HPS-2048-677",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-4096-1229": {
+    "algorithm": "NTRU-HPS-4096-1229",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-4096-821": {
+    "algorithm": "NTRU-HPS-4096-821",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HRSS-1373": {
+    "algorithm": "NTRU-HRSS-1373",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HRSS-701": {
+    "algorithm": "NTRU-HRSS-701",
+    "edition": "NIST round 3"
+   },
+   "OV-III": {
+    "algorithm": "OV-III",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-III-pkc": {
+    "algorithm": "OV-III-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-III-pkc-skc": {
+    "algorithm": "OV-III-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip": {
+    "algorithm": "OV-Ip",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip-pkc": {
+    "algorithm": "OV-Ip-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip-pkc-skc": {
+    "algorithm": "OV-Ip-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is": {
+    "algorithm": "OV-Is",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is-pkc": {
+    "algorithm": "OV-Is-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is-pkc-skc": {
+    "algorithm": "OV-Is-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V": {
+    "algorithm": "OV-V",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V-pkc": {
+    "algorithm": "OV-V-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V-pkc-skc": {
+    "algorithm": "OV-V-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "Rainbow-III-Circumzenithal": {
+    "algorithm": "Rainbow-III-Circumzenithal",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-III-Classic": {
+    "algorithm": "Rainbow-III-Classic",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-III-Compressed": {
+    "algorithm": "Rainbow-III-Compressed",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-V-Circumzenithal": {
+    "algorithm": "Rainbow-V-Circumzenithal",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-V-Classic": {
+    "algorithm": "Rainbow-V-Classic",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-V-Compressed": {
+    "algorithm": "Rainbow-V-Compressed",
+    "edition": "NIST round 3"
+   },
+   "SLH_DSA_PURE_SHA2_128F": {
+    "algorithm": "SLH-DSA-SHA2-128f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_128S": {
+    "algorithm": "SLH-DSA-SHA2-128s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_192F": {
+    "algorithm": "SLH-DSA-SHA2-192f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_192S": {
+    "algorithm": "SLH-DSA-SHA2-192s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_256F": {
+    "algorithm": "SLH-DSA-SHA2-256f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_256S": {
+    "algorithm": "SLH-DSA-SHA2-256s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_128F": {
+    "algorithm": "SLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_128S": {
+    "algorithm": "SLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_192F": {
+    "algorithm": "SLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_192S": {
+    "algorithm": "SLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_256F": {
+    "algorithm": "SLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_256S": {
+    "algorithm": "SLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SNOVA_24_5_4": {
+    "algorithm": "SNOVA_24_5_4",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_SHAKE": {
+    "algorithm": "SNOVA_24_5_4_SHAKE",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_SHAKE_esk": {
+    "algorithm": "SNOVA_24_5_4_SHAKE_esk",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_esk": {
+    "algorithm": "SNOVA_24_5_4_esk",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_5": {
+    "algorithm": "SNOVA_24_5_5",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_25_8_3": {
+    "algorithm": "SNOVA_25_8_3",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_29_6_5": {
+    "algorithm": "SNOVA_29_6_5",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_37_17_2": {
+    "algorithm": "SNOVA_37_17_2",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_37_8_4": {
+    "algorithm": "SNOVA_37_8_4",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_49_11_3": {
+    "algorithm": "SNOVA_49_11_3",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_56_25_2": {
+    "algorithm": "SNOVA_56_25_2",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_60_10_4": {
+    "algorithm": "SNOVA_60_10_4",
+    "edition": "NIST round 2"
+   },
+   "SPHINCS+-Haraka-128f-robust": {
+    "algorithm": "SPHINCS+-Haraka-128f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-128f-simple": {
+    "algorithm": "SPHINCS+-Haraka-128f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-128s-robust": {
+    "algorithm": "SPHINCS+-Haraka-128s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-128s-simple": {
+    "algorithm": "SPHINCS+-Haraka-128s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-192f-robust": {
+    "algorithm": "SPHINCS+-Haraka-192f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-192f-simple": {
+    "algorithm": "SPHINCS+-Haraka-192f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-192s-robust": {
+    "algorithm": "SPHINCS+-Haraka-192s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-192s-simple": {
+    "algorithm": "SPHINCS+-Haraka-192s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-256f-robust": {
+    "algorithm": "SPHINCS+-Haraka-256f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-256f-simple": {
+    "algorithm": "SPHINCS+-Haraka-256f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-256s-robust": {
+    "algorithm": "SPHINCS+-Haraka-256s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-256s-simple": {
+    "algorithm": "SPHINCS+-Haraka-256s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA2-128f-simple": {
+    "algorithm": "SPHINCS+-SHA2-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-128s-simple": {
+    "algorithm": "SPHINCS+-SHA2-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192f-simple": {
+    "algorithm": "SPHINCS+-SHA2-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192s-simple": {
+    "algorithm": "SPHINCS+-SHA2-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256f-simple": {
+    "algorithm": "SPHINCS+-SHA2-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256s-simple": {
+    "algorithm": "SPHINCS+-SHA2-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA256-128f-robust": {
+    "algorithm": "SPHINCS+-SHA256-128f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-128f-simple": {
+    "algorithm": "SPHINCS+-SHA256-128f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-128s-robust": {
+    "algorithm": "SPHINCS+-SHA256-128s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-128s-simple": {
+    "algorithm": "SPHINCS+-SHA256-128s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-192f-robust": {
+    "algorithm": "SPHINCS+-SHA256-192f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-192f-simple": {
+    "algorithm": "SPHINCS+-SHA256-192f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-192s-robust": {
+    "algorithm": "SPHINCS+-SHA256-192s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-192s-simple": {
+    "algorithm": "SPHINCS+-SHA256-192s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-256f-robust": {
+    "algorithm": "SPHINCS+-SHA256-256f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-256f-simple": {
+    "algorithm": "SPHINCS+-SHA256-256f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-256s-robust": {
+    "algorithm": "SPHINCS+-SHA256-256s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-256s-simple": {
+    "algorithm": "SPHINCS+-SHA256-256s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE256-128f-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-128f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-128f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-128s-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-128s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-128s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-192f-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-192f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-192f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-192s-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-192s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-192s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-256f-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-256f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-256f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-256s-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-256s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-256s-simple",
+    "edition": "NIST round 3"
+   },
+   "Saber-KEM": {
+    "algorithm": "Saber-KEM",
+    "edition": "NIST round 3"
+   },
+   "XMSS-SHA2_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_192"
+   },
+   "XMSS-SHA2_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_256"
+   },
+   "XMSS-SHA2_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_512"
+   },
+   "XMSS-SHA2_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_192"
+   },
+   "XMSS-SHA2_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_256"
+   },
+   "XMSS-SHA2_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_512"
+   },
+   "XMSS-SHA2_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_192"
+   },
+   "XMSS-SHA2_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_256"
+   },
+   "XMSS-SHA2_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_512"
+   },
+   "XMSS-SHAKE256_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_192"
+   },
+   "XMSS-SHAKE256_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_256"
+   },
+   "XMSS-SHAKE256_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_192"
+   },
+   "XMSS-SHAKE256_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_256"
+   },
+   "XMSS-SHAKE256_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_192"
+   },
+   "XMSS-SHAKE256_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_256"
+   },
+   "XMSS-SHAKE_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_256"
+   },
+   "XMSS-SHAKE_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_512"
+   },
+   "XMSS-SHAKE_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_256"
+   },
+   "XMSS-SHAKE_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_512"
+   },
+   "XMSS-SHAKE_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_256"
+   },
+   "XMSS-SHAKE_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_512"
+   },
+   "XMSSMT-SHA2_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/2_256"
+   },
+   "XMSSMT-SHA2_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/4_256"
+   },
+   "XMSSMT-SHA2_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/2_256"
+   },
+   "XMSSMT-SHA2_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/4_256"
+   },
+   "XMSSMT-SHA2_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/8_256"
+   },
+   "XMSSMT-SHA2_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/12_256"
+   },
+   "XMSSMT-SHA2_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/3_256"
+   },
+   "XMSSMT-SHA2_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/6_256"
+   },
+   "XMSSMT-SHAKE_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/2_256"
+   },
+   "XMSSMT-SHAKE_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/4_256"
+   },
+   "XMSSMT-SHAKE_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/2_256"
+   },
+   "XMSSMT-SHAKE_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/4_256"
+   },
+   "XMSSMT-SHAKE_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/8_256"
+   },
+   "XMSSMT-SHAKE_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/12_256"
+   },
+   "XMSSMT-SHAKE_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/3_256"
+   },
+   "XMSSMT-SHAKE_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/6_256"
+   },
+   "cross-rsdp-128-balanced": {
+    "algorithm": "cross-rsdp-128-balanced"
+   },
+   "cross-rsdp-128-fast": {
+    "algorithm": "cross-rsdp-128-fast"
+   },
+   "cross-rsdp-128-small": {
+    "algorithm": "cross-rsdp-128-small"
+   },
+   "cross-rsdp-192-balanced": {
+    "algorithm": "cross-rsdp-192-balanced"
+   },
+   "cross-rsdp-192-fast": {
+    "algorithm": "cross-rsdp-192-fast"
+   },
+   "cross-rsdp-192-small": {
+    "algorithm": "cross-rsdp-192-small"
+   },
+   "cross-rsdp-256-balanced": {
+    "algorithm": "cross-rsdp-256-balanced"
+   },
+   "cross-rsdp-256-fast": {
+    "algorithm": "cross-rsdp-256-fast"
+   },
+   "cross-rsdp-256-small": {
+    "algorithm": "cross-rsdp-256-small"
+   },
+   "cross-rsdpg-128-balanced": {
+    "algorithm": "cross-rsdpg-128-balanced"
+   },
+   "cross-rsdpg-128-fast": {
+    "algorithm": "cross-rsdpg-128-fast"
+   },
+   "cross-rsdpg-128-small": {
+    "algorithm": "cross-rsdpg-128-small"
+   },
+   "cross-rsdpg-192-balanced": {
+    "algorithm": "cross-rsdpg-192-balanced"
+   },
+   "cross-rsdpg-192-fast": {
+    "algorithm": "cross-rsdpg-192-fast"
+   },
+   "cross-rsdpg-192-small": {
+    "algorithm": "cross-rsdpg-192-small"
+   },
+   "cross-rsdpg-256-balanced": {
+    "algorithm": "cross-rsdpg-256-balanced"
+   },
+   "cross-rsdpg-256-fast": {
+    "algorithm": "cross-rsdpg-256-fast"
+   },
+   "cross-rsdpg-256-small": {
+    "algorithm": "cross-rsdpg-256-small"
+   },
+   "eFrodoKEM-1344-AES": {
+    "algorithm": "eFrodoKEM-1344-AES",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-1344-SHAKE": {
+    "algorithm": "eFrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-640-AES": {
+    "algorithm": "eFrodoKEM-640-AES",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-640-SHAKE": {
+    "algorithm": "eFrodoKEM-640-SHAKE",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-976-AES": {
+    "algorithm": "eFrodoKEM-976-AES",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-976-SHAKE": {
+    "algorithm": "eFrodoKEM-976-SHAKE",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "mqom2_cat1_gf16_fast_r3": {
+    "algorithm": "mqom2_cat1_gf16_fast_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat1_gf16_fast_r5": {
+    "algorithm": "mqom2_cat1_gf16_fast_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat1_gf16_short_r3": {
+    "algorithm": "mqom2_cat1_gf16_short_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat1_gf16_short_r5": {
+    "algorithm": "mqom2_cat1_gf16_short_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat3_gf16_fast_r3": {
+    "algorithm": "mqom2_cat3_gf16_fast_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat3_gf16_fast_r5": {
+    "algorithm": "mqom2_cat3_gf16_fast_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat3_gf16_short_r3": {
+    "algorithm": "mqom2_cat3_gf16_short_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat3_gf16_short_r5": {
+    "algorithm": "mqom2_cat3_gf16_short_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat5_gf16_fast_r3": {
+    "algorithm": "mqom2_cat5_gf16_fast_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat5_gf16_fast_r5": {
+    "algorithm": "mqom2_cat5_gf16_fast_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat5_gf16_short_r3": {
+    "algorithm": "mqom2_cat5_gf16_short_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat5_gf16_short_r5": {
+    "algorithm": "mqom2_cat5_gf16_short_r5",
+    "edition": "NIST round 2"
+   },
+   "ntrulpr1277": {
+    "algorithm": "ntrulpr1277",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "ntrulpr653": {
+    "algorithm": "ntrulpr653",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "ntrulpr761": {
+    "algorithm": "ntrulpr761",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "ntrulpr857": {
+    "algorithm": "ntrulpr857",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "picnic3_L1": {
+    "algorithm": "picnic3_L1",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic3_L3": {
+    "algorithm": "picnic3_L3",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic3_L5": {
+    "algorithm": "picnic3_L5",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L1_FS": {
+    "algorithm": "picnic_L1_FS",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L1_UR": {
+    "algorithm": "picnic_L1_UR",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L1_full": {
+    "algorithm": "picnic_L1_full",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L3_FS": {
+    "algorithm": "picnic_L3_FS",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L3_UR": {
+    "algorithm": "picnic_L3_UR",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L3_full": {
+    "algorithm": "picnic_L3_full",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L5_FS": {
+    "algorithm": "picnic_L5_FS",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L5_UR": {
+    "algorithm": "picnic_L5_UR",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L5_full": {
+    "algorithm": "picnic_L5_full",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "sntrup1277": {
+    "algorithm": "sntrup1277",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "sntrup653": {
+    "algorithm": "sntrup653",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "sntrup857": {
+    "algorithm": "sntrup857",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  },
+  "liboqs-so2": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1",
+    "edition": "NIST round 3, 4.1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3",
+    "edition": "NIST round 3, 4.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Dilithium2": {
+    "algorithm": "Dilithium2",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium2-AES": {
+    "algorithm": "Dilithium2-AES",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3": {
+    "algorithm": "Dilithium3",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3-AES": {
+    "algorithm": "Dilithium3-AES",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5": {
+    "algorithm": "Dilithium5",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5-AES": {
+    "algorithm": "Dilithium5-AES",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024",
+    "edition": "NIST round 3, v1.2"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512",
+    "edition": "NIST round 3, v1.2"
+   },
+   "FireSaber-KEM": {
+    "algorithm": "FireSaber-KEM",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128",
+    "edition": "NIST round 3"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192",
+    "edition": "NIST round 3"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256",
+    "edition": "NIST round 3"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber1024-90s": {
+    "algorithm": "Kyber1024-90s",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber512-90s": {
+    "algorithm": "Kyber512-90s",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "Kyber768-90s": {
+    "algorithm": "Kyber768-90s",
+    "edition": "NIST round 3"
+   },
+   "LightSaber-KEM": {
+    "algorithm": "LightSaber-KEM",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-2048-509": {
+    "algorithm": "NTRU-HPS-2048-509",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-2048-677": {
+    "algorithm": "NTRU-HPS-2048-677",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-4096-1229": {
+    "algorithm": "NTRU-HPS-4096-1229",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-4096-821": {
+    "algorithm": "NTRU-HPS-4096-821",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HRSS-1373": {
+    "algorithm": "NTRU-HRSS-1373",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HRSS-701": {
+    "algorithm": "NTRU-HRSS-701",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-III-Circumzenithal": {
+    "algorithm": "Rainbow-III-Circumzenithal",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-III-Classic": {
+    "algorithm": "Rainbow-III-Classic",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-III-Compressed": {
+    "algorithm": "Rainbow-III-Compressed",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-V-Circumzenithal": {
+    "algorithm": "Rainbow-V-Circumzenithal",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-V-Classic": {
+    "algorithm": "Rainbow-V-Classic",
+    "edition": "NIST round 3"
+   },
+   "Rainbow-V-Compressed": {
+    "algorithm": "Rainbow-V-Compressed",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-128f-robust": {
+    "algorithm": "SPHINCS+-Haraka-128f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-128f-simple": {
+    "algorithm": "SPHINCS+-Haraka-128f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-128s-robust": {
+    "algorithm": "SPHINCS+-Haraka-128s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-128s-simple": {
+    "algorithm": "SPHINCS+-Haraka-128s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-192f-robust": {
+    "algorithm": "SPHINCS+-Haraka-192f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-192f-simple": {
+    "algorithm": "SPHINCS+-Haraka-192f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-192s-robust": {
+    "algorithm": "SPHINCS+-Haraka-192s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-192s-simple": {
+    "algorithm": "SPHINCS+-Haraka-192s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-256f-robust": {
+    "algorithm": "SPHINCS+-Haraka-256f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-256f-simple": {
+    "algorithm": "SPHINCS+-Haraka-256f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-256s-robust": {
+    "algorithm": "SPHINCS+-Haraka-256s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-Haraka-256s-simple": {
+    "algorithm": "SPHINCS+-Haraka-256s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-128f-robust": {
+    "algorithm": "SPHINCS+-SHA256-128f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-128f-simple": {
+    "algorithm": "SPHINCS+-SHA256-128f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-128s-robust": {
+    "algorithm": "SPHINCS+-SHA256-128s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-128s-simple": {
+    "algorithm": "SPHINCS+-SHA256-128s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-192f-robust": {
+    "algorithm": "SPHINCS+-SHA256-192f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-192f-simple": {
+    "algorithm": "SPHINCS+-SHA256-192f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-192s-robust": {
+    "algorithm": "SPHINCS+-SHA256-192s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-192s-simple": {
+    "algorithm": "SPHINCS+-SHA256-192s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-256f-robust": {
+    "algorithm": "SPHINCS+-SHA256-256f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-256f-simple": {
+    "algorithm": "SPHINCS+-SHA256-256f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-256s-robust": {
+    "algorithm": "SPHINCS+-SHA256-256s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA256-256s-simple": {
+    "algorithm": "SPHINCS+-SHA256-256s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-128f-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-128f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-128f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-128s-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-128s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-128s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-192f-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-192f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-192f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-192s-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-192s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-192s-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-256f-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-256f-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-256f-simple",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-256s-robust": {
+    "algorithm": "SPHINCS+-SHAKE256-256s-robust",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHAKE256-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE256-256s-simple",
+    "edition": "NIST round 3"
+   },
+   "Saber-KEM": {
+    "algorithm": "Saber-KEM",
+    "edition": "NIST round 3"
+   },
+   "ntrulpr1277": {
+    "algorithm": "ntrulpr1277",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "ntrulpr653": {
+    "algorithm": "ntrulpr653",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "ntrulpr761": {
+    "algorithm": "ntrulpr761",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "ntrulpr857": {
+    "algorithm": "ntrulpr857",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "picnic3_L1": {
+    "algorithm": "picnic3_L1",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic3_L3": {
+    "algorithm": "picnic3_L3",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic3_L5": {
+    "algorithm": "picnic3_L5",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L1_FS": {
+    "algorithm": "picnic_L1_FS",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L1_UR": {
+    "algorithm": "picnic_L1_UR",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L1_full": {
+    "algorithm": "picnic_L1_full",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L3_FS": {
+    "algorithm": "picnic_L3_FS",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L3_UR": {
+    "algorithm": "picnic_L3_UR",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L3_full": {
+    "algorithm": "picnic_L3_full",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L5_FS": {
+    "algorithm": "picnic_L5_FS",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L5_UR": {
+    "algorithm": "picnic_L5_UR",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "picnic_L5_full": {
+    "algorithm": "picnic_L5_full",
+    "edition": "NIST round 3, 3.0.17"
+   },
+   "sntrup1277": {
+    "algorithm": "sntrup1277",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "sntrup653": {
+    "algorithm": "sntrup653",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   },
+   "sntrup857": {
+    "algorithm": "sntrup857",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  },
+  "liboqs-so3": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L5": {
+    "algorithm": "BIKE-L5",
+    "edition": "NIST round 4, 5.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f",
+    "edition": "NIST round 3, SUPERCOP-20191221"
+   },
+   "Dilithium2": {
+    "algorithm": "Dilithium2",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3": {
+    "algorithm": "Dilithium3",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5": {
+    "algorithm": "Dilithium5",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128",
+    "edition": "NIST round 3"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192",
+    "edition": "NIST round 3"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256",
+    "edition": "NIST round 3"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA2-128f-simple": {
+    "algorithm": "SPHINCS+-SHA2-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-128s-simple": {
+    "algorithm": "SPHINCS+-SHA2-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192f-simple": {
+    "algorithm": "SPHINCS+-SHA2-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192s-simple": {
+    "algorithm": "SPHINCS+-SHA2-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256f-simple": {
+    "algorithm": "SPHINCS+-SHA2-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256s-simple": {
+    "algorithm": "SPHINCS+-SHA2-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  },
+  "liboqs-so4": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L5": {
+    "algorithm": "BIKE-L5",
+    "edition": "NIST round 4, 5.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Dilithium2": {
+    "algorithm": "Dilithium2",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3": {
+    "algorithm": "Dilithium3",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5": {
+    "algorithm": "Dilithium5",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128",
+    "edition": "NIST round 3"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192",
+    "edition": "NIST round 3"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256",
+    "edition": "NIST round 3"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "SPHINCS+-SHA2-128f-simple": {
+    "algorithm": "SPHINCS+-SHA2-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-128s-simple": {
+    "algorithm": "SPHINCS+-SHA2-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192f-simple": {
+    "algorithm": "SPHINCS+-SHA2-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192s-simple": {
+    "algorithm": "SPHINCS+-SHA2-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256f-simple": {
+    "algorithm": "SPHINCS+-SHA2-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256s-simple": {
+    "algorithm": "SPHINCS+-SHA2-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  },
+  "liboqs-so5": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L5": {
+    "algorithm": "BIKE-L5",
+    "edition": "NIST round 4, 5.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Dilithium2": {
+    "algorithm": "Dilithium2",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3": {
+    "algorithm": "Dilithium3",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5": {
+    "algorithm": "Dilithium5",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-1024": {
+    "algorithm": "Falcon-padded-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-512": {
+    "algorithm": "Falcon-padded-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "ML-DSA-44": {
+    "algorithm": "ML-DSA-44",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-44-ipd": {
+    "algorithm": "ML-DSA-44",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-65": {
+    "algorithm": "ML-DSA-65",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-65-ipd": {
+    "algorithm": "ML-DSA-65",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-87": {
+    "algorithm": "ML-DSA-87",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-87-ipd": {
+    "algorithm": "ML-DSA-87",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-KEM-1024": {
+    "algorithm": "ML-KEM-1024",
+    "edition": "FIPS 203 draft"
+   },
+   "ML-KEM-1024-ipd": {
+    "algorithm": "ML-KEM-1024",
+    "edition": "FIPS 203 draft"
+   },
+   "ML-KEM-512": {
+    "algorithm": "ML-KEM-512",
+    "edition": "FIPS 203 draft"
+   },
+   "ML-KEM-512-ipd": {
+    "algorithm": "ML-KEM-512",
+    "edition": "FIPS 203 draft"
+   },
+   "ML-KEM-768": {
+    "algorithm": "ML-KEM-768",
+    "edition": "FIPS 203 draft"
+   },
+   "ML-KEM-768-ipd": {
+    "algorithm": "ML-KEM-768",
+    "edition": "FIPS 203 draft"
+   },
+   "SPHINCS+-SHA2-128f-simple": {
+    "algorithm": "SPHINCS+-SHA2-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-128s-simple": {
+    "algorithm": "SPHINCS+-SHA2-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192f-simple": {
+    "algorithm": "SPHINCS+-SHA2-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192s-simple": {
+    "algorithm": "SPHINCS+-SHA2-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256f-simple": {
+    "algorithm": "SPHINCS+-SHA2-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256s-simple": {
+    "algorithm": "SPHINCS+-SHA2-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  },
+  "liboqs-so6": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L5": {
+    "algorithm": "BIKE-L5",
+    "edition": "NIST round 4, 5.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Dilithium2": {
+    "algorithm": "Dilithium2",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3": {
+    "algorithm": "Dilithium3",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5": {
+    "algorithm": "Dilithium5",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-1024": {
+    "algorithm": "Falcon-padded-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-512": {
+    "algorithm": "Falcon-padded-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "LMS_SHA256_H10_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W1"
+   },
+   "LMS_SHA256_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2"
+   },
+   "LMS_SHA256_H10_W2_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2_H10_W2"
+   },
+   "LMS_SHA256_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H5_W8"
+   },
+   "LMS_SHA256_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H5_W8"
+   },
+   "LMS_SHA256_H15_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W1"
+   },
+   "LMS_SHA256_H15_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W2"
+   },
+   "LMS_SHA256_H15_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W4"
+   },
+   "LMS_SHA256_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H10_W8"
+   },
+   "LMS_SHA256_H15_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H5_W8"
+   },
+   "LMS_SHA256_H20_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W1"
+   },
+   "LMS_SHA256_H20_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W2"
+   },
+   "LMS_SHA256_H20_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W4"
+   },
+   "LMS_SHA256_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H10_W8"
+   },
+   "LMS_SHA256_H20_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H15_W8"
+   },
+   "LMS_SHA256_H20_W8_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H5_W8"
+   },
+   "LMS_SHA256_H25_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W1"
+   },
+   "LMS_SHA256_H25_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W2"
+   },
+   "LMS_SHA256_H25_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W4"
+   },
+   "LMS_SHA256_H25_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W8"
+   },
+   "LMS_SHA256_H5_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W1"
+   },
+   "LMS_SHA256_H5_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W2"
+   },
+   "LMS_SHA256_H5_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W4"
+   },
+   "LMS_SHA256_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8"
+   },
+   "LMS_SHA256_H5_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8_H5_W8"
+   },
+   "MAYO-1": {
+    "algorithm": "MAYO-1",
+    "edition": "NIST round 1, https://doi.org/10.46586/tches.v2024.i2.252-275"
+   },
+   "MAYO-2": {
+    "algorithm": "MAYO-2",
+    "edition": "NIST round 1, https://doi.org/10.46586/tches.v2024.i2.252-275"
+   },
+   "MAYO-3": {
+    "algorithm": "MAYO-3",
+    "edition": "NIST round 1, https://doi.org/10.46586/tches.v2024.i2.252-275"
+   },
+   "MAYO-5": {
+    "algorithm": "MAYO-5",
+    "edition": "NIST round 1, https://doi.org/10.46586/tches.v2024.i2.252-275"
+   },
+   "ML-DSA-44": {
+    "algorithm": "ML-DSA-44",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-44-ipd": {
+    "algorithm": "ML-DSA-44",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-65": {
+    "algorithm": "ML-DSA-65",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-65-ipd": {
+    "algorithm": "ML-DSA-65",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-87": {
+    "algorithm": "ML-DSA-87",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-DSA-87-ipd": {
+    "algorithm": "ML-DSA-87",
+    "edition": "FIPS 204 draft"
+   },
+   "ML-KEM-1024": {
+    "algorithm": "ML-KEM-1024",
+    "edition": "FIPS 203"
+   },
+   "ML-KEM-512": {
+    "algorithm": "ML-KEM-512",
+    "edition": "FIPS 203"
+   },
+   "ML-KEM-768": {
+    "algorithm": "ML-KEM-768",
+    "edition": "FIPS 203"
+   },
+   "SPHINCS+-SHA2-128f-simple": {
+    "algorithm": "SPHINCS+-SHA2-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-128s-simple": {
+    "algorithm": "SPHINCS+-SHA2-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192f-simple": {
+    "algorithm": "SPHINCS+-SHA2-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192s-simple": {
+    "algorithm": "SPHINCS+-SHA2-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256f-simple": {
+    "algorithm": "SPHINCS+-SHA2-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256s-simple": {
+    "algorithm": "SPHINCS+-SHA2-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "XMSS-SHA2_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_192"
+   },
+   "XMSS-SHA2_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_256"
+   },
+   "XMSS-SHA2_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_512"
+   },
+   "XMSS-SHA2_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_192"
+   },
+   "XMSS-SHA2_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_256"
+   },
+   "XMSS-SHA2_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_512"
+   },
+   "XMSS-SHA2_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_192"
+   },
+   "XMSS-SHA2_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_256"
+   },
+   "XMSS-SHA2_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_512"
+   },
+   "XMSS-SHAKE256_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_192"
+   },
+   "XMSS-SHAKE256_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_256"
+   },
+   "XMSS-SHAKE256_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_192"
+   },
+   "XMSS-SHAKE256_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_256"
+   },
+   "XMSS-SHAKE256_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_192"
+   },
+   "XMSS-SHAKE256_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_256"
+   },
+   "XMSS-SHAKE_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_256"
+   },
+   "XMSS-SHAKE_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_512"
+   },
+   "XMSS-SHAKE_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_256"
+   },
+   "XMSS-SHAKE_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_512"
+   },
+   "XMSS-SHAKE_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_256"
+   },
+   "XMSS-SHAKE_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_512"
+   },
+   "XMSSMT-SHA2_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/2_256"
+   },
+   "XMSSMT-SHA2_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/4_256"
+   },
+   "XMSSMT-SHA2_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/2_256"
+   },
+   "XMSSMT-SHA2_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/4_256"
+   },
+   "XMSSMT-SHA2_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/8_256"
+   },
+   "XMSSMT-SHA2_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/12_256"
+   },
+   "XMSSMT-SHA2_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/3_256"
+   },
+   "XMSSMT-SHA2_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/6_256"
+   },
+   "XMSSMT-SHAKE_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/2_256"
+   },
+   "XMSSMT-SHAKE_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/4_256"
+   },
+   "XMSSMT-SHAKE_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/2_256"
+   },
+   "XMSSMT-SHAKE_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/4_256"
+   },
+   "XMSSMT-SHAKE_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/8_256"
+   },
+   "XMSSMT-SHAKE_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/12_256"
+   },
+   "XMSSMT-SHAKE_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/3_256"
+   },
+   "XMSSMT-SHAKE_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/6_256"
+   },
+   "cross-rsdp-128-balanced": {
+    "algorithm": "cross-rsdp-128-balanced",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdp-128-fast": {
+    "algorithm": "cross-rsdp-128-fast",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdp-128-small": {
+    "algorithm": "cross-rsdp-128-small",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdp-192-balanced": {
+    "algorithm": "cross-rsdp-192-balanced",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdp-192-fast": {
+    "algorithm": "cross-rsdp-192-fast",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdp-192-small": {
+    "algorithm": "cross-rsdp-192-small",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdp-256-balanced": {
+    "algorithm": "cross-rsdp-256-balanced",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdp-256-fast": {
+    "algorithm": "cross-rsdp-256-fast",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdp-256-small": {
+    "algorithm": "cross-rsdp-256-small",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-128-balanced": {
+    "algorithm": "cross-rsdpg-128-balanced",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-128-fast": {
+    "algorithm": "cross-rsdpg-128-fast",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-128-small": {
+    "algorithm": "cross-rsdpg-128-small",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-192-balanced": {
+    "algorithm": "cross-rsdpg-192-balanced",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-192-fast": {
+    "algorithm": "cross-rsdpg-192-fast",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-192-small": {
+    "algorithm": "cross-rsdpg-192-small",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-256-balanced": {
+    "algorithm": "cross-rsdpg-256-balanced",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-256-fast": {
+    "algorithm": "cross-rsdpg-256-fast",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "cross-rsdpg-256-small": {
+    "algorithm": "cross-rsdpg-256-small",
+    "edition": "NIST round 1, 1.2 + Keccak_x4 + PQClean fixes"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  },
+  "liboqs-so7": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L5": {
+    "algorithm": "BIKE-L5",
+    "edition": "NIST round 4, 5.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Dilithium2": {
+    "algorithm": "Dilithium2",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3": {
+    "algorithm": "Dilithium3",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5": {
+    "algorithm": "Dilithium5",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-1024": {
+    "algorithm": "Falcon-padded-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-512": {
+    "algorithm": "Falcon-padded-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "LMS_SHA256_H10_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W1"
+   },
+   "LMS_SHA256_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2"
+   },
+   "LMS_SHA256_H10_W2_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2_H10_W2"
+   },
+   "LMS_SHA256_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H5_W8"
+   },
+   "LMS_SHA256_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H5_W8"
+   },
+   "LMS_SHA256_H15_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W1"
+   },
+   "LMS_SHA256_H15_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W2"
+   },
+   "LMS_SHA256_H15_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W4"
+   },
+   "LMS_SHA256_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H10_W8"
+   },
+   "LMS_SHA256_H15_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H5_W8"
+   },
+   "LMS_SHA256_H20_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W1"
+   },
+   "LMS_SHA256_H20_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W2"
+   },
+   "LMS_SHA256_H20_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W4"
+   },
+   "LMS_SHA256_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H10_W8"
+   },
+   "LMS_SHA256_H20_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H15_W8"
+   },
+   "LMS_SHA256_H20_W8_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H5_W8"
+   },
+   "LMS_SHA256_H25_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W1"
+   },
+   "LMS_SHA256_H25_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W2"
+   },
+   "LMS_SHA256_H25_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W4"
+   },
+   "LMS_SHA256_H25_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W8"
+   },
+   "LMS_SHA256_H5_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W1"
+   },
+   "LMS_SHA256_H5_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W2"
+   },
+   "LMS_SHA256_H5_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W4"
+   },
+   "LMS_SHA256_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8"
+   },
+   "LMS_SHA256_H5_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8_H5_W8"
+   },
+   "MAYO-1": {
+    "algorithm": "MAYO-1"
+   },
+   "MAYO-2": {
+    "algorithm": "MAYO-2"
+   },
+   "MAYO-3": {
+    "algorithm": "MAYO-3"
+   },
+   "MAYO-5": {
+    "algorithm": "MAYO-5"
+   },
+   "ML-DSA-44": {
+    "algorithm": "ML-DSA-44",
+    "edition": "FIPS 204"
+   },
+   "ML-DSA-65": {
+    "algorithm": "ML-DSA-65",
+    "edition": "FIPS 204"
+   },
+   "ML-DSA-87": {
+    "algorithm": "ML-DSA-87",
+    "edition": "FIPS 204"
+   },
+   "ML-KEM-1024": {
+    "algorithm": "ML-KEM-1024",
+    "edition": "FIPS 203"
+   },
+   "ML-KEM-512": {
+    "algorithm": "ML-KEM-512",
+    "edition": "FIPS 203"
+   },
+   "ML-KEM-768": {
+    "algorithm": "ML-KEM-768",
+    "edition": "FIPS 203"
+   },
+   "OV-III": {
+    "algorithm": "OV-III",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-III-pkc": {
+    "algorithm": "OV-III-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-III-pkc-skc": {
+    "algorithm": "OV-III-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip": {
+    "algorithm": "OV-Ip",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip-pkc": {
+    "algorithm": "OV-Ip-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip-pkc-skc": {
+    "algorithm": "OV-Ip-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is": {
+    "algorithm": "OV-Is",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is-pkc": {
+    "algorithm": "OV-Is-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is-pkc-skc": {
+    "algorithm": "OV-Is-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V": {
+    "algorithm": "OV-V",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V-pkc": {
+    "algorithm": "OV-V-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V-pkc-skc": {
+    "algorithm": "OV-V-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "SPHINCS+-SHA2-128f-simple": {
+    "algorithm": "SPHINCS+-SHA2-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-128s-simple": {
+    "algorithm": "SPHINCS+-SHA2-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192f-simple": {
+    "algorithm": "SPHINCS+-SHA2-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192s-simple": {
+    "algorithm": "SPHINCS+-SHA2-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256f-simple": {
+    "algorithm": "SPHINCS+-SHA2-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256s-simple": {
+    "algorithm": "SPHINCS+-SHA2-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "XMSS-SHA2_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_192"
+   },
+   "XMSS-SHA2_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_256"
+   },
+   "XMSS-SHA2_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_512"
+   },
+   "XMSS-SHA2_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_192"
+   },
+   "XMSS-SHA2_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_256"
+   },
+   "XMSS-SHA2_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_512"
+   },
+   "XMSS-SHA2_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_192"
+   },
+   "XMSS-SHA2_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_256"
+   },
+   "XMSS-SHA2_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_512"
+   },
+   "XMSS-SHAKE256_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_192"
+   },
+   "XMSS-SHAKE256_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_256"
+   },
+   "XMSS-SHAKE256_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_192"
+   },
+   "XMSS-SHAKE256_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_256"
+   },
+   "XMSS-SHAKE256_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_192"
+   },
+   "XMSS-SHAKE256_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_256"
+   },
+   "XMSS-SHAKE_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_256"
+   },
+   "XMSS-SHAKE_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_512"
+   },
+   "XMSS-SHAKE_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_256"
+   },
+   "XMSS-SHAKE_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_512"
+   },
+   "XMSS-SHAKE_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_256"
+   },
+   "XMSS-SHAKE_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_512"
+   },
+   "XMSSMT-SHA2_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/2_256"
+   },
+   "XMSSMT-SHA2_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/4_256"
+   },
+   "XMSSMT-SHA2_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/2_256"
+   },
+   "XMSSMT-SHA2_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/4_256"
+   },
+   "XMSSMT-SHA2_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/8_256"
+   },
+   "XMSSMT-SHA2_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/12_256"
+   },
+   "XMSSMT-SHA2_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/3_256"
+   },
+   "XMSSMT-SHA2_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/6_256"
+   },
+   "XMSSMT-SHAKE_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/2_256"
+   },
+   "XMSSMT-SHAKE_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/4_256"
+   },
+   "XMSSMT-SHAKE_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/2_256"
+   },
+   "XMSSMT-SHAKE_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/4_256"
+   },
+   "XMSSMT-SHAKE_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/8_256"
+   },
+   "XMSSMT-SHAKE_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/12_256"
+   },
+   "XMSSMT-SHAKE_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/3_256"
+   },
+   "XMSSMT-SHAKE_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/6_256"
+   },
+   "cross-rsdp-128-balanced": {
+    "algorithm": "cross-rsdp-128-balanced"
+   },
+   "cross-rsdp-128-fast": {
+    "algorithm": "cross-rsdp-128-fast"
+   },
+   "cross-rsdp-128-small": {
+    "algorithm": "cross-rsdp-128-small"
+   },
+   "cross-rsdp-192-balanced": {
+    "algorithm": "cross-rsdp-192-balanced"
+   },
+   "cross-rsdp-192-fast": {
+    "algorithm": "cross-rsdp-192-fast"
+   },
+   "cross-rsdp-192-small": {
+    "algorithm": "cross-rsdp-192-small"
+   },
+   "cross-rsdp-256-balanced": {
+    "algorithm": "cross-rsdp-256-balanced"
+   },
+   "cross-rsdp-256-fast": {
+    "algorithm": "cross-rsdp-256-fast"
+   },
+   "cross-rsdp-256-small": {
+    "algorithm": "cross-rsdp-256-small"
+   },
+   "cross-rsdpg-128-balanced": {
+    "algorithm": "cross-rsdpg-128-balanced"
+   },
+   "cross-rsdpg-128-fast": {
+    "algorithm": "cross-rsdpg-128-fast"
+   },
+   "cross-rsdpg-128-small": {
+    "algorithm": "cross-rsdpg-128-small"
+   },
+   "cross-rsdpg-192-balanced": {
+    "algorithm": "cross-rsdpg-192-balanced"
+   },
+   "cross-rsdpg-192-fast": {
+    "algorithm": "cross-rsdpg-192-fast"
+   },
+   "cross-rsdpg-192-small": {
+    "algorithm": "cross-rsdpg-192-small"
+   },
+   "cross-rsdpg-256-balanced": {
+    "algorithm": "cross-rsdpg-256-balanced"
+   },
+   "cross-rsdpg-256-fast": {
+    "algorithm": "cross-rsdpg-256-fast"
+   },
+   "cross-rsdpg-256-small": {
+    "algorithm": "cross-rsdpg-256-small"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  },
+  "liboqs-so8": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L5": {
+    "algorithm": "BIKE-L5",
+    "edition": "NIST round 4, 5.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Dilithium2": {
+    "algorithm": "Dilithium2",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium3": {
+    "algorithm": "Dilithium3",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Dilithium5": {
+    "algorithm": "Dilithium5",
+    "edition": "NIST round 3, 3.1"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-1024": {
+    "algorithm": "Falcon-padded-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-512": {
+    "algorithm": "Falcon-padded-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES",
+    "edition": "NIST round 3"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE",
+    "edition": "NIST round 3"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "LMS_SHA256_H10_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W1"
+   },
+   "LMS_SHA256_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2"
+   },
+   "LMS_SHA256_H10_W2_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2_H10_W2"
+   },
+   "LMS_SHA256_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H5_W8"
+   },
+   "LMS_SHA256_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H5_W8"
+   },
+   "LMS_SHA256_H15_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W1"
+   },
+   "LMS_SHA256_H15_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W2"
+   },
+   "LMS_SHA256_H15_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W4"
+   },
+   "LMS_SHA256_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H10_W8"
+   },
+   "LMS_SHA256_H15_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H5_W8"
+   },
+   "LMS_SHA256_H20_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W1"
+   },
+   "LMS_SHA256_H20_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W2"
+   },
+   "LMS_SHA256_H20_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W4"
+   },
+   "LMS_SHA256_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H10_W8"
+   },
+   "LMS_SHA256_H20_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H15_W8"
+   },
+   "LMS_SHA256_H20_W8_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H5_W8"
+   },
+   "LMS_SHA256_H25_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W1"
+   },
+   "LMS_SHA256_H25_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W2"
+   },
+   "LMS_SHA256_H25_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W4"
+   },
+   "LMS_SHA256_H25_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W8"
+   },
+   "LMS_SHA256_H5_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W1"
+   },
+   "LMS_SHA256_H5_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W2"
+   },
+   "LMS_SHA256_H5_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W4"
+   },
+   "LMS_SHA256_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8"
+   },
+   "LMS_SHA256_H5_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8_H5_W8"
+   },
+   "MAYO-1": {
+    "algorithm": "MAYO-1",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "MAYO-2": {
+    "algorithm": "MAYO-2",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "MAYO-3": {
+    "algorithm": "MAYO-3",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "MAYO-5": {
+    "algorithm": "MAYO-5",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "ML-DSA-44": {
+    "algorithm": "ML-DSA-44",
+    "edition": "FIPS 204"
+   },
+   "ML-DSA-65": {
+    "algorithm": "ML-DSA-65",
+    "edition": "FIPS 204"
+   },
+   "ML-DSA-87": {
+    "algorithm": "ML-DSA-87",
+    "edition": "FIPS 204"
+   },
+   "ML-KEM-1024": {
+    "algorithm": "ML-KEM-1024",
+    "edition": "FIPS 203"
+   },
+   "ML-KEM-512": {
+    "algorithm": "ML-KEM-512",
+    "edition": "FIPS 203"
+   },
+   "ML-KEM-768": {
+    "algorithm": "ML-KEM-768",
+    "edition": "FIPS 203"
+   },
+   "OV-III": {
+    "algorithm": "OV-III",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-III-pkc": {
+    "algorithm": "OV-III-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-III-pkc-skc": {
+    "algorithm": "OV-III-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip": {
+    "algorithm": "OV-Ip",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip-pkc": {
+    "algorithm": "OV-Ip-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip-pkc-skc": {
+    "algorithm": "OV-Ip-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is": {
+    "algorithm": "OV-Is",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is-pkc": {
+    "algorithm": "OV-Is-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is-pkc-skc": {
+    "algorithm": "OV-Is-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V": {
+    "algorithm": "OV-V",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V-pkc": {
+    "algorithm": "OV-V-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V-pkc-skc": {
+    "algorithm": "OV-V-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "SNOVA_24_5_4": {
+    "algorithm": "SNOVA_24_5_4",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_SHAKE": {
+    "algorithm": "SNOVA_24_5_4_SHAKE",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_SHAKE_esk": {
+    "algorithm": "SNOVA_24_5_4_SHAKE_esk",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_esk": {
+    "algorithm": "SNOVA_24_5_4_esk",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_5": {
+    "algorithm": "SNOVA_24_5_5",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_25_8_3": {
+    "algorithm": "SNOVA_25_8_3",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_29_6_5": {
+    "algorithm": "SNOVA_29_6_5",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_37_17_2": {
+    "algorithm": "SNOVA_37_17_2",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_37_8_4": {
+    "algorithm": "SNOVA_37_8_4",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_49_11_3": {
+    "algorithm": "SNOVA_49_11_3",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_56_25_2": {
+    "algorithm": "SNOVA_56_25_2",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_60_10_4": {
+    "algorithm": "SNOVA_60_10_4",
+    "edition": "NIST round 2"
+   },
+   "SPHINCS+-SHA2-128f-simple": {
+    "algorithm": "SPHINCS+-SHA2-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-128s-simple": {
+    "algorithm": "SPHINCS+-SHA2-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192f-simple": {
+    "algorithm": "SPHINCS+-SHA2-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192s-simple": {
+    "algorithm": "SPHINCS+-SHA2-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256f-simple": {
+    "algorithm": "SPHINCS+-SHA2-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256s-simple": {
+    "algorithm": "SPHINCS+-SHA2-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "XMSS-SHA2_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_192"
+   },
+   "XMSS-SHA2_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_256"
+   },
+   "XMSS-SHA2_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_512"
+   },
+   "XMSS-SHA2_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_192"
+   },
+   "XMSS-SHA2_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_256"
+   },
+   "XMSS-SHA2_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_512"
+   },
+   "XMSS-SHA2_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_192"
+   },
+   "XMSS-SHA2_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_256"
+   },
+   "XMSS-SHA2_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_512"
+   },
+   "XMSS-SHAKE256_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_192"
+   },
+   "XMSS-SHAKE256_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_256"
+   },
+   "XMSS-SHAKE256_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_192"
+   },
+   "XMSS-SHAKE256_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_256"
+   },
+   "XMSS-SHAKE256_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_192"
+   },
+   "XMSS-SHAKE256_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_256"
+   },
+   "XMSS-SHAKE_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_256"
+   },
+   "XMSS-SHAKE_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_512"
+   },
+   "XMSS-SHAKE_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_256"
+   },
+   "XMSS-SHAKE_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_512"
+   },
+   "XMSS-SHAKE_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_256"
+   },
+   "XMSS-SHAKE_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_512"
+   },
+   "XMSSMT-SHA2_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/2_256"
+   },
+   "XMSSMT-SHA2_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/4_256"
+   },
+   "XMSSMT-SHA2_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/2_256"
+   },
+   "XMSSMT-SHA2_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/4_256"
+   },
+   "XMSSMT-SHA2_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/8_256"
+   },
+   "XMSSMT-SHA2_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/12_256"
+   },
+   "XMSSMT-SHA2_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/3_256"
+   },
+   "XMSSMT-SHA2_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/6_256"
+   },
+   "XMSSMT-SHAKE_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/2_256"
+   },
+   "XMSSMT-SHAKE_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/4_256"
+   },
+   "XMSSMT-SHAKE_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/2_256"
+   },
+   "XMSSMT-SHAKE_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/4_256"
+   },
+   "XMSSMT-SHAKE_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/8_256"
+   },
+   "XMSSMT-SHAKE_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/12_256"
+   },
+   "XMSSMT-SHAKE_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/3_256"
+   },
+   "XMSSMT-SHAKE_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/6_256"
+   },
+   "cross-rsdp-128-balanced": {
+    "algorithm": "cross-rsdp-128-balanced",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdp-128-fast": {
+    "algorithm": "cross-rsdp-128-fast",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdp-128-small": {
+    "algorithm": "cross-rsdp-128-small",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdp-192-balanced": {
+    "algorithm": "cross-rsdp-192-balanced",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdp-192-fast": {
+    "algorithm": "cross-rsdp-192-fast",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdp-192-small": {
+    "algorithm": "cross-rsdp-192-small",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdp-256-balanced": {
+    "algorithm": "cross-rsdp-256-balanced",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdp-256-fast": {
+    "algorithm": "cross-rsdp-256-fast",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdp-256-small": {
+    "algorithm": "cross-rsdp-256-small",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-128-balanced": {
+    "algorithm": "cross-rsdpg-128-balanced",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-128-fast": {
+    "algorithm": "cross-rsdpg-128-fast",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-128-small": {
+    "algorithm": "cross-rsdpg-128-small",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-192-balanced": {
+    "algorithm": "cross-rsdpg-192-balanced",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-192-fast": {
+    "algorithm": "cross-rsdpg-192-fast",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-192-small": {
+    "algorithm": "cross-rsdpg-192-small",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-256-balanced": {
+    "algorithm": "cross-rsdpg-256-balanced",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-256-fast": {
+    "algorithm": "cross-rsdpg-256-fast",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-256-small": {
+    "algorithm": "cross-rsdpg-256-small",
+    "edition": "NIST round 2, 2.0 + PQClean and OQS patches"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  },
+  "liboqs-so9": {
+   "BIKE-L1": {
+    "algorithm": "BIKE-L1",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L3": {
+    "algorithm": "BIKE-L3",
+    "edition": "NIST round 4, 5.1"
+   },
+   "BIKE-L5": {
+    "algorithm": "BIKE-L5",
+    "edition": "NIST round 4, 5.1"
+   },
+   "Classic-McEliece-348864": {
+    "algorithm": "Classic-McEliece-348864",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-348864f": {
+    "algorithm": "Classic-McEliece-348864f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896": {
+    "algorithm": "Classic-McEliece-460896",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-460896f": {
+    "algorithm": "Classic-McEliece-460896f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128": {
+    "algorithm": "Classic-McEliece-6688128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6688128f": {
+    "algorithm": "Classic-McEliece-6688128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119": {
+    "algorithm": "Classic-McEliece-6960119",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-6960119f": {
+    "algorithm": "Classic-McEliece-6960119f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128": {
+    "algorithm": "Classic-McEliece-8192128",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Classic-McEliece-8192128f": {
+    "algorithm": "Classic-McEliece-8192128f",
+    "edition": "NIST round 3, SUPERCOP-20221025"
+   },
+   "Falcon-1024": {
+    "algorithm": "Falcon-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-512": {
+    "algorithm": "Falcon-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-1024": {
+    "algorithm": "Falcon-padded-1024",
+    "edition": "NIST round 3, 20211101"
+   },
+   "Falcon-padded-512": {
+    "algorithm": "Falcon-padded-512",
+    "edition": "NIST round 3, 20211101"
+   },
+   "FrodoKEM-1344-AES": {
+    "algorithm": "FrodoKEM-1344-AES"
+   },
+   "FrodoKEM-1344-SHAKE": {
+    "algorithm": "FrodoKEM-1344-SHAKE"
+   },
+   "FrodoKEM-640-AES": {
+    "algorithm": "FrodoKEM-640-AES"
+   },
+   "FrodoKEM-640-SHAKE": {
+    "algorithm": "FrodoKEM-640-SHAKE"
+   },
+   "FrodoKEM-976-AES": {
+    "algorithm": "FrodoKEM-976-AES"
+   },
+   "FrodoKEM-976-SHAKE": {
+    "algorithm": "FrodoKEM-976-SHAKE"
+   },
+   "HQC-1": {
+    "algorithm": "HQC-1",
+    "edition": "NIST round 4, 2025-08-22"
+   },
+   "HQC-128": {
+    "algorithm": "HQC-128",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-192": {
+    "algorithm": "HQC-192",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-256": {
+    "algorithm": "HQC-256",
+    "edition": "NIST round 4, 2023-04-30"
+   },
+   "HQC-3": {
+    "algorithm": "HQC-3",
+    "edition": "NIST round 4, 2025-08-22"
+   },
+   "HQC-5": {
+    "algorithm": "HQC-5",
+    "edition": "NIST round 4, 2025-08-22"
+   },
+   "Kyber1024": {
+    "algorithm": "Kyber1024",
+    "edition": "NIST round 3"
+   },
+   "Kyber512": {
+    "algorithm": "Kyber512",
+    "edition": "NIST round 3"
+   },
+   "Kyber768": {
+    "algorithm": "Kyber768",
+    "edition": "NIST round 3"
+   },
+   "LMS_SHA256_H10_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W1"
+   },
+   "LMS_SHA256_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2"
+   },
+   "LMS_SHA256_H10_W2_H10_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W2_H10_W2"
+   },
+   "LMS_SHA256_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H10_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H10_W4"
+   },
+   "LMS_SHA256_H10_W4_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W4_H5_W8"
+   },
+   "LMS_SHA256_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H10_W8"
+   },
+   "LMS_SHA256_H10_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H10_W8_H5_W8"
+   },
+   "LMS_SHA256_H15_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W1"
+   },
+   "LMS_SHA256_H15_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W2"
+   },
+   "LMS_SHA256_H15_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W4"
+   },
+   "LMS_SHA256_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H10_W8"
+   },
+   "LMS_SHA256_H15_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H15_W8"
+   },
+   "LMS_SHA256_H15_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H15_W8_H5_W8"
+   },
+   "LMS_SHA256_H20_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W1"
+   },
+   "LMS_SHA256_H20_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W2"
+   },
+   "LMS_SHA256_H20_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W4"
+   },
+   "LMS_SHA256_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H10_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H10_W8"
+   },
+   "LMS_SHA256_H20_W8_H15_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H15_W8"
+   },
+   "LMS_SHA256_H20_W8_H20_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H20_W8"
+   },
+   "LMS_SHA256_H20_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H20_W8_H5_W8"
+   },
+   "LMS_SHA256_H25_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W1"
+   },
+   "LMS_SHA256_H25_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W2"
+   },
+   "LMS_SHA256_H25_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W4"
+   },
+   "LMS_SHA256_H25_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H25_W8"
+   },
+   "LMS_SHA256_H5_W1": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W1"
+   },
+   "LMS_SHA256_H5_W2": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W2"
+   },
+   "LMS_SHA256_H5_W4": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W4"
+   },
+   "LMS_SHA256_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8"
+   },
+   "LMS_SHA256_H5_W8_H5_W8": {
+    "algorithm": "LMS",
+    "parameter_set": "LMS_SHA256_H5_W8_H5_W8"
+   },
+   "MAYO-1": {
+    "algorithm": "MAYO-1",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "MAYO-2": {
+    "algorithm": "MAYO-2",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "MAYO-3": {
+    "algorithm": "MAYO-3",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "MAYO-5": {
+    "algorithm": "MAYO-5",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "ML-DSA-44": {
+    "algorithm": "ML-DSA-44",
+    "edition": "FIPS 204"
+   },
+   "ML-DSA-65": {
+    "algorithm": "ML-DSA-65",
+    "edition": "FIPS 204"
+   },
+   "ML-DSA-87": {
+    "algorithm": "ML-DSA-87",
+    "edition": "FIPS 204"
+   },
+   "ML-KEM-1024": {
+    "algorithm": "ML-KEM-1024",
+    "edition": "FIPS 203"
+   },
+   "ML-KEM-512": {
+    "algorithm": "ML-KEM-512",
+    "edition": "FIPS 203"
+   },
+   "ML-KEM-768": {
+    "algorithm": "ML-KEM-768",
+    "edition": "FIPS 203"
+   },
+   "NTRU-HPS-2048-509": {
+    "algorithm": "NTRU-HPS-2048-509",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-2048-677": {
+    "algorithm": "NTRU-HPS-2048-677",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-4096-1229": {
+    "algorithm": "NTRU-HPS-4096-1229",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HPS-4096-821": {
+    "algorithm": "NTRU-HPS-4096-821",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HRSS-1373": {
+    "algorithm": "NTRU-HRSS-1373",
+    "edition": "NIST round 3"
+   },
+   "NTRU-HRSS-701": {
+    "algorithm": "NTRU-HRSS-701",
+    "edition": "NIST round 3"
+   },
+   "OV-III": {
+    "algorithm": "OV-III",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-III-pkc": {
+    "algorithm": "OV-III-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-III-pkc-skc": {
+    "algorithm": "OV-III-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip": {
+    "algorithm": "OV-Ip",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip-pkc": {
+    "algorithm": "OV-Ip-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Ip-pkc-skc": {
+    "algorithm": "OV-Ip-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is": {
+    "algorithm": "OV-Is",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is-pkc": {
+    "algorithm": "OV-Is-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-Is-pkc-skc": {
+    "algorithm": "OV-Is-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V": {
+    "algorithm": "OV-V",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V-pkc": {
+    "algorithm": "OV-V-pkc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "OV-V-pkc-skc": {
+    "algorithm": "OV-V-pkc-skc",
+    "edition": "NIST round 2, NIST Round 2 (February 2025)"
+   },
+   "SLH_DSA_PURE_SHA2_128F": {
+    "algorithm": "SLH-DSA-SHA2-128f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_128S": {
+    "algorithm": "SLH-DSA-SHA2-128s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_192F": {
+    "algorithm": "SLH-DSA-SHA2-192f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_192S": {
+    "algorithm": "SLH-DSA-SHA2-192s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_256F": {
+    "algorithm": "SLH-DSA-SHA2-256f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHA2_256S": {
+    "algorithm": "SLH-DSA-SHA2-256s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_128F": {
+    "algorithm": "SLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_128S": {
+    "algorithm": "SLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_192F": {
+    "algorithm": "SLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_192S": {
+    "algorithm": "SLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_256F": {
+    "algorithm": "SLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_PURE_SHAKE_256S": {
+    "algorithm": "SLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_224_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-224"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_256_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-256"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_384_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-384"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/224"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512/256"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA2_512_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA-512"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_224_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-224"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_256_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-256"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_384_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-384"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHA3_512_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHA3-512"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_128_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE128"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_128F": {
+    "algorithm": "HashSLH-DSA-SHA2-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_128S": {
+    "algorithm": "HashSLH-DSA-SHA2-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_192F": {
+    "algorithm": "HashSLH-DSA-SHA2-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_192S": {
+    "algorithm": "HashSLH-DSA-SHA2-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_256F": {
+    "algorithm": "HashSLH-DSA-SHA2-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHA2_256S": {
+    "algorithm": "HashSLH-DSA-SHA2-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_128F": {
+    "algorithm": "HashSLH-DSA-SHAKE-128f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_128S": {
+    "algorithm": "HashSLH-DSA-SHAKE-128s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_192F": {
+    "algorithm": "HashSLH-DSA-SHAKE-192f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_192S": {
+    "algorithm": "HashSLH-DSA-SHAKE-192s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_256F": {
+    "algorithm": "HashSLH-DSA-SHAKE-256f",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SLH_DSA_SHAKE_256_PREHASH_SHAKE_256S": {
+    "algorithm": "HashSLH-DSA-SHAKE-256s",
+    "edition": "FIPS 205",
+    "hash_algorithm": "SHAKE256"
+   },
+   "SNOVA_24_5_4": {
+    "algorithm": "SNOVA_24_5_4",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_SHAKE": {
+    "algorithm": "SNOVA_24_5_4_SHAKE",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_SHAKE_esk": {
+    "algorithm": "SNOVA_24_5_4_SHAKE_esk",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_4_esk": {
+    "algorithm": "SNOVA_24_5_4_esk",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_24_5_5": {
+    "algorithm": "SNOVA_24_5_5",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_25_8_3": {
+    "algorithm": "SNOVA_25_8_3",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_29_6_5": {
+    "algorithm": "SNOVA_29_6_5",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_37_17_2": {
+    "algorithm": "SNOVA_37_17_2",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_37_8_4": {
+    "algorithm": "SNOVA_37_8_4",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_49_11_3": {
+    "algorithm": "SNOVA_49_11_3",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_56_25_2": {
+    "algorithm": "SNOVA_56_25_2",
+    "edition": "NIST round 2"
+   },
+   "SNOVA_60_10_4": {
+    "algorithm": "SNOVA_60_10_4",
+    "edition": "NIST round 2"
+   },
+   "SPHINCS+-SHA2-128f-simple": {
+    "algorithm": "SPHINCS+-SHA2-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-128s-simple": {
+    "algorithm": "SPHINCS+-SHA2-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192f-simple": {
+    "algorithm": "SPHINCS+-SHA2-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-192s-simple": {
+    "algorithm": "SPHINCS+-SHA2-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256f-simple": {
+    "algorithm": "SPHINCS+-SHA2-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHA2-256s-simple": {
+    "algorithm": "SPHINCS+-SHA2-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-128s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-128s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-192s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-192s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256f-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256f-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "SPHINCS+-SHAKE-256s-simple": {
+    "algorithm": "SPHINCS+-SHAKE-256s-simple",
+    "edition": "NIST round 3, NIST Round 3 submission, v3.1 (June 10, 2022)"
+   },
+   "XMSS-SHA2_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_192"
+   },
+   "XMSS-SHA2_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_256"
+   },
+   "XMSS-SHA2_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_10_512"
+   },
+   "XMSS-SHA2_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_192"
+   },
+   "XMSS-SHA2_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_256"
+   },
+   "XMSS-SHA2_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_16_512"
+   },
+   "XMSS-SHA2_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_192"
+   },
+   "XMSS-SHA2_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_256"
+   },
+   "XMSS-SHA2_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHA2_20_512"
+   },
+   "XMSS-SHAKE256_10_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_192"
+   },
+   "XMSS-SHAKE256_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_10_256"
+   },
+   "XMSS-SHAKE256_16_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_192"
+   },
+   "XMSS-SHAKE256_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_16_256"
+   },
+   "XMSS-SHAKE256_20_192": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_192"
+   },
+   "XMSS-SHAKE256_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE256_20_256"
+   },
+   "XMSS-SHAKE_10_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_256"
+   },
+   "XMSS-SHAKE_10_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_10_512"
+   },
+   "XMSS-SHAKE_16_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_256"
+   },
+   "XMSS-SHAKE_16_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_16_512"
+   },
+   "XMSS-SHAKE_20_256": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_256"
+   },
+   "XMSS-SHAKE_20_512": {
+    "algorithm": "XMSS",
+    "parameter_set": "XMSS-SHAKE_20_512"
+   },
+   "XMSSMT-SHA2_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/2_256"
+   },
+   "XMSSMT-SHA2_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_20/4_256"
+   },
+   "XMSSMT-SHA2_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/2_256"
+   },
+   "XMSSMT-SHA2_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/4_256"
+   },
+   "XMSSMT-SHA2_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_40/8_256"
+   },
+   "XMSSMT-SHA2_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/12_256"
+   },
+   "XMSSMT-SHA2_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/3_256"
+   },
+   "XMSSMT-SHA2_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHA2_60/6_256"
+   },
+   "XMSSMT-SHAKE_20/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/2_256"
+   },
+   "XMSSMT-SHAKE_20/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_20/4_256"
+   },
+   "XMSSMT-SHAKE_40/2_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/2_256"
+   },
+   "XMSSMT-SHAKE_40/4_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/4_256"
+   },
+   "XMSSMT-SHAKE_40/8_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_40/8_256"
+   },
+   "XMSSMT-SHAKE_60/12_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/12_256"
+   },
+   "XMSSMT-SHAKE_60/3_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/3_256"
+   },
+   "XMSSMT-SHAKE_60/6_256": {
+    "algorithm": "XMSS^MT",
+    "parameter_set": "XMSSMT-SHAKE_60/6_256"
+   },
+   "cross-rsdp-128-balanced": {
+    "algorithm": "cross-rsdp-128-balanced",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdp-128-fast": {
+    "algorithm": "cross-rsdp-128-fast",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdp-128-small": {
+    "algorithm": "cross-rsdp-128-small",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdp-192-balanced": {
+    "algorithm": "cross-rsdp-192-balanced",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdp-192-fast": {
+    "algorithm": "cross-rsdp-192-fast",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdp-192-small": {
+    "algorithm": "cross-rsdp-192-small",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdp-256-balanced": {
+    "algorithm": "cross-rsdp-256-balanced",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdp-256-fast": {
+    "algorithm": "cross-rsdp-256-fast",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdp-256-small": {
+    "algorithm": "cross-rsdp-256-small",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-128-balanced": {
+    "algorithm": "cross-rsdpg-128-balanced",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-128-fast": {
+    "algorithm": "cross-rsdpg-128-fast",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-128-small": {
+    "algorithm": "cross-rsdpg-128-small",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-192-balanced": {
+    "algorithm": "cross-rsdpg-192-balanced",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-192-fast": {
+    "algorithm": "cross-rsdpg-192-fast",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-192-small": {
+    "algorithm": "cross-rsdpg-192-small",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-256-balanced": {
+    "algorithm": "cross-rsdpg-256-balanced",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-256-fast": {
+    "algorithm": "cross-rsdpg-256-fast",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "cross-rsdpg-256-small": {
+    "algorithm": "cross-rsdpg-256-small",
+    "edition": "NIST round 2, 2.2 + PQClean and OQS patches"
+   },
+   "eFrodoKEM-1344-AES": {
+    "algorithm": "eFrodoKEM-1344-AES",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-1344-SHAKE": {
+    "algorithm": "eFrodoKEM-1344-SHAKE",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-640-AES": {
+    "algorithm": "eFrodoKEM-640-AES",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-640-SHAKE": {
+    "algorithm": "eFrodoKEM-640-SHAKE",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-976-AES": {
+    "algorithm": "eFrodoKEM-976-AES",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "eFrodoKEM-976-SHAKE": {
+    "algorithm": "eFrodoKEM-976-SHAKE",
+    "edition": "NIST round 3, ISO Preliminary Standardization Proposal - 2023/03/14"
+   },
+   "mqom2_cat1_gf16_fast_r3": {
+    "algorithm": "mqom2_cat1_gf16_fast_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat1_gf16_fast_r5": {
+    "algorithm": "mqom2_cat1_gf16_fast_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat1_gf16_short_r3": {
+    "algorithm": "mqom2_cat1_gf16_short_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat1_gf16_short_r5": {
+    "algorithm": "mqom2_cat1_gf16_short_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat3_gf16_fast_r3": {
+    "algorithm": "mqom2_cat3_gf16_fast_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat3_gf16_fast_r5": {
+    "algorithm": "mqom2_cat3_gf16_fast_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat3_gf16_short_r3": {
+    "algorithm": "mqom2_cat3_gf16_short_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat3_gf16_short_r5": {
+    "algorithm": "mqom2_cat3_gf16_short_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat5_gf16_fast_r3": {
+    "algorithm": "mqom2_cat5_gf16_fast_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat5_gf16_fast_r5": {
+    "algorithm": "mqom2_cat5_gf16_fast_r5",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat5_gf16_short_r3": {
+    "algorithm": "mqom2_cat5_gf16_short_r3",
+    "edition": "NIST round 2"
+   },
+   "mqom2_cat5_gf16_short_r5": {
+    "algorithm": "mqom2_cat5_gf16_short_r5",
+    "edition": "NIST round 2"
+   },
+   "sntrup761": {
+    "algorithm": "sntrup761",
+    "edition": "NIST round 3, supercop-20200826"
+   }
+  }
+ }
+}

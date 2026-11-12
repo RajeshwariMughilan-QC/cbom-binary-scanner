@@ -71,6 +71,7 @@ _DESCRIBES = {
     "cipher_suites": "TLS cipher suites allowed",
     "algorithm": "algorithm named by an argument (candidates)",
     "parameter_set": "named parameter set of the algorithm",
+    "edition": "standard or competition round the parameter set implements",
     "memory_cost": "memory cost (scrypt block size r; Argon2 / libsodium memory)",
     "parallelism": "parallelism (scrypt p; Argon2 lanes)",
 }

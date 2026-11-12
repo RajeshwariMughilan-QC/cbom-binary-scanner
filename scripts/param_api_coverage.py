@@ -55,6 +55,7 @@ LIBRARIES = {
     "windows_schannel": ("c", "win"),
     "mbedtls": ("c", "mbedtls"),
     "mbedtls_psa": ("c", "mbedtls"),
+    "liboqs": ("c", "liboqs"),  # dossier 0025
     # Java (dossier 0023): the knowledge base's library names, JVM rules (`owner.member`).
     "jdk_crypto_core": ("jvm", "java"),
     "javax_xml_crypto": ("jvm", "java"),

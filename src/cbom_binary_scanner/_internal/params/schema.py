@@ -64,6 +64,9 @@ FIELDS = frozenset(
         # scrypt's block size r and Argon2's memory in KiB; scrypt's p and Argon2's lanes.
         "memory_cost",
         "parallelism",
+        # The standard or competition round a parameter set implements (liboqs, dossier 0025):
+        # liboqs 0.10's ML-KEM-768 is the FIPS 203 draft, 0.11's FIPS 203.
+        "edition",
     }
 )
 
@@ -144,6 +147,12 @@ DECODERS = frozenset(
         "psa_attr_padding",  # ... the padding of that algorithm
         "tls_suite_id_list",  # a zero-terminated int[] of IANA cipher-suite ids -> names
         "tls_group_id_list",  # a zero-terminated uint16_t[] of IANA group ids -> names
+        # liboqs (dossier 0025): `name:family`, an identifier string -> one field of it, from
+        # the soname family's table; params/liboqs_decode.py
+        "liboqs_algorithm",  # "ML-KEM-768" -> itself; "SLH_DSA_PURE_SHA2_128S" -> SLH-DSA-...
+        "liboqs_parameter_set",  # "LMS_SHA256_H5_W1" -> itself (LMS, XMSS)
+        "liboqs_edition",  # "ML-KEM-768" under liboqs.so.5 -> FIPS 203 draft
+        "liboqs_hash",  # a HashSLH-DSA identifier -> its prehash
         # JVM (dossier 0023); params/jvm_decode.py
         "jca_algorithm",  # "AES/GCM/NoPadding" -> AES (the JCA's own name)
         "jca_mode",  # "AES/GCM/NoPadding" -> GCM

@@ -1,0 +1,18 @@
+library,header,function_name,role,category,event_type,reason,algorithm_hint,algorithm_hint_source,context_arg
+liboqs,oqs/kem.h,OQS_KEM_new,decision_point,factory,,"returns the KEM object for the algorithm named by its argument (OQS_KEM_alg_ml_kem_768 = ""ML-KEM-768"")",,,
+liboqs,oqs/sig.h,OQS_SIG_new,decision_point,factory,,"returns the signature object for the algorithm named by its argument (OQS_SIG_alg_ml_dsa_65 = ""ML-DSA-65"")",,,
+liboqs,oqs/sig_stfl.h,OQS_SIG_STFL_new,decision_point,factory,,"returns the stateful signature object (XMSS, LMS) for the algorithm named by its argument - liboqs 0.11 and later",,,
+liboqs,oqs/sig_stfl.h,OQS_SIG_STFL_SECRET_KEY_new,decision_point,factory,,"a stateful signature secret key for the algorithm named by its argument - liboqs 0.11 and later",,,
+liboqs,oqs/kem.h,OQS_KEM_keypair,event,,keygen,"generates a key pair with the KEM object, its 1st argument",,,1
+liboqs,oqs/kem.h,OQS_KEM_keypair_derand,event,,keygen,"generates a key pair from a seed with the KEM object, its 1st argument",,,1
+liboqs,oqs/kem.h,OQS_KEM_encaps,event,,encapsulate,"encapsulates a shared secret with the KEM object, its 1st argument",,,1
+liboqs,oqs/kem.h,OQS_KEM_encaps_derand,event,,encapsulate,"encapsulates from a seed with the KEM object, its 1st argument",,,1
+liboqs,oqs/kem.h,OQS_KEM_decaps,event,,decapsulate,"decapsulates the shared secret with the KEM object, its 1st argument",,,1
+liboqs,oqs/sig.h,OQS_SIG_keypair,event,,keygen,"generates a key pair with the signature object, its 1st argument",,,1
+liboqs,oqs/sig.h,OQS_SIG_sign,event,,sign,"signs with the signature object, its 1st argument",,,1
+liboqs,oqs/sig.h,OQS_SIG_sign_with_ctx_str,event,,sign,"signs with a context string, with the signature object, its 1st argument",,,1
+liboqs,oqs/sig.h,OQS_SIG_verify,event,,verify,"verifies with the signature object, its 1st argument",,,1
+liboqs,oqs/sig.h,OQS_SIG_verify_with_ctx_str,event,,verify,"verifies with a context string, with the signature object, its 1st argument",,,1
+liboqs,oqs/sig_stfl.h,OQS_SIG_STFL_keypair,event,,keygen,"generates a stateful key pair with the object, its 1st argument",,,1
+liboqs,oqs/sig_stfl.h,OQS_SIG_STFL_sign,event,,sign,"signs with the stateful signature object, its 1st argument (the secret key's state advances)",,,1
+liboqs,oqs/sig_stfl.h,OQS_SIG_STFL_verify,event,,verify,"verifies with the stateful signature object, its 1st argument",,,1

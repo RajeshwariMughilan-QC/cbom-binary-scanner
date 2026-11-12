@@ -17,7 +17,7 @@ from functools import cache
 
 from cbom_binary_scanner._internal.native.binary_image import ImageFormat, read_image
 from cbom_binary_scanner._internal.native.symbol_table import symbol_table
-from cbom_binary_scanner._internal.params import mbedtls_tables
+from cbom_binary_scanner._internal.params import liboqs_tables, mbedtls_tables
 from cbom_binary_scanner._internal.params.c_constants_generated import (
     OPENSSL_API,
     OPENSSL_DECISIONS,
@@ -36,12 +36,18 @@ def _mbedtls(kind: str) -> frozenset[str]:
 
 
 @cache
+def _liboqs(kind: str) -> frozenset[str]:
+    """The knowledge base's liboqs lists (`api` or `decisions`, dossier 0025)."""
+    return liboqs_tables.api(f"liboqs_{kind}")
+
+
+@cache
 def api_names() -> frozenset[str]:
     """Every C crypto API name: the knowledge base's OpenSSL, Windows and mbedTLS lists and
     every rule's function."""
     rules = load_rules("c")
     named = frozenset(s for r in rules.rules for s in r.symbols)
-    return OPENSSL_API | WINDOWS_API | _mbedtls("api") | named
+    return OPENSSL_API | WINDOWS_API | _mbedtls("api") | _liboqs("api") | named
 
 
 def normalise(name: str) -> str:
@@ -87,7 +93,7 @@ def is_c_crypto_api(name: str) -> bool:
     the generic ctrl dispatchers, whose decision-point macros all have rules (API coverage), nor
     a decision point that carries no parameter (`NO_PARAMETER`)."""
     c_name = normalise(name)
-    decisions = OPENSSL_DECISIONS | WINDOWS_DECISIONS | _mbedtls("decisions")
+    decisions = OPENSSL_DECISIONS | WINDOWS_DECISIONS | _mbedtls("decisions") | _liboqs("decisions")
     return c_name in decisions and c_name not in NO_PARAMETER
 
 
@@ -101,7 +107,9 @@ class CImports:
     def abi(self) -> frozenset[str]:
         """The library release families the imported libraries' sonames name (dossier 0022:
         `mbedtls-3.6`), which pick the release-specific rules."""
-        return mbedtls_tables.family_tags(self.libraries)
+        return mbedtls_tables.family_tags(self.libraries) | liboqs_tables.family_tags(
+            self.libraries
+        )
 
 
 def c_crypto_imports(data: bytes) -> CImports | None:
