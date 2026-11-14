@@ -446,3 +446,12 @@ full binary's SHA-256 and the cut offsets.
 | rbnacl-7.1.2.gem | 9 | 1 (1) | 1 / 0 / 0 | rbnacl 7.1.2 | X25519-XSalsa20-Poly1305 |
 | bcrypt-3.1.22.gem | 6 | 1 (1) | 1 / 0 / 0 | bcrypt 3.1.22 | bcrypt |
 | openssl-3.3.0.gem | 11 | 5 (3) | 5 / 0 / 0 | openssl 3.3.0 | PBKDF2, SHA-256, TLS |
+| VS Code (linux-x64 tar.gz, 409 MB) | 7257 | 261 (64) | 158 / 78 / 25 | OpenSSL (native) | 130 components: native, .NET and script findings |
+
+- **VS Code (2026-11-14).** This scan started before the package-documents change, so its
+  1635 `unrecognizedFormat` gaps include licences and READMEs.
+  - 2 `truncated` records: extraction limits were reached.
+  - 92 files with `scriptParseErrors`: minified or newer syntax the grammar marks in error
+    regions.
+  - Most of the 2 hours went on per-file opens on this host.
+  - Re-measuring it on Linux, after the documents change, is a follow-up.
