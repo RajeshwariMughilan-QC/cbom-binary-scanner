@@ -407,3 +407,42 @@ full binary's SHA-256 and the cut offsets.
     "not analysed". A static `__DIR__ . '/vendor/autoload.php'` include is not dynamic.
   - The walkers' old `functions` map (caller to crypto APIs called) fed a `ScriptResult` field
     nothing read; it is removed.
+
+## I. Milestone 5 (rest): bundler output, package documents, real packages (2026-11-14)
+
+- **Bundler output.** The JS walker reads the shapes bundlers emit, each named from the
+  bundler's own runtime:
+  - interop wrappers (esbuild's `__toESM`, TypeScript's `__importDefault` / `__importStar`,
+    Babel's `_interopRequire*`) and their `.default`;
+  - `(0, import_x.f)(...)` calls;
+  - esbuild's `__require` shim (the function that throws `Dynamic require of`);
+  - webpack's `__webpack_require__("crypto")` (named ids);
+  - webpack 5's production module table (`598: e => {e.exports = require("node:crypto")}`),
+    whose factories' third parameter is its require (`a(598)`).
+  - Comments between arguments (`__webpack_require__(/*! crypto */ "crypto")`) no longer shift
+    positions.
+  - **Checked on** real bundles of `tests/fixtures/scripts/node/app` built in `node:22`
+    (esbuild 0.25.0, plain and minified; webpack 5.98.0, development and production; kept as
+    fixtures). Each gives the sources' 24 call sites. Before this change the production webpack
+    bundle gave none.
+- **Package documents** (`dispatch/documents.py`). Licences, READMEs, changelogs, prose /
+  markup / style / image files and VCS settings are known files, not `unrecognizedFormat` gaps.
+  - composer.phar went from 27 gaps to 8.
+  - Configs still go to the config reader. Sources in languages the scanner does not read
+    (the bcrypt gem's C extension) stay gaps.
+- **Extraction.** `tarfile.is_tarfile` reopens a file once per compression. A head with no
+  NUL in its first 512 bytes and no compressed-stream magic cannot be a tar (its header is
+  NUL-padded), so source and text members skip the check.
+- **Real packages** (`cbom-scan --format internal`, this Windows host, 2026-11-14).
+  Most of the time goes on per-member file opens, which this host's antivirus scans; on Linux
+  they are cheap.
+
+| Package | Seconds | Call sites (files) | Reached yes / no / unknown | Library | Algorithms |
+|---|---|---|---|---|---|
+| composer.phar 2.8.12 | 147 | 13 (10) | 10 / 1 / 2 | -- | MD5, RSA, SHA-1, SHA-256 |
+| phpunit.phar 11.5 | 204 | 5 (3) | 5 / 0 / 0 | -- | MD5, SHA-1 |
+| jwt-3.3.0.gem | 10 | 9 (5) | 9 / 0 / 0 | jwt 3.3.0 | HMAC, RSA, SHA-256 |
+| net-ssh-7.3.0.gem | 13 | 23 (9) | 22 / 1 / 0 | net-ssh 7.3.0 | ChaCha20, EC, Ed25519, HMAC, RSA, SHA-1/256/384/512, TLS |
+| rbnacl-7.1.2.gem | 9 | 1 (1) | 1 / 0 / 0 | rbnacl 7.1.2 | X25519-XSalsa20-Poly1305 |
+| bcrypt-3.1.22.gem | 6 | 1 (1) | 1 / 0 / 0 | bcrypt 3.1.22 | bcrypt |
+| openssl-3.3.0.gem | 11 | 5 (3) | 5 / 0 / 0 | openssl 3.3.0 | PBKDF2, SHA-256, TLS |

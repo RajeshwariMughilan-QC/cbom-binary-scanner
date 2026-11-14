@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
+from cbom_binary_scanner._internal.dispatch.documents import is_document
 from cbom_binary_scanner._internal.dispatch.pe import PeManagedStatus, classify_pe
 from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord
 from cbom_binary_scanner._internal.managed.jar_metadata import is_jar_metadata
@@ -234,6 +235,9 @@ def route(path: Path, *, display_name: str | None = None) -> WorkPlan:
     if display_name and is_gem_member(tuple(display_name.split("!/"))):
         # Read for the gem's name and version in pipeline.py (scripts/gem_metadata.py).
         return WorkPlan((), reason="RubyGems package metadata")
+    if display_name and is_document(display_name):
+        # A licence, README or stylesheet: known, with nothing to analyse (documents.py).
+        return WorkPlan((), reason="a document shipped in the package")
 
     return WorkPlan(
         (),

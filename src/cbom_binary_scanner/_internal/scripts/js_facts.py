@@ -56,7 +56,24 @@ Fact = dict[str, object]
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
 _MAX_DEPTH = 400  # nesting the walk follows; deeper (generated) code is cut, not crashed on
 _GLOBAL_PREFIXES = ("window.", "self.", "globalThis.", "global.")
-_REQUIRE_FORMS = ("require", "import", "import.meta.require", "module.require")
+# A webpack bundle's `__webpack_require__("crypto")`: in a named-ids build an external module's
+# id is its request, and the module is `module.exports = require("crypto")`.
+_REQUIRE_FORMS = (
+    "require", "import", "import.meta.require", "module.require", "__webpack_require__",
+)  # fmt: skip
+_WEBPACK_REQUIRE = "<webpack_require>"  # a Binding.callee: webpack's require of module ids
+# An external module factory: `e => {e.exports = require("crypto")}` (webpack 5).
+_WEBPACK_EXTERNAL = re.compile(
+    r"(?:\(?\w+\)?\s*=>|function\s*\(\w+\))\s*\{?\s*"
+    r"(?:['\"]use strict['\"];?\s*)?\w+\.exports\s*=\s*"
+    r"require\(\s*['\"]([^'\"]+)['\"]\s*\)\s*;?\s*\}?"
+)
+# Interop wrappers that hand back the module they are given (as `x`, or `x` under `.default`):
+# esbuild's __toESM, TypeScript's __importDefault / __importStar, Babel's _interopRequire*.
+_INTEROP = frozenset({
+    "__toESM", "__importDefault", "__importStar", "_interopRequireDefault",
+    "_interopRequireWildcard",
+})  # fmt: skip
 _REQUIRE = "<require>"  # a Binding.callee: the name is a require function
 _MODULE_SYNTAX = re.compile(
     rb"^\s*(?:import|export)\b|\brequire\s*\(|\bmodule\.exports\b|\bexports\.", re.M
@@ -183,6 +200,12 @@ def _arithmetic(op: str, i: int, j: int) -> int | None:
     if op == "/":
         return i // j if j and i % j == 0 else None
     return None
+
+
+def _arguments(node: tree_sitter.Node | None) -> list[tree_sitter.Node]:
+    """A call's arguments, without the comments in between (webpack writes
+    `__webpack_require__(/*! crypto */ "crypto")`)."""
+    return [c for c in node.named_children if c.type != "comment"] if node is not None else []
 
 
 def _module_name(text: str) -> str:
@@ -332,23 +355,67 @@ class _Walker:
             return binding is not None and binding.callee == _REQUIRE
         return False
 
+    def _require_shim(self, value: tree_sitter.Node) -> bool:
+        """esbuild's `__require`: a function whose fallback throws `Dynamic require of "x" is not
+        supported` (esbuild internal/runtime/runtime.go) -- a require, by esbuild's own words."""
+        return value.type in ("call_expression", "arrow_function", "function_expression") and (
+            b"Dynamic require of" in (value.text or b"")
+        )
+
     def _require(self, node: tree_sitter.Node, scope: _Scope) -> str:
         """`require("crypto")` / `import("node:crypto")` -> "crypto"; else ""."""
         if node.type != "call_expression":
             return ""
         fn = node.child_by_field_name("function")
         args = node.child_by_field_name("arguments")
-        if fn is None or args is None or not self._is_require(fn, scope):
+        if fn is None or args is None:
             return ""
-        first = args.named_children[0] if args.named_children else None
+        arguments = _arguments(args)
+        first = arguments[0] if arguments else None
+        if fn.type == "identifier" and first is not None and first.type == "number":
+            binding = scope.lookup(_text(fn))
+            if binding is not None and binding.callee == _WEBPACK_REQUIRE:
+                return self._webpack_ids.get(_text(first), "")  # `a(598)`
+        if not self._is_require(fn, scope):
+            return ""
         text = _string(first) if first is not None else None
         return _module_name(text) if text else ""
+
+    def _webpack_modules(self, root: tree_sitter.Node) -> None:
+        """A production webpack bundle's module table: `{598: e => {e.exports =
+        require("node:crypto")}, 188: (e, t, a) => {... a(598) ...}}` (webpack 5's
+        `__webpack_modules__`, ids minified to numbers). An external module's id -> its request;
+        each factory's third parameter is `__webpack_require__`."""
+        stack = [root]
+        while stack:
+            node = stack.pop()
+            stack.extend(node.named_children)
+            if node.type != "object":
+                continue
+            pairs = [c for c in node.named_children if c.type == "pair"]
+            factories = []
+            for pair in pairs:
+                key = pair.child_by_field_name("key")
+                value = pair.child_by_field_name("value")
+                if key is None or value is None or key.type != "number":
+                    break
+                if value.type not in ("arrow_function", "function_expression", "function"):
+                    break
+                factories.append(value)
+                external = _WEBPACK_EXTERNAL.fullmatch(_text(value))
+                if external is not None:
+                    self._webpack_ids[_text(key)] = _module_name(external.group(1))
+            else:
+                if factories and self._webpack_ids:
+                    self._factory_nodes.extend(factories)
 
     def _dotted(self, node: tree_sitter.Node, scope: _Scope) -> str:
         """A member chain rooted in an import alias or the WebCrypto global -> dotted name."""
         t = node.type
         if t in ("parenthesized_expression", "await_expression", "non_null_expression"):
             return self._dotted(node.named_children[0], scope) if node.named_children else ""
+        if t == "sequence_expression":  # `(0, import_crypto.createHash)`: its last value
+            return self._dotted(node.named_children[-1], scope) if node.named_children else ""
         if t == "identifier":
             binding = scope.lookup(_text(node))
             if binding is not None and binding.callee:
@@ -366,8 +433,14 @@ class _Walker:
                 if text.startswith(prefix + "crypto"):
                     return "crypto" + text[len(prefix) + len("crypto") :].replace("?.", ".")
             base = self._dotted(obj, scope) or self._require(obj, scope)
+            if base and _text(prop) == "default" and "." not in base:
+                return base  # an interop wrapper's `.default` is the module itself
             return f"{base}.{_text(prop)}" if base else ""
         if t == "call_expression":
+            fn = node.child_by_field_name("function")
+            args = node.child_by_field_name("arguments")
+            if fn is not None and _text(fn) in _INTEROP and _arguments(args):
+                return self._dotted(_arguments(args)[0], scope)  # __toESM(require("crypto"))
             return self._require(node, scope)
         return ""
 
@@ -413,6 +486,9 @@ class _Walker:
         self._declared: set[str] = set()
         scope = _Scope(None, "<module>")
         self._script = not _MODULE_SYNTAX.search(self.source)
+        self._webpack_ids: dict[str, str] = {}
+        self._factory_nodes: list[tree_sitter.Node] = []
+        self._webpack_modules(root)
         self._count(root, scope)
         self._declared = set(scope.counts)
         self._predeclare(scope)
@@ -442,6 +518,12 @@ class _Walker:
                 )
                 for name in self._pattern_names(params) if params is not None else []:
                     inner.counts[name] = 2  # a parameter: unknown inside
+                if any(child.start_byte == f.start_byte and child.end_byte == f.end_byte
+                       for f in self._factory_nodes):  # fmt: skip
+                    names = self._pattern_names(params) if params is not None else []
+                    if len(names) >= 3:  # (module, exports, __webpack_require__)
+                        inner.counts[names[2]] = 1
+                        inner.names[names[2]] = Binding(callee=_WEBPACK_REQUIRE)
                 body = child.child_by_field_name("body")
                 if body is not None:
                     self._count(body, inner)
@@ -468,7 +550,7 @@ class _Walker:
             self.graph.opaque.add(f"`{name}`")
         elif fn is not None and self._is_require(fn, scope) and not self._require(node, scope):
             args = node.child_by_field_name("arguments")
-            first = args.named_children[0] if args is not None and args.named_children else None
+            first = _arguments(args)[0] if _arguments(args) else None
             if first is not None and _string(first) is None:
                 self.graph.opaque.add("a `require` / `import` of a computed name")
 
@@ -522,7 +604,7 @@ class _Walker:
         if name is None or value is None:
             return
         if name.type == "identifier":
-            if self._is_require(value, scope):
+            if self._is_require(value, scope) or self._require_shim(value):
                 scope.names[_text(name)] = Binding(callee=_REQUIRE)
                 return
             dotted = self._dotted(value, scope)
@@ -552,7 +634,7 @@ class _Walker:
         args: list[list[Value]] = []
         kwargs: dict[str, list[Value]] = {}
         unpacked = False
-        for arg in args_node.named_children if args_node is not None else []:
+        for arg in _arguments(args_node):
             if arg.type == "spread_element":
                 unpacked = True
                 args.append([])

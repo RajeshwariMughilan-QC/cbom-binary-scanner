@@ -907,6 +907,18 @@ def _member_and_contents(
     return [member, *contents]
 
 
+# Compressed tar streams (gzip, bzip2, xz, lzma "alone").
+_COMPRESSED_MAGICS = (b"\x1f\x8b", b"BZh", b"\xfd7zXZ\x00", b"\x5d\x00\x00")
+
+
+def _may_be_tar(head: bytes) -> bool:
+    """Whether `tarfile.is_tarfile` is worth asking (it reopens the file once per compression).
+    A tar header's first 512 bytes always hold NUL padding (the name field is NUL-filled; POSIX
+    ustar / GNU / v7 alike), so a NUL-free head that is no compressed stream is not a tar: every
+    source and text file of a phar, an asar or a package skips the check."""
+    return b"\x00" in head[:512] or head.startswith(_COMPRESSED_MAGICS)
+
+
 def _looks_like_executable(head: bytes) -> bool:
     return head[:2] == b"MZ" or head[:4] == b"\x7fELF" or head[:4] in _MACHO_MAGICS
 
@@ -1178,7 +1190,7 @@ def _maybe_recurse(
         )
         if bundled:
             return bundled
-    elif tarfile.is_tarfile(path):
+    elif _may_be_tar(head) and tarfile.is_tarfile(path):
         return _extract_tar(path, chain, budget, out_dir, depth)
     if allow_unblob and _is_unblob_candidate(head) and budget.unblob_enabled():
         return _extract_unblob(path, chain, budget, out_dir, depth)
