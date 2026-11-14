@@ -1,0 +1,292 @@
+[
+ {
+  "api": "jsonwebtoken.sign",
+  "file": "main.js",
+  "line": 19,
+  "args": [
+   {
+    "sub": "u"
+   },
+   "secret-secret-secret-secret-secret",
+   {
+    "algorithm": "HS384",
+    "noTimestamp": true
+   }
+  ]
+ },
+ {
+  "api": "jsonwebtoken.verify",
+  "file": "main.js",
+  "line": 20,
+  "args": [
+   "eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1In0.h5Kl1tZN63PzTwM5D5I4eo2dL87fOIryiGkcVHOV3hEKCUKx7noctCCMiMomOK_K",
+   "secret-secret-secret-secret-secret",
+   {
+    "algorithms": [
+     "HS384"
+    ]
+   }
+  ]
+ },
+ {
+  "api": "jose.generateKeyPair",
+  "file": "main.js",
+  "line": 21,
+  "args": [
+   "PS256",
+   {
+    "modulusLength": 3072
+   }
+  ]
+ },
+ {
+  "api": "jose.generateKeyPair",
+  "file": "main.js",
+  "line": 22,
+  "args": [
+   "ES384"
+  ]
+ },
+ {
+  "api": "jose.generateKeyPair",
+  "file": "main.js",
+  "line": 23,
+  "args": [
+   "EdDSA",
+   {
+    "crv": "Ed25519"
+   }
+  ]
+ },
+ {
+  "api": "jose.generateSecret",
+  "file": "main.js",
+  "line": 24,
+  "args": [
+   "HS512"
+  ]
+ },
+ {
+  "api": "jose.SignJWT.setProtectedHeader",
+  "file": "main.js",
+  "line": 25,
+  "args": [
+   {
+    "alg": "PS256"
+   }
+  ]
+ },
+ {
+  "api": "jose.CompactSign.setProtectedHeader",
+  "file": "main.js",
+  "line": 27,
+  "args": [
+   {
+    "alg": "HS256"
+   }
+  ]
+ },
+ {
+  "api": "crypto-js.AES.encrypt",
+  "file": "main.js",
+  "line": 31,
+  "args": [
+   "message",
+   "passphrase"
+  ]
+ },
+ {
+  "api": "crypto-js.TripleDES.encrypt",
+  "file": "main.js",
+  "line": 32,
+  "args": [
+   "message",
+   "passphrase"
+  ]
+ },
+ {
+  "api": "crypto-js.SHA256",
+  "file": "main.js",
+  "line": 33,
+  "args": [
+   "message"
+  ]
+ },
+ {
+  "api": "crypto-js.SHA512",
+  "file": "main.js",
+  "line": 34,
+  "args": [
+   "message"
+  ]
+ },
+ {
+  "api": "crypto-js.MD5",
+  "file": "main.js",
+  "line": 35,
+  "args": [
+   "message"
+  ]
+ },
+ {
+  "api": "crypto-js.HmacSHA256",
+  "file": "main.js",
+  "line": 36,
+  "args": [
+   "message",
+   "key"
+  ]
+ },
+ {
+  "api": "crypto-js.PBKDF2",
+  "file": "main.js",
+  "line": 37,
+  "args": [
+   "password",
+   "salt",
+   {
+    "keySize": 8,
+    "iterations": 10000,
+    "hasher": {
+     "name": "crypto-js.algo.SHA256"
+    }
+   }
+  ]
+ },
+ {
+  "api": "crypto-js/pbkdf2",
+  "file": "main.js",
+  "line": 38,
+  "args": [
+   "password",
+   "salt",
+   {
+    "keySize": 4,
+    "iterations": 2000,
+    "hasher": {
+     "name": "crypto-js.algo.SHA512"
+    }
+   }
+  ]
+ },
+ {
+  "api": "node-forge.pki.rsa.generateKeyPair",
+  "file": "main.js",
+  "line": 42,
+  "args": [
+   {
+    "bits": 1024,
+    "e": 65537
+   }
+  ]
+ },
+ {
+  "api": "node-forge.pki.rsa.generateKeyPair",
+  "file": "main.js",
+  "line": 43,
+  "args": [
+   1024
+  ]
+ },
+ {
+  "api": "node-forge.pki.ed25519.generateKeyPair",
+  "file": "main.js",
+  "line": 44,
+  "args": []
+ },
+ {
+  "api": "node-forge.md.sha256.create",
+  "file": "main.js",
+  "line": 45,
+  "args": []
+ },
+ {
+  "api": "node-forge.pkcs5.pbkdf2",
+  "file": "main.js",
+  "line": 45,
+  "args": [
+   "password",
+   "saltsaltsaltsalt",
+   1000,
+   32,
+   {
+    "call": "node-forge.md.sha256.create"
+   }
+  ]
+ },
+ {
+  "api": "node-forge.cipher.createCipher",
+  "file": "main.js",
+  "line": 46,
+  "args": [
+   "AES-GCM",
+   "0123456789abcdef0123456789abcdef"
+  ]
+ },
+ {
+  "api": "node-forge.md.sha384.create",
+  "file": "main.js",
+  "line": 47,
+  "args": []
+ },
+ {
+  "api": "bcrypt.hashSync",
+  "file": "main.js",
+  "line": 51,
+  "args": [
+   "pw",
+   12
+  ]
+ },
+ {
+  "api": "bcrypt.genSalt",
+  "file": "main.js",
+  "line": 52,
+  "args": [
+   10
+  ]
+ },
+ {
+  "api": "bcryptjs.hashSync",
+  "file": "main.js",
+  "line": 53,
+  "args": [
+   "pw",
+   8
+  ]
+ },
+ {
+  "api": "bcryptjs.genSaltSync",
+  "file": "main.js",
+  "line": 54,
+  "args": [
+   9
+  ]
+ },
+ {
+  "api": "argon2.hash",
+  "file": "main.js",
+  "line": 55,
+  "args": [
+   "pw",
+   {
+    "type": 2,
+    "memoryCost": 19456,
+    "timeCost": 2,
+    "parallelism": 1,
+    "hashLength": 32
+   }
+  ]
+ },
+ {
+  "api": "argon2.hash",
+  "file": "main.js",
+  "line": 56,
+  "args": [
+   "pw",
+   {
+    "type": 1
+   }
+  ]
+ }
+]

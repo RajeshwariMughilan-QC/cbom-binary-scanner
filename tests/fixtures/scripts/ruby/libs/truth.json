@@ -1,0 +1,113 @@
+[
+  {
+    "api": "JWT.encode",
+    "line": 14,
+    "args": [
+      {
+        "sub": "u"
+      },
+      "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "HS384"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "JWT.encode",
+    "line": 15,
+    "args": [
+      {
+        "sub": "u"
+      },
+      "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "BCrypt::Password.create",
+    "line": 19,
+    "args": [
+      "pw"
+    ],
+    "kwargs": {
+      "cost": 10
+    }
+  },
+  {
+    "api": "BCrypt::Engine.generate_salt",
+    "line": 20,
+    "args": [
+      5
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "RbNaCl::PasswordHash.scrypt",
+    "line": 22,
+    "args": [
+      "pw",
+      null,
+      524288,
+      16777216,
+      32
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "RbNaCl::PasswordHash.argon2id",
+    "line": 24,
+    "args": [
+      "pw",
+      null,
+      3,
+      67108864,
+      48
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "RbNaCl::PasswordHash.argon2i",
+    "line": 25,
+    "args": [
+      "pw",
+      null,
+      4,
+      33554432,
+      32
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "RbNaCl::SecretBox.new",
+    "line": 29,
+    "args": [
+      null
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "RbNaCl::Box.new",
+    "line": 30,
+    "args": [
+      null,
+      null
+    ],
+    "kwargs": {
+    }
+  },
+  {
+    "api": "RbNaCl::SigningKey.generate",
+    "line": 31,
+    "args": [
+
+    ],
+    "kwargs": {
+    }
+  }
+]

@@ -890,6 +890,131 @@ def _node_docs_files() -> tuple[tuple[str, str], ...]:
     )  # fmt: skip
 
 
+# JavaScript crypto libraries (dossier 0034, milestone 5): each package's own declarations
+# (jose and bcryptjs 3 ship theirs; the rest from DefinitelyTyped), at two releases across a
+# major version where there is one, with the licence in each package. Read by
+# scripts/generate_js_library_rules.py; never at scan time.
+_JS_LIBRARY_TYPES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("@types/jsonwebtoken", "8.5.9", ("index.d.ts",)),
+    ("@types/jsonwebtoken", "9.0.10", ("index.d.ts",)),
+    (
+        "jose",
+        "5.10.0",
+        (
+            "dist/types/key/generate_key_pair.d.ts",
+            "dist/types/key/generate_secret.d.ts",
+            "dist/types/jwt/sign.d.ts",
+            "dist/types/jws/compact/sign.d.ts",
+            "dist/types/types.d.ts",
+        ),
+    ),
+    (
+        "jose",
+        "6.2.17",
+        (
+            "dist/types/key/generate_key_pair.d.ts",
+            "dist/types/key/generate_secret.d.ts",
+            "dist/types/jwt/sign.d.ts",
+            "dist/types/jws/compact/sign.d.ts",
+            "dist/types/types.d.ts",
+        ),
+    ),
+    ("@types/crypto-js", "4.1.1", ("index.d.ts",)),
+    ("@types/crypto-js", "4.2.2", ("index.d.ts",)),
+    ("@types/node-forge", "0.10.10", ("index.d.ts",)),
+    ("@types/node-forge", "1.3.14", ("index.d.ts",)),
+    ("@types/bcrypt", "5.0.2", ("index.d.ts",)),
+    ("@types/bcrypt", "6.0.0", ("index.d.ts",)),
+    ("@types/bcryptjs", "2.4.6", ("index.d.ts",)),
+    ("bcryptjs", "3.0.3", ("types.d.ts",)),
+    ("argon2", "0.31.2", ("argon2.d.ts",)),
+    ("argon2", "0.45.2", ("argon2.d.cts",)),
+)
+
+
+def _js_library_types_derived() -> tuple[DerivedFile, ...]:
+    out: list[DerivedFile] = []
+    for name, version, files in _JS_LIBRARY_TYPES:
+        base = name.rsplit("/", 1)[-1]
+        url = f"https://registry.npmjs.org/{name}/-/{base}-{version}.tgz"
+        folder = f"{name.replace('/', '__')}-{version}"
+        out.append(DerivedFile(f"{folder}/declarations.d.ts", url, _tgz_named(files),
+                               f"vendor_fetch._tgz_named({', '.join(files)})"))  # fmt: skip
+        licence = "LICENSE.md" if name == "jose" else "LICENSE"
+        out.append(DerivedFile(f"{folder}/LICENSE.txt", url, _tgz_named((licence,)),
+                               f"vendor_fetch._tgz_named({licence})"))  # fmt: skip
+    return tuple(out)
+
+
+# PHP crypto libraries (dossier 0034, milestone 5): phpseclib 3 (MIT) and firebase/php-jwt
+# (BSD-3-Clause), each at two releases -- the classes' own methods, defaults, constants and
+# docblocks. Read by scripts/generate_php_library_rules.py; never at scan time.
+_PHPSECLIB_TAGS = ("3.0.43", "3.0.58")
+_PHPSECLIB_FILES = (
+    "Crypt/RSA.php",
+    "Crypt/EC.php",
+    "Crypt/Hash.php",
+    "Crypt/AES.php",
+    "Crypt/Rijndael.php",
+    "Crypt/DES.php",
+    "Crypt/TripleDES.php",
+    "Crypt/Blowfish.php",
+    "Crypt/Common/SymmetricKey.php",
+    "Crypt/Common/BlockCipher.php",
+)
+_PHP_JWT_TAGS = ("v6.11.1", "v7.0.2")
+
+
+def _php_library_files() -> tuple[tuple[str, str], ...]:
+    raw = "https://raw.githubusercontent.com"
+    out = [
+        (f"phpseclib-{t}/{f.replace('/', '_')}", f"{raw}/phpseclib/phpseclib/{t}/phpseclib/{f}")
+        for t in _PHPSECLIB_TAGS
+        for f in _PHPSECLIB_FILES
+    ]
+    out += [
+        (f"phpseclib-{t}/LICENSE", f"{raw}/phpseclib/phpseclib/{t}/LICENSE")
+        for t in _PHPSECLIB_TAGS
+    ]
+    out += [
+        (f"php-jwt-{t}/{f}", f"{raw}/firebase/php-jwt/{t}/{path}")
+        for t in _PHP_JWT_TAGS
+        for f, path in (
+            ("JWT.php", "src/JWT.php"),
+            ("Key.php", "src/Key.php"),
+            ("LICENSE", "LICENSE"),
+        )
+    ]
+    return tuple(out)  # fmt: skip
+
+
+# Ruby crypto libraries (dossier 0034, milestone 5): ruby-jwt (MIT), bcrypt-ruby (MIT) and
+# rbnacl (MIT), each at two releases -- the methods as defined, their defaults and the YARD
+# comments that say what each parameter means. Read by scripts/generate_ruby_library_rules.py.
+_RUBY_LIBRARIES: tuple[tuple[str, str, tuple[str, ...], tuple[str, ...]], ...] = (
+    ("ruby-jwt", "jwt/ruby-jwt", ("v2.10.3", "v3.3.0"), ("lib/jwt.rb", "LICENSE")),
+    (
+        "bcrypt-ruby",
+        "bcrypt-ruby/bcrypt-ruby",
+        ("v3.1.20", "v3.1.22"),
+        ("lib/bcrypt/password.rb", "lib/bcrypt/engine.rb", "COPYING"),
+    ),
+    (
+        "rbnacl",
+        "RubyCrypto/rbnacl",
+        ("v6.0.1", "v7.1.2"),
+        ("lib/rbnacl.rb", "lib/rbnacl/password_hash.rb", "LICENSE.txt"),
+    ),
+)
+
+
+def _ruby_library_files() -> tuple[tuple[str, str], ...]:
+    raw = "https://raw.githubusercontent.com"
+    return tuple((f"{name}-{tag}/{path.replace('/', '_')}", f"{raw}/{repo}/{tag}/{path}")
+                 for name, repo, tags, paths in _RUBY_LIBRARIES
+                 for tag in tags for path in paths)  # fmt: skip
+
+
 def _types_node_derived() -> tuple[DerivedFile, ...]:
     out: list[DerivedFile] = []
     for version in _TYPES_NODE:
@@ -2112,6 +2237,39 @@ SOURCES: tuple[Source, ...] = (
             "scripts/generate_js_param_rules.py; never at scan time."
         ),
         derived=_types_node_derived(),
+    ),
+    Source(
+        name="js-library-types",
+        license_note=(
+            "MIT (DefinitelyTyped, jose, argon2) / BSD-3-Clause (bcryptjs); in each package"
+        ),
+        why=(
+            "Dossier 0034: the JavaScript crypto libraries' APIs as declared -- jsonwebtoken, "
+            "jose, crypto-js, node-forge, bcrypt / bcryptjs, argon2: parameter names, option "
+            "interfaces and the JSDoc that says what each means. Read by "
+            "scripts/generate_js_library_rules.py; never at scan time."
+        ),
+        derived=_js_library_types_derived(),
+    ),
+    Source(
+        name="php-library-sources",
+        license_note="MIT (phpseclib LICENSE) / BSD-3-Clause (firebase/php-jwt LICENSE)",
+        why=(
+            "Dossier 0034: phpseclib 3 and firebase/php-jwt as written -- each method's "
+            "parameters and defaults, the class constants and the docblocks that say what each "
+            "means. Read by scripts/generate_php_library_rules.py; never at scan time."
+        ),
+        files=_php_library_files(),
+    ),
+    Source(
+        name="ruby-library-sources",
+        license_note="MIT (ruby-jwt LICENSE, bcrypt-ruby COPYING, rbnacl LICENSE.txt)",
+        why=(
+            "Dossier 0034: ruby-jwt, bcrypt-ruby and rbnacl as written -- each method's "
+            "parameters and defaults and the YARD comments that say what each means. Read by "
+            "scripts/generate_ruby_library_rules.py; never at scan time."
+        ),
+        files=_ruby_library_files(),
     ),
     Source(
         name="nsec-sources",

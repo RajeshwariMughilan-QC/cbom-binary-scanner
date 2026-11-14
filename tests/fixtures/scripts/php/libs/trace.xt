@@ -1,0 +1,68 @@
+Version: 3.4.7
+File format: 4
+TRACE START [2026-11-14 05:10:56.183592]
+1	0	0	0.000419	460320	{main}	1		/tmp/libs/filter.php	0	0
+2	1	0	0.000451	460352	xdebug_set_filter	0		/tmp/libs/filter.php	5	3	768	1	[0 => '/tmp/libs/app/main.php']
+2	1	1	0.000478	460464
+1	0	1	0.000486	460352
+1	2	0	0.000686	539272	{main}	1		/tmp/libs/app/main.php	0	0
+2	3	0	0.000830	542440	require	1	/tmp/libs/app/vendor/autoload.php	/tmp/libs/app/main.php	6	0
+2	3	1	0.002184	608272
+2	26	0	0.002200	605864	keys	1		/tmp/libs/app/main.php	43	0
+3	27	0	0.002209	605864	Composer\Autoload\ClassLoader->loadClass	1		/tmp/libs/app/main.php	19	1	'phpseclib3\\Crypt\\RSA'
+3	27	1	0.004133	781272
+3	53	0	0.004155	781160	phpseclib3\Crypt\RSA::createKey	1		/tmp/libs/app/main.php	19	1	2048
+3	53	1	0.131623	2669000
+3	4206	0	0.131684	2666648	phpseclib3\Crypt\RSA->withPadding	1		/tmp/libs/app/main.php	20	1	1
+3	4206	1	0.131702	2667032
+3	4207	0	0.131708	2667032	phpseclib3\Crypt\RSA->withHash	1		/tmp/libs/app/main.php	20	1	'sha256'
+3	4207	1	0.131728	2667736
+3	4218	0	0.131734	2666648	phpseclib3\Crypt\RSA\PrivateKey->getPublicKey	1		/tmp/libs/app/main.php	21	0
+3	4218	1	0.141212	2747720
+3	11941	0	0.141254	2747208	phpseclib3\Crypt\RSA->withMGFHash	1		/tmp/libs/app/main.php	21	1	'sha384'
+3	11941	1	0.141293	2747848
+3	11952	0	0.141305	2742488	phpseclib3\Crypt\RSA::createKey	1		/tmp/libs/app/main.php	22	1	???
+3	11952	1	0.245398	2762352
+3	14899	0	0.245503	2743448	Composer\Autoload\ClassLoader->loadClass	1		/tmp/libs/app/main.php	23	1	'phpseclib3\\Crypt\\EC'
+3	14899	1	0.246898	2810352
+3	14911	0	0.246948	2810240	phpseclib3\Crypt\EC::createKey	1		/tmp/libs/app/main.php	23	1	'secp384r1'
+3	14911	1	0.326757	3800488
+3	47032	0	0.326838	3784768	phpseclib3\Crypt\EC::createKey	1		/tmp/libs/app/main.php	24	1	'Ed25519'
+3	47032	1	0.460939	3838520
+2	26	1	0.461052	3824104
+2	139193	0	0.461072	3807552	ciphers	1		/tmp/libs/app/main.php	44	0
+3	139194	0	0.461086	3807552	Composer\Autoload\ClassLoader->loadClass	1		/tmp/libs/app/main.php	29	1	'phpseclib3\\Crypt\\AES'
+3	139194	1	0.471741	4329168
+3	139246	0	0.471797	4329952	phpseclib3\Crypt\Rijndael->__construct	1		/tmp/libs/app/main.php	29	1	'gcm'
+3	139246	1	0.474371	4427496
+3	139441	0	0.474421	4427496	phpseclib3\Crypt\AES->setKeyLength	1		/tmp/libs/app/main.php	30	1	256
+3	139441	1	0.474453	4427496
+3	139445	0	0.474461	4427496	phpseclib3\Crypt\Common\SymmetricKey->setPassword	1		/tmp/libs/app/main.php	31	7	'password'	'pbkdf2'	???	'sha512'	'saltsalt'	5000	32
+3	139445	1	0.491377	4445872
+3	139484	0	0.491424	4445336	Composer\Autoload\ClassLoader->loadClass	1		/tmp/libs/app/main.php	32	1	'phpseclib3\\Crypt\\TripleDES'
+3	139484	1	0.494111	4901904
+3	139508	0	0.494154	4902616	phpseclib3\Crypt\TripleDES->__construct	1		/tmp/libs/app/main.php	32	1	'cbc'
+3	139508	1	0.494187	4902616
+3	139514	0	0.494196	4902040	phpseclib3\Crypt\Hash->__construct	1		/tmp/libs/app/main.php	33	1	'sha384'
+3	139514	1	0.494222	4902040
+3	139522	0	0.494227	4902040	phpseclib3\Crypt\Hash->__construct	1		/tmp/libs/app/main.php	34	1	???
+3	139522	1	0.494239	4902040
+2	139193	1	0.494244	4901720
+2	139530	0	0.494251	4900760	tokens	1		/tmp/libs/app/main.php	45	0
+3	139531	0	0.494258	4900760	str_repeat	0		/tmp/libs/app/main.php	38	2	'k'	64
+3	139531	1	0.494266	4900920
+3	139532	0	0.494271	4900856	Composer\Autoload\ClassLoader->loadClass	1		/tmp/libs/app/main.php	39	1	'Firebase\\JWT\\JWT'
+3	139532	1	0.495921	4995616
+3	139542	0	0.495952	4995520	Firebase\JWT\JWT::encode	1		/tmp/libs/app/main.php	39	5	['sub' => 'u']	'[Sensitive Parameter]'	'HS512'	???	???
+3	139542	1	0.496025	4996824
+3	139567	0	0.496033	4995760	Composer\Autoload\ClassLoader->loadClass	1		/tmp/libs/app/main.php	40	1	'Firebase\\JWT\\Key'
+3	139567	1	0.496276	5000224
+3	139577	0	0.496296	5000208	Firebase\JWT\Key->__construct	1		/tmp/libs/app/main.php	40	2	'[Sensitive Parameter]'	'HS512'
+3	139577	1	0.496316	5000256
+3	139578	0	0.496322	5000208	Firebase\JWT\JWT::decode	1		/tmp/libs/app/main.php	40	3	'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1In0.FFZ2toWoSD_dMbXPscY59ymhGMIO_nTsOwLjU0qfrz-p98Zl_f055EySQrDSjTpNpg0Lxp-2YgNnYBmbYZ0Rtw'	'[Sensitive Parameter]'	???
+3	139578	1	0.496436	5001992
+2	139530	1	0.496445	5000128
+1	2	1	0.496450	4999840
+			0.496548	4935256
+TRACE END   [2026-11-14 05:10:56.679787]
+

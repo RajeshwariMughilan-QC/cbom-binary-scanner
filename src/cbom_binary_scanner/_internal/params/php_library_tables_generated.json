@@ -1,0 +1,10 @@
+{
+ "rsa_padding": {
+  "phpseclib3\\Crypt\\RSA::ENCRYPTION_NONE": "none",
+  "phpseclib3\\Crypt\\RSA::ENCRYPTION_OAEP": "OAEP",
+  "phpseclib3\\Crypt\\RSA::ENCRYPTION_PKCS1": "PKCS1v15",
+  "phpseclib3\\Crypt\\RSA::SIGNATURE_PKCS1": "PKCS1v15",
+  "phpseclib3\\Crypt\\RSA::SIGNATURE_PSS": "PSS",
+  "phpseclib3\\Crypt\\RSA::SIGNATURE_RELAXED_PKCS1": "PKCS1v15"
+ }
+}

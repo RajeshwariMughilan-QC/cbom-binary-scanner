@@ -31,6 +31,7 @@ import tree_sitter
 import tree_sitter_ruby
 
 from cbom_binary_scanner._internal.scripts.js_facts import _arithmetic
+from cbom_binary_scanner._internal.scripts.reach import Graph, short
 
 Value = dict[str, object]
 Fact = dict[str, object]
@@ -96,18 +97,33 @@ class _Scope:
         return None
 
 
+_VISIBILITY = frozenset({"public", "private", "protected"})
+# Calls that run a method named at run time (Ruby core: Object#send, BasicObject#__send__,
+# #instance_eval, Module#define_method, #const_get, Kernel#eval).
+_DYNAMIC_CALLS = frozenset({
+    "send", "public_send", "__send__", "instance_eval", "instance_exec", "class_eval",
+    "module_eval", "class_exec", "module_exec", "eval", "define_method", "const_get",
+})  # fmt: skip
+
+
+def _args(call: tree_sitter.Node) -> list[tree_sitter.Node]:
+    args = call.child_by_field_name("arguments")
+    return list(args.named_children) if args is not None else []
+
+
 @dataclass
 class RubyFile:
     facts: list[Fact]
     error_ratio: float
-    functions: dict[str, set[str]]
+    graph: Graph  # what reachability needs (scripts/reach.py)
 
 
 class _Walker:
     def __init__(self, module: str) -> None:
         self.module = module
         self.facts: list[Fact] = []
-        self.functions: dict[str, set[str]] = {}
+        self.graph = Graph("<main>")
+        self._hidden: set[str] = set()  # `private :name` / `protected :name`
         self.constants: dict[str, list[Value]] = {}
         self.constant_counts: dict[str, int] = {}
 
@@ -271,8 +287,26 @@ class _Walker:
     def _walk(self, node: tree_sitter.Node, scope: _Scope, depth: int, owner: str) -> None:
         if depth > _MAX_DEPTH:
             return
+        visibility = "public"  # a bare `private` / `protected` in a class body applies below it
         for child in node.named_children:
             t = child.type
+            if t == "identifier" and _text(child) in _VISIBILITY:
+                visibility = _text(child)
+            elif t in ("identifier", "constant"):
+                self.graph.ref(scope.name, _text(child))
+            elif t == "simple_symbol":  # method(:seal), a callback named by symbol
+                self.graph.ref(scope.name, _text(child).lstrip(":"))
+            elif t == "call":
+                method_name = _text(child.child_by_field_name("method"))
+                self.graph.ref(scope.name, method_name)
+                if method_name in _DYNAMIC_CALLS:
+                    self.graph.opaque.add(f"`{method_name}`")
+                if method_name in ("private", "protected"):  # private :a, :b / private def a
+                    for arg in _args(child):
+                        if arg.type == "simple_symbol":
+                            self._hidden.add(_text(arg).lstrip(":"))
+                        elif arg.type == "method":
+                            self._hidden.add(_text(arg.child_by_field_name("name")))
             if t in ("class", "module"):
                 name = _text(child.child_by_field_name("name"))
                 self._walk(child, scope, depth + 1, f"{owner}::{name}" if owner else name)
@@ -281,6 +315,11 @@ class _Walker:
                 name = _text(child.child_by_field_name("name"))
                 label = f"{owner}.{name}" if t == "singleton_method" else f"{owner}#{name}"
                 inner = _Scope(None, label.lstrip(".#") if not owner else label)
+                self.graph.defined.add(inner.name)
+                if name == "method_missing":
+                    self.graph.opaque.add("`method_missing`")
+                if visibility == "public" or t == "singleton_method":
+                    self.graph.roots.add(inner.name)  # callable from any other file
                 params = child.child_by_field_name("parameters")
                 for ident in self._identifiers(params) if params is not None else []:
                     inner.counts[ident] = 2
@@ -325,7 +364,6 @@ class _Walker:
         if made is None:
             return
         callee = f"{made[0]}#{_text(method)}="
-        self.functions.setdefault(scope.name, set()).add(callee)
         self.facts.append({
             "caller": scope.name, "module": self.module, "callee": callee, "lang": "ruby",
             "kind": "store", "address": str(node.end_byte), "line": node.start_point[0] + 1,
@@ -337,7 +375,6 @@ class _Walker:
         callee, receiver = self._call_name(node, scope)
         if not callee:
             return
-        self.functions.setdefault(scope.name, set()).add(callee)
         args_node = node.child_by_field_name("arguments")
         args: list[list[Value]] = []
         kwargs: dict[str, list[Value]] = {}
@@ -399,4 +436,5 @@ def ruby_facts(source: bytes, module: str) -> RubyFile:
     tree = _parser().parse(source)
     walker = _Walker(module)
     walker.run(tree.root_node)
-    return RubyFile(walker.facts, _errors(tree.root_node) / max(len(source), 1), walker.functions)
+    walker.graph.roots = {r for r in walker.graph.roots if short(r) not in walker._hidden}
+    return RubyFile(walker.facts, _errors(tree.root_node) / max(len(source), 1), walker.graph)

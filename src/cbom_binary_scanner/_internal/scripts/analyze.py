@@ -10,7 +10,7 @@ parsed, with a coverage flag giving the share in error regions.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from cbom_binary_scanner._internal.evidence import CoverageFlag, CoverageRecord, EvidenceRecord
@@ -18,6 +18,7 @@ from cbom_binary_scanner._internal.params.bytecode_report import build_bytecode_
 from cbom_binary_scanner._internal.params.report import ParameterReport
 from cbom_binary_scanner._internal.python.resolver import evidence_from
 from cbom_binary_scanner._internal.scripts.detect import MAX_SCRIPT_BYTES
+from cbom_binary_scanner._internal.scripts.reach import script_reach
 
 # Share of a file in error regions above which the parse is reported as a gap.
 ERROR_REPORT_RATIO = 0.0
@@ -28,7 +29,6 @@ class ScriptResult:
     evidence: list[EvidenceRecord] = field(default_factory=list)
     coverage: list[CoverageRecord] = field(default_factory=list)
     reports: list[ParameterReport] = field(default_factory=list)
-    functions: dict[str, set[str]] = field(default_factory=dict)  # reachability (0027)
 
 
 def _is_api(language: str) -> Callable[[str], bool]:
@@ -86,6 +86,7 @@ def analyze_script_file(
         method=f"{language}-source",
     )
     if report.findings or report.unclassified:
-        result.reports.append(report)
-    result.functions = parsed.functions
+        # Within this file (scripts/reach.py): what its top-level code or other files can reach.
+        callers = {f.caller for f in report.findings}
+        result.reports.append(replace(report, reach=script_reach(parsed.graph, callers)))
     return result

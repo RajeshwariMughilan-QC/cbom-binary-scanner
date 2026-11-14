@@ -48,6 +48,8 @@ import tree_sitter
 import tree_sitter_javascript
 import tree_sitter_typescript
 
+from cbom_binary_scanner._internal.scripts.reach import Graph
+
 Value = dict[str, object]
 Fact = dict[str, object]
 
@@ -56,6 +58,9 @@ _MAX_DEPTH = 400  # nesting the walk follows; deeper (generated) code is cut, no
 _GLOBAL_PREFIXES = ("window.", "self.", "globalThis.", "global.")
 _REQUIRE_FORMS = ("require", "import", "import.meta.require", "module.require")
 _REQUIRE = "<require>"  # a Binding.callee: the name is a require function
+_MODULE_SYNTAX = re.compile(
+    rb"^\s*(?:import|export)\b|\brequire\s*\(|\bmodule\.exports\b|\bexports\.", re.M
+)
 _FUNCTIONS = frozenset({
     "function_declaration", "function_expression", "function", "arrow_function",
     "method_definition", "generator_function_declaration", "generator_function",
@@ -113,7 +118,7 @@ class _Scope:
 class JsFile:
     facts: list[Fact]
     error_ratio: float  # bytes inside ERROR / MISSING nodes / file bytes
-    functions: dict[str, set[str]]  # caller -> callees (for reachability)
+    graph: Graph  # what reachability needs (scripts/reach.py)
 
 
 def _text(node: tree_sitter.Node) -> str:
@@ -189,7 +194,8 @@ class _Walker:
         self.module = module
         self.source = source
         self.facts: list[Fact] = []
-        self.functions: dict[str, set[str]] = {}
+        self.graph = Graph("<module>")
+        self._script = False  # no import / export / require: top-level functions are global
 
     # --- scopes -------------------------------------------------------------------------------
 
@@ -406,6 +412,7 @@ class _Walker:
     def run(self, root: tree_sitter.Node) -> None:
         self._declared: set[str] = set()
         scope = _Scope(None, "<module>")
+        self._script = not _MODULE_SYNTAX.search(self.source)
         self._count(root, scope)
         self._declared = set(scope.counts)
         self._predeclare(scope)
@@ -427,6 +434,9 @@ class _Walker:
             t = child.type
             if t in _FUNCTIONS:
                 inner = _Scope(scope, self._function_name(child, scope))
+                self.graph.defined.add(inner.name)
+                if self._script and scope.name == "<module>" and t == "function_declaration":
+                    self.graph.roots.add(inner.name)  # a browser script's global function
                 params = child.child_by_field_name("parameters") or child.child_by_field_name(
                     "parameter"
                 )
@@ -445,7 +455,22 @@ class _Walker:
                 self._declare(child, scope)
             if t in ("call_expression", "new_expression"):
                 self._fact(child, scope)
+                self._opaque(child, scope)
+            elif t in ("identifier", "property_identifier", "shorthand_property_identifier"):
+                self.graph.ref(scope.name, _text(child))
             self._walk(child, scope, depth + 1)
+
+    def _opaque(self, node: tree_sitter.Node, scope: _Scope) -> None:
+        """Calls that run code a static graph cannot name (scripts/reach.py)."""
+        fn = node.child_by_field_name("function") or node.child_by_field_name("constructor")
+        name = _text(fn) if fn is not None else ""
+        if name == "eval" or (name == "Function" and node.type == "new_expression"):
+            self.graph.opaque.add(f"`{name}`")
+        elif fn is not None and self._is_require(fn, scope) and not self._require(node, scope):
+            args = node.child_by_field_name("arguments")
+            first = args.named_children[0] if args is not None and args.named_children else None
+            if first is not None and _string(first) is None:
+                self.graph.opaque.add("a `require` / `import` of a computed name")
 
     def _function_name(self, node: tree_sitter.Node, scope: _Scope) -> str:
         name = node.child_by_field_name("name")
@@ -523,7 +548,6 @@ class _Walker:
         callee, receiver = self._call_name(node, scope)
         if not callee or self._require(node, scope):
             return
-        self.functions.setdefault(scope.name, set()).add(callee)
         args_node = node.child_by_field_name("arguments")
         args: list[list[Value]] = []
         kwargs: dict[str, list[Value]] = {}
@@ -598,7 +622,7 @@ def js_facts(source: bytes, module: str) -> JsFile:
     walker = _Walker(module, source)
     walker.run(tree.root_node)
     ratio = _errors(tree.root_node) / max(len(source), 1)
-    return JsFile(walker.facts, ratio, walker.functions)
+    return JsFile(walker.facts, ratio, walker.graph)
 
 
 def iter_calls(facts: list[Fact]) -> Iterator[tuple[str, Any]]:

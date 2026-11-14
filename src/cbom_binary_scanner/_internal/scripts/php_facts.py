@@ -24,6 +24,7 @@ The PHP counterpart of `js_facts.py` (tree-sitter-php, MIT), in the same fact sh
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from functools import cache
 
@@ -31,12 +32,20 @@ import tree_sitter
 import tree_sitter_php
 
 from cbom_binary_scanner._internal.scripts.js_facts import _arithmetic, _data
+from cbom_binary_scanner._internal.scripts.reach import Graph
 
 Value = dict[str, object]
 Fact = dict[str, object]
 
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
 _MAX_DEPTH = 400
+_IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+_STATIC_INCLUDE = re.compile(r"(?:__DIR__|dirname\(__FILE__\))\s*\.\s*(['\"])[^'\"$]*\1")
+# Functions that call another named at run time (php.net: "Callbacks / Callables", eval).
+_DYNAMIC_CALLS = frozenset({
+    "eval", "call_user_func", "call_user_func_array", "forward_static_call",
+    "forward_static_call_array", "create_function",
+})  # fmt: skip
 _FUNCTIONS = frozenset({"function_definition", "method_declaration", "anonymous_function",
                         "arrow_function"})  # fmt: skip
 _CALLS = frozenset({"function_call_expression", "scoped_call_expression",
@@ -108,14 +117,14 @@ class _Scope:
 class PhpFile:
     facts: list[Fact]
     error_ratio: float
-    functions: dict[str, set[str]]
+    graph: Graph  # what reachability needs (scripts/reach.py)
 
 
 class _Walker:
     def __init__(self, module: str) -> None:
         self.module = module
         self.facts: list[Fact] = []
-        self.functions: dict[str, set[str]] = {}
+        self.graph = Graph("<main>")
         self.namespace = ""
         self.uses: dict[str, str] = {}  # alias -> fully qualified class
         self.constants: dict[str, list[Value]] = {}
@@ -380,6 +389,14 @@ class _Walker:
                 )
                 caller = f"{cls}::{label}" if cls and t == "method_declaration" else label
                 inner = _Scope(scope if t == "arrow_function" else None, caller)
+                self.graph.defined.add(caller)
+                visibility = next(
+                    (_text(c) for c in child.named_children if c.type == "visibility_modifier"), ""
+                )
+                if t == "function_definition" or (
+                    t == "method_declaration" and visibility not in ("private", "protected")
+                ):
+                    self.graph.roots.add(caller)  # callable from any other file
                 params = child.child_by_field_name("parameters")
                 for var in self._variables(params) if params is not None else []:
                     inner.counts[var] = 2  # a parameter: unknown inside
@@ -395,13 +412,46 @@ class _Walker:
                     scope.values[_text(left)] = self._values(right, scope)
             if t in _CALLS:
                 self._fact(child, scope)
+                self._opaque(child)
+            elif t == "name" or (
+                t in ("string_content", "string_value") and _IDENT.fullmatch(_text(child))
+            ):  # a name, or a callable given as a string ('seal')
+                self.graph.ref(scope.name, _text(child))
+            elif (
+                t == "include_expression"
+                or t == "require_expression"
+                or t in ("include_once_expression", "require_once_expression")
+            ):
+                arg = child.named_children[0] if child.named_children else None
+                if (
+                    arg is not None
+                    and arg.type not in ("string", "encapsed_string")
+                    and not (_STATIC_INCLUDE.fullmatch(_text(arg)))
+                ):  # `__DIR__ . '/vendor/autoload.php'`
+                    self.graph.opaque.add("an include of a computed path")
+            elif t == "object_creation_expression":
+                cls_node = child.named_children[0] if child.named_children else None
+                if cls_node is not None and cls_node.type == "variable_name":
+                    self.graph.opaque.add("`new $class`")
             self._walk(child, scope, depth + 1, cls)
+
+    def _opaque(self, node: tree_sitter.Node) -> None:
+        """Calls that run code a static graph cannot name (scripts/reach.py)."""
+        fn = node.child_by_field_name("function") or node.child_by_field_name("name")
+        if fn is not None and fn.type in (
+            "variable_name",
+            "parenthesized_expression",
+            "subscript_expression",
+            "member_access_expression",
+        ):
+            self.graph.opaque.add("a call through a variable (`$f()`, `$obj->$m()`)")
+        elif fn is not None and _text(fn).lstrip("\\").lower() in _DYNAMIC_CALLS:
+            self.graph.opaque.add(f"`{_text(fn).lstrip(chr(92))}`")
 
     def _fact(self, node: tree_sitter.Node, scope: _Scope) -> None:
         callee, receiver = self._call_name(node, scope)
         if not callee or callee == "define":
             return
-        self.functions.setdefault(scope.name, set()).add(callee)
         args_node = node.child_by_field_name("arguments") or _named(node, "arguments")
         args: list[list[Value]] = []
         kwargs: dict[str, list[Value]] = {}
@@ -455,4 +505,4 @@ def php_facts(source: bytes, module: str) -> PhpFile:
     tree = _parser().parse(source)
     walker = _Walker(module)
     walker.run(tree.root_node)
-    return PhpFile(walker.facts, _errors(tree.root_node) / max(len(source), 1), walker.functions)
+    return PhpFile(walker.facts, _errors(tree.root_node) / max(len(source), 1), walker.graph)

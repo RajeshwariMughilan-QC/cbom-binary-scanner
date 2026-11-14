@@ -55,9 +55,12 @@ RULE_FILES = {
     # Python bytecode and source (dossier 0024)
     "python": ("python_rules_pqca.toml", "python_rules_kb.toml", "python_rules.toml"),
     # JavaScript / TypeScript: Node crypto, tls and WebCrypto (dossier 0034)
-    "javascript": ("js_rules.toml",),
-    "php": ("php_rules.toml",),  # PHP core functions (dossier 0034)
-    "ruby": ("ruby_rules.toml",),  # Ruby openssl / digest (dossier 0034)
+    "javascript": ("js_rules.toml", "js_rules_libs.toml"),
+    "php": ("php_rules.toml", "php_rules_libs.toml"),  # PHP core functions (dossier 0034)
+    "ruby": (
+        "ruby_rules.toml",
+        "ruby_rules_libs.toml",
+    ),  # Ruby openssl / digest (dossier 0034)
 }
 
 # Header constants a `when = [{arg = 4, const = "..."}]` may name, per language: hand-written

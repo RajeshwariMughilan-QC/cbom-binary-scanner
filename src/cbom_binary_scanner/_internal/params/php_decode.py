@@ -107,6 +107,40 @@ def _sodium(decoder: str) -> Callable[[Sequence[Value], Any], list[Decoded]]:
     return decode
 
 
+# --- phpseclib 3 (dossier 0034, milestone 5) ---------------------------------------------------
+
+# SymmetricKey::__construct's modes (its docblock: ecb, cbc, ctr, cfb, cfb8, ofb, ofb8, gcm;
+# TripleDES adds cbc3 = cbc and 3cbc, inner-CBC triple DES, which names no standard mode).
+_SECLIB_MODES = {"ecb": "ECB", "cbc": "CBC", "cbc3": "CBC", "ctr": "CTR", "cfb": "CFB",
+                 "cfb8": "CFB8", "ofb": "OFB", "ofb8": "OFB8", "gcm": "GCM"}  # fmt: skip
+
+
+@cache
+def _library_tables() -> dict[str, Any]:
+    package = resources.files("cbom_binary_scanner._internal.params")
+    loaded: dict[str, Any] = json.loads(
+        package.joinpath("php_library_tables_generated.json").read_text(encoding="utf-8")
+    )
+    return loaded
+
+
+def phpseclib_rsa_padding(values: Sequence[Value], rules: Any) -> list[Decoded]:
+    """`RSA::ENCRYPTION_OAEP` -> OAEP, by each constant's docblock (read into
+    php_library_tables_generated.json by scripts/generate_php_library_rules.py)."""
+    table: dict[str, str] = _library_tables()["rsa_padding"]
+    out: list[Decoded] = []
+    for v in values:
+        name = v.get("name")
+        if isinstance(name, str) and name.lstrip("\\") in table:
+            out.append(table[name.lstrip("\\")])
+    return out
+
+
+def phpseclib_mode(values: Sequence[Value], rules: Any) -> list[Decoded]:
+    texts = [str(v["str"]).lower() for v in values if isinstance(v.get("str"), str)]
+    return [_SECLIB_MODES[t] for t in texts if t in _SECLIB_MODES]
+
+
 PHP_DECODERS: dict[str, Callable[[Sequence[Value], Any], list[Decoded]]] = {
     "php_key_type": php_key_type,
     "php_rsa_padding": php_rsa_padding,
@@ -114,4 +148,6 @@ PHP_DECODERS: dict[str, Callable[[Sequence[Value], Any], list[Decoded]]] = {
     "php_password_algo": php_password_algo,
     "php_sodium_limit": _sodium("sodium_limit:any"),
     "php_sodium_alg": _sodium("sodium_pwhash_alg:any"),
+    "phpseclib_rsa_padding": phpseclib_rsa_padding,
+    "phpseclib_mode": phpseclib_mode,
 }

@@ -260,6 +260,12 @@ DECODERS = frozenset(
         "node_cipher_list",  # a TLS cipher string
         "node_groups_list",  # a TLS groups / ecdhCurve string
         "webcrypto_name",  # a WebCrypto algorithm name ("AES-GCM", "RSASSA-PKCS1-v1_5")
+        "words_bytes",  # crypto-js sizes in 32-bit words -> bytes
+        "crypto_js_hasher",  # CryptoJS.algo.SHA256 -> SHA-256
+        "forge_md",  # forge.md.sha256.create() / "sha256" -> SHA-256
+        "forge_cipher",  # node-forge "AES-GCM" / "3DES-CBC"
+        "jose_crv",  # a JOSE "crv" (P-256, Ed25519, X25519)
+        "js_argon2_type",  # node-argon2 type: argon2.argon2id or 0/1/2 -> Argon2d/i/id
         # PHP (params/php_decode.py, dossier 0034)
         "php_key_type",  # OPENSSL_KEYTYPE_RSA -> RSA
         "php_rsa_padding",  # OPENSSL_PKCS1_OAEP_PADDING -> OAEP
@@ -267,6 +273,8 @@ DECODERS = frozenset(
         "php_password_algo",  # PASSWORD_ARGON2ID -> Argon2id
         "php_sodium_limit",  # SODIUM_CRYPTO_PWHASH_OPSLIMIT_* -> libsodium's value
         "php_sodium_alg",  # SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13 -> Argon2id
+        "phpseclib_rsa_padding",  # RSA::ENCRYPTION_OAEP -> OAEP (its docblock)
+        "phpseclib_mode",  # new AES('gcm') -> GCM
         # Ruby (params/ruby_decode.py, dossier 0034)
         "ruby_digest",  # "SHA256", OpenSSL::Digest.new("SHA256"), Digest::SHA256 -> SHA-256
         "ruby_tls_version",  # :TLS1_2 / OpenSSL::SSL::TLS1_2_VERSION -> TLS 1.2

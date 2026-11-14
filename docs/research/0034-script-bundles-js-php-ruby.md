@@ -346,3 +346,64 @@ full binary's SHA-256 and the cut offsets.
     say `source`.
   - **Anonymous callers.** A bundler's module wrapper (`var require_store = __commonJS(...)`)
     is now named by its variable (`require_store.seal`), not `<anonymous@6>.seal`.
+
+## H. Milestone 5 (part): crypto libraries and reachability (2026-11-14)
+
+- **Libraries, read from their own sources.** Each library is vendored at two releases, across
+  a major version where there is one. Three generators read them:
+  `scripts/generate_{js,php,ruby}_library_rules.py`.
+  - **Positions** come from the declared parameter names and must agree in every release.
+  - **Meanings** are checked against the JSDoc / docblock / YARD comment of the newest release.
+  - **Defaults** are implied (by rules limited to calls that omit the argument) only when
+    every release declares the same literal.
+  - **JavaScript** (`vendor/js-library-types`, the packages' own `.d.ts` or DefinitelyTyped's;
+    41 rules): jsonwebtoken (`sign` / `verify` algorithms), jose (`generateKeyPair` alg /
+    `modulusLength` / `crv`, `generateSecret`, `SignJWT` / `CompactSign` headers), crypto-js
+    (ciphers, hashes, HMACs; `PBKDF2` with `keySize` in 32-bit words), node-forge (RSA /
+    Ed25519 key generation, `pkcs5.pbkdf2`, `cipher.createCipher`, `md.*`), bcrypt and bcryptjs
+    (cost), and node-argon2 (variant, memory in KiB, time, parallelism, length).
+    - crypto-js's `CipherOption` declares no `mode`, so no mode is read.
+    - crypto-js's `SHA3` is Keccak with a configurable length, so it is not named.
+  - **PHP** (`vendor/php-library-sources`: phpseclib 3.0.43 / 3.0.58, php-jwt 6.11.1 / 7.0.2;
+    22 rules):
+    - RSA / EC `createKey`, with the declared `$bits = 2048` implied;
+    - an RSA key's `withPadding` (the `RSA::ENCRYPTION_*` constants mapped by their
+      docblocks), `withHash` and `withMGFHash`, through the usual key chains;
+    - the symmetric ciphers' mode and `setKeyLength`, and `setPassword` with `'pbkdf2'` (its
+      variadic `$hash, $salt, $count, $dkLen`, matched only when the method is written out);
+    - `Hash` (`'sha256'` default);
+    - php-jwt `JWT::encode` / `new Key`.
+  - **Ruby** (`vendor/ruby-library-sources`: ruby-jwt 2.10.3 / 3.3.0, bcrypt-ruby
+    3.1.20 / 3.1.22, rbnacl 6.0.1 / 7.1.2; 12 rules):
+    - `JWT.encode` (`algorithm = 'HS256'` implied);
+    - bcrypt's `cost`;
+    - rbnacl's `PasswordHash.scrypt` / `argon2i` / `argon2id`, read as the scanner's libsodium
+      rules read `opslimit` / `memlimit`;
+    - `SecretBox`, `Box` and `SigningKey`, from the aliases and comments in `rbnacl.rb`.
+- **Execution truth for each language.**
+  - **Node:** `node:22`, the libraries pinned by `package-lock.json`, a hook wrapping their
+    exports and recording only calls whose direct caller is the fixture. 29 calls; 0 wrong,
+    0 missing; 29 sites reported.
+  - **PHP:** `php:8.3-cli`, `composer.lock`, and an Xdebug function trace filtered to calls
+    made from the fixture (Xdebug's path filter matches the calling file). 17 calls; 0 wrong,
+    0 missing; 15 sites.
+  - **Ruby:** `ruby:3.3`, `Gemfile.lock` and libsodium, with prepended hooks. 10 calls;
+    0 wrong, 0 missing; 10 sites.
+  - **Found by the truth runs:**
+    - a scrypt memory decoded with its two limits swapped (fixed to match the libsodium rule);
+    - `new Hash()`'s default naming no algorithm (a default that names the algorithm is now
+      the rule's algorithm);
+    - "3DES" against the scanner's established `DES-EDE3`.
+- **Reachability** (`scripts/reach.py`): per file, as Python's (dossier 0027).
+  - **Edges:** each function / method the file defines, and the names each one's code
+    mentions (a call, a method name, a callback passed on, a PHP callable string, a Ruby
+    symbol), matched to definitions by name.
+  - **Roots:** the file's top-level code, and anything another file can call: PHP functions
+    and public methods, Ruby methods not declared `private` / `protected`, and the top-level
+    functions of a JavaScript file with no module syntax.
+  - **Unknown instead of no:** `eval`, a computed `require` / include, PHP `$f()` /
+    `call_user_func`, and Ruby `send` / `instance_eval` / `method_missing`.
+  - Every script call site now carries `yes` / `no` / `unknown` with its path, instead of
+    "not analysed". A static `__DIR__ . '/vendor/autoload.php'` include is not dynamic.
+  - The walkers' old `functions` map (caller to crypto APIs called) fed a `ScriptResult` field
+    nothing read; it is removed.
