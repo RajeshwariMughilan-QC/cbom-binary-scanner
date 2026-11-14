@@ -460,6 +460,14 @@ class _Walker:
             elif parent is not None and parent.type == "pair":
                 k = parent.child_by_field_name("key")
                 label = _text(k) if k is not None else ""
+            elif parent is not None and parent.type == "arguments":
+                # `var require_store = __commonJS((exports, module) => {...})`: a bundler's
+                # module wrapper is named by the variable its call initialises.
+                call = parent.parent
+                holder = call.parent if call is not None else None
+                if holder is not None and holder.type == "variable_declarator":
+                    n = holder.child_by_field_name("name")
+                    label = _text(n) if n is not None and n.type == "identifier" else ""
             label = label or f"<anonymous@{node.start_point[0] + 1}>"
         return label if scope.name == "<module>" else f"{scope.name}.{label}"
 

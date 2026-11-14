@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import bz2
 import json
+import re
 import struct
 import zlib
 from dataclasses import dataclass, field
@@ -47,6 +48,9 @@ class BundleParts:
     files: list[tuple[str, bytes]] = field(default_factory=list)  # (path, content)
     detail: str = ""
     problems: list[str] = field(default_factory=list)
+    # The bytes the bundled files came from, in an executable: the runtime's native analysis
+    # reads the executable with this span blanked, so script text is not read twice.
+    span: tuple[int, int] | None = None
 
 
 def looks_like_asar(head: bytes) -> bool:
@@ -231,6 +235,7 @@ def _sea_at(data: bytes, start: int, header: int) -> BundleParts | None:
             at = content[1]
             parts.files.append((f"assets/{key[0].decode('utf-8', 'replace')}", content[0]))
     parts.detail = f"Node single-executable app: {path}, flags {flags:#x}, {len(parts.files)} files"
+    parts.span = (start, at)
     return parts
 
 
@@ -320,7 +325,9 @@ def read_bun_graph(data: bytes) -> BundleParts | None:
             graph = data[start:end]
             layout = _bun_records(graph, mod_off, mod_len)
             if layout is not None:
-                return _bun_parts(graph, *layout)
+                parts = _bun_parts(graph, *layout)
+                parts.span = (start, trailer + len(BUN_TRAILER))
+                return parts
         trailer = data.rfind(BUN_TRAILER, 0, trailer)
     if data[-24:-8] == BUN_TRAILER:
         # Where a compiled ELF ends (trailer, then the uint64 total). The runtime alone also
@@ -354,3 +361,92 @@ def _bun_parts(graph: bytes, label: str, records: list[bytes]) -> BundleParts:
         parts.files.append((name, body))
     parts.detail = f"Bun executable ({label} module graph): {len(parts.files)} files"
     return parts
+
+
+# --- pkg (vercel/pkg 5.8, @yao-pkg/pkg 6) -----------------------------------------------------
+PKG_PRELUDE = b"(function(process, require, console, EXECPATH_FD, PAYLOAD_POSITION, PAYLOAD_SIZE) {"
+# The prelude's last lines are its arguments (`lib/producer.ts` replaces the placeholders):
+# the VFS JSON, the entry point, symlinks, the path dictionary and the compression.
+_PKG_ARGS = re.compile(
+    rb",\n(\{.*?\})\n,\n(\"(?:[^\"\\]|\\.)*\")\n,\n(\{.*?\})\n,\n(\{.*?\})\n,\n(\d+)\n\);\n\}\)$",
+    re.S,
+)
+_PKG_ROOT = re.compile(r"^(?:[A-Za-z]:)?/snapshot/")  # `/snapshot/` or `C:\snapshot\`
+_PKG_SOURCE, _PKG_BYTECODE = "1", "0"  # STORE_CONTENT, STORE_BLOB (lib/common.ts)
+_PKG_COMPRESS = {0: "none", 1: "GZip", 2: "Brotli", 3: "Zstd"}  # CompressType
+
+
+def read_pkg(data: bytes) -> BundleParts | None:
+    """The files of an executable `pkg` built, or None.
+
+    pkg (`lib/producer.ts`, MIT; vercel 5.8.1 and @yao-pkg 6.25.0, checked on binaries both
+    built) appends the payload -- each file's stores one after another -- then the prelude, a
+    function expression whose last arguments are the VFS JSON `{path: {store: [offset,
+    length]}}` (offsets from the payload's start; store 0 V8 bytecode, 1 source, 2 directory
+    links, 3 stat), the entry point, symlinks, a dictionary (paths are `/`-joined dictionary
+    indices when compressed) and the compression (0 none, 1 GZip, 2 Brotli, 3 Zstd). The payload
+    ends where the prelude starts, so it starts the largest offset + length before it.
+    """
+    start = data.rfind(PKG_PRELUDE)
+    if start == -1:
+        return None
+    m = _PKG_ARGS.search(data, start)
+    if m is None:
+        return BundleParts(problems=["a pkg prelude whose arguments were not read"])
+    try:
+        vfs = json.loads(m.group(1))
+        entry = json.loads(m.group(2))
+        dictionary = json.loads(m.group(4))
+        compress = int(m.group(5))
+    except ValueError:
+        return BundleParts(problems=["a pkg prelude whose VFS did not parse"])
+    if not isinstance(vfs, dict) or not isinstance(dictionary, dict):
+        return BundleParts(problems=["a pkg prelude whose VFS did not parse"])
+    names = {str(v): k for k, v in dictionary.items()}
+    spans = [
+        s for stores in vfs.values() if isinstance(stores, dict) for s in stores.values()
+        if isinstance(s, list) and len(s) == 2 and all(isinstance(x, int) for x in s)
+    ]  # fmt: skip
+    payload = start - max((o + n for o, n in spans), default=0)
+    parts = BundleParts()
+    bytecode_only = []
+    for key, stores in vfs.items():
+        if not isinstance(stores, dict):
+            continue
+        path = "/".join(names.get(seg, seg) for seg in key.split("/")) if names else key
+        source = stores.get(_PKG_SOURCE)
+        if not (isinstance(source, list) and len(source) == 2):
+            if _PKG_BYTECODE in stores:
+                bytecode_only.append(path)
+            continue
+        offset, length = source
+        if payload < 0 or payload + offset + length > start:
+            parts.problems.append(f"{path}: outside the payload")
+            continue
+        body = _pkg_inflate(data[payload + offset : payload + offset + length], compress)
+        if body is None:
+            parts.problems.append(f"{path}: {_PKG_COMPRESS.get(compress, compress)} not read")
+            continue
+        parts.files.append((_PKG_ROOT.sub("", path.replace("\\", "/")).lstrip("/"), body))
+    if bytecode_only:
+        shown = ", ".join(bytecode_only[:3]) + (" ..." if len(bytecode_only) > 3 else "")
+        parts.problems.append(
+            f"{len(bytecode_only)} files compiled to V8 bytecode only, no source: {shown}"
+        )
+    parts.detail = (
+        f"pkg executable (entry {entry}, compression {_PKG_COMPRESS.get(compress, compress)}): "
+        f"{len(parts.files)} files"
+    )
+    parts.span = (max(payload, 0), len(data))
+    return parts
+
+
+def _pkg_inflate(blob: bytes, compress: int) -> bytes | None:
+    if compress == 0:
+        return blob
+    if compress == 1:
+        try:
+            return zlib.decompress(blob, 16 + zlib.MAX_WBITS)
+        except zlib.error:
+            return None
+    return None  # Brotli / Zstd: no decoder in the standard library this package targets

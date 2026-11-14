@@ -317,10 +317,32 @@ full binary's SHA-256 and the cut offsets.
       the transpiled module with an inline source map; the sites are the same).
     - The WebCrypto app's sections are the test fixtures.
   - The runtime's own `d3n0l4nd` strings give nothing.
-- **Still open in milestone 4:**
-  - `pkg` (vercel 5.8.1, `@yao-pkg/pkg` 6.x). Its format is read from `lib/producer.ts`:
-    ASCII placeholders patched with the payload and prelude positions; the prelude holds the
-    VFS JSON `{path: {0: bytecode, 1: source, ...: [offset, length]}}`; optional
-    GZip / Brotli / Zstd.
-  - Building real `pkg` samples needs `npx pkg`, which waits for approval.
-  - Bytecode-only `pkg` files will be a coverage gap.
+- **pkg** (vercel `pkg` 5.8.1 and `@yao-pkg/pkg` 6.25.0; `lib/producer.ts`, MIT),
+  `ingest/script_bundles.py` `read_pkg`.
+  - The payload (each file's stores, one after another), then the prelude: a function
+    expression whose last arguments are the VFS JSON `{path: {store: [offset, length]}}`, the
+    entry point, symlinks, a path dictionary and the compression.
+    - Stores: 0 V8 bytecode, 1 source, 2 directory links, 3 stat.
+    - Compression: 0 none, 1 GZip, 2 Brotli, 3 Zstd.
+  - The payload ends where the prelude starts, so its start is the largest offset + length
+    before it. Compressed builds name paths by dictionary indices.
+  - **Checked on:** 6 binaries built in the `node:22` image (vercel and yao; source, GZip and
+    bytecode builds; Linux and Windows).
+    - Source and GZip builds give `main.js` / `store.js` back byte for byte, and the 24 call
+      sites of the source.
+    - The default bytecode build reports "2 files compiled to V8 bytecode only, no source" as
+      a coverage gap, never a guess.
+    - Brotli / Zstd payloads are reported as not read: the standard library has no decoder.
+  - `npx pkg` was run inside Docker with the user's approval (2026-11-14).
+    `pkg-fetch` has prebuilt bases only for some Node releases (22.x, 24.x, 26.x, 18.5); for
+    the others it compiles Node from source.
+- **Integration fixes found by scanning each format through `cbom-scan`:**
+  - **Script text read twice.** The executable around a SEA / Bun / Deno / pkg bundle was
+    read by the native string scan with the scripts inside it, so script text (`aes-192-cbc`,
+    `prime256v1`) also appeared as names "the binary carries". Each reader now records the
+    bundle's byte span, and the runtime is analysed from a copy with that span zeroed (same
+    size and offsets).
+  - **Wrong engine label.** Call-site reports for JS / PHP / Ruby said `bytecode`; they now
+    say `source`.
+  - **Anonymous callers.** A bundler's module wrapper (`var require_store = __commonJS(...)`)
+    is now named by its variable (`require_store.seal`), not `<anonymous@6>.seal`.

@@ -150,3 +150,18 @@ def test_a_function_written_before_the_var_it_reads() -> None:
     assert calls[0] == ("crypto.generateKeyPairSync", [[{"str": "rsa"}], []],
                         {"2.modulusLength": [{"int": 3072}]})  # fmt: skip
     assert ("crypto.createHash", [[]], {}) in calls
+
+
+def test_a_bundler_module_wrapper_is_named_by_its_variable() -> None:
+    facts: list[Any] = js_facts(
+        b"""var __require = import.meta.require;
+var require_store = __commonJS((exports, module) => {
+  var c = __require("crypto");
+  function seal() { c.createHash("sha256"); }
+});
+""",
+        "a.js",
+    ).facts
+    assert [(f["caller"], f["callee"]) for f in facts] == [
+        ("require_store.seal", "crypto.createHash")
+    ]

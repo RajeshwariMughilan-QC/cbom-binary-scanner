@@ -80,3 +80,20 @@ def test_the_bundled_module_reports_the_sources_call_sites(tmp_path: Path) -> No
     expected = sorted(_sites(APP / "main.js") + _sites(APP / "store.js"))
     assert len(expected) == 24
     assert _sites(exe) == expected
+
+
+def test_the_runtime_is_analysed_without_the_bundled_scripts(tmp_path: Path) -> None:
+    """The graph's bytes are blanked in the copy the native reader sees, so the script text
+    (`aes-192-cbc`, `prime256v1`) is not also reported as names the binary carries."""
+    from cbom_binary_scanner._internal.ingest.extract import extract_recursive
+
+    exe = tmp_path / "app"
+    tail = (HERE / "bun-1.3.0-linux.tail").read_bytes()
+    exe.write_bytes((HERE / "bun-1.3.0-linux.head").read_bytes() + tail)
+    out = tmp_path / "out"
+    out.mkdir()
+    files = extract_recursive(exe, "app", out).files
+    runtime = next(f for f in files if f.containment.parts == ("app",))
+    blanked = runtime.local_path.read_bytes()
+    assert len(blanked) == len(exe.read_bytes()) and b"prime256v1" not in blanked
+    assert any(f.containment.parts == ("app", "o-linux.js") for f in files)

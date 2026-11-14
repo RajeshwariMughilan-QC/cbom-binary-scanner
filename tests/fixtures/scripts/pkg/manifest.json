@@ -1,0 +1,23 @@
+{
+ "pkg-vercel-src-linux.tail": {
+  "tool": "pkg@5.8.1",
+  "build": "npx pkg@5.8.1 main.js -t node18-linux-x64 --no-bytecode --public (tests/fixtures/scripts/node/app, node:22 image)",
+  "binary_bytes": 46283252,
+  "binary_sha256": "c553d9f461f91fdbb9d9b7c2bae44a53b73329f4ec0240e211fa9f7fdc5d2cd9",
+  "cut_from": 46205192
+ },
+ "pkg-yao-gz-linux.tail": {
+  "tool": "@yao-pkg/pkg@6.25.0",
+  "build": "npx @yao-pkg/pkg@6.25.0 main.js -t node22-linux-x64 --no-bytecode --public --compress GZip (tests/fixtures/scripts/node/app, node:22 image)",
+  "binary_bytes": 74311218,
+  "binary_sha256": "da2fac688de0f4ee60cf077601755c68affc91496089b6c59319b7bfa4f8f970",
+  "cut_from": 74205712
+ },
+ "pkg-yao-linux.tail": {
+  "tool": "@yao-pkg/pkg@6.25.0",
+  "build": "npx @yao-pkg/pkg@6.25.0 main.js -t node22-linux-x64 (bytecode, the default) (tests/fixtures/scripts/node/app, node:22 image)",
+  "binary_bytes": 74317818,
+  "binary_sha256": "0e0c38da9056fe99d95c5000e7da74bf0dbddd14eb967666062b031bab8d952e",
+  "cut_from": 74205712
+ }
+}

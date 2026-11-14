@@ -51,6 +51,7 @@ from cbom_binary_scanner._internal.ingest.script_bundles import (
     read_bun_graph,
     read_node_sea,
     read_phar,
+    read_pkg,
 )
 
 _ZIP_MAGIC = b"PK\x03\x04"
@@ -1059,10 +1060,21 @@ def _extract_script_bundle(
     recursed into; `keep_self`: the container is also analysed (a SEA's runtime)."""
     if path.stat().st_size > _SCRIPT_BUNDLE_MAX_BYTES:
         return []
-    parts = reader(path.read_bytes())
+    data = path.read_bytes()
+    parts = reader(data)
     if parts is None:
         return []
-    results = [ExtractedFile(chain, path, path.stat().st_size)] if keep_self else []
+    results: list[ExtractedFile] = []
+    if keep_self:
+        runtime = path
+        if parts.span is not None and budget.charge(len(data)):
+            # The runtime without its bundled scripts (zeroed, same size and offsets), so the
+            # native reader does not report script text as names the binary carries.
+            lo, hi = parts.span
+            blank = bytearray(data)
+            blank[lo:hi] = bytes(hi - lo)
+            runtime = _write_member(io.BytesIO(bytes(blank)), budget, out_dir, len(blank))
+        results.append(ExtractedFile(chain, runtime, len(data)))
     for name, content in parts.files:
         part_chain = chain.descend(name)
         if not budget.charge(len(content)):
@@ -1158,6 +1170,11 @@ def _maybe_recurse(
             return bundled
         bundled = _extract_script_bundle(  # `deno compile` (dossier 0034)
             path, chain, budget, out_dir, depth, read_deno_compile, keep_self=True
+        )
+        if bundled:
+            return bundled
+        bundled = _extract_script_bundle(  # `pkg` (dossier 0034)
+            path, chain, budget, out_dir, depth, read_pkg, keep_self=True
         )
         if bundled:
             return bundled

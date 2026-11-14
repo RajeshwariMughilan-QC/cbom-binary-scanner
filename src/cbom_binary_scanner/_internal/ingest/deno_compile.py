@@ -100,6 +100,7 @@ def _old_layout(
         blob = data[files_at : end if end is not None else len(data)]
         _vfs_files(vfs, "", blob, parts)  # its root directory is `node_modules`
     parts.detail = f"Deno executable ({label}, eszip): {len(parts.files)} files"
+    parts.span = (eszip_at, end if end is not None else files_at)
     return parts
 
 
@@ -224,6 +225,7 @@ def _new_section(data: bytes, start: int) -> BundleParts | None:
         parts.problems.append(f"{stores} bytes of remote (https / jsr) modules not read")
     entry = metadata.get("entrypoint_key") if isinstance(metadata, dict) else None
     parts.detail = f"Deno executable (Deno 2.1+, entry {entry}): {len(parts.files)} files"
+    parts.span = (start, blob_at + files_len + len(MAGIC))
     return parts
 
 

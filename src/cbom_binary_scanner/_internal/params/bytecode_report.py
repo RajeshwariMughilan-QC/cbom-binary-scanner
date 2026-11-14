@@ -194,7 +194,8 @@ def build_bytecode_report(
             )
     return ParameterReport(
         file=file,
-        engine="bytecode",
+        # Scripts are read as source text; the rest as compiled bytecode.
+        engine="source" if language in ("javascript", "php", "ruby") else "bytecode",
         status="ok",
         detail="",
         seconds=0.0,
