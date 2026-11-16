@@ -465,9 +465,39 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
     sites_of, unmatched_sites = call_parameters.assign(
         call_parameters.call_sites(result.parameters), [c.name for _, c in built]
     )
+    # A component whose call sites state several exact key sizes becomes one per size
+    # (`rsa` -> `rsa-2048`, `rsa-3072`), each with its own calls; sites of no one size keep
+    # the unsized component and its bom-ref.
+    pieces: list[tuple[CryptographicAsset, CbomComponent, list[call_parameters.CallSite]]] = []
+    split_refs: dict[str, tuple[str, ...]] = {}
     for index, (asset, component) in enumerate(built):
+        sites_here = sites_of.get(index, [])
+        groups = (
+            call_parameters.split_by_key_size(sites_here, component.primitive)
+            if component.asset_type == "algorithm" and component.parameter_set_identifier is None
+            else [(None, sites_here)]
+        )
+        if len(groups) == 1:
+            pieces.append((asset, component, sites_here))
+            continue
+        refs = []
+        for bits, group in groups:
+            piece = component
+            if bits is not None:
+                piece = replace(
+                    component,
+                    bom_ref=f"{component.bom_ref}-{bits}",
+                    name=f"{component.name}-{bits}"
+                    if bits.isdigit() and _is_sizeable(component.name, int(bits))
+                    else component.name,
+                    parameter_set_identifier=bits,
+                )
+            refs.append(piece.bom_ref)
+            pieces.append((asset, piece, group))
+        split_refs[component.bom_ref] = tuple(refs)
+
+    for asset, component, sites in pieces:
         usage, usage_basis = _strongest_usage(component.occurrences)
-        sites = sites_of.get(index, [])
         ghidra_call = call_parameters.called_from(sites)
         if ghidra_call is not None and USAGE_ORDER.index("called") < USAGE_ORDER.index(
             usage or "present"
@@ -491,6 +521,16 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
                 mode=component.mode or _cyclonedx_mode(settled.get("mode")),
             )
         )
+    if split_refs:  # a reference to a split component points at every piece of it
+        components = [
+            replace(
+                c,
+                composite_with_refs=tuple(
+                    r for ref in c.composite_with_refs for r in split_refs.get(ref, (ref,))
+                ),
+            )
+            for c in components
+        ]
 
     # The same flag on the same file repeats once per producer that saw it;
     # the CBOM states each fact once, in first-seen order.

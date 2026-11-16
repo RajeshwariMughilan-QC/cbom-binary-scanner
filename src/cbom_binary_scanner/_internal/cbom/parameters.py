@@ -186,6 +186,57 @@ def summary(sites: Sequence[CallSite]) -> tuple[tuple[str, str], ...]:
     return tuple((field, "; ".join(texts)) for field, texts in out.items())
 
 
+def _exact_key_bits(site: CallSite) -> str | None:
+    """The site's key size in bits when it states exactly one, else None."""
+    parameters = site["parameters"]
+    assert isinstance(parameters, dict)
+    p = parameters.get("key_size")
+    if not p or not p["exact"]:
+        return None
+    (value,) = p["values"]
+    if p["unit"] == "bytes" and isinstance(value, int):
+        value = value * 8
+    return str(value)
+
+
+def split_by_key_size(
+    sites: Sequence[CallSite], primitive: str | None
+) -> list[tuple[str | None, list[CallSite]]]:
+    """One group per exact key size when a keyed component's call sites state more than one:
+    `rsa` with a 2048-bit and a 3072-bit keygen is two assets, as `RSA-2048` and `RSA-3072` are
+    when the bytecode names them. A site without a key size (OAEP padding, the hash inside it)
+    joins the size keygen'd in the same function of the same file when that function has one
+    size; otherwise it stays in the `None` group, the component without a size. One group
+    (`[(None, sites)]`) when there is nothing to split."""
+    if primitive not in _KEYED:
+        return [(None, list(sites))]
+    sizes: dict[str, list[CallSite]] = {}
+    for site in sites:
+        bits = _exact_key_bits(site)
+        if bits is not None:
+            sizes.setdefault(bits, []).append(site)
+    if len(sizes) < 2:
+        return [(None, list(sites))]
+    size_of_function: dict[tuple[object, object], set[str]] = {}
+    for bits, sized in sizes.items():
+        for site in sized:
+            size_of_function.setdefault((site["file"], site["caller"]), set()).add(bits)
+    rest: list[CallSite] = []
+    for site in sites:
+        if _exact_key_bits(site) is not None:
+            continue
+        own = size_of_function.get((site["file"], site["caller"]), set())
+        if len(own) == 1:
+            sizes[next(iter(own))].append(site)
+        else:
+            rest.append(site)
+    order = {id(site): i for i, site in enumerate(sites)}
+    groups: list[tuple[str | None, list[CallSite]]] = [
+        (bits, sorted(sized, key=lambda s: order[id(s)])) for bits, sized in sizes.items()
+    ]
+    return groups + ([(None, rest)] if rest else [])
+
+
 def promoted(sites: Sequence[CallSite], primitive: str | None) -> dict[str, str]:
     """Component fields a call site settles: one exact value across all of them."""
     exact: dict[str, set[str]] = {}
