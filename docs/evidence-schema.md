@@ -68,6 +68,34 @@ lookup) and `escalate(current, candidate) -> Confidence` (max of the two — cor
 only ever raises confidence; a *downgrade* on contradiction is a distinct, explicit
 correlator decision in Phase 6, not a side effect of this function).
 
+### The confidence a finding reports
+
+The tier table above is the correlator's internal evidence strength. The `confidence` a
+CBOM component and each of its occurrences *report* comes from a second literal table,
+`confidence.py`'s `_USAGE_TABLE`, keyed by usage and the number of independent lanes:
+
+| usage | 1 lane | 2 lanes | 3+ lanes |
+|---|---|---|---|
+| observed | very_high | very_high | very_high |
+| called | high | very_high | very_high |
+| configured | high | very_high | very_high |
+| referenced | medium | high | high |
+| linked | medium | medium | high |
+| instruction | low | medium | medium |
+| library-internal, present, declared | low | low | medium |
+| runtime-provided | low | low | low |
+
+Usage (`cbom/compiler.py: usage_of`) sets the starting point and the ceiling; each further
+independent lane raises it one step toward the ceiling. Corroboration counts, but piling up
+weak evidence cannot reach the top: only a call, a runtime observation or parsed
+configuration reaches very_high, and instruction context in `.text` (CPU crypto
+instructions, constants as instruction operands) never rises above medium. Lanes are the
+distinct producer tiers behind the asset, not counting `library_declared` and
+`reflection_unverified`, which corroborate nothing. A correlator contradiction then lowers
+the result one step. An occurrence is one lane, so it reports its usage's 1-lane value.
+`cbom:confidence_basis` states all of it, e.g.
+`usage=linked, 3 independent lanes (n2_metadata, n3_constants, n3c_instruction_constants) -> high`.
+
 ## How to add a new coverage flag
 
 Add a member to `CoverageFlag` in `evidence.py`, named for what fires it (matches

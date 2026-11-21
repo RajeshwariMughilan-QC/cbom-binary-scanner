@@ -4,7 +4,16 @@ from __future__ import annotations
 
 import pytest
 
-from cbom_binary_scanner._internal.confidence import _MAX_BUCKET, _TABLE, downgrade, escalate, score
+from cbom_binary_scanner._internal.confidence import (
+    _MAX_BUCKET,
+    _TABLE,
+    _USAGE_TABLE,
+    count_lanes,
+    downgrade,
+    escalate,
+    score,
+    usage_confidence,
+)
 from cbom_binary_scanner._internal.evidence import (
     CONFIDENCE_ORDER,
     Confidence,
@@ -112,3 +121,64 @@ def test_downgrade_steps_down_exactly_one_ordinal_position() -> None:
 
 def test_downgrade_floors_at_none_never_negative() -> None:
     assert downgrade(Confidence.NONE) == Confidence.NONE
+
+
+# --- Reported confidence: usage x lanes (`usage_confidence`) ---
+
+_O = CONFIDENCE_ORDER.index
+
+
+def test_usage_table_covers_exactly_the_usage_vocabulary() -> None:
+    from cbom_binary_scanner._internal.cbom.compiler import USAGE_ORDER
+
+    assert set(_USAGE_TABLE) == set(USAGE_ORDER)
+
+
+@pytest.mark.parametrize("usage", sorted(_USAGE_TABLE))
+def test_more_lanes_never_lower_reported_confidence(usage: str) -> None:
+    levels = [_O(usage_confidence(usage, lanes)) for lanes in (1, 2, 3, 4, 10)]
+    assert levels == sorted(levels)
+
+
+@pytest.mark.parametrize("lanes", [1, 2, 3])
+def test_code_usage_ladder_holds_at_every_lane_count(lanes: int) -> None:
+    # observed >= called >= referenced >= linked >= instruction, whatever the corroboration.
+    ladder = ["observed", "called", "referenced", "linked", "instruction"]
+    levels = [_O(usage_confidence(u, lanes)) for u in ladder]
+    assert levels == sorted(levels, reverse=True)
+
+
+def test_called_reaches_very_high_with_one_corroborating_lane() -> None:
+    assert usage_confidence("called", 1) is Confidence.HIGH
+    assert usage_confidence("called", 2) is Confidence.VERY_HIGH
+
+
+def test_only_a_call_an_observation_or_configuration_reaches_very_high() -> None:
+    top = {u for u in _USAGE_TABLE if usage_confidence(u, 99) is Confidence.VERY_HIGH}
+    assert top == {"observed", "called", "configured"}
+
+
+def test_instruction_context_never_rises_above_medium() -> None:
+    assert usage_confidence("instruction", 1) is Confidence.LOW
+    assert usage_confidence("instruction", 99) is Confidence.MEDIUM
+
+
+def test_linked_tops_out_at_high() -> None:
+    assert [usage_confidence("linked", n) for n in (1, 2, 3)] == [
+        Confidence.MEDIUM,
+        Confidence.MEDIUM,
+        Confidence.HIGH,
+    ]
+
+
+def test_usage_confidence_rejects_zero_lanes() -> None:
+    with pytest.raises(ValueError, match="lanes"):
+        usage_confidence("called", 0)
+
+
+def test_declarations_and_unresolved_reflection_are_not_lanes() -> None:
+    assert (
+        count_lanes([SpecificAlgorithmTier.CALL_SITE, SpecificAlgorithmTier.LIBRARY_DECLARED]) == 1
+    )
+    assert count_lanes([FamilyOnlyTier.REFLECTION_UNVERIFIED]) == 1
+    assert count_lanes([SpecificAlgorithmTier.N2_METADATA, SpecificAlgorithmTier.N3_CONSTANTS]) == 2

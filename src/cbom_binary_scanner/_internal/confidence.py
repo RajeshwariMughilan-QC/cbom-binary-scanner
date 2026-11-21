@@ -10,9 +10,14 @@ Base confidence per tier (architecture doc §7, §10):
 - N6 emulation: at most HIGH (~83% clean recall).
 - RUNTIME_OBSERVED: always VERY_HIGH.
 - LIBRARY_DECLARED: never escalates.
+
+That tier score is the correlator's internal evidence strength. The confidence
+a finding *reports* is `usage_confidence`: usage first, lanes second.
 """
 
 from __future__ import annotations
+
+from collections.abc import Iterable
 
 from cbom_binary_scanner._internal.evidence import (
     CONFIDENCE_ORDER,
@@ -105,6 +110,52 @@ _TABLE: dict[tuple[ProducerTier, int], Confidence] = {
     (MaterialTier.M4_MATERIAL, 1): Confidence.VERY_HIGH,
     (MaterialTier.M4_MATERIAL, 2): Confidence.VERY_HIGH,
 }
+
+
+_VH, _H, _M, _L = Confidence.VERY_HIGH, Confidence.HIGH, Confidence.MEDIUM, Confidence.LOW
+
+# A finding's reported confidence: (usage, lanes) -> Confidence, by 1 / 2 / 3+ lanes.
+#
+# `usage` (what the evidence shows about use, `cbom/compiler.py: usage_of`)
+# sets where a finding starts and how high it can go; each further
+# independent lane that found it raises it one step toward that ceiling. So
+# corroboration counts, but piling up weak evidence cannot reach the top:
+# only a call, a runtime observation or parsed configuration reaches
+# very_high, and instruction context in `.text` never rises above medium.
+# The tier table above stays the correlator's internal evidence score.
+_USAGE_TABLE: dict[str, tuple[Confidence, Confidence, Confidence]] = {
+    "observed": (_VH, _VH, _VH),
+    "called": (_H, _VH, _VH),
+    "configured": (_H, _VH, _VH),
+    "referenced": (_M, _H, _H),
+    "linked": (_M, _M, _H),
+    "instruction": (_L, _M, _M),
+    "library-internal": (_L, _L, _M),
+    "present": (_L, _L, _M),
+    "declared": (_L, _L, _M),
+    # The bundled runtime ships it; more lanes finding the runtime's copy say
+    # nothing more about the application using it.
+    "runtime-provided": (_L, _L, _L),
+}
+
+# Tiers that never escalated in the tier table either: a dependency
+# declaration and an unresolved reflective load corroborate nothing.
+_NON_CORROBORATING: frozenset[ProducerTier] = frozenset(
+    {SpecificAlgorithmTier.LIBRARY_DECLARED, FamilyOnlyTier.REFLECTION_UNVERIFIED}
+)
+
+
+def count_lanes(tiers: Iterable[ProducerTier]) -> int:
+    """Independent lanes among `tiers`; at least 1."""
+    return max(1, len(set(tiers) - _NON_CORROBORATING))
+
+
+def usage_confidence(usage: str, lanes: int) -> Confidence:
+    """Reported confidence for a finding's `usage` found by `lanes` independent lanes."""
+    if lanes < 1:
+        msg = f"lanes must be >= 1, got {lanes}"
+        raise ValueError(msg)
+    return _USAGE_TABLE[usage][min(lanes, 3) - 1]
 
 
 def score(producer_tier: ProducerTier, corroboration_count: int) -> Confidence:

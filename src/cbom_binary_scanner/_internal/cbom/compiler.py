@@ -17,7 +17,13 @@ from cbom_binary_scanner._internal.cbom.ir import (
     CbomOccurrence,
 )
 from cbom_binary_scanner._internal.cbom.pqc_classifier import classify
-from cbom_binary_scanner._internal.confidence import escalate, score
+from cbom_binary_scanner._internal.confidence import (
+    count_lanes,
+    downgrade,
+    escalate,
+    score,
+    usage_confidence,
+)
 from cbom_binary_scanner._internal.correlator.schema import CryptographicAsset
 from cbom_binary_scanner._internal.evidence import (
     CONFIDENCE_ORDER,
@@ -95,7 +101,8 @@ def _to_occurrence(record: EvidenceRecord) -> CbomOccurrence:
         address=record.location.address,
         tier=record.producer_tier.value,
         method=record.detection_method,
-        confidence=record.confidence.value,
+        # One occurrence is one lane; the component combines its lanes.
+        confidence=usage_confidence(usage, 1).value,
         usage=usage,
         usage_basis=usage_basis,
         referenced_by=record.location.referenced_by,
@@ -112,6 +119,7 @@ USAGE_ORDER: tuple[str, ...] = (
     "called",
     "referenced",
     "linked",
+    "instruction",
     "library-internal",
     "runtime-provided",
     "present",
@@ -181,12 +189,12 @@ def usage_of(record: EvidenceRecord) -> tuple[str, str]:
         )
     if channel == "hardware-instruction":
         return (
-            "linked",
+            "instruction",
             "CPU crypto instructions are present in executable code; call path not analysed",
         )
     if tier is SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS:
         return (
-            "linked",
+            "instruction",
             "the algorithm's constants are instruction operands in this function; "
             "call path not analysed",
         )
@@ -204,35 +212,31 @@ def _strongest_usage(occurrences: tuple[CbomOccurrence, ...]) -> tuple[str | Non
     return best.usage, best.usage_basis
 
 
-def _confidence_basis(asset: CryptographicAsset) -> str:
-    """Explain `asset.confidence` using `confidence.py`'s rule.
+def _usage_confidence(asset: CryptographicAsset, usage: str | None) -> tuple[Confidence, str]:
+    """The component's confidence and a sentence on why (`confidence.usage_confidence`).
 
-    Each producer tier is scored with (tiers - 1) corroboration; the best wins;
-    a contradiction rule may lower it one step."""
+    Usage sets the start and the ceiling; each further independent lane raises
+    it toward the ceiling. A correlator contradiction (a disabled algorithm, a
+    library version that cannot hold it) then lowers it one step."""
+    usage = usage or "present"
     distinct = set(asset.producer_tiers)
-    tiers = sorted(t.value for t in distinct)
-    corroboration = len(tiers) - 1
-    # The same arithmetic as `correlator.collapse.confidence_from_tiers`,
-    # called through `confidence.py` directly: importing the correlator here
-    # would cycle back through this package's `__init__`.
-    derived = Confidence.NONE
+    lanes = count_lanes(distinct)
+    confidence = usage_confidence(usage, lanes)
+    tiers = ", ".join(sorted(t.value for t in distinct))
+    basis = (
+        f"usage={usage}, {lanes} independent lane{'s' if lanes > 1 else ''} "
+        f"({tiers}) -> {confidence.value}"
+    )
+    # Did a correlator rule lower the asset below what its tiers give? The same
+    # arithmetic as `correlator.collapse.confidence_from_tiers`, called through
+    # `confidence.py` directly: importing the correlator would cycle.
+    from_tiers = Confidence.NONE
     for tier in distinct:
-        derived = escalate(derived, score(tier, corroboration))
-    if len(tiers) == 1:
-        basis = f"{tiers[0]} alone, uncorroborated -> {derived.value}"
-    else:
-        basis = (
-            f"{len(tiers)} independent tiers agree ({', '.join(tiers)}; "
-            f"corroboration {corroboration}) -> {derived.value}"
-        )
-    if asset.confidence is not derived:
-        direction = (
-            "lowered"
-            if CONFIDENCE_ORDER.index(asset.confidence) < CONFIDENCE_ORDER.index(derived)
-            else "raised"
-        )
-        basis += f"; {direction} to {asset.confidence.value} by a correlator rule in this scan"
-    return basis
+        from_tiers = escalate(from_tiers, score(tier, len(distinct) - 1))
+    if CONFIDENCE_ORDER.index(asset.confidence) < CONFIDENCE_ORDER.index(from_tiers):
+        confidence = downgrade(confidence)
+        basis += f"; lowered to {confidence.value} by a contradiction rule in this scan"
+    return confidence, basis
 
 
 def _first_set(records: list[EvidenceRecord], attr: str) -> str | None:
@@ -504,12 +508,14 @@ def build_cbom_ir(result: ScanResult) -> CbomDocument:
         ):
             usage, usage_basis = "called", ghidra_call
         settled = call_parameters.promoted(sites, component.primitive)
+        confidence, confidence_basis = _usage_confidence(asset, usage)
         components.append(
             replace(
                 component,
+                confidence=confidence.value,
                 usage=usage,
                 usage_basis=usage_basis,
-                confidence_basis=_confidence_basis(asset),
+                confidence_basis=confidence_basis,
                 call_sites=tuple(sites),
                 parameter_summary=call_parameters.summary(sites),
                 reached=call_parameters.reached(sites),

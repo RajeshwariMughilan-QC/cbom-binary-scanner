@@ -176,10 +176,15 @@ def render_report(
         "HOW TO READ THIS",
         _rule("-"),
         *_wrap(
-            "Confidence: very_high/high = several independent kinds of evidence agree; "
-            "medium = one strong kind (e.g. a constant table or instruction constants); "
-            "low = a weak or indirect signal. Each finding lists where it was seen so it "
-            "can be checked by hand.",
+            "Confidence combines usage and corroboration. Usage sets the start and the "
+            "ceiling: called or seen running starts high; referenced or linked (the "
+            "binary names the API) starts medium; instruction context in executable "
+            "code (CPU crypto instructions, constants as operands) or no code evidence "
+            "starts low. Each further independent detection lane raises it one step, "
+            "up to the ceiling: only a call, a runtime observation or parsed "
+            "configuration reaches very_high, and instruction context never rises "
+            "above medium. Each finding lists where it was seen so it can be checked "
+            "by hand.",
             "  ",
         ),
         *_wrap(

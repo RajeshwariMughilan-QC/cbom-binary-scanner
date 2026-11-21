@@ -85,7 +85,11 @@ def _record(
         (_record(SpecificAlgorithmTier.N3_CONSTANTS, "yara:sbox"), "present"),
         (_record(method="go-pclntab:crypto/aes:12-functions"), "linked"),
         (_record(method="api-symbol:EVP_aes_256_gcm"), "linked"),
-        (_record(method="hardware-instruction:aes-ni"), "linked"),
+        (_record(method="hardware-instruction:aes-ni"), "instruction"),
+        (
+            _record(SpecificAlgorithmTier.N3C_INSTRUCTION_CONSTANTS, "insn-constants:x"),
+            "instruction",
+        ),
         (
             _record(SpecificAlgorithmTier.LIBRARY_DECLARED, "go-buildinfo:dep:golang.org/x/crypto"),
             "declared",
@@ -164,11 +168,14 @@ def test_go_package_hit_reports_its_function_not_the_pclntab(go_cbom) -> None:  
     assert pclntab[0].offset != 902976
 
 
-def test_two_agreeing_tiers_are_named_in_the_confidence_basis(go_cbom) -> None:  # type: ignore[no-untyped-def]
+def test_usage_and_lanes_are_named_in_the_confidence_basis(go_cbom) -> None:  # type: ignore[no-untyped-def]
+    # Three lanes agree, but the strongest usage is `linked`, whose ceiling is
+    # high: corroboration alone cannot make an uncalled API very_high.
     (sha256,) = [c for c in go_cbom.components if c.name == "sha-256"]
+    assert sha256.confidence == "high"
     assert sha256.confidence_basis == (
-        "3 independent tiers agree (n2_metadata, n3_constants, n3c_instruction_constants; "
-        "corroboration 2) -> very_high"
+        "usage=linked, 3 independent lanes "
+        "(n2_metadata, n3_constants, n3c_instruction_constants) -> high"
     )
 
 
@@ -183,10 +190,12 @@ def test_cyclonedx_carries_the_explanation(go_cbom) -> None:  # type: ignore[no-
     (sha256,) = [c for c in components if c["name"] == "sha-256"]
     properties = {p["name"]: p["value"] for p in sha256["properties"]}
     assert properties["cbom:usage"] == "linked"
-    assert properties["cbom:confidence_basis"].startswith("3 independent tiers agree")
+    assert properties["cbom:confidence_basis"].startswith("usage=linked, 3 independent lanes")
     context = sha256["evidence"]["occurrences"][0]["additionalContext"]
     assert "method=insn-constants:sha256-round-constants" in context
-    assert "usage=linked" in context
+    # One occurrence is one lane: instruction context alone is low.
+    assert "usage=instruction" in context
+    assert "confidence=low" in context
     assert "address=0x" in context
 
 
