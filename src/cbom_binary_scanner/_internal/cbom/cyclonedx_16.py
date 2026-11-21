@@ -2,7 +2,8 @@
 
 Checked against `tests/fixtures/cyclonedx/bom-1.6.schema.json`:
 - `assetType`: algorithm, certificate, protocol, related-crypto-material.
-- `algorithmProperties.curve` is a free string; there is no `algorithmFamily` (1.7 only).
+- `algorithmProperties.curve` is a free string; there is no `algorithmFamily` (1.7 only),
+  so the family goes to the `cbom:algorithm_family` property.
 - `component.evidence.occurrences[]` is the same as in 1.7.
 """
 
@@ -114,6 +115,9 @@ def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
     a string slot (`serialNumber` in 1.6; signature/key algorithm, key size,
     self-signed in both)."""
     properties: list[dict[str, str]] = [{"name": "cbom:confidence", "value": component.confidence}]
+    if component.algorithm_family is not None:
+        # 1.6 has no `algorithmFamily` (1.7 added it); kept here, not dropped.
+        properties.append({"name": "cbom:algorithm_family", "value": component.algorithm_family})
     if component.migration_replacement is not None:
         properties.append(
             {"name": "cbom:migration_replacement", "value": component.migration_replacement}

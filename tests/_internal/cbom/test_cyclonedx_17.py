@@ -9,9 +9,12 @@ import logging
 import tempfile
 from pathlib import Path
 
+import pytest
+
 import cbom_binary_scanner
 from cbom_binary_scanner._internal.cbom.compiler import build_cbom_ir
-from cbom_binary_scanner._internal.cbom.cyclonedx_17 import to_cyclonedx_1_7
+from cbom_binary_scanner._internal.cbom.cyclonedx_17 import _CURVE_ALIASES, to_cyclonedx_1_7
+from cbom_binary_scanner._internal.cbom.cyclonedx_registry_data import ELLIPTIC_CURVES
 from cbom_binary_scanner._internal.cbom.ir import CbomComponent, CbomDocument
 
 from ._schema_validation import assert_valid_cyclonedx
@@ -125,6 +128,55 @@ def test_curve_field_gated_the_same_way_as_algorithm_family() -> None:
     assert isinstance(components, list)
     algo_props = components[0]["cryptoProperties"]["algorithmProperties"]
     assert "ellipticCurve" not in algo_props
+    # Not in the enum, so it is kept as a property instead of being dropped.
+    props = {p["name"]: p["value"] for p in components[0]["properties"]}
+    assert props["cbom:curve"] == "not-a-real-curve-name"
+
+
+@pytest.mark.parametrize(
+    ("scanner_name", "enum_name"),
+    [
+        ("P-256", "nist/P-256"),
+        ("P-384", "nist/P-384"),
+        ("secp256r1", "secg/secp256r1"),
+        ("secp256k1", "secg/secp256k1"),
+        ("brainpoolP256r1", "brainpool/brainpoolP256r1"),
+        ("SM2", "oscaa/SM2"),
+        ("X25519", "other/Curve25519"),
+        ("nistp256", "nist/P-256"),
+        ("prime256v1", "x962/prime256v1"),
+    ],
+)
+def test_bare_curve_name_from_the_scanner_is_converted_to_the_enum_spelling(
+    scanner_name: str, enum_name: str
+) -> None:
+    # The scanner records bare names; the enum prefixes the standards body.
+    # Before this conversion every curve was silently dropped from 1.7.
+    doc = CbomDocument(components=(_base_component(curve=scanner_name),))
+    output = to_cyclonedx_1_7(doc, serial_number=_SERIAL, timestamp=_TIMESTAMP)
+    assert_valid_cyclonedx(output, "1.7")
+    components = output["components"]
+    assert isinstance(components, list)
+    assert components[0]["cryptoProperties"]["algorithmProperties"]["ellipticCurve"] == enum_name
+    assert "cbom:curve" not in {p["name"] for p in components[0]["properties"]}
+
+
+def test_every_curve_alias_points_at_a_real_enum_entry() -> None:
+    assert set(_CURVE_ALIASES.values()) <= ELLIPTIC_CURVES
+    # An alias that is already an enum bare name would never be used.
+    bare = {curve.split("/", 1)[1].lower() for curve in ELLIPTIC_CURVES}
+    assert not set(_CURVE_ALIASES) & bare
+
+
+def test_family_outside_the_enum_is_kept_as_a_property() -> None:
+    doc = CbomDocument(components=(_base_component(algorithm_family="NotAFamily"),))
+    output = to_cyclonedx_1_7(doc, serial_number=_SERIAL, timestamp=_TIMESTAMP)
+    assert_valid_cyclonedx(output, "1.7")
+    components = output["components"]
+    assert isinstance(components, list)
+    assert "algorithmProperties" not in components[0]["cryptoProperties"]
+    props = {p["name"]: p["value"] for p in components[0]["properties"]}
+    assert props["cbom:algorithm_family"] == "NotAFamily"
 
 
 def test_real_curve_name_from_the_registry_is_emitted() -> None:

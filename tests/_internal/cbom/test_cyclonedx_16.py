@@ -286,6 +286,19 @@ def _base_component(**overrides: object) -> CbomComponent:
     return CbomComponent(**defaults)  # type: ignore[arg-type]
 
 
+def test_algorithm_family_is_kept_as_a_property_since_1_6_has_no_field() -> None:
+    component = _base_component(algorithm_family="ECDH", curve="P-256")
+    output = to_cyclonedx_1_6(
+        CbomDocument(components=(component,)), serial_number=_SERIAL, timestamp=_TIMESTAMP
+    )
+    assert_valid_cyclonedx(output, "1.6")
+    components = output["components"]
+    assert isinstance(components, list)
+    props = {p["name"]: p["value"] for p in components[0]["properties"]}
+    assert props["cbom:algorithm_family"] == "ECDH"
+    assert components[0]["cryptoProperties"]["algorithmProperties"]["curve"] == "P-256"
+
+
 def test_certificate_properties_emit_real_schema_fields_1_6() -> None:
     component = _base_component(
         name="CN=test.example.com",

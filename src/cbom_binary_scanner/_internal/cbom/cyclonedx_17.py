@@ -2,8 +2,10 @@
 
 Differences from 1.6:
 - `curve` is replaced by `ellipticCurve`, and `algorithmFamily` is added.
-- Both are strict enums (vendored in `cyclonedx_registry_data.py`); a value
-  outside them is omitted so the output still validates.
+- Both are strict enums (vendored in `cyclonedx_registry_data.py`). A curve name
+  is converted to the enum's spelling (`P-256` -> `nist/P-256`); a curve or
+  family with no enum entry goes to `cbom:curve` / `cbom:algorithm_family`,
+  so the output still validates and nothing is lost.
 """
 
 from __future__ import annotations
@@ -19,6 +21,31 @@ from cbom_binary_scanner._internal.cbom.ir import CbomComponent, CbomDocument, C
 
 _SPEC_VERSION = "1.7"
 
+# The enum spells every curve with its standards body (`nist/P-256`,
+# `secg/secp256r1`); the scanner records the bare name (`P-256`, `secp256r1`).
+# Bare names are unique across the enum, so the part after the `/` finds the
+# entry. The aliases are names that differ from the enum's bare name.
+_CURVE_BY_BARE_NAME: dict[str, str] = {
+    curve.split("/", 1)[1].lower(): curve for curve in ELLIPTIC_CURVES
+}
+_CURVE_ALIASES: dict[str, str] = {
+    "nistp256": "nist/P-256",
+    "nistp384": "nist/P-384",
+    "nistp521": "nist/P-521",
+    "x25519": "other/Curve25519",  # X25519 is key agreement on Curve25519
+    "x448": "other/Curve448",
+}
+
+
+def enum_curve(curve: str | None) -> str | None:
+    """The 1.7 `ellipticCurve` value for a curve name, or None when the enum has none."""
+    if curve is None:
+        return None
+    if curve in ELLIPTIC_CURVES:
+        return curve
+    key = curve.lower()
+    return _CURVE_BY_BARE_NAME.get(key) or _CURVE_ALIASES.get(key)
+
 
 def _algorithm_properties(component: CbomComponent) -> dict[str, object]:
     properties: dict[str, object] = {}
@@ -28,8 +55,9 @@ def _algorithm_properties(component: CbomComponent) -> dict[str, object]:
         properties["algorithmFamily"] = component.algorithm_family
     if component.parameter_set_identifier is not None:
         properties["parameterSetIdentifier"] = component.parameter_set_identifier
-    if component.curve is not None and component.curve in ELLIPTIC_CURVES:
-        properties["ellipticCurve"] = component.curve
+    curve = enum_curve(component.curve)
+    if curve is not None:
+        properties["ellipticCurve"] = curve
     if component.mode is not None:
         properties["mode"] = component.mode
     if component.padding is not None:
@@ -119,6 +147,14 @@ def _custom_properties(component: CbomComponent) -> list[dict[str, str]]:
     # duplicated (not shared) since the two adapters must stay independently
     # editable per this package's own "thin, replaceable adapter" mandate.
     properties: list[dict[str, str]] = [{"name": "cbom:confidence", "value": component.confidence}]
+    # A curve or family the enum has no entry for is kept here, not dropped.
+    if component.curve is not None and enum_curve(component.curve) is None:
+        properties.append({"name": "cbom:curve", "value": component.curve})
+    if (
+        component.algorithm_family is not None
+        and component.algorithm_family not in ALGORITHM_FAMILIES
+    ):
+        properties.append({"name": "cbom:algorithm_family", "value": component.algorithm_family})
     if component.migration_replacement is not None:
         properties.append(
             {"name": "cbom:migration_replacement", "value": component.migration_replacement}
