@@ -10,14 +10,27 @@
    "confidence": "certain",
    "evidence": "app.py:4: CAST.new(",
    "family": "CAST5",
+   "importance": "must_find",
    "params": {
     "mode": "ECB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CAST.new(",
+    "file": "app.py",
+    "line": 4
    },
    "usage": "called"
   }
  ],
  "group": "py/y22_pycrypto_cast",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "python/script/y22_pycrypto_cast.py",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "pycryptodome",

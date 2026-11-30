@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: Cipher.getInstance(\"ARCFOUR\")",
    "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "Cipher.getInstance(\"ARCFOUR\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p003_arcfour",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/p003_arcfour.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

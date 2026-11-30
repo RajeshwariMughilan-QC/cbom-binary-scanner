@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Configuration files (spec 5.10): weak and strong variants for nginx, Apache httpd, HAProxy, lighttpd, Caddy, Envoy, Traefik,
-OpenSSH (sshd/ssh with Match/Host scope), openssl.cnf, java.security, Spring Boot, Android network security config, Schannel .reg,
-Postfix, Dovecot, OpenVPN, WireGuard, strongSwan; plus include-directive trees as tar archives.
+"""Configuration files (spec 5.10), weak and strong variants.
 
-Each variant is described by a small data structure; the text AND the ground truth are rendered from it, so the expectation is derived
-from what the config says plus the documented default of the named server version (cited in `evidence`), never from a tool.
+Servers: nginx, Apache, HAProxy, lighttpd, Caddy, Envoy, Traefik, OpenSSH,
+openssl.cnf, java.security, Spring Boot, Android NSC, Schannel .reg, Postfix,
+Dovecot, OpenVPN, WireGuard, strongSwan; plus include trees as tar archives.
+
+Each variant is a data structure that renders both the config text and its
+ground truth (from the config plus the server's documented defaults).
 """
 import io
 import itertools
@@ -36,7 +38,7 @@ KEX = {"ECDHE": "ECDH", "DHE": "DH", "ECDH": "ECDH", "DH": "DH", "kRSA": "RSA"}
 
 
 def suite(name):
-    """findings (algorithm, params) implied by an OpenSSL/IANA style suite name (RFC 8446/5246 naming)"""
+    """Findings (algorithm, params) implied by an OpenSSL/IANA suite name."""
     n = name.upper().replace("TLS_", "").replace("_", "-")
     out = []
     parts = n.split("-")

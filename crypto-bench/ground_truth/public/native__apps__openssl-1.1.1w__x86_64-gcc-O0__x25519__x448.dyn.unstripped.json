@@ -17,21 +17,42 @@
    "algorithm": "X25519",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_PKEY_X25519",
+   "evidence": "generated source line 37: EVP_PKEY_X25519",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "EVP_PKEY_X25519",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
    "algorithm": "X448",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_PKEY_X448",
+   "evidence": "generated source line 41: EVP_PKEY_X448",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "EVP_PKEY_X448",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/x25519+x448",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/x25519+x448.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "596207aa5e3fe49b8392c76d750fcbade9cc38b329058cc15d8d8fd02b355bcf",
+ "sha256": "20afa6cd910076dd82b6fb280cbff3f3d88e3a619a578d951b9e8a93a35e3a45",
  "split": "public",
  "stripped": false,
  "tags": [

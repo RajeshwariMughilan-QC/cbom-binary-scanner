@@ -17,10 +17,17 @@
    "algorithm": "RSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: (genkey (rsa (nbits 4:4096)))",
+   "evidence": "generated source line 20: (genkey (rsa (nbits 4:4096)))",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "(genkey (rsa (nbits 4:4096)))",
+    "file": "generated source",
+    "line": 20
    },
    "usage": "called"
   },
@@ -28,21 +35,43 @@
    "algorithm": "Salsa20",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_CIPHER_SALSA20, GCRY_CIPHER_MODE_STREAM",
+   "evidence": "generated source line 24: GCRY_CIPHER_SALSA20, GCRY_CIPHER_MODE_STREAM",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_SALSA20, GCRY_CIPHER_MODE_STREAM",
+    "file": "generated source",
+    "line": 24
+   },
    "usage": "called"
   },
   {
    "algorithm": "scrypt",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 31: GCRY_KDF_SCRYPT",
+   "evidence": "generated source line 28: GCRY_KDF_SCRYPT",
    "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "GCRY_KDF_SCRYPT",
+    "file": "generated source",
+    "line": 28
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/rsa4096_genkey+salsa20+scrypt",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/rsa4096_genkey+salsa20+scrypt.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

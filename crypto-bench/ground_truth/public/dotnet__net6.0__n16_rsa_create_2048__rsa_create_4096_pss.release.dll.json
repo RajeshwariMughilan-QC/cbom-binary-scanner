@@ -15,9 +15,16 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: RSA.Create(2048)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "RSA.Create(2048)",
+    "file": "Program.cs",
+    "line": 5
    },
    "usage": "called"
   },
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: RSA.Create(2048)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "RSA.Create(2048)",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -35,15 +49,28 @@
    "confidence": "certain",
    "evidence": "Program.cs:6: RSA.Create(4096)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096,
     "padding": "PSS"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "RSA.Create(4096)",
+    "file": "Program.cs",
+    "line": 6
    },
    "usage": "called"
   }
  ],
  "group": "dotnet/n16_rsa_create_2048+rsa_create_4096_pss",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "dotnet/net6.0/n16_rsa_create_2048+rsa_create_4096_pss.release.dll",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

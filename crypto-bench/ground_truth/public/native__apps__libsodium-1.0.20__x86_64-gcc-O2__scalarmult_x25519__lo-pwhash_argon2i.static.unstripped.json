@@ -1,5 +1,7 @@
 {
  "also_present": [
+  "AEGIS-128L",
+  "AEGIS-256",
   "AES-256-GCM",
   "Argon2i",
   "Argon2id",
@@ -10,6 +12,7 @@
   "HKDF",
   "HMAC",
   "Poly1305",
+  "Ristretto255",
   "SHA-256",
   "SHA-512",
   "Salsa20",
@@ -43,6 +46,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_scalarmult_curve25519_base(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "crypto_scalarmult_curve25519_base(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -51,11 +61,26 @@
    "confidence": "certain",
    "evidence": "generated source line 14: address of crypto_pwhash stored in a volatile sink, never called",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "address of crypto_pwhash stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 14
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libsodium-1.0.20/scalarmult_x25519__lo-pwhash_argon2i",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/scalarmult_x25519__lo-pwhash_argon2i.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",
@@ -64,7 +89,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "c7acd9530eab3697f7cedcf200dc7356b8fb70dfc75986a813b26c3ed789ce3e",
+ "sha256": "d7f2c110ca8860614caa78f36b9439446397c8c1eeb78fcaa317f23415a2e2f5",
  "split": "public",
  "stripped": false,
  "tags": [

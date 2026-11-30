@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1.1. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1.2. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1.3. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names AES128-SHA. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -50,6 +60,8 @@
    "confidence": "certain",
    "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names AES128-SHA. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -58,6 +70,8 @@
    "confidence": "certain",
    "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names DES-CBC3-SHA. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -66,11 +80,17 @@
    "confidence": "certain",
    "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names RC4-SHA. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
    "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/dovecot/weak",
+ "hiding": [],
  "input_id": "configs/dovecot/dovecot.conf.weak",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

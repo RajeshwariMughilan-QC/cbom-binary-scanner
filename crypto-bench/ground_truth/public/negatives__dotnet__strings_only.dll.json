@@ -1,0 +1,29 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "C# program with no cryptography (algorithm names only in string literals); SDK 10.0.404, net8.0.",
+ "findings": [],
+ "group": "neg/dotnetlib_strings_only",
+ "hiding": [],
+ "input_id": "negatives/dotnet/strings_only.dll",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "ECDSA",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "a67b5dc4e9ec43b6cb44a7cd0ba7419caa59a84c35015ed570484459a2788c06",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "documentation-strings",
+  "net8.0"
+ ],
+ "type": "negative"
+}

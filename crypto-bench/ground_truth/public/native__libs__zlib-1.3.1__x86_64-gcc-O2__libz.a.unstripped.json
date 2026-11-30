@@ -18,7 +18,11 @@
  "derivation": "Crypto-free library (negative): contains no cryptographic algorithm.",
  "findings": [],
  "group": "lib/zlib-1.3.1",
+ "hiding": [],
  "input_id": "native/libs/zlib-1.3.1/x86_64-gcc-O2/libz.a.unstripped",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [
   {
    "name": "zlib",

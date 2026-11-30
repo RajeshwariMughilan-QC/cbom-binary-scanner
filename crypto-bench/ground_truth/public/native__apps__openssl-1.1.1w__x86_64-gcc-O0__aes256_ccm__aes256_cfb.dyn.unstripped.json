@@ -17,21 +17,42 @@
    "algorithm": "AES-256-CCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_256_ccm()",
+   "evidence": "generated source line 43: EVP_aes_256_ccm()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_ccm()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-CFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_256_cfb128()",
+   "evidence": "generated source line 47: EVP_aes_256_cfb128()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_cfb128()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/aes256_ccm+aes256_cfb",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/aes256_ccm+aes256_cfb.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "5183dca7df4cf38a2ee606aea237de09f54bc7fe2fa70bf62e70d901e1a1d765",
+ "sha256": "b575f4df9ee1d598ea783e68c6643fed0981c3400a4d1c22d87293f2039c0f84",
  "split": "public",
  "stripped": false,
  "tags": [

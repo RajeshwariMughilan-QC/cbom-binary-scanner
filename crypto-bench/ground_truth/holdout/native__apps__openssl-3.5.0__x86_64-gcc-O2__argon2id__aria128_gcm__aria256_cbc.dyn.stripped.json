@@ -1,0 +1,90 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_KDF_fetch(NULL, \"ARGON2ID\"",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_KDF_fetch(NULL, \"ARGON2ID\"",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ARIA-128-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: EVP_aria_128_gcm()",
+   "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aria_128_gcm()",
+    "file": "generated source",
+    "line": 47
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ARIA-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 51: EVP_aria_256_cbc()",
+   "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aria_256_cbc()",
+    "file": "generated source",
+    "line": 51
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/argon2id+aria128_gcm+aria256_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "dfc7894ad17cde3843664eefe9a11cedb6ab3d734f18b04d47c5c830dffa1449",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,21 +175,43 @@
    "algorithm": "SHA-384",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha384()",
+   "evidence": "generated source line 40: EVP_sha384()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha384()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512/224",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of EVP_sha512_224 stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of EVP_sha512_224 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_sha512_224 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/sha384__lo-sha512_224",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/sha384__lo-sha512_224.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -191,7 +220,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "7cc22ecc78a5f381206670d0f43b8fe797d8a91477b7210510df4f1b8fb166b8",
+ "sha256": "237e0bfc5ed137ae27f7adc46cb9008d8df94c71bc3a07d04aa6d2dba286ebd1",
  "split": "public",
  "stripped": false,
  "tags": [

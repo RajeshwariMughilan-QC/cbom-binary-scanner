@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -166,10 +173,17 @@
    "algorithm": "HKDF",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 83: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+   "evidence": "generated source line 35: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
    "family": "HKDF",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -177,18 +191,32 @@
    "algorithm": "SHA-256",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 83: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+   "evidence": "generated source line 35: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 87: ossl_hmac(EVP_md5())",
+   "evidence": "generated source line 39: ossl_hmac(EVP_md5())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "MD5"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_md5())",
+    "file": "generated source",
+    "line": 39
    },
    "usage": "called"
   },
@@ -196,13 +224,29 @@
    "algorithm": "MD5",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 87: ossl_hmac(EVP_md5())",
+   "evidence": "generated source line 39: ossl_hmac(EVP_md5())",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_md5())",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/hkdf_sha256+hmac_md5",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/hkdf_sha256+hmac_md5.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -211,7 +255,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "1c1690055b7b62e637ecae37e2b6d387041dbea48a70204e5241bef532826d12",
+ "sha256": "dead503035d6315aee66179bc72a760534e270ecc96aed14198df527d1b1c128",
  "split": "public",
  "stripped": true,
  "tags": [

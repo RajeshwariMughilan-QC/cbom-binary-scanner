@@ -17,21 +17,43 @@
    "algorithm": "SHA3-224",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha3_224()",
+   "evidence": "generated source line 40: EVP_sha3_224()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha3_224()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA3-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_sha3_256()",
+   "evidence": "generated source line 44: EVP_sha3_256()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha3_256()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.3.2/sha3_224+sha3_256",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sha3_224+sha3_256.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

@@ -1,0 +1,80 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:21: new HMac(new Sha256Digest())",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "new HMac(new Sha256Digest())",
+    "file": "Program.cs",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:21: new HMac(new Sha256Digest())",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new HMac(new Sha256Digest())",
+    "file": "Program.cs",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:22: new MD5Digest()",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new MD5Digest()",
+    "file": "Program.cs",
+    "line": 22
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl05_bc_hmac+bc_md5",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl05_bc_hmac+bc_md5.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "BouncyCastle.Cryptography",
+   "version": "2.4.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "56a5c1c8ee804e7c9603806354df1b9f38cd15da600a99616db3de20a7d54005",
+ "split": "holdout",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

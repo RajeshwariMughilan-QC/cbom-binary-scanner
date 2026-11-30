@@ -1,0 +1,90 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "3DES-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 36: mbedtls_des3_set3key_enc(&c, K)",
+   "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_des3_set3key_enc(&c, K)",
+    "file": "generated source",
+    "line": 36
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DES-ECB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: mbedtls_des_setkey_enc(&c, K)",
+   "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_des_setkey_enc(&c, K)",
+    "file": "generated source",
+    "line": 41
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 50: address of mbedtls_ctr_drbg_seed stored in a volatile sink, never called",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "address of mbedtls_ctr_drbg_seed stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb__lo-ctr_drbg",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb__lo-ctr_drbg.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c5da508ba0942aabb2b0ef0f0a09340a7ad65730324a6527ce9e261c42c10af7",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

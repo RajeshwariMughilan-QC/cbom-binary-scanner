@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:7: oqs.KeyEncapsulation('ML-KEM-768')",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "oqs.KeyEncapsulation('ML-KEM-768')",
+    "file": "app.py",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/pl08_oqs_mlkem",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/libs/pl08_oqs_mlkem.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "liboqs-python",
+   "version": "0.16.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ec2560741cc89aca18716fa6fb7f35a45e3f102c231330a89d522603f0d83ea1",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

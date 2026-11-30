@@ -31,6 +31,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_box_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -39,6 +47,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_box_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -47,6 +63,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 11: crypto_aead_chacha20poly1305_ietf_encrypt(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_aead_chacha20poly1305_ietf_encrypt(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -55,11 +79,23 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 15: crypto_generichash(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_generichash(",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "arch/oci/distroless_like",
+ "hiding": [],
  "input_id": "containers/oci/distroless_like.tar",
+ "layers": [
+  "L4-containers"
+ ],
  "libraries": [
   {
    "name": "libsodium",

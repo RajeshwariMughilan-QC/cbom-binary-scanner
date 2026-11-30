@@ -1,0 +1,46 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Rabbit",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.ts:6: CryptoJS.Rabbit.encrypt(",
+   "family": "Rabbit",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "CryptoJS.Rabbit.encrypt(",
+    "file": "app.ts",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js06_cj_rabbit",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/ts/js06_cj_rabbit.ts",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "crypto-js",
+   "version": "4.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8c51ef1d66ac2416f9a0b61860304f41b094cb81d097e93f399db84198e9f50e",
+ "split": "public",
+ "tags": [
+  "source-script",
+  "typescript"
+ ],
+ "type": "javascript"
+}

@@ -1,0 +1,117 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Postfix smtpd_tls_protocols); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "smtpd_tls_protocols: enables TLSv1.2. Postfix 3.8 smtpd_tls_* (postconf(5))",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "smtpd_tls_protocols: enables TLSv1.3. Postfix 3.8 smtpd_tls_* (postconf(5))",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SSLv3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "smtpd_tls_protocols: disables SSLv3. Postfix 3.8 smtpd_tls_* (postconf(5))",
+   "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "smtpd_tls_protocols: disables TLSv1. Postfix 3.8 smtpd_tls_* (postconf(5))",
+   "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "smtpd_tls_protocols: disables TLSv1.1. Postfix 3.8 smtpd_tls_* (postconf(5))",
+   "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "DH-1024",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "smtpd_tls_dh1024_param_file (1024-bit DH parameters named in the directive)",
+   "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/postfix/strong",
+ "hiding": [],
+ "input_id": "configs/postfix/main.cf.strong",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  },
+  {
+   "name": "SSL",
+   "status": "disabled",
+   "version": "3.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.1"
+  }
+ ],
+ "sha256": "f4e198aef67efea68d5c09bf55802c6440657a58eed709b9cdaee001d6f9e9d4",
+ "split": "public",
+ "tags": [
+  "postfix",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "weak-kex-dh-lt-2048",
+   "source": "RFC 7919 / Logjam (finite-field DH < 2048 bits)"
+  }
+ ]
+}

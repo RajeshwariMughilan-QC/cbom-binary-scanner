@@ -1,0 +1,48 @@
+{
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "CPython extension module (C, built with gcc -O2 against the system OpenSSL) that the Python side imports: it computes a SHA-256 digest and initialises an AES-256-GCM encryption context through OpenSSL's EVP API; only those two are expected.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "nativecrypto.c: EVP_Digest(..., EVP_sha256())",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "nativecrypto.c: EVP_EncryptInit_ex(..., EVP_aes_256_gcm(), ...)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/hiding_ref",
+ "hiding": [
+  "T10-cross-language"
+ ],
+ "input_id": "python/hiding/t10_c_extension.so",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bc39773143a41fe729328b57b6ca80f1fa81dc8e150e2315682855e1fc1e878b",
+ "split": "public",
+ "tags": [
+  "cross-language",
+  "jni-native-lib"
+ ],
+ "type": "small-app"
+}

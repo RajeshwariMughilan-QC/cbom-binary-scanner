@@ -17,29 +17,58 @@
    "algorithm": "Argon2id",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_KDF_fetch(NULL, \"ARGON2ID\"",
+   "evidence": "generated source line 43: EVP_KDF_fetch(NULL, \"ARGON2ID\"",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_KDF_fetch(NULL, \"ARGON2ID\"",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "ARIA-128-GCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aria_128_gcm()",
+   "evidence": "generated source line 47: EVP_aria_128_gcm()",
    "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aria_128_gcm()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "ARIA-256-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_aria_256_cbc()",
+   "evidence": "generated source line 51: EVP_aria_256_cbc()",
    "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aria_256_cbc()",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.3.2/argon2id+aria128_gcm+aria256_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/argon2id+aria128_gcm+aria256_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

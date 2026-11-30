@@ -73,6 +73,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_scrypt(",
    "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "wc_scrypt(",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -81,11 +88,26 @@
    "confidence": "certain",
    "evidence": "generated source line 47: address of wc_Poly1305SetKey stored in a volatile sink, never called",
    "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "address of wc_Poly1305SetKey stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/wolfssl-5.7.2/scrypt__lo-poly1305",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/scrypt__lo-poly1305.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",
@@ -94,7 +116,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "a4a55a24c6522ad616a7032da98e4c558e0059f6db7b96c431c857a505ceb0cd",
+ "sha256": "f9408e98ca735fa645c6e3dc99a950997d373fd73a43df7e60c381caf1b666c8",
  "split": "public",
  "stripped": false,
  "tags": [

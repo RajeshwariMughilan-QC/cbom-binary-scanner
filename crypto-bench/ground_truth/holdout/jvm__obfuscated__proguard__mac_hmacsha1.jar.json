@@ -13,9 +13,11 @@
    "confidence": "certain",
    "evidence": "BenchApp.java: Mac.getInstance(\"HmacSHA1\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
    },
+   "primitive": "mac",
    "usage": "called"
   },
   {
@@ -24,11 +26,20 @@
    "confidence": "certain",
    "evidence": "BenchApp.java: Mac.getInstance(\"HmacSHA1\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "called"
   }
  ],
  "group": "jvm/pg/mac_hmacsha1",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "jvm/obfuscated/proguard/mac_hmacsha1.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: MessageDigest.getInstance(\"SHA-224\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "MessageDigest.getInstance(\"SHA-224\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p020_md_sha_224",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/p020_md_sha_224.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

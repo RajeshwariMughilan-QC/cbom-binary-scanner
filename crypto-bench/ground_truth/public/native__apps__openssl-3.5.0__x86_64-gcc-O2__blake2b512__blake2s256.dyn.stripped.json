@@ -17,21 +17,43 @@
    "algorithm": "BLAKE2b",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_blake2b512()",
+   "evidence": "generated source line 40: EVP_blake2b512()",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_blake2b512()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "BLAKE2s",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_blake2s256()",
+   "evidence": "generated source line 44: EVP_blake2s256()",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_blake2s256()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/blake2b512+blake2s256",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/blake2b512+blake2s256.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

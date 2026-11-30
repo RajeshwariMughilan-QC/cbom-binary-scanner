@@ -70,11 +70,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new GOST3412_2015Engine()",
    "family": "Kuznyechik",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new GOST3412_2015Engine()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc058_bc_kuznyechik",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
  "input_id": "jvm/java17/bc058_bc_kuznyechik.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-1",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: Digest::SHA1.hexdigest(",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Digest::SHA1.hexdigest(",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb02_d_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb02_d_sha1.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "19e91c399c1efd22677060b6847e100568decbee1982e0fcaafb30dbac30112a",
+ "split": "holdout",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

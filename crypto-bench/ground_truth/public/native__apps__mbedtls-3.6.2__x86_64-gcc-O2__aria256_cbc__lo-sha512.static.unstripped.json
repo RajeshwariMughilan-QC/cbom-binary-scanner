@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -66,21 +70,43 @@
    "algorithm": "ARIA-256-CBC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_aria_setkey_enc(&c, K, 256)",
+   "evidence": "generated source line 36: mbedtls_aria_setkey_enc(&c, K, 256)",
    "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aria_setkey_enc(&c, K, 256)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 47: address of mbedtls_sha512 stored in a volatile sink, never called",
+   "evidence": "generated source line 44: address of mbedtls_sha512 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of mbedtls_sha512 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/mbedtls-3.6.2/aria256_cbc__lo-sha512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -89,7 +115,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "9b359122c3b44c5f3df8b44d131ac2df5219c9ea540d20ccad3692a8b6701517",
+ "sha256": "9e3127270836dd88d2b81c0795251a5589cb4c19f0de6f164ae92bbf81cf2f82",
  "split": "public",
  "stripped": false,
  "tags": [

@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,11 +117,14 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -159,6 +163,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SipHash",
@@ -167,11 +172,17 @@
   "X25519",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -199,37 +210,73 @@
    "algorithm": "SHAKE128",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_shake128()",
+   "evidence": "generated source line 48: EVP_shake128()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_shake128()",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHAKE256",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_shake256()",
+   "evidence": "generated source line 52: EVP_shake256()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_shake256()",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "called"
   },
   {
    "algorithm": "SM2",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_PKEY_SM2",
+   "evidence": "generated source line 56: EVP_PKEY_SM2",
    "family": "SM2",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_SM2",
+    "file": "generated source",
+    "line": 56
+   },
    "usage": "called"
   },
   {
    "algorithm": "Camellia-128-CBC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 99: address of EVP_camellia_128_cbc stored in a volatile sink, never called",
+   "evidence": "generated source line 65: address of EVP_camellia_128_cbc stored in a volatile sink, never called",
    "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_camellia_128_cbc stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 65
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/shake128+shake256+sm2_keygen__lo-camellia128_cbc",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/shake128+shake256+sm2_keygen__lo-camellia128_cbc.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -238,7 +285,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "7d4a7ade64a2db99cc45a0351fbeb3b504a43d118d01c2e8aedd961b1e10a50f",
+ "sha256": "99b624915475f5624e0a3a421e74139a660db252b3786571679941ecf0994cf4",
  "split": "public",
  "stripped": false,
  "tags": [

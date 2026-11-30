@@ -70,6 +70,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new DESedeEngine()",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new DESedeEngine()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -78,6 +85,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:15: new Blake2bDigest(512)",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new Blake2bDigest(512)",
+    "file": "BenchApp.java",
+    "line": 15
+   },
    "usage": "called"
   },
   {
@@ -86,11 +100,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:18: new Blake2sDigest(256)",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new Blake2sDigest(256)",
+    "file": "BenchApp.java",
+    "line": 18
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc042_bc_des3+bc_dig_blake2b+bc_dig_blake2s",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
  "input_id": "jvm/java17/bc042_bc_des3+bc_dig_blake2b+bc_dig_blake2s.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

@@ -10,14 +10,20 @@
    "confidence": "certain",
    "evidence": "gpg --quick-gen-key brainpoolP256r1",
    "family": "ECDSA",
+   "importance": "should_find",
    "params": {
     "curve": "brainpoolP256r1"
    },
+   "primitive": "signature",
    "usage": "present"
   }
  ],
  "group": "gpg/brainpool256",
+ "hiding": [],
  "input_id": "keys/gpg/brainpool256.public.asc",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

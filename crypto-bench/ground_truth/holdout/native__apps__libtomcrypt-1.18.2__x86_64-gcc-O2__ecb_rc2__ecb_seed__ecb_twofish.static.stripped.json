@@ -1,0 +1,170 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-EAX",
+  "AES-GCM",
+  "AES-OCB",
+  "AES-XTS",
+  "Anubis",
+  "BLAKE2b",
+  "BLAKE2s",
+  "Blowfish",
+  "CAST5",
+  "CMAC",
+  "Camellia",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "DES",
+  "DH",
+  "DSA",
+  "ECDH",
+  "ECDSA",
+  "Fortuna",
+  "HKDF",
+  "HMAC",
+  "KASUMI",
+  "KASUMI-f9",
+  "Khazad",
+  "MD2",
+  "MD4",
+  "MD5",
+  "MULTI2",
+  "Noekeon",
+  "PMAC",
+  "Pelican-MAC",
+  "Poly1305",
+  "RC2",
+  "RC4",
+  "RC5",
+  "RC6",
+  "RIPEMD-128",
+  "RIPEMD-160",
+  "RIPEMD-256",
+  "RIPEMD-320",
+  "RSA",
+  "SAFER",
+  "SEED",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "SHAKE128",
+  "SHAKE256",
+  "SOBER-128",
+  "Skipjack",
+  "Tiger",
+  "Twofish",
+  "Whirlpool",
+  "XCBC-MAC",
+  "XTEA",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibTomCrypt 1.18.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RC2",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 12: tc_ecb(&rc2_desc, 16)",
+   "family": "RC2",
+   "importance": "must_find",
+   "params": {
+    "mode": "ECB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "tc_ecb(&rc2_desc, 16)",
+    "file": "generated source",
+    "line": 12
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SEED",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 16: tc_ecb(&kseed_desc, 16)",
+   "family": "SEED",
+   "importance": "must_find",
+   "params": {
+    "mode": "ECB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "tc_ecb(&kseed_desc, 16)",
+    "file": "generated source",
+    "line": 16
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 20: tc_ecb(&twofish_desc, 32)",
+   "family": "Twofish",
+   "importance": "must_find",
+   "params": {
+    "mode": "ECB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "tc_ecb(&twofish_desc, 32)",
+    "file": "generated source",
+    "line": 20
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libtomcrypt-1.18.2/ecb_rc2+ecb_seed+ecb_twofish",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_rc2+ecb_seed+ecb_twofish.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "LibTomCrypt",
+   "version": "1.18.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "34914b101af1fd25c27279e503fc501732d8ac399fcf96dd1be95d87c320f643",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

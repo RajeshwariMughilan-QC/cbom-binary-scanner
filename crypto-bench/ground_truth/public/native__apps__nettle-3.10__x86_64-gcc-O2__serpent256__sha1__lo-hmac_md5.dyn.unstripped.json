@@ -1,0 +1,108 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Serpent",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: serpent256_set_key(&c, K)",
+   "family": "Serpent",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "serpent256_set_key(&c, K)",
+    "file": "generated source",
+    "line": 37
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: sha1_init(&c)",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha1_init(&c)",
+    "file": "generated source",
+    "line": 41
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 49: address of hmac_md5_set_key stored in a volatile sink, never called",
+   "family": "HMAC",
+   "importance": "should_find",
+   "params": {
+    "hash": "MD5"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "address of hmac_md5_set_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 49
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 49: address of hmac_md5_set_key stored in a volatile sink, never called",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of hmac_md5_set_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 49
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/nettle-3.10/serpent256+sha1__lo-hmac_md5",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1__lo-hmac_md5.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3ccc51a8c3783ddcf0648729de9557db874a810d20c9918c85a0c1a4898cdd0f",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

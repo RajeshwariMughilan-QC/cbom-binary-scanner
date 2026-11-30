@@ -1,0 +1,94 @@
+{
+ "also_present": [
+  "AES",
+  "AES-128",
+  "AES-192",
+  "AES-256",
+  "Argon2",
+  "Argon2d",
+  "Argon2i",
+  "Argon2id",
+  "Blum-Blum-Shub",
+  "Fortuna",
+  "HMAC",
+  "MD5",
+  "OS-RNG",
+  "PBKDF2",
+  "SHA-1",
+  "SHA-2",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHA1PRNG",
+  "SecureRandom",
+  "Yarrow",
+  "bcrypt",
+  "scrypt"
+ ],
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line. The libraries are inside the jar: their other algorithms are present, not scored.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl12_sp_pbkdf2",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "jvm/libs/fatjar/jl12_sp_pbkdf2.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "Spring Security Crypto",
+   "version": "6.3.4"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "234406459a326926d8c7d4050d007601a2a97a5cb5a49aad3c2ec061ce67387b",
+ "split": "public",
+ "tags": [
+  "fatjar",
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

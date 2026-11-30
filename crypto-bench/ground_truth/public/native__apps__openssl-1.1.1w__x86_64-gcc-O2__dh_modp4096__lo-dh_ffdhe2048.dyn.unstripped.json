@@ -1,0 +1,75 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DH-modp4096",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 31: BN_get_rfc3526_prime_4096(NULL)",
+   "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "BN_get_rfc3526_prime_4096(NULL)",
+    "file": "generated source",
+    "line": 31
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-ffdhe2048",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 38: address of DH_new_by_nid stored in a volatile sink, never called",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of DH_new_by_nid stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 38
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/dh_modp4096__lo-dh_ffdhe2048",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/dh_modp4096__lo-dh_ffdhe2048.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4d2ba0601373f1deed8fe8a260605aac9ae17b509792b28caf724853c6bd6044",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

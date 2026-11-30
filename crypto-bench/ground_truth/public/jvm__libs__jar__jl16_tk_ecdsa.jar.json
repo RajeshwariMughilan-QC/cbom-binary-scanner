@@ -1,0 +1,64 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: KeyTemplates.get(\"ECDSA_P256\")",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "KeyTemplates.get(\"ECDSA_P256\")",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: KeyTemplates.get(\"ECDSA_P256\")",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "KeyTemplates.get(\"ECDSA_P256\")",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl16_tk_ecdsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl16_tk_ecdsa.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Tink",
+   "version": "1.15.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "dcbf71b1c43bc11e00d97bfeb2a78bcef14eb6ad0360884e3ba945fcd7d8c320",
+ "split": "public",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

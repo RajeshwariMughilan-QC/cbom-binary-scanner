@@ -20,8 +20,15 @@
    "confidence": "certain",
    "evidence": "main.go:9: cipher.NewCFBEncrypter(b",
    "family": "AES",
+   "importance": "must_find",
    "params": {
     "mode": "CFB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "cipher.NewCFBEncrypter(b",
+    "file": "main.go",
+    "line": 9
    },
    "usage": "called"
   },
@@ -31,14 +38,30 @@
    "confidence": "certain",
    "evidence": "main.go:10: cipher.NewCTR(b",
    "family": "AES",
+   "importance": "must_find",
    "params": {
     "mode": "CTR"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "cipher.NewCTR(b",
+    "file": "main.go",
+    "line": 10
    },
    "usage": "called"
   }
  ],
  "group": "go/g01_aes_cfb+aes_ctr",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "go/g01_aes_cfb+aes_ctr/go1.26/linux-amd64-stripped-trimpath",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

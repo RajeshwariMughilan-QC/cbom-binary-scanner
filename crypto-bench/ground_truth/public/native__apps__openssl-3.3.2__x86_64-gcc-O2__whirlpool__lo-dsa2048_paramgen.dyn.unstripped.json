@@ -17,24 +17,45 @@
    "algorithm": "Whirlpool",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_whirlpool()",
+   "evidence": "generated source line 40: EVP_whirlpool()",
    "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_whirlpool()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "DSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of DSA_generate_parameters_ex stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of DSA_generate_parameters_ex stored in a volatile sink, never called",
    "family": "DSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of DSA_generate_parameters_ex stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
    },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/whirlpool__lo-dsa2048_paramgen",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -43,7 +64,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "143ad1f10187b58a4b7e1c6ebe1c01e7ee88cb8ff3fcc672e6c8802f2ed0003f",
+ "sha256": "c07e3c456ed6f5f45ef672ca91f2114e2cc7b63f60bd26b08d7a07fbf319dedf",
  "split": "public",
  "stripped": false,
  "tags": [

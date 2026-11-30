@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,18 +175,32 @@
    "algorithm": "AES-256-CTR",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_256_ctr()",
+   "evidence": "generated source line 43: EVP_aes_256_ctr()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_ctr()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "evidence": "generated source line 50: address of ECDSA_do_sign stored in a volatile sink, never called",
    "family": "ECDSA",
+   "importance": "should_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
    },
    "usage": "linked_only"
   },
@@ -187,13 +208,28 @@
    "algorithm": "secp384r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "evidence": "generated source line 50: address of ECDSA_do_sign stored in a volatile sink, never called",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/aes256_ctr__lo-ecdsa_p384",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/aes256_ctr__lo-ecdsa_p384.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -202,7 +238,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "aae445ce4ae27c44cd1467c557c46da515c3bc71a65702762dcceda60ace7ad7",
+ "sha256": "bdec27b8c466ababb572adb4d2e8ba782d7aa741a0dd0d0c8b2ba2e8738ac2d2",
  "split": "public",
  "stripped": false,
  "tags": [

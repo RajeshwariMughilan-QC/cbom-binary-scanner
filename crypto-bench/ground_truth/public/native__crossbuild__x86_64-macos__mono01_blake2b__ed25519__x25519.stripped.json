@@ -1,0 +1,105 @@
+{
+ "also_present": [
+  "Argon2d",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "EdDSA",
+  "Poly1305",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "compiler": "zig cc 0.13.0",
+  "link": "static",
+  "opt": "O2",
+  "target": "x86_64-macos"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates; Monocypher compiled from its pinned source into the binary (its own listing is present, not scored); each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: crypto_blake2b(",
+   "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_blake2b(",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:10: crypto_ed25519_key_pair(",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "crypto_ed25519_key_pair(",
+    "file": "main.c",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:11: crypto_x25519_public_key(",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "crypto_x25519_public_key(",
+    "file": "main.c",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "cross/mono01_blake2b+ed25519+x25519",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/crossbuild/x86_64-macos/mono01_blake2b+ed25519+x25519.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Monocypher",
+   "version": "4.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "59c79c2ecbe8273ff0ad74bd936ee2f62f0c8e8b58b159db5de3a35f83bdf8ba",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "macos",
+  "static-link",
+  "stripped",
+  "zig"
+ ],
+ "type": "native-macho"
+}

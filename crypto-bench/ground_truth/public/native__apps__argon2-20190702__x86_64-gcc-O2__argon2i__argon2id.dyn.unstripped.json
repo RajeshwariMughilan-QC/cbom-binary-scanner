@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 6: argon2i_hash_raw(",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "argon2i_hash_raw(",
+    "file": "generated source",
+    "line": 6
+   },
    "usage": "called"
   },
   {
@@ -27,11 +34,25 @@
    "confidence": "certain",
    "evidence": "generated source line 10: argon2id_hash_raw(",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "argon2id_hash_raw(",
+    "file": "generated source",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "app/argon2-20190702/argon2i+argon2id",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Argon2 (reference)",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "98824900bc5765ce724fdaaa69adbb4e27e604928a289b693d8d4350dc4efb79",
+ "sha256": "51699df1a977a68aedf2d9db7d6214193fbcecc8c35fbe083520d86e35892022",
  "split": "public",
  "stripped": false,
  "tags": [

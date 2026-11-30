@@ -1,0 +1,30 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Hand-written JavaScript with no cryptography (algorithm names appear only in comments and strings).",
+ "findings": [],
+ "group": "neg/js_strings_only",
+ "hiding": [],
+ "input_id": "negatives/javascript/strings_only.js",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "ECDSA",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "64fcf50a11a5c3307d159f8908c983b22a6c8fb3d7e2e056c8a21b9f20d80b69",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "documentation-strings",
+  "javascript"
+ ],
+ "type": "negative"
+}

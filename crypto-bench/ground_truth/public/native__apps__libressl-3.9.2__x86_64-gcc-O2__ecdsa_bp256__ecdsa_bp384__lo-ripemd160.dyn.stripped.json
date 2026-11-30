@@ -17,10 +17,17 @@
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP256r1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_brainpoolP256r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "brainpoolP256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP256r1)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "brainpoolP256r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP256r1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_brainpoolP256r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP256r1)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_brainpoolP384r1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_brainpoolP384r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "brainpoolP384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP384r1)",
+    "file": "generated source",
+    "line": 39
    },
    "usage": "called"
   },
@@ -47,21 +68,43 @@
    "algorithm": "brainpoolP384r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_brainpoolP384r1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_brainpoolP384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP384r1)",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   },
   {
    "algorithm": "RIPEMD-160",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_ripemd160 stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of EVP_ripemd160 stored in a volatile sink, never called",
    "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_ripemd160 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libressl-3.9.2/ecdsa_bp256+ecdsa_bp384__lo-ripemd160",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/ecdsa_bp256+ecdsa_bp384__lo-ripemd160.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -70,7 +113,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "84120d7fa35142efbcdbe5731dbee59bda61f07716491fd28cc64ff19f45b789",
+ "sha256": "b9ef2126daee954f56fd52e2899cabb2cd05f3ba7201739c86ce5fe38897113c",
  "split": "public",
  "stripped": true,
  "tags": [

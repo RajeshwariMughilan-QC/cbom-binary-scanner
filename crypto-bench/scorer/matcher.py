@@ -74,6 +74,7 @@ class MatchResult:
     param_correct: int = 0
     param_reported: int = 0
     unmapped: List[str] = field(default_factory=list)
+    out_of_scope: List[str] = field(default_factory=list)   # "<class>: <name>" for unmapped names the adapter classes as not an algorithm (scoring.outcome_for)
     ignored: List[str] = field(default_factory=list)
     lib_expected: int = 0
     lib_name_ok: int = 0

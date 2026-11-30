@@ -17,21 +17,43 @@
    "algorithm": "3DES-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_des3_set3key_enc(&c, K)",
+   "evidence": "generated source line 36: mbedtls_des3_set3key_enc(&c, K)",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_des3_set3key_enc(&c, K)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "DES-ECB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 44: mbedtls_des_setkey_enc(&c, K)",
+   "evidence": "generated source line 41: mbedtls_des_setkey_enc(&c, K)",
    "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_des_setkey_enc(&c, K)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/des3_cbc+des_ecb",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/des3_cbc+des_ecb.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

@@ -1,0 +1,96 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "JavaScript compiled by tsc from the TypeScript source; same calls, evidence lines of the compiled file.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: algorithm: 'HS256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "algorithm: 'HS256'",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: algorithm: 'HS256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm: 'HS256'",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:8: algorithm: 'HS512'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "algorithm: 'HS512'",
+    "file": "app.js",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:8: algorithm: 'HS512'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm: 'HS512'",
+    "file": "app.js",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js21_jw_hs256+jw_hs512",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "javascript/tsc/js21_jw_hs256+jw_hs512.js",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "jsonwebtoken",
+   "version": "9.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "09e941cbbf54cc7fe7293265ce2271ec37a74f28cd2751ea44dfb06ec45250c9",
+ "split": "public",
+ "tags": [
+  "compiled-from-typescript"
+ ],
+ "type": "javascript"
+}

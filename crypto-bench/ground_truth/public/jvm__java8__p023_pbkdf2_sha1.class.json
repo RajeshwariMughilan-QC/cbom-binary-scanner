@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA1\")",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA1\")",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   },
@@ -26,11 +33,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA1\")",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA1\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p023_pbkdf2_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/p023_pbkdf2_sha1.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

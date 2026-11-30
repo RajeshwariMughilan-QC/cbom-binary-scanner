@@ -1,0 +1,143 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 15: GCRY_MAC_HMAC_SHA1",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "GCRY_MAC_HMAC_SHA1",
+    "file": "generated source",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 15: GCRY_MAC_HMAC_SHA1",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MAC_HMAC_SHA1",
+    "file": "generated source",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 19: GCRY_MAC_HMAC_SHA256",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "GCRY_MAC_HMAC_SHA256",
+    "file": "generated source",
+    "line": 19
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 19: GCRY_MAC_HMAC_SHA256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MAC_HMAC_SHA256",
+    "file": "generated source",
+    "line": 19
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_MAC_HMAC_SHA3_256",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA3-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "GCRY_MAC_HMAC_SHA3_256",
+    "file": "generated source",
+    "line": 23
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 23: GCRY_MAC_HMAC_SHA3_256",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MAC_HMAC_SHA3_256",
+    "file": "generated source",
+    "line": 23
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/hmac_sha1+hmac_sha256+hmac_sha3_256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/hmac_sha1+hmac_sha256+hmac_sha3_256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bfe9e1959d9eb8f8f3ff4b45b3916d07a10a94631b2c528a1ce68e45fce218a3",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

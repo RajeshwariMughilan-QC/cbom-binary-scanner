@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: MessageDigest.getInstance(\"SHA3-384\")",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "MessageDigest.getInstance(\"SHA3-384\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p018_md_sha3_384",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/p018_md_sha3_384.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

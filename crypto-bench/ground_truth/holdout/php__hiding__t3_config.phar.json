@@ -1,0 +1,86 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP, ECDSA P-256/SHA-256, SHA-256, MD5) reading algorithm names and sizes from config.json at run time (app and config in one phar); the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "config.json: cipher=aes-256-gcm",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "config.json: rsa_bits=2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "config.json: curve=prime256v1, sign=sha256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "config.json: hashes=[sha256]",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "config.json: hashes=[md5]",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  }
+ ],
+ "group": "php/hiding_ref",
+ "hiding": [
+  "T12-stacked",
+  "T3-runtime-name",
+  "T8-packed-frozen"
+ ],
+ "input_id": "php/hiding/t3_config.phar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "793b303640f3c2f07ee365f27477cf7bdd2dcce0d6b80d75433f63d78c7e2599",
+ "split": "holdout",
+ "tags": [
+  "phar",
+  "runtime-config"
+ ],
+ "type": "php"
+}

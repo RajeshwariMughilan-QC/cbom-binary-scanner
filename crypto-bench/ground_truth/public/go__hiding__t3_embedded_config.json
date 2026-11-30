@@ -1,0 +1,112 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) taking key sizes, curve and algorithm choices from a config.json embedded with go:embed; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "config.json (go:embed): AESKeyBytes=32",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "config.json (go:embed): RSABits=2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "config.json (go:embed): Curve=P-256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.go:28: sha256.Sum256(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha256.Sum256(",
+    "file": "main.go",
+    "line": 28
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "config.json (go:embed): Hashes=[md5]",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "config.json (go:embed): KEM=ML-KEM-768",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "usage": "called"
+  }
+ ],
+ "group": "golib/hiding_ref",
+ "hiding": [
+  "T11-static-link",
+  "T3-runtime-name"
+ ],
+ "input_id": "go/hiding/t3_embedded_config",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Go standard library",
+   "version": "go1.26.8"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a163a402a5c7ddcde0ece71ecc8d9d87bca969c096367254975b898cc4d409d8",
+ "split": "public",
+ "tags": [
+  "amd64",
+  "linux",
+  "runtime-config",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "go"
+}

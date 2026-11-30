@@ -15,9 +15,16 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: new RSACryptoServiceProvider(1024)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024,
     "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "new RSACryptoServiceProvider(1024)",
+    "file": "Program.cs",
+    "line": 5
    },
    "usage": "called"
   },
@@ -27,9 +34,16 @@
    "confidence": "certain",
    "evidence": "Program.cs:6: RSAEncryptionPadding.OaepSHA256",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 3072,
     "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "RSAEncryptionPadding.OaepSHA256",
+    "file": "Program.cs",
+    "line": 6
    },
    "usage": "called"
   },
@@ -39,6 +53,13 @@
    "confidence": "certain",
    "evidence": "Program.cs:6: RSAEncryptionPadding.OaepSHA256",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "RSAEncryptionPadding.OaepSHA256",
+    "file": "Program.cs",
+    "line": 6
+   },
    "usage": "called"
   },
   {
@@ -47,11 +68,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:7: SHA1.Create()",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "SHA1.Create()",
+    "file": "Program.cs",
+    "line": 7
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n17_rsa_csp_1024+rsa_oaep_sha256+sha1_create",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "dotnet/net6.0/n17_rsa_csp_1024+rsa_oaep_sha256+sha1_create.release.dll",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

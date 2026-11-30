@@ -6,6 +6,7 @@
   "AES-192-GCM",
   "AES-256",
   "AES-256-GCM",
+  "AES-EAX",
   "CAST5",
   "CMAC",
   "Camellia-128",
@@ -69,11 +70,26 @@
    "confidence": "certain",
    "evidence": "generated source line 37: salsa20_256_set_key(&c, K)",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "salsa20_256_set_key(&c, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   }
  ],
  "group": "app/nettle-3.10/salsa20",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/salsa20.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",

@@ -1,0 +1,101 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package liboauth0 1.0.3-5+b2 (stratum A: depends on a crypto library), unchanged from snapshot.debian.org (sha256 0574887b5b207681...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_sign_hmac_sha1`; usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_sign_hmac_sha1_raw`; usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: function / object `oauth_sign_hmac_sha1` (debug file liboauth0-dbgsym (build-id 1f4609a7c2a84602cc8461dfc761b03f4dd535de))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_sign_hmac_sha1`; usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_sign_hmac_sha1_raw`; usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: function / object `oauth_sign_hmac_sha1` (debug file liboauth0-dbgsym (build-id 1f4609a7c2a84602cc8461dfc761b03f4dd535de))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_sign_rsa_sha1`; usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_verify_rsa_sha1`; usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: function / object `oauth_sign_rsa_sha1` (debug file liboauth0-dbgsym (build-id 1f4609a7c2a84602cc8461dfc761b03f4dd535de))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_sign_hmac_sha1`; usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_sign_hmac_sha1_raw`; usr/lib/x86_64-linux-gnu/liboauth.so.0.8.7: exports `oauth_sign_rsa_sha1`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/liboauth",
+ "hiding": [],
+ "input_id": "realworld/A/liboauth0_1.0.3-5+b2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0574887b5b2076810bba57cd2297c5e67c80269b0db966891b320d75801f05e4",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-A"
+ ],
+ "type": "realworld"
+}

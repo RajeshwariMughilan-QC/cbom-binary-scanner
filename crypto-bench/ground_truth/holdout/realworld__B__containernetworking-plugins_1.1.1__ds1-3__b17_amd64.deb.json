@@ -1,0 +1,381 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package containernetworking-plugins 1.1.1+ds1-3+b17 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 296dd0e2b087a135...). Answer key source: method 2 (Go pclntab, debug symbols). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/des.(*tripleDESCipher).BlockSize` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/des.(*tripleDESCipher).Decrypt` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/des.(*tripleDESCipher).Encrypt` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/aes.(*Block).BlockSize` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/aes.(*CBCDecrypter).CryptBlocks` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/aes.(*CBCEncrypter).CryptBlocks` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/aes/gcm.(*CounterKDF).DeriveKey` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: Go function `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `vendor/golang.org/x/crypto/chacha20.(*Cipher).XORKeyStream` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `vendor/golang.org/x/crypto/chacha20.(*Cipher).xorKeyStreamBlocksGeneric` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `vendor/golang.org/x/crypto/chacha20..stmp_2` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `go:itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `vendor/golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).NonceSize` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `vendor/golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Open` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/des.(*KeySizeError).Error` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/des.(*desCipher).BlockSize` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/des.(*desCipher).Decrypt` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/ecdh.(*PrivateKey).Bytes` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdh.(*PrivateKey).Curve` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdh.(*PrivateKey).ECDH` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140deps/cpu.S390XHasECDSA` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bridge: function / object `crypto/internal/fips140deps/cpu.S390XHasECDSA` (debug file containernetworking-plugins-dbgsym (build-id 8a3261414025bb0f67d37d0dad66d878c9ee4f3e)); usr/lib/cni/dhcp: function / object `crypto/ecdsa.(*PrivateKey).Add` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/ed25519.(*PrivateKey).Equal` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ed25519.(*PrivateKey).Public` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ed25519.(*PrivateKey).Seed` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/internal/fips140/hkdf..dict.Expand[crypto/internal/fips140.Hash]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/internal/fips140/hkdf..dict.Expand[hash.Hash]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/hmac.(*HMAC).BlockSize` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/hmac.(*HMAC).Reset` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/hmac.(*HMAC).Sum` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: Go function `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: Go function `crypto/internal/fips140/sha3.keccakF1600`; usr/lib/cni/bridge: function / object `crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file containernetworking-plugins-dbgsym (build-id 8a3261414025bb0f67d37d0dad66d878c9ee4f3e))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/md5.(*digest).AppendBinary` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/md5.(*digest).BlockSize` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/md5.(*digest).MarshalBinary` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/internal/fips140/mlkem.(*DecapsulationKey768).Decapsulate` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/internal/fips140/mlkem.(*EncapsulationKey768).bytes` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/internal/fips140/mlkem.(*EncapsulationKey768).encapsulate` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/tls.aeadChaCha20Poly1305` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `vendor/golang.org/x/crypto/chacha20poly1305.chacha20Poly1305Open.abi0` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `vendor/golang.org/x/crypto/chacha20poly1305.chacha20Poly1305Seal.abi0` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/rc4.(*Cipher).Reset` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/rc4.(*Cipher).XORKeyStream` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/rc4.(*KeySizeError).Error` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/internal/fips140/rsa.(*PrivateKey).Export` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/internal/fips140/rsa.(*PrivateKey).PublicKey` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/internal/fips140/rsa.(*PublicKey).Size` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/internal/fips140/rsa.DecryptOAEP` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/rsa.decryptOAEP` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: Go function `crypto/internal/fips140/rsa.DecryptOAEP`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/internal/fips140/rsa.PSSMaxSaltLength` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/internal/fips140/rsa.SignPSS` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/internal/fips140/rsa.emsaPSSEncode` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/sha1.(*digest).AppendBinary` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/sha1.(*digest).BlockSize` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/sha1.(*digest).ConstantTimeSum` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/sha256.New224` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: Go function `crypto/sha256.New224`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/hmac..dict.New[*crypto/internal/fips140/sha256.Digest]` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/sha256.(*Digest).AppendBinary` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/sha256.(*Digest).BlockSize` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/sha512.New384` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: Go function `crypto/sha512.New384`; usr/lib/cni/bridge: function / object `crypto/sha512.New384` (debug file containernetworking-plugins-dbgsym (build-id 8a3261414025bb0f67d37d0dad66d878c9ee4f3e))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/sha512.(*Digest).AppendBinary` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/sha512.(*Digest).BlockSize` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/sha512.(*Digest).MarshalBinary` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/bandwidth: function / object `crypto/internal/fips140/sha3.NewCShake128` (debug file containernetworking-plugins-dbgsym (build-id 46359fdcc6d064c24878b07b7f06b5601ba01b69)); usr/lib/cni/bandwidth: Go function `crypto/internal/fips140/sha3.NewCShake128`; usr/lib/cni/bridge: function / object `crypto/internal/fips140/sha3.NewCShake128` (debug file containernetworking-plugins-dbgsym (build-id 8a3261414025bb0f67d37d0dad66d878c9ee4f3e))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/ecdh.(*x25519Curve).GenerateKey` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdh.(*x25519Curve).NewPrivateKey` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdh.(*x25519Curve).NewPublicKey` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.signFIPSDeterministic[*crypto/internal/fips140/nistec.P224Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/ecdh.p256` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P256Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P256Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/ecdh.p384` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P384Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P384Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/cni/dhcp: function / object `crypto/ecdh.p521` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P521Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770)); usr/lib/cni/dhcp: function / object `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P521Point]` (debug file containernetworking-plugins-dbgsym (build-id f1bf34f5a4b8f1cd960af4727c6af85899e39770))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/golang-github-containernetworking-plugins",
+ "hiding": [],
+ "input_id": "realworld/B/containernetworking-plugins_1.1.1+ds1-3+b17_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "296dd0e2b087a135bedb07599061d27b20f4c38fc8a9b4662e2866c2eb829123",
+ "split": "holdout",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

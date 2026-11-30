@@ -17,29 +17,57 @@
    "algorithm": "Whirlpool",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_whirlpool()",
+   "evidence": "generated source line 46: EVP_whirlpool()",
    "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_whirlpool()",
+    "file": "generated source",
+    "line": 46
+   },
    "usage": "called"
   },
   {
    "algorithm": "X25519",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_PKEY_X25519",
+   "evidence": "generated source line 50: EVP_PKEY_X25519",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "EVP_PKEY_X25519",
+    "file": "generated source",
+    "line": 50
+   },
    "usage": "called"
   },
   {
    "algorithm": "X448",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_PKEY_X448",
+   "evidence": "generated source line 54: EVP_PKEY_X448",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "EVP_PKEY_X448",
+    "file": "generated source",
+    "line": 54
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/whirlpool+x25519+x448",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O0/whirlpool+x25519+x448.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +76,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "38f1f7bbb57916d39ae245b65dee304486ec34eb69f49e230e192bb3df13c697",
+ "sha256": "a17912e185fc7d489fba5b7be192a02ac7ff92f49ab5cca205ce6f267914fe51",
  "split": "public",
  "stripped": false,
  "tags": [

@@ -1,0 +1,70 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libghc-fgl-prof 5.8.3.0-1 (stratum D: random package (base rate)), unchanged from snapshot.debian.org (sha256 c6e0412c711a721b...). Answer key source: method 2 (symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/haskell-packages/ghc/lib/x86_64-linux-ghc-9.6.6/fgl-5.8.3.0-VKMas29N2lHUhyTZ6ovEn/libHSfgl-5.8.3.0-VKMas29N2lHUhyTZ6ovEn_p.a: function / object `iRc4_str` (object files in the archive)",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/haskell-fgl",
+ "hiding": [],
+ "input_id": "realworld/D/libghc-fgl-prof_5.8.3.0-1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c6e0412c711a721bcc7f8f2ec7052c35d1f5bc10e4e9aeda5bc657361f7e301e",
+ "split": "public",
+ "tags": [
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-D"
+ ],
+ "type": "realworld"
+}

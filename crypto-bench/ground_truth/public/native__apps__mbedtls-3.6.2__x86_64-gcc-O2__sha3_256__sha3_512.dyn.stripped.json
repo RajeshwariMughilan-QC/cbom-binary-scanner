@@ -17,21 +17,43 @@
    "algorithm": "SHA3-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_sha3(",
+   "evidence": "generated source line 36: mbedtls_sha3(",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_sha3(",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA3-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_sha3(",
+   "evidence": "generated source line 36: mbedtls_sha3(",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_sha3(",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha3_256+sha3_512.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

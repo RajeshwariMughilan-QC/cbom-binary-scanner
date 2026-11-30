@@ -1,0 +1,76 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: createCipher('AES-CBC'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "createCipher('AES-CBC'",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: createCipher('AES-GCM'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "createCipher('AES-GCM'",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: ed25519.generateKeyPair()",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "ed25519.generateKeyPair()",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js11_f_aescbc+f_aesgcm+f_ed25519",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js11_f_aescbc+f_aesgcm+f_ed25519.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "node-forge",
+   "version": "1.3.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ced37192dff394f920aca3d75e5647efe1970b350433455ee0db354720d40617",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

@@ -1,0 +1,74 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against Nettle 3.10 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Serpent",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: serpent256_set_key(&c, K)",
+   "family": "Serpent",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "serpent256_set_key(&c, K)",
+    "file": "generated source",
+    "line": 37
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: sha1_init(&c)",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha1_init(&c)",
+    "file": "generated source",
+    "line": 41
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/nettle-3.10/serpent256+sha1",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/serpent256+sha1.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Nettle",
+   "version": "3.10"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6b7d8f1903c350b03452e3e8ccac946bb0154046b1c287ce1495cc0d06c4a110",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

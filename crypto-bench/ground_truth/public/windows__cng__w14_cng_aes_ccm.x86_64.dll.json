@@ -18,14 +18,28 @@
    "confidence": "certain",
    "evidence": "source line 4: BCRYPT_CHAIN_MODE_CCM",
    "family": "AES",
+   "importance": "must_find",
    "params": {
     "mode": "CCM"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "BCRYPT_CHAIN_MODE_CCM",
+    "file": "generated source",
+    "line": 4
    },
    "usage": "called"
   }
  ],
  "group": "pe/w14_cng_aes_ccm",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "windows/cng/w14_cng_aes_ccm.x86_64.dll",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

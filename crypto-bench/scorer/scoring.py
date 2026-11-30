@@ -48,6 +48,9 @@ def in_scope(adapter, gt: GroundTruthRecord) -> bool:
     req = getattr(adapter, "tags_required", ())
     if req and not (set(req) & set(gt.tags)):
         return False
+    flt = getattr(adapter, "input_filter", None)   # finer scope than type/tags, e.g. the file names a tool documents it reads
+    if flt and not flt(gt):
+        return False
     return True
 
 
@@ -85,6 +88,13 @@ def outcome_for(adapter, gt: GroundTruthRecord, run_dir: Path, matcher: Matcher,
         return InputOutcome(gt.input_id, "error", duration_s=raw.duration_s, peak_rss_kb=raw.peak_rss_kb,
                             message=f"output not readable by the {adapter.name} adapter: {type(e).__name__}: {e}"[:200], nondeterministic=nd)
     m = matcher.match(gt, out)
+    cls = getattr(adapter, "classify_unmapped", None)   # tool labels for things that are not an algorithm (none of the two scanners needs one today)
+    if cls:
+        kept = []
+        for u in m.unmapped:
+            c = cls(u)
+            (m.out_of_scope.append(f"{c}: {u}") if c else kept.append(u))
+        m.unmapped = kept
     (run_dir / adapter.name / (safe(gt.input_id) + ".norm.json")).write_text(json.dumps(tool_output_to_json(out), indent=1), encoding="utf-8")
     return InputOutcome(gt.input_id, "ok", match=m, duration_s=raw.duration_s, peak_rss_kb=raw.peak_rss_kb, nondeterministic=nd)
 
@@ -116,7 +126,7 @@ def score_run(base: Path, run_dir: Path, adapters: List[Any], vocab: Vocabulary,
             if oc.match:
                 m = oc.match
                 row.update(alg=[m.tp_algorithm, m.fp_algorithm, m.fn_algorithm], par=[m.tp_params, m.fp_params, m.fn_params], fam=[m.tp_family, m.fp_family, m.fn_family],
-                           expected=m.expected, reported=m.reported, missed=m.missed, false_positives=m.false_positives, unmapped=m.unmapped, decoys=m.decoy_details,
+                           expected=m.expected, reported=m.reported, missed=m.missed, false_positives=m.false_positives, unmapped=m.unmapped, out_of_scope=m.out_of_scope, decoys=m.decoy_details,
                            usage=[m.usage_correct, m.usage_reported, m.usage_total])
             per_input.append(row)
         scoped_ids = [i for i, g in gts.items() if in_scope(ad, g)]

@@ -17,29 +17,58 @@
    "algorithm": "BLAKE2b",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_blake2b512()",
+   "evidence": "generated source line 40: EVP_blake2b512()",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_blake2b512()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "BLAKE2s",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_blake2s256()",
+   "evidence": "generated source line 44: EVP_blake2s256()",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_blake2s256()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512/256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_sha512_256 stored in a volatile sink, never called",
+   "evidence": "generated source line 52: address of EVP_sha512_256 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_sha512_256 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.5.0/blake2b512+blake2s256__lo-sha512_256",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/blake2b512+blake2s256__lo-sha512_256.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +77,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "81329b59fa9ba59e8895bf3c10ef44ff077babbad6fd2cce93d81f8b62efc81f",
+ "sha256": "2d5cc3d2400422c946a805269223325a640e852bfe18ab94a7212e0bbc3c7373",
  "split": "public",
  "stripped": true,
  "tags": [

@@ -1,0 +1,123 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) in plain view; the same six calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: 'aes-256-gcm'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'aes-256-gcm'",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: modulusLength: 2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "modulusLength: 2048",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: namedCurve: 'P-256'",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "namedCurve: 'P-256'",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: namedCurve: 'P-256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "namedCurve: 'P-256'",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:9: createHash('md5')",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "createHash('md5')",
+    "file": "app.js",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:10: 'ml-kem-768'",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "'ml-kem-768'",
+    "file": "app.js",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/hiding_ref",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/hiding/t1_plain.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "21a2d96202f179eeb0beb19d53adc7a93dbfefabef8abcfc6182941480c53bde",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "javascript"
+}

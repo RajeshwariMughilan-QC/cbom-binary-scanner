@@ -1,0 +1,59 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibTomCrypt 1.18.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 10: tc_hash(&whirlpool_desc)",
+   "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "tc_hash(&whirlpool_desc)",
+    "file": "generated source",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libtomcrypt-1.18.2/hash_whirlpool",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_whirlpool.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "LibTomCrypt",
+   "version": "1.18.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "46d65e0adb9877444efbe7619ea86672759e06a3d80c5845a90629e38fdb983e",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

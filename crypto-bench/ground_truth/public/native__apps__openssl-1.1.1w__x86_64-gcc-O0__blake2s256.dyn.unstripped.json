@@ -17,13 +17,27 @@
    "algorithm": "BLAKE2s",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_blake2s256()",
+   "evidence": "generated source line 40: EVP_blake2s256()",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_blake2s256()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/blake2s256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/blake2s256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -32,7 +46,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "9d57f0d1042447e5a8fa683e0097ba97db857bae39491b189d325b057454911f",
+ "sha256": "bf76ef0d093226b1dcc6218fb84d5cb94e9eaebab4111f31f8435ff6808b3e79",
  "split": "public",
  "stripped": false,
  "tags": [

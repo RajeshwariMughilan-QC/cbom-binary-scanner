@@ -10,9 +10,11 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -t ecdsa -b 256",
    "family": "ECDSA",
+   "importance": "should_find",
    "params": {
     "curve": "secp256r1"
    },
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -21,11 +23,17 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -t ecdsa -b 256",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   }
  ],
  "group": "sshkey/ssh_ecdsa256",
+ "hiding": [],
  "input_id": "keys/ssh/ssh_ecdsa256.openssh_unencrypted",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -1,0 +1,1124 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "KBKDF",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSKDF",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "SipHash",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libssl3t64 3.5.7-1~deb13u2 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 916f7f40b34a06e6...). Answer key source: method 2 (debug symbols, dynamic symbol table); algorithms the linked libcrypto.so offers through its generic API are also_present (its own listing: openssl.txt); method 1 (openssl list -cipher-algorithms, openssl list -digest-algorithms, openssl list -kdf-algorithms, openssl list -kem-algorithms, openssl list -key-exchange-algorithms, openssl list -mac-algorithms, openssl list -signature-algorithms). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DES_ede3_cbc_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DES_ede3_cfb64_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DES_ede3_cfb_encrypt`; method 1: `openssl list -cipher-algorithms` lists DES-EDE",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_128_cbc` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cbc`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cbc_hmac_sha1`; method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_ccm`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_ccm` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes128ccm_dupctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_128_cfb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cfb1`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cfb128`; method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CTR",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_128_ctr` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_ctr`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_ctr` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-ECB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_128_ecb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_ecb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_ecb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_gcm`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_gcm` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes128gcm_dupctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-KW",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_wrap`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_wrap_pad`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_wrap` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-OCB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_ocb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_ocb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes_128_ocb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-OFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_128_ofb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_ofb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_ofb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-SIV",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes128siv_newctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes_128_siv_get_params` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_aes128siv_functions` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-XTS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_xts`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_xts` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes_128_xts` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_192_cbc` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_cbc`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_192_cbc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_ccm`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_192_ccm` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes192ccm_dupctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_192_cfb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_cfb1`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_cfb128`; method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CTR",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_192_ctr` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_ctr`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_192_ctr` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-ECB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_192_ecb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_ecb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_192_ecb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_gcm`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_192_gcm` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes192gcm_dupctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-KW",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_wrap`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_wrap_pad`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_192_wrap` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-OCB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_ocb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_192_ocb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes_192_ocb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-OFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_192_ofb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_192_ofb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_192_ofb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-SIV",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes192siv_newctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes_192_siv_get_params` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_aes192siv_functions` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_256_cbc` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_cbc`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_cbc_hmac_sha1`; method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_ccm`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_256_ccm` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes256ccm_dupctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_256_cfb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_cfb1`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_cfb128`; method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_256_ctr` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_ctr`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_256_ctr` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-ECB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_256_ecb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_ecb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_256_ecb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_gcm`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_256_gcm` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes256gcm_dupctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-KW",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_wrap`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_wrap_pad`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_256_wrap` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-OCB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_ocb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_256_ocb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes_256_ocb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-OFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `_hidden_aes_256_ofb` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_ofb`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_256_ofb` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-SIV",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes256siv_newctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes_256_siv_get_params` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_aes256siv_functions` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-XTS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_xts`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_256_xts` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `aes_256_xts` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ARIA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aria_128_cbc`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aria_128_ccm`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aria_128_cfb1`; method 1: `openssl list -cipher-algorithms` lists ARIA-128-CBC",
+   "family": "ARIA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2i",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `kdf_argon2i_new` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_kdf_argon2i_functions` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kdf-algorithms` lists ARGON2I",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `kdf_argon2id_new` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_kdf_argon2id_functions` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kdf-algorithms` lists ARGON2I",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_blake2b512`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_blake2b512` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `blake2b512_copyctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists BLAKE2b512",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_blake2s256`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_blake2s256` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `blake2s256_copyctx` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists BLAKE2b512",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `BF_cbc_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `BF_cfb64_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `BF_decrypt`; method 1: `openssl list -cipher-algorithms` lists BF-CBC",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `CAST_cbc_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `CAST_cfb64_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `CAST_decrypt`; method 1: `openssl list -cipher-algorithms` lists CAST5-CBC",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `CMAC_CTX_cleanup`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `CMAC_CTX_copy`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `CMAC_CTX_free`; method 1: `openssl list -mac-algorithms` lists CMAC",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `Camellia_cbc_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `Camellia_cfb128_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `Camellia_cfb1_encrypt`; method 1: `openssl list -cipher-algorithms` lists CAMELLIA-128-CBC",
+   "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_chacha20`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_chacha20_poly1305`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_chacha20` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists ChaCha20",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_chacha20_poly1305`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_chacha20_poly1305` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `chacha20_poly1305` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists ChaCha20",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DES_cbc_cksum`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DES_cbc_encrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DES_cfb64_encrypt`; method 1: `openssl list -cipher-algorithms` lists DES-CBC",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DH_bits`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DH_check`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `DH_check_ex`; method 1: `openssl list -key-exchange-algorithms` lists DH",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so: imports `DSA_free`; usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so: imports `DSA_get0_key`; usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so: imports `DSA_get0_pqg`; method 1: `openssl list -signature-algorithms` lists DSA",
+   "family": "DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `ECDH_KDF_X9_62`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `ECDH_compute_key`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_get0_ecdh_kdf_ukm`; method 1: `openssl list -key-exchange-algorithms` lists ECDH",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `ECDSA_SIG_free`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `ECDSA_SIG_get0`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `ECDSA_SIG_get0_r`; method 1: `openssl list -signature-algorithms` lists ECDSA",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_ed25519_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_ed25519_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ed255192text_encode` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -signature-algorithms` lists ED25519",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_ed448_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_ed448_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ed4482text_encode` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -signature-algorithms` lists ED25519",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `gmac_dup` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `gmac_final` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `gmac_free` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -mac-algorithms` lists GMAC",
+   "family": "GMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_add1_hkdf_info`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_set1_hkdf_key`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_set1_hkdf_salt`; method 1: `openssl list -kdf-algorithms` lists HKDF",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_get0_hmac`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cbc_hmac_sha1`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cbc_hmac_sha256`; method 1: `openssl list -cipher-algorithms` lists AES-128-CBC-HMAC-SHA1",
+   "family": "HMAC",
+   "importance": "must_find",
+   "primitive": "mac",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `hmac_drbg_kdf_derive` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `hmac_drbg_kdf_dup` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `hmac_drbg_kdf_free` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kdf-algorithms` lists HMAC-DRBG-KDF",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_rc4_hmac_md5`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_rc4_hmac_md5` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `r4_hmac_md5_cipher` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC-HMAC-SHA1",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cbc_hmac_sha1`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_cbc_hmac_sha1`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `PKCS5_PBKDF2_HMAC_SHA1`; method 1: `openssl list -cipher-algorithms` lists AES-128-CBC-HMAC-SHA1",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cbc_hmac_sha256`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_256_cbc_hmac_sha256`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_aes_128_cbc_hmac_sha256` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists AES-128-CBC-HMAC-SHA1",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `KeccakF1600` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `__KeccakF1600` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `keccak_224_get_params` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA3-224",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_der_oid_md2WithRSAEncryption` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b))",
+   "family": "MD2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_md4`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `MD4`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `MD4_Final`; method 1: `openssl list -digest-algorithms` lists MD4",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_md5`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_md5_sha1`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_rc4_hmac_md5`; method 1: `openssl list -digest-algorithms` lists MD5",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_ml_dsa_44_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_ml_dsa_44_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ml_dsa_442text_encode` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -signature-algorithms` lists id-ml-dsa-44",
+   "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_ml_dsa_65_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_ml_dsa_65_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ml_dsa_652text_encode` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -signature-algorithms` lists id-ml-dsa-44",
+   "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_ml_dsa_87_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_ml_dsa_87_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ml_dsa_872text_encode` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -signature-algorithms` lists id-ml-dsa-44",
+   "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-1024",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_ml_kem_1024_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_ml_kem_1024_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ml_kem_10242text_encode` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists id-alg-ml-kem-512",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_ml_kem_512_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_ml_kem_512_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ml_kem_5122text_encode` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists id-alg-ml-kem-512",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_ml_kem_768_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_ml_kem_768_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ml_kem_7682text_encode` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists id-alg-ml-kem-512",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `PBKDF2PARAM_free`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `PBKDF2PARAM_it`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `PBKDF2PARAM_new`; method 1: `openssl list -kdf-algorithms` lists PBKDF2",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_get0_poly1305`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_chacha20_poly1305`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_PKEY_get0_poly1305` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -cipher-algorithms` lists ChaCha20-Poly1305",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_rc2_40_cbc`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_rc2_64_cbc`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_rc2_cbc`; method 1: `openssl list -cipher-algorithms` lists RC2-40-CBC",
+   "family": "RC2",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_rc4`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_rc4_40`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_rc4_hmac_md5`; method 1: `openssl list -cipher-algorithms` lists RC4",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_ripemd160`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `RIPEMD160`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `RIPEMD160_Final`; method 1: `openssl list -digest-algorithms` lists RIPEMD160",
+   "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so: imports `EVP_PKEY_get0_RSA`; usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so: imports `EVP_PKEY_set1_RSA`; usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so: imports `RSA_bits`; method 1: `openssl list -kem-algorithms` lists RSA",
+   "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_get0_rsa_oaep_label`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_get_rsa_oaep_md`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_get_rsa_oaep_md_name`; method 1: `openssl list -kem-algorithms` lists RSA",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_get_rsa_pss_saltlen`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_set_rsa_pss_keygen_md`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_set_rsa_pss_keygen_md_name`; method 1: `openssl list -kem-algorithms` lists RSA",
+   "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SEED",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_seed_cbc`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_seed_cfb128`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_seed_ecb`; method 1: `openssl list -cipher-algorithms` lists SEED-CBC",
+   "family": "SEED",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `padlock_sha1_blocks` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `padlock_sha1_oneshot` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cbc_hmac_sha1`; method 1: `openssl list -digest-algorithms` lists MD5-SHA1",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha224`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `SHA224`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `SHA224_Final`; method 1: `openssl list -digest-algorithms` lists SHA224",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `padlock_sha256_blocks` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `padlock_sha256_oneshot` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_aes_128_cbc_hmac_sha256`; method 1: `openssl list -digest-algorithms` lists SHA224",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha384`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `SHA384`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `SHA384_Final`; method 1: `openssl list -digest-algorithms` lists SHA224",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/engines-3/padlock.so: function / object `padlock_sha512_blocks` (debug file libssl3t64-dbgsym (build-id cdeead42b116cd351dba88fa83f39e709d698303)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha512`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha512_224`; method 1: `openssl list -digest-algorithms` lists SHA224",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512/224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha512_224`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_sha512_224` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `der_aid_mgf1SHA512_224Identifier` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA224",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha512_256`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_sha512_256` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `der_aid_mgf1SHA512_256Identifier` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA224",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha3_224`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_sha3_224` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `digestinfo_sha3_224_der` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA3-224",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha3_256`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_sha3_256` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `digestinfo_sha3_256_der` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA3-224",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha3_384`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_sha3_384` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `digestinfo_sha3_384_der` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA3-224",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sha3_512`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_sha3_512` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `digestinfo_sha3_512_der` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA3-224",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_shake128`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_shake128` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_shake_128_functions` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA3-224",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_shake256`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_shake256` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ed448_shake256.constprop.0` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SHA3-224",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_slh_dsa_sha2_128f_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_slh_dsa_sha2_128s_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_slh_dsa_sha2_192f_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -signature-algorithms` lists id-slh-dsa-sha2-128s",
+   "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_sm2_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SM2_Ciphertext_free` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SM2_Ciphertext_it` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -signature-algorithms` lists SM2",
+   "family": "SM2",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sm3`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EVP_sm3` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `digestinfo_sm3_der` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -digest-algorithms` lists SM3",
+   "family": "SM3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sm4_cbc`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sm4_cfb128`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_sm4_ctr`; method 1: `openssl list -cipher-algorithms` lists SM4-CBC",
+   "family": "SM4",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_whirlpool`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `WHIRLPOOL`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `WHIRLPOOL_BitUpdate`; method 1: `openssl list -digest-algorithms` lists whirlpool",
+   "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_x25519_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_x25519_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `mlx_x25519_kem_gen_init` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists X25519",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `PrivateKeyInfo_x448_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `SubjectPublicKeyInfo_x448_desc` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `curve448_precomputed_base_table` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists X25519",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XMSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_slh_xmss_node` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_slh_xmss_node.localalias` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `ossl_slh_xmss_pk_from_sig` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b))",
+   "family": "XMSS",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_EC_brainpoolP256r1` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_EC_brainpoolP256t1` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists SecP256r1MLKEM768",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_EC_brainpoolP384r1` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_EC_brainpoolP384t1` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists SecP256r1MLKEM768",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP512r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_EC_brainpoolP512r1` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_EC_brainpoolP512t1` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists SecP256r1MLKEM768",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PBE_scrypt`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PBE_scrypt_ex`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EVP_PKEY_CTX_set1_scrypt_salt`; method 1: `openssl list -kdf-algorithms` lists id-scrypt",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EC_GFp_nistp224_method`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EC_GFp_nistp224_method` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EC_nistp224_pre_comp_dup` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists SecP256r1MLKEM768",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EC_GFp_nistp256_method`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EC_GFp_nistp256_method` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EC_nistp256_pre_comp_dup` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists SecP256r1MLKEM768",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_EC_brainpoolP384r1` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_EC_brainpoolP384t1` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `_nist_p_384` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists SecP256r1MLKEM768",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto.so.3: exports `EC_GFp_nistp521_method`; usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EC_GFp_nistp521_method` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); usr/lib/x86_64-linux-gnu/libcrypto.so.3: function / object `EC_nistp521_pre_comp_dup` (debug file libssl3t64-dbgsym (build-id 2dba071d8d852b51ff380109515fd2baf7a64b5b)); method 1: `openssl list -kem-algorithms` lists SecP256r1MLKEM768",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/openssl",
+ "hiding": [],
+ "input_id": "realworld/C/libssl3t64_3.5.7-1~deb13u2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "916f7f40b34a06e6ebfaefcdab331bff458328411da672598f126a760472467d",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

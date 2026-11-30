@@ -71,6 +71,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_curve25519_make_key(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "wc_curve25519_make_key(",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -79,6 +86,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_curve25519_make_key(",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "wc_curve25519_make_key(",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -87,6 +101,13 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_curve448_make_key(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "wc_curve448_make_key(",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
@@ -95,8 +116,15 @@
    "confidence": "certain",
    "evidence": "generated source line 52: address of wc_PBKDF2 stored in a volatile sink, never called",
    "family": "PBKDF2",
+   "importance": "should_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "address of wc_PBKDF2 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
    },
    "usage": "linked_only"
   },
@@ -106,11 +134,27 @@
    "confidence": "certain",
    "evidence": "generated source line 52: address of wc_PBKDF2 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of wc_PBKDF2 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/wolfssl-5.7.2/x25519+x448__lo-pbkdf2_sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/x25519+x448__lo-pbkdf2_sha256.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",
@@ -119,7 +163,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "a60fcc0bf1d3b5ea3a9fa8ea1d57039396c4d82321bd15f5db54a09144c5f172",
+ "sha256": "7e98f4943bbf5a17ddb303bd612c061e5be1ada8ce6e756866f3338326e8f96a",
  "split": "public",
  "stripped": true,
  "tags": [

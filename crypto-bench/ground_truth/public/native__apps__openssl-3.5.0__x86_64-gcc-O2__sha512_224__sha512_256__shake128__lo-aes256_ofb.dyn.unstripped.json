@@ -1,0 +1,105 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA-512/224",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: EVP_sha512_224()",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512_224()",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: EVP_sha512_256()",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512_256()",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: EVP_shake128()",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_shake128()",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-OFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 57: address of EVP_aes_256_ofb stored in a volatile sink, never called",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_256_ofb stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 57
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/sha512_224+sha512_256+shake128__lo-aes256_ofb",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/sha512_224+sha512_256+shake128__lo-aes256_ofb.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "83edd59b162a05c96c0b33e827eb7472742a52fcb75ed0a76be7c9466010014e",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

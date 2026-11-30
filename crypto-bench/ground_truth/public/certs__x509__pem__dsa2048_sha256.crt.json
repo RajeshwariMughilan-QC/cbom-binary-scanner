@@ -10,9 +10,11 @@
    "confidence": "certain",
    "evidence": "generating command: openssl dsaparam 2048; openssl req -x509 -newkey dsa:param -nodes -days 3650 -sha256",
    "family": "DSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 2048
    },
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -21,11 +23,17 @@
    "confidence": "certain",
    "evidence": "-sha256",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   }
  ],
  "group": "cert/dsa2048_sha256",
+ "hiding": [],
  "input_id": "certs/x509/pem/dsa2048_sha256.crt",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

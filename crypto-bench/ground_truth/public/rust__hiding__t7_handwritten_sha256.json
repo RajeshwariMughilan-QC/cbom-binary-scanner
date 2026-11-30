@@ -1,0 +1,48 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "From-scratch SHA-256 in Rust (no crypto crate); only its constants and structure reveal it.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t7.rs:9: fn my_sha256(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "fn my_sha256(",
+    "file": "src/bin/hid_t7.rs",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rslib/hiding_ref",
+ "hiding": [
+  "T11-static-link",
+  "T7-hand-written"
+ ],
+ "input_id": "rust/hiding/t7_handwritten_sha256",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "99a1d91b37b79bf8500f22fee0bc6609f0a6352902da5e666358645c95265e56",
+ "split": "public",
+ "tags": [
+  "custom-implementation",
+  "release",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "rust"
+}

@@ -15,6 +15,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1.2. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -23,6 +25,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1.3. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -31,6 +35,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -39,6 +45,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "ECDSA",
+   "importance": "must_find",
+   "primitive": "signature",
    "usage": "config_enabled"
   },
   {
@@ -47,6 +55,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -55,6 +65,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -63,6 +75,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES256-GCM-SHA384. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -71,6 +85,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-CHACHA20-POLY1305. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
    "usage": "config_enabled"
   },
   {
@@ -79,6 +95,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -87,6 +105,8 @@
    "confidence": "certain",
    "evidence": "file strong_tls12_13.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -95,6 +115,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.strong inside the archive: sshd_config: Ciphers lists aes256-ctr. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -103,9 +125,11 @@
    "confidence": "certain",
    "evidence": "file sshd_config.strong inside the archive: sshd_config: MACs lists hmac-sha2-512-etm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
    },
+   "primitive": "mac",
    "usage": "config_enabled"
   },
   {
@@ -114,9 +138,11 @@
    "confidence": "certain",
    "evidence": "file sshd_config.strong inside the archive: sshd_config: MACs lists hmac-sha2-256-etm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
    },
+   "primitive": "mac",
    "usage": "config_enabled"
   },
   {
@@ -125,6 +151,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.strong inside the archive: sshd_config: KexAlgorithms lists curve25519-sha256. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -133,9 +161,11 @@
    "confidence": "certain",
    "evidence": "file sshd_config.strong inside the archive: sshd_config: KexAlgorithms lists diffie-hellman-group16-sha512. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "DH",
+   "importance": "must_find",
    "params": {
     "group": "modp4096"
    },
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -144,6 +174,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.strong inside the archive: sshd_config: HostKeyAlgorithms lists ssh-ed25519. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
    "usage": "config_enabled"
   },
   {
@@ -152,6 +184,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.strong inside the archive: the file sets `Protocol 2`. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -160,9 +194,11 @@
    "confidence": "certain",
    "evidence": "file rsa2048_sha256.crt inside the archive: generating command: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 2048
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -171,6 +207,8 @@
    "confidence": "certain",
    "evidence": "file rsa2048_sha256.crt inside the archive: signature hash set by `-sha256` in: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -179,6 +217,8 @@
    "confidence": "certain",
    "evidence": "file rsa2048_modern_aes256_sha256_emptypw.p12 inside the archive: OpenSSL 3 pkcs12 -export default PBES2/AES-256-CBC",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -187,9 +227,11 @@
    "confidence": "certain",
    "evidence": "file rsa2048_modern_aes256_sha256_emptypw.p12 inside the archive: PBES2 default",
    "family": "PBKDF2",
+   "importance": "should_find",
    "params": {
     "hash": "SHA-256"
    },
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -198,9 +240,11 @@
    "confidence": "certain",
    "evidence": "file rsa2048_modern_aes256_sha256_emptypw.p12 inside the archive: MAC default HMAC-SHA-256 (OpenSSL 3)",
    "family": "HMAC",
+   "importance": "should_find",
    "params": {
     "hash": "SHA-256"
    },
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -209,11 +253,17 @@
    "confidence": "certain",
    "evidence": "file ssh_ed25519255.pub inside the archive: ssh-keygen -t ed25519",
    "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   }
  ],
  "group": "arch/zip/strong_configs",
+ "hiding": [],
  "input_id": "containers/zip/strong_configs.zip",
+ "layers": [
+  "L4-containers"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

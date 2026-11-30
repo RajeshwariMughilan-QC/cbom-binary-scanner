@@ -1,0 +1,96 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) taking names and sizes from config.json at run time (script and config in one zipapp); the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "config.json: aes_key_bytes=32",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "config.json: rsa_bits=2048, oaep_hash=SHA256",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "config.json: curve=SECP256R1, sign_hash=SHA256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "config.json: hashes=[sha256]",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "config.json: hashes=[md5]",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "config.json: kem=ML-KEM-768",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/hiding_ref",
+ "hiding": [
+  "T12-stacked",
+  "T3-runtime-name",
+  "T8-packed-frozen"
+ ],
+ "input_id": "python/hiding/t3_config.pyz",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8d6c60af5f11f10f495d7f36b7025e01fba08a96b0f7dd26fdf8d3598145b45a",
+ "split": "public",
+ "tags": [
+  "packed-bundle",
+  "runtime-config"
+ ],
+ "type": "python"
+}

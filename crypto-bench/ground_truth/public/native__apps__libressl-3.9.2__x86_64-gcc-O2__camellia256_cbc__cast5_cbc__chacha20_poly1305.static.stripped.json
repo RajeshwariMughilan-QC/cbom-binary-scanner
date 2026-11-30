@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -116,29 +124,59 @@
    "algorithm": "Camellia-256-CBC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_camellia_256_cbc()",
+   "evidence": "generated source line 43: EVP_camellia_256_cbc()",
    "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_camellia_256_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "CAST5-CBC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_cast5_cbc()",
+   "evidence": "generated source line 47: EVP_cast5_cbc()",
    "family": "CAST5",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_cast5_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "ChaCha20-Poly1305",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_chacha20_poly1305()",
+   "evidence": "generated source line 51: EVP_chacha20_poly1305()",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "EVP_chacha20_poly1305()",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/camellia256_cbc+cast5_cbc+chacha20_poly1305",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/camellia256_cbc+cast5_cbc+chacha20_poly1305.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

@@ -73,6 +73,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_AesXtsSetKey(&x, K, 64",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "wc_AesXtsSetKey(&x, K, 64",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -81,6 +88,13 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_InitBlake2b(&b, 64)",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_InitBlake2b(&b, 64)",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
@@ -89,6 +103,13 @@
    "confidence": "certain",
    "evidence": "generated source line 48: wc_InitBlake2s(&b, 32)",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_InitBlake2s(&b, 32)",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   },
   {
@@ -97,11 +118,26 @@
    "confidence": "certain",
    "evidence": "generated source line 57: address of wc_Poly1305SetKey stored in a volatile sink, never called",
    "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "address of wc_Poly1305SetKey stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 57
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s__lo-poly1305",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s__lo-poly1305.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",
@@ -110,7 +146,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "56cd2ee20d61fa90164d09c523cb3d33abf2901ac68715e9dc74f0f1e85c2f71",
+ "sha256": "3d49c9ef88c3b35d00406108b4529caf85660b60e1c2d866fc8a270f111dee3c",
  "split": "public",
  "stripped": false,
  "tags": [

@@ -17,10 +17,17 @@
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_MAC_HMAC_SHA512",
+   "evidence": "generated source line 20: GCRY_MAC_HMAC_SHA512",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "GCRY_MAC_HMAC_SHA512",
+    "file": "generated source",
+    "line": 20
    },
    "usage": "called"
   },
@@ -28,24 +35,45 @@
    "algorithm": "SHA-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_MAC_HMAC_SHA512",
+   "evidence": "generated source line 20: GCRY_MAC_HMAC_SHA512",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MAC_HMAC_SHA512",
+    "file": "generated source",
+    "line": 20
+   },
    "usage": "called"
   },
   {
    "algorithm": "IDEA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_CIPHER_IDEA, GCRY_CIPHER_MODE_CBC",
+   "evidence": "generated source line 24: GCRY_CIPHER_IDEA, GCRY_CIPHER_MODE_CBC",
    "family": "IDEA",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_IDEA, GCRY_CIPHER_MODE_CBC",
+    "file": "generated source",
+    "line": 24
    },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/hmac_sha512+idea",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O0/hmac_sha512+idea.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",
@@ -54,7 +82,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "67544f8d209714b104484d86401c0bcbd5578b1a91442c285f4c3fa257cedc05",
+ "sha256": "be2183ab159d97ac314e789625dbcf5df84a78bf233238edde9fabc60b6f7890",
  "split": "public",
  "stripped": false,
  "tags": [

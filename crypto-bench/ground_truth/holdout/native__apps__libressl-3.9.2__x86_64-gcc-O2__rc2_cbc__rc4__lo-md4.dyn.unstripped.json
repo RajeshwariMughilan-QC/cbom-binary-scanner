@@ -1,0 +1,90 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RC2-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_rc2_cbc()",
+   "family": "RC2",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_rc2_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: EVP_rc4()",
+   "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "EVP_rc4()",
+    "file": "generated source",
+    "line": 47
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 55: address of EVP_md4 stored in a volatile sink, never called",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_md4 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 55
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/libressl-3.9.2/rc2_cbc+rc4__lo-md4",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/rc2_cbc+rc4__lo-md4.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c7b7b769f000747c0595e9fec861bf006159affc3d20967804b7ebc36a45efe4",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

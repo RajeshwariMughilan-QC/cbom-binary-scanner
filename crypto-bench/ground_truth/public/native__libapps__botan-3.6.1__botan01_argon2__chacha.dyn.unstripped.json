@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:19: PasswordHashFamily::create(\"Argon2id\")",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PasswordHashFamily::create(\"Argon2id\")",
+    "file": "main.cpp",
+    "line": 19
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:20: \"ChaCha20Poly1305\"",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "\"ChaCha20Poly1305\"",
+    "file": "main.cpp",
+    "line": 20
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/botan/botan01_argon2+chacha",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/botan-3.6.1/botan01_argon2+chacha.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4b3232f3180b04b79c37de7a22a36d25a7a4a90dc816ed51c666eef6f336e800",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

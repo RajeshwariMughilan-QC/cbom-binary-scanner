@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "profile": "release",
+  "rustc": "rustc 1.86.0 (05f9846f8 2025-03-31)",
+  "target": "x86_64-pc-windows-gnu"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "The same program as the x86_64 Linux input, cross-compiled; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/rl00_3des.rs:7: cbc::Encryptor::<TdesEde3>",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "cbc::Encryptor::<TdesEde3>",
+    "file": "src/bin/rl00_3des.rs",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rslib/rl00_3des",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "rust/cross/x86_64-pc-windows-gnu/rl00_3des.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b224450af8cec234a0f82fce20641711f49c13f4490d4f968677560c1409edec",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "release",
+  "static-link",
+  "unstripped",
+  "windows"
+ ],
+ "type": "rust"
+}

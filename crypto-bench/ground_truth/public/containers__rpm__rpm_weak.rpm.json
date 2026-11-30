@@ -32,6 +32,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_box_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -40,6 +48,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_box_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -48,6 +64,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 11: crypto_aead_chacha20poly1305_ietf_encrypt(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_aead_chacha20poly1305_ietf_encrypt(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -56,6 +80,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 15: crypto_generichash(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_generichash(",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   },
   {
@@ -64,6 +96,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -72,6 +106,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1.1. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -80,6 +116,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1.2. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -88,6 +126,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -96,6 +136,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -104,6 +146,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -112,6 +156,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -120,6 +166,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names AES128-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -128,6 +176,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names AES128-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -136,11 +186,17 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names DES-CBC3-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   }
  ],
  "group": "arch/rpm/rpm_weak",
+ "hiding": [],
  "input_id": "containers/rpm/rpm_weak.rpm",
+ "layers": [
+  "L4-containers"
+ ],
  "libraries": [
   {
    "name": "libsodium",

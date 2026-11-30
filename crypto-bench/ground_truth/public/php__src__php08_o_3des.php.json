@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: 'des-ede3-cbc'",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'des-ede3-cbc'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php08_o_3des",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php08_o_3des.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b35deb91daffcd0254b2069c5c26691e0d12fcf82e0662f4f483a19c29dff85f",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

@@ -1,0 +1,97 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) with base64-encoded algorithm names and then Obfuscar (renaming, HideStrings): two techniques stacked; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/hiding_ref",
+ "hiding": [
+  "T5-encrypted-strings",
+  "T6-names-stripped"
+ ],
+ "input_id": "dotnet/hiding/t12_base64_obfuscar.dll",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "22d5b30a2b131cb41fc77c5dc84ac70924c3d8931dd2ddae35c9595f189f1b90",
+ "split": "holdout",
+ "tags": [
+  "encoded-strings",
+  "managed",
+  "net10.0",
+  "obfuscated"
+ ],
+ "type": "dotnet"
+}

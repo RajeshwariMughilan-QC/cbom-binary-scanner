@@ -1,0 +1,69 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:20: new StrongPasswordEncryptor()",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new StrongPasswordEncryptor()",
+    "file": "BenchApp.java",
+    "line": 20
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:21: new OctetKeyPairGenerator(Curve.Ed25519)",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "new OctetKeyPairGenerator(Curve.Ed25519)",
+    "file": "BenchApp.java",
+    "line": 21
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl07_js_strong_pw+nb_ed25519",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/class/jl07_js_strong_pw+nb_ed25519.class",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Jasypt",
+   "version": "1.9.3"
+  },
+  {
+   "name": "Nimbus JOSE+JWT",
+   "version": "9.41.2"
+  },
+  {
+   "name": "Tink",
+   "version": "1.15.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bce1f038e1fb5f11d76788adf29698e96402c78fdf65dff2d217c3770c4764b1",
+ "split": "holdout",
+ "tags": [
+  "class",
+  "release-17"
+ ],
+ "type": "jvm"
+}

@@ -1,0 +1,978 @@
+[
+ {
+  "generator": "native_libs",
+  "group": "natlib/bearssl/bearssl00_aescbc",
+  "id": "native/libapps/bearssl-0.6/bearssl00_aescbc.dyn.unstripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/libapps/bearssl-0.6/bearssl00_aescbc.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/bearssl/bearssl00_aescbc=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b3ca36abe525dd5f6fec912d147108c7e41ab76b705a08ed7148f72194a9098a",
+  "size": 16080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/bearssl/bearssl00_aescbc",
+  "id": "native/libapps/bearssl-0.6/bearssl00_aescbc.static.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/libapps/bearssl-0.6/bearssl00_aescbc.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -s -static -ffile-prefix-map=/root/bnatlibs/bearssl/bearssl00_aescbc=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "43668d7d39ce0dd6cf9a3b4a9e438799a0c9ed65abef6505d6237333a92269b5",
+  "size": 710672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/bearssl/bearssl01_chacha+ec",
+  "id": "native/libapps/bearssl-0.6/bearssl01_chacha+ec.dyn.unstripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/libapps/bearssl-0.6/bearssl01_chacha+ec.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/bearssl/bearssl01_chacha+ec=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2a85eb28955275cdd03e6d368147944ba46bafdc109468f720599e37f1b6ad24",
+  "size": 16384,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/bearssl/bearssl01_chacha+ec",
+  "id": "native/libapps/bearssl-0.6/bearssl01_chacha+ec.static.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/libapps/bearssl-0.6/bearssl01_chacha+ec.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -s -static -ffile-prefix-map=/root/bnatlibs/bearssl/bearssl01_chacha+ec=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b6a4c579124f1ab6d2c6825096b70eb32d08399a19c7df62bf7d3c8d2a699cf2",
+  "size": 743440,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/bearssl/bearssl02_gcm",
+  "id": "native/libapps/bearssl-0.6/bearssl02_gcm.dyn.unstripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/libapps/bearssl-0.6/bearssl02_gcm.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/bearssl/bearssl02_gcm=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "967889579612b561849f718756f8254acf1d80a90f411565b729f84492b0503e",
+  "size": 16216,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/bearssl/bearssl02_gcm",
+  "id": "native/libapps/bearssl-0.6/bearssl02_gcm.static.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/libapps/bearssl-0.6/bearssl02_gcm.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -s -static -ffile-prefix-map=/root/bnatlibs/bearssl/bearssl02_gcm=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "22c0b6d7129a9e88636238baca298766b6dbce09efc8fd231f9727e983e2f826",
+  "size": 714768,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/bearssl/bearssl03_hmac+md5+sha256",
+  "id": "native/libapps/bearssl-0.6/bearssl03_hmac+md5+sha256.dyn.unstripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/libapps/bearssl-0.6/bearssl03_hmac+md5+sha256.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/bearssl/bearssl03_hmac+md5+sha256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ef0e4457797721451cfc307f6abc07c86682cac18c708ff24ac1a024053aadb4",
+  "size": 16528,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/bearssl/bearssl03_hmac+md5+sha256",
+  "id": "native/libapps/bearssl-0.6/bearssl03_hmac+md5+sha256.static.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/libapps/bearssl-0.6/bearssl03_hmac+md5+sha256.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -s -static -ffile-prefix-map=/root/bnatlibs/bearssl/bearssl03_hmac+md5+sha256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9ac3d6758b2f430a95c467aaf621c66b2d0ced2a927c97801c79e5a4b753ce6a",
+  "size": 714768,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan00_aesgcm",
+  "id": "native/libapps/botan-3.6.1/botan00_aesgcm.dyn.unstripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan00_aesgcm.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/botan/botan00_aesgcm=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a3519bafdf668ae0bcf4b0bea33a971d98487c13a318602d4e50abc7d298c023",
+  "size": 16576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan00_aesgcm",
+  "id": "native/libapps/botan-3.6.1/botan00_aesgcm.static.stripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan00_aesgcm.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/botan/botan00_aesgcm=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5ae311393bac63015d5a897d74e14ed0c63009ac09f2af657161da0b83b8431e",
+  "size": 3042736,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan01_argon2+chacha",
+  "id": "native/libapps/botan-3.6.1/botan01_argon2+chacha.dyn.unstripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan01_argon2+chacha.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/botan/botan01_argon2+chacha=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b3232f3180b04b79c37de7a22a36d25a7a4a90dc816ed51c666eef6f336e800",
+  "size": 16680,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan01_argon2+chacha",
+  "id": "native/libapps/botan-3.6.1/botan01_argon2+chacha.static.stripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan01_argon2+chacha.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/botan/botan01_argon2+chacha=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "851eb2bfd41d9777ee5e70707a50e8523276c8a601175bb732997019f8f3f34c",
+  "size": 3092528,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan02_ecdsa",
+  "id": "native/libapps/botan-3.6.1/botan02_ecdsa.dyn.unstripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan02_ecdsa.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/botan/botan02_ecdsa=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4f3e80135adf137b1d7312b3be551cd04034a673d9ffac7e842f8332b0385b5f",
+  "size": 22552,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan02_ecdsa",
+  "id": "native/libapps/botan-3.6.1/botan02_ecdsa.static.stripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan02_ecdsa.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/botan/botan02_ecdsa=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8917d6c472ece98b5775fbd42139b39a6b9a066df106385b306f7bf484c6aea",
+  "size": 4570576,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan03_ed25519+hash_md5+hash_sha256",
+  "id": "native/libapps/botan-3.6.1/botan03_ed25519+hash_md5+hash_sha256.dyn.unstripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan03_ed25519+hash_md5+hash_sha256.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/botan/botan03_ed25519+hash_md5+hash_sha256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3de25ac8325f45a759c88b9491f326c4fb39b5909d67dd629e8ac926404532f6",
+  "size": 18064,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan03_ed25519+hash_md5+hash_sha256",
+  "id": "native/libapps/botan-3.6.1/botan03_ed25519+hash_md5+hash_sha256.static.stripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan03_ed25519+hash_md5+hash_sha256.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/botan/botan03_ed25519+hash_md5+hash_sha256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "962e419b4bd661511433ba01199ae2b8a2461a82fad279c0aca2fab96488f47c",
+  "size": 3542480,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan04_hash_sha3256",
+  "id": "native/libapps/botan-3.6.1/botan04_hash_sha3256.dyn.unstripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan04_hash_sha3256.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/botan/botan04_hash_sha3256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "28c5c44cdce987ce7405c87136af04dc3ecb990bfcf2c6e1ef0142b9d659842f",
+  "size": 17512,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan04_hash_sha3256",
+  "id": "native/libapps/botan-3.6.1/botan04_hash_sha3256.static.stripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan04_hash_sha3256.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/botan/botan04_hash_sha3256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5d1d33c9979d181b656879d90d4303ca101a5b11eec020397cb40b32cf227fe0",
+  "size": 2399664,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan05_hmac+mldsa",
+  "id": "native/libapps/botan-3.6.1/botan05_hmac+mldsa.dyn.unstripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan05_hmac+mldsa.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/botan/botan05_hmac+mldsa=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "eae74dc420afa398da9a11efe84c16dc3a4ad1d78d1056c73907ef47232b775a",
+  "size": 17744,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan05_hmac+mldsa",
+  "id": "native/libapps/botan-3.6.1/botan05_hmac+mldsa.static.stripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan05_hmac+mldsa.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/botan/botan05_hmac+mldsa=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1741116dd24ad1368b6f9535a3210946d2ef2e290f218c43c8db36bd7db41c59",
+  "size": 3440080,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan06_mlkem",
+  "id": "native/libapps/botan-3.6.1/botan06_mlkem.dyn.unstripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan06_mlkem.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/botan/botan06_mlkem=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a2bda876b147af8bce5dae19d8a90d3d750b18cc2d623cf029b74671f046218a",
+  "size": 17656,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan06_mlkem",
+  "id": "native/libapps/botan-3.6.1/botan06_mlkem.static.stripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan06_mlkem.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/botan/botan06_mlkem=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3c24b566cd9b5c76f356a243bfba14682aac6fea2aa09d5d21d75be657f04b0c",
+  "size": 3448272,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan07_pbkdf2+rsa+x25519",
+  "id": "native/libapps/botan-3.6.1/botan07_pbkdf2+rsa+x25519.dyn.unstripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan07_pbkdf2+rsa+x25519.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/botan/botan07_pbkdf2+rsa+x25519=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec202948225dfbe39425482e181c59e8349417b1eab8e609eb0a7df6d3fe1a87",
+  "size": 22464,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/botan/botan07_pbkdf2+rsa+x25519",
+  "id": "native/libapps/botan-3.6.1/botan07_pbkdf2+rsa+x25519.static.stripped",
+  "licences": [
+   "Botan (BSD-2-Clause)",
+   "generated"
+  ],
+  "path": "native/libapps/botan-3.6.1/botan07_pbkdf2+rsa+x25519.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/botan/botan07_pbkdf2+rsa+x25519=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f7da0611c7860fadc6144d5add8c5e2108094e87479d5166b1dd3cc68da50a2a",
+  "size": 3784784,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cng/cng00_aes128cbc",
+  "id": "native/libapps/cng-mingw-w64/cng00_aes128cbc.dyn.unstripped.exe",
+  "licences": [
+   "Windows CNG (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/libapps/cng-mingw-w64/cng00_aes128cbc.dyn.unstripped.exe",
+  "recipe": "generators/native/gen_native_libs.py (x86_64-w64-mingw32-gcc -O2 -ffile-prefix-map=/root/bnatlibs/cng/cng00_aes128cbc=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission (on Windows, through WSL interop))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5ad0f3959edcb1b4d56df94043892ac9c91c4b5f5495a1d5561cc70d64c46441",
+  "size": 121720,
+  "type": "native-pe"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cng/cng01_aes256gcm+rsa_oaep",
+  "id": "native/libapps/cng-mingw-w64/cng01_aes256gcm+rsa_oaep.dyn.unstripped.exe",
+  "licences": [
+   "Windows CNG (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/libapps/cng-mingw-w64/cng01_aes256gcm+rsa_oaep.dyn.unstripped.exe",
+  "recipe": "generators/native/gen_native_libs.py (x86_64-w64-mingw32-gcc -O2 -ffile-prefix-map=/root/bnatlibs/cng/cng01_aes256gcm+rsa_oaep=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission (on Windows, through WSL interop))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4eea63171b33c1db8b4b8ec3b19bfbcf7d41e38e3a3d78f7c4df63207eb07a0c",
+  "size": 122340,
+  "type": "native-pe"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cng/cng02_x25519",
+  "id": "native/libapps/cng-mingw-w64/cng02_x25519.dyn.unstripped.exe",
+  "licences": [
+   "Windows CNG (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/libapps/cng-mingw-w64/cng02_x25519.dyn.unstripped.exe",
+  "recipe": "generators/native/gen_native_libs.py (x86_64-w64-mingw32-gcc -O2 -ffile-prefix-map=/root/bnatlibs/cng/cng02_x25519=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission (on Windows, through WSL interop))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a6c76de790cef30f47a46ba01b3af8cd6e158163ba29a72296723fcf122d8f9c",
+  "size": 121922,
+  "type": "native-pe"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp00_3des",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp00_3des.dyn.unstripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp00_3des.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp00_3des=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac6a19e4caaaba2dddd331f99ede619dc27faf01a1113bc305227c848b552dba",
+  "size": 58672,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp00_3des",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp00_3des.static.stripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp00_3des.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp00_3des=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e38edb23145080d69e6d37cb2dea86892a55c05cc32624de9b8dd8ec4abd3e72",
+  "size": 3316728,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp01_aescbc+aesgcm",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp01_aescbc+aesgcm.dyn.unstripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp01_aescbc+aesgcm.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp01_aescbc+aesgcm=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "faee81953df3b8eebf96037431069c8ca7c86c1cce7bcf6196ab05dc3a00bac3",
+  "size": 117192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp01_aescbc+aesgcm",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp01_aescbc+aesgcm.static.stripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp01_aescbc+aesgcm.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp01_aescbc+aesgcm=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "80b134ff7e7e6a74f4737f33fde53343420823efd5a8f8cdf8f82f7424a273b9",
+  "size": 3337208,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp02_chacha",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp02_chacha.dyn.unstripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp02_chacha.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp02_chacha=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "40eac4ea98390691a321d39140c821a62fc75155e7923a3e30c42f37390e8048",
+  "size": 111424,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp02_chacha",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp02_chacha.static.stripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp02_chacha.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp02_chacha=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "177c601027c71a474e2f4a88a9bea09394258c4341dfa7152ff205df803dd916",
+  "size": 3374072,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp03_ecdsa+ed25519+hmac",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp03_ecdsa+ed25519+hmac.dyn.unstripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp03_ecdsa+ed25519+hmac.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp03_ecdsa+ed25519+hmac=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "968718808793a2464fd420033d6344e1ae2473294c1ede8609e8208d5514e8c0",
+  "size": 99504,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp03_ecdsa+ed25519+hmac",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp03_ecdsa+ed25519+hmac.static.stripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp03_ecdsa+ed25519+hmac.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp03_ecdsa+ed25519+hmac=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "61bd089ca129d21f2860b17db9bcf0fbb9c50f1aa766908317492410ec09f47e",
+  "size": 3451896,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp04_md5",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp04_md5.dyn.unstripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp04_md5.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp04_md5=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "48f194c6513d29a5cb37ba797bb44a5e173b4479ab295d6ae1e2544eb81ba53e",
+  "size": 41376,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp04_md5",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp04_md5.static.stripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp04_md5.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp04_md5=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0153f1d8d54ae69905941397267de63e9d6a2394e0edd6d4f5e527e774c1dde8",
+  "size": 3304440,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp05_pbkdf2+rsa",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp05_pbkdf2+rsa.dyn.unstripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp05_pbkdf2+rsa.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp05_pbkdf2+rsa=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "268014f7be14eb31b6431926f92f2a8f598e90fb2070dfd9c90af1bfdbe35852",
+  "size": 136424,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp05_pbkdf2+rsa",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp05_pbkdf2+rsa.static.stripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp05_pbkdf2+rsa.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp05_pbkdf2+rsa=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5995eaf5136a70e6856936e7f039df7404fc671261ee1e8d56b546de75861103",
+  "size": 3406840,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp06_sha256",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp06_sha256.dyn.unstripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp06_sha256.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp06_sha256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "be4651f205863da3427f0f8d9a1b46aab8cb3d702662196d272433dc0edfd067",
+  "size": 45168,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/cryptopp/cryptopp06_sha256",
+  "id": "native/libapps/cryptopp-8.9.0/cryptopp06_sha256.static.stripped",
+  "licences": [
+   "Crypto++ (BSL-1.0)",
+   "generated"
+  ],
+  "path": "native/libapps/cryptopp-8.9.0/cryptopp06_sha256.static.stripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -s -static -ffile-prefix-map=/root/bnatlibs/cryptopp/cryptopp06_sha256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6bf2a6b7b65b3fb36d957e71a47ce274897e71440df2648ebacc92002b091ba6",
+  "size": 3300344,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/gnutls/gnutls00_aesgcm",
+  "id": "native/libapps/gnutls-3.8.3/gnutls00_aesgcm.dyn.unstripped",
+  "licences": [
+   "GnuTLS (LGPL-2.1-or-later)",
+   "generated"
+  ],
+  "path": "native/libapps/gnutls-3.8.3/gnutls00_aesgcm.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/gnutls/gnutls00_aesgcm=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1e9314b9e627a552692a640e33a7aa94bc860dfdbea71d646a27fbb350c046d7",
+  "size": 16120,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/gnutls/gnutls01_chacha+ecdsa",
+  "id": "native/libapps/gnutls-3.8.3/gnutls01_chacha+ecdsa.dyn.unstripped",
+  "licences": [
+   "GnuTLS (LGPL-2.1-or-later)",
+   "generated"
+  ],
+  "path": "native/libapps/gnutls-3.8.3/gnutls01_chacha+ecdsa.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/gnutls/gnutls01_chacha+ecdsa=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "825e14ea3f63852e3ff189b770378d32f0cbdc667445e4f3a961fd08a39d8659",
+  "size": 16288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/gnutls/gnutls02_ed25519",
+  "id": "native/libapps/gnutls-3.8.3/gnutls02_ed25519.dyn.unstripped",
+  "licences": [
+   "GnuTLS (LGPL-2.1-or-later)",
+   "generated"
+  ],
+  "path": "native/libapps/gnutls-3.8.3/gnutls02_ed25519.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/gnutls/gnutls02_ed25519=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e16181dc92d6a43118eb02996236c24d5fc15b86f9d99c1f4dc9db9b5c1bfd01",
+  "size": 16184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/gnutls/gnutls03_hmac+md5+pbkdf2",
+  "id": "native/libapps/gnutls-3.8.3/gnutls03_hmac+md5+pbkdf2.dyn.unstripped",
+  "licences": [
+   "GnuTLS (LGPL-2.1-or-later)",
+   "generated"
+  ],
+  "path": "native/libapps/gnutls-3.8.3/gnutls03_hmac+md5+pbkdf2.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/gnutls/gnutls03_hmac+md5+pbkdf2=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "edd443033518ffe90d80047c2aba6d62defeb721d3d55c8e563b20c004ec293a",
+  "size": 16168,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/gnutls/gnutls04_rsa",
+  "id": "native/libapps/gnutls-3.8.3/gnutls04_rsa.dyn.unstripped",
+  "licences": [
+   "GnuTLS (LGPL-2.1-or-later)",
+   "generated"
+  ],
+  "path": "native/libapps/gnutls-3.8.3/gnutls04_rsa.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/gnutls/gnutls04_rsa=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e48e1101989ff9cade6d09dbd5d9c414c8e4cd542b6178f978b2a193a34f4c1b",
+  "size": 16184,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/gnutls/gnutls05_sha256+tls13",
+  "id": "native/libapps/gnutls-3.8.3/gnutls05_sha256+tls13.dyn.unstripped",
+  "licences": [
+   "GnuTLS (LGPL-2.1-or-later)",
+   "generated"
+  ],
+  "path": "native/libapps/gnutls-3.8.3/gnutls05_sha256+tls13.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/gnutls/gnutls05_sha256+tls13=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "46b961a5f8d049466f26bf10b5ea67aafff7bb854a7fde385419d33d6c6e5f77",
+  "size": 16176,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/nss/nss00_3des",
+  "id": "native/libapps/nss-3.98/nss00_3des.dyn.unstripped",
+  "licences": [
+   "NSS (MPL-2.0)",
+   "generated"
+  ],
+  "path": "native/libapps/nss-3.98/nss00_3des.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/nss/nss00_3des=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fe8dba157e14eb964efc71528373f38cc45f75e3cb0ad4fdda7f120480b8a686",
+  "size": 16192,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/nss/nss01_aes+ec",
+  "id": "native/libapps/nss-3.98/nss01_aes+ec.dyn.unstripped",
+  "licences": [
+   "NSS (MPL-2.0)",
+   "generated"
+  ],
+  "path": "native/libapps/nss-3.98/nss01_aes+ec.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/nss/nss01_aes+ec=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac4a2f7c91aabc1af84606a02cde6ac2a6836086a9ad63df1eaafa73b68d1efc",
+  "size": 16544,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/nss/nss02_md5",
+  "id": "native/libapps/nss-3.98/nss02_md5.dyn.unstripped",
+  "licences": [
+   "NSS (MPL-2.0)",
+   "generated"
+  ],
+  "path": "native/libapps/nss-3.98/nss02_md5.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/nss/nss02_md5=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d96d0e32623244fee4111ca3cb4250a6e3b48e59cfba8c573b559b1ab419bebd",
+  "size": 16104,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/nss/nss03_rsa+sha1+sha256",
+  "id": "native/libapps/nss-3.98/nss03_rsa+sha1+sha256.dyn.unstripped",
+  "licences": [
+   "NSS (MPL-2.0)",
+   "generated"
+  ],
+  "path": "native/libapps/nss-3.98/nss03_rsa+sha1+sha256.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/nss/nss03_rsa+sha1+sha256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ca07369a4948c3fa9d3914392f0c58077d12a990fdd8eb32be94578ca0ae7a9",
+  "size": 16312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/nss/nss04_sha512",
+  "id": "native/libapps/nss-3.98/nss04_sha512.dyn.unstripped",
+  "licences": [
+   "NSS (MPL-2.0)",
+   "generated"
+  ],
+  "path": "native/libapps/nss-3.98/nss04_sha512.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/nss/nss04_sha512=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ae9c54895986f74b495595093797ee4121a324ed05676fd8bc624e0761333f4e",
+  "size": 16104,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/nss/nss05_tls13",
+  "id": "native/libapps/nss-3.98/nss05_tls13.dyn.unstripped",
+  "licences": [
+   "NSS (MPL-2.0)",
+   "generated"
+  ],
+  "path": "native/libapps/nss-3.98/nss05_tls13.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/nss/nss05_tls13=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "679c240b3d58b0235db213cb4a15f2ff6d542a459ccfa9cc332f4b4725deb6a1",
+  "size": 16120,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/qt/qt00_hmac",
+  "id": "native/libapps/qt-6.4.2/qt00_hmac.dyn.unstripped",
+  "licences": [
+   "Qt (LGPL-3.0-only)",
+   "generated"
+  ],
+  "path": "native/libapps/qt-6.4.2/qt00_hmac.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/qt/qt00_hmac=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; not run (runtime dependencies of the Qt debs are not installed))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "01d9d6ae37e2a72f2fb243d09b9018776c5f88e05b00f2f82eb4b6e6c9d212d2",
+  "size": 17312,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/qt/qt01_md5+pbkdf2",
+  "id": "native/libapps/qt-6.4.2/qt01_md5+pbkdf2.dyn.unstripped",
+  "licences": [
+   "Qt (LGPL-3.0-only)",
+   "generated"
+  ],
+  "path": "native/libapps/qt-6.4.2/qt01_md5+pbkdf2.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/qt/qt01_md5+pbkdf2=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; not run (runtime dependencies of the Qt debs are not installed))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5e189d08b1ef3851fbd80b8af34234826e72a8fb7a18c7d96782f7cf7d558310",
+  "size": 17408,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/qt/qt02_sha256",
+  "id": "native/libapps/qt-6.4.2/qt02_sha256.dyn.unstripped",
+  "licences": [
+   "Qt (LGPL-3.0-only)",
+   "generated"
+  ],
+  "path": "native/libapps/qt-6.4.2/qt02_sha256.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/qt/qt02_sha256=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; not run (runtime dependencies of the Qt debs are not installed))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9edfc636d76a260d46339d7174b263c2078ee29450a210e8c1d71b172a9989be",
+  "size": 17288,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/qt/qt03_sha3+tls13",
+  "id": "native/libapps/qt-6.4.2/qt03_sha3+tls13.dyn.unstripped",
+  "licences": [
+   "Qt (LGPL-3.0-only)",
+   "generated"
+  ],
+  "path": "native/libapps/qt-6.4.2/qt03_sha3+tls13.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (g++ -O2 -ffile-prefix-map=/root/bnatlibs/qt/qt03_sha3+tls13=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; not run (runtime dependencies of the Qt debs are not installed))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bbdb47e5d6825ace04ef612d6d4adabec9d8d2791d1d44e55be7974ddfa29684",
+  "size": 17680,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/s2n/s2n00_default13",
+  "id": "native/libapps/s2n-1.7.13/s2n00_default13.dyn.unstripped",
+  "licences": [
+   "generated",
+   "s2n-tls (Apache-2.0)"
+  ],
+  "path": "native/libapps/s2n-1.7.13/s2n00_default13.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/s2n/s2n00_default13=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bdb6ac038e8ec448b8400313c349c629caff018651ed0326c166459c3a012426",
+  "size": 16120,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/s2n/s2n01_pq",
+  "id": "native/libapps/s2n-1.7.13/s2n01_pq.dyn.unstripped",
+  "licences": [
+   "generated",
+   "s2n-tls (Apache-2.0)"
+  ],
+  "path": "native/libapps/s2n-1.7.13/s2n01_pq.dyn.unstripped",
+  "recipe": "generators/native/gen_native_libs.py (gcc -O2 -ffile-prefix-map=/root/bnatlibs/s2n/s2n01_pq=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "65fec8572896ff3cddc1ab19a9422281b98becab3aa281564bcb71cc048ea09c",
+  "size": 16120,
+  "type": "small-app"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/schannel/schannel00_tls10",
+  "id": "native/libapps/schannel-mingw-w64/schannel00_tls10.dyn.unstripped.exe",
+  "licences": [
+   "Windows Schannel (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/libapps/schannel-mingw-w64/schannel00_tls10.dyn.unstripped.exe",
+  "recipe": "generators/native/gen_native_libs.py (x86_64-w64-mingw32-gcc -O2 -ffile-prefix-map=/root/bnatlibs/schannel/schannel00_tls10=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission (on Windows, through WSL interop))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "46b08d19b6589371e2563f662d787f7517b8cf81660d20843c021179df3e8960",
+  "size": 120564,
+  "type": "native-pe"
+ },
+ {
+  "generator": "native_libs",
+  "group": "natlib/schannel/schannel01_tls12",
+  "id": "native/libapps/schannel-mingw-w64/schannel01_tls12.dyn.unstripped.exe",
+  "licences": [
+   "Windows Schannel (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/libapps/schannel-mingw-w64/schannel01_tls12.dyn.unstripped.exe",
+  "recipe": "generators/native/gen_native_libs.py (x86_64-w64-mingw32-gcc -O2 -ffile-prefix-map=/root/bnatlibs/schannel/schannel01_tls12=....; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; run before emission (on Windows, through WSL interop))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3601d7383e7c53a13d21159a85fb8a6406819b6ebeee914c721a8041b611c0f7",
+  "size": 120564,
+  "type": "native-pe"
+ }
+]

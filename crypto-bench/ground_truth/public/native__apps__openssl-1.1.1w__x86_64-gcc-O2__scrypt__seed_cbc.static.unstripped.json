@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,21 +175,43 @@
    "algorithm": "scrypt",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_PBE_scrypt(",
+   "evidence": "generated source line 43: EVP_PBE_scrypt(",
    "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_PBE_scrypt(",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "SEED-CBC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_seed_cbc()",
+   "evidence": "generated source line 47: EVP_seed_cbc()",
    "family": "SEED",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_seed_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/scrypt+seed_cbc",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/scrypt+seed_cbc.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

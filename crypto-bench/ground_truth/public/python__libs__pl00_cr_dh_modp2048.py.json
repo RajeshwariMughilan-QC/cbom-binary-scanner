@@ -1,0 +1,48 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "DH",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:7: serialization.load_pem_parameters(",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp2048"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "serialization.load_pem_parameters(",
+    "file": "app.py",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/pl00_cr_dh_modp2048",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/libs/pl00_cr_dh_modp2048.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2ceb6c955f1e244622e1c7e8f614b6c7259f9878d19789236266045d135fff68",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

@@ -1,0 +1,50 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: RSA::createKey(2048)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "RSA::createKey(2048)",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php22_ps_rsa_oaep",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php22_ps_rsa_oaep.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "phpseclib/phpseclib",
+   "version": "3.0.58"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "be03cc64e9c228bef6b815a14a5c27de58b11920b5ac7fe31d2cf3ecbcc27fe6",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

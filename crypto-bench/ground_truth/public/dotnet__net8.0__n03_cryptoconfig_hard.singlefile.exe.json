@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: CryptoConfig.CreateFromName(\"SHA256\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoConfig.CreateFromName(\"SHA256\")",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n03_cryptoconfig_hard",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
  "input_id": "dotnet/net8.0/n03_cryptoconfig_hard.singlefile.exe",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

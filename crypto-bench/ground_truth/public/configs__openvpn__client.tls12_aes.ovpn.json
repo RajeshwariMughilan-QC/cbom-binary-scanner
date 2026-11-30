@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "tls-version-min: enables TLSv1.2. OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "tls-version-min: enables TLSv1.3. OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "cipher AES-256-GCM. OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -34,11 +40,17 @@
    "confidence": "certain",
    "evidence": "auth SHA256 (HMAC digest for the data channel). OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/openvpn/tls12_aes",
+ "hiding": [],
  "input_id": "configs/openvpn/client.tls12_aes.ovpn",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -13,9 +13,11 @@
    "confidence": "certain",
    "evidence": "BenchApp.java: KeyAgreement.getInstance(\"ECDH\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
    },
+   "primitive": "key-agree",
    "usage": "called"
   },
   {
@@ -24,11 +26,20 @@
    "confidence": "certain",
    "evidence": "BenchApp.java: KeyAgreement.getInstance(\"ECDH\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
    "usage": "called"
   }
  ],
  "group": "jvm/pg/ecdh_p256",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "jvm/obfuscated/proguard/ecdh_p256.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

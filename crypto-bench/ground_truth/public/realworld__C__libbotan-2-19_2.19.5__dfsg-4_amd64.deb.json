@@ -1,0 +1,702 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "SipHash",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libbotan-2-19 2.19.5+dfsg-4 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 ea6e3e42c2220f3d...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::TripleDES::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::TripleDES::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::TripleDES::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::AES_128::aesni_key_schedule(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::AES_128::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::AES_128::clone() const`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ARIA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ARIA_128::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ARIA_128::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ARIA_128::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`",
+   "family": "ARIA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Argon2::Argon2(unsigned char, unsigned long, unsigned long, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Argon2::derive_key(unsigned char*, unsigned long, char const*, unsigned long, unsig`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Argon2::iterations() const`",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::BLAKE2b::BLAKE2b(unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::BLAKE2b::add_data(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::BLAKE2b::clear()`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Blowfish::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Blowfish::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Blowfish::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: compiled source file `cast128.cpp` (debug file libbotan-2-19-dbgsym)",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::CMAC::CMAC(Botan::BlockCipher*)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::CMAC::add_data(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::CMAC::clear()`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Camellia_128::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Camellia_128::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Camellia_128::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`",
+   "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ChaCha::chacha_avx2_x8(unsigned char*, unsigned int*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ChaCha::chacha_simd32_x4(unsigned char*, unsigned int*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ChaCha::chacha_x8(unsigned char*, unsigned int*, unsigned long)`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_aead_chacha20poly1305_decrypt(unsigned char*, unsigned long long*, u`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_aead_chacha20poly1305_decrypt_detached(unsigned char*, unsigned char`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_aead_chacha20poly1305_encrypt(unsigned char*, unsigned long long*, u`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Classic-McEliece",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::mceliece_work_factor(unsigned long, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `botan_privkey_create_mceliece`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::generate_mceliece_key(Botan::RandomNumberGenerator&, unsigned long, unsigned long, ` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "Classic-McEliece",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::DES::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::DES::encrypt_n(unsigned char const*, unsigned char*, unsigned long) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::DES::key_schedule(unsigned char const*, unsigned long)`",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::TLS::Client_Hello::supported_dh_groups() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::TLS::Policy::default_dh_group() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::TLS::Policy::minimum_dh_group_size() const`",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::DSA_Signature_Operation::max_input_bits() const` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545)); usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::DSA_Signature_Operation::raw_sign(unsigned char const*, unsi` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545)); usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::DSA_Signature_Operation::raw_sign(unsigned char const*, unsi` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ECDH_PrivateKey::ECDH_PrivateKey(Botan::ECDH_PrivateKey const&)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ECDH_PrivateKey::create_key_agreement_op(Botan::RandomNumberGenerator&, std::__cxx1`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ECDH_PrivateKey::public_value() const`",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ECDSA_PrivateKey::check_key(Botan::RandomNumberGenerator&, bool) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ECDSA_PrivateKey::create_signature_op(Botan::RandomNumberGenerator&, std::__cxx11::`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ECDSA_PrivateKey::~ECDSA_PrivateKey()`",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Ed25519_PrivateKey::Ed25519_PrivateKey(Botan::AlgorithmIdentifier const&, std::vect`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Ed25519_PrivateKey::Ed25519_PrivateKey(Botan::RandomNumberGenerator&)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Ed25519_PrivateKey::Ed25519_PrivateKey(std::vector<unsigned char, Botan::secure_all`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ElGamal",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `botan_privkey_create_elgamal`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `botan_privkey_load_elgamal`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `botan_pubkey_load_elgamal`",
+   "family": "ElGamal",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::GMAC::GMAC(Botan::BlockCipher*)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::GMAC::add_data(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::GMAC::clear()`",
+   "family": "GMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HKDF::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HKDF::kdf(unsigned char*, unsigned long, unsigned char const*, unsigned long, unsig`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HKDF::name[abi:cxx11]() const`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HMAC::HMAC(Botan::HashFunction*)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HMAC::add_data(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HMAC::clear()`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::__cxx11::basic_string<char, std::char_traits<char>, std::`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::unique_ptr<Botan::MessageAuthenticationCode, std::default`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::unique_ptr<Botan::MessageAuthenticationCode, std::default`",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_auth_hmacsha256(unsigned char*, unsigned char const*, unsigned long,`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_auth_hmacsha256_verify(unsigned char const*, unsigned char const*, u`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::Sodium::crypto_auth_hmacsha256(unsigned char*, unsigned char const*, unsigned long,` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_auth_hmacsha512(unsigned char*, unsigned char const*, unsigned long,`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_auth_hmacsha512_verify(unsigned char const*, unsigned char const*, u`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::Sodium::crypto_auth_hmacsha512(unsigned char*, unsigned char const*, unsigned long,` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "IDEA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::IDEA::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::IDEA::encrypt_n(unsigned char const*, unsigned char*, unsigned long) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::IDEA::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "IDEA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Keccak_1600::Keccak_1600(unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Keccak_1600::add_data(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Keccak_1600::clear()`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::MD4::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::MD4::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::MD4::compress_n(unsigned char const*, unsigned long)`",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::MD5::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::MD5::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::MD5::compress_n(unsigned char const*, unsigned long)`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::PBKDF2::PBKDF2(Botan::MessageAuthenticationCode const&, unsigned long, std::chrono:`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::PBKDF2::derive_key(unsigned char*, unsigned long, char const*, unsigned long, unsig`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::PBKDF2::iterations() const`",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ChaCha20Poly1305_Decryption::finish(std::vector<unsigned char, Botan::secure_alloca`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ChaCha20Poly1305_Decryption::minimum_final_size() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::ChaCha20Poly1305_Decryption::output_length(unsigned long) const`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RC4::RC4(unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RC4::cipher(unsigned char const*, unsigned char*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RC4::clear()`",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RIPEMD_160::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RIPEMD_160::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RIPEMD_160::compress_n(unsigned char const*, unsigned long)`",
+   "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RSA_PrivateKey::RSA_PrivateKey(Botan::AlgorithmIdentifier const&, std::vector<unsig`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RSA_PrivateKey::RSA_PrivateKey(Botan::BigInt const&, Botan::BigInt const&, Botan::B`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::RSA_PrivateKey::RSA_PrivateKey(Botan::RandomNumberGenerator&, unsigned long, unsign`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::OAEP::OAEP(Botan::HashFunction*, Botan::HashFunction*, std::__cxx11::basic_string<c`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::OAEP::OAEP(Botan::HashFunction*, std::__cxx11::basic_string<char, std::char_traits<`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::OAEP::maximum_input_size(unsigned long) const`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::pss_encode(Botan::HashFunction&, std::vector<unsigned char, ` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545)); usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::pss_encode(Botan::HashFunction&, std::vector<unsigned char, ` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545)); usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::pss_verify(Botan::HashFunction&, std::vector<unsigned char, ` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SEED",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SEED::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SEED::encrypt_n(unsigned char const*, unsigned char*, unsigned long) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::SEED::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "SEED",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Certificate_Store_In_Memory::find_cert_by_pubkey_sha1(std::vector<unsigned char, st`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Certificate_Store_In_SQL::find_cert_by_pubkey_sha1(std::vector<unsigned char, std::`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Flatfile_Certificate_Store::find_cert_by_pubkey_sha1(std::vector<unsigned char, std`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_224::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_224::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_224::compress_n(unsigned char const*, unsigned long)`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Certificate_Store_In_Memory::find_cert_by_raw_subject_dn_sha256(std::vector<unsigne`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Certificate_Store_In_SQL::find_cert_by_raw_subject_dn_sha256(std::vector<unsigned c`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Flatfile_Certificate_Store::find_cert_by_raw_subject_dn_sha256(std::vector<unsigned`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_384::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_384::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_384::compress_n(unsigned char const*, unsigned long)`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_512::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_512::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_512::compress_digest(std::vector<unsigned long, Botan::secure_allocator<unsigne`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_512_256::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_512_256::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHA_512_256::compress_n(unsigned char const*, unsigned long)`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::SHA3_384_PKCS_ID` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::SHA3_512_PKCS_ID` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHAKE_128::SHAKE_128(unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHAKE_128::add_data(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHAKE_128::clear()`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHAKE_256::SHAKE_256(unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHAKE_256::add_data(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SHAKE_256::clear()`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM2_PrivateKey::SM2_PrivateKey(Botan::AlgorithmIdentifier const&, std::vector<unsig`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM2_PrivateKey::SM2_PrivateKey(Botan::RandomNumberGenerator&, Botan::EC_Group const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM2_PrivateKey::check_key(Botan::RandomNumberGenerator&, bool) const`",
+   "family": "SM2",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM3::SM3()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM3::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM3::clone() const`",
+   "family": "SM3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM4::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM4::clone() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::SM4::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`",
+   "family": "SM4",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Salsa20::cipher(unsigned char const*, unsigned char*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Salsa20::clear()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Salsa20::clone() const`",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Serpent",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Serpent::avx2_decrypt_8(unsigned char const*, unsigned char*) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Serpent::avx2_encrypt_8(unsigned char const*, unsigned char*) const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Serpent::clear()`",
+   "family": "Serpent",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Streebog::Streebog(unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Streebog::add_data(unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Streebog::clear()`",
+   "family": "Streebog",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Twofish::EXP_TO_POLY`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Twofish::MDS0`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Twofish::MDS1`",
+   "family": "Twofish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Whirlpool::C0`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Whirlpool::C1`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Whirlpool::C2`",
+   "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Curve25519_PrivateKey::Curve25519_PrivateKey(Botan::AlgorithmIdentifier const&, std`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Curve25519_PrivateKey::Curve25519_PrivateKey(Botan::RandomNumberGenerator&)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Curve25519_PrivateKey::Curve25519_PrivateKey(std::vector<unsigned char, Botan::secu`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_aead_xchacha20poly1305_ietf_decrypt(unsigned char*, unsigned long lo`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_aead_xchacha20poly1305_ietf_decrypt_detached(unsigned char*, unsigne`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Sodium::crypto_aead_xchacha20poly1305_ietf_encrypt(unsigned char*, unsigned long lo`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XMSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::XMSS_Parameters::XMSS_Parameters(Botan::XMSS_Parameters::xmss_algorithm_t)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::XMSS_Parameters::XMSS_Parameters(std::__cxx11::basic_string<char, std::char_traits<`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::XMSS_Parameters::xmss_id_from_string(std::__cxx11::basic_string<char, std::char_tra`",
+   "family": "XMSS",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Bcrypt_PBKDF::derive_key(unsigned char*, unsigned long, char const*, unsigned long,`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Bcrypt_PBKDF::iterations() const`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Bcrypt_PBKDF::memory_param() const`",
+   "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Scrypt::Scrypt(unsigned long, unsigned long, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Scrypt::derive_key(unsigned char*, unsigned long, char const*, unsigned long, unsig`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::Scrypt::iterations() const`",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::prime_p224()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::redc_p224(Botan::BigInt&, std::vector<unsigned long, Botan::secure_allocator<unsign`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::CurveGFp_P224::get_p() const` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::prime_p256()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::redc_p256(Botan::BigInt&, std::vector<unsigned long, Botan::secure_allocator<unsign`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::CurveGFp_P256::get_p() const` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::prime_p384()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::redc_p384(Botan::BigInt&, std::vector<unsigned long, Botan::secure_allocator<unsign`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::CurveGFp_P384::get_p() const` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::prime_p521()`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: exports `Botan::redc_p521(Botan::BigInt&, std::vector<unsigned long, Botan::secure_allocator<unsign`; usr/lib/x86_64-linux-gnu/libbotan-2.so.19.19.5: function / object `Botan::(anonymous namespace)::CurveGFp_P521::get_p() const` (debug file libbotan-2-19-dbgsym (build-id ac1028e7306d075e94d909e95248f77808fb0545))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/botan",
+ "hiding": [],
+ "input_id": "realworld/C/libbotan-2-19_2.19.5+dfsg-4_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ea6e3e42c2220f3df9fd5235872d0548f6243dedc0078fc3d4c85eb1d29ed791",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

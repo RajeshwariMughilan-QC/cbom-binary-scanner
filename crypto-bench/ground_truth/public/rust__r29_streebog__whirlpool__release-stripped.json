@@ -17,6 +17,13 @@
    "confidence": "certain",
    "evidence": "src/main.rs:2: Streebog256::digest",
    "family": "Streebog",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Streebog256::digest",
+    "file": "src/main.rs",
+    "line": 2
+   },
    "usage": "called"
   },
   {
@@ -25,11 +32,27 @@
    "confidence": "certain",
    "evidence": "src/main.rs:3: Whirlpool::digest",
    "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Whirlpool::digest",
+    "file": "src/main.rs",
+    "line": 3
+   },
    "usage": "called"
   }
  ],
  "group": "rust/r29_streebog+whirlpool",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "rust/r29_streebog+whirlpool/release-stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "streebog",

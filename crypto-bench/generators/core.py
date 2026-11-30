@@ -1,7 +1,7 @@
-"""Shared plumbing for every generator: input emission, ground-truth writing, manifest parts, hashing.
+"""Shared generator helpers: emit inputs, write ground truth and manifest parts, hash files.
 
-A generator never runs a detection tool.  It writes (a) the input, (b) a ground-truth record derived from the
-same template/recipe that produced the input, and (c) a manifest part naming the recipe and licences.
+Generators never run detection tools. Ground truth comes from the same
+recipe that produced the input.
 """
 from __future__ import annotations
 

@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: SecureRandom.getInstance(\"SHA1PRNG\")",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "SecureRandom.getInstance(\"SHA1PRNG\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:13: SecureRandom.getInstanceStrong()",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "SecureRandom.getInstanceStrong()",
+    "file": "BenchApp.java",
+    "line": 13
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p029_securerandom_sha1prng+securerandom_strong",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java11/p029_securerandom_sha1prng+securerandom_strong.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

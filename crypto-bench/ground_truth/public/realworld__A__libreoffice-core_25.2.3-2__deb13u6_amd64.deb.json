@@ -1,0 +1,191 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libreoffice-core 4:25.2.3-2+deb13u6 (stratum A: depends on a crypto library), unchanged from snapshot.debian.org (sha256 39eecbea8b6577ba...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "AES-128-ECB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: exports `comphelper::Decrypt::aes128ecb(std::vector<unsigned char, std::allocator<unsigned char> >&`; usr/lib/libreoffice/program/libmergedlo.so: function / object `comphelper::Decrypt::aes128ecb(std::vector<unsigned char, std::allocator<unsigned char> >&` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920)); usr/lib/libreoffice/program/libmergedlo.so: function / object `comphelper::Decrypt::aes128ecb(std::vector<unsigned char, std::allocator<unsigned char> >&` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: imports `argon2id_ctx`; usr/lib/libreoffice/program/libmergedlo.so: function / object `ARGON2ID_URL` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920)); usr/lib/libreoffice/program/libmergedlo.so: function / object `ARGON2ID_URL_LO` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920))",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: function / object `BlowfishCFB8CipherContext::convertWithCipherContext(com::sun::star::uno::Sequence<signed c` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920)); usr/lib/libreoffice/program/libmergedlo.so: function / object `BlowfishCFB8CipherContext::convertWithCipherContext(com::sun::star::uno::Sequence<signed c` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920)); usr/lib/libreoffice/program/libmergedlo.so: function / object `BlowfishCFB8CipherContext::finalizeCipherContextAndDispose()` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920))",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libxmlsecurity.so: function / object `ALGO_ECDSASHA1` (debug file libreoffice-core-dbgsym (build-id bab4bf299b7851e70f71de72edc1d076b7c6b088)); usr/lib/libreoffice/program/libxmlsecurity.so: function / object `ALGO_ECDSASHA256` (debug file libreoffice-core-dbgsym (build-id bab4bf299b7851e70f71de72edc1d076b7c6b088)); usr/lib/libreoffice/program/libxmlsecurity.so: function / object `ALGO_ECDSASHA512` (debug file libreoffice-core-dbgsym (build-id bab4bf299b7851e70f71de72edc1d076b7c6b088))",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: exports `oox::crypto::AgileEngine::decryptHmacKey()`; usr/lib/libreoffice/program/libmergedlo.so: exports `oox::crypto::AgileEngine::decryptHmacValue()`; usr/lib/libreoffice/program/libmergedlo.so: exports `oox::crypto::AgileEngine::encryptHmacKey()`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_digest_MD5`; usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_digest_rawMD5`; usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_digest_updateMD5`",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_digest_PBKDF2`; usr/lib/libreoffice/program/libmergedlo.so: function / object `com::sun::star::xml::crypto::KDFID::PBKDF2` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920)); usr/lib/libreoffice/program/libmergedlo.so: function / object `comphelper::GeneratePBKDF2Hash(std::basic_string_view<char16_t, std::char_traits<char16_t>` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920))",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_cipher_createARCFOUR`; usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_cipher_destroyARCFOUR`; usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_cipher_encodeARCFOUR`",
+   "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: function / object `com::sun::star::xml::crypto::KDFID::PGP_RSA_OAEP_MGF1P` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920)); usr/lib/libreoffice/program/libxmlsecurity.so: function / object `ALGO_RSASHA256` (debug file libreoffice-core-dbgsym (build-id bab4bf299b7851e70f71de72edc1d076b7c6b088))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: function / object `com::sun::star::xml::crypto::KDFID::PGP_RSA_OAEP_MGF1P` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_digest_SHA1`; usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_digest_createSHA1`; usr/lib/libreoffice/program/libmergedlo.so: imports `rtl_digest_destroySHA1`",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libmergedlo.so: exports `SvPasswordHelper::GetHashPasswordSHA256(com::sun::star::uno::Sequence<signed char>&, std::`; usr/lib/libreoffice/program/libmergedlo.so: function / object `CertificateImpl::getSHA256Thumbprint()` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920)); usr/lib/libreoffice/program/libmergedlo.so: function / object `CertificateImpl::getSHA256Thumbprint() [clone .cold]` (debug file libreoffice-core-dbgsym (build-id 4030fd3688f54d2847201b07a272baca91968920))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/libreoffice/program/libpdfiumlo.so: function / object `(anonymous namespace)::kSha384Padding` (debug file libreoffice-core-dbgsym (build-id 78165e3fa245bff0d7e3e6ce6efc2a3dbcaaff5c)); usr/lib/libreoffice/program/libpdfiumlo.so: function / object `(anonymous namespace)::sha384_process(CRYPT_sha2_context*, pdfium::span<unsigned char cons` (debug file libreoffice-core-dbgsym (build-id 78165e3fa245bff0d7e3e6ce6efc2a3dbcaaff5c)); usr/lib/libreoffice/program/libpdfiumlo.so: function / object `CRYPT_SHA384Update(CRYPT_sha2_context*, pdfium::span<unsigned char const, 1844674407370955` (debug file libreoffice-core-dbgsym (build-id 78165e3fa245bff0d7e3e6ce6efc2a3dbcaaff5c))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/libreoffice",
+ "hiding": [],
+ "input_id": "realworld/A/libreoffice-core_25.2.3-2+deb13u6_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "39eecbea8b6577ba096d8b56da3bb7b220f6493699737c705227768b70e4744f",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-A"
+ ],
+ "type": "realworld"
+}

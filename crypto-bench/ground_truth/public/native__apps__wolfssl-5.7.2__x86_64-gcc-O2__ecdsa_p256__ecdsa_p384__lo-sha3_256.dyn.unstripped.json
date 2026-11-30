@@ -1,0 +1,141 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Hash-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+   "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_ecc_make_key_ex(&g, 48, &k, ECC_SECP384R1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 48, &k, ECC_SECP384R1)",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_ecc_make_key_ex(&g, 48, &k, ECC_SECP384R1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 48, &k, ECC_SECP384R1)",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 52: address of wc_Sha3_256Hash stored in a volatile sink, never called",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of wc_Sha3_256Hash stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384__lo-sha3_256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384__lo-sha3_256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3101a805f0c9efc5ce72259b2fbf277112676aeb85bfd1877f40111cc13b7d4f",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

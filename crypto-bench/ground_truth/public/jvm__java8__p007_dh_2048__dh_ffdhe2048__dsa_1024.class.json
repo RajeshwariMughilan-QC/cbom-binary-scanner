@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: KeyPairGenerator.getInstance(\"DH\")",
    "family": "DH",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "KeyPairGenerator.getInstance(\"DH\")",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   },
@@ -26,14 +33,27 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:16: g.initialize(1024)",
    "family": "DSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "g.initialize(1024)",
+    "file": "BenchApp.java",
+    "line": 16
    },
    "usage": "called"
   }
  ],
  "group": "jvm/p007_dh_2048+dh_ffdhe2048+dsa_1024",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/p007_dh_2048+dh_ffdhe2048+dsa_1024.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

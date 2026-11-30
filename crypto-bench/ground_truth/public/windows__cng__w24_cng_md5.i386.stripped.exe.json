@@ -17,11 +17,26 @@
    "confidence": "certain",
    "evidence": "source line 4: BCRYPT_MD5_ALGORITHM",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "BCRYPT_MD5_ALGORITHM",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w24_cng_md5",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "windows/cng/w24_cng_md5.i386.stripped.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

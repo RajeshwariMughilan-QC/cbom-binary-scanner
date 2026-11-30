@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: OpenSSL::Digest.new('MD5')",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "OpenSSL::Digest.new('MD5')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb12_o_digest_md5",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb12_o_digest_md5.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c3c66624c389908cd6c60532ecb028dd3d19bf027d09a39bb53503826c86f533",
+ "split": "holdout",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new MD4Digest()",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new MD4Digest()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:15: new MD5Digest()",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new MD5Digest()",
+    "file": "BenchApp.java",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc044_bc_dig_md4+bc_dig_md5",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/bc044_bc_dig_md4+bc_dig_md5.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

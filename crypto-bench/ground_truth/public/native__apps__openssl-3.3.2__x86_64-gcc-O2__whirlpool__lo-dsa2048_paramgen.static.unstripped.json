@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,11 +117,14 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -159,6 +163,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SipHash",
@@ -167,11 +172,17 @@
   "X25519",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -199,24 +210,46 @@
    "algorithm": "Whirlpool",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_whirlpool()",
+   "evidence": "generated source line 40: EVP_whirlpool()",
    "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_whirlpool()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "DSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of DSA_generate_parameters_ex stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of DSA_generate_parameters_ex stored in a volatile sink, never called",
    "family": "DSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of DSA_generate_parameters_ex stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
    },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/whirlpool__lo-dsa2048_paramgen",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/whirlpool__lo-dsa2048_paramgen.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -225,7 +258,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "7dcfea4d5e10c66325a9261f74ccf4250649274054fe8e995e4362623316cd4f",
+ "sha256": "57796d7a4780c59f1e8a2372ddf23ea39ace5141f9c03082b2a278d2765eb815",
  "split": "public",
  "stripped": false,
  "tags": [

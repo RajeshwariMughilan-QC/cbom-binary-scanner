@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new Blake3Digest()",
    "family": "BLAKE3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new Blake3Digest()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc043_bc_dig_blake3",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java11/bc043_bc_dig_blake3.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

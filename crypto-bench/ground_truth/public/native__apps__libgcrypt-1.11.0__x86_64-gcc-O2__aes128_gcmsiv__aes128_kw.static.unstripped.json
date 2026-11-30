@@ -1,0 +1,136 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-192",
+  "AES-256",
+  "ARIA-128",
+  "ARIA-192",
+  "ARIA-256",
+  "BLAKE2b",
+  "BLAKE2s",
+  "Blowfish",
+  "CAST5",
+  "CMAC",
+  "Camellia-128",
+  "Camellia-192",
+  "Camellia-256",
+  "ChaCha20",
+  "DES",
+  "DSA",
+  "ECC",
+  "ElGamal",
+  "GMAC",
+  "GOST-R-34.11-94",
+  "GOST28147-89",
+  "HMAC",
+  "IDEA",
+  "MD4",
+  "MD5",
+  "RC2",
+  "RC4",
+  "RIPEMD-160",
+  "RSA",
+  "SEED",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "SHAKE128",
+  "SHAKE256",
+  "SM3",
+  "SM4",
+  "Salsa20",
+  "Serpent",
+  "Streebog-256",
+  "Streebog-512",
+  "Tiger",
+  "Twofish",
+  "Whirlpool",
+  "cSHAKE128",
+  "cSHAKE256"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-GCM-SIV",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 17: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_GCM_SIV",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_GCM_SIV",
+    "file": "generated source",
+    "line": 17
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-KW",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 21: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_AESWRAP",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_AESWRAP",
+    "file": "generated source",
+    "line": 21
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/aes128_gcmsiv+aes128_kw",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/aes128_gcmsiv+aes128_kw.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0d4a41512f1cbe791387716e774f6a9214ecd0aa08dd44150f31e64ff9b7f8bb",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

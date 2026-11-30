@@ -18,6 +18,13 @@
    "confidence": "certain",
    "evidence": "src/main.rs:2: ctr::Ctr64BE<aes::Aes256>",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "ctr::Ctr64BE<aes::Aes256>",
+    "file": "src/main.rs",
+    "line": 2
+   },
    "usage": "called"
   },
   {
@@ -26,11 +33,26 @@
    "confidence": "certain",
    "evidence": "src/main.rs:3: Aes256Gcm::new_from_slice",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "Aes256Gcm::new_from_slice",
+    "file": "src/main.rs",
+    "line": 3
+   },
    "usage": "called"
   }
  ],
  "group": "rust/r02_aes256ctr+aes256gcm",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "rust/r02_aes256ctr+aes256gcm/debug",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "aes",

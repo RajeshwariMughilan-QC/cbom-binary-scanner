@@ -1,0 +1,42 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:9: a.KeySize = 128",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "a.KeySize = 128",
+    "file": "Program.cs",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl12_n_aes128cbc",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl12_n_aes128cbc.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a6630f89c4d4a419d33be48f7c59a97a0f1c46d4e0e624e362f0f523ab843466",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

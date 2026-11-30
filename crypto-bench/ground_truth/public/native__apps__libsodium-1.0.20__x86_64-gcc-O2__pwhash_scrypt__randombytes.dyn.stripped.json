@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_pwhash_scryptsalsa208sha256(",
    "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "crypto_pwhash_scryptsalsa208sha256(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -27,11 +34,26 @@
    "confidence": "certain",
    "evidence": "generated source line 11: randombytes_buf(",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "randombytes_buf(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   }
  ],
  "group": "app/libsodium-1.0.20/pwhash_scrypt+randombytes",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/pwhash_scrypt+randombytes.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",

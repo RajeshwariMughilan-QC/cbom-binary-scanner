@@ -21,6 +21,13 @@
    "confidence": "certain",
    "evidence": "main.go:9: ripemd160.New()",
    "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ripemd160.New()",
+    "file": "main.go",
+    "line": 9
+   },
    "usage": "called"
   },
   {
@@ -29,11 +36,26 @@
    "confidence": "certain",
    "evidence": "main.go:10: salsa20.XORKeyStream(",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "salsa20.XORKeyStream(",
+    "file": "main.go",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "go/g33_x_ripemd160+x_salsa20",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g33_x_ripemd160+x_salsa20/go1.23/linux-amd64-cgo",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

@@ -1,0 +1,42 @@
+{
+ "categories": [
+  "containers",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "the elf input in a zip inside a tar.gz (2 deep). Built by generators/archives/gen_archives_grid.py around botan00_aesgcm.dyn.unstripped; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "file botan00_aesgcm.dyn.unstripped inside the archive: main.cpp:19: \"AES-256/GCM\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/nested/elf.nested2.tar",
+ "hiding": [],
+ "input_id": "containers/grid/elf/elf.nested2.tar.gz",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "Botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6849f11d4d7b6bd672c2de8394272627cd28451fcc9ae54a24993a793ba7ec68",
+ "split": "holdout",
+ "tags": [
+  "archive",
+  "depth-2",
+  "nested"
+ ],
+ "type": "container"
+}

@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: arctwo_set_key(&c, 16, K)",
    "family": "RC2",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "arctwo_set_key(&c, 16, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 41: blowfish_set_key(&c, 16, K)",
    "family": "Blowfish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "blowfish_set_key(&c, 16, K)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
@@ -35,11 +49,26 @@
    "confidence": "certain",
    "evidence": "generated source line 45: camellia256_set_encrypt_key(&c, K)",
    "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "camellia256_set_encrypt_key(&c, K)",
+    "file": "generated source",
+    "line": 45
+   },
    "usage": "called"
   }
  ],
  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",

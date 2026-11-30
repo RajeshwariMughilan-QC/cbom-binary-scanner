@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: arctwo_set_key(&c, 16, K)",
    "family": "RC2",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "arctwo_set_key(&c, 16, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 41: blowfish_set_key(&c, 16, K)",
    "family": "Blowfish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "blowfish_set_key(&c, 16, K)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
@@ -35,6 +49,13 @@
    "confidence": "certain",
    "evidence": "generated source line 45: camellia256_set_encrypt_key(&c, K)",
    "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "camellia256_set_encrypt_key(&c, K)",
+    "file": "generated source",
+    "line": 45
+   },
    "usage": "called"
   },
   {
@@ -43,11 +64,25 @@
    "confidence": "certain",
    "evidence": "generated source line 54: address of sha3_256_init stored in a volatile sink, never called",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of sha3_256_init stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 54
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc__lo-sha3_256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",
@@ -56,7 +91,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "8aba9b04983a164527374ec646923503cd298a85b7330ec58ed43946a96b5c58",
+ "sha256": "b78e0c2596a3e82bb391db01d6f92c7fbdac578efadcf11bfd50f065299f2b8a",
  "split": "public",
  "stripped": false,
  "tags": [

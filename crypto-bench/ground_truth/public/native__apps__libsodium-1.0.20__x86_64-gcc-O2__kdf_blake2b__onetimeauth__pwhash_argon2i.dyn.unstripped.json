@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_kdf_derive_from_key(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_kdf_derive_from_key(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_onetimeauth(",
    "family": "Poly1305",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_onetimeauth(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -35,11 +49,25 @@
    "confidence": "certain",
    "evidence": "generated source line 15: crypto_pwhash_ALG_ARGON2I13",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "crypto_pwhash_ALG_ARGON2I13",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "app/libsodium-1.0.20/kdf_blake2b+onetimeauth+pwhash_argon2i",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/kdf_blake2b+onetimeauth+pwhash_argon2i.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",

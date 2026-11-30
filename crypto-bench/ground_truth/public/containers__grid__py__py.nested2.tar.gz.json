@@ -1,0 +1,44 @@
+{
+ "categories": [
+  "containers",
+  "python-api"
+ ],
+ "derivation": "the py input in a zip inside a tar.gz (2 deep). Built by generators/archives/gen_archives_grid.py around pl00_cr_dh_modp2048.py; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "DH",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "file pl00_cr_dh_modp2048.py inside the archive: app.py:7: serialization.load_pem_parameters(",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp2048"
+   },
+   "primitive": "key-agree",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/nested/py.nested2.tar",
+ "hiding": [],
+ "input_id": "containers/grid/py/py.nested2.tar.gz",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "212db4a2a48619e4ae1eb13a534dbf49c95e06af1cad3920fb4d1faf7aa00c87",
+ "split": "public",
+ "tags": [
+  "archive",
+  "depth-2",
+  "nested"
+ ],
+ "type": "container"
+}

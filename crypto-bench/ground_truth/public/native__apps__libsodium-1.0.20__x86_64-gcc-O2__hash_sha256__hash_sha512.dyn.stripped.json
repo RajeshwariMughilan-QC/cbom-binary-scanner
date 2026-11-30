@@ -1,0 +1,75 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libsodium 1.0.20 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 7: crypto_hash_sha256(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_hash_sha256(",
+    "file": "generated source",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 11: crypto_hash_sha512(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_hash_sha512(",
+    "file": "generated source",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libsodium-1.0.20/hash_sha256+hash_sha512",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/hash_sha256+hash_sha512.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "libsodium",
+   "version": "1.0.20"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "631f21a15093c2faa2ee98af7afab4ef10bcc86330c3971229e6ea01a401ccc8",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

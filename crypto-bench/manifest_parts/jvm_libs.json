@@ -1,0 +1,780 @@
+[
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl00_cc_aescbc",
+  "id": "jvm/libs/class/jl00_cc_aescbc.class",
+  "licences": [
+   "commons-crypto 1.2.0 (Apache-2.0)",
+   "generated"
+  ],
+  "path": "jvm/libs/class/jl00_cc_aescbc.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d5d721770e625825b01c8b0e0e4d755370331578e549e9e8c7879dd7c7b62ef6",
+  "size": 1083,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl00_cc_aescbc",
+  "id": "jvm/libs/jar/jl00_cc_aescbc.jar",
+  "licences": [
+   "commons-crypto 1.2.0 (Apache-2.0)",
+   "generated"
+  ],
+  "path": "jvm/libs/jar/jl00_cc_aescbc.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92874bf7535485a4e6d44511787a4965324e88a77a39a692cad93938b2714eaf",
+  "size": 1102,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl00_cc_aescbc",
+  "id": "jvm/libs/fatjar/jl00_cc_aescbc.fat.jar",
+  "licences": [
+   "commons-crypto 1.2.0 (Apache-2.0)",
+   "generated"
+  ],
+  "path": "jvm/libs/fatjar/jl00_cc_aescbc.fat.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); fat jar (libraries unpacked inside)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2547909b6901d1c560d1efff673eb74d0b7f2714cc9394700601908e6700e8b5",
+  "size": 175961,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl01_cc_aesctr+j4_es256",
+  "id": "jvm/libs/class/jl01_cc_aesctr+j4_es256.class",
+  "licences": [
+   "commons-crypto 1.2.0 (Apache-2.0)",
+   "generated",
+   "jose4j 0.9.6 (Apache-2.0)",
+   "slf4j-api 2.0.16 (MIT)"
+  ],
+  "path": "jvm/libs/class/jl01_cc_aesctr+j4_es256.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0f8b63b7e2eb26cec7051bccbb4116a297d4319391f06a8f95dd98497ce273f8",
+  "size": 1720,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl01_cc_aesctr+j4_es256",
+  "id": "jvm/libs/jar/jl01_cc_aesctr+j4_es256.jar",
+  "licences": [
+   "commons-crypto 1.2.0 (Apache-2.0)",
+   "generated",
+   "jose4j 0.9.6 (Apache-2.0)",
+   "slf4j-api 2.0.16 (MIT)"
+  ],
+  "path": "jvm/libs/jar/jl01_cc_aesctr+j4_es256.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a1b49481ce3ab34ee54dab4f7397b17234845e54379202989f3b0d2e13f8384d",
+  "size": 1425,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl02_j4_hs256",
+  "id": "jvm/libs/class/jl02_j4_hs256.class",
+  "licences": [
+   "generated",
+   "jose4j 0.9.6 (Apache-2.0)",
+   "slf4j-api 2.0.16 (MIT)"
+  ],
+  "path": "jvm/libs/class/jl02_j4_hs256.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2d58a7647029cc56bbf7cfcdcb87ee27829fd62825a4176b53eea619500424f1",
+  "size": 814,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl02_j4_hs256",
+  "id": "jvm/libs/jar/jl02_j4_hs256.jar",
+  "licences": [
+   "generated",
+   "jose4j 0.9.6 (Apache-2.0)",
+   "slf4j-api 2.0.16 (MIT)"
+  ],
+  "path": "jvm/libs/jar/jl02_j4_hs256.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "747341cb47cf7f9e3209732e126017fc51a1f3731d4b16a23cd4c64697900545",
+  "size": 1011,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl03_j4_jwe+j4_rs256",
+  "id": "jvm/libs/class/jl03_j4_jwe+j4_rs256.class",
+  "licences": [
+   "generated",
+   "jose4j 0.9.6 (Apache-2.0)",
+   "slf4j-api 2.0.16 (MIT)"
+  ],
+  "path": "jvm/libs/class/jl03_j4_jwe+j4_rs256.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4f0cc4c13d6dd8f6fe8f99c6041c0a402efef436a778af47037720f9e89f3cc5",
+  "size": 1300,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl03_j4_jwe+j4_rs256",
+  "id": "jvm/libs/jar/jl03_j4_jwe+j4_rs256.jar",
+  "licences": [
+   "generated",
+   "jose4j 0.9.6 (Apache-2.0)",
+   "slf4j-api 2.0.16 (MIT)"
+  ],
+  "path": "jvm/libs/jar/jl03_j4_jwe+j4_rs256.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9145326cad12bd1efa92b199f8ab00522a13ce1771833d4e2a4e593905529f30",
+  "size": 1240,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl03_j4_jwe+j4_rs256",
+  "id": "jvm/libs/fatjar/jl03_j4_jwe+j4_rs256.fat.jar",
+  "licences": [
+   "generated",
+   "jose4j 0.9.6 (Apache-2.0)",
+   "slf4j-api 2.0.16 (MIT)"
+  ],
+  "path": "jvm/libs/fatjar/jl03_j4_jwe+j4_rs256.fat.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); fat jar (libraries unpacked inside)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0598b4bcb474f5a568788c1a7bc6a8b0af34f6edd040053e9c453a21023115df",
+  "size": 371627,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl04_js_aes",
+  "id": "jvm/libs/class/jl04_js_aes.class",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl04_js_aes.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3561849df40a537040a67b2cf50958171e99ac1e2f5a5353196afe4f71ed5c91",
+  "size": 825,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl04_js_aes",
+  "id": "jvm/libs/jar/jl04_js_aes.jar",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl04_js_aes.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f78431a4a1cc496b04ac57fcf6eed507b8a619cde92787d9323e4ef017075217",
+  "size": 996,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl05_js_default+js_digest_md5",
+  "id": "jvm/libs/class/jl05_js_default+js_digest_md5.class",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl05_js_default+js_digest_md5.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "06087959f1e1613f8a9c88eca2098ed7c0e8765397e190f9724e9ba9b3412a18",
+  "size": 735,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl05_js_default+js_digest_md5",
+  "id": "jvm/libs/jar/jl05_js_default+js_digest_md5.jar",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl05_js_default+js_digest_md5.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1850c9c677a74dba00cf051a844051e5fa9ebc38741c8f7f7a54477ab4905970",
+  "size": 929,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl06_js_digest_sha256",
+  "id": "jvm/libs/class/jl06_js_digest_sha256.class",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl06_js_digest_sha256.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3d7815f75c6660319a6a828cc0fcd72c606dd0801d1277aab28ba63cdaba7b98",
+  "size": 641,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl06_js_digest_sha256",
+  "id": "jvm/libs/jar/jl06_js_digest_sha256.jar",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl06_js_digest_sha256.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "245a7d448f10edf76fc43400f20c5014aa802598b81a047228f6453a964820c4",
+  "size": 887,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl06_js_digest_sha256",
+  "id": "jvm/libs/fatjar/jl06_js_digest_sha256.fat.jar",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/fatjar/jl06_js_digest_sha256.fat.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); fat jar (libraries unpacked inside)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "adee46d203dd1b03ac75037aaf12098cf05880c2f52a76daafdb15591559f9c9",
+  "size": 144661,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl07_js_strong_pw+nb_ed25519",
+  "id": "jvm/libs/class/jl07_js_strong_pw+nb_ed25519.class",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl07_js_strong_pw+nb_ed25519.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bce1f038e1fb5f11d76788adf29698e96402c78fdf65dff2d217c3770c4764b1",
+  "size": 1614,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl07_js_strong_pw+nb_ed25519",
+  "id": "jvm/libs/jar/jl07_js_strong_pw+nb_ed25519.jar",
+  "licences": [
+   "generated",
+   "jasypt 1.9.3 (Apache-2.0)",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl07_js_strong_pw+nb_ed25519.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "519efe00d23a951d6d387dc8ff6def30879722795ffa31f96885e3fa0b0a0014",
+  "size": 1271,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl08_nb_es256",
+  "id": "jvm/libs/class/jl08_nb_es256.class",
+  "licences": [
+   "generated",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl08_nb_es256.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "17fc7ceb07485b99a8011e32839a4cbd9f444d34f2e30b33547418ee17130549",
+  "size": 1436,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl08_nb_es256",
+  "id": "jvm/libs/jar/jl08_nb_es256.jar",
+  "licences": [
+   "generated",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl08_nb_es256.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "07e3d11683c2628099b3177bee75a81a45fac9bde4f5d01382d39b34bd596444",
+  "size": 1183,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl09_nb_hs256+nb_jwe",
+  "id": "jvm/libs/class/jl09_nb_hs256+nb_jwe.class",
+  "licences": [
+   "generated",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl09_nb_hs256+nb_jwe.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aa59d2ec22a916e1a90dd53fb067fbd5e83f68d016f73479570cc251f3a69b06",
+  "size": 1959,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl09_nb_hs256+nb_jwe",
+  "id": "jvm/libs/jar/jl09_nb_hs256+nb_jwe.jar",
+  "licences": [
+   "generated",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl09_nb_hs256+nb_jwe.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2f123f903f7ebf97a35f3e779745ca444bf532208bb2c781d2a15258505a9026",
+  "size": 1367,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl09_nb_hs256+nb_jwe",
+  "id": "jvm/libs/fatjar/jl09_nb_hs256+nb_jwe.fat.jar",
+  "licences": [
+   "generated",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/fatjar/jl09_nb_hs256+nb_jwe.fat.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); fat jar (libraries unpacked inside)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ee5f4b974f2900c4750648d3d1ccfb66d9b2864a2b1de3ae959875f9e04cb7cb",
+  "size": 811510,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl10_nb_rs256",
+  "id": "jvm/libs/class/jl10_nb_rs256.class",
+  "licences": [
+   "generated",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl10_nb_rs256.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "553101f9d4166fe8f1f008651b544538d351c2c8aff9057e1303c0d6d09e57da",
+  "size": 1329,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl10_nb_rs256",
+  "id": "jvm/libs/jar/jl10_nb_rs256.jar",
+  "licences": [
+   "generated",
+   "nimbus-jose-jwt 9.41.2 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl10_nb_rs256.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "31e602199090d1d484a4a73e41f6ad4c5829a21091f553023dba1718d187f9c2",
+  "size": 1154,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl11_sp_argon2+sp_bcrypt",
+  "id": "jvm/libs/class/jl11_sp_argon2+sp_bcrypt.class",
+  "licences": [
+   "bcprov-jdk18on 1.80 (MIT)",
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl11_sp_argon2+sp_bcrypt.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8cd8656f21da14d296a4fe1e9e0662de9d27070ebb8458711ad10c1fb23eff83",
+  "size": 842,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl11_sp_argon2+sp_bcrypt",
+  "id": "jvm/libs/jar/jl11_sp_argon2+sp_bcrypt.jar",
+  "licences": [
+   "bcprov-jdk18on 1.80 (MIT)",
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl11_sp_argon2+sp_bcrypt.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4fd554f7b40cebce769a171d930eb83c11f47e9c1f17bc201bbd082c54e072d3",
+  "size": 962,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl12_sp_pbkdf2",
+  "id": "jvm/libs/class/jl12_sp_pbkdf2.class",
+  "licences": [
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl12_sp_pbkdf2.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6476e051fc3e2887271ce4096104042e77117eb16a9d3dfe7e9915f87dc73354",
+  "size": 735,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl12_sp_pbkdf2",
+  "id": "jvm/libs/jar/jl12_sp_pbkdf2.jar",
+  "licences": [
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl12_sp_pbkdf2.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "54f4d7c11474e051e4b38a86de51ec4f6b8214efe2c374adf050007d9166c0cd",
+  "size": 918,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl12_sp_pbkdf2",
+  "id": "jvm/libs/fatjar/jl12_sp_pbkdf2.fat.jar",
+  "licences": [
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/fatjar/jl12_sp_pbkdf2.fat.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); fat jar (libraries unpacked inside)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "234406459a326926d8c7d4050d007601a2a97a5cb5a49aad3c2ec061ce67387b",
+  "size": 174348,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl13_sp_scrypt+sp_standard",
+  "id": "jvm/libs/class/jl13_sp_scrypt+sp_standard.class",
+  "licences": [
+   "bcprov-jdk18on 1.80 (MIT)",
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl13_sp_scrypt+sp_standard.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9863548b847534f08d4b5ba9628dbbe337d10cd0f7fbfe18f4908bc25454a8f5",
+  "size": 1060,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl13_sp_scrypt+sp_standard",
+  "id": "jvm/libs/jar/jl13_sp_scrypt+sp_standard.jar",
+  "licences": [
+   "bcprov-jdk18on 1.80 (MIT)",
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl13_sp_scrypt+sp_standard.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ae6f5336859785858c59031d0e1ed169190c24524e41a691c1b631c7e533be4c",
+  "size": 1025,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl14_sp_stronger",
+  "id": "jvm/libs/class/jl14_sp_stronger.class",
+  "licences": [
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl14_sp_stronger.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "25a3b439e2935f5ac9b8c0f61dba366739a8fccda31bff4692ab2220b0b72c1e",
+  "size": 797,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl14_sp_stronger",
+  "id": "jvm/libs/jar/jl14_sp_stronger.jar",
+  "licences": [
+   "commons-logging 1.3.4 (Apache-2.0)",
+   "generated",
+   "spring-security-crypto 6.3.4 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl14_sp_stronger.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fc1e387f817e5af00b7055ab20b27334cb258ecebb8bb4187ae3e8c3c1e3e4ed",
+  "size": 936,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl15_tk_aesgcm+tk_aessiv",
+  "id": "jvm/libs/class/jl15_tk_aesgcm+tk_aessiv.class",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl15_tk_aesgcm+tk_aessiv.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "af5a122f7cae637c02bc0ab0bad855b9bb336ae69e7719966fea7b8c32f878d4",
+  "size": 1169,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl15_tk_aesgcm+tk_aessiv",
+  "id": "jvm/libs/jar/jl15_tk_aesgcm+tk_aessiv.jar",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl15_tk_aesgcm+tk_aessiv.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1be51c6e160f93ed586d6a55019ea880acc4f60be2a8820dd2b9ec6a5002d7f6",
+  "size": 1092,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl15_tk_aesgcm+tk_aessiv",
+  "id": "jvm/libs/fatjar/jl15_tk_aesgcm+tk_aessiv.fat.jar",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/fatjar/jl15_tk_aesgcm+tk_aessiv.fat.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); fat jar (libraries unpacked inside)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ca229e18d474c48a637c918345a920f6c1279875c401242f223e5fddbf110e8c",
+  "size": 4629593,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl16_tk_ecdsa",
+  "id": "jvm/libs/class/jl16_tk_ecdsa.class",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl16_tk_ecdsa.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2d8bd547f7b2b30fec6a1d1230292384d7279f30484c84e9a87bad5e82313ffc",
+  "size": 979,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl16_tk_ecdsa",
+  "id": "jvm/libs/jar/jl16_tk_ecdsa.jar",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl16_tk_ecdsa.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dcbf71b1c43bc11e00d97bfeb2a78bcef14eb6ad0360884e3ba945fcd7d8c320",
+  "size": 1022,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl17_tk_ed25519+tk_hmac",
+  "id": "jvm/libs/class/jl17_tk_ed25519+tk_hmac.class",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl17_tk_ed25519+tk_hmac.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "09c4f68b830328863b71646429fc670471f8986b5a45bddcd4f234eeffd5d6f3",
+  "size": 1141,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl17_tk_ed25519+tk_hmac",
+  "id": "jvm/libs/jar/jl17_tk_ed25519+tk_hmac.jar",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl17_tk_ed25519+tk_hmac.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0ce3c592e64e19b8415155a736d9296413fec8cd4359e96a91e1e50b8e313d76",
+  "size": 1100,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl18_tk_hpke",
+  "id": "jvm/libs/class/jl18_tk_hpke.class",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl18_tk_hpke.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f71db823a1c93722ef94f2cfad6bdf9bf20e335a36db3f7bd5827bfac4c96c8a",
+  "size": 1098,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl18_tk_hpke",
+  "id": "jvm/libs/jar/jl18_tk_hpke.jar",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl18_tk_hpke.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ea8f65c7be7278183df7187e7f874813ed4eb234647bb2c0cbd9a6647c25b6db",
+  "size": 1070,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl18_tk_hpke",
+  "id": "jvm/libs/fatjar/jl18_tk_hpke.fat.jar",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/fatjar/jl18_tk_hpke.fat.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); fat jar (libraries unpacked inside)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "53b102f78fe6b359fadf263bb91ebb98db730f8c51e095ad506979da46c5d3b0",
+  "size": 4629571,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl19_tk_xchacha",
+  "id": "jvm/libs/class/jl19_tk_xchacha.class",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/class/jl19_tk_xchacha.class",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ea3514872a54ff5da83fff11169a8df51586285b2b19ca758b4e1ab3d493d7be",
+  "size": 976,
+  "type": "jvm"
+ },
+ {
+  "generator": "jvm_libs",
+  "group": "jvmlib/jl19_tk_xchacha",
+  "id": "jvm/libs/jar/jl19_tk_xchacha.jar",
+  "licences": [
+   "generated",
+   "tink 1.15.0 (Apache-2.0)"
+  ],
+  "path": "jvm/libs/jar/jl19_tk_xchacha.jar",
+  "recipe": "generators/jvm/gen_jvm_libs.py (javac --release 17, javac 21.0.7; run before emission); jar",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f8a0b16f76dbfcf206e1e9918ed04aa71afc8c4a9b0c1471e25d463e7c581120",
+  "size": 1025,
+  "type": "jvm"
+ }
+]

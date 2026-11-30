@@ -1,0 +1,75 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-128",
+  "AES-192",
+  "AES-256",
+  "Blum-Blum-Shub",
+  "DES",
+  "Fortuna",
+  "HMAC",
+  "MD5",
+  "OS-RNG",
+  "PBKDF1",
+  "PBKDF2",
+  "RC2",
+  "RC4",
+  "SHA-1",
+  "SHA-2",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHA1PRNG",
+  "SecureRandom",
+  "Yarrow"
+ ],
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line. The libraries are inside the jar: their other algorithms are present, not scored.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:9: d.setAlgorithm(\"SHA-256\")",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "d.setAlgorithm(\"SHA-256\")",
+    "file": "BenchApp.java",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl06_js_digest_sha256",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "jvm/libs/fatjar/jl06_js_digest_sha256.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "Jasypt",
+   "version": "1.9.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "adee46d203dd1b03ac75037aaf12098cf05880c2f52a76daafdb15591559f9c9",
+ "split": "public",
+ "tags": [
+  "fatjar",
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

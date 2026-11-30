@@ -17,11 +17,20 @@
    "confidence": "certain",
    "evidence": "generated custom salsa20 implementation (constants inlined); main() runs it on a fixed input",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
    "usage": "called"
   }
  ],
  "group": "adv/salsa20_inlined",
+ "hiding": [
+  "T7-hand-written"
+ ],
  "input_id": "adversarial/custom/salsa20/inlined/gcc-O2",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -1,0 +1,59 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Ed448",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: EVP_PKEY_ED448",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_ED448",
+    "file": "generated source",
+    "line": 39
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/ed448",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ed448.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d16d42b43c19b4876d90165b842e00b9e520c64bf6fa50bd6c4632dbac338e8e",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

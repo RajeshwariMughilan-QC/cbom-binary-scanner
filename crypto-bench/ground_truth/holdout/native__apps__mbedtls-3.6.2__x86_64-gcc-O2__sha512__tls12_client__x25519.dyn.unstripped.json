@@ -1,0 +1,104 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: mbedtls_sha512(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_sha512(",
+    "file": "generated source",
+    "line": 39
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: mbedtls_ssl_conf_min_tls_version(&c, MBEDTLS_SSL_VERSION_TLS1_2)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "mbedtls_ssl_conf_min_tls_version(&c, MBEDTLS_SSL_VERSION_TLS1_2)",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 49: mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
+    "file": "generated source",
+    "line": 49
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 49: mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
+   "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
+    "file": "generated source",
+    "line": 49
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fb845aeca37fb5eed71662f6f93c04955105cd5bcc5748401fd80d30016d8df2",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

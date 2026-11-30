@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -68,9 +72,16 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -80,6 +91,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -88,11 +106,26 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_rsa_set_padding(&r, MBEDTLS_RSA_PKCS_V21, MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/rsa2048_oaep_sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/rsa2048_oaep_sha256.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

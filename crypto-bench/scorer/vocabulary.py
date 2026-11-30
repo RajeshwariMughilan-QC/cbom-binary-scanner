@@ -50,6 +50,11 @@ def _freeze(d: Dict[str, Any]) -> tuple:
     return tuple(sorted((str(k), v) for k, v in d.items()))
 
 
+def gt_version() -> str:
+    """There is one answer key (DECISIONS D17); kept so reports can still name it."""
+    return "current"
+
+
 class Vocabulary:
     def __init__(self, algorithms_path: Optional[Path] = None, categories_path: Optional[Path] = None):
         base = Path(__file__).resolve().parent.parent / "vocabulary"

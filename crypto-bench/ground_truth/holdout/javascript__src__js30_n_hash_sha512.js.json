@@ -1,0 +1,41 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-512",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: createHash('sha512')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "createHash('sha512')",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js30_n_hash_sha512",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js30_n_hash_sha512.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c6ca5a51781a9cfd76926c61c9515ce9e92cc5eebf398eccab4ad24516777bf9",
+ "split": "holdout",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

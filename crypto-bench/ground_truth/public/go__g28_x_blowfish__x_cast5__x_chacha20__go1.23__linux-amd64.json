@@ -21,6 +21,13 @@
    "confidence": "certain",
    "evidence": "main.go:10: blowfish.NewCipher(",
    "family": "Blowfish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "blowfish.NewCipher(",
+    "file": "main.go",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -29,6 +36,13 @@
    "confidence": "certain",
    "evidence": "main.go:11: cast5.NewCipher(",
    "family": "CAST5",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "cast5.NewCipher(",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -37,11 +51,26 @@
    "confidence": "certain",
    "evidence": "main.go:12: chacha20.NewUnauthenticatedCipher(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "chacha20.NewUnauthenticatedCipher(",
+    "file": "main.go",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "go/g28_x_blowfish+x_cast5+x_chacha20",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g28_x_blowfish+x_cast5+x_chacha20/go1.23/linux-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

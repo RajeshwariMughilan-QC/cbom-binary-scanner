@@ -17,7 +17,11 @@
  "derivation": "Crypto-free library (negative): contains no cryptographic algorithm.",
  "findings": [],
  "group": "lib/sqlite-3.46.1",
+ "hiding": [],
  "input_id": "native/libs/sqlite-3.46.1/x86_64-gcc-O2/libsqlite3.so.stripped",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [
   {
    "name": "sqlite",

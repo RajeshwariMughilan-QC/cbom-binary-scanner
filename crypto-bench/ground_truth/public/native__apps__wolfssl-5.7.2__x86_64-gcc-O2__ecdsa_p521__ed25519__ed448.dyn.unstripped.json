@@ -1,0 +1,122 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp521r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Hash-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+   "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_ed25519_make_key(",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ed25519_make_key(",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: wc_ed448_make_key(",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ed448_make_key(",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/ecdsa_p521+ed25519+ed448",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "490a1049bc02eb9849f5e9257402d946c35c374e3761a6b25076b3ed83536184",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

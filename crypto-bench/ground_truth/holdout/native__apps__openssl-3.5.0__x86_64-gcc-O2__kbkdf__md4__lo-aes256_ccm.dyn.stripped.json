@@ -17,29 +17,58 @@
    "algorithm": "KBKDF",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_KDF_fetch(NULL, \"KBKDF\"",
+   "evidence": "generated source line 40: EVP_KDF_fetch(NULL, \"KBKDF\"",
    "family": "KBKDF",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_KDF_fetch(NULL, \"KBKDF\"",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "MD4",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_md4()",
+   "evidence": "generated source line 44: EVP_md4()",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md4()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-CCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_aes_256_ccm stored in a volatile sink, never called",
+   "evidence": "generated source line 52: address of EVP_aes_256_ccm stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_256_ccm stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.5.0/kbkdf+md4__lo-aes256_ccm",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ccm.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +77,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "4497ae57d7c7aa3bae1770982eef256b182a8673253f9ba8b27f8d20246d3695",
+ "sha256": "02efe995ba3a8d2a6b5b889c6d9fab3c3e1a4d51ba58c4d8e11f9c2b5effd67d",
  "split": "holdout",
  "stripped": true,
  "tags": [

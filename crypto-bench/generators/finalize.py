@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Assigns the blind split (20% holdout, stratified by input type, drawn on whole recipe groups) and writes manifest.json.
+"""Assign the holdout split (20%, by input type, whole recipe groups) and write manifest.json.
 
-The split is a pure function of (group name, type): sha1 ordering, so it is reproducible and independent of any tool.
-Ground truth of holdout inputs moves to ground_truth/holdout/ (kept out of tool-tuning workflows by convention, spec rule 7).
+The split is a pure function of (group, type) via sha1, so it is
+reproducible. Holdout ground truth moves to ground_truth/holdout/.
 """
 import hashlib
+import os
 import json
 import sys
 from collections import defaultdict
@@ -36,6 +37,11 @@ def forced_public():
     return set(json.loads(f.read_text(encoding="utf-8"))) if f.exists() else set()
 
 
+# The holdout draw (DECISIONS D17): v1 was read while diagnosing on 2026-10-19, so it is no longer blind; v2 re-draws
+# it after the 2026-11-17/18 gap-filling (GAPS.md step 14).
+HOLDOUT_SEED = "holdout-v2"
+
+
 def split(recs):
     fp = forced_public()
     by_type = defaultdict(lambda: defaultdict(list))
@@ -45,7 +51,7 @@ def split(recs):
     for t, groups in by_type.items():
         total = sum(len(v) for v in groups.values())
         target = round(total * HOLDOUT_FRACTION)
-        order = sorted((g for g in groups if g not in fp), key=lambda g: hashlib.sha1(("holdout-v1|" + t + "|" + g).encode()).hexdigest())
+        order = sorted((g for g in groups if g not in fp), key=lambda g: hashlib.sha1((HOLDOUT_SEED + "|" + t + "|" + g).encode()).hexdigest())
         got = 0
         for g in order:
             if got >= target:
@@ -56,11 +62,22 @@ def split(recs):
                 continue
             holdout.update(groups[g])
             got += n
+    # one source built as several input types (ELF + Mach-O + PE, script + its C extension) is one group across types:
+    # those groups are drawn as a set of their own -- the same seeded hash, 20 % of them (at least one) to the holdout --
+    # so a group never straddles the split and every type keeps holdout inputs
+    members, types_of = defaultdict(list), defaultdict(set)
+    for iid, (r, f) in recs.items():
+        members[r["group"]].append(iid)
+        types_of[r["group"]].add(r["type"])
+    multi = sorted((g for g in members if len(types_of[g]) > 1 and g not in fp), key=lambda g: hashlib.sha1((HOLDOUT_SEED + "|multi|" + g).encode()).hexdigest())
+    take = set(multi[:max(1, round(len(multi) * HOLDOUT_FRACTION))]) if multi else set()
+    for g in multi:
+        (holdout.update if g in take else holdout.difference_update)(members[g])
     return holdout
 
 
 def prune_orphans(recs, force=False):
-    """ground truth without a manifest part AND without an input file is a leftover of an interrupted generator run: delete it"""
+    """Delete ground truth with no manifest part and no input file (from an interrupted run)."""
     parts = set()
     for p in (ROOT / "manifest_parts").glob("*.json"):
         parts |= {x["id"] for x in json.loads(p.read_text(encoding="utf-8"))}
@@ -112,6 +129,11 @@ def main():
            "negative": neg}, "sources": sources, "inputs": inputs}
     (ROOT / "manifest.json").write_text(json.dumps(man, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(f"manifest: {n} inputs, holdout {man['counts']['holdout']} ({100 * man['counts']['holdout'] / max(n, 1):.1f}%), negatives {neg} ({100 * neg / max(n, 1):.1f}%)")
+    # derived answer-key fields (layers, hiding, primitive, importance, source_location): schema.json, DECISIONS D1
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "tools" / "annotate_answer_key.py"), "--dir", str(GT)], check=True)
+    if "BENCH_GT_DIR" not in os.environ:          # not during `runner.py verify` rebuilds
+        subprocess.run([sys.executable, str(ROOT / "tools" / "answer_key_sources.py")], check=True)
 
 
 if __name__ == "__main__":

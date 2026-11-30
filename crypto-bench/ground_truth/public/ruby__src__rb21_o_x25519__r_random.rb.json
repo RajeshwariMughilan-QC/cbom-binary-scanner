@@ -1,0 +1,55 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: generate_key('X25519')",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "generate_key('X25519')",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "OS-RNG",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: SecureRandom.random_bytes(32)",
+   "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "SecureRandom.random_bytes(32)",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb21_o_x25519+r_random",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb21_o_x25519+r_random.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "28330cd1f4da626de474938caa4c1ad320e9a2759a30e7d7aeab7b7b02737182",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

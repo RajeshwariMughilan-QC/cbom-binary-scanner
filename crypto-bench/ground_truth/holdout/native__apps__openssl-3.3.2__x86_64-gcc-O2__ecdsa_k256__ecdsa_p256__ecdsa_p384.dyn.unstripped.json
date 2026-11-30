@@ -1,0 +1,143 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/ecdsa_k256+ecdsa_p256+ecdsa_p384",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "81f35f28428a40bf790e53783aab73f1c82d43b908df08f5bd3ed2bf808b4c1a",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

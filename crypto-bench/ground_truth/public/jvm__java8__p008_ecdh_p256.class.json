@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: KeyAgreement.getInstance(\"ECDH\")",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "KeyAgreement.getInstance(\"ECDH\")",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   },
@@ -26,11 +33,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: KeyAgreement.getInstance(\"ECDH\")",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "KeyAgreement.getInstance(\"ECDH\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p008_ecdh_p256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/p008_ecdh_p256.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -10,9 +10,11 @@
    "confidence": "certain",
    "evidence": "known_hosts built from the first three .pub files, hashed with ssh-keygen -H",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 1024
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -21,9 +23,11 @@
    "confidence": "certain",
    "evidence": "known_hosts built from the first three .pub files, hashed with ssh-keygen -H",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 2048
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -32,9 +36,11 @@
    "confidence": "certain",
    "evidence": "known_hosts built from the first three .pub files, hashed with ssh-keygen -H",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 3072
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -43,14 +49,20 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -H hashes host names with HMAC-SHA1 (OpenSSH manual)",
    "family": "HMAC",
+   "importance": "should_find",
    "params": {
     "hash": "SHA-1"
    },
+   "primitive": "mac",
    "usage": "present"
   }
  ],
  "group": "sshkey/known_hosts",
+ "hiding": [],
  "input_id": "keys/ssh/known_hosts_hashed",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

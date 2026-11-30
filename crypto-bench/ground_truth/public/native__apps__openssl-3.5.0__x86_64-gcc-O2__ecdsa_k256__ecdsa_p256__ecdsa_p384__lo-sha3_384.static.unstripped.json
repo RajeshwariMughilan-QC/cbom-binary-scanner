@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,8 +117,10 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "ML-DSA-44",
@@ -127,6 +130,7 @@
   "ML-KEM-512",
   "ML-KEM-768",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -177,6 +181,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SecP256r1MLKEM768",
@@ -188,11 +193,17 @@
   "X25519MLKEM768",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -220,10 +231,17 @@
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -231,18 +249,32 @@
    "algorithm": "secp256k1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
    },
    "usage": "called"
   },
@@ -250,18 +282,32 @@
    "algorithm": "secp256r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 90: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
    },
    "usage": "called"
   },
@@ -269,21 +315,43 @@
    "algorithm": "secp384r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 90: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA3-384",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 99: address of EVP_sha3_384 stored in a volatile sink, never called",
+   "evidence": "generated source line 52: address of EVP_sha3_384 stored in a volatile sink, never called",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_sha3_384 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.5.0/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-sha3_384",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-sha3_384.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -292,7 +360,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "123b87dcafa5336a60fd4675e25f10e542405113fa0c1d53aa645c3cb95efa15",
+ "sha256": "8d55cfd8cb92742e18a2975adf78e9dc3d4e32298d2c6d9aecfc4a13887ae09c",
  "split": "public",
  "stripped": false,
  "tags": [

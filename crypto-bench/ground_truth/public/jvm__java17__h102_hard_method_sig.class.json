@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getInstance(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "getInstance(",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -23,14 +30,27 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getInstance(",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "getInstance(",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   }
  ],
  "group": "jvm/h102_hard_method_sig",
+ "hiding": [
+  "T2-wrapper"
+ ],
  "input_id": "jvm/java17/h102_hard_method_sig.class",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

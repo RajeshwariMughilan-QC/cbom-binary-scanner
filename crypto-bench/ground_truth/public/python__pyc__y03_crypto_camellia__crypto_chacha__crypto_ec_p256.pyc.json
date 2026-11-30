@@ -10,8 +10,15 @@
    "confidence": "certain",
    "evidence": "app.py:5: algorithms.Camellia(",
    "family": "Camellia",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "algorithms.Camellia(",
+    "file": "app.py",
+    "line": 5
    },
    "usage": "called"
   },
@@ -21,6 +28,13 @@
    "confidence": "certain",
    "evidence": "app.py:6: ChaCha20Poly1305(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "ChaCha20Poly1305(",
+    "file": "app.py",
+    "line": 6
+   },
    "usage": "called"
   },
   {
@@ -29,8 +43,15 @@
    "confidence": "certain",
    "evidence": "app.py:7: ec.SECP256R1()",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ec.SECP256R1()",
+    "file": "app.py",
+    "line": 7
    },
    "usage": "called"
   },
@@ -40,11 +61,24 @@
    "confidence": "certain",
    "evidence": "app.py:7: ec.SECP256R1()",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ec.SECP256R1()",
+    "file": "app.py",
+    "line": 7
+   },
    "usage": "called"
   }
  ],
  "group": "py/y03_crypto_camellia+crypto_chacha+crypto_ec_p256",
+ "hiding": [
+  "T9-compiled-only"
+ ],
  "input_id": "python/pyc/y03_crypto_camellia+crypto_chacha+crypto_ec_p256.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "cryptography",

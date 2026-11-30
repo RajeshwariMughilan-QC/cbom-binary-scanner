@@ -73,8 +73,15 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -84,6 +91,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -92,6 +106,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 32, &k, ECC_SECP256R1)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -100,8 +121,15 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_ecc_make_key_ex(&g, 48, &k, ECC_SECP384R1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 48, &k, ECC_SECP384R1)",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "called"
   },
@@ -111,11 +139,26 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_ecc_make_key_ex(&g, 48, &k, ECC_SECP384R1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 48, &k, ECC_SECP384R1)",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/wolfssl-5.7.2/ecdsa_p256+ecdsa_p384",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p256+ecdsa_p384.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",

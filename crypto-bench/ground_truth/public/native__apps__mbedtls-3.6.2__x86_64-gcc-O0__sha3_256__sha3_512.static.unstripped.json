@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -66,21 +70,43 @@
    "algorithm": "SHA3-256",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_sha3(",
+   "evidence": "generated source line 36: mbedtls_sha3(",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_sha3(",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA3-512",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_sha3(",
+   "evidence": "generated source line 36: mbedtls_sha3(",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_sha3(",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/sha3_256+sha3_512.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -89,7 +115,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "3a4709ccf49459011d3a87095a8d265f8a345a09bb5c424968ff36839780511a",
+ "sha256": "a0f3701206a7667207f33a1f7e14e56f6c2c377b5ffa61833f3d12d206003a85",
  "split": "public",
  "stripped": false,
  "tags": [

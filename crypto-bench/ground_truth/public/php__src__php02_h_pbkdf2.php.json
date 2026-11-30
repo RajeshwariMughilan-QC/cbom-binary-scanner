@@ -1,0 +1,58 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: hash_pbkdf2('sha256'",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "hash_pbkdf2('sha256'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: hash_pbkdf2('sha256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hash_pbkdf2('sha256'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php02_h_pbkdf2",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php02_h_pbkdf2.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0867a496388861ccdb5affc8d48ec94ee7603388173ee2cf0bdd5904d5e7f2cb",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

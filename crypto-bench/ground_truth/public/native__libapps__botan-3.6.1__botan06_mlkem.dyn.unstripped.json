@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:19: ML_KEM_Mode::ML_KEM_768",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "ML_KEM_Mode::ML_KEM_768",
+    "file": "main.cpp",
+    "line": 19
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/botan/botan06_mlkem",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/botan-3.6.1/botan06_mlkem.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a2bda876b147af8bce5dae19d8a90d3d750b18cc2d623cf029b74671f046218a",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

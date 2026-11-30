@@ -17,21 +17,42 @@
    "algorithm": "SM4-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sm4_cbc()",
+   "evidence": "generated source line 43: EVP_sm4_cbc()",
    "family": "SM4",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_sm4_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "TLS-1.2",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: SSL_CTX_set_min_proto_version(c, TLS1_2_VERSION)",
+   "evidence": "generated source line 47: SSL_CTX_set_min_proto_version(c, TLS1_2_VERSION)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SSL_CTX_set_min_proto_version(c, TLS1_2_VERSION)",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.3.2/sm4_cbc+tls12_client",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/sm4_cbc+tls12_client.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

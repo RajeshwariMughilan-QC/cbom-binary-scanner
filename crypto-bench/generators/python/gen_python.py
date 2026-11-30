@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Python inputs (spec 5.9): scripts, .pyc, PyInstaller and Nuitka executables using hashlib, hmac, ssl, cryptography, pycryptodome.
-Runs in WSL with a venv at /root/bpy (pip: cryptography, pycryptodome, pyinstaller, nuitka)."""
+"""Python inputs (spec 5.9): scripts, .pyc, PyInstaller and Nuitka builds.
+
+Uses hashlib, hmac, ssl, cryptography and pycryptodome. Runs in WSL with
+the venv at /root/bpy."""
 import json
 import os
 import py_compile

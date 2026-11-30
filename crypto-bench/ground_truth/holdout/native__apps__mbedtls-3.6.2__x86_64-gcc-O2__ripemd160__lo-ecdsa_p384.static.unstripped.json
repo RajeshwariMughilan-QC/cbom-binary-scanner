@@ -1,0 +1,162 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "AES-KW",
+  "ARIA",
+  "CMAC",
+  "CTR-DRBG",
+  "Camellia",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "EC-JPAKE",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC-DRBG",
+  "LMS",
+  "MD5",
+  "PBKDF2",
+  "Poly1305",
+  "RIPEMD-160",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "X25519",
+  "X448",
+  "brainpoolP256r1",
+  "brainpoolP384r1",
+  "brainpoolP512r1",
+  "secp192k1",
+  "secp192r1",
+  "secp224k1",
+  "secp224r1",
+  "secp256k1",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 36: mbedtls_ripemd160(",
+   "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_ripemd160(",
+    "file": "generated source",
+    "line": 36
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 43: address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 43: address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 43: address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/ripemd160__lo-ecdsa_p384",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "cdb15a13b00d886afb028c4d3c39e27dfc303facd44372e78b6a37c0f11b4811",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "linked-only-variant",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

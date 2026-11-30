@@ -1,0 +1,27 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Hand-written JavaScript with no cryptography.",
+ "findings": [],
+ "group": "neg/js_hello_world",
+ "hiding": [],
+ "input_id": "negatives/javascript/hello_world.ts",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "64280ae5d6c19ec58f0aa1fce149f06a30a45a27be6dacc7cd6ad0201d836b7e",
+ "split": "public",
+ "tags": [
+  "javascript",
+  "no-crypto",
+  "typescript"
+ ],
+ "type": "negative"
+}

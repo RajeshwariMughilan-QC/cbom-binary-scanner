@@ -1,0 +1,74 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_aes_256_cbc()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: EVP_aes_256_ccm()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_ccm()",
+    "file": "generated source",
+    "line": 47
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/aes256_cbc+aes256_ccm",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O0/aes256_cbc+aes256_ccm.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "89b1a7845c62663403ef13648cf8cb963bdc0192ffb54f152a96921805f9361e",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -17,32 +17,60 @@
    "algorithm": "AES-256-KW",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_256_wrap()",
+   "evidence": "generated source line 43: EVP_aes_256_wrap()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_wrap()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-XTS",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_256_xts()",
+   "evidence": "generated source line 47: EVP_aes_256_xts()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_xts()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "RSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of RSA_generate_key_ex stored in a volatile sink, never called",
+   "evidence": "generated source line 55: address of RSA_generate_key_ex stored in a volatile sink, never called",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "address of RSA_generate_key_ex stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 55
    },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/aes256_wrap+aes256_xts__lo-rsa1024_keygen",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_wrap+aes256_xts__lo-rsa1024_keygen.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -51,7 +79,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "a16250bc9351345045fb401d7d0e11957c6bd9907991d220f9cd8cf2011c7f68",
+ "sha256": "1ccbb8d223c3f6147a0255bec65bf48ba2b1ac54d434c569dcbbc710c33979be",
  "split": "public",
  "stripped": false,
  "tags": [

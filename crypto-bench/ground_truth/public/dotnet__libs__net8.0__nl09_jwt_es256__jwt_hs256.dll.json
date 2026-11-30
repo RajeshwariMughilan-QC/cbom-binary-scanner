@@ -1,0 +1,83 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:11: SecurityAlgorithms.EcdsaSha256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "SecurityAlgorithms.EcdsaSha256",
+    "file": "Program.cs",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:11: SecurityAlgorithms.EcdsaSha256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "SecurityAlgorithms.EcdsaSha256",
+    "file": "Program.cs",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:12: SecurityAlgorithms.HmacSha256",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "SecurityAlgorithms.HmacSha256",
+    "file": "Program.cs",
+    "line": 12
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl09_jwt_es256+jwt_hs256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl09_jwt_es256+jwt_hs256.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "System.IdentityModel.Tokens.Jwt",
+   "version": "8.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d1f671f0a826c6facee50fed49123fc8cac854c3ed12fbcc60ad4d819460817f",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

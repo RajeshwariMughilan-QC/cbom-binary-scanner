@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: MessageDigest.getInstance(\"SHA-512\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "MessageDigest.getInstance(\"SHA-512\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -23,6 +30,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:13: MessageDigest.getInstance(\"SHA-512/256\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "MessageDigest.getInstance(\"SHA-512/256\")",
+    "file": "BenchApp.java",
+    "line": 13
+   },
    "usage": "called"
   },
   {
@@ -31,6 +45,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:16: SecretKeyFactory.getInstance(\"PBEWithMD5AndDES\")",
    "family": "PBKDF1",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "SecretKeyFactory.getInstance(\"PBEWithMD5AndDES\")",
+    "file": "BenchApp.java",
+    "line": 16
+   },
    "usage": "called"
   },
   {
@@ -39,6 +60,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:16: SecretKeyFactory.getInstance(\"PBEWithMD5AndDES\")",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "SecretKeyFactory.getInstance(\"PBEWithMD5AndDES\")",
+    "file": "BenchApp.java",
+    "line": 16
+   },
    "usage": "called"
   },
   {
@@ -47,11 +75,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:16: SecretKeyFactory.getInstance(\"PBEWithMD5AndDES\")",
    "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "SecretKeyFactory.getInstance(\"PBEWithMD5AndDES\")",
+    "file": "BenchApp.java",
+    "line": 16
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p022_md_sha_512+md_sha_512_256+pbe_md5_des",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/p022_md_sha_512+md_sha_512_256+pbe_md5_des.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

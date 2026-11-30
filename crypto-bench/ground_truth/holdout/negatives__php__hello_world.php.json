@@ -1,0 +1,26 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Hand-written PHP with no cryptography.",
+ "findings": [],
+ "group": "neg/php_hello_world",
+ "hiding": [],
+ "input_id": "negatives/php/hello_world.php",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "2a4abe8aac1c4acebf07d0340bcd2e6cbf0f9cf43634064477627679228068ea",
+ "split": "holdout",
+ "tags": [
+  "no-crypto",
+  "php"
+ ],
+ "type": "negative"
+}

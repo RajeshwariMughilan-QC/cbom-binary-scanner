@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new TigerDigest()",
    "family": "Tiger",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new TigerDigest()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc050_bc_dig_tiger",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java11/bc050_bc_dig_tiger.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

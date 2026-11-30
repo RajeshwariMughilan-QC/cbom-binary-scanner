@@ -10,14 +10,27 @@
    "confidence": "certain",
    "evidence": "app.py:4: algorithms.TripleDES(",
    "family": "3DES",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "algorithms.TripleDES(",
+    "file": "app.py",
+    "line": 4
    },
    "usage": "called"
   }
  ],
  "group": "py/y00_crypto_3des_cbc",
+ "hiding": [
+  "T9-compiled-only"
+ ],
  "input_id": "python/pyc/y00_crypto_3des_cbc.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "cryptography",

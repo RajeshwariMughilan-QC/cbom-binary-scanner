@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_kdf_derive_from_key(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_kdf_derive_from_key(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_onetimeauth(",
    "family": "Poly1305",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_onetimeauth(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -35,6 +49,13 @@
    "confidence": "certain",
    "evidence": "generated source line 15: crypto_pwhash_ALG_ARGON2I13",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "crypto_pwhash_ALG_ARGON2I13",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   },
   {
@@ -43,11 +64,25 @@
    "confidence": "certain",
    "evidence": "generated source line 24: address of crypto_scalarmult_curve25519_base stored in a volatile sink, never called",
    "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of crypto_scalarmult_curve25519_base stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 24
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libsodium-1.0.20/kdf_blake2b+onetimeauth+pwhash_argon2i__lo-scalarmult_x25519",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/kdf_blake2b+onetimeauth+pwhash_argon2i__lo-scalarmult_x25519.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",
@@ -56,7 +91,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "4253c76b617da3f3d568e59f8bb944b59c56102096c41ede48ec23acc13ee2ab",
+ "sha256": "0f5e676bc4a9ac508ab96f5ffd6e31e07efc5fea7a402f5809603f0399a95bf2",
  "split": "public",
  "stripped": false,
  "tags": [

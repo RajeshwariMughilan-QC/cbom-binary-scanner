@@ -17,10 +17,17 @@
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_hmac(EVP_sha256())",
+   "evidence": "generated source line 46: ossl_hmac(EVP_sha256())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha256())",
+    "file": "generated source",
+    "line": 46
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_hmac(EVP_sha256())",
+   "evidence": "generated source line 46: ossl_hmac(EVP_sha256())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha256())",
+    "file": "generated source",
+    "line": 46
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_hmac(EVP_sha512())",
+   "evidence": "generated source line 50: ossl_hmac(EVP_sha512())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha512())",
+    "file": "generated source",
+    "line": 50
    },
    "usage": "called"
   },
@@ -47,21 +68,42 @@
    "algorithm": "SHA-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_hmac(EVP_sha512())",
+   "evidence": "generated source line 50: ossl_hmac(EVP_sha512())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha512())",
+    "file": "generated source",
+    "line": 50
+   },
    "usage": "called"
   },
   {
    "algorithm": "IDEA-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_idea_cbc()",
+   "evidence": "generated source line 54: EVP_idea_cbc()",
    "family": "IDEA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_idea_cbc()",
+    "file": "generated source",
+    "line": 54
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/hmac_sha256+hmac_sha512+idea_cbc",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/hmac_sha256+hmac_sha512+idea_cbc.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

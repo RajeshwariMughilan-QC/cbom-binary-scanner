@@ -73,6 +73,8 @@ def aggregate(outcomes: Iterable[InputOutcome]) -> Dict[str, Any]:
                     "version_accuracy": ratio(sum(x.lib_version_ok for x in m), sum(x.lib_expected for x in m))},
         "weakness": prf(sum(x.weak_tp for x in m), sum(x.weak_fp for x in m), sum(x.weak_fn for x in m)),
         "unmapped_findings": sum(len(x.unmapped) for x in m),
+        "non_crypto_findings": sum(1 for x in m for u in x.out_of_scope if u.startswith("non-crypto:")),
+        "crypto_no_algorithm_findings": sum(1 for x in m for u in x.out_of_scope if u.startswith("crypto-no-algorithm:")),
         "ignored_findings": sum(len(x.ignored) for x in m),
         "runtime_median_s": percentile([o.duration_s for o in outs if o.duration_s is not None], 0.5),
         "runtime_p95_s": percentile([o.duration_s for o in outs if o.duration_s is not None], 0.95),

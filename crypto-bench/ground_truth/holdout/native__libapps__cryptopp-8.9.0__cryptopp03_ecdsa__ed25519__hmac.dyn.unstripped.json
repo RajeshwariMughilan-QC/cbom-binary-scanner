@@ -1,0 +1,108 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:21: CryptoPP::ASN1::secp256r1()",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "CryptoPP::ASN1::secp256r1()",
+    "file": "main.cpp",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:21: CryptoPP::ASN1::secp256r1()",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoPP::ASN1::secp256r1()",
+    "file": "main.cpp",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:22: CryptoPP::ed25519::Signer",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "CryptoPP::ed25519::Signer",
+    "file": "main.cpp",
+    "line": 22
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:23: HMAC<CryptoPP::SHA256>",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "HMAC<CryptoPP::SHA256>",
+    "file": "main.cpp",
+    "line": 23
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/cryptopp/cryptopp03_ecdsa+ed25519+hmac",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/cryptopp-8.9.0/cryptopp03_ecdsa+ed25519+hmac.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Crypto++",
+   "version": "8.9.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "968718808793a2464fd420033d6344e1ae2473294c1ede8609e8208d5514e8c0",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

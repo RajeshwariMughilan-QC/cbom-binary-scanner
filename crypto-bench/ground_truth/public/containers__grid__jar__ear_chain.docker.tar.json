@@ -1,0 +1,70 @@
+{
+ "categories": [
+  "containers",
+  "jvm-api"
+ ],
+ "derivation": "docker-save image -> tar.gz -> EAR -> WAR -> JAR (5 deep). Built by generators/archives/gen_archives_grid.py around jl01_cc_aesctr+j4_es256.jar; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "file jl01_cc_aesctr+j4_es256.jar inside the archive: BenchApp.java:15: getCipherInstance(\"AES/CTR/NoPadding\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "file jl01_cc_aesctr+j4_es256.jar inside the archive: BenchApp.java:16: EllipticCurves.P256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "file jl01_cc_aesctr+j4_es256.jar inside the archive: BenchApp.java:16: EllipticCurves.P256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/docker-save/ear_chain.docker",
+ "hiding": [],
+ "input_id": "containers/grid/jar/ear_chain.docker.tar",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "Apache Commons Crypto",
+   "version": "1.2.0"
+  },
+  {
+   "name": "jose4j",
+   "version": "0.9.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1a1903a5cdd26d2fd2018bfff412e4534433ceadbd38d417b7855f023e1940d3",
+ "split": "public",
+ "tags": [
+  "archive",
+  "depth-5",
+  "docker",
+  "docker-save",
+  "nested"
+ ],
+ "type": "container"
+}

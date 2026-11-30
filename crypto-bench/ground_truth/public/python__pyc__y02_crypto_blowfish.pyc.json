@@ -10,14 +10,27 @@
    "confidence": "certain",
    "evidence": "app.py:4: algorithms.Blowfish(",
    "family": "Blowfish",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "algorithms.Blowfish(",
+    "file": "app.py",
+    "line": 4
    },
    "usage": "called"
   }
  ],
  "group": "py/y02_crypto_blowfish",
+ "hiding": [
+  "T9-compiled-only"
+ ],
  "input_id": "python/pyc/y02_crypto_blowfish.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "cryptography",

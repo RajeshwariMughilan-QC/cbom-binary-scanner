@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -116,21 +124,44 @@
    "algorithm": "SHA-224",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha224()",
+   "evidence": "generated source line 40: EVP_sha224()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha224()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-256",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_sha256()",
+   "evidence": "generated source line 44: EVP_sha256()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha256()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/sha224+sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/sha224+sha256.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -139,7 +170,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "c5ed2ce9ebd5d60ca83ed6752c96e5d0ef28e5acadae8211ac289fa61f889f89",
+ "sha256": "c6b2a90094833b4a3d7a4365ecf1c31231d39195afca2826eb4370d0c7fc97c8",
  "split": "public",
  "stripped": true,
  "tags": [

@@ -17,21 +17,42 @@
    "algorithm": "SHA3-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_sha3(",
+   "evidence": "generated source line 36: mbedtls_sha3(",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_sha3(",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA3-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_sha3(",
+   "evidence": "generated source line 36: mbedtls_sha3(",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_sha3(",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/sha3_256+sha3_512",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/sha3_256+sha3_512.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "7973eaa89af0e0cffcaaec34541b11768ee26aee98aa7ab9d50b3a782b7ea1d6",
+ "sha256": "ff5112a395d2566450c1f3ac6742a48b78bce803f6f6d06e2ebfae5baf8638d9",
  "split": "public",
  "stripped": false,
  "tags": [

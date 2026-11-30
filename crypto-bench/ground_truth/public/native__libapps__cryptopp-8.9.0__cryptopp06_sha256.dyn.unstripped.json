@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:21: CryptoPP::SHA256().CalculateDigest(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoPP::SHA256().CalculateDigest(",
+    "file": "main.cpp",
+    "line": 21
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/cryptopp/cryptopp06_sha256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/cryptopp-8.9.0/cryptopp06_sha256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Crypto++",
+   "version": "8.9.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "be4651f205863da3427f0f8d9a1b46aab8cb3d702662196d272433dc0edfd067",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

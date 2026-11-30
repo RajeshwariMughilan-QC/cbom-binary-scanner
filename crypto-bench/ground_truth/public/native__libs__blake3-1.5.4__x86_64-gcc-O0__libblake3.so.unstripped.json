@@ -23,11 +23,20 @@
    "confidence": "certain",
    "evidence": "BLAKE3 reference C implementation: blake3.h (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "BLAKE3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   }
  ],
  "group": "lib/blake3-1.5.4",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/libs/blake3-1.5.4/x86_64-gcc-O0/libblake3.so.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "BLAKE3",

@@ -1,0 +1,108 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: gnutls_hmac_fast(GNUTLS_MAC_SHA256",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "gnutls_hmac_fast(GNUTLS_MAC_SHA256",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: gnutls_hmac_fast(GNUTLS_MAC_SHA256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "gnutls_hmac_fast(GNUTLS_MAC_SHA256",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:10: GNUTLS_DIG_MD5",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GNUTLS_DIG_MD5",
+    "file": "main.c",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:11: gnutls_pbkdf2(GNUTLS_MAC_SHA256",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "gnutls_pbkdf2(GNUTLS_MAC_SHA256",
+    "file": "main.c",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/gnutls/gnutls03_hmac+md5+pbkdf2",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/gnutls-3.8.3/gnutls03_hmac+md5+pbkdf2.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "GnuTLS",
+   "version": "3.8.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "edd443033518ffe90d80047c2aba6d62defeb721d3d55c8e563b20c004ec293a",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -19,8 +19,15 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 1024, 65537)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 1024, 65537)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -30,6 +37,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 1024, 65537)",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 1024, 65537)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -38,14 +52,29 @@
    "confidence": "certain",
    "evidence": "generated source line 45: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 2048, 65537)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 2048, 65537)",
+    "file": "generated source",
+    "line": 45
    },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/rsa1024_keygen+rsa2048_keygen",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

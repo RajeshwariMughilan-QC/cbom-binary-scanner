@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "go": "go1.26.8",
+  "goarch": "amd64",
+  "goos": "linux",
+  "stripped": false
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates, built and run; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.go:10: sha3.Sum256(",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha3.Sum256(",
+    "file": "main.go",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "golib/gl06_g_sha3",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "go/libs/gl06_g_sha3.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Go standard library",
+   "version": "go1.26.8"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ecfea17e2477724d66c7cec1569590085b74ec5f6d31534973620b616c7de46f",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "amd64",
+  "linux",
+  "static-link",
+  "trimpath",
+  "unstripped"
+ ],
+ "type": "go"
+}

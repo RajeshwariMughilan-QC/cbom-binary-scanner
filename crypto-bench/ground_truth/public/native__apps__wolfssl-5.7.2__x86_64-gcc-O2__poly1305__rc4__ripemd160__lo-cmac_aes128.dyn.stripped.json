@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_Poly1305SetKey(",
    "family": "Poly1305",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "wc_Poly1305SetKey(",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_Arc4SetKey(&a, K, 16)",
    "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "wc_Arc4SetKey(&a, K, 16)",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
@@ -35,6 +49,13 @@
    "confidence": "certain",
    "evidence": "generated source line 48: wc_InitRipeMd(&r)",
    "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_InitRipeMd(&r)",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   },
   {
@@ -43,14 +64,29 @@
    "confidence": "certain",
    "evidence": "generated source line 57: address of wc_InitCmac stored in a volatile sink, never called",
    "family": "CMAC",
+   "importance": "should_find",
    "params": {
     "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "address of wc_InitCmac stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 57
    },
    "usage": "linked_only"
   }
  ],
  "group": "app/wolfssl-5.7.2/poly1305+rc4+ripemd160__lo-cmac_aes128",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/poly1305+rc4+ripemd160__lo-cmac_aes128.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",
@@ -59,7 +95,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "f1f8574e2acf75a6466821fb95bd2d2eec26a8e6340c055edc327fc7239fa50e",
+ "sha256": "1690a17d23dcc56f6e473c6bbf33b05435159db314e70be62b5d72bc90720584",
  "split": "public",
  "stripped": true,
  "tags": [

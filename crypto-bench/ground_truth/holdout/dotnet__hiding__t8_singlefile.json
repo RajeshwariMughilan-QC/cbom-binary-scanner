@@ -1,0 +1,95 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) published as a framework-dependent single-file executable (linux-x64); the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "same calls as dotnet/hiding/t1_plain.dll (transformed)",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/hiding_ref",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "dotnet/hiding/t8_singlefile",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "28779cf23e63ad72b7a3c4c11eff55575f6430152c5074d72e409e5179d3fba8",
+ "split": "holdout",
+ "tags": [
+  "managed",
+  "net10.0",
+  "singlefile"
+ ],
+ "type": "dotnet"
+}

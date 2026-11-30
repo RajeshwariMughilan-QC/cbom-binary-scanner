@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -66,29 +70,58 @@
    "algorithm": "DH-ffdhe2048",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 40: MBEDTLS_DHM_RFC7919_FFDHE2048_P_BIN",
+   "evidence": "generated source line 37: MBEDTLS_DHM_RFC7919_FFDHE2048_P_BIN",
    "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "MBEDTLS_DHM_RFC7919_FFDHE2048_P_BIN",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
    "algorithm": "DH-modp2048",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 46: MBEDTLS_DHM_RFC3526_MODP_2048_P_BIN",
+   "evidence": "generated source line 43: MBEDTLS_DHM_RFC3526_MODP_2048_P_BIN",
    "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "MBEDTLS_DHM_RFC3526_MODP_2048_P_BIN",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "DTLS",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 51: MBEDTLS_SSL_TRANSPORT_DATAGRAM",
+   "evidence": "generated source line 48: MBEDTLS_SSL_TRANSPORT_DATAGRAM",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "MBEDTLS_SSL_TRANSPORT_DATAGRAM",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/dh_ffdhe2048+dh_modp2048+dtls_client",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/dh_ffdhe2048+dh_modp2048+dtls_client.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

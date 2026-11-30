@@ -1,0 +1,78 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "The program packaged as a .gem (lib/cbapp.rb + bin/cbapp); the program's calls are expected.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:7: Digest::SHA256.hexdigest(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Digest::SHA256.hexdigest(",
+    "file": "lib/cbapp.rb",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:8: Digest::SHA512.hexdigest(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Digest::SHA512.hexdigest(",
+    "file": "lib/cbapp.rb",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:9: 'ES256'",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "'ES256'",
+    "file": "lib/cbapp.rb",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb03_d_sha256+d_sha512+j_es256",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "ruby/gem/rb03_d_sha256+d_sha512+j_es256.gem",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "jwt",
+   "version": "3.3.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fb2ce70bb73020065c435e0a4365b6b283f037801998168948236dfde8cec050",
+ "split": "holdout",
+ "tags": [
+  "gem"
+ ],
+ "type": "ruby"
+}

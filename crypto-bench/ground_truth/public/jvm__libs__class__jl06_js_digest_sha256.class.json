@@ -1,0 +1,46 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:9: d.setAlgorithm(\"SHA-256\")",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "d.setAlgorithm(\"SHA-256\")",
+    "file": "BenchApp.java",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl06_js_digest_sha256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/class/jl06_js_digest_sha256.class",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Jasypt",
+   "version": "1.9.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3d7815f75c6660319a6a828cc0fcd72c606dd0801d1277aab28ba63cdaba7b98",
+ "split": "public",
+ "tags": [
+  "class",
+  "release-17"
+ ],
+ "type": "jvm"
+}

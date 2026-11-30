@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Go programs (spec 5.5): stdlib crypto/* and golang.org/x/crypto, built with Go 1.15/1.18/1.21/1.23/1.26,
-with and without -ldflags "-s -w" and -trimpath, CGO on/off, GOOS linux/windows/darwin, GOARCH amd64/arm64.
-Runs in WSL; toolchains are the official tarballs in /root/gos (tools/install_go.sh)."""
+"""Go inputs (spec 5.5). Runs in WSL with toolchains in /root/gos (tools/install_go.sh).
+
+stdlib crypto and golang.org/x/crypto, built with Go 1.15/1.18/1.21/1.23/1.26,
+with/without `-s -w` and `-trimpath`, CGO on/off, linux/windows/darwin, amd64/arm64."""
 import json
 import os
 import re

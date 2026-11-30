@@ -21,8 +21,15 @@
    "confidence": "certain",
    "evidence": "main.go:10: hmac.New(md5.New",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "MD5"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "hmac.New(md5.New",
+    "file": "main.go",
+    "line": 10
    },
    "usage": "called"
   },
@@ -32,6 +39,13 @@
    "confidence": "certain",
    "evidence": "main.go:10: hmac.New(md5.New",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hmac.New(md5.New",
+    "file": "main.go",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -40,8 +54,15 @@
    "confidence": "certain",
    "evidence": "main.go:11: hmac.New(sha1.New",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "hmac.New(sha1.New",
+    "file": "main.go",
+    "line": 11
    },
    "usage": "called"
   },
@@ -51,11 +72,26 @@
    "confidence": "certain",
    "evidence": "main.go:11: hmac.New(sha1.New",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hmac.New(sha1.New",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   }
  ],
  "group": "go/g09_hmac_md5+hmac_sha1",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g09_hmac_md5+hmac_sha1/go1.23/linux-amd64-cgo",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

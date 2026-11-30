@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,8 +117,10 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "ML-DSA-44",
@@ -127,6 +130,7 @@
   "ML-KEM-512",
   "ML-KEM-768",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -177,6 +181,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SecP256r1MLKEM768",
@@ -188,11 +193,17 @@
   "X25519MLKEM768",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -218,10 +229,17 @@
    "algorithm": "HMAC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_hmac(EVP_sha256())",
+   "evidence": "generated source line 46: ossl_hmac(EVP_sha256())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha256())",
+    "file": "generated source",
+    "line": 46
    },
    "usage": "called"
   },
@@ -229,18 +247,32 @@
    "algorithm": "SHA-256",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_hmac(EVP_sha256())",
+   "evidence": "generated source line 46: ossl_hmac(EVP_sha256())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha256())",
+    "file": "generated source",
+    "line": 46
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_hmac(EVP_sha512())",
+   "evidence": "generated source line 50: ossl_hmac(EVP_sha512())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha512())",
+    "file": "generated source",
+    "line": 50
    },
    "usage": "called"
   },
@@ -248,21 +280,44 @@
    "algorithm": "SHA-512",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_hmac(EVP_sha512())",
+   "evidence": "generated source line 50: ossl_hmac(EVP_sha512())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha512())",
+    "file": "generated source",
+    "line": 50
+   },
    "usage": "called"
   },
   {
    "algorithm": "IDEA-CBC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_idea_cbc()",
+   "evidence": "generated source line 54: EVP_idea_cbc()",
    "family": "IDEA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_idea_cbc()",
+    "file": "generated source",
+    "line": 54
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/hmac_sha256+hmac_sha512+idea_cbc",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O0/hmac_sha256+hmac_sha512+idea_cbc.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -271,7 +326,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "42f270276607135c9b6fddca28b3b984a3cfc39fc1855587c56677d725306ea4",
+ "sha256": "3f93bdef3da10446afb4c8191ba1d251d09ff8c0252ce0189ecd634f7821495d",
  "split": "public",
  "stripped": true,
  "tags": [

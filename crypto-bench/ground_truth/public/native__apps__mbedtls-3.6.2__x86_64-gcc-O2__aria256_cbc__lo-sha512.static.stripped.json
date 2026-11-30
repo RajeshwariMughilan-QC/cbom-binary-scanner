@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -64,21 +68,44 @@
    "algorithm": "ARIA-256-CBC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_aria_setkey_enc(&c, K, 256)",
+   "evidence": "generated source line 36: mbedtls_aria_setkey_enc(&c, K, 256)",
    "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aria_setkey_enc(&c, K, 256)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 47: address of mbedtls_sha512 stored in a volatile sink, never called",
+   "evidence": "generated source line 44: address of mbedtls_sha512 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of mbedtls_sha512 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/mbedtls-3.6.2/aria256_cbc__lo-sha512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -87,7 +114,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "70ac28c513898bf9403a0f64a55dd8c572120997f7c10c807183b2ab74648152",
+ "sha256": "a66d93722feebd3b37d55a21f22d6bbc8d3c07405f0180a13d366550ca650439",
  "split": "public",
  "stripped": true,
  "tags": [

@@ -17,13 +17,27 @@
    "algorithm": "SHAKE256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_shake256()",
+   "evidence": "generated source line 40: EVP_shake256()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_shake256()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/shake256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/shake256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

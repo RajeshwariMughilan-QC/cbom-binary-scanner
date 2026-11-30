@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getInstance(",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "getInstance(",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   },
@@ -26,11 +33,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getInstance(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "getInstance(",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/h105_hard_properties_mac",
+ "hiding": [
+  "T3-runtime-name"
+ ],
  "input_id": "jvm/java8/h105_hard_properties_mac.class",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -1,0 +1,60 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_aes_128_cbc()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libressl-3.9.2/aes128_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/aes128_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3847ad17c84bdb90829e37dfb3a4262916799a0c8fefbb832ce8263d549f9190",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

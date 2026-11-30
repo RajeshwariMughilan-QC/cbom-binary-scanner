@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "The program packaged as a .gem (lib/cbapp.rb + bin/cbapp); the program's calls are expected.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:5: PasswordHash.argon2id(",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PasswordHash.argon2id(",
+    "file": "lib/cbapp.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb06_n_argon2",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "ruby/gem/rb06_n_argon2.gem",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "rbnacl",
+   "version": "7.1.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2b1ba86c51752d255172581cc8990319ef3ba7a38d38d6c148f3aead709d18a2",
+ "split": "public",
+ "tags": [
+  "gem"
+ ],
+ "type": "ruby"
+}

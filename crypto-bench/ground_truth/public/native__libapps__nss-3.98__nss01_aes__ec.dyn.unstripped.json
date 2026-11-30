@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:15: PK11_KeyGen(s, CKM_AES_CBC, NULL, 32",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "PK11_KeyGen(s, CKM_AES_CBC, NULL, 32",
+    "file": "main.c",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:16: SEC_OID_ANSIX962_EC_PRIME256V1",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "SEC_OID_ANSIX962_EC_PRIME256V1",
+    "file": "main.c",
+    "line": 16
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/nss/nss01_aes+ec",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/nss-3.98/nss01_aes+ec.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "NSS",
+   "version": "3.98"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ac4a2f7c91aabc1af84606a02cde6ac2a6836086a9ad63df1eaafa73b68d1efc",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

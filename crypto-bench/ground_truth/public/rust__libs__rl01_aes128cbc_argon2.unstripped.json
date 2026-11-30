@@ -1,0 +1,81 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "profile": "release",
+  "rustc": "rustc 1.86.0 (05f9846f8 2025-03-31)",
+  "strip": false
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates, built against the pinned crates and run; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/rl01_aes128cbc_argon2.rs:8: cbc::Encryptor::<aes::Aes128>",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "cbc::Encryptor::<aes::Aes128>",
+    "file": "src/bin/rl01_aes128cbc_argon2.rs",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/rl01_aes128cbc_argon2.rs:9: Argon2::default()",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "Argon2::default()",
+    "file": "src/bin/rl01_aes128cbc_argon2.rs",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rslib/rl01_aes128cbc_argon2",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "rust/libs/rl01_aes128cbc_argon2.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "aes",
+   "version": "0.8.4"
+  },
+  {
+   "name": "argon2",
+   "version": "0.5.3"
+  },
+  {
+   "name": "cbc",
+   "version": "0.1.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f1f9c751f3f4c1590dfcb99c2b1bffb1d5e4d0fff9bb50c28274d1e02d90731b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "release",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "rust"
+}

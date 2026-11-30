@@ -17,10 +17,17 @@
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_hmac(EVP_sha1())",
+   "evidence": "generated source line 34: ossl_hmac(EVP_sha1())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha1())",
+    "file": "generated source",
+    "line": 34
    },
    "usage": "called"
   },
@@ -28,21 +35,43 @@
    "algorithm": "SHA-1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_hmac(EVP_sha1())",
+   "evidence": "generated source line 34: ossl_hmac(EVP_sha1())",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha1())",
+    "file": "generated source",
+    "line": 34
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-CCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of EVP_aes_256_ccm stored in a volatile sink, never called",
+   "evidence": "generated source line 41: address of EVP_aes_256_ccm stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_256_ccm stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/hmac_sha1__lo-aes256_ccm",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/hmac_sha1__lo-aes256_ccm.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -51,7 +80,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "de59a0d07944e0de2ee33e5d7bd0265be7ab28930bab65cd363d316af4cf8312",
+ "sha256": "3488f21d129a25631f0d91565e0579239155589d7fede0fb65b6713dac6a8e12",
  "split": "public",
  "stripped": true,
  "tags": [

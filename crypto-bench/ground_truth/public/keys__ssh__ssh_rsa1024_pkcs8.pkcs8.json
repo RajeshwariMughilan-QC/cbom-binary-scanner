@@ -10,14 +10,20 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -t rsa -b 1024",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 1024
    },
+   "primitive": "pke",
    "usage": "present"
   }
  ],
  "group": "sshkey/ssh_rsa1024_pkcs8",
+ "hiding": [],
  "input_id": "keys/ssh/ssh_rsa1024_pkcs8.pkcs8",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

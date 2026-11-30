@@ -17,21 +17,42 @@
    "algorithm": "AES-128-OCB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_128_ocb()",
+   "evidence": "generated source line 43: EVP_aes_128_ocb()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_ocb()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-OFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_128_ofb()",
+   "evidence": "generated source line 47: EVP_aes_128_ofb()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_ofb()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/aes128_ocb+aes128_ofb",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/aes128_ocb+aes128_ofb.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "7f057bd08aaac66299ff09199d41c96b93fe8c4c5f817927f74554fb53834ef9",
+ "sha256": "8b2ff2769d37fde2041f55ca31da11075ad94aa421ce47be3c8d2e1baad4a964",
  "split": "public",
  "stripped": false,
  "tags": [

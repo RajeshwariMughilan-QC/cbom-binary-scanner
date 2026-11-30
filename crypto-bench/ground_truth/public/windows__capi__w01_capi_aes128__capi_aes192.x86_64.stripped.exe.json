@@ -17,6 +17,13 @@
    "confidence": "certain",
    "evidence": "source line 4: CALG_AES_128",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CALG_AES_128",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -25,11 +32,26 @@
    "confidence": "certain",
    "evidence": "source line 5: CALG_AES_192",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CALG_AES_192",
+    "file": "generated source",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w01_capi_aes128+capi_aes192",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "windows/capi/w01_capi_aes128+capi_aes192.x86_64.stripped.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

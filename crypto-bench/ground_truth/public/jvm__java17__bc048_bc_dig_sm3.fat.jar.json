@@ -70,11 +70,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new SM3Digest()",
    "family": "SM3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new SM3Digest()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc048_bc_dig_sm3",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
  "input_id": "jvm/java17/bc048_bc_dig_sm3.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

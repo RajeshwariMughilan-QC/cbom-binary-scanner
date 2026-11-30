@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_sign_keypair(",
    "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "crypto_sign_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_stream_chacha20_xor(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "crypto_stream_chacha20_xor(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -35,11 +49,25 @@
    "confidence": "certain",
    "evidence": "generated source line 15: crypto_stream_salsa20_xor(",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "crypto_stream_salsa20_xor(",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "app/libsodium-1.0.20/sign_ed25519+stream_chacha20+stream_salsa20",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-clang-O2/sign_ed25519+stream_chacha20+stream_salsa20.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",

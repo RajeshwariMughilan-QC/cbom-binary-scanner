@@ -1,0 +1,91 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libargon2-1 0~20190702+dfsg-4+b2 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 a54a6640be69c29c...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "Argon2i",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libargon2.so.1: exports `argon2i_ctx`; usr/lib/x86_64-linux-gnu/libargon2.so.1: exports `argon2i_hash_encoded`; usr/lib/x86_64-linux-gnu/libargon2.so.1: exports `argon2i_hash_raw`",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libargon2.so.1: exports `argon2id_ctx`; usr/lib/x86_64-linux-gnu/libargon2.so.1: exports `argon2id_hash_encoded`; usr/lib/x86_64-linux-gnu/libargon2.so.1: exports `argon2id_hash_raw`",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libargon2.so.1: function / object `blake2b` (debug file libargon2-1-dbgsym (build-id a7a59ce4082e30439c98d17a040f77590c210c48)); usr/lib/x86_64-linux-gnu/libargon2.so.1: function / object `blake2b_compress` (debug file libargon2-1-dbgsym (build-id a7a59ce4082e30439c98d17a040f77590c210c48)); usr/lib/x86_64-linux-gnu/libargon2.so.1: function / object `blake2b_final` (debug file libargon2-1-dbgsym (build-id a7a59ce4082e30439c98d17a040f77590c210c48))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/argon2",
+ "hiding": [],
+ "input_id": "realworld/C/libargon2-1_0~20190702+dfsg-4+b2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a54a6640be69c29c1e43b14ee464484a6f20e33fe73200c02949cfeb03228547",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

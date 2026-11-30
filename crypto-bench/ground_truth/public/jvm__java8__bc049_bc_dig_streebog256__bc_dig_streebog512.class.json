@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new GOST3411_2012_256Digest()",
    "family": "Streebog",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new GOST3411_2012_256Digest()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:15: new GOST3411_2012_512Digest()",
    "family": "Streebog",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new GOST3411_2012_512Digest()",
+    "file": "BenchApp.java",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc049_bc_dig_streebog256+bc_dig_streebog512",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/bc049_bc_dig_streebog256+bc_dig_streebog512.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

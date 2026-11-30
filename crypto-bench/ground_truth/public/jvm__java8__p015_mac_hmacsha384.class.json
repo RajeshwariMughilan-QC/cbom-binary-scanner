@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: Mac.getInstance(\"HmacSHA384\")",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-384"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "Mac.getInstance(\"HmacSHA384\")",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   },
@@ -26,11 +33,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: Mac.getInstance(\"HmacSHA384\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Mac.getInstance(\"HmacSHA384\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p015_mac_hmacsha384",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/p015_mac_hmacsha384.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

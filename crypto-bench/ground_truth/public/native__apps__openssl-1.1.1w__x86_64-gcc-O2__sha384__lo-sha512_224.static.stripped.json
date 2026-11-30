@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -166,21 +173,44 @@
    "algorithm": "SHA-384",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha384()",
+   "evidence": "generated source line 40: EVP_sha384()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha384()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512/224",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of EVP_sha512_224 stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of EVP_sha512_224 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_sha512_224 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/sha384__lo-sha512_224",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/sha384__lo-sha512_224.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -189,7 +219,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "85f81bd4abb4bbcdc7b7e7a734fde0d9af5fad97a285d1220ec7b2bccc9f81e6",
+ "sha256": "9890e08d3c436e3a3e8358627550b0e192862527d064c3cf6fad1495fb1a75f7",
  "split": "public",
  "stripped": true,
  "tags": [

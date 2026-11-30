@@ -1,0 +1,96 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) reading algorithm names and sizes from config.json at run time (both in one .gem); the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "config.json: cipher=aes-256-gcm",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "config.json: rsa_bits=2048, oaep_md=sha256",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "config.json: curve=prime256v1, sign=SHA256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "config.json: hashes=[SHA256]",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "config.json: hashes=[MD5]",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "config.json: kem=ML-KEM-768",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "usage": "called"
+  }
+ ],
+ "group": "rb/hiding_ref",
+ "hiding": [
+  "T12-stacked",
+  "T3-runtime-name",
+  "T8-packed-frozen"
+ ],
+ "input_id": "ruby/hiding/t3_config.gem",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bc95fef506d00fc543ca8476179cf7b6e84d093a178113f441763a46f10874ef",
+ "split": "public",
+ "tags": [
+  "gem",
+  "runtime-config"
+ ],
+ "type": "ruby"
+}

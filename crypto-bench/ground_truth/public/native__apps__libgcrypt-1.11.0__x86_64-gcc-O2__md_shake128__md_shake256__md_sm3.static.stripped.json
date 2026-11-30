@@ -76,29 +76,59 @@
    "algorithm": "SHAKE128",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_MD_SHAKE128",
+   "evidence": "generated source line 12: GCRY_MD_SHAKE128",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MD_SHAKE128",
+    "file": "generated source",
+    "line": 12
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHAKE256",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_MD_SHAKE256",
+   "evidence": "generated source line 16: GCRY_MD_SHAKE256",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MD_SHAKE256",
+    "file": "generated source",
+    "line": 16
+   },
    "usage": "called"
   },
   {
    "algorithm": "SM3",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 31: GCRY_MD_SM3",
+   "evidence": "generated source line 20: GCRY_MD_SM3",
    "family": "SM3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MD_SM3",
+    "file": "generated source",
+    "line": 20
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/md_shake128+md_shake256+md_sm3",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/md_shake128+md_shake256+md_sm3.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

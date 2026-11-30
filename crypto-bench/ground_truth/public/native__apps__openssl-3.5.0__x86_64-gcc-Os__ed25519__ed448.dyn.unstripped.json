@@ -1,0 +1,74 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "Os"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-Os). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: EVP_PKEY_ED25519",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_ED25519",
+    "file": "generated source",
+    "line": 39
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_PKEY_ED448",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_ED448",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/ed25519+ed448",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-Os/ed25519+ed448.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "261b287c66ada3c044de387371f251b2dc1e66985dd8323125dff83c6b5c37b8",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "Os",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

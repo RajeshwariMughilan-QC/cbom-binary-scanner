@@ -1,0 +1,65 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: algorithm: 'RS256'",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "algorithm: 'RS256'",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: algorithm: 'RS256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm: 'RS256'",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js22_jw_rs256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js22_jw_rs256.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jsonwebtoken",
+   "version": "9.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "db363ede3c09311967bec7807722bbf8d7b7ea2a0ed890e33ae0403b98b9b3d0",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

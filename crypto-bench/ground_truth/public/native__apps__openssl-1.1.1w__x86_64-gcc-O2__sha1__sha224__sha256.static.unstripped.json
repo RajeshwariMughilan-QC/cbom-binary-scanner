@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,29 +175,58 @@
    "algorithm": "SHA-1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha1()",
+   "evidence": "generated source line 40: EVP_sha1()",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha1()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-224",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_sha224()",
+   "evidence": "generated source line 44: EVP_sha224()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha224()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-256",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_sha256()",
+   "evidence": "generated source line 48: EVP_sha256()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha256()",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/sha1+sha224+sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/sha1+sha224+sha256.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

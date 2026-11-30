@@ -1,0 +1,80 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:10: MacAlgorithm.HmacSha256",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "MacAlgorithm.HmacSha256",
+    "file": "Program.cs",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:10: MacAlgorithm.HmacSha256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "MacAlgorithm.HmacSha256",
+    "file": "Program.cs",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:11: HashAlgorithm.Sha512",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "HashAlgorithm.Sha512",
+    "file": "Program.cs",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl17_ns_hmac+ns_sha512",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl17_ns_hmac+ns_sha512.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "NSec.Cryptography",
+   "version": "24.4.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "54fca539a8511afe9cc9c60ff9d00fa7a049adeaa109a5848d5e64d3cf90eee6",
+ "split": "holdout",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

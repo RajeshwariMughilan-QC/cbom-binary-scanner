@@ -1,0 +1,71 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:10: kty='RSA', size=2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "kty='RSA', size=2048",
+    "file": "app.py",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:11: algorithm='EdDSA'",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "algorithm='EdDSA'",
+    "file": "app.py",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/pl05_jc_rsa+jwt_eddsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/libs/pl05_jc_rsa+jwt_eddsa.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "PyJWT",
+   "version": "2.10.1"
+  },
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  },
+  {
+   "name": "jwcrypto",
+   "version": "1.5.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "cba91b524220d71e238d01d127a9007bb8dfb7788fef8143c7b5975124661f4e",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

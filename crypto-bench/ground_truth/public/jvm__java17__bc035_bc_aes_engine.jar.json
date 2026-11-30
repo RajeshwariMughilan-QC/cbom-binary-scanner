@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new AESEngine()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new AESEngine()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc035_bc_aes_engine",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/bc035_bc_aes_engine.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

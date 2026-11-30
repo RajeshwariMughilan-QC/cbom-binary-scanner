@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "containers",
+  "python-api"
+ ],
+ "derivation": "docker-save image whose single layer holds the py input in /app. Built by generators/archives/gen_archives_grid.py around pl00_cr_dh_modp2048.py; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "DH",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "file pl00_cr_dh_modp2048.py inside the archive: app.py:7: serialization.load_pem_parameters(",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp2048"
+   },
+   "primitive": "key-agree",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/docker-save/py.docker",
+ "hiding": [],
+ "input_id": "containers/grid/py/py.docker.tar",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a38b365dab18f4cbfd35936766322decf6abba8c2333f9267db60d062a28531d",
+ "split": "public",
+ "tags": [
+  "archive",
+  "docker",
+  "docker-save",
+  "single-layer"
+ ],
+ "type": "container"
+}

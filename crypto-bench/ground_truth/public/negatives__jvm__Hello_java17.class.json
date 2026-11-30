@@ -5,7 +5,11 @@
  "derivation": "javac 17.0.20.1 --release 17: a program with no cryptography.",
  "findings": [],
  "group": "neg/jvm_Hello",
+ "hiding": [],
  "input_id": "negatives/jvm/Hello_java17.class",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [],
  "must_not_report": [
   "AES",

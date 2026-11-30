@@ -17,13 +17,27 @@
    "algorithm": "AES-128-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_128_cbc()",
+   "evidence": "generated source line 43: EVP_aes_128_cbc()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/aes128_cbc",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O0/aes128_cbc.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -32,7 +46,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "b289d7014216c9c15eb44fbcf7e09d25f37aadc7495a826713b65df8fd895790",
+ "sha256": "eb9aa96ec626077306108071c24e1cea0d52d8757a668e0b5815eeeec68b81e7",
  "split": "public",
  "stripped": false,
  "tags": [

@@ -1,0 +1,251 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package sqv 1.3.0-3+b2 (stratum A: depends on a crypto library), unchanged from snapshot.debian.org (sha256 97760aa17acceee0...). Answer key source: method 2 (debug symbols, dynamic symbol table); algorithms the linked libnettle.so offers through its generic API are also_present (its own listing: nettle.txt). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_aes128_decrypt`; usr/bin/sqv: imports `nettle_aes128_encrypt`; usr/bin/sqv: imports `nettle_aes128_set_decrypt_key`",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Argon2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: compiled source file `argon2.304db88a869f3934-cgu.0` (debug file sqv-dbgsym)",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_camellia128_crypt`; usr/bin/sqv: imports `nettle_camellia128_set_encrypt_key`; usr/bin/sqv: imports `nettle_camellia192_set_decrypt_key`",
+   "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_dsa_params_clear`; usr/bin/sqv: imports `nettle_dsa_params_init`; usr/bin/sqv: imports `nettle_dsa_signature_clear`",
+   "family": "DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_ecdsa_verify`",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_ed25519_sha512_verify`; usr/bin/sqv: function / object `sequoia_openpgp::crypto::backend::nettle::asymmetric::<impl sequoia_openpgp::crypto::backe` (debug file sqv-dbgsym (build-id 45b155f619e63bfe99bd60414f2a89e3ea4d8781))",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_ed448_shake256_verify`",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_md5_digest`; usr/bin/sqv: imports `nettle_md5_init`; usr/bin/sqv: imports `nettle_md5_update`",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_ripemd160_digest`; usr/bin/sqv: imports `nettle_ripemd160_init`; usr/bin/sqv: imports `nettle_ripemd160_update`",
+   "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_rsa_pkcs1_verify`; usr/bin/sqv: imports `nettle_rsa_public_key_clear`; usr/bin/sqv: imports `nettle_rsa_public_key_init`",
+   "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: function / object `<sha1collisiondetection::Collision as core::fmt::Debug>::fmt` (debug file sqv-dbgsym (build-id 45b155f619e63bfe99bd60414f2a89e3ea4d8781)); usr/bin/sqv: function / object `<sha1collisiondetection::Collision as core::fmt::Display>::fmt` (debug file sqv-dbgsym (build-id 45b155f619e63bfe99bd60414f2a89e3ea4d8781)); usr/bin/sqv: function / object `<sha1collisiondetection::Sha1CD as std::io::Write>::write` (debug file sqv-dbgsym (build-id 45b155f619e63bfe99bd60414f2a89e3ea4d8781))",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_sha224_digest`; usr/bin/sqv: imports `nettle_sha224_init`; usr/bin/sqv: function / object `<nettle::hash::sha224::Sha224 as std::io::Write>::flush` (debug file sqv-dbgsym (build-id 45b155f619e63bfe99bd60414f2a89e3ea4d8781))",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_sha256_digest`; usr/bin/sqv: imports `nettle_sha256_init`; usr/bin/sqv: imports `nettle_sha256_update`",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_sha384_digest`; usr/bin/sqv: imports `nettle_sha384_init`; usr/bin/sqv: function / object `<nettle::hash::sha384::Sha384 as std::io::Write>::write` (debug file sqv-dbgsym (build-id 45b155f619e63bfe99bd60414f2a89e3ea4d8781))",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_ed25519_sha512_verify`; usr/bin/sqv: imports `nettle_sha512_digest`; usr/bin/sqv: imports `nettle_sha512_init`",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_sha3_256_digest`; usr/bin/sqv: imports `nettle_sha3_256_init`; usr/bin/sqv: imports `nettle_sha3_256_update`",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_sha3_512_digest`; usr/bin/sqv: imports `nettle_sha3_512_init`; usr/bin/sqv: imports `nettle_sha3_512_update`",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_ed448_shake256_verify`",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/sqv: imports `nettle_twofish_decrypt`; usr/bin/sqv: imports `nettle_twofish_encrypt`; usr/bin/sqv: imports `nettle_twofish_set_key`",
+   "family": "Twofish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  }
+ ],
+ "group": "realworld/rust-sequoia-sqv",
+ "hiding": [],
+ "input_id": "realworld/A/sqv_1.3.0-3+b2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "97760aa17acceee0cace13d9edbed781d891b43e0dec0d6ddc4bd5e4c3ac65aa",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-A"
+ ],
+ "type": "realworld"
+}

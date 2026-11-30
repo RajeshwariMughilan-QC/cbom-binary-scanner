@@ -1,0 +1,64 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:9: AlgorithmIdentifiers.HMAC_SHA256",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "AlgorithmIdentifiers.HMAC_SHA256",
+    "file": "BenchApp.java",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:9: AlgorithmIdentifiers.HMAC_SHA256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "AlgorithmIdentifiers.HMAC_SHA256",
+    "file": "BenchApp.java",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl02_j4_hs256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl02_j4_hs256.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jose4j",
+   "version": "0.9.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "747341cb47cf7f9e3209732e126017fc51a1f3731d4b16a23cd4c64697900545",
+ "split": "public",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

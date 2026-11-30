@@ -1,0 +1,106 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "SM3",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 52: EVP_sm3()",
+   "family": "SM3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sm3()",
+    "file": "generated source",
+    "line": 52
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SM4-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 56: EVP_sm4_cbc()",
+   "family": "SM4",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_sm4_cbc()",
+    "file": "generated source",
+    "line": 56
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 60: SSL_CTX_set_min_proto_version(c, TLS1_2_VERSION)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SSL_CTX_set_min_proto_version(c, TLS1_2_VERSION)",
+    "file": "generated source",
+    "line": 60
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH-ffdhe3072",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 69: address of DH_new_by_nid stored in a volatile sink, never called",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of DH_new_by_nid stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 69
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/sm3+sm4_cbc+tls12_client__lo-dh_ffdhe3072",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/sm3+sm4_cbc+tls12_client__lo-dh_ffdhe3072.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "96874c99a19db5d03a656a7f62c693d4689553405d0f056ec9ed3f4967bfbbb2",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

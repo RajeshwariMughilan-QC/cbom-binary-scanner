@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getMethod(\"getInstance\", String.class).invoke(null, \"RSA\")",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "source_location": {
+    "code": "getMethod(\"getInstance\", String.class).invoke(null, \"RSA\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/h110_hard_reflection_kpg",
+ "hiding": [
+  "T4-reflection-dynamic-load"
+ ],
  "input_id": "jvm/java11/h110_hard_reflection_kpg.class",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -1,0 +1,63 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t rsa -b 2048 -m PEM -N <pw>` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t rsa -b 2048",
+   "family": "RSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -m PEM encrypted private keys use DEK-Info AES-128-CBC (OpenSSH default)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "PEM EVP_BytesToKey KDF uses MD5",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_rsa2048_pem",
+ "hiding": [],
+ "input_id": "keys/ssh/ssh_rsa2048_pem.pem_encrypted",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d9dbec410b627ab081534f0d4851f38ec1b1828d0fa246fad067a76b168a20ab",
+ "split": "public",
+ "tags": [
+  "encrypted",
+  "pem"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "key-encryption-weak-kdf",
+   "source": "NIST SP 800-132 (single-iteration MD5/SHA-1 key derivation, e.g. OpenSSL traditional PEM)"
+  }
+ ]
+}

@@ -17,21 +17,43 @@
    "algorithm": "DES-ECB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_des_ecb()",
+   "evidence": "generated source line 43: EVP_des_ecb()",
    "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_des_ecb()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "3DES-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_des_ede3_cbc()",
+   "evidence": "generated source line 47: EVP_des_ede3_cbc()",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_des_ede3_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/des_ecb+des_ede3_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/des_ecb+des_ede3_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

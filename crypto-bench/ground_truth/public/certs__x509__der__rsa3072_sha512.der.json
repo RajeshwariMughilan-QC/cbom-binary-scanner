@@ -10,9 +10,11 @@
    "confidence": "certain",
    "evidence": "generating command: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha512.bench.example -days 3650 -sha512",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 3072
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -21,11 +23,17 @@
    "confidence": "certain",
    "evidence": "signature hash set by `-sha512` in: openssl req -x509 -newkey rsa:3072 -nodes -subj /CN=rsa3072_sha512.bench.example -days 3650 -sha512",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   }
  ],
  "group": "cert/rsa3072_sha512",
+ "hiding": [],
  "input_id": "certs/x509/der/rsa3072_sha512.der",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -13,11 +13,20 @@
    "confidence": "certain",
    "evidence": "BenchApp.java: Cipher.getInstance(\"AESWrap\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "called"
   }
  ],
  "group": "jvm/pg/aes_wrap",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "jvm/obfuscated/proguard/aes_wrap.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

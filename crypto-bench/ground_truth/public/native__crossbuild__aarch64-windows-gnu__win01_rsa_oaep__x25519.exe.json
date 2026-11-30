@@ -1,0 +1,81 @@
+{
+ "arch": "aarch64",
+ "build": {
+  "compiler": "zig cc 0.13.0",
+  "link": "dynamic",
+  "opt": "O2",
+  "target": "aarch64-windows-gnu"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:17: BCryptGenerateKeyPair(a, &k, 2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "BCryptGenerateKeyPair(a, &k, 2048",
+    "file": "main.c",
+    "line": 17
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:10: BCRYPT_ECC_CURVE_25519",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "BCRYPT_ECC_CURVE_25519",
+    "file": "main.c",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "cross/win01_rsa_oaep+x25519",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/crossbuild/aarch64-windows-gnu/win01_rsa_oaep+x25519.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Windows CNG",
+   "version": "mingw-w64"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b1a079bb18ecd2ce064b336f57d1a6ea08b113349fc7efe67b1607671ec68827",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "unstripped",
+  "windows",
+  "zig"
+ ],
+ "type": "native-pe"
+}

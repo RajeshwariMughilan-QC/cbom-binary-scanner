@@ -10,11 +10,17 @@
    "confidence": "certain",
    "evidence": "gpg --quick-gen-key ed25519",
    "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   }
  ],
  "group": "gpg/ed25519",
+ "hiding": [],
  "input_id": "keys/gpg/ed25519.public.asc",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

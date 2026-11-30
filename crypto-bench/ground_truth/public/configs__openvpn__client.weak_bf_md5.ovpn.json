@@ -1,0 +1,120 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (OpenVPN cipher/auth/tls-version-min); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls-version-min: enables TLSv1. OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls-version-min: enables TLSv1.1. OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls-version-min: enables TLSv1.2. OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "tls-version-min: enables TLSv1.3. OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "Blowfish-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "cipher BF-CBC. OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
+   "family": "Blowfish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "auth MD5 (HMAC digest for the data channel). OpenVPN 2.6 reference manual (data-ciphers, auth, tls-version-min)",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/openvpn/weak_bf_md5",
+ "hiding": [],
+ "input_id": "configs/openvpn/client.weak_bf_md5.ovpn",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  }
+ ],
+ "sha256": "7ef9a76c79433b1e134c1f25da5a285a6c2c994a6daddad808b0b979bae14cfe",
+ "split": "public",
+ "tags": [
+  "openvpn",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "tls-1.0-enabled",
+   "source": "RFC 8996 (TLS 1.0 deprecated)"
+  },
+  {
+   "id": "tls-1.1-enabled",
+   "source": "RFC 8996 (TLS 1.1 deprecated)"
+  },
+  {
+   "id": "weak-mac-md5",
+   "source": "RFC 6151 (HMAC-MD5 legacy)"
+  }
+ ]
+}

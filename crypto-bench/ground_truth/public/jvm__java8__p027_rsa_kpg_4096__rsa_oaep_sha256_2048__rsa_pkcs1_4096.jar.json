@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: g.initialize(4096)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "g.initialize(4096)",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   },
@@ -26,9 +33,16 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:13: Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-256AndMGF1Padding\")",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-256AndMGF1Padding\")",
+    "file": "BenchApp.java",
+    "line": 13
    },
    "usage": "called"
   },
@@ -38,6 +52,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:13: Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-256AndMGF1Padding\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-256AndMGF1Padding\")",
+    "file": "BenchApp.java",
+    "line": 13
+   },
    "usage": "called"
   },
   {
@@ -46,15 +67,28 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:16: Cipher.getInstance(\"RSA/ECB/PKCS1Padding\")",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096,
     "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "Cipher.getInstance(\"RSA/ECB/PKCS1Padding\")",
+    "file": "BenchApp.java",
+    "line": 16
    },
    "usage": "called"
   }
  ],
  "group": "jvm/p027_rsa_kpg_4096+rsa_oaep_sha256_2048+rsa_pkcs1_4096",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/p027_rsa_kpg_4096+rsa_oaep_sha256_2048+rsa_pkcs1_4096.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,18 +175,32 @@
    "algorithm": "RIPEMD-160",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_ripemd160()",
+   "evidence": "generated source line 44: EVP_ripemd160()",
    "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_ripemd160()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "RSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_rsa_keygen(1024)",
+   "evidence": "generated source line 48: ossl_rsa_keygen(1024)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(1024)",
+    "file": "generated source",
+    "line": 48
    },
    "usage": "called"
   },
@@ -187,10 +208,17 @@
    "algorithm": "HMAC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of HMAC stored in a volatile sink, never called",
+   "evidence": "generated source line 56: address of HMAC stored in a volatile sink, never called",
    "family": "HMAC",
+   "importance": "should_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "address of HMAC stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 56
    },
    "usage": "linked_only"
   },
@@ -198,13 +226,28 @@
    "algorithm": "SHA-512",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of HMAC stored in a volatile sink, never called",
+   "evidence": "generated source line 56: address of HMAC stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of HMAC stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 56
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/ripemd160+rsa1024_keygen__lo-hmac_sha512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ripemd160+rsa1024_keygen__lo-hmac_sha512.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -213,7 +256,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "53f5f15ca8789c92b22e9b249311f3e516c2b21c230ff1fbd25e30c62546657c",
+ "sha256": "cae2cb1d57f817575b4b2b138c31f03e62d59a5c61ac1cb68cb7f344babec5e1",
  "split": "public",
  "stripped": false,
  "tags": [

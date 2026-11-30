@@ -17,13 +17,27 @@
    "algorithm": "Whirlpool",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_whirlpool()",
+   "evidence": "generated source line 40: EVP_whirlpool()",
    "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_whirlpool()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/whirlpool",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/whirlpool.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

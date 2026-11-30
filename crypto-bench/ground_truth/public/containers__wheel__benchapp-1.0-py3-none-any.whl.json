@@ -10,14 +10,20 @@
    "confidence": "certain",
    "evidence": "file y00_crypto_3des_cbc.py inside the archive: app.py:4: algorithms.TripleDES(",
    "family": "3DES",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
    },
+   "primitive": "block-cipher",
    "usage": "called"
   }
  ],
  "group": "arch/wheel/benchapp-1.0-py3-none-any",
+ "hiding": [],
  "input_id": "containers/wheel/benchapp-1.0-py3-none-any.whl",
+ "layers": [
+  "L4-containers"
+ ],
  "libraries": [
   {
    "name": "cryptography",

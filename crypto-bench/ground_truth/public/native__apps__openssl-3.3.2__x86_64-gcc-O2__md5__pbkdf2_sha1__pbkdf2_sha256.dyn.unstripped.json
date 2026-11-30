@@ -1,0 +1,125 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: EVP_md5()",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md5()",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: PKCS5_PBKDF2_HMAC_SHA1(",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC_SHA1(",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: PKCS5_PBKDF2_HMAC_SHA1(",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC_SHA1(",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: PKCS5_PBKDF2_HMAC(",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC(",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: PKCS5_PBKDF2_HMAC(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC(",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/md5+pbkdf2_sha1+pbkdf2_sha256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/md5+pbkdf2_sha1+pbkdf2_sha256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "505223670f893a8aa8ba62889df7edea641835810b6d58446eaaf8143041db10",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

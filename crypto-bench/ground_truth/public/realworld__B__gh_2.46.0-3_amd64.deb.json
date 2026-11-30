@@ -1,0 +1,391 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package gh 2.46.0-3 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 4af2d243a11c94ad...). Answer key source: method 2 (Go pclntab, debug symbols). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/des.(*tripleDESCipher).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/des.(*tripleDESCipher).Decrypt` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/des.(*tripleDESCipher).Encrypt` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/aes.(*KeySizeError).Error` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/aes.(*aesCipher).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/aes.(*aesCipher).Decrypt` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/aes.(*gcmAsm).NonceSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/aes.(*gcmAsm).Open` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/aes.(*gcmAsm).Overhead` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `go:itab.*golang.org/x/crypto/blake2b.digest,hash.Hash` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/blake2b.(*digest).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/blake2b.(*digest).MarshalBinary` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/chacha20.(*Cipher).XORKeyStream` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/chacha20.(*Cipher).xorKeyStreamBlocksGeneric` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `go:itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/ssh.(*chacha20Poly1305Cipher).readCipherPacket` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/des.(*KeySizeError).Error` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/des.(*desCipher).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/des.(*desCipher).Decrypt` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `go:itab.*golang.org/x/crypto/ssh.dhGroup,golang.org/x/crypto/ssh.kexAlgorithm` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/ssh.(*dhGroup).Client` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/ssh.(*dhGroup).Server` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/dsa.Verify` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/ssh.checkDSAParams` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: Go function `crypto/dsa.Verify`",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/ecdh.(*PrivateKey).Bytes` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*PrivateKey).Curve` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*PrivateKey).ECDH` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/ecdsa.(*PrivateKey).Add` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdsa.(*PrivateKey).Double` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdsa.(*PrivateKey).ECDH` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/ed25519.(*PrivateKey).Equal` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ed25519.(*PrivateKey).Public` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ed25519.(*PrivateKey).Seed` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/internal/hpke.(*hkdfKDF).LabeledExpand` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/internal/hpke.(*hkdfKDF).LabeledExtract` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `go:itab.*vendor/golang.org/x/crypto/hkdf.hkdf,io.Reader` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/hmac.(*hmac).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/hmac.(*hmac).Reset` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/hmac.(*hmac).Size` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `vendor/golang.org/x/crypto/sha3.keccakF1600.abi0` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: Go function `vendor/golang.org/x/crypto/sha3.keccakF1600`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/md5.(*digest).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/md5.(*digest).MarshalBinary` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/md5.(*digest).Reset` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/internal/mlkem768..dict.polyByteDecode[crypto/internal/mlkem768.nttElement]` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/internal/mlkem768..dict.polyByteEncode[crypto/internal/mlkem768.nttElement]` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/internal/mlkem768..stmp_0` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/tls.aeadChaCha20Poly1305` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/internal/poly1305.(*mac).Sum` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/rc4.(*Cipher).Reset` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/rc4.(*Cipher).XORKeyStream` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/rc4.(*KeySizeError).Error` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/rsa.(*PSSOptions).HashFunc` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/rsa.(*PrivateKey).Decrypt` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/rsa.(*PrivateKey).Equal` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/rsa.decryptOAEP` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: Go function `crypto/rsa.decryptOAEP`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/rsa.(*PSSOptions).HashFunc` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/rsa.SignPSS` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/rsa.VerifyPSS` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/sha1.(*digest).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/sha1.(*digest).ConstantTimeSum` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/sha1.(*digest).MarshalBinary` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/sha256.New224` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `vendor/golang.org/x/crypto/sha3.New224` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: Go function `crypto/sha256.New224`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/sha256.(*digest).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/sha256.(*digest).MarshalBinary` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/sha256.(*digest).Reset` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/sha512.New384` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/x509.oidSHA384` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/x509.pssParametersSHA384` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/sha512.(*digest).BlockSize` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/sha512.(*digest).MarshalBinary` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/sha512.(*digest).Reset` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `golang.org/x/crypto/salsa20/salsa.HSalsa20` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/salsa20/salsa.Sigma` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `golang.org/x/crypto/salsa20/salsa.XORKeyStream` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/ecdh.(*x25519Curve).GenerateKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*x25519Curve).NewPrivateKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*x25519Curve).NewPublicKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/ecdsa..dict.generateNISTEC[*crypto/internal/nistec.P224Point]` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdsa..dict.hashToNat[*crypto/internal/nistec.P224Point]` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdsa..dict.inverse[*crypto/internal/nistec.P224Point]` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P256Point]).GenerateKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P256Point]).NewPrivateKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P256Point]).NewPublicKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P384Point]).GenerateKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P384Point]).NewPrivateKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P384Point]).NewPublicKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P521Point]).GenerateKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P521Point]).NewPrivateKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9)); usr/bin/gh: function / object `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P521Point]).NewPublicKey` (debug file gh-dbgsym (build-id 47922069995f6270a18b753ac8a22f9532d689f9))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/gh",
+ "hiding": [],
+ "input_id": "realworld/B/gh_2.46.0-3_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4af2d243a11c94ade52aa2e66bb28d8a048fc05f95e2f7cb0e0ecad2343ea872",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -64,13 +68,29 @@
    "algorithm": "ARIA-256-CBC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_aria_setkey_enc(&c, K, 256)",
+   "evidence": "generated source line 36: mbedtls_aria_setkey_enc(&c, K, 256)",
    "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aria_setkey_enc(&c, K, 256)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/aria256_cbc",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

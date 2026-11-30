@@ -3,8 +3,11 @@
   "3DES",
   "AES",
   "AES-CCM",
+  "AES-EAX",
   "AES-GCM",
   "AES-OCB",
+  "AES-XTS",
+  "Anubis",
   "BLAKE2b",
   "BLAKE2s",
   "Blowfish",
@@ -18,29 +21,52 @@
   "DSA",
   "ECDH",
   "ECDSA",
+  "Fortuna",
   "HKDF",
   "HMAC",
+  "KASUMI",
+  "KASUMI-f9",
+  "Khazad",
   "MD2",
   "MD4",
   "MD5",
+  "MULTI2",
+  "Noekeon",
+  "PMAC",
+  "Pelican-MAC",
   "Poly1305",
   "RC2",
   "RC4",
+  "RC5",
+  "RC6",
   "RIPEMD-128",
   "RIPEMD-160",
   "RIPEMD-256",
+  "RIPEMD-320",
   "RSA",
+  "SAFER",
   "SEED",
   "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
   "SHA3-224",
   "SHA3-256",
   "SHA3-384",
   "SHA3-512",
   "SHAKE128",
   "SHAKE256",
+  "SOBER-128",
+  "Skipjack",
   "Tiger",
   "Twofish",
-  "Whirlpool"
+  "Whirlpool",
+  "XCBC-MAC",
+  "XTEA",
+  "Yarrow"
  ],
  "arch": "x86_64",
  "build": {
@@ -63,10 +89,17 @@
    "algorithm": "HMAC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 12: register_hash(&sha256_desc)",
+   "evidence": "generated source line 10: register_hash(&sha256_desc)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "register_hash(&sha256_desc)",
+    "file": "generated source",
+    "line": 10
    },
    "usage": "called"
   },
@@ -74,24 +107,46 @@
    "algorithm": "SHA-256",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 12: register_hash(&sha256_desc)",
+   "evidence": "generated source line 10: register_hash(&sha256_desc)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "register_hash(&sha256_desc)",
+    "file": "generated source",
+    "line": 10
+   },
    "usage": "called"
   },
   {
    "algorithm": "PBKDF2",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 16: pkcs_5_alg2(",
+   "evidence": "generated source line 14: pkcs_5_alg2(",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "pkcs_5_alg2(",
+    "file": "generated source",
+    "line": 14
    },
    "usage": "called"
   }
  ],
  "group": "app/libtomcrypt-1.18.2/hmac_sha256+pbkdf2_sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hmac_sha256+pbkdf2_sha256.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibTomCrypt",

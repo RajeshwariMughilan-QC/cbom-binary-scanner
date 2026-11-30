@@ -1,0 +1,90 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_AesGcmSetKey(&a, K, 16)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "wc_AesGcmSetKey(&a, K, 16)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_AesSetKey(&a, K, 32, IV, AES_ENCRYPTION)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "wc_AesSetKey(&a, K, 32, IV, AES_ENCRYPTION)",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: wc_AesCcmSetKey(&a, K, 32)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "wc_AesCcmSetKey(&a, K, 32)",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/aes128_gcm+aes256_cbc+aes256_ccm",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_gcm+aes256_cbc+aes256_ccm.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3baa567e538f82f79be43e29412c69c2d1b5208802042962257345cd68ba8068",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

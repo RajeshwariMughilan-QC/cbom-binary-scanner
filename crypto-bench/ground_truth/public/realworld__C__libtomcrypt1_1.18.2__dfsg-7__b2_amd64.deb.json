@@ -1,0 +1,441 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libtomcrypt1 1.18.2+dfsg-7+b2 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 704174c153914d76...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `des3_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `des3_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `des3_ecb_decrypt`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `aes_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `aes_enc_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rijndael_desc`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blake2b_160_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blake2b_160_init`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blake2b_160_test`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blake2s_128_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blake2s_128_init`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blake2s_128_test`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blowfish_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blowfish_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `blowfish_ecb_decrypt`",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `cast5_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `cast5_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `cast5_ecb_decrypt`",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `camellia_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `camellia_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `camellia_ecb_decrypt`",
+   "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `chacha20_prng_add_entropy`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `chacha20_prng_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `chacha20_prng_done`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `chacha20poly1305_add_aad`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `chacha20poly1305_decrypt`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `chacha20poly1305_done`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `des_ecb_decrypt`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `des_ecb_encrypt`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: function / object `des_ecb_decrypt` (debug file libtomcrypt1-dbgsym (build-id c2a0b2d0bdea21fa5d5056d8db1662de9c4a724a))",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `dh_check_pubkey`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `dh_free`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `dh_generate_key`",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `dsa_free`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `dsa_generate_key`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `dsa_generate_pqg`",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `hkdf`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `hkdf_expand`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `hkdf_extract`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `hmac_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `hmac_file`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `hmac_init`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: function / object `keccakf` (debug file libtomcrypt1-dbgsym (build-id c2a0b2d0bdea21fa5d5056d8db1662de9c4a724a)); usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: function / object `keccakf_piln` (debug file libtomcrypt1-dbgsym (build-id c2a0b2d0bdea21fa5d5056d8db1662de9c4a724a)); usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: function / object `keccakf_rndc` (debug file libtomcrypt1-dbgsym (build-id c2a0b2d0bdea21fa5d5056d8db1662de9c4a724a))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md2_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md2_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md2_init`",
+   "family": "MD2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md4_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md4_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md4_init`",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md5_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md5_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `md5_init`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `poly1305_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `poly1305_file`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `poly1305_init`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rc2_ecb_decrypt`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rc2_ecb_encrypt`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: function / object `rc2_ecb_decrypt` (debug file libtomcrypt1-dbgsym (build-id c2a0b2d0bdea21fa5d5056d8db1662de9c4a724a))",
+   "family": "RC2",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rc4_add_entropy`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rc4_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rc4_done`",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rmd160_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: function / object `rmd160_desc` (debug file libtomcrypt1-dbgsym (build-id c2a0b2d0bdea21fa5d5056d8db1662de9c4a724a))",
+   "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rsa_decrypt_key_ex`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rsa_encrypt_key_ex`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `rsa_export`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `pkcs_1_oaep_decode`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `pkcs_1_oaep_encode`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: function / object `pkcs_1_oaep_decode` (debug file libtomcrypt1-dbgsym (build-id c2a0b2d0bdea21fa5d5056d8db1662de9c4a724a))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `pkcs_1_pss_decode`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `pkcs_1_pss_encode`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: function / object `pkcs_1_pss_decode` (debug file libtomcrypt1-dbgsym (build-id c2a0b2d0bdea21fa5d5056d8db1662de9c4a724a))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha1_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha1_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha1_init`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha224_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha224_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha224_init`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha256_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha256_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha256_init`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha384_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha384_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha384_init`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_224_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_224_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_224_init`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_224_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_224_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_224_init`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_256_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_256_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha512_256_init`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_224_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_224_init`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_224_test`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_256_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_256_init`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_256_test`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_384_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_384_init`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_384_test`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_512_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_512_init`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `sha3_512_test`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `twofish_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `twofish_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `twofish_ecb_decrypt`",
+   "family": "Twofish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `whirlpool_desc`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `whirlpool_done`; usr/lib/x86_64-linux-gnu/libtomcrypt.so.1.0.1: exports `whirlpool_init`",
+   "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/libtomcrypt",
+ "hiding": [],
+ "input_id": "realworld/C/libtomcrypt1_1.18.2+dfsg-7+b2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "704174c153914d76b8924f35113042f437abddd7f281da9fca8861defb707a01",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

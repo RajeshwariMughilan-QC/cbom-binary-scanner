@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Android inputs (spec 5.7): the JCA/BC API programs plus Android Keystore (KeyGenParameterSpec.Builder) programs, compiled against
-android.jar, converted with d8 (and shrunk/obfuscated with R8), packaged into signed APKs (aapt2 + zipalign + apksigner), min SDK 21 and 34,
-with an arm64-v8a JNI library carrying native crypto inside some APKs.  Needs /root/andsdk (tools/install_android.sh).  AAB output needs
-bundletool + proto resources and is attempted last; if it cannot be produced it is listed as a gap.  Runs in WSL."""
+"""Android inputs (spec 5.7). Runs in WSL; needs /root/andsdk (tools/install_android.sh).
+
+JCA/BC programs plus Android Keystore programs, compiled against android.jar,
+converted with d8 (some shrunk with R8), packaged as signed APKs (min SDK 21
+and 34), some with an arm64-v8a JNI crypto library. AAB is attempted last;
+if it fails it is listed as a gap."""
 import json
 import os
 import re
@@ -60,9 +62,14 @@ for k in ("aes_gcm_256", "aes_cbc_pkcs5", "rsa_oaep_sha256_2048", "sig_sha256_rs
         s = JSN[k]
         SN[k] = dict(imports=s["imports"], body=s["body"], gt=s["gt"], call=s["call"], bc=False, native=None)
 for k in JSN:
-    if k.startswith("bc_dig_sha256") or k in ("bc_aes_engine", "bc_chacha7539", "bc_gcm_aes", "bc_twofish"):
+    if k.startswith("bc_dig_sha256") or k in ("bc_aes_engine", "bc_chacha7539", "bc_gcm_aes", "bc_twofish",
+                                              "bc_ed25519", "bc_x25519", "bc_mlkem", "bc_mldsa65"):   # GAPS.md step 9: Android Ed25519 / X25519 / ML-KEM / ML-DSA
         s = JSN[k]
         SN[k] = dict(imports=s["imports"], body=s["body"], gt=s["gt"], call=s["call"], bc=True, native=None)
+# GAPS.md step 9: ChaCha20-Poly1305 through JCA names only (Conscrypt provides it on API 28+)
+if "chacha20_poly1305" in JSN:
+    s_ = JSN["chacha20_poly1305"]
+    SN["chacha20_poly1305"] = dict(imports=s_["imports"], body=s_["body"], gt=s_["gt"], call=s_["call"], bc=False, native=None)
 # hard cases (a few)
 for k in JSN:
     if k.startswith(("hard_constant_md", "hard_concat_cipher", "hard_reflection_md", "hard_lambda_mac", "hard_ternary_sig", "hard_properties_kpg")) and JSN[k]["rel"] <= 8:
@@ -204,5 +211,22 @@ for pi, ks in enumerate(progs):
                     recipe="generators/android/gen_android.py", tags=tags, build={"minSdk": minsdk, "shrink": shrink}, licences=["generated; Android SDK tools used as build tools only"] + (["MIT (Bouncy Castle) classes are referenced, not bundled"] if bcjar else []),
                     reproducible=False, repro_note="apksigner embeds a signature over random-seeded RSA; ground truth invariant")
             count += 1
+# ---- layer 6 (GAPS.md step 13): no crypto in the code; the APK signature is the only (present) crypto
+NEG = {"neg_hello": ('System.out.println("hello, world");', ["AES", "MD5"], ["no-crypto"]),
+       "neg_strings": ('String help = "this app does NOT use AES-256-GCM, RSA-2048, MD5 or SHA-256; the server does"; System.out.println(help.length());',
+                       ["AES", "MD5", "ECDSA"], ["documentation-strings", "decoy"]),
+       "neg_lookalikes": ('java.util.zip.CRC32 c = new java.util.zip.CRC32(); c.update(new byte[4]); System.out.println(c.getValue() + " " + new java.util.Random(42).nextInt());',
+                          ["CRC32", "AES", "RC4", "MD5"], ["crc-table", "decoy", "weak-prng"])}
+for k, (body, decoys, ntags) in NEG.items():
+    SN[k] = dict(imports=[], body=body, gt=[], call="System.out.println", bc=False, native=None)
+    apk, src, err = build_apk([k], k, 34, False)
+    if not apk:
+        print("negative build failed", k, err)
+        continue
+    sign = [F(alg, "present", "APK signing certificate created by `keytool -keyalg RSA -keysize 2048`; apksigner digests with SHA-256", "android-api", **params) for alg, params in SIGN_FINDINGS]
+    em.emit(f"android/negatives/{k}.min34.apk", apk, type="android", group=f"neg/android_{k}", categories=["android-api"], findings=sign, negative=False, must_not_report=decoys,
+            derivation="Android app whose code has no cryptography; the only crypto is the APK signature (RSA-2048 certificate, SHA-256 digests), which is expected as present.",
+            recipe="generators/android/gen_android.py (layer-6 negatives)", tags=ntags + ["apk", "minsdk-34", "d8"], licences=["generated; Android SDK tools used as build tools only"],
+            reproducible=False, repro_note="apksigner signature is random-seeded")
 em.flush()
 print("emitted", len(em.ids), "android inputs")

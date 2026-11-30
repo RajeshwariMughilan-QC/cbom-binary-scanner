@@ -17,10 +17,17 @@
    "algorithm": "DSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 12: dsa_make_key(&p, find_prng(\"sprng\"), 28, 256, &k)",
+   "evidence": "generated source line 10: dsa_make_key(&p, find_prng(\"sprng\"), 28, 256, &k)",
    "family": "DSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "dsa_make_key(&p, find_prng(\"sprng\"), 28, 256, &k)",
+    "file": "generated source",
+    "line": 10
    },
    "usage": "called"
   },
@@ -28,13 +35,28 @@
    "algorithm": "OS-RNG",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 12: dsa_make_key(&p, find_prng(\"sprng\"), 28, 256, &k)",
+   "evidence": "generated source line 10: dsa_make_key(&p, find_prng(\"sprng\"), 28, 256, &k)",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "dsa_make_key(&p, find_prng(\"sprng\"), 28, 256, &k)",
+    "file": "generated source",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "app/libtomcrypt-1.18.2/dsa_2048",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O0/dsa_2048.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibTomCrypt",
@@ -43,7 +65,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "49184604bbbcc8180b43c72f53f70eb46e934fbd7ace96a28563a9c984de7de9",
+ "sha256": "b5ca63f40f2612a3dbd05205b9547b95a68ef4bbef90eabaafc6218ca22ca093",
  "split": "public",
  "stripped": true,
  "tags": [

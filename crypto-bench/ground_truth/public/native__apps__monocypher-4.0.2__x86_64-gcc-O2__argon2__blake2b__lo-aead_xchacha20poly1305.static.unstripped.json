@@ -34,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 9: CRYPTO_ARGON2_ID",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "CRYPTO_ARGON2_ID",
+    "file": "generated source",
+    "line": 9
+   },
    "usage": "called"
   },
   {
@@ -42,6 +49,13 @@
    "confidence": "certain",
    "evidence": "generated source line 13: crypto_blake2b(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_blake2b(",
+    "file": "generated source",
+    "line": 13
+   },
    "usage": "called"
   },
   {
@@ -50,11 +64,26 @@
    "confidence": "certain",
    "evidence": "generated source line 21: address of crypto_aead_lock stored in a volatile sink, never called",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "address of crypto_aead_lock stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 21
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/monocypher-4.0.2/argon2+blake2b__lo-aead_xchacha20poly1305",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/monocypher-4.0.2/x86_64-gcc-O2/argon2+blake2b__lo-aead_xchacha20poly1305.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Monocypher",
@@ -63,7 +92,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "135631d3a31a504ccebb2c58fbb97ff5089d67a4ed618422ef422a55d9100afd",
+ "sha256": "c79f728aca609d9556b874e738aa1782e46063262bfb8ea144eadce0d59df627",
  "split": "public",
  "stripped": false,
  "tags": [

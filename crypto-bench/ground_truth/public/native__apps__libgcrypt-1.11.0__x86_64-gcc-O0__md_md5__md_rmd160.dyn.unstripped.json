@@ -17,21 +17,42 @@
    "algorithm": "MD5",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_MD_MD5",
+   "evidence": "generated source line 12: GCRY_MD_MD5",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MD_MD5",
+    "file": "generated source",
+    "line": 12
+   },
    "usage": "called"
   },
   {
    "algorithm": "RIPEMD-160",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_MD_RMD160",
+   "evidence": "generated source line 16: GCRY_MD_RMD160",
    "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MD_RMD160",
+    "file": "generated source",
+    "line": 16
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/md_md5+md_rmd160",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O0/md_md5+md_rmd160.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "313ae11c16bbc51e246ae164e0b3f7cb4ae5adc2d1578e9a77305918f72dfb4e",
+ "sha256": "5251cfeea65d9ccd92a057f5d4b930b9facb73c18b5882b39a82326295cacd54",
  "split": "public",
  "stripped": false,
  "tags": [

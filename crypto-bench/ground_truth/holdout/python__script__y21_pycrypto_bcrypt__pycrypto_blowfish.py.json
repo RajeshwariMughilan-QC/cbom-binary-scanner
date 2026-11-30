@@ -10,6 +10,13 @@
    "confidence": "certain",
    "evidence": "app.py:4: bcrypt(b'pw', 10)",
    "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "bcrypt(b'pw', 10)",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -18,14 +25,27 @@
    "confidence": "certain",
    "evidence": "app.py:5: Blowfish.new(",
    "family": "Blowfish",
+   "importance": "must_find",
    "params": {
     "mode": "ECB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "Blowfish.new(",
+    "file": "app.py",
+    "line": 5
    },
    "usage": "called"
   }
  ],
  "group": "py/y21_pycrypto_bcrypt+pycrypto_blowfish",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "python/script/y21_pycrypto_bcrypt+pycrypto_blowfish.py",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "pycryptodome",

@@ -1,0 +1,250 @@
+{
+ "categories": [
+  "config-ssh"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (global vs scoped algorithm lists); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: Ciphers lists chacha20-poly1305@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: Ciphers lists aes256-gcm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: Ciphers lists aes256-ctr. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: MACs lists hmac-sha2-512-etm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: MACs lists hmac-sha2-256-etm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: KexAlgorithms lists curve25519-sha256. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: KexAlgorithms lists diffie-hellman-group16-sha512. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp4096"
+   },
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: HostKeyAlgorithms lists ssh-ed25519. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "global section: HostKeyAlgorithms lists rsa-sha2-512. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "Match block (scoped): Ciphers lists aes128-cbc (scoped to the Match block only). OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "Match block (scoped): Ciphers lists 3des-cbc (scoped to the Match block only). OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "Match block (scoped): Ciphers lists aes256-cbc (scoped to the Match block only). OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "Match block (scoped): MACs lists hmac-sha1 (scoped to the Match block only). OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "Match block (scoped): MACs lists hmac-md5 (scoped to the Match block only). OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "MD5"
+   },
+   "primitive": "mac",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "Match block (scoped): KexAlgorithms lists diffie-hellman-group1-sha1 (scoped to the Match block only). OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp1024"
+   },
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "Match block (scoped): KexAlgorithms lists diffie-hellman-group14-sha1 (scoped to the Match block only). OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp2048"
+   },
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "Match block (scoped): HostKeyAlgorithms lists ssh-dss (scoped to the Match block only). OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/ssh_scope/strong_global_weak_match",
+ "hiding": [],
+ "input_id": "configs/ssh/sshd_config.strong_global_weak_match",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "SSH",
+   "status": "enabled",
+   "version": "2"
+  }
+ ],
+ "sha256": "0f2073387c087c2185caf83f5d426f6b000b85d94f334bd7cabe38a27ee46242",
+ "split": "holdout",
+ "tags": [
+  "match",
+  "scope",
+  "sshd",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "ssh-cbc-cipher",
+   "source": "CPNI-957037 / OpenSSH deprecation of CBC ciphers (CVE-2008-5161)"
+  },
+  {
+   "id": "weak-mac-sha1",
+   "source": "NIST SP 800-131A Rev.2 (SHA-1 legacy use)"
+  },
+  {
+   "id": "weak-mac-md5",
+   "source": "RFC 6151 (HMAC-MD5 legacy)"
+  },
+  {
+   "id": "weak-kex-dh-lt-2048",
+   "source": "RFC 7919 / Logjam (finite-field DH < 2048 bits)"
+  },
+  {
+   "id": "ssh-sha1-kex",
+   "source": "OpenSSH 8.8 release notes (ssh-rsa SHA-1 signatures disabled)"
+  },
+  {
+   "id": "ssh-dsa-hostkey",
+   "source": "OpenSSH 7.0 release notes (ssh-dss disabled by default)"
+  }
+ ]
+}

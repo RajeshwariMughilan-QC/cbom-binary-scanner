@@ -1,0 +1,30 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Hand-written PHP with no cryptography.",
+ "findings": [],
+ "group": "neg/php_lookalikes",
+ "hiding": [],
+ "input_id": "negatives/php/lookalikes.php",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "CRC32",
+  "RC4",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "1a49eb4d2f943ac5185cfa2a2cce8011404f55784b78fb5f8ca5c8c504a144b0",
+ "split": "holdout",
+ "tags": [
+  "crc-table",
+  "decoy",
+  "php",
+  "weak-prng"
+ ],
+ "type": "negative"
+}

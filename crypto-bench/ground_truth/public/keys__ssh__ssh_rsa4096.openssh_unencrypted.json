@@ -10,14 +10,20 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -t rsa -b 4096",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 4096
    },
+   "primitive": "pke",
    "usage": "present"
   }
  ],
  "group": "sshkey/ssh_rsa4096",
+ "hiding": [],
  "input_id": "keys/ssh/ssh_rsa4096.openssh_unencrypted",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

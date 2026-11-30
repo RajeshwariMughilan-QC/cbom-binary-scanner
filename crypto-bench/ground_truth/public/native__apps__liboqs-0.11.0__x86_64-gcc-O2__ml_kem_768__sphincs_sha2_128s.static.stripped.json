@@ -53,6 +53,13 @@
    "confidence": "certain",
    "evidence": "generated source line 8: OQS_KEM_alg_ml_kem_768",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "OQS_KEM_alg_ml_kem_768",
+    "file": "generated source",
+    "line": 8
+   },
    "usage": "called"
   },
   {
@@ -61,11 +68,27 @@
    "confidence": "certain",
    "evidence": "generated source line 12: OQS_SIG_alg_sphincs_sha2_128s_simple",
    "family": "SLH-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "OQS_SIG_alg_sphincs_sha2_128s_simple",
+    "file": "generated source",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "app/liboqs-0.11.0/ml_kem_768+sphincs_sha2_128s",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_768+sphincs_sha2_128s.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "liboqs",

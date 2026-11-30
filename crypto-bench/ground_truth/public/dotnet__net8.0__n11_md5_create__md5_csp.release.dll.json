@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: MD5.Create()",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "MD5.Create()",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n11_md5_create+md5_csp",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "dotnet/net8.0/n11_md5_create+md5_csp.release.dll",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

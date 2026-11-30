@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: enables TLSv1.2. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: enables TLSv1.3. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: disables TLSv1. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
    "usage": "config_disabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: disables TLSv1.1. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
    "usage": "config_disabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -50,6 +60,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "ECDSA",
+   "importance": "must_find",
+   "primitive": "signature",
    "usage": "config_enabled"
   },
   {
@@ -58,6 +70,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -66,6 +80,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -74,6 +90,8 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: cipher list names ECDHE-RSA-AES256-GCM-SHA384. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -82,11 +100,17 @@
    "confidence": "certain",
    "evidence": "ssl.openssl.ssl-conf-cmd: cipher list names ECDHE-ECDSA-CHACHA20-POLY1305. lighttpd 1.4 mod_openssl (ssl.openssl.ssl-conf-cmd MinProtocol; docs)",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/lighttpd/strong",
+ "hiding": [],
  "input_id": "configs/lighttpd/strong.conf",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

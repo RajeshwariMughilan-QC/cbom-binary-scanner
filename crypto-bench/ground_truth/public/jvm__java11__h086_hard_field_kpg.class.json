@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getInstance(",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "source_location": {
+    "code": "getInstance(",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/h086_hard_field_kpg",
+ "hiding": [
+  "T2-wrapper"
+ ],
  "input_id": "jvm/java11/h086_hard_field_kpg.class",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

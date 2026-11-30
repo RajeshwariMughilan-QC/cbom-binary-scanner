@@ -13,15 +13,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java: Cipher.getInstance(\"DES/CBC/PKCS5Padding\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
    "family": "DES",
+   "importance": "must_find",
    "params": {
     "mode": "CBC",
     "padding": "PKCS7"
    },
+   "primitive": "block-cipher",
    "usage": "called"
   }
  ],
  "group": "jvm/pg/des_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "jvm/obfuscated/proguard/des_cbc.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

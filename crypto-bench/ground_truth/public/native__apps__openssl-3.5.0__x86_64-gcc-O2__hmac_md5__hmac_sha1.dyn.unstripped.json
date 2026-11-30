@@ -17,10 +17,17 @@
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_hmac(EVP_md5())",
+   "evidence": "generated source line 34: ossl_hmac(EVP_md5())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "MD5"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_md5())",
+    "file": "generated source",
+    "line": 34
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "MD5",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_hmac(EVP_md5())",
+   "evidence": "generated source line 34: ossl_hmac(EVP_md5())",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_md5())",
+    "file": "generated source",
+    "line": 34
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_hmac(EVP_sha1())",
+   "evidence": "generated source line 38: ossl_hmac(EVP_sha1())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha1())",
+    "file": "generated source",
+    "line": 38
    },
    "usage": "called"
   },
@@ -47,13 +68,27 @@
    "algorithm": "SHA-1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_hmac(EVP_sha1())",
+   "evidence": "generated source line 38: ossl_hmac(EVP_sha1())",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_sha1())",
+    "file": "generated source",
+    "line": 38
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/hmac_md5+hmac_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/hmac_md5+hmac_sha1.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

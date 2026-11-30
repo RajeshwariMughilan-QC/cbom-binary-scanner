@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "[tls.options.default]: enables TLSv1. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "[tls.options.default]: enables TLSv1.1. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "[tls.options.default]: enables TLSv1.2. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "[tls.options.default]: enables TLSv1.3. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "[tls.options.default]: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -50,6 +60,8 @@
    "confidence": "certain",
    "evidence": "[tls.options.default]: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -58,6 +70,8 @@
    "confidence": "certain",
    "evidence": "[tls.options.default]: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -66,11 +80,17 @@
    "confidence": "certain",
    "evidence": "[tls.options.default]: cipher list names TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA. Traefik v3 TLS options (minVersion default VersionTLS12; Traefik docs)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/traefik/weak",
+ "hiding": [],
  "input_id": "configs/traefik/weak.toml",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

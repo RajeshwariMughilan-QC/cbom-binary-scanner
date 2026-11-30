@@ -1,0 +1,44 @@
+{
+ "categories": [
+  "containers",
+  "python-api"
+ ],
+ "derivation": "Debian package installing the py input in /opt/bench. Built by generators/archives/gen_archives_grid.py around pl00_cr_dh_modp2048.py; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "DH",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "file pl00_cr_dh_modp2048.py inside the archive: app.py:7: serialization.load_pem_parameters(",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp2048"
+   },
+   "primitive": "key-agree",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/deb/py",
+ "hiding": [],
+ "input_id": "containers/grid/py/py.deb",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "506c59d4bcea059a1768e84dc010921eb34e390e85420536928c6f7a40ad6763",
+ "split": "holdout",
+ "tags": [
+  "archive",
+  "deb",
+  "package"
+ ],
+ "type": "container"
+}

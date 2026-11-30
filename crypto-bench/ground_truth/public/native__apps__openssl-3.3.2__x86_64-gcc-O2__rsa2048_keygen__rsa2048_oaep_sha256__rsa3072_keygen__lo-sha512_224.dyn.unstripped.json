@@ -17,10 +17,17 @@
    "algorithm": "RSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_rsa_keygen(2048)",
+   "evidence": "generated source line 35: ossl_rsa_keygen(2048)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(2048)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -28,11 +35,18 @@
    "algorithm": "RSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 88: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+   "evidence": "generated source line 41: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+    "file": "generated source",
+    "line": 41
    },
    "usage": "called"
   },
@@ -40,18 +54,32 @@
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 88: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+   "evidence": "generated source line 41: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
    "algorithm": "RSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 92: ossl_rsa_keygen(3072)",
+   "evidence": "generated source line 45: ossl_rsa_keygen(3072)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 3072
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(3072)",
+    "file": "generated source",
+    "line": 45
    },
    "usage": "called"
   },
@@ -59,13 +87,27 @@
    "algorithm": "SHA-512/224",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 101: address of EVP_sha512_224 stored in a volatile sink, never called",
+   "evidence": "generated source line 54: address of EVP_sha512_224 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_sha512_224 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 54
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -74,7 +116,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "48b0cf06f9e669f263f9b991e2632b579b413032595b1c79d0ac2895626ea725",
+ "sha256": "16dc2dd7fa047f149c6834e319dc0744446256cb7138ea2267bf3f28053b6702",
  "split": "public",
  "stripped": false,
  "tags": [

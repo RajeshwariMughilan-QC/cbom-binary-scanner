@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: Argon2Parameters.ARGON2_id",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "Argon2Parameters.ARGON2_id",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:15: new ARIAEngine()",
    "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new ARIAEngine()",
+    "file": "BenchApp.java",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc036_bc_argon2+bc_aria",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/bc036_bc_argon2+bc_aria.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Containers, packages and nested archives (spec 5.13), built by script without a container engine.
+"""Containers, packages and nested archives (spec 5.13), built without a container engine.
 
-zip / tar / tar.gz / tar.xz / tar.zst, .deb (dpkg-deb), .rpm (rpmbuild, if present), Alpine-style .apk, .nupkg, wheel, npm tarball,
-OCI image layouts (single and multi-layer, a file deleted by a whiteout in a later layer, distroless-style), docker-save style tar,
-nested archives up to depth 5, SquashFS / ext4 firmware images and a raw blob with an embedded filesystem.
+Formats: zip, tar (gz/xz/zst), .deb, .rpm (if rpmbuild exists), Alpine .apk,
+.nupkg, wheel, npm tarball, OCI layouts (incl. whiteouts, distroless),
+docker-save tar, nesting up to depth 5, SquashFS/ext4 images, raw blob.
 
-Ground truth is the union of the components' own ground truth (the components are generated inputs with their own derivations).
-Components are taken only from groups that stay in the public split (they are recorded in archive_component_groups.json and
-finalize.py never moves them to the holdout), so a public archive cannot leak the content of a holdout input.
-Content deleted by a later layer is listed in must_not_report when no surviving file carries the same algorithm: the expectation is
-the *merged* filesystem; a layer-by-layer scanner will report it and be scored for that (documented in DECISIONS)."""
+Ground truth is the union of the components' ground truth. Components come
+only from public-split groups (`archive_component_groups.json`), so archives
+never leak holdout content. Content removed by a later layer goes in
+`must_not_report` unless another file has the same algorithm (see DECISIONS)."""
 import gzip
 import hashlib
 import io

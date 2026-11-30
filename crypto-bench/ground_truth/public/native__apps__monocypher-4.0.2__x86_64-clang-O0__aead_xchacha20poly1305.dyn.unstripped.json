@@ -19,11 +19,25 @@
    "confidence": "certain",
    "evidence": "generated source line 9: crypto_aead_lock(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "crypto_aead_lock(",
+    "file": "generated source",
+    "line": 9
+   },
    "usage": "called"
   }
  ],
  "group": "app/monocypher-4.0.2/aead_xchacha20poly1305",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/monocypher-4.0.2/x86_64-clang-O0/aead_xchacha20poly1305.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Monocypher",

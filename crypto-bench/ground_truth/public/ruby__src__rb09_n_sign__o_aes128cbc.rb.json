@@ -1,0 +1,60 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: RbNaCl::SigningKey.generate",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "RbNaCl::SigningKey.generate",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: OpenSSL::Cipher.new('aes-128-cbc')",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "OpenSSL::Cipher.new('aes-128-cbc')",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb09_n_sign+o_aes128cbc",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb09_n_sign+o_aes128cbc.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "rbnacl",
+   "version": "7.1.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "008048ebe3955730ae614e8c3046e15d9936c1128af8c7b6445436146886b5d0",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

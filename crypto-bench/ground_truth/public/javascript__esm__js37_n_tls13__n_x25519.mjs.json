@@ -1,0 +1,56 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.3",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:6: minVersion: 'TLSv1.3'",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "minVersion: 'TLSv1.3'",
+    "file": "app.mjs",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:7: 'x25519'",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "'x25519'",
+    "file": "app.mjs",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js37_n_tls13+n_x25519",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/esm/js37_n_tls13+n_x25519.mjs",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f92a9a4ff2066107db6da515cdc705d77bc21780bc3a4073024f3d75823d5eac",
+ "split": "public",
+ "tags": [
+  "es-module",
+  "source-script"
+ ],
+ "type": "javascript"
+}

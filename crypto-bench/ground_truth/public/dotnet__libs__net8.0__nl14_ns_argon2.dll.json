@@ -1,0 +1,47 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:10: PasswordBasedKeyDerivationAlgorithm.Argon2id(",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PasswordBasedKeyDerivationAlgorithm.Argon2id(",
+    "file": "Program.cs",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl14_ns_argon2",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl14_ns_argon2.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "NSec.Cryptography",
+   "version": "24.4.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5259edaa4967e0692ed2affe9b5ea44d3c551b8dac0c9ecc94dc9f9ec0034f58",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

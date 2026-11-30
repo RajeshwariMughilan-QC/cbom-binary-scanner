@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""JVM inputs (spec 5.6): JCA/JCE programs incl. hard-case algorithm-name expressions, BouncyCastle lightweight API,
-compiled with javac --release 8/11/17 and packaged as .class, .jar, fat jar, .war, plus ProGuard-obfuscated jars.
-Runs in WSL (OpenJDK 17).  JDK 21 is not available here, so --release 21 and javax.crypto.KEM are documented gaps.
+"""JVM inputs (spec 5.6). Runs in WSL (OpenJDK 17).
+
+JCA/JCE programs (incl. hard name expressions) and BouncyCastle, compiled
+with javac --release 8/11/17, packaged as .class, .jar, fat jar, .war and
+ProGuard jars. --release 21 and `javax.crypto.KEM` are gaps (no JDK 21).
 """
 import io
 import json

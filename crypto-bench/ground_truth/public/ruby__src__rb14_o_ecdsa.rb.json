@@ -1,0 +1,58 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: EC.generate('prime256v1')",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "EC.generate('prime256v1')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: EC.generate('prime256v1')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EC.generate('prime256v1')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb14_o_ecdsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb14_o_ecdsa.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4ff36c39959dfef88dff0938139f077f0f7dd6485de8c12c303df0c1c8ccb801",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

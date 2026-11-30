@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,11 +117,14 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -159,6 +163,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SipHash",
@@ -167,11 +172,17 @@
   "X25519",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -197,10 +208,17 @@
    "algorithm": "RSA",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_rsa_keygen(2048)",
+   "evidence": "generated source line 35: ossl_rsa_keygen(2048)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(2048)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -208,11 +226,18 @@
    "algorithm": "RSA",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 88: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+   "evidence": "generated source line 41: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+    "file": "generated source",
+    "line": 41
    },
    "usage": "called"
   },
@@ -220,18 +245,32 @@
    "algorithm": "SHA-256",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 88: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+   "evidence": "generated source line 41: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
    "algorithm": "RSA",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 92: ossl_rsa_keygen(3072)",
+   "evidence": "generated source line 45: ossl_rsa_keygen(3072)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 3072
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(3072)",
+    "file": "generated source",
+    "line": 45
    },
    "usage": "called"
   },
@@ -239,13 +278,29 @@
    "algorithm": "SHA-512/224",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 101: address of EVP_sha512_224 stored in a volatile sink, never called",
+   "evidence": "generated source line 54: address of EVP_sha512_224 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_sha512_224 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 54
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa2048_keygen+rsa2048_oaep_sha256+rsa3072_keygen__lo-sha512_224.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -254,7 +309,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "292178cfc23f49dfdc6fe58dc0e7d08541308d9425d8f26df5ff1dc5b0519bdc",
+ "sha256": "095cb22e01b9bc42081d4274fde6f836170639d8428443a4fc8f0e200dfca730",
  "split": "public",
  "stripped": true,
  "tags": [

@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new HMac(new SHA256Digest())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "new HMac(new SHA256Digest())",
+    "file": "BenchApp.java",
+    "line": 12
    },
    "usage": "called"
   },
@@ -26,6 +33,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new HMac(new SHA256Digest())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new HMac(new SHA256Digest())",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -34,6 +48,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:15: new IDEAEngine()",
    "family": "IDEA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new IDEAEngine()",
+    "file": "BenchApp.java",
+    "line": 15
+   },
    "usage": "called"
   },
   {
@@ -42,11 +63,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:18: new KDFCounterBytesGenerator(new HMac(new SHA256Digest()))",
    "family": "KBKDF",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "new KDFCounterBytesGenerator(new HMac(new SHA256Digest()))",
+    "file": "BenchApp.java",
+    "line": 18
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc057_bc_hmac_sha256+bc_idea+bc_kbkdf",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/bc057_bc_hmac_sha256+bc_idea+bc_kbkdf.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

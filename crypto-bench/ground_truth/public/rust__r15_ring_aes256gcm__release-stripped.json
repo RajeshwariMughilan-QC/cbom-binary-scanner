@@ -17,11 +17,27 @@
    "confidence": "certain",
    "evidence": "src/main.rs:2: ring::aead::AES_256_GCM",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "ring::aead::AES_256_GCM",
+    "file": "src/main.rs",
+    "line": 2
+   },
    "usage": "called"
   }
  ],
  "group": "rust/r15_ring_aes256gcm",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "rust/r15_ring_aes256gcm/release-stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "ring",

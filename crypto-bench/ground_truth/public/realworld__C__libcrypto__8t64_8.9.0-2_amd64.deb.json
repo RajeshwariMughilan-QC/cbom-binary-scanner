@@ -1,0 +1,491 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libcrypto++8t64 8.9.0-2 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 108cb47e01ae0f2e...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::TwoBases<CryptoPP::B`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BlockCipherFinal<(CryptoPP::CipherDir)0, CryptoPP::DES_EDE3::Base>::IsForwardTra`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BlockCipherFinal<(CryptoPP::CipherDir)0, CryptoPP::DES_EDE3::Base>::~BlockCipher`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::CBC_Decryption, CryptoPP::CipherModeFinalTemplate_Cipher`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::CBC_Decryption, CryptoPP::CipherModeFinalTemplate_Cipher`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::CBC_Encryption, CryptoPP::CipherModeFinalTemplate_Cipher`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BLAKE2_Compress64_CXX(unsigned char const*, CryptoPP::BLAKE2b_State&)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BLAKE2_Compress64_SSE4(unsigned char const*, CryptoPP::BLAKE2b_State&)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BLAKE2b::AlgorithmName[abi:cxx11]() const`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BLAKE2_Compress32_CXX(unsigned char const*, CryptoPP::BLAKE2s_State&)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BLAKE2_Compress32_SSE4(unsigned char const*, CryptoPP::BLAKE2s_State&)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BLAKE2s::AlgorithmName[abi:cxx11]() const`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::TwoBases<CryptoPP::B`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BlockCipherImpl<CryptoPP::Blowfish_Info, CryptoPP::BlockCipher>::BlockSize() con`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Blowfish::Base::ProcessAndXorBlock(unsigned char const*, unsigned char const*, u`",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::TwoBases<CryptoPP::B`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BlockCipherImpl<CryptoPP::CAST128_Info, CryptoPP::BlockCipher>::BlockSize() cons`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::CAST128::Base::UncheckedSetKey(unsigned char const*, unsigned int, CryptoPP::Nam`",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::CMAC_Base::AlgorithmProvider[abi:cxx11]() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::CMAC_Base::DigestSize() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::CMAC_Base::OptimalBlockSize() const`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::TwoBases<CryptoPP::B`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BlockCipherImpl<CryptoPP::Camellia_Info, CryptoPP::BlockCipher>::BlockSize() con`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Camellia::Base::ProcessAndXorBlock(unsigned char const*, unsigned char const*, u`",
+   "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CHACHA_AVX_FNAME`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CHACHA_SIMD_FNAME`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: function / object `CHACHA_AVX_FNAME` (debug file libcrypto++8t64-dbgsym (build-id 2dfdc3c41b8cb5d073acc8d91df12c9afe255b05))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: compiled source file `chachapoly.cpp` (debug file libcrypto++8t64-dbgsym)",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DL_GroupParameters_DSA::GenerateRandom(CryptoPP::RandomNumberGenerator&, CryptoP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DL_PrivateKeyImpl<CryptoPP::DL_GroupParameters_DSA>::GenerateRandom(CryptoPP::Ra`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DSAConvertSignatureFormat(unsigned char*, unsigned long, CryptoPP::DSASignatureF`",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_SignerBase<CryptoPP::EC2NPoint>, CryptoPP::DL_SS<Cryp`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_SignerBase<CryptoPP::EC2NPoint>, CryptoPP::DL_SS<Cryp`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_SignerBase<CryptoPP::ECPPoint>, CryptoPP::DL_SS<Crypt`",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Donna::ed25519_publickey(unsigned char*, unsigned char const*)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Donna::ed25519_publickey_CXX(unsigned char*, unsigned char const*)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Donna::ed25519_sign(std::istream&, unsigned char const*, unsigned char const*, u`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ElGamal",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DL_ElgamalLikeSignatureAlgorithm<CryptoPP::EC2NPoint>::IsDeterministic() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DL_ElgamalLikeSignatureAlgorithm<CryptoPP::EC2NPoint>::RLen(CryptoPP::DL_GroupPa`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DL_ElgamalLikeSignatureAlgorithm<CryptoPP::EC2NPoint>::RecoverPresignature(Crypt`",
+   "family": "ElGamal",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::HKDF<CryptoPP::SHA256>::AlgorithmName[abi:cxx11]() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::HKDF<CryptoPP::SHA256>::DeriveKey(unsigned char*, unsigned long, unsigned char c`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::HKDF<CryptoPP::SHA256>::GetAlgorithm() const`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DataDecryptorWithMAC<CryptoPP::DES_EDE2, CryptoPP::SHA1, CryptoPP::HMAC<CryptoPP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DataDecryptorWithMAC<CryptoPP::DES_EDE2, CryptoPP::SHA1, CryptoPP::HMAC<CryptoPP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DataDecryptorWithMAC<CryptoPP::DES_EDE2, CryptoPP::SHA1, CryptoPP::HMAC<CryptoPP`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Keccak::DigestSize() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Keccak::OptimalDataAlignment() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Keccak::Restart()`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::Weak1::MD2>::decoration`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::Weak1::MD2>::length`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Weak1::MD2::AlgorithmName[abi:cxx11]() const`",
+   "family": "MD2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Weak1::MD4::InitState(unsigned int*)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Weak1::MD4::Transform(unsigned int*, unsigned int const*)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: function / object `CryptoPP::Weak1::MD4::InitState(unsigned int*)` (debug file libcrypto++8t64-dbgsym (build-id 2dfdc3c41b8cb5d073acc8d91df12c9afe255b05))",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::Weak1::MD5>::decoration`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::Weak1::MD5>::length`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Weak1::MD5::InitState(unsigned int*)`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS5_PBKDF2_HMAC<CryptoPP::SHA256>::AlgorithmName[abi:cxx11]() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS5_PBKDF2_HMAC<CryptoPP::SHA256>::DeriveKey(unsigned char*, unsigned long, un`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS5_PBKDF2_HMAC<CryptoPP::SHA256>::GetAlgorithm() const`",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::Poly1305_Base<Crypto`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::ChaCha20Poly1305_Base::AlgorithmName[abi:cxx11]() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::ChaCha20Poly1305_Base::AlgorithmProvider[abi:cxx11]() const`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Weak1::ARC4_Base::DiscardBytes(unsigned long)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Weak1::ARC4_Base::GenerateBlock(unsigned char*, unsigned long)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Weak1::ARC4_Base::GetDefaultDiscardBytes() const`",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::EMSA2HashId<CryptoPP::RIPEMD160>::id`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::RIPEMD160>::decoration`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::RIPEMD160>::length`",
+   "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::TF_DecryptorBase, CryptoPP::TF_ES<CryptoPP::RSA, CryptoP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::TF_EncryptorBase, CryptoPP::TF_ES<CryptoPP::RSA, CryptoP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::TF_SignerBase, CryptoPP::TF_SS<CryptoPP::RSA, CryptoPP::`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::TF_DecryptorBase, CryptoPP::TF_ES<CryptoPP::RSA, CryptoP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::TF_EncryptorBase, CryptoPP::TF_ES<CryptoPP::RSA, CryptoP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::OAEP<CryptoPP::SHA1, CryptoPP::P1363_MGF1>::DigestSize() const`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::TF_SignerBase, CryptoPP::TF_SS<CryptoPP::RSA, CryptoPP::`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::TF_VerifierBase, CryptoPP::TF_SS<CryptoPP::RSA, CryptoPP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PK_FinalTemplate<CryptoPP::TF_SignerImpl<CryptoPP::TF_SignatureSchemeOptions<Cry`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_SignerBase<CryptoPP::EC2NPoint>, CryptoPP::DL_SS<Cryp`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_SignerBase<CryptoPP::ECPPoint>, CryptoPP::DL_SS<Crypt`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_SignerBase<CryptoPP::Integer>, CryptoPP::DSA2<CryptoP`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<unsigned int, CryptoPP::EnumToType<CryptoPP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::ClonableImpl<CryptoPP::SHA224, CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<un`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DL_Algorithm_DSA_RFC6979<CryptoPP::Integer, CryptoPP::SHA224>::GenerateRandom(Cr`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_SignerBase<CryptoPP::EC2NPoint>, CryptoPP::DL_SS<Cryp`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_SignerBase<CryptoPP::ECPPoint>, CryptoPP::DL_SS<Crypt`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::DL_VerifierBase<CryptoPP::EC2NPoint>, CryptoPP::DL_SS<Cr`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<unsigned long, CryptoPP::EnumToType<CryptoP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::ClonableImpl<CryptoPP::SHA384, CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<un`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DL_Algorithm_DSA_RFC6979<CryptoPP::Integer, CryptoPP::SHA384>::GenerateRandom(Cr`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<unsigned long, CryptoPP::EnumToType<CryptoP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::ClonableImpl<CryptoPP::SHA512, CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<un`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::DL_Algorithm_DSA_RFC6979<CryptoPP::Integer, CryptoPP::SHA512>::GenerateRandom(Cr`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_256>::decoration`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_256>::length`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: function / object `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_256>::decoration` (debug file libcrypto++8t64-dbgsym (build-id 2dfdc3c41b8cb5d073acc8d91df12c9afe255b05))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_384>::decoration`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_384>::length`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: function / object `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_384>::decoration` (debug file libcrypto++8t64-dbgsym (build-id 2dfdc3c41b8cb5d073acc8d91df12c9afe255b05))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_512>::decoration`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_512>::length`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: function / object `CryptoPP::PKCS_DigestDecoration<CryptoPP::SHA3_512>::decoration` (debug file libcrypto++8t64-dbgsym (build-id 2dfdc3c41b8cb5d073acc8d91df12c9afe255b05))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<unsigned int, CryptoPP::EnumToType<CryptoPP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::ClonableImpl<CryptoPP::SM3, CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<unsig`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::IteratedHashWithStaticTransform<unsigned int, CryptoPP::EnumToType<CryptoPP::Byt`",
+   "family": "SM3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::TwoBases<CryptoPP::B`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BlockCipherImpl<CryptoPP::SM4_Info, CryptoPP::BlockCipher>::BlockSize() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::SM4::Base::UncheckedSetKey(unsigned char const*, unsigned int, CryptoPP::NameVal`",
+   "family": "SM4",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::NaCl::crypto_core_salsa20(unsigned char*, unsigned char const*, unsigned char co`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::NaCl::crypto_stream_salsa20(unsigned char*, unsigned long, unsigned char const*,`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::NaCl::crypto_stream_salsa20_xor(unsigned char*, unsigned char const*, unsigned l`",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Serpent",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::TwoBases<CryptoPP::B`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BlockCipherImpl<CryptoPP::Serpent_Info, CryptoPP::BlockCipher>::BlockSize() cons`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Serpent::Base::UncheckedSetKey(unsigned char const*, unsigned int, CryptoPP::Nam`",
+   "family": "Serpent",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::TwoBases<CryptoPP::B`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::BlockCipherImpl<CryptoPP::Twofish_Info, CryptoPP::BlockCipher>::BlockSize() cons`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::SimpleKeyingInterfaceImpl<CryptoPP::TwoBases<CryptoPP::BlockCipher, CryptoPP::Tw`",
+   "family": "Twofish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash<unsigned long, CryptoPP::EnumToType<CryptoP`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::ClonableImpl<CryptoPP::Whirlpool, CryptoPP::AlgorithmImpl<CryptoPP::IteratedHash`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::EMSA2HashId<CryptoPP::Whirlpool>::id`",
+   "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::ASN1::curve25519()`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Donna::curve25519_mult(unsigned char*, unsigned char const*)`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Donna::curve25519_mult(unsigned char*, unsigned char const*, unsigned char const`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Scrypt::AlgorithmName[abi:cxx11]() const`; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Scrypt::DeriveKey(unsigned char*, unsigned long, unsigned char const*, unsigned `; usr/lib/x86_64-linux-gnu/libcrypto++.so.8.9.0: exports `CryptoPP::Scrypt::DeriveKey(unsigned char*, unsigned long, unsigned char const*, unsigned `",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/libcrypto++",
+ "hiding": [],
+ "input_id": "realworld/C/libcrypto++8t64_8.9.0-2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "108cb47e01ae0f2e1735d25d2eba24bdca1c9121c02f737b1b935685957f3f72",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

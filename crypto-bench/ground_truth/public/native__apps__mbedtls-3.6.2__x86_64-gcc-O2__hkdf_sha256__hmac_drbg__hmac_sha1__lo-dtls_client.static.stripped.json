@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -64,10 +68,17 @@
    "algorithm": "HKDF",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "evidence": "generated source line 36: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
    "family": "HKDF",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 36
    },
    "usage": "called"
   },
@@ -75,26 +86,47 @@
    "algorithm": "SHA-256",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "evidence": "generated source line 36: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC-DRBG",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 44: mbedtls_hmac_drbg_seed(&d, mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "evidence": "generated source line 41: mbedtls_hmac_drbg_seed(&d, mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_hmac_drbg_seed(&d, mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 48: mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+   "evidence": "generated source line 45: mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+    "file": "generated source",
+    "line": 45
    },
    "usage": "called"
   },
@@ -102,21 +134,44 @@
    "algorithm": "SHA-1",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 48: mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+   "evidence": "generated source line 45: mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+    "file": "generated source",
+    "line": 45
+   },
    "usage": "called"
   },
   {
    "algorithm": "DTLS",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 57: address of mbedtls_ssl_config_defaults stored in a volatile sink, never called",
+   "evidence": "generated source line 54: address of mbedtls_ssl_config_defaults stored in a volatile sink, never called",
    "family": "Protocol",
+   "importance": "should_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "address of mbedtls_ssl_config_defaults stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 54
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1__lo-dtls_client.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -125,7 +180,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "5b96ea73ba2d5533cd3a4d62ea7a2a794457f0a89506b52d0fc3a4f566777fd8",
+ "sha256": "b0e7f682366b53e98f3e7ae9d776b16903f8c531718c4d0d5624974ed3eb44cd",
  "split": "public",
  "stripped": true,
  "tags": [

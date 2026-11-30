@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: new RNGCryptoServiceProvider()",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "new RNGCryptoServiceProvider()",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n15_rng_csp",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "dotnet/net6.0/n15_rng_csp.release.dll",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

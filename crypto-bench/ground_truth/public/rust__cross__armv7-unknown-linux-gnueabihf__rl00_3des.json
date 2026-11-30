@@ -1,0 +1,57 @@
+{
+ "arch": "armv7",
+ "build": {
+  "profile": "release",
+  "rustc": "rustc 1.86.0 (05f9846f8 2025-03-31)",
+  "target": "armv7-unknown-linux-gnueabihf"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "The same program as the x86_64 Linux input, cross-compiled; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/rl00_3des.rs:7: cbc::Encryptor::<TdesEde3>",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "cbc::Encryptor::<TdesEde3>",
+    "file": "src/bin/rl00_3des.rs",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rslib/rl00_3des",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "rust/cross/armv7-unknown-linux-gnueabihf/rl00_3des",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "38f40936b75b052c5f17b07c1e529586adff5a94d5a75c0f065e5b1d4408af9a",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "linux",
+  "release",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "rust"
+}

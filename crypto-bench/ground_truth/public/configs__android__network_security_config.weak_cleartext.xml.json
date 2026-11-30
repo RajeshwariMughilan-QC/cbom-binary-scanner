@@ -5,7 +5,11 @@
  "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Android network_security_config.xml); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
  "findings": [],
  "group": "cfg/android_nsc/weak_cleartext",
+ "hiding": [],
  "input_id": "configs/android/network_security_config.weak_cleartext.xml",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": true,

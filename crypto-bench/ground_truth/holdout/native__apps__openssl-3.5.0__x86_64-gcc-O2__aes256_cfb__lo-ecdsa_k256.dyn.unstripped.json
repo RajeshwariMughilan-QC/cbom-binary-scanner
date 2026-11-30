@@ -1,0 +1,93 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-CFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_aes_256_cfb128()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_cfb128()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 50: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "params": {
+    "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 50: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/aes256_cfb__lo-ecdsa_k256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d228a7824d092bf2ea752af86c6a323102990c45d293be8f983d2d79584d9b2e",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

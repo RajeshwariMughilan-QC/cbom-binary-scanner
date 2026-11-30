@@ -10,11 +10,17 @@
    "confidence": "certain",
    "evidence": "generating command: openssl req -x509 -newkey ML-DSA-87 -nodes -subj /CN=mldsa87.bench.example -days 3650",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   }
  ],
  "group": "cert/mldsa87",
+ "hiding": [],
  "input_id": "certs/x509/pem/mldsa87.crt",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

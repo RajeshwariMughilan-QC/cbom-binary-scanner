@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: GNUTLS_DIG_SHA256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GNUTLS_DIG_SHA256",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:10: +VERS-TLS1.3",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "+VERS-TLS1.3",
+    "file": "main.c",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/gnutls/gnutls05_sha256+tls13",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/gnutls-3.8.3/gnutls05_sha256+tls13.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "GnuTLS",
+   "version": "3.8.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "46b961a5f8d049466f26bf10b5ea67aafff7bb854a7fde385419d33d6c6e5f77",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

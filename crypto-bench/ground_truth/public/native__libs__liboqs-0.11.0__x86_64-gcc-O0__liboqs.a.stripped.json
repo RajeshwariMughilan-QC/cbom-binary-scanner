@@ -22,6 +22,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "BIKE",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -30,6 +32,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "Classic-McEliece",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -38,6 +42,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -46,6 +52,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -54,6 +62,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -62,6 +72,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "Falcon",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -70,6 +82,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "Falcon",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -78,6 +92,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "FrodoKEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -86,6 +102,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "HQC",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -94,6 +112,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -102,6 +122,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -110,6 +132,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -118,6 +142,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -126,6 +152,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -134,6 +162,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -142,6 +172,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -150,6 +182,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -158,6 +192,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -166,6 +202,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "NTRU",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -174,6 +212,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -182,6 +222,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -190,6 +232,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -198,6 +242,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -206,6 +252,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -214,6 +262,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -222,6 +272,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -230,6 +282,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -238,6 +292,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -246,6 +302,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -254,6 +312,8 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -262,11 +322,22 @@
    "confidence": "certain",
    "evidence": "program calling OQS_KEM_alg_identifier/OQS_SIG_alg_identifier + *_alg_is_enabled over all ids (liboqs's own API) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   }
  ],
  "group": "lib/liboqs-0.11.0",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/libs/liboqs-0.11.0/x86_64-gcc-O0/liboqs.a.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "liboqs",

@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: 'EdDSA'",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "'EdDSA'",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php06_jwt_eddsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php06_jwt_eddsa.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "firebase/php-jwt",
+   "version": "7.2.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "74b0fd6c8d68baec4068977c38a078a1008daf55e5ea0e4bb7b57ebb04dc7b49",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

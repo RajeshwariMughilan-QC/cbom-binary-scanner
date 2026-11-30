@@ -1,0 +1,74 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "KBKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: EVP_KDF_fetch(NULL, \"KBKDF\"",
+   "family": "KBKDF",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_KDF_fetch(NULL, \"KBKDF\"",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: EVP_md4()",
+   "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md4()",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/kbkdf+md4",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e863a7e34c203c272ea52e25ed8f729dbfc841ec68592ede3e08a30024a2f0ea",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

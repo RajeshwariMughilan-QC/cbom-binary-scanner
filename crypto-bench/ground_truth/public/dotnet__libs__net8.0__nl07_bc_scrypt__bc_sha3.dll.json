@@ -1,0 +1,62 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "scrypt",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:21: SCrypt.Generate(",
+   "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "SCrypt.Generate(",
+    "file": "Program.cs",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:22: new Sha3Digest(256)",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new Sha3Digest(256)",
+    "file": "Program.cs",
+    "line": 22
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl07_bc_scrypt+bc_sha3",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl07_bc_scrypt+bc_sha3.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "BouncyCastle.Cryptography",
+   "version": "2.4.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "65eab0dfb0952b70313d3ac03adc036aa4b4498c29b0363d20d45ff88b16f3c8",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

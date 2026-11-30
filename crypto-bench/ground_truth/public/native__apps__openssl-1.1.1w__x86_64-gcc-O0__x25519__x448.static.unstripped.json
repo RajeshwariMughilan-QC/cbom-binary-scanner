@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,21 +175,43 @@
    "algorithm": "X25519",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_PKEY_X25519",
+   "evidence": "generated source line 37: EVP_PKEY_X25519",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "EVP_PKEY_X25519",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
    "algorithm": "X448",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_PKEY_X448",
+   "evidence": "generated source line 41: EVP_PKEY_X448",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "EVP_PKEY_X448",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/x25519+x448",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/x25519+x448.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -191,7 +220,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "d6f016536f40855c672bb1e102dee626039f4398671e1eea968b98fa18495a58",
+ "sha256": "adc2afc5f0e782a3096c9f8f980d1fcf2a70cf0cfed6ad43fe5b461379aade84",
  "split": "public",
  "stripped": false,
  "tags": [

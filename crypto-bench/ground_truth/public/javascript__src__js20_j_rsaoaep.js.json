@@ -1,0 +1,51 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: generateKeyPair('RSA-OAEP-256')",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "generateKeyPair('RSA-OAEP-256')",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js20_j_rsaoaep",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js20_j_rsaoaep.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jose",
+   "version": "5.9.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fb6ac2d7b9a42fb9725804f3f8b41beaec8a3a1aa592dd2e25e4c3a4f8e8112b",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

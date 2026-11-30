@@ -5,7 +5,11 @@
  "derivation": "C# hello world.",
  "findings": [],
  "group": "neg/dotnet_hello",
+ "hiding": [],
  "input_id": "negatives/dotnet/hello_world_net6.0.dll",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [],
  "must_not_report": [
   "AES",

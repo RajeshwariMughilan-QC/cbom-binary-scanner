@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:19: HashFunction::create(\"SHA-3(256)\")",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "HashFunction::create(\"SHA-3(256)\")",
+    "file": "main.cpp",
+    "line": 19
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/botan/botan04_hash_sha3256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/botan-3.6.1/botan04_hash_sha3256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "28c5c44cdce987ce7405c87136af04dc3ecb990bfcf2c6e1ef0142b9d659842f",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

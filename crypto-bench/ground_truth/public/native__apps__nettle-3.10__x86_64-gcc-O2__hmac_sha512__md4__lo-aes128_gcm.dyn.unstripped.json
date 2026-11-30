@@ -19,8 +19,15 @@
    "confidence": "certain",
    "evidence": "generated source line 37: hmac_sha512_set_key(&c, 16, K)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "hmac_sha512_set_key(&c, 16, K)",
+    "file": "generated source",
+    "line": 37
    },
    "usage": "called"
   },
@@ -30,6 +37,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: hmac_sha512_set_key(&c, 16, K)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hmac_sha512_set_key(&c, 16, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -38,6 +52,13 @@
    "confidence": "certain",
    "evidence": "generated source line 41: md4_init(&c)",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "md4_init(&c)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
@@ -46,11 +67,25 @@
    "confidence": "certain",
    "evidence": "generated source line 49: address of gcm_aes128_set_key stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of gcm_aes128_set_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 49
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/nettle-3.10/hmac_sha512+md4__lo-aes128_gcm",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/hmac_sha512+md4__lo-aes128_gcm.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",
@@ -59,7 +94,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "cf4689d8748f33612082686936c4412f72c2338a366d835329b1b1de2000667f",
+ "sha256": "15f49ce29d10af3c08befc3b6b36a503df8f5d7433a539e3b9c0dbf922359f16",
  "split": "public",
  "stripped": false,
  "tags": [

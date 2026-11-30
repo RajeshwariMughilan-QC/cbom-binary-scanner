@@ -70,11 +70,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new SICBlockCipher(new AESEngine())",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new SICBlockCipher(new AESEngine())",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc068_bc_siv_aes",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
  "input_id": "jvm/java17/bc068_bc_siv_aes.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

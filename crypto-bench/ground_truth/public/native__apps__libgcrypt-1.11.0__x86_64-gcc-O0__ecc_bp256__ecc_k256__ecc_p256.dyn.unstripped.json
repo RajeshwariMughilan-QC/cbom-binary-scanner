@@ -17,10 +17,17 @@
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: (curve \\\"brainpoolP256r1\\\")",
+   "evidence": "generated source line 15: (curve \\\"brainpoolP256r1\\\")",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "brainpoolP256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "(curve \\\"brainpoolP256r1\\\")",
+    "file": "generated source",
+    "line": 15
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "brainpoolP256r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: (curve \\\"brainpoolP256r1\\\")",
+   "evidence": "generated source line 15: (curve \\\"brainpoolP256r1\\\")",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "(curve \\\"brainpoolP256r1\\\")",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 27: (curve \\\"secp256k1\\\")",
+   "evidence": "generated source line 19: (curve \\\"secp256k1\\\")",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "(curve \\\"secp256k1\\\")",
+    "file": "generated source",
+    "line": 19
    },
    "usage": "called"
   },
@@ -47,18 +68,32 @@
    "algorithm": "secp256k1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 27: (curve \\\"secp256k1\\\")",
+   "evidence": "generated source line 19: (curve \\\"secp256k1\\\")",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "(curve \\\"secp256k1\\\")",
+    "file": "generated source",
+    "line": 19
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 31: (curve \\\"NIST P-256\\\")",
+   "evidence": "generated source line 23: (curve \\\"NIST P-256\\\")",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "(curve \\\"NIST P-256\\\")",
+    "file": "generated source",
+    "line": 23
    },
    "usage": "called"
   },
@@ -66,13 +101,27 @@
    "algorithm": "secp256r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 31: (curve \\\"NIST P-256\\\")",
+   "evidence": "generated source line 23: (curve \\\"NIST P-256\\\")",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "(curve \\\"NIST P-256\\\")",
+    "file": "generated source",
+    "line": 23
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/ecc_bp256+ecc_k256+ecc_p256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O0/ecc_bp256+ecc_k256+ecc_p256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",
@@ -81,7 +130,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "a514e7b122180e84928d814a05a443a4890cd70360ec083758377ab39ecd03e2",
+ "sha256": "ac9837c54db97aa9077d1759f7f46370e726b1d2e240bde61171ee0daafbf575",
  "split": "public",
  "stripped": false,
  "tags": [

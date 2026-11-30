@@ -78,10 +78,17 @@
    "algorithm": "CAST5",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_CIPHER_CAST5, GCRY_CIPHER_MODE_CBC",
+   "evidence": "generated source line 17: GCRY_CIPHER_CAST5, GCRY_CIPHER_MODE_CBC",
    "family": "CAST5",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_CAST5, GCRY_CIPHER_MODE_CBC",
+    "file": "generated source",
+    "line": 17
    },
    "usage": "called"
   },
@@ -89,13 +96,28 @@
    "algorithm": "ChaCha20",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_CIPHER_CHACHA20, GCRY_CIPHER_MODE_STREAM",
+   "evidence": "generated source line 21: GCRY_CIPHER_CHACHA20, GCRY_CIPHER_MODE_STREAM",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_CHACHA20, GCRY_CIPHER_MODE_STREAM",
+    "file": "generated source",
+    "line": 21
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/cast5+chacha20",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/cast5+chacha20.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

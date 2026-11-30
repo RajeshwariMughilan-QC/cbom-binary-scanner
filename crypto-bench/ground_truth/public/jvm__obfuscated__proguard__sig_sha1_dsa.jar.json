@@ -1,0 +1,54 @@
+{
+ "build": {
+  "proguard": "7.5.0"
+ },
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Same program as jvm snippet sig_sha1_dsa, compiled --release 17 and processed by ProGuard 7.5.0 (renaming, shrinking, repackaging).",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: Signature.getInstance(\"SHA1withDSA\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "DSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java: Signature.getInstance(\"SHA1withDSA\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  }
+ ],
+ "group": "jvm/pg/sig_sha1_dsa",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "jvm/obfuscated/proguard/sig_sha1_dsa.jar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5f5baa379c4a64278c46507c724107d2f275be3592d8912776adc44efa71db97",
+ "split": "public",
+ "tags": [
+  "obfuscated",
+  "proguard",
+  "release-17"
+ ],
+ "type": "jvm"
+}

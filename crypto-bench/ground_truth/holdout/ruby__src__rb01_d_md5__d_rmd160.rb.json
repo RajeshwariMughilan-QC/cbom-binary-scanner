@@ -1,0 +1,55 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: Digest::MD5.hexdigest(",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Digest::MD5.hexdigest(",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: Digest::RMD160.hexdigest(",
+   "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Digest::RMD160.hexdigest(",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb01_d_md5+d_rmd160",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb01_d_md5+d_rmd160.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e39610a95255414327ae591c1b2b3efa59e42c5738e302ad2661fa96c6614b43",
+ "split": "holdout",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

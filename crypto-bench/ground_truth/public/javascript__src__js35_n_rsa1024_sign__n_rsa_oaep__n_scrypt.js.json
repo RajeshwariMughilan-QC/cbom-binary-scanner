@@ -1,0 +1,95 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: modulusLength: 1024",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 1024,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "modulusLength: 1024",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: modulusLength: 1024",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "modulusLength: 1024",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: modulusLength: 2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "modulusLength: 2048",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: scryptSync(",
+   "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "scryptSync(",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js35_n_rsa1024_sign+n_rsa_oaep+n_scrypt",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js35_n_rsa1024_sign+n_rsa_oaep+n_scrypt.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e2a9329ab683cd4d309952a6c66d9462267dc6122e28bef39e34b42d40753e25",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

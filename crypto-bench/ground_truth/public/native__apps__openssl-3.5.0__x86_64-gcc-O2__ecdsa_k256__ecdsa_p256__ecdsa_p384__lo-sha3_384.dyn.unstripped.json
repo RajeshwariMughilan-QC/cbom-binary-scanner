@@ -17,10 +17,17 @@
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "secp256k1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
    },
    "usage": "called"
   },
@@ -47,18 +68,32 @@
    "algorithm": "secp256r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
    },
    "usage": "called"
   },
@@ -66,21 +101,42 @@
    "algorithm": "secp384r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA3-384",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 99: address of EVP_sha3_384 stored in a volatile sink, never called",
+   "evidence": "generated source line 52: address of EVP_sha3_384 stored in a volatile sink, never called",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_sha3_384 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.5.0/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-sha3_384",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256+ecdsa_p384__lo-sha3_384.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -89,7 +145,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "73c14bf66c87723d70b12edbbb479d515d4728c031072add522773dd560a81a7",
+ "sha256": "15f75f26c34016bafad47b3ec7fc2ad4853aaebacc472cad19a0d23468ff7f76",
  "split": "public",
  "stripped": false,
  "tags": [

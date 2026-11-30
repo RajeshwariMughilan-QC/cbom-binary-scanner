@@ -1,0 +1,56 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "x86_64-w64-mingw32-gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:17: BCRYPT_CHAIN_MODE_CBC, sizeof",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "BCRYPT_CHAIN_MODE_CBC, sizeof",
+    "file": "main.c",
+    "line": 17
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/cng/cng00_aes128cbc",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/cng-mingw-w64/cng00_aes128cbc.dyn.unstripped.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Windows CNG",
+   "version": "mingw-w64"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5ad0f3959edcb1b4d56df94043892ac9c91c4b5f5495a1d5561cc70d64c46441",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "mingw-w64",
+  "unstripped"
+ ],
+ "type": "native-pe"
+}

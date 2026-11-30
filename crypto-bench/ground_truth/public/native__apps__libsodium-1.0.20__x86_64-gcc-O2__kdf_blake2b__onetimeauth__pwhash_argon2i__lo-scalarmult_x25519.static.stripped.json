@@ -1,5 +1,7 @@
 {
  "also_present": [
+  "AEGIS-128L",
+  "AEGIS-256",
   "AES-256-GCM",
   "Argon2i",
   "Argon2id",
@@ -10,6 +12,7 @@
   "HKDF",
   "HMAC",
   "Poly1305",
+  "Ristretto255",
   "SHA-256",
   "SHA-512",
   "Salsa20",
@@ -41,6 +44,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_kdf_derive_from_key(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_kdf_derive_from_key(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -49,6 +59,13 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_onetimeauth(",
    "family": "Poly1305",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_onetimeauth(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -57,6 +74,13 @@
    "confidence": "certain",
    "evidence": "generated source line 15: crypto_pwhash_ALG_ARGON2I13",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "crypto_pwhash_ALG_ARGON2I13",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   },
   {
@@ -65,11 +89,27 @@
    "confidence": "certain",
    "evidence": "generated source line 24: address of crypto_scalarmult_curve25519_base stored in a volatile sink, never called",
    "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of crypto_scalarmult_curve25519_base stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 24
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libsodium-1.0.20/kdf_blake2b+onetimeauth+pwhash_argon2i__lo-scalarmult_x25519",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/kdf_blake2b+onetimeauth+pwhash_argon2i__lo-scalarmult_x25519.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",
@@ -78,7 +118,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "29ca4bb443ada37032aca0d41b8a59cb1e791f587cc510acfc6be5793fbb200e",
+ "sha256": "36566b0532bdcddbe62c52160065c67140b95c282bb087b18da2c5f1109077d4",
  "split": "public",
  "stripped": true,
  "tags": [

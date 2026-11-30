@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,8 +117,10 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "ML-DSA-44",
@@ -127,6 +130,7 @@
   "ML-KEM-512",
   "ML-KEM-768",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -177,6 +181,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SecP256r1MLKEM768",
@@ -188,11 +193,17 @@
   "X25519MLKEM768",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -218,29 +229,59 @@
    "algorithm": "KBKDF",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_KDF_fetch(NULL, \"KBKDF\"",
+   "evidence": "generated source line 40: EVP_KDF_fetch(NULL, \"KBKDF\"",
    "family": "KBKDF",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_KDF_fetch(NULL, \"KBKDF\"",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "MD4",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_md4()",
+   "evidence": "generated source line 44: EVP_md4()",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md4()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-CCM",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_aes_256_ccm stored in a volatile sink, never called",
+   "evidence": "generated source line 52: address of EVP_aes_256_ccm stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_256_ccm stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.5.0/kbkdf+md4__lo-aes256_ccm",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ccm.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -249,7 +290,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "775dd4893146f9e52922f9256b66a4413888ea209625fd2851919a75c59bd561",
+ "sha256": "97b1d9b994d994c6ec657dab29b03430de586ddc2011be8a22f56736c51a31a5",
  "split": "holdout",
  "stripped": true,
  "tags": [

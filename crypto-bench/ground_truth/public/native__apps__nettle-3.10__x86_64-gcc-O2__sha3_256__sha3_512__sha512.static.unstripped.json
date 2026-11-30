@@ -6,6 +6,7 @@
   "AES-192-GCM",
   "AES-256",
   "AES-256-GCM",
+  "AES-EAX",
   "CAST5",
   "CMAC",
   "Camellia-128",
@@ -69,6 +70,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: sha3_256_init(&c)",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha3_256_init(&c)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -77,6 +85,13 @@
    "confidence": "certain",
    "evidence": "generated source line 41: sha3_512_init(&c)",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha3_512_init(&c)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
@@ -85,11 +100,26 @@
    "confidence": "certain",
    "evidence": "generated source line 45: sha512_init(&c)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha512_init(&c)",
+    "file": "generated source",
+    "line": 45
+   },
    "usage": "called"
   }
  ],
  "group": "app/nettle-3.10/sha3_256+sha3_512+sha512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/sha3_256+sha3_512+sha512.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",

@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "JavaScript compiled by tsc from the TypeScript source; same calls, evidence lines of the compiled file.",
+ "findings": [
+  {
+   "algorithm": "X25519",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: name: 'X25519'",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "name: 'X25519'",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js45_w_x25519",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "javascript/tsc/js45_w_x25519.js",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "900c9b4239dd6875b495a264b72cbfeebba69aba2751fe4a8dd3966595cbe728",
+ "split": "public",
+ "tags": [
+  "compiled-from-typescript"
+ ],
+ "type": "javascript"
+}

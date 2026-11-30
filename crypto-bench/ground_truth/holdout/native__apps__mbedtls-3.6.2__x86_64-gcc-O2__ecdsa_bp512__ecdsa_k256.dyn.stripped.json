@@ -1,0 +1,126 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "brainpoolP512r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "brainpoolP512r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+   "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_BP512R1",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256K1",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256K1",
+    "file": "generated source",
+    "line": 45
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256K1",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256K1",
+    "file": "generated source",
+    "line": 45
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/ecdsa_bp512+ecdsa_k256",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_bp512+ecdsa_k256.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "76ec1ce511a61754b5e68b60c255ea92b4f240fff5e00ec2c0e9c7a7098d636c",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -17,10 +17,17 @@
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "secp256k1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
    },
    "usage": "called"
   },
@@ -47,13 +68,28 @@
    "algorithm": "secp256r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/ecdsa_k256+ecdsa_p256",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ecdsa_k256+ecdsa_p256.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

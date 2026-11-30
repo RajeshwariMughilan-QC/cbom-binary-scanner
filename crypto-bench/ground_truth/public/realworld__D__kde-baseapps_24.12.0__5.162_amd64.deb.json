@@ -1,0 +1,59 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package kde-baseapps 4:24.12.0+5.162 (stratum D: random package (base rate)), unchanged from snapshot.debian.org (sha256 58e46531bf5d3293...). Answer key source: doc (Debian description: \"base applications from the official KDE release (metapackage)\"). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [],
+ "group": "realworld/meta-kde",
+ "hiding": [],
+ "input_id": "realworld/D/kde-baseapps_24.12.0+5.162_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "58e46531bf5d32938c6cc1ef7aa53b0636bbacef5cb1ffaee4d3348390a42f95",
+ "split": "public",
+ "tags": [
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-D"
+ ],
+ "type": "realworld"
+}

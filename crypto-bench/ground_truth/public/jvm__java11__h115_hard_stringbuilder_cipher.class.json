@@ -15,15 +15,28 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getInstance(",
    "family": "AES",
+   "importance": "must_find",
    "params": {
     "mode": "CBC",
     "padding": "PKCS7"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "getInstance(",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   }
  ],
  "group": "jvm/h115_hard_stringbuilder_cipher",
+ "hiding": [
+  "T5-encrypted-strings"
+ ],
  "input_id": "jvm/java11/h115_hard_stringbuilder_cipher.class",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

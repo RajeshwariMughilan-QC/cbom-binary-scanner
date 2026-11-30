@@ -17,29 +17,58 @@
    "algorithm": "IDEA-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_idea_cbc()",
+   "evidence": "generated source line 52: EVP_idea_cbc()",
    "family": "IDEA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_idea_cbc()",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "called"
   },
   {
    "algorithm": "MD4",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_md4()",
+   "evidence": "generated source line 56: EVP_md4()",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md4()",
+    "file": "generated source",
+    "line": 56
+   },
    "usage": "called"
   },
   {
    "algorithm": "MD5",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_md5()",
+   "evidence": "generated source line 60: EVP_md5()",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md5()",
+    "file": "generated source",
+    "line": 60
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/idea_cbc+md4+md5",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/idea_cbc+md4+md5.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

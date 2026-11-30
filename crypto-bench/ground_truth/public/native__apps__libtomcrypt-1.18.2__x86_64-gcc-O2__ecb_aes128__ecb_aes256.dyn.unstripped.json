@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 12: tc_ecb(&aes_desc, 16)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "tc_ecb(&aes_desc, 16)",
+    "file": "generated source",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -27,11 +34,25 @@
    "confidence": "certain",
    "evidence": "generated source line 16: tc_ecb(&aes_desc, 32)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "tc_ecb(&aes_desc, 32)",
+    "file": "generated source",
+    "line": 16
+   },
    "usage": "called"
   }
  ],
  "group": "app/libtomcrypt-1.18.2/ecb_aes128+ecb_aes256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/ecb_aes128+ecb_aes256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibTomCrypt",

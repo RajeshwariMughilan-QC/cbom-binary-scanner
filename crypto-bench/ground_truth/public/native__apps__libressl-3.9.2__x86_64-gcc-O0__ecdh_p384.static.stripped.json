@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -116,10 +124,17 @@
    "algorithm": "ECDH",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ecdh(NID_secp384r1)",
+   "evidence": "generated source line 36: ossl_ecdh(NID_secp384r1)",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "ossl_ecdh(NID_secp384r1)",
+    "file": "generated source",
+    "line": 36
    },
    "usage": "called"
   },
@@ -127,13 +142,29 @@
    "algorithm": "secp384r1",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ecdh(NID_secp384r1)",
+   "evidence": "generated source line 36: ossl_ecdh(NID_secp384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ecdh(NID_secp384r1)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/ecdh_p384",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/ecdh_p384.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -142,7 +173,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "5e067eb46b8ccb1ed6fa8f79c5c08ba5414467008cef44889c8a45ffdd3448bb",
+ "sha256": "7a696ffb6397e91b11aee54cf149342f659a5fb565548b391188393efd40ac49",
  "split": "public",
  "stripped": true,
  "tags": [

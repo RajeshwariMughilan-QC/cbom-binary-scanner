@@ -1,0 +1,41 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: minVersion: 'TLSv1.2'",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "minVersion: 'TLSv1.2'",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js36_n_tls12",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js36_n_tls12.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e9f8352e48abb114076160c46359182f3eae5fde1ea926a0d36e88e6b687dd94",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

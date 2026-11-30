@@ -17,11 +17,20 @@
    "confidence": "certain",
    "evidence": "generated custom sha256 implementation (constants computed); main() runs it on a fixed input",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "called"
   }
  ],
  "group": "adv/sha256_computed",
+ "hiding": [
+  "T7-hand-written"
+ ],
  "input_id": "adversarial/custom/sha256/computed/gcc-O0",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Adversarial / hard cases (spec 5.14): custom AES-128, SHA-224/256/512, BLAKE2b, ChaCha20, Salsa20 written without any library, with
-constants stored, computed at run time, inlined as immediates or XOR-encoded at rest; UPX-packed ELF and PE; a source-level
-control-flow-flattened SHA-256; ambiguous pairs (Salsa20/ChaCha20 share one constant string, BLAKE2b/SHA-512 share an IV,
-SHA-224/SHA-256 share round constants).  Every constant is *computed* here from its definition (fractional parts of roots of primes,
-GF(2^8) arithmetic, ASCII of the sigma string); the BLAKE2 message-schedule permutation is parsed from the vendored libsodium source.
-Runs in WSL.  Each program is run and compared with a reference implementation before it is emitted."""
+"""Adversarial inputs (spec 5.14).
+
+- Hand-written AES-128, SHA-224/256/512, BLAKE2b, ChaCha20, Salsa20 with
+  constants stored, computed at run time, inlined, or XOR-encoded.
+- UPX-packed ELF and PE.
+- A control-flow-flattened SHA-256.
+- Ambiguous pairs: Salsa20/ChaCha20, BLAKE2b/SHA-512, SHA-224/SHA-256.
+
+Constants are computed from their definitions; the BLAKE2 permutation is
+parsed from vendored libsodium. Runs in WSL. Each program is checked against
+a reference implementation before it is emitted."""
 import hashlib
 import json
 import math
@@ -279,7 +284,7 @@ int main(void) {
 
 
 def flatten_sha256():
-    """source-level control-flow flattening of the SHA-256 round loop: the loop becomes a state machine with an opaque predicate."""
+    """Flatten the SHA-256 round loop into a state machine with an opaque predicate."""
     base = c_sha2("sha256", 256, "stored")
     old = base[base.index("  for (int i = 0; i < 64; i++) { uint32_t t1"):base.index("  h[0] += a;")]
     new = r'''  { int i = 0, st = 0; volatile int opq = 7;

@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php26_s_pwhash",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php26_s_pwhash.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "dec0a80e31d0bb6235ba058c481f40dadfd260c46b5159237204c689758fc847",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

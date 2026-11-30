@@ -73,6 +73,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_AesCcmSetKey(&a, K, 16)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "wc_AesCcmSetKey(&a, K, 16)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -81,11 +88,26 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_AesSetKey(&a, K, 16, IV, AES_ENCRYPTION)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "wc_AesSetKey(&a, K, 16, IV, AES_ENCRYPTION)",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/wolfssl-5.7.2/aes128_ccm+aes128_ctr",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes128_ccm+aes128_ctr.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",

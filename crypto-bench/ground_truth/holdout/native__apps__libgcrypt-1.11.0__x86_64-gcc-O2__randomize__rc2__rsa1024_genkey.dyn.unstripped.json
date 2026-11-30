@@ -1,0 +1,95 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "OS-RNG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 20: gcry_randomize(",
+   "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "gcry_randomize(",
+    "file": "generated source",
+    "line": 20
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 24: GCRY_CIPHER_RFC2268_128, GCRY_CIPHER_MODE_CBC",
+   "family": "RC2",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_RFC2268_128, GCRY_CIPHER_MODE_CBC",
+    "file": "generated source",
+    "line": 24
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 28: (genkey (rsa (nbits 4:1024)))",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "(genkey (rsa (nbits 4:1024)))",
+    "file": "generated source",
+    "line": 28
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/randomize+rc2+rsa1024_genkey",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/randomize+rc2+rsa1024_genkey.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "104a5f21d3430342ce657ef6d62a50f0fffc34624f7c2254369fc515358c7a36",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

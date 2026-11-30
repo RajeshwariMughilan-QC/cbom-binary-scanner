@@ -1,0 +1,52 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:21: new KeyGenerationParameters(new SecureRandom(), 2048)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "new KeyGenerationParameters(new SecureRandom(), 2048)",
+    "file": "Program.cs",
+    "line": 21
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl06_bc_rsa_oaep",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl06_bc_rsa_oaep.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "BouncyCastle.Cryptography",
+   "version": "2.4.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "22bb118d14bfa21b4312020d8f50801e08e118b1c576cd34e716f360e0dc0e1e",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

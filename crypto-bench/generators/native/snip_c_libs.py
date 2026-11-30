@@ -1,6 +1,8 @@
-"""Snippets for the non-OpenSSL C libraries: mbedTLS, wolfSSL, libsodium, libgcrypt, Nettle, LibTomCrypt,
-Monocypher, BLAKE3, Argon2, liboqs.  Same contract as snip_openssl: a body that really calls the primitive, the
-ground truth that call implies, and a reference expression for the linked-only variant."""
+"""Snippets for non-OpenSSL C libraries.
+
+mbedTLS, wolfSSL, libsodium, libgcrypt, Nettle, LibTomCrypt, Monocypher,
+BLAKE3, Argon2, liboqs. Same contract as snip_openssl: a body that calls the
+primitive, its ground truth, and a reference expression for the linked-only variant."""
 
 LIBS = {}
 

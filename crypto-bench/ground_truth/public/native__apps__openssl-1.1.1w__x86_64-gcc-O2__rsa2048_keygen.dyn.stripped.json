@@ -17,16 +17,31 @@
    "algorithm": "RSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_rsa_keygen(2048)",
+   "evidence": "generated source line 35: ossl_rsa_keygen(2048)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(2048)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/rsa2048_keygen",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/rsa2048_keygen.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

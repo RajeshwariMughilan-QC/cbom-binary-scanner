@@ -1,0 +1,108 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP, ECDSA P-256/SHA-256, SHA-256, MD5) calling every function through a variable function name or call_user_func; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: 'aes-256-gcm'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'aes-256-gcm'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:7: 'private_key_bits' => 2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "'private_key_bits' => 2048",
+    "file": "app.php",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:9: 'curve_name' => 'prime256v1'",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "'curve_name' => 'prime256v1'",
+    "file": "app.php",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:11: $h('sha256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "$h('sha256'",
+    "file": "app.php",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:11: $h('md5'",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "$h('md5'",
+    "file": "app.php",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/hiding_ref",
+ "hiding": [
+  "T4-reflection-dynamic-load"
+ ],
+ "input_id": "php/hiding/t4_variable_functions.php",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "df9895701adbea378bbb106aaeb95fb1c1068d00cbd6b80a2a0e873c8210fbda",
+ "split": "holdout",
+ "tags": [
+  "dynamic-load"
+ ],
+ "type": "php"
+}

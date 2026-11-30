@@ -1,0 +1,105 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:10: algorithm='HS256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "algorithm='HS256'",
+    "file": "app.py",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:10: algorithm='HS256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm='HS256'",
+    "file": "app.py",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:11: algorithm='RS256'",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "algorithm='RS256'",
+    "file": "app.py",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:12: oqs.Signature('ML-DSA-65')",
+   "family": "ML-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "oqs.Signature('ML-DSA-65')",
+    "file": "app.py",
+    "line": 12
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/pl07_jwt_hs256+jwt_rs256+oqs_mldsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/libs/pl07_jwt_hs256+jwt_rs256+oqs_mldsa.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "PyJWT",
+   "version": "2.10.1"
+  },
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  },
+  {
+   "name": "liboqs-python",
+   "version": "0.16.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1c1a97efc57b595e30a0ecffacb6e260a25df41b9f2f44336e12901224784cca",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

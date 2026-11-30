@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "SSLOpenSSLConfCmd Curves X25519:secp384r1",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "SSLOpenSSLConfCmd Curves X25519:secp384r1",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
    "usage": "config_enabled"
   },
   {
@@ -26,11 +30,17 @@
    "confidence": "certain",
    "evidence": "SSLOpenSSLConfCmd DHParameters names ffdhe2048.pem (RFC 7919 group, file name states it)",
    "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/apache/curves_dh",
+ "hiding": [],
  "input_id": "configs/apache/curves_dh.conf",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

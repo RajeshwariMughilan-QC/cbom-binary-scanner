@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 6: argon2i_hash_raw(",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "argon2i_hash_raw(",
+    "file": "generated source",
+    "line": 6
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 10: argon2id_hash_raw(",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "argon2id_hash_raw(",
+    "file": "generated source",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -35,11 +49,25 @@
    "confidence": "certain",
    "evidence": "generated source line 18: address of argon2d_hash_raw stored in a volatile sink, never called",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "address of argon2d_hash_raw stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 18
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/argon2-20190702/argon2i+argon2id__lo-argon2d",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/argon2-20190702/x86_64-gcc-O2/argon2i+argon2id__lo-argon2d.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Argon2 (reference)",
@@ -48,7 +76,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "6b01021d452e9ce2de628f093e3c53d743cf50b361a4f52435004115fc291829",
+ "sha256": "a4997983774b2f19aa5712033a3cbe43470fba519b8d317a2cfb3a8ea550b3db",
  "split": "public",
  "stripped": false,
  "tags": [

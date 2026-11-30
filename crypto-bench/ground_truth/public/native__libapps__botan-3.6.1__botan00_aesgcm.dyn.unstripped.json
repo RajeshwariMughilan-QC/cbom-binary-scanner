@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:19: \"AES-256/GCM\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "\"AES-256/GCM\"",
+    "file": "main.cpp",
+    "line": 19
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/botan/botan00_aesgcm",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/botan-3.6.1/botan00_aesgcm.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a3519bafdf668ae0bcf4b0bea33a971d98487c13a318602d4e50abc7d298c023",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

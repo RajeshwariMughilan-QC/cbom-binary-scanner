@@ -1,0 +1,646 @@
+[
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl00_3des",
+  "id": "rust/libs/rl00_3des.unstripped",
+  "licences": [
+   "cbc 0.1.2 (MIT OR Apache-2.0)",
+   "des 0.8.1 (MIT OR Apache-2.0)",
+   "generated"
+  ],
+  "path": "rust/libs/rl00_3des.unstripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "361ad116b9368c54c4cf5ccde868b42e6c933c7ec314f25fd4be41abe6cbc68c",
+  "size": 442328,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl00_3des",
+  "id": "rust/libs/rl00_3des.stripped",
+  "licences": [
+   "cbc 0.1.2 (MIT OR Apache-2.0)",
+   "des 0.8.1 (MIT OR Apache-2.0)",
+   "generated"
+  ],
+  "path": "rust/libs/rl00_3des.stripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); strip; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c7e44fd90399e385a17c9e651bf9e131f39d10613a37e937f4fffbf5a8b870f2",
+  "size": 369408,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl01_aes128cbc_argon2",
+  "id": "rust/libs/rl01_aes128cbc_argon2.unstripped",
+  "licences": [
+   "aes 0.8.4 (MIT OR Apache-2.0)",
+   "argon2 0.5.3 (MIT OR Apache-2.0)",
+   "cbc 0.1.2 (MIT OR Apache-2.0)",
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl01_aes128cbc_argon2.unstripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1f9c751f3f4c1590dfcb99c2b1bffb1d5e4d0fff9bb50c28274d1e02d90731b",
+  "size": 527552,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl01_aes128cbc_argon2",
+  "id": "rust/libs/rl01_aes128cbc_argon2.stripped",
+  "licences": [
+   "aes 0.8.4 (MIT OR Apache-2.0)",
+   "argon2 0.5.3 (MIT OR Apache-2.0)",
+   "cbc 0.1.2 (MIT OR Apache-2.0)",
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl01_aes128cbc_argon2.stripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); strip; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d6afe68af13bef33267713d4e616e9403908a6f8af51a9a48b216b900e370adc",
+  "size": 443168,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl02_ed25519",
+  "id": "rust/libs/rl02_ed25519.unstripped",
+  "licences": [
+   "ed25519-dalek 2.1.1 (MIT OR Apache-2.0)",
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl02_ed25519.unstripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6d62976ada5eb274ddf54ff45e9f83a8f1fdebfd33a0318bd13729642a938b3c",
+  "size": 533304,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl02_ed25519",
+  "id": "rust/libs/rl02_ed25519.stripped",
+  "licences": [
+   "ed25519-dalek 2.1.1 (MIT OR Apache-2.0)",
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl02_ed25519.stripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); strip; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7970333b4c91891f3047d761742b7860ec9f0400cfbfd556eaf26a6907a92366",
+  "size": 451352,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl03_mlkem_p256",
+  "id": "rust/libs/rl03_mlkem_p256.unstripped",
+  "licences": [
+   "generated",
+   "ml-kem 0.2.1 (MIT OR Apache-2.0)",
+   "p256 0.13.2 (MIT OR Apache-2.0)",
+   "rand 0.8.5 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl03_mlkem_p256.unstripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d8e3b0d522443d9b405c31d07fe532919dd199249655116b1568913b0b2684d6",
+  "size": 533776,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl03_mlkem_p256",
+  "id": "rust/libs/rl03_mlkem_p256.stripped",
+  "licences": [
+   "generated",
+   "ml-kem 0.2.1 (MIT OR Apache-2.0)",
+   "p256 0.13.2 (MIT OR Apache-2.0)",
+   "rand 0.8.5 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl03_mlkem_p256.stripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); strip; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5361b7f310902b4b829e56591e3403b1501408cdb9617c657d32bd092d126484",
+  "size": 443160,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl04_pbkdf2",
+  "id": "rust/libs/rl04_pbkdf2.unstripped",
+  "licences": [
+   "generated",
+   "pbkdf2 0.12.2 (MIT OR Apache-2.0)",
+   "sha2 0.10.8 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl04_pbkdf2.unstripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "36f742b5bf2386d8d30b98ed8e9efde82a556a7b148fb99a13575b2b6c31df95",
+  "size": 455656,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl04_pbkdf2",
+  "id": "rust/libs/rl04_pbkdf2.stripped",
+  "licences": [
+   "generated",
+   "pbkdf2 0.12.2 (MIT OR Apache-2.0)",
+   "sha2 0.10.8 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl04_pbkdf2.stripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); strip; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b20d3f2d7d26e3009048301a413ea074a62990435e9916fc9117c58f4d6ec66e",
+  "size": 381696,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl05_rc4_rsa_oaep",
+  "id": "rust/libs/rl05_rc4_rsa_oaep.unstripped",
+  "licences": [
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)",
+   "rc4 0.1.0 (MIT OR Apache-2.0)",
+   "rsa 0.9.6 (MIT OR Apache-2.0)",
+   "sha2 0.10.8 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl05_rc4_rsa_oaep.unstripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5adb561d5bd258af24c04ac2dd3a0ece576da2c21194bbdccb8c04741c2d9293",
+  "size": 736736,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl05_rc4_rsa_oaep",
+  "id": "rust/libs/rl05_rc4_rsa_oaep.stripped",
+  "licences": [
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)",
+   "rc4 0.1.0 (MIT OR Apache-2.0)",
+   "rsa 0.9.6 (MIT OR Apache-2.0)",
+   "sha2 0.10.8 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl05_rc4_rsa_oaep.stripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); strip; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6fec39199cf05b8077ee7d9dd680d950c62c1a87f4e2af93575e302c20968f44",
+  "size": 619288,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl06_rsa_sign",
+  "id": "rust/libs/rl06_rsa_sign.unstripped",
+  "licences": [
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)",
+   "rsa 0.9.6 (MIT OR Apache-2.0)",
+   "sha2 0.10.8 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl06_rsa_sign.unstripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "10ed75202edc238d734771c922e033ffdb3cdb877808392388ae273b06562129",
+  "size": 768272,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl06_rsa_sign",
+  "id": "rust/libs/rl06_rsa_sign.stripped",
+  "licences": [
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)",
+   "rsa 0.9.6 (MIT OR Apache-2.0)",
+   "sha2 0.10.8 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl06_rsa_sign.stripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); strip; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "44d99c3d4281f1b02d1387e5a4777cf64e77ed9eeedb7b86b6d2f3aadfd534bf",
+  "size": 643864,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl07_x25519",
+  "id": "rust/libs/rl07_x25519.unstripped",
+  "licences": [
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)",
+   "x25519-dalek 2.0.1 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl07_x25519.unstripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b769b6418e128a31b86404387dc12eddda5c33f3e7c075ab0ca4417b0eff0536",
+  "size": 496928,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl07_x25519",
+  "id": "rust/libs/rl07_x25519.stripped",
+  "licences": [
+   "generated",
+   "rand 0.8.5 (MIT OR Apache-2.0)",
+   "x25519-dalek 2.0.1 (MIT OR Apache-2.0)"
+  ],
+  "path": "rust/libs/rl07_x25519.stripped",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo build --release, rustc 1.86.0 (05f9846f8 2025-03-31); strip; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b96c2db8d239189888e6c6ee2c7908f1fc136ff9a95dd1be491530764e013805",
+  "size": 418576,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/hiding/t1_plain",
+  "licences": [
+   "generated"
+  ],
+  "path": "rust/hiding/t1_plain",
+  "recipe": "generators/rust/gen_rust_libs.py (hiding reference app; rustc 1.86.0 (05f9846f8 2025-03-31))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "06d2e6de51908de93dd81ac3c77314fcdebed8878d9c6b4b52d4f335c05886c4",
+  "size": 838216,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/hiding/t2_wrappers",
+  "licences": [
+   "generated"
+  ],
+  "path": "rust/hiding/t2_wrappers",
+  "recipe": "generators/rust/gen_rust_libs.py (hiding reference app; rustc 1.86.0 (05f9846f8 2025-03-31))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9a3b3322df04be38a6060a4ed0603ec4a96a152803e47e49b8598814aca810f0",
+  "size": 838568,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/hiding/t5_base64_sizes",
+  "licences": [
+   "generated"
+  ],
+  "path": "rust/hiding/t5_base64_sizes",
+  "recipe": "generators/rust/gen_rust_libs.py (hiding reference app; rustc 1.86.0 (05f9846f8 2025-03-31))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d1a34779c3b322c72a49a4f4be1c51cd4e194d1ae3b994f78e116a76b62b90e9",
+  "size": 848648,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/hiding/t7_handwritten_sha256",
+  "licences": [
+   "generated"
+  ],
+  "path": "rust/hiding/t7_handwritten_sha256",
+  "recipe": "generators/rust/gen_rust_libs.py (hiding reference app; rustc 1.86.0 (05f9846f8 2025-03-31))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "99a1d91b37b79bf8500f22fee0bc6609f0a6352902da5e666358645c95265e56",
+  "size": 442208,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/hiding/t8_upx",
+  "licences": [
+   "generated"
+  ],
+  "path": "rust/hiding/t8_upx",
+  "recipe": "generators/rust/gen_rust_libs.py (hiding reference app; rustc 1.86.0 (05f9846f8 2025-03-31))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b664b1e7443062881db3d2042af2efab9399a2a7edb9281484be108f59909f9f",
+  "size": 301172,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/hiding/t12_handwritten_upx",
+  "licences": [
+   "generated"
+  ],
+  "path": "rust/hiding/t12_handwritten_upx",
+  "recipe": "generators/rust/gen_rust_libs.py (hiding reference app; rustc 1.86.0 (05f9846f8 2025-03-31))",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bbb911bddf0bbcc987fbf352ed784b41866fc40d282a6a1b7b31a73e44285763",
+  "size": 169084,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "neg/rslib_neg_strings_only",
+  "id": "negatives/rust/strings_only",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/rust/strings_only",
+  "recipe": "generators/rust/gen_rust_libs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "468d1ca8045861a6be5a8b92d1e1ca22871eaee3afe23955fd5756982f43a2ab",
+  "size": 442232,
+  "type": "negative"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "neg/rslib_neg_lookalikes",
+  "id": "negatives/rust/lookalikes",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/rust/lookalikes",
+  "recipe": "generators/rust/gen_rust_libs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f32b703280df4e8e6fba8bad0347d4d2682dc1c2e6aaf331a96bbc0b3e900f84",
+  "size": 448224,
+  "type": "negative"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/cross/aarch64-unknown-linux-gnu/hid_t1",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/aarch64-unknown-linux-gnu/hid_t1",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target aarch64-unknown-linux-gnu, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bfa46fb26ba094b5eecc5b933f65746ceb0d872f95ce68a911a9d812344ed43e",
+  "size": 639080,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl00_3des",
+  "id": "rust/cross/aarch64-unknown-linux-gnu/rl00_3des",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/aarch64-unknown-linux-gnu/rl00_3des",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target aarch64-unknown-linux-gnu, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5324c7396b355efbe287f2606f8019f77ec07b87f3633c682469a157e4247fc6",
+  "size": 371000,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl01_aes128cbc_argon2",
+  "id": "rust/cross/aarch64-unknown-linux-gnu/rl01_aes128cbc_argon2",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/aarch64-unknown-linux-gnu/rl01_aes128cbc_argon2",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target aarch64-unknown-linux-gnu, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0c129bf5e9c6f7f33142f2e5f1dc4b960c1088dad74440cb94dfeba2e56edd07",
+  "size": 425392,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/cross/armv7-unknown-linux-gnueabihf/hid_t1",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/armv7-unknown-linux-gnueabihf/hid_t1",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target armv7-unknown-linux-gnueabihf, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6286629c2fa420bdbf878e8ac8349b80bff7c5aea1ad20afd027affaa59c16aa",
+  "size": 648856,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl00_3des",
+  "id": "rust/cross/armv7-unknown-linux-gnueabihf/rl00_3des",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/armv7-unknown-linux-gnueabihf/rl00_3des",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target armv7-unknown-linux-gnueabihf, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "38f40936b75b052c5f17b07c1e529586adff5a94d5a75c0f065e5b1d4408af9a",
+  "size": 373424,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl01_aes128cbc_argon2",
+  "id": "rust/cross/armv7-unknown-linux-gnueabihf/rl01_aes128cbc_argon2",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/armv7-unknown-linux-gnueabihf/rl01_aes128cbc_argon2",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target armv7-unknown-linux-gnueabihf, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "402925bf09630b29c76f8d4bd1f694ec85c47b6bb6a63f046fc27b56cfda3f10",
+  "size": 432096,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/cross/x86_64-pc-windows-gnu/hid_t1.exe",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/x86_64-pc-windows-gnu/hid_t1.exe",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target x86_64-pc-windows-gnu, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cf64ea7ad2de10ff6b0f32e4a0d81ce981f776b4918a7ae746196a01c3f4635a",
+  "size": 1879040,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl00_3des",
+  "id": "rust/cross/x86_64-pc-windows-gnu/rl00_3des.exe",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/x86_64-pc-windows-gnu/rl00_3des.exe",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target x86_64-pc-windows-gnu, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b224450af8cec234a0f82fce20641711f49c13f4490d4f968677560c1409edec",
+  "size": 906752,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl01_aes128cbc_argon2",
+  "id": "rust/cross/x86_64-pc-windows-gnu/rl01_aes128cbc_argon2.exe",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/x86_64-pc-windows-gnu/rl01_aes128cbc_argon2.exe",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target x86_64-pc-windows-gnu, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ee7fae7e137d178e586ce21e9ef07ff26d2bfaf8dfc39b33815ca6a1a9630507",
+  "size": 1048064,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/cross/x86_64-apple-darwin/hid_t1",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/x86_64-apple-darwin/hid_t1",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target x86_64-apple-darwin, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ebfa97ba1b4331f0950b24eda81c3b4f38920f7ad699582873c532c833a7fcf5",
+  "size": 780944,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl00_3des",
+  "id": "rust/cross/x86_64-apple-darwin/rl00_3des",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/x86_64-apple-darwin/rl00_3des",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target x86_64-apple-darwin, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47c6c4bfd6dc6381854f3ffd37edb6f6569a55c091f1034d094dd99990dafed2",
+  "size": 410088,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl01_aes128cbc_argon2",
+  "id": "rust/cross/x86_64-apple-darwin/rl01_aes128cbc_argon2",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/x86_64-apple-darwin/rl01_aes128cbc_argon2",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target x86_64-apple-darwin, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4c75c319eee1d51f1ca5a5233b470dee7a0daf37f1b250b743e3da0de00ee671",
+  "size": 486960,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/hiding_ref",
+  "id": "rust/cross/aarch64-apple-darwin/hid_t1",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/aarch64-apple-darwin/hid_t1",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target aarch64-apple-darwin, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0b9e92b45d8dddc814df6b9329f0884cf65398cfb5e7a1ba2eec40b7cadbac5e",
+  "size": 762496,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl00_3des",
+  "id": "rust/cross/aarch64-apple-darwin/rl00_3des",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/aarch64-apple-darwin/rl00_3des",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target aarch64-apple-darwin, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3ba1ce783157a7b9af466855050b476fc8ce6c08b01738c04f71ccf85a34f209",
+  "size": 420368,
+  "type": "rust"
+ },
+ {
+  "generator": "rust_libs",
+  "group": "rslib/rl01_aes128cbc_argon2",
+  "id": "rust/cross/aarch64-apple-darwin/rl01_aes128cbc_argon2",
+  "licences": [
+   "crates: MIT OR Apache-2.0",
+   "generated"
+  ],
+  "path": "rust/cross/aarch64-apple-darwin/rl01_aes128cbc_argon2",
+  "recipe": "generators/rust/gen_rust_libs.py (cargo zigbuild --release --target aarch64-apple-darwin, rustc 1.86.0 (05f9846f8 2025-03-31); cross-compiled, not run -- the x86_64 build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "aa0880894feda898e47d0557bf94aee708978c00041eff8bdfac35333a63acbd",
+  "size": 479632,
+  "type": "rust"
+ }
+]

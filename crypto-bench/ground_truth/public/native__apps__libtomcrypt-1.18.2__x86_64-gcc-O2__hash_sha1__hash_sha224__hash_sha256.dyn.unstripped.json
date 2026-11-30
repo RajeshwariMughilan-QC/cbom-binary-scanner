@@ -17,29 +17,57 @@
    "algorithm": "SHA-1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 12: tc_hash(&sha1_desc)",
+   "evidence": "generated source line 10: tc_hash(&sha1_desc)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "tc_hash(&sha1_desc)",
+    "file": "generated source",
+    "line": 10
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-224",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 16: tc_hash(&sha224_desc)",
+   "evidence": "generated source line 14: tc_hash(&sha224_desc)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "tc_hash(&sha224_desc)",
+    "file": "generated source",
+    "line": 14
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 20: tc_hash(&sha256_desc)",
+   "evidence": "generated source line 18: tc_hash(&sha256_desc)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "tc_hash(&sha256_desc)",
+    "file": "generated source",
+    "line": 18
+   },
    "usage": "called"
   }
  ],
  "group": "app/libtomcrypt-1.18.2/hash_sha1+hash_sha224+hash_sha256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libtomcrypt-1.18.2/x86_64-gcc-O2/hash_sha1+hash_sha224+hash_sha256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibTomCrypt",

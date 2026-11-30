@@ -1,0 +1,103 @@
+{
+ "also_present": [
+  "BLAKE2b",
+  "BLAKE2s",
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "MD5",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "RIPEMD-160",
+  "SHA-1",
+  "SHA1PRNG",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "SHAKE128",
+  "SHAKE256",
+  "SM3",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package python3-bcrypt 4.2.0-2.1+b1 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 7485d96fc2669e94...). Answer key source: method 2 (debug symbols, dynamic symbol table); method 1 (python3 -I -c import bcrypt; h = bcrypt.hashpw(b\"x\", bcrypt.gensalt(4)); print(\"bcrypt.hashpw ok:\", h[:7].decode(), \"(bcrypt $2b$)\"), python3 -I -c import hashlib; print(\"hashlib.algorithms_available:\", \" \".join(sorted(hashlib.algorithms_available)))). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-313-x86_64-linux-gnu.so: function / object `blowfish::Blowfish::bc_expand_key` (debug file python3-bcrypt-dbgsym (build-id 0595dd88122d491ae19e096b105cb89a42e41cd3)); usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-313-x86_64-linux-gnu.so: function / object `blowfish::Blowfish::salted_expand_key` (debug file python3-bcrypt-dbgsym (build-id 0595dd88122d491ae19e096b105cb89a42e41cd3)); usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-313-x86_64-linux-gnu.so: function / object `blowfish::Blowfish<T>::encrypt` (debug file python3-bcrypt-dbgsym (build-id 0595dd88122d491ae19e096b105cb89a42e41cd3))",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-313-x86_64-linux-gnu.so: function / object `sha2::sha512::compress512` (debug file python3-bcrypt-dbgsym (build-id 0595dd88122d491ae19e096b105cb89a42e41cd3)); usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-313-x86_64-linux-gnu.so: function / object `sha2::sha512::soft::compress` (debug file python3-bcrypt-dbgsym (build-id 0595dd88122d491ae19e096b105cb89a42e41cd3)); usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-313-x86_64-linux-gnu.so: function / object `sha2::sha512::x86::avx2_cpuid::STORAGE` (debug file python3-bcrypt-dbgsym (build-id 0595dd88122d491ae19e096b105cb89a42e41cd3)); method 1: `python3 -I -c import hashlib; print(\"hashlib.algorithms_available:\", \" \".join(sorted(hashlib.algorithms_available)))` lists sha224",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/python3/dist-packages/bcrypt/__init__.py: imports `from ._bcrypt`; usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-313-x86_64-linux-gnu.so: exports `PyInit__bcrypt`; usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-313-x86_64-linux-gnu.so: function / object `<bcrypt::Version as core::fmt::Display>::fmt` (debug file python3-bcrypt-dbgsym (build-id 0595dd88122d491ae19e096b105cb89a42e41cd3)); method 1: `python3 -I -c import bcrypt; h = bcrypt.hashpw(b\"x\", bcrypt.gensalt(4)); print(\"bcrypt.hashpw ok:\", h[:7].decode(), \"(bcrypt $2b$)\")` lists bcrypt.hashpw",
+   "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "usage": "called"
+  }
+ ],
+ "group": "realworld/python-bcrypt",
+ "hiding": [],
+ "input_id": "realworld/B/python3-bcrypt_4.2.0-2.1+b1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "7485d96fc2669e9407056474c61aea5bd83ef5f406b46a1d7500ae17fab0a830",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

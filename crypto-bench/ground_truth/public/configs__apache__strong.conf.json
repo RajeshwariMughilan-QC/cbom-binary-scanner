@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: enables TLSv1.2. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: enables TLSv1.3. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: disables SSLv3. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
    "usage": "config_disabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: disables TLSv1. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
    "usage": "config_disabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: disables TLSv1.1. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
    "usage": "config_disabled"
   },
   {
@@ -50,6 +60,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -58,6 +70,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "ECDSA",
+   "importance": "must_find",
+   "primitive": "signature",
    "usage": "config_enabled"
   },
   {
@@ -66,6 +80,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -74,6 +90,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -82,6 +100,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-RSA-AES256-GCM-SHA384. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -90,6 +110,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-CHACHA20-POLY1305. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
    "usage": "config_enabled"
   },
   {
@@ -98,6 +120,8 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -106,11 +130,17 @@
    "confidence": "certain",
    "evidence": "SSLProtocol/SSLCipherSuite: cipher list names ECDHE-ECDSA-AES128-GCM-SHA256. Apache httpd 2.4 mod_ssl (SSLProtocol default `all`; SSLCipherSuite default per OpenSSL `DEFAULT`; Apache docs)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/apache/strong",
+ "hiding": [],
  "input_id": "configs/apache/strong.conf",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

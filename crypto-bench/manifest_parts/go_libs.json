@@ -1,0 +1,368 @@
+[
+ {
+  "generator": "go_libs",
+  "group": "golib/gl00_c_ed448",
+  "id": "go/libs/gl00_c_ed448.unstripped",
+  "licences": [
+   "cloudflare/circl (BSD-3-Clause)",
+   "generated"
+  ],
+  "path": "go/libs/gl00_c_ed448.unstripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bd28a701f498f3f2c52a451d64f7155d0c6690cee4447fd84a363e5839a3ac88",
+  "size": 3069128,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl00_c_ed448",
+  "id": "go/libs/gl00_c_ed448.stripped",
+  "licences": [
+   "cloudflare/circl (BSD-3-Clause)",
+   "generated"
+  ],
+  "path": "go/libs/gl00_c_ed448.stripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath -ldflags='-s -w'; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d4a5bb1b09890e749a2a0f228134c970ab76686e2ee2efabd20d8a227ae4e4ea",
+  "size": 2056354,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl01_c_mldsa+c_mlkem",
+  "id": "go/libs/gl01_c_mldsa+c_mlkem.unstripped",
+  "licences": [
+   "cloudflare/circl (BSD-3-Clause)",
+   "generated"
+  ],
+  "path": "go/libs/gl01_c_mldsa+c_mlkem.unstripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4e0778992bfde78b7dda8b32d398fce6eb2547c8058acdf0a325086667eeabf3",
+  "size": 2869221,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl01_c_mldsa+c_mlkem",
+  "id": "go/libs/gl01_c_mldsa+c_mlkem.stripped",
+  "licences": [
+   "cloudflare/circl (BSD-3-Clause)",
+   "generated"
+  ],
+  "path": "go/libs/gl01_c_mldsa+c_mlkem.stripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath -ldflags='-s -w'; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f93d76859521729d0a27227fac67d078061b3bb1149d0457a666871c2906c73c",
+  "size": 1945762,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl02_c_x448",
+  "id": "go/libs/gl02_c_x448.unstripped",
+  "licences": [
+   "cloudflare/circl (BSD-3-Clause)",
+   "generated"
+  ],
+  "path": "go/libs/gl02_c_x448.unstripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e1bdb72c5d2482b0b503ada72add106959a20c79062019361f883d780589f884",
+  "size": 2492076,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl02_c_x448",
+  "id": "go/libs/gl02_c_x448.stripped",
+  "licences": [
+   "cloudflare/circl (BSD-3-Clause)",
+   "generated"
+  ],
+  "path": "go/libs/gl02_c_x448.stripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath -ldflags='-s -w'; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "57c646575c67c804e33cee2323bea228beb33eb1098748d52829e1db23bc26ef",
+  "size": 1671330,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl03_g_aes128cbc+g_hkdf",
+  "id": "go/libs/gl03_g_aes128cbc+g_hkdf.unstripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/libs/gl03_g_aes128cbc+g_hkdf.unstripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47be412e3d4eb3b829d939acf9ca9c4d7ee5094bbfef0d461b353591c1e36907",
+  "size": 2662439,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl03_g_aes128cbc+g_hkdf",
+  "id": "go/libs/gl03_g_aes128cbc+g_hkdf.stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/libs/gl03_g_aes128cbc+g_hkdf.stripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath -ldflags='-s -w'; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c65420658a0cc6588bb297013d4ba2fc9b951de459b5b81d08ffb61579fc3945",
+  "size": 1781922,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl04_g_mlkem",
+  "id": "go/libs/gl04_g_mlkem.unstripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/libs/gl04_g_mlkem.unstripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ae4f9c02feb8671f8561d92647ba19494bf83b8a349cab68f09ac2c696da1db0",
+  "size": 2677871,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl04_g_mlkem",
+  "id": "go/libs/gl04_g_mlkem.stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/libs/gl04_g_mlkem.stripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath -ldflags='-s -w'; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "649d1b647a654efeb95a46f0be93e674a342c51da601df732dd6753e134ab845",
+  "size": 1790114,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl05_g_pbkdf2+g_rsa_oaep",
+  "id": "go/libs/gl05_g_pbkdf2+g_rsa_oaep.unstripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/libs/gl05_g_pbkdf2+g_rsa_oaep.unstripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1f797b1911b24b6c440ff395415ab5189fe644e00540bb394e276c2735951c80",
+  "size": 2898292,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl05_g_pbkdf2+g_rsa_oaep",
+  "id": "go/libs/gl05_g_pbkdf2+g_rsa_oaep.stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/libs/gl05_g_pbkdf2+g_rsa_oaep.stripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath -ldflags='-s -w'; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b21a8bacaac891c0fe78e12f2f7ed1de717c99e249a9c0b6671ed1c97b40c51",
+  "size": 1945762,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl06_g_sha3",
+  "id": "go/libs/gl06_g_sha3.unstripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/libs/gl06_g_sha3.unstripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ecfea17e2477724d66c7cec1569590085b74ec5f6d31534973620b616c7de46f",
+  "size": 2461244,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/gl06_g_sha3",
+  "id": "go/libs/gl06_g_sha3.stripped",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/libs/gl06_g_sha3.stripped",
+  "recipe": "generators/go/gen_go_libs.py (go version go1.26.8 linux/amd64, go build -trimpath -ldflags='-s -w'; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e5954b8387c28bf4f4e136097af380c98f5e2fb752a181183ebbb96466c1c5e7",
+  "size": 1638562,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/hiding_ref",
+  "id": "go/hiding/t1_plain",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/hiding/t1_plain",
+  "recipe": "generators/go/gen_go_libs.py (hiding reference app; go version go1.26.8 linux/amd64)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9264b1e24a08c1293aa4db013b98e7b035836249b984ba169de19a79d113ba05",
+  "size": 4044738,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/hiding_ref",
+  "id": "go/hiding/t2_wrappers",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/hiding/t2_wrappers",
+  "recipe": "generators/go/gen_go_libs.py (hiding reference app; go version go1.26.8 linux/amd64)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b442435a62e727fa1d80dc394e0d0e0623c6c4858435ca7efbbd3963955e2693",
+  "size": 4044931,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/hiding_ref",
+  "id": "go/hiding/t3_embedded_config",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/hiding/t3_embedded_config",
+  "recipe": "generators/go/gen_go_libs.py (hiding reference app; go version go1.26.8 linux/amd64)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a163a402a5c7ddcde0ece71ecc8d9d87bca969c096367254975b898cc4d409d8",
+  "size": 4601790,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/hiding_ref",
+  "id": "go/hiding/t5_base64_names",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/hiding/t5_base64_names",
+  "recipe": "generators/go/gen_go_libs.py (hiding reference app; go version go1.26.8 linux/amd64)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "392ac44a6622462e3a44993f8e08544e0a256efd48e93c6bf973157884b4df15",
+  "size": 4064656,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/hiding_ref",
+  "id": "go/hiding/t6_garble",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/hiding/t6_garble",
+  "recipe": "generators/go/gen_go_libs.py (hiding reference app; go version go1.26.8 linux/amd64)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9ab478dbb7118fbef96aa62c9e6de71ac59e3e2f4e2a777532e67809f86709b3",
+  "size": 3051655,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/hiding_ref",
+  "id": "go/hiding/t7_handwritten",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/hiding/t7_handwritten",
+  "recipe": "generators/go/gen_go_libs.py (hiding reference app; go version go1.26.8 linux/amd64)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "26e2eb9cc6d999da93ab146ee7b7d02ffc25df0a45a1a22776d099b0e4ea0e67",
+  "size": 2394235,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/hiding_ref",
+  "id": "go/hiding/t8_upx",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/hiding/t8_upx",
+  "recipe": "generators/go/gen_go_libs.py (hiding reference app; go version go1.26.8 linux/amd64)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ee7442c8b2a2b3cfca59cb19ba9cf815d645f941430bb1fbbfccee7d52e1165",
+  "size": 1177412,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "golib/hiding_ref",
+  "id": "go/hiding/t12_garble_upx",
+  "licences": [
+   "generated"
+  ],
+  "path": "go/hiding/t12_garble_upx",
+  "recipe": "generators/go/gen_go_libs.py (hiding reference app; go version go1.26.8 linux/amd64)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2a1b733e9196e5d6ce73bb37220068453b32d28e5889c1625237975bba114951",
+  "size": 1220228,
+  "type": "go"
+ },
+ {
+  "generator": "go_libs",
+  "group": "neg/golib_strings_only",
+  "id": "negatives/go/strings_only",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/go/strings_only",
+  "recipe": "generators/go/gen_go_libs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b9971f92e3a75412da82706499fae03c07291c23ce99b47fbd88498cba02fe8a",
+  "size": 2392550,
+  "type": "negative"
+ },
+ {
+  "generator": "go_libs",
+  "group": "neg/golib_lookalikes",
+  "id": "negatives/go/lookalikes",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/go/lookalikes",
+  "recipe": "generators/go/gen_go_libs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "19b3898015c0418b8470b27fc211cb1b6051008c973772089f113f597a29be32",
+  "size": 2422339,
+  "type": "negative"
+ }
+]

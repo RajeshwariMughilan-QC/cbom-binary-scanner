@@ -71,8 +71,15 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_InitCmac(&c, K, 16, WC_CMAC_AES, NULL)",
    "family": "CMAC",
+   "importance": "must_find",
    "params": {
     "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "wc_InitCmac(&c, K, 16, WC_CMAC_AES, NULL)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -82,6 +89,13 @@
    "confidence": "certain",
    "evidence": "generated source line 47: address of wc_curve25519_make_key stored in a volatile sink, never called",
    "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of wc_curve25519_make_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   },
   {
@@ -90,11 +104,27 @@
    "confidence": "certain",
    "evidence": "generated source line 47: address of wc_curve25519_make_key stored in a volatile sink, never called",
    "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "address of wc_curve25519_make_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/wolfssl-5.7.2/cmac_aes128__lo-x25519",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/cmac_aes128__lo-x25519.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",
@@ -103,7 +133,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "209ca7681c467747ab53f7cefac8a453975ec4f899c5c731f01198454022550b",
+ "sha256": "9b0db51c86b83445b6c58760cd143d413caa62a5bedb924ea414d1e7051d9485",
  "split": "public",
  "stripped": true,
  "tags": [

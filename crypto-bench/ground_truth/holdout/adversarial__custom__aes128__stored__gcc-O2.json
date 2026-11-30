@@ -1,0 +1,48 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "constants": "stored",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "C source emitted by generators/adversarial/gen_adversarial.py; every constant is computed from its definition (not typed). Output verified against a reference implementation at generation time. Constants: stored.",
+ "findings": [
+  {
+   "algorithm": "AES-128",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated custom aes128 implementation (constants stored); main() runs it on a fixed input",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  }
+ ],
+ "group": "adv/aes128_stored",
+ "hiding": [
+  "T7-hand-written"
+ ],
+ "input_id": "adversarial/custom/aes128/stored/gcc-O2",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1de30200374aa56927818eb32cab4979ec15b1b820e1b6c60ef2833f427aceaf",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "constants-stored",
+  "custom-implementation",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "adversarial"
+}

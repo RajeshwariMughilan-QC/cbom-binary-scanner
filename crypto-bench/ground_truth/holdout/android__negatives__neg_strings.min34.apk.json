@@ -1,0 +1,57 @@
+{
+ "categories": [
+  "android-api"
+ ],
+ "derivation": "Android app whose code has no cryptography; the only crypto is the APK signature (RSA-2048 certificate, SHA-256 digests), which is expected as present.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "android-api",
+   "confidence": "certain",
+   "evidence": "APK signing certificate created by `keytool -keyalg RSA -keysize 2048`; apksigner digests with SHA-256",
+   "family": "RSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "android-api",
+   "confidence": "certain",
+   "evidence": "APK signing certificate created by `keytool -keyalg RSA -keysize 2048`; apksigner digests with SHA-256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "neg/android_neg_strings",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "android/negatives/neg_strings.min34.apk",
+ "layers": [
+  "L1-libraries",
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "ECDSA",
+  "MD5"
+ ],
+ "negative": false,
+ "sha256": "db6ae7d32c91fe804f79cc3c2646395169aed51b398fed3b5b040ecfd82141c5",
+ "split": "holdout",
+ "tags": [
+  "apk",
+  "d8",
+  "decoy",
+  "documentation-strings",
+  "minsdk-34"
+ ],
+ "type": "android"
+}

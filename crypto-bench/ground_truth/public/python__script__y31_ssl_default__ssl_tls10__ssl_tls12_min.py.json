@@ -10,6 +10,13 @@
    "confidence": "certain",
    "evidence": "app.py:5: ssl.create_default_context()",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "ssl.create_default_context()",
+    "file": "app.py",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -18,6 +25,13 @@
    "confidence": "certain",
    "evidence": "app.py:6: ssl.TLSVersion.TLSv1",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "ssl.TLSVersion.TLSv1",
+    "file": "app.py",
+    "line": 6
+   },
    "usage": "called"
   },
   {
@@ -26,11 +40,24 @@
    "confidence": "certain",
    "evidence": "app.py:7: ssl.TLSVersion.TLSv1_2",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "ssl.TLSVersion.TLSv1_2",
+    "file": "app.py",
+    "line": 7
+   },
    "usage": "called"
   }
  ],
  "group": "py/y31_ssl_default+ssl_tls10+ssl_tls12_min",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "python/script/y31_ssl_default+ssl_tls10+ssl_tls12_min.py",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

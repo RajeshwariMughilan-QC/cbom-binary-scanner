@@ -1,0 +1,67 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:9: algorithm='ES256'",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "algorithm='ES256'",
+    "file": "app.py",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:9: algorithm='ES256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm='ES256'",
+    "file": "app.py",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/pl06_jwt_es256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/libs/pl06_jwt_es256.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "PyJWT",
+   "version": "2.10.1"
+  },
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "22c58ebd1dbaadd797d88aec3bf5d978e83ace2c6999ac6e9ed676e806f4b04c",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

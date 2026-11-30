@@ -1,0 +1,64 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: new ECKeyGenerator(Curve.P_256)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "new ECKeyGenerator(Curve.P_256)",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: new ECKeyGenerator(Curve.P_256)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new ECKeyGenerator(Curve.P_256)",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl08_nb_es256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/class/jl08_nb_es256.class",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Nimbus JOSE+JWT",
+   "version": "9.41.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "17fc7ceb07485b99a8011e32839a4cbd9f444d34f2e30b33547418ee17130549",
+ "split": "public",
+ "tags": [
+  "class",
+  "release-17"
+ ],
+ "type": "jvm"
+}

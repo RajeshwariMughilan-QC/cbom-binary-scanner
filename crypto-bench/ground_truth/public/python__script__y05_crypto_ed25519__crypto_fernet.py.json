@@ -10,6 +10,13 @@
    "confidence": "certain",
    "evidence": "app.py:4: Ed25519PrivateKey.generate()",
    "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "Ed25519PrivateKey.generate()",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -18,6 +25,13 @@
    "confidence": "certain",
    "evidence": "app.py:5: Fernet(Fernet.generate_key())",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "Fernet(Fernet.generate_key())",
+    "file": "app.py",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -26,8 +40,15 @@
    "confidence": "certain",
    "evidence": "app.py:5: Fernet(Fernet.generate_key())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "Fernet(Fernet.generate_key())",
+    "file": "app.py",
+    "line": 5
    },
    "usage": "called"
   },
@@ -37,11 +58,24 @@
    "confidence": "certain",
    "evidence": "app.py:5: Fernet(Fernet.generate_key())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Fernet(Fernet.generate_key())",
+    "file": "app.py",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "py/y05_crypto_ed25519+crypto_fernet",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "python/script/y05_crypto_ed25519+crypto_fernet.py",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "cryptography",

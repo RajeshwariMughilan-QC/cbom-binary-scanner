@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "The program packaged as a .gem (lib/cbapp.rb + bin/cbapp); the program's calls are expected.",
+ "findings": [
+  {
+   "algorithm": "bcrypt",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:5: BCrypt::Password.create(",
+   "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "BCrypt::Password.create(",
+    "file": "lib/cbapp.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb00_b_bcrypt",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "ruby/gem/rb00_b_bcrypt.gem",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "bcrypt",
+   "version": "3.1.22"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ea755fe8d360524bdf72b86f3fd4e52741354c5c4c0c847b9ec4c820c800ce45",
+ "split": "public",
+ "tags": [
+  "gem"
+ ],
+ "type": "ruby"
+}

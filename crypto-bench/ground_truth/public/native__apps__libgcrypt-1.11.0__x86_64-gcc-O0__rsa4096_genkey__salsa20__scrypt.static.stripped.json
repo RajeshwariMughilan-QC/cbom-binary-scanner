@@ -76,10 +76,17 @@
    "algorithm": "RSA",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 23: (genkey (rsa (nbits 4:4096)))",
+   "evidence": "generated source line 20: (genkey (rsa (nbits 4:4096)))",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "(genkey (rsa (nbits 4:4096)))",
+    "file": "generated source",
+    "line": 20
    },
    "usage": "called"
   },
@@ -87,21 +94,44 @@
    "algorithm": "Salsa20",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_CIPHER_SALSA20, GCRY_CIPHER_MODE_STREAM",
+   "evidence": "generated source line 24: GCRY_CIPHER_SALSA20, GCRY_CIPHER_MODE_STREAM",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_SALSA20, GCRY_CIPHER_MODE_STREAM",
+    "file": "generated source",
+    "line": 24
+   },
    "usage": "called"
   },
   {
    "algorithm": "scrypt",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 31: GCRY_KDF_SCRYPT",
+   "evidence": "generated source line 28: GCRY_KDF_SCRYPT",
    "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "GCRY_KDF_SCRYPT",
+    "file": "generated source",
+    "line": 28
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/rsa4096_genkey+salsa20+scrypt",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O0/rsa4096_genkey+salsa20+scrypt.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",
@@ -110,7 +140,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "b84575b38172694bd5196c5d99084ca04c255cc232f80f4703985f342a17e5f4",
+ "sha256": "b8383ee0ed50801d8bd963a4f5f051f08d2219847c8c1d115144073feecce46c",
  "split": "public",
  "stripped": true,
  "tags": [

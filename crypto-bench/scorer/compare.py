@@ -31,7 +31,7 @@ def _fmt(x: Optional[float]) -> str:
     return "-" if x is None else f"{x:.3f}"
 
 
-def compare(run_a: Path, run_b: Path, tool: str = "cbom-scan", limit: int = 25) -> str:
+def compare(run_a: Path, run_b: Path, tool: str = "bin-analyzer", limit: int = 25) -> str:
     sa, pa, ma = load(run_a)
     sb, pb, mb = load(run_b)
     out: List[str] = []

@@ -10,11 +10,17 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -t ed25519",
    "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   }
  ],
  "group": "sshkey/ssh_ed25519255",
+ "hiding": [],
  "input_id": "keys/ssh/ssh_ed25519255.openssh_unencrypted",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

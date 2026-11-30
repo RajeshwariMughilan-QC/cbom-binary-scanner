@@ -19,11 +19,25 @@
    "confidence": "certain",
    "evidence": "generated source line 37: ccm_aes128_set_key(&c, K)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "ccm_aes128_set_key(&c, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   }
  ],
  "group": "app/nettle-3.10/aes128_ccm",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/nettle-3.10/i386-gcc-O2/aes128_ccm.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",

@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,8 +117,10 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "ML-DSA-44",
@@ -127,6 +130,7 @@
   "ML-KEM-512",
   "ML-KEM-768",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -177,6 +181,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SecP256r1MLKEM768",
@@ -188,11 +193,17 @@
   "X25519MLKEM768",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -220,21 +231,43 @@
    "algorithm": "SLH-DSA-SHA2-128s",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_PKEY_CTX_new_from_name(NULL, \"SLH-DSA-SHA2-128s\"",
+   "evidence": "generated source line 39: EVP_PKEY_CTX_new_from_name(NULL, \"SLH-DSA-SHA2-128s\"",
    "family": "SLH-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_new_from_name(NULL, \"SLH-DSA-SHA2-128s\"",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   },
   {
    "algorithm": "SM2",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_PKEY_SM2",
+   "evidence": "generated source line 43: EVP_PKEY_SM2",
    "family": "SM2",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_SM2",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/slh_dsa_sha2_128s+sm2_keygen",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O0/slh_dsa_sha2_128s+sm2_keygen.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -243,7 +276,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "ee7726bea10e8c2163b84d646501bd4cfaaba41d23270297f0c7570341ea3321",
+ "sha256": "0ac6ae5cf57163776231ebdf23e59a9fad76a2df5792d2825a4e87dd0b80d42f",
  "split": "public",
  "stripped": false,
  "tags": [

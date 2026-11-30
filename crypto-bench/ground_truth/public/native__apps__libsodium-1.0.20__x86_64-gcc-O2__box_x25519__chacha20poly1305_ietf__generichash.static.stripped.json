@@ -1,5 +1,7 @@
 {
  "also_present": [
+  "AEGIS-128L",
+  "AEGIS-256",
   "AES-256-GCM",
   "Argon2i",
   "Argon2id",
@@ -10,6 +12,7 @@
   "HKDF",
   "HMAC",
   "Poly1305",
+  "Ristretto255",
   "SHA-256",
   "SHA-512",
   "Salsa20",
@@ -41,6 +44,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_box_keypair(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "crypto_box_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -49,6 +59,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_box_keypair(",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "crypto_box_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -57,6 +74,13 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_aead_chacha20poly1305_ietf_encrypt(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "crypto_aead_chacha20poly1305_ietf_encrypt(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -65,11 +89,27 @@
    "confidence": "certain",
    "evidence": "generated source line 15: crypto_generichash(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_generichash(",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "app/libsodium-1.0.20/box_x25519+chacha20poly1305_ietf+generichash",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/box_x25519+chacha20poly1305_ietf+generichash.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",

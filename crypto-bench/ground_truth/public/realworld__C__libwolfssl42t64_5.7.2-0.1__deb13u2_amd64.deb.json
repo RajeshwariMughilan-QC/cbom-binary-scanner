@@ -1,0 +1,730 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libwolfssl42t64 5.7.2-0.1+deb13u2 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 1f40deae081c71c6...). Answer key source: method 2 (dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Des3Free`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Des3Init`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Des3_CbcDecrypt`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_cbc`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_ccm`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_cfb1`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_cfb128`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_cfb8`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CTR",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_ctr`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-ECB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_ecb`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_gcm`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-OFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_ofb`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-XTS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_128_xts`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_cbc`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_ccm`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_cfb1`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_cfb128`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_cfb8`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CTR",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_ctr`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-ECB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_ecb`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_gcm`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-OFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_192_ofb`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_cbc`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_ccm`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_cfb1`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_cfb128`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_cfb8`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_ctr`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-ECB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_ecb`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_gcm`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-OFB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_ofb`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-XTS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_aes_256_xts`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Blake2bFinal`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Blake2bUpdate`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitBlake2b`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Blake2sFinal`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Blake2sUpdate`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitBlake2s`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_AesCmacGenerate`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_AesCmacGenerate_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_AesCmacVerify`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_CamelliaCbcDecrypt`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_CamelliaCbcEncrypt`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_CamelliaDecryptDirect`",
+   "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Chacha_Process`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Chacha_SetIV`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Chacha_SetKey`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_chacha20_poly1305`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Des_CbcDecrypt`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Des_CbcDecryptWithKey`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Des_CbcEncrypt`",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_DhCheckKeyPair`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_DhCheckPubKey`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_DhCheckPubKey_ex`",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_DsaParamsDecode`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_DsaSign`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_DsaSign_ex`",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_CTX_set_ecdh_auto`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_ECDH_compute_key`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_SSL_CTX_set_tmp_ecdh`",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_ECDSA_SIG_free`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_ECDSA_SIG_get0`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_ECDSA_SIG_new`",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Ed25519KeyToDer`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Ed25519PrivateKeyDecode`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Ed25519PrivateKeyToDer`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Ed448KeyToDer`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Ed448PrivateKeyDecode`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Ed448PrivateKeyToDer`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Gmac`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_GmacSetKey`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_GmacUpdate`",
+   "family": "GMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_HKDF`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_HKDF_Expand`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_HKDF_Expand_ex`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_HmacFinal`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_HmacFree`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_HmacInit`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_PKCS5_PBKDF2_HMAC_SHA1`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitMd2`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Md2Final`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Md2Hash`",
+   "family": "MD2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitMd4`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Md4Final`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Md4Update`",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitMd5`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitMd5_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Md5Copy`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_PBKDF2`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_PBKDF2_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_PKCS5_PBKDF2_HMAC`",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_ChaCha20Poly1305_CheckTag`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_ChaCha20Poly1305_Decrypt`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_ChaCha20Poly1305_Encrypt`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_rc2_cbc`",
+   "family": "RC2",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Arc4Free`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Arc4Init`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Arc4Process`",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_ripemd160`",
+   "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_CheckRsaKey`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_FreeRsaKey`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitRsaKey`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_RsaPSS_CheckPadding`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_RsaPSS_CheckPadding_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_RsaPSS_CheckPadding_ex2`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_sha1`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_PKCS5_PBKDF2_HMAC_SHA1`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_SHA1`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha224`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha224_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha224Copy`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha256`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha256_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha256Copy`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha384`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha384_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha384Copy`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha512`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha512_224`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha512_224_ex`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha512_224`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha512_224_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha512_224Copy`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha512_256`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha512_256_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha512_256Copy`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha3_224`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha3_224Hash`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha3_224Hash_ex`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha3_256`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha3_256Hash`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha3_256Hash_ex`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha3_384`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha3_384Hash`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha3_384Hash_ex`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitSha3_512`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha3_512Hash`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Sha3_512Hash_ex`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitShake128`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Shake128Hash`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Shake128Hash_ex`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_InitShake256`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Shake256Hash`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Shake256Hash_ex`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Curve25519PrivateKeyDecode`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Curve25519PrivateKeyToDer`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Curve25519PublicKeyDecode`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Curve448PrivateKeyDecode`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Curve448PrivateKeyToDer`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_Curve448PublicKeyDecode`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_scrypt`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wc_scrypt_ex`; usr/lib/x86_64-linux-gnu/libwolfssl.so.42.2.0: exports `wolfSSL_EVP_PBE_scrypt`",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/wolfssl",
+ "hiding": [],
+ "input_id": "realworld/C/libwolfssl42t64_5.7.2-0.1+deb13u2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1f40deae081c71c6e35cbde167dd499eb93f62b250b6187089c97503c7d14780",
+ "split": "public",
+ "tags": [
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

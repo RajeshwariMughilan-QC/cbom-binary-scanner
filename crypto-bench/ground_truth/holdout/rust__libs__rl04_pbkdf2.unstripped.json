@@ -1,0 +1,76 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "profile": "release",
+  "rustc": "rustc 1.86.0 (05f9846f8 2025-03-31)",
+  "strip": false
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates, built against the pinned crates and run; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/rl04_pbkdf2.rs:6: pbkdf2_hmac::<Sha256>(",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "pbkdf2_hmac::<Sha256>(",
+    "file": "src/bin/rl04_pbkdf2.rs",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/rl04_pbkdf2.rs:6: pbkdf2_hmac::<Sha256>(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "pbkdf2_hmac::<Sha256>(",
+    "file": "src/bin/rl04_pbkdf2.rs",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rslib/rl04_pbkdf2",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "rust/libs/rl04_pbkdf2.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "pbkdf2",
+   "version": "0.12.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "36f742b5bf2386d8d30b98ed8e9efde82a556a7b148fb99a13575b2b6c31df95",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "release",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "rust"
+}

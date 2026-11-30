@@ -1,0 +1,63 @@
+{
+ "also_present": [
+  "AES",
+  "AES-128",
+  "AES-192",
+  "AES-256",
+  "Blum-Blum-Shub",
+  "CTR-DRBG",
+  "DRBG",
+  "Fortuna",
+  "HMAC-DRBG",
+  "Hash-DRBG",
+  "OS-RNG",
+  "SHA1PRNG",
+  "SecureRandom",
+  "Yarrow"
+ ],
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line. The libraries are inside the jar: their other algorithms are present, not scored.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: getCipherInstance(\"AES/CBC/PKCS5Padding\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "getCipherInstance(\"AES/CBC/PKCS5Padding\"",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl00_cc_aescbc",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "jvm/libs/fatjar/jl00_cc_aescbc.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "Apache Commons Crypto",
+   "version": "1.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2547909b6901d1c560d1efff673eb74d0b7f2714cc9394700601908e6700e8b5",
+ "split": "public",
+ "tags": [
+  "fatjar",
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,11 +117,14 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -159,6 +163,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SipHash",
@@ -167,11 +172,17 @@
   "X25519",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -199,21 +210,43 @@
    "algorithm": "DH-ffdhe3072",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: DH_new_by_nid(NID_ffdhe3072)",
+   "evidence": "generated source line 31: DH_new_by_nid(NID_ffdhe3072)",
    "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "DH_new_by_nid(NID_ffdhe3072)",
+    "file": "generated source",
+    "line": 31
+   },
    "usage": "called"
   },
   {
    "algorithm": "ChaCha20-Poly1305",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of EVP_chacha20_poly1305 stored in a volatile sink, never called",
+   "evidence": "generated source line 38: address of EVP_chacha20_poly1305 stored in a volatile sink, never called",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "address of EVP_chacha20_poly1305 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 38
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/dh_ffdhe3072__lo-chacha20_poly1305",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_ffdhe3072__lo-chacha20_poly1305.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -222,7 +255,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "5899b2fd258929031d990a67e66ea4cde0bd4b41ae1850c4a6dab67601b3bf14",
+ "sha256": "21ae26c6cc7a50f225f5060573831d878dcb2591090ab667f87bd1d4d8adb87d",
  "split": "public",
  "stripped": false,
  "tags": [

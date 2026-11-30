@@ -1,0 +1,30 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Hand-written Ruby with no cryptography (algorithm names only in comments and strings).",
+ "findings": [],
+ "group": "neg/rb_strings_only",
+ "hiding": [],
+ "input_id": "negatives/ruby/strings_only.rb",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "ECDSA",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "39e2e0e0f47aed762cc7c8aa44ef419db393fd7e1c06bbd4ea345eecb76e3b5d",
+ "split": "holdout",
+ "tags": [
+  "decoy",
+  "documentation-strings",
+  "ruby"
+ ],
+ "type": "negative"
+}

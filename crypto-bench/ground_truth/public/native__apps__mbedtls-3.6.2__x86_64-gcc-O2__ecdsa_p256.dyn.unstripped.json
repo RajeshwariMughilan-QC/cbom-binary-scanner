@@ -19,8 +19,15 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256R1",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256R1",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -30,6 +37,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256R1",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256R1",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -38,11 +52,25 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256R1",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_ecdsa_genkey(&x, MBEDTLS_ECP_DP_SECP256R1",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/ecdsa_p256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ecdsa_p256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

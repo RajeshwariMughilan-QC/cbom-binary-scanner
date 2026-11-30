@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 8: OQS_SIG_alg_falcon_512",
    "family": "Falcon",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "OQS_SIG_alg_falcon_512",
+    "file": "generated source",
+    "line": 8
+   },
    "usage": "called"
   },
   {
@@ -27,11 +34,25 @@
    "confidence": "certain",
    "evidence": "generated source line 12: OQS_KEM_alg_frodokem_640_aes",
    "family": "FrodoKEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "OQS_KEM_alg_frodokem_640_aes",
+    "file": "generated source",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "app/liboqs-0.11.0/falcon_512+frodokem_640_aes",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/falcon_512+frodokem_640_aes.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "liboqs",

@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "phar archive of the program; the program's calls are expected.",
+ "findings": [
+  {
+   "algorithm": "RC4",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: 'rc4'",
+   "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "'rc4'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php12_o_rc4",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "php/phar/php12_o_rc4.phar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "232a656e22c1a8f48440620b1ed0f91101e7b3d09a7adeaaaa4e05de67c51179",
+ "split": "public",
+ "tags": [
+  "phar"
+ ],
+ "type": "php"
+}

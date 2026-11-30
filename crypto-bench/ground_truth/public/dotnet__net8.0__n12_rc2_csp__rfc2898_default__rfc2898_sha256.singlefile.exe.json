@@ -1,0 +1,113 @@
+{
+ "build": {
+  "publish": "singlefile",
+  "sdk": "8.0.400",
+  "tfm": "net8.0"
+ },
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Same program published as singlefile (dotnet publish -r win-x64 --self-contained false -p:PublishSingleFile=true); ReadyToRun adds precompiled native code beside the IL.",
+ "findings": [
+  {
+   "algorithm": "RC2",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:5: new RC2CryptoServiceProvider()",
+   "family": "RC2",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new RC2CryptoServiceProvider()",
+    "file": "Program.cs",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:6: new Rfc2898DeriveBytes(\"pw\", new byte[16], 10000)",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "new Rfc2898DeriveBytes(\"pw\", new byte[16], 10000)",
+    "file": "Program.cs",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:6: new Rfc2898DeriveBytes(\"pw\", new byte[16], 10000)",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new Rfc2898DeriveBytes(\"pw\", new byte[16], 10000)",
+    "file": "Program.cs",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:7: HashAlgorithmName.SHA256)",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "HashAlgorithmName.SHA256)",
+    "file": "Program.cs",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:7: HashAlgorithmName.SHA256)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "HashAlgorithmName.SHA256)",
+    "file": "Program.cs",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnet/n12_rc2_csp+rfc2898_default+rfc2898_sha256",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "dotnet/net8.0/n12_rc2_csp+rfc2898_default+rfc2898_sha256.singlefile.exe",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1b2d088e236fbaee0146c628ada9613250d7222c43652ceffc8819d6605197e6",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "singlefile"
+ ],
+ "type": "dotnet"
+}

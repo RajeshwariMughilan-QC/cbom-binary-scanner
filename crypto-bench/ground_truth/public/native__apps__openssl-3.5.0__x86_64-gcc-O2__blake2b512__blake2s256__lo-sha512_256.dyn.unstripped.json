@@ -17,29 +17,57 @@
    "algorithm": "BLAKE2b",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_blake2b512()",
+   "evidence": "generated source line 40: EVP_blake2b512()",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_blake2b512()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "BLAKE2s",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_blake2s256()",
+   "evidence": "generated source line 44: EVP_blake2s256()",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_blake2s256()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512/256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_sha512_256 stored in a volatile sink, never called",
+   "evidence": "generated source line 52: address of EVP_sha512_256 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_sha512_256 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.5.0/blake2b512+blake2s256__lo-sha512_256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/blake2b512+blake2s256__lo-sha512_256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +76,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "3ebd8ba94d3918dbf7bc62f7d70b0b6d994254086eaa1dd9c3472c5810fb95df",
+ "sha256": "7894637a9e2ceaae31e43db0951191065836f60a4744635cba3624a0e5a68b28",
  "split": "public",
  "stripped": false,
  "tags": [

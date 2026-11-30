@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,10 +175,17 @@
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
    },
    "usage": "called"
   },
@@ -179,18 +193,32 @@
    "algorithm": "secp384r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "evidence": "generated source line 47: ossl_ec_sign(NID_secp521r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp521r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 47
    },
    "usage": "called"
   },
@@ -198,29 +226,58 @@
    "algorithm": "secp521r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "evidence": "generated source line 47: ossl_ec_sign(NID_secp521r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "Ed25519",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_PKEY_ED25519",
+   "evidence": "generated source line 51: EVP_PKEY_ED25519",
    "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_ED25519",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   },
   {
    "algorithm": "Whirlpool",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 99: address of EVP_whirlpool stored in a volatile sink, never called",
+   "evidence": "generated source line 60: address of EVP_whirlpool stored in a volatile sink, never called",
    "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_whirlpool stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 60
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/ecdsa_p384+ecdsa_p521+ed25519__lo-whirlpool",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521+ed25519__lo-whirlpool.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -229,7 +286,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "e0b9a2a63f897a13489951cb63e586674ee74685113c55a274aa7c58a6956762",
+ "sha256": "3b0e52b47a2addfddcc82d26c021e738d245f79d191e796fdace5f60d3927707",
  "split": "holdout",
  "stripped": false,
  "tags": [

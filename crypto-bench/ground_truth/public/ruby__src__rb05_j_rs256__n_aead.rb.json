@@ -1,0 +1,83 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: 'RS256'",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "'RS256'",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: 'RS256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "'RS256'",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:8: ChaCha20Poly1305IETF.new(",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "ChaCha20Poly1305IETF.new(",
+    "file": "app.rb",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb05_j_rs256+n_aead",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb05_j_rs256+n_aead.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jwt",
+   "version": "3.3.0"
+  },
+  {
+   "name": "rbnacl",
+   "version": "7.1.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "86ae50caff3e489c5056c77841c9289c3fc1f6b848b85a73fa1892fbb7001872",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

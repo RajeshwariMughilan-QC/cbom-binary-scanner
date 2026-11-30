@@ -15,11 +15,22 @@
    "confidence": "certain",
    "evidence": "UPX-packed build of the custom aes128 implementation (constants computed)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "called"
   }
  ],
  "group": "adv/aes128_computed",
+ "hiding": [
+  "T12-stacked",
+  "T7-hand-written",
+  "T8-packed-frozen"
+ ],
  "input_id": "adversarial/packed/aes128/computed/gcc-O2.upx1",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

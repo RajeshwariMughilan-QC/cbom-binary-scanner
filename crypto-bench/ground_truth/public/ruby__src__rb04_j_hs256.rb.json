@@ -1,0 +1,63 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: 'HS256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "'HS256'",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: 'HS256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "'HS256'",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb04_j_hs256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb04_j_hs256.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jwt",
+   "version": "3.3.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d49b84af91dfe3094ac8fd681673a602d5fca3b593809f925eea8d9b49e71354",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

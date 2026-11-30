@@ -1,0 +1,30 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Hand-written PHP with no cryptography (algorithm names only in comments and strings).",
+ "findings": [],
+ "group": "neg/php_strings_only",
+ "hiding": [],
+ "input_id": "negatives/php/strings_only.php",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "ECDSA",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "3e1c78680df880be9fe32c036c6f54aa598208558bf5eba0b2aaac5bb274c41e",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "documentation-strings",
+  "php"
+ ],
+ "type": "negative"
+}

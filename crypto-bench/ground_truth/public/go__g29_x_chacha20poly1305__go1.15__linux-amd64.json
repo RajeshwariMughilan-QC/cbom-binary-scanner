@@ -21,11 +21,26 @@
    "confidence": "certain",
    "evidence": "main.go:8: chacha20poly1305.New(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "chacha20poly1305.New(",
+    "file": "main.go",
+    "line": 8
+   },
    "usage": "called"
   }
  ],
  "group": "go/g29_x_chacha20poly1305",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g29_x_chacha20poly1305/go1.15/linux-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

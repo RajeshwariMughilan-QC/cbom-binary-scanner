@@ -1,0 +1,212 @@
+[
+ {
+  "generator": "keys_extra",
+  "group": "keysx/mlkem768",
+  "id": "keys/pqc/mlkem768.key.pem",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/pqc/mlkem768.key.pem",
+  "recipe": "generators/certs/gen_keys_extra.py (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025))",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "9edf940c1a794219fa0c8530aa82254195530f1a49bc73c240c9ee1986933de3",
+  "size": 3439,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/mlkem1024",
+  "id": "keys/pqc/mlkem1024.key.der",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/pqc/mlkem1024.key.der",
+  "recipe": "generators/certs/gen_keys_extra.py (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025))",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "87018f07eac9e56a6679ea8d1494d961a171d58af8d1a4947de341826c3f2ea8",
+  "size": 3266,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/mldsa65",
+  "id": "keys/pqc/mldsa65.key.pem",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/pqc/mldsa65.key.pem",
+  "recipe": "generators/certs/gen_keys_extra.py (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025))",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "407e80a1143d47b7c32b411cab8636f9a0d403db66498d2c0175e14d132e0205",
+  "size": 5604,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/slhdsa_sha2_128s",
+  "id": "keys/pqc/slhdsa_sha2_128s.key.pem",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/pqc/slhdsa_sha2_128s.key.pem",
+  "recipe": "generators/certs/gen_keys_extra.py (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025))",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "0c158ecb6b3fe30548184f7a5576b27ff73b9eef51b6d80a3ec544ba16081a5d",
+  "size": 168,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/mlkem768",
+  "id": "keys/pqc/mlkem768.pub.pem",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/pqc/mlkem768.pub.pem",
+  "recipe": "generators/certs/gen_keys_extra.py (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025))",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "edde390c5d1749f21f92e906f5f9fbd8bd1791d030d163eed7e6479241a7189f",
+  "size": 1686,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "cfgx/nginx_hybrid",
+  "id": "configs/nginx/hybrid_pq_groups.conf",
+  "licences": [
+   "generated"
+  ],
+  "path": "configs/nginx/hybrid_pq_groups.conf",
+  "recipe": "generators/certs/gen_keys_extra.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "84aabbbb07ad53b8f66ee7d8c709ace83696bec72197e8299cac96cfd6f433bf",
+  "size": 210,
+  "type": "config"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "cfgx/openssl_hybrid",
+  "id": "configs/openssl/hybrid_pq_groups.cnf",
+  "licences": [
+   "generated"
+  ],
+  "path": "configs/openssl/hybrid_pq_groups.cnf",
+  "recipe": "generators/certs/gen_keys_extra.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ef8d52de449367a517da51305b4e14acb0b2e3d5358d91b3923a299a022f5d34",
+  "size": 207,
+  "type": "config"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/user_ed-cert",
+  "id": "keys/ssh/user_ed25519-cert.pub",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/ssh/user_ed25519-cert.pub",
+  "recipe": "generators/certs/gen_keys_extra.py (ssh-keygen)",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "a31dd172cd506dff7278bedeb627f49fd21311d24061a31a5ede114f289602ac",
+  "size": 1531,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/user_rsa-cert",
+  "id": "keys/ssh/user_rsa2048-cert.pub",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/ssh/user_rsa2048-cert.pub",
+  "recipe": "generators/certs/gen_keys_extra.py (ssh-keygen)",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "ebb51c2a5626d139aa6d1462397ab474d7d77a67fa9358f4c8c61f5734b9f63d",
+  "size": 1023,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/jwk_rsa2048_rs256",
+  "id": "keys/jwk/jwk_rsa2048_rs256.json",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/jwk/jwk_rsa2048_rs256.json",
+  "recipe": "generators/certs/gen_keys_extra.py (jwcrypto 1.5.6)",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "baf9ed2e814e8eb479c9431808af5fd8301cff28aeb24fd381dd5e008a43bf12",
+  "size": 1642,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/jwk_ec_p256_es256",
+  "id": "keys/jwk/jwk_ec_p256_es256.json",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/jwk/jwk_ec_p256_es256.json",
+  "recipe": "generators/certs/gen_keys_extra.py (jwcrypto 1.5.6)",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "613d7ab738f6893e2f53a6e7ca3856cd09fb422b9edc4afeeb8b9bd7330b575f",
+  "size": 203,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/jwk_ed25519_eddsa",
+  "id": "keys/jwk/jwk_ed25519_eddsa.json",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/jwk/jwk_ed25519_eddsa.json",
+  "recipe": "generators/certs/gen_keys_extra.py (jwcrypto 1.5.6)",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "2b1debde14ee5b241b16a061469739238c74517a7406e904f04e3bc641e92b0d",
+  "size": 156,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/jwk_oct_hs256",
+  "id": "keys/jwk/jwk_oct_hs256.json",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/jwk/jwk_oct_hs256.json",
+  "recipe": "generators/certs/gen_keys_extra.py (jwcrypto 1.5.6)",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "bdc8414072b4902e26c104223294a1be47fb3c48347dbc036ee6ffd763aa25e0",
+  "size": 90,
+  "type": "key"
+ },
+ {
+  "generator": "keys_extra",
+  "group": "keysx/jwks_public",
+  "id": "keys/jwk/jwks_public.json",
+  "licences": [
+   "generated"
+  ],
+  "path": "keys/jwk/jwks_public.json",
+  "recipe": "generators/certs/gen_keys_extra.py (jwcrypto 1.5.6)",
+  "repro_note": "random key material; the expectation does not depend on it",
+  "reproducible": false,
+  "sha256": "e7c9223495fbd56411bce3974cafa19e65aa50c49af111cdef02ac50c4707c80",
+  "size": 604,
+  "type": "key"
+ }
+]

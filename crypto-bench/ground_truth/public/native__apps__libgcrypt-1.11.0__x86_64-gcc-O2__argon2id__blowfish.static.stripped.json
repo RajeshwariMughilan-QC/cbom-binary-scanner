@@ -76,24 +76,47 @@
    "algorithm": "Argon2id",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_KDF_ARGON2ID",
+   "evidence": "generated source line 17: GCRY_KDF_ARGON2ID",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "GCRY_KDF_ARGON2ID",
+    "file": "generated source",
+    "line": 17
+   },
    "usage": "called"
   },
   {
    "algorithm": "Blowfish",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_CIPHER_BLOWFISH, GCRY_CIPHER_MODE_CBC",
+   "evidence": "generated source line 21: GCRY_CIPHER_BLOWFISH, GCRY_CIPHER_MODE_CBC",
    "family": "Blowfish",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_BLOWFISH, GCRY_CIPHER_MODE_CBC",
+    "file": "generated source",
+    "line": 21
    },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/argon2id+blowfish",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/argon2id+blowfish.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

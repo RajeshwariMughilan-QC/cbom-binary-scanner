@@ -19,8 +19,15 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_HKDF(WC_SHA256",
    "family": "HKDF",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "wc_HKDF(WC_SHA256",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -30,11 +37,25 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_HKDF(WC_SHA256",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_HKDF(WC_SHA256",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/wolfssl-5.7.2/hkdf_sha256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hkdf_sha256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",

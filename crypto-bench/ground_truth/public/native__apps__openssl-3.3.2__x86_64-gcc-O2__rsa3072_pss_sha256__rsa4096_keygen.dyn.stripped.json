@@ -1,0 +1,97 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 3072,
+    "padding": "PSS"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+    "file": "generated source",
+    "line": 37
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 37: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+    "file": "generated source",
+    "line": 37
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: ossl_rsa_keygen(4096)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 4096
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(4096)",
+    "file": "generated source",
+    "line": 41
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.3.2/rsa3072_pss_sha256+rsa4096_keygen",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "235644b979dddc7ee8bca0ef21809b7b7fcfaf1686f85a25c8d5231c7cc6f5a0",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

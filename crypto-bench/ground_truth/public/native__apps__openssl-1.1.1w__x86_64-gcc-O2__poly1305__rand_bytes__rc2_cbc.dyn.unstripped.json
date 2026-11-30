@@ -1,0 +1,89 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_PKEY_POLY1305",
+   "family": "Poly1305",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "EVP_PKEY_POLY1305",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "OS-RNG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: RAND_bytes(",
+   "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "RAND_bytes(",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC2-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 52: EVP_rc2_cbc()",
+   "family": "RC2",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_rc2_cbc()",
+    "file": "generated source",
+    "line": 52
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/poly1305+rand_bytes+rc2_cbc",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/poly1305+rand_bytes+rc2_cbc.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "30fa05d17058fa9c0c47d8c97cdfe6afc3beea5bd0ab8a935ce2b4d2e983f1b0",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

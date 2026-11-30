@@ -1,0 +1,143 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-192",
+  "AES-256",
+  "AES-CCM",
+  "AES-CFB",
+  "AES-GCM",
+  "AES-OFB",
+  "AES-SIV",
+  "AES-XTS",
+  "BLAKE2b",
+  "BLAKE2s",
+  "CMAC",
+  "Camellia",
+  "ChaCha20",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "DSA",
+  "ECC",
+  "Ed25519",
+  "Ed448",
+  "GMAC",
+  "HMAC",
+  "HMAC-MD5",
+  "HMAC-SHA-224",
+  "HMAC-SHA-256",
+  "HMAC-SHA-384",
+  "HMAC-SHA-512",
+  "MD2",
+  "MD4",
+  "MD5",
+  "Poly1305",
+  "RC4",
+  "RIPEMD",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-3",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHAKE128",
+  "SHAKE256",
+  "SipHash",
+  "XChaCha20"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-constants"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-XTS",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_AesXtsSetKey(&x, K, 64",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "wc_AesXtsSetKey(&x, K, 64",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_InitBlake2b(&b, 64)",
+   "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_InitBlake2b(&b, 64)",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 48: wc_InitBlake2s(&b, 32)",
+   "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_InitBlake2s(&b, 32)",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/aes256_xts+blake2b+blake2s",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/aes256_xts+blake2b+blake2s.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5ecdf6e165148cb7902cdc0579c24f72d128dc4df331183efd928dafc139c801",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,47 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Blowfish",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:21: new BlowfishEngine()",
+   "family": "Blowfish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new BlowfishEngine()",
+    "file": "Program.cs",
+    "line": 21
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl02_bc_blowfish",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl02_bc_blowfish.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "BouncyCastle.Cryptography",
+   "version": "2.4.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4e92449715815da7847fbdb051497d436f0471c372e252398d5c9391e10a26df",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

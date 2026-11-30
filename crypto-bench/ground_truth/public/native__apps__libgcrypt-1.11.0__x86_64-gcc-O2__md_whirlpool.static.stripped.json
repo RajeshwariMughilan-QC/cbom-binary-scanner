@@ -76,13 +76,29 @@
    "algorithm": "Whirlpool",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_MD_WHIRLPOOL",
+   "evidence": "generated source line 12: GCRY_MD_WHIRLPOOL",
    "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MD_WHIRLPOOL",
+    "file": "generated source",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/md_whirlpool",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/md_whirlpool.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

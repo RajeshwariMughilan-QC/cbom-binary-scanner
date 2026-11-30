@@ -1,0 +1,98 @@
+{
+ "build": {
+  "publish": "singlefile",
+  "sdk": "8.0.400",
+  "tfm": "net8.0"
+ },
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Same program published as singlefile (dotnet publish -r win-x64 --self-contained false -p:PublishSingleFile=true); ReadyToRun adds precompiled native code beside the IL.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:5: new HMACMD5(new byte[16])",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "MD5"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "new HMACMD5(new byte[16])",
+    "file": "Program.cs",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:5: new HMACMD5(new byte[16])",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new HMACMD5(new byte[16])",
+    "file": "Program.cs",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:6: new HMACSHA1(new byte[16])",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "new HMACSHA1(new byte[16])",
+    "file": "Program.cs",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:6: new HMACSHA1(new byte[16])",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new HMACSHA1(new byte[16])",
+    "file": "Program.cs",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnet/n09_hmacmd5+hmacsha1",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "dotnet/net8.0/n09_hmacmd5+hmacsha1.singlefile.exe",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c7339519a4c56c138d89e5e9490d03809ddce4e22db3cb00f92d8872465d5088",
+ "split": "holdout",
+ "tags": [
+  "managed",
+  "net8.0",
+  "singlefile"
+ ],
+ "type": "dotnet"
+}

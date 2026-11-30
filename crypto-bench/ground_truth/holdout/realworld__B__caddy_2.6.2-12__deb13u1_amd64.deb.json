@@ -1,0 +1,481 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package caddy 2.6.2-12+deb13u1 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 f173515859f273c9...). Answer key source: method 2 (Go pclntab, debug symbols). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/des.(*tripleDESCipher).BlockSize` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/des.(*tripleDESCipher).Decrypt` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/des.(*tripleDESCipher).Encrypt` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `go.step.sm/crypto/pemutil.oidAES128CBC` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-192-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `go.step.sm/crypto/pemutil.oidAES192CBC` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `go.step.sm/crypto/pemutil.oidAES256CBC` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `github.com/slackhq/nebula/cert.(*RawNebulaArgon2Parameters).Descriptor` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/slackhq/nebula/cert.(*RawNebulaArgon2Parameters).GetIterations` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/slackhq/nebula/cert.(*RawNebulaArgon2Parameters).GetMemory` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `go:itab.*golang.org/x/crypto/blake2b.digest,hash.Hash` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/blake2b.(*digest).BlockSize` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/blake2b.(*digest).MarshalBinary` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `go:itab.golang.org/x/crypto/blowfish.KeySizeError,error` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/bcrypt.expensiveBlowfishSetup` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/blowfish.(*Cipher).Encrypt` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: Go function `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `github.com/quic-go/quic-go/internal/handshake.(*chachaHeaderProtector).DecryptHeader` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/quic-go/quic-go/internal/handshake.(*chachaHeaderProtector).EncryptHeader` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/quic-go/quic-go/internal/handshake.(*chachaHeaderProtector).apply` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `go:itab.*golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `go:itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/des.(*KeySizeError).Error` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/des.(*desCipher).BlockSize` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/des.(*desCipher).Decrypt` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `go:itab.*golang.org/x/crypto/ssh.dhGroup,golang.org/x/crypto/ssh.kexAlgorithm` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/ssh.(*dhGroup).Client` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/ssh.(*dhGroup).Server` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/dsa..stmp_0` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/dsa..stmp_1` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/dsa.ErrInvalidPublicKey` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/ecdh.(*PrivateKey).Bytes` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdh.(*PrivateKey).Curve` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdh.(*PrivateKey).ECDH` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/ecdsa.(*PrivateKey).Add` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa.(*PrivateKey).Double` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa.(*PrivateKey).ECDH` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/ed25519.(*PrivateKey).Equal` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ed25519.(*PrivateKey).Public` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ed25519.(*PrivateKey).Seed` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/hkdf..dict.Expand[crypto/internal/fips140.Hash]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/hkdf..dict.Expand[hash.Hash]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/hmac..stmp_0` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/hmac..stmp_1` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/hmac..typeAssert.0` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: Go function `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: Go function `crypto/internal/fips140/sha3.keccakF1600`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/md5.(*digest).AppendBinary` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/md5.(*digest).BlockSize` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/md5.(*digest).MarshalBinary` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/mlkem.(*DecapsulationKey768).Decapsulate` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/mlkem.(*EncapsulationKey768).bytes` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/mlkem.(*EncapsulationKey768).encapsulate` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `github.com/smallstep/cli/crypto/pemutil.oidPKCS5PBKDF2` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `go.step.sm/crypto/pemutil.oidPKCS5PBKDF2` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/pbkdf2.Key` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/tls.aeadChaCha20Poly1305` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/quic-go/quic-go/internal/handshake.aeadChaCha20Poly1305` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/rc4.(*Cipher).Reset` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/rc4.(*Cipher).XORKeyStream` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/rc4.(*KeySizeError).Error` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/rsa.(*PrivateKey).Export` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/rsa.(*PrivateKey).PublicKey` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/rsa.(*PublicKey).Size` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/rsa.DecryptOAEP` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/rsa.EncryptOAEP` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/rsa.DecryptOAEP` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/rsa.PSSMaxSaltLength` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/rsa.SignPSS` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/rsa.emsaPSSEncode` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/sha1.(*digest).AppendBinary` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/sha1.(*digest).BlockSize` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/sha1.(*digest).ConstantTimeSum` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/sha256.New224` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: Go function `crypto/sha256.New224`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/hkdf..dict.Extract[*crypto/internal/fips140/sha256.Digest]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/hkdf..dict.Key[*crypto/internal/fips140/sha256.Digest]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/sha512.New384` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/x509.oidSHA384` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/x509.oidSignatureECDSAWithSHA384` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/ecdsa..dict.newDRBG[*crypto/internal/fips140/sha512.Digest]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/hmac..dict.New[*crypto/internal/fips140/sha512.Digest]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/internal/fips140/sha512.(*Digest).AppendBinary` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/internal/fips140/sha3.NewCShake128` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: Go function `crypto/internal/fips140/sha3.NewCShake128`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `golang.org/x/crypto/salsa20/salsa.HSalsa20` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/salsa20/salsa.Sigma` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `golang.org/x/crypto/salsa20/salsa.XORKeyStream` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/ecdh.(*x25519Curve).GenerateKey` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdh.(*x25519Curve).NewPrivateKey` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdh.(*x25519Curve).NewPublicKey` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `github.com/Masterminds/sprig.bcrypt` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/caddyserver/caddy/v2/modules/caddyhttp/caddyauth.(*BcryptHash).CaddyModule` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/caddyserver/caddy/v2/modules/caddyhttp/caddyauth.(*BcryptHash).CaddyModule.Bcry` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `github.com/caddyserver/caddy/v2/modules/caddyhttp/caddyauth.(*ScryptHash).CaddyModule` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/caddyserver/caddy/v2/modules/caddyhttp/caddyauth.(*ScryptHash).CaddyModule.Scry` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `github.com/caddyserver/caddy/v2/modules/caddyhttp/caddyauth.(*ScryptHash).Compare` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P224Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/ecdh.p256` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P256Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P256Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/ecdh.p384` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P384Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P384Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/caddy: function / object `crypto/ecdh.p521` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P521Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca)); usr/bin/caddy: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P521Point]` (debug file caddy-dbgsym (build-id 9d573fbdedeb3eba8dbbf2c8f45c55521142e4ca))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/caddy",
+ "hiding": [],
+ "input_id": "realworld/B/caddy_2.6.2-12+deb13u1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f173515859f273c97219cc242d625a64650fefdd136a9570acb1b5f7581c9786",
+ "split": "holdout",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

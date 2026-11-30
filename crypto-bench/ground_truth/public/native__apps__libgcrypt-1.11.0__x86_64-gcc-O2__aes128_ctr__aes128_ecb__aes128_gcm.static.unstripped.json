@@ -78,29 +78,58 @@
    "algorithm": "AES-128-CTR",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_CTR",
+   "evidence": "generated source line 17: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_CTR",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_CTR",
+    "file": "generated source",
+    "line": 17
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-ECB",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_ECB",
+   "evidence": "generated source line 21: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_ECB",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_ECB",
+    "file": "generated source",
+    "line": 21
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-GCM",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 31: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_GCM",
+   "evidence": "generated source line 25: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_GCM",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_GCM",
+    "file": "generated source",
+    "line": 25
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/aes128_ctr+aes128_ecb+aes128_gcm",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/aes128_ctr+aes128_ecb+aes128_gcm.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

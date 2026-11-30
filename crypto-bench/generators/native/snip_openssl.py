@@ -1,6 +1,8 @@
-"""OpenSSL-API snippets (OpenSSL 1.1.1 / 3.x / LibreSSL).  Each snippet is a C function run_<key>() that really
-calls the primitive with fixed parameters, plus the ground-truth findings that call implies.  Snippets that a
-given library does not provide fail to compile and are skipped for that library (the build log records it).
+"""OpenSSL-API snippets (OpenSSL 1.1.1 / 3.x / LibreSSL).
+
+Each snippet is a C function `run_<key>()` that calls the primitive with
+fixed parameters, plus its ground truth. Snippets a library lacks fail to
+compile and are skipped (logged).
 """
 PRE = r'''
 #include <stdio.h>

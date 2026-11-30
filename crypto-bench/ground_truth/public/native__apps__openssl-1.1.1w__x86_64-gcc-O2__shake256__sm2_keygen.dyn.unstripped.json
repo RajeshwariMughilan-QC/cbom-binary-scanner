@@ -17,21 +17,42 @@
    "algorithm": "SHAKE256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_shake256()",
+   "evidence": "generated source line 48: EVP_shake256()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_shake256()",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   },
   {
    "algorithm": "SM2",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_PKEY_SM2",
+   "evidence": "generated source line 52: EVP_PKEY_SM2",
    "family": "SM2",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_SM2",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/shake256+sm2_keygen",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/shake256+sm2_keygen.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

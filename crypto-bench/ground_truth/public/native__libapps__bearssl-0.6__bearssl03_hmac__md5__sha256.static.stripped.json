@@ -1,0 +1,119 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "DES",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC",
+  "HMAC-DRBG",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "TLS-PRF",
+  "X25519",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "static",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line. Statically linked: the library's own listing (selflist.json) is present, not scored.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: br_hmac_key_init(&kc, &br_sha256_vtable",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "br_hmac_key_init(&kc, &br_sha256_vtable",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: br_hmac_key_init(&kc, &br_sha256_vtable",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "br_hmac_key_init(&kc, &br_sha256_vtable",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: br_md5_init(",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "br_md5_init(",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/bearssl/bearssl03_hmac+md5+sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/libapps/bearssl-0.6/bearssl03_hmac+md5+sha256.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "BearSSL",
+   "version": "0.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9ac3d6758b2f430a95c467aaf621c66b2d0ced2a927c97801c79e5a4b753ce6a",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

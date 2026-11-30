@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Rust programs (spec 5.5) using RustCrypto crates, ring, rustls and the openssl crate; release/debug, stripped or not.
-Runs in WSL with the distribution rustc/cargo (1.75).  Crate versions are pinned in each Cargo.toml (`=x.y.z`)."""
+"""Rust inputs (spec 5.5): RustCrypto crates, ring, rustls and the openssl crate.
+
+Release/debug, stripped or not. Runs in WSL with distribution rustc/cargo
+1.75. Crate versions are pinned (`=x.y.z`)."""
 import json
 import os
 import shutil

@@ -1,0 +1,36 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Go program with no cryptography (go version go1.26.8 linux/amd64); its only crypto-looking content is CRC32, base64 and math/rand.",
+ "findings": [],
+ "group": "neg/golib_lookalikes",
+ "hiding": [],
+ "input_id": "negatives/go/lookalikes",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "CRC32",
+  "RC4",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "19b3898015c0418b8470b27fc211cb1b6051008c973772089f113f597a29be32",
+ "split": "public",
+ "tags": [
+  "amd64",
+  "crc-table",
+  "decoy",
+  "linux",
+  "static-link",
+  "unstripped",
+  "weak-prng"
+ ],
+ "type": "negative"
+}

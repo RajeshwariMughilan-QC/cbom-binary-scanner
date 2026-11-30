@@ -17,7 +17,11 @@
  "derivation": "Crypto-free library (negative): contains no cryptographic algorithm.",
  "findings": [],
  "group": "lib/zstd-1.5.6",
+ "hiding": [],
  "input_id": "native/libs/zstd-1.5.6/x86_64-gcc-O0/libzstd.a.stripped",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [
   {
    "name": "zstd",

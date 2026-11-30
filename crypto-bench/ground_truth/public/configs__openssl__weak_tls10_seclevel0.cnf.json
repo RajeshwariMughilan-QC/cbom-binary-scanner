@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "[system_default_sect] MinProtocol: enables TLSv1. OpenSSL 3.0 config(5)/SSL_CONF_cmd(3)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "[system_default_sect] MinProtocol: enables TLSv1.1. OpenSSL 3.0 config(5)/SSL_CONF_cmd(3)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "[system_default_sect] MinProtocol: enables TLSv1.2. OpenSSL 3.0 config(5)/SSL_CONF_cmd(3)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "[system_default_sect] MinProtocol: enables TLSv1.3. OpenSSL 3.0 config(5)/SSL_CONF_cmd(3)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -42,11 +50,17 @@
    "confidence": "certain",
    "evidence": "CipherString ALL:@SECLEVEL=0 enables every suite OpenSSL ships including RC4/3DES (openssl-ciphers(1): ALL, SECLEVEL 0)",
    "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/openssl_cnf/weak_tls10_seclevel0",
+ "hiding": [],
  "input_id": "configs/openssl/weak_tls10_seclevel0.cnf",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

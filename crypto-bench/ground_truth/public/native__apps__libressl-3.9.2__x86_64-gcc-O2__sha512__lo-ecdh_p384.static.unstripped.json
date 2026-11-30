@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -118,18 +126,32 @@
    "algorithm": "SHA-512",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha512()",
+   "evidence": "generated source line 40: EVP_sha512()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDH",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDH_compute_key stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of ECDH_compute_key stored in a volatile sink, never called",
    "family": "ECDH",
+   "importance": "should_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of ECDH_compute_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
    },
    "usage": "linked_only"
   },
@@ -137,13 +159,28 @@
    "algorithm": "secp384r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDH_compute_key stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of ECDH_compute_key stored in a volatile sink, never called",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDH_compute_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libressl-3.9.2/sha512__lo-ecdh_p384",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/sha512__lo-ecdh_p384.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -152,7 +189,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "77507438d7cad4becba1e8dbebff2ebe0c27e5c9d1db24734886f4c6ea359a1c",
+ "sha256": "011661030a1ae02cc710d4aa120fa1b2007db0119dbd7fdd4ca2ab4fb949a4fd",
  "split": "public",
  "stripped": false,
  "tags": [

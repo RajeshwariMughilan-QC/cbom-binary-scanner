@@ -1,0 +1,93 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 32: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+   "family": "HKDF",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+    "file": "generated source",
+    "line": 32
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 32: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+    "file": "generated source",
+    "line": 32
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 39: address of EVP_aes_128_cbc stored in a volatile sink, never called",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_128_cbc stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 39
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.5.0/hkdf_sha256__lo-aes128_cbc",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/hkdf_sha256__lo-aes128_cbc.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "17ebef61d03a4fa70e00c96771cf80e18f01382b6c39772bd318feaf8a819f32",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

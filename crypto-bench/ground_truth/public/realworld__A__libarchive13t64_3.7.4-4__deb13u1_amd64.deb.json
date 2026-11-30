@@ -1,0 +1,171 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libarchive13t64 3.7.4-4+deb13u1 (stratum A: depends on a crypto library), unchanged from snapshot.debian.org (sha256 12e06195a899e8db...). Answer key source: method 2 (debug symbols, dynamic symbol table); algorithms the linked libnettle.so offers through its generic API are also_present (its own listing: nettle.txt). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_aes128_encrypt`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_aes128_set_encrypt_key`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_aes192_encrypt`",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: function / object `blake2s_compress` (debug file libarchive13t64-dbgsym (build-id b60e764519d4be2e9a1e40ff17d18d81f6afa737)); usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: function / object `blake2s_final` (debug file libarchive13t64-dbgsym (build-id b60e764519d4be2e9a1e40ff17d18d81f6afa737)); usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: function / object `blake2s_init_param` (debug file libarchive13t64-dbgsym (build-id b60e764519d4be2e9a1e40ff17d18d81f6afa737))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_digest`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_set_key`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_update`",
+   "family": "HMAC",
+   "importance": "must_find",
+   "primitive": "mac",
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC-SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_digest`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_set_key`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_update`",
+   "family": "HMAC",
+   "importance": "must_find",
+   "primitive": "mac",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_md5_digest`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_md5_init`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_md5_update`",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_pbkdf2_hmac_sha1`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: function / object `pbkdf2_sha1` (debug file libarchive13t64-dbgsym (build-id b60e764519d4be2e9a1e40ff17d18d81f6afa737))",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_ripemd160_digest`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_ripemd160_init`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_ripemd160_update`",
+   "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_digest`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_set_key`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_hmac_sha1_update`",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_sha256_digest`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_sha256_init`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_sha256_update`",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_sha384_digest`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_sha384_init`",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_sha512_digest`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_sha512_init`; usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4: imports `nettle_sha512_update`",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  }
+ ],
+ "group": "realworld/libarchive",
+ "hiding": [],
+ "input_id": "realworld/A/libarchive13t64_3.7.4-4+deb13u1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "12e06195a899e8db371803ed70111fc7302573d3ed84e967d3d48ef2d543ace8",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-A"
+ ],
+ "type": "realworld"
+}

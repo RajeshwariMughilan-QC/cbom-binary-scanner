@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -166,13 +173,29 @@
    "algorithm": "SHA3-384",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha3_384()",
+   "evidence": "generated source line 40: EVP_sha3_384()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha3_384()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/sha3_384",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/sha3_384.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -181,7 +204,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "3a412953a95173d3d07ae329824b03bdac6addbffee2d03e9c71e4ca3b1bb88a",
+ "sha256": "70c33cfa263c97f3d8d88b81a0ddc7abb3662824abf827c29a127346befd7b4d",
  "split": "public",
  "stripped": true,
  "tags": [

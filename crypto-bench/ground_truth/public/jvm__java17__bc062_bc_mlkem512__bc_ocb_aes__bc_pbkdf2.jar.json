@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:13: MLKEMParameters.ml_kem_512",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "MLKEMParameters.ml_kem_512",
+    "file": "BenchApp.java",
+    "line": 13
+   },
    "usage": "called"
   },
   {
@@ -23,6 +30,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:16: new OCBBlockCipher(new AESEngine(), new AESEngine())",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new OCBBlockCipher(new AESEngine(), new AESEngine())",
+    "file": "BenchApp.java",
+    "line": 16
+   },
    "usage": "called"
   },
   {
@@ -31,8 +45,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:19: new PKCS5S2ParametersGenerator(new SHA256Digest())",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "new PKCS5S2ParametersGenerator(new SHA256Digest())",
+    "file": "BenchApp.java",
+    "line": 19
    },
    "usage": "called"
   },
@@ -42,11 +63,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:19: new PKCS5S2ParametersGenerator(new SHA256Digest())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new PKCS5S2ParametersGenerator(new SHA256Digest())",
+    "file": "BenchApp.java",
+    "line": 19
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc062_bc_mlkem512+bc_ocb_aes+bc_pbkdf2",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/bc062_bc_mlkem512+bc_ocb_aes+bc_pbkdf2.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

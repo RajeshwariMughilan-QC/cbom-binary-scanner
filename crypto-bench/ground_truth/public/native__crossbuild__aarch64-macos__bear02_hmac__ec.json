@@ -1,0 +1,137 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "DES",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC",
+  "HMAC-DRBG",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "TLS-PRF",
+  "X25519",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "arch": "aarch64",
+ "build": {
+  "compiler": "zig cc 0.13.0",
+  "link": "static",
+  "opt": "O2",
+  "target": "aarch64-macos"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates; BearSSL compiled from its pinned source into the binary (its own listing is present, not scored); each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: br_hmac_key_init(&kc, &br_sha256_vtable",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "br_hmac_key_init(&kc, &br_sha256_vtable",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: br_hmac_key_init(&kc, &br_sha256_vtable",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "br_hmac_key_init(&kc, &br_sha256_vtable",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: BR_EC_secp256r1",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "BR_EC_secp256r1",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: BR_EC_secp256r1",
+   "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "BR_EC_secp256r1",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "cross/bear02_hmac+ec",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "native/crossbuild/aarch64-macos/bear02_hmac+ec",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "BearSSL",
+   "version": "0.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a99b275e23339d4222eee2a2898c1d365373b10bab65ccd02ef6f132aec4d673",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "macos",
+  "static-link",
+  "unstripped",
+  "zig"
+ ],
+ "type": "native-macho"
+}

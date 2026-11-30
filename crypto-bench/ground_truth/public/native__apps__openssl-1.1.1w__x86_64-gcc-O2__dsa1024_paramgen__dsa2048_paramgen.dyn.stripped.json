@@ -1,0 +1,81 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 31: DSA_generate_parameters_ex(d, 1024",
+   "family": "DSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 1024
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "DSA_generate_parameters_ex(d, 1024",
+    "file": "generated source",
+    "line": 31
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 35: DSA_generate_parameters_ex(d, 2048",
+   "family": "DSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "DSA_generate_parameters_ex(d, 2048",
+    "file": "generated source",
+    "line": 35
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/dsa1024_paramgen+dsa2048_paramgen",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/dsa1024_paramgen+dsa2048_paramgen.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "70613fea67818a4507a2c9d5a209babd5945ab8a7dd83cf3f4661d951ef92c6a",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

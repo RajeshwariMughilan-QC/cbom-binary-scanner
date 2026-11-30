@@ -17,21 +17,42 @@
    "algorithm": "AES-128-KW",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_128_wrap()",
+   "evidence": "generated source line 43: EVP_aes_128_wrap()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_wrap()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-192-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_192_cbc()",
+   "evidence": "generated source line 47: EVP_aes_192_cbc()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_192_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/aes128_wrap+aes192_cbc",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/aes128_wrap+aes192_cbc.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "c78905ec0fa116b886c5988e83852ee99c8aeac3f7ca83b0d951afaa41d37f8c",
+ "sha256": "d0c528b4f3ed2fcf726c1a2c03ac03cccac2b8b017e5e3d029f5cb9586042751",
  "split": "public",
  "stripped": false,
  "tags": [

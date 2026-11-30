@@ -11,6 +11,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): enables TLSv1. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -19,6 +21,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): enables TLSv1.1. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -27,6 +31,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): enables TLSv1.2. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -35,6 +41,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -43,6 +51,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -51,6 +61,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -59,6 +71,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -67,6 +81,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names AES128-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -75,6 +91,8 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names AES128-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -83,11 +101,17 @@
    "confidence": "certain",
    "evidence": "snippets/tls.conf (pulled in by `include snippets/tls.conf;` in nginx.conf): cipher list names DES-CBC3-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/nginx/include_weak",
+ "hiding": [],
  "input_id": "configs/nginx/include_weak.tar",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -17,29 +17,58 @@
    "algorithm": "AES-128-CCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_128_ccm()",
+   "evidence": "generated source line 43: EVP_aes_128_ccm()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_ccm()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-CFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_128_cfb128()",
+   "evidence": "generated source line 47: EVP_aes_128_cfb128()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_cfb128()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-XTS",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_aes_128_xts stored in a volatile sink, never called",
+   "evidence": "generated source line 55: address of EVP_aes_128_xts stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_128_xts stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 55
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/aes128_ccm+aes128_cfb__lo-aes128_xts",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_xts.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +77,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "a1687ad7060c8614c16d4f0841ee4e1efb7497f5e977106a9fd913d64ff1b4a7",
+ "sha256": "ba415d99937fd4c4d1270d8c552f8bbfd3a13d0267545ab1d04cd69eba4356b4",
  "split": "public",
  "stripped": true,
  "tags": [

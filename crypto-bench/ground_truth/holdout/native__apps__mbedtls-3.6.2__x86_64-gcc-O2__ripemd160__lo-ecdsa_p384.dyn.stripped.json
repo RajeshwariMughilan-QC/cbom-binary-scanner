@@ -1,0 +1,109 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 36: mbedtls_ripemd160(",
+   "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_ripemd160(",
+    "file": "generated source",
+    "line": 36
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "CTR-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "address of mbedtls_ecdsa_genkey stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/ripemd160__lo-ecdsa_p384",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/ripemd160__lo-ecdsa_p384.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3434c2d4c6d32c3cc31fd7c19909e79555428ceb25ba45a25cde276f59d2253a",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

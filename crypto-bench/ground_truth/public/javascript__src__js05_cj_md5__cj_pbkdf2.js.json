@@ -1,0 +1,79 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: CryptoJS.MD5(",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoJS.MD5(",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: CryptoJS.PBKDF2(",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "CryptoJS.PBKDF2(",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: CryptoJS.PBKDF2(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoJS.PBKDF2(",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js05_cj_md5+cj_pbkdf2",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js05_cj_md5+cj_pbkdf2.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "crypto-js",
+   "version": "4.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "56b4ea310243fe79031b9fb82e30af87093d1feedea5506388c6eb685e788903",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

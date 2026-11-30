@@ -1,0 +1,26 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "C# program with no cryptography; SDK 10.0.404, net8.0.",
+ "findings": [],
+ "group": "neg/dotnetlib_hello_world",
+ "hiding": [],
+ "input_id": "negatives/dotnet/hello_world.dll",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "872643358104fddf9ee30d3c2d7f172b4b6e3282b82ee4b55dda6ab180f6da51",
+ "split": "public",
+ "tags": [
+  "net8.0",
+  "no-crypto"
+ ],
+ "type": "negative"
+}

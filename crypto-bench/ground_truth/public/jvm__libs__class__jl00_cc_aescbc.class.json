@@ -1,0 +1,46 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: getCipherInstance(\"AES/CBC/PKCS5Padding\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "getCipherInstance(\"AES/CBC/PKCS5Padding\"",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl00_cc_aescbc",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/class/jl00_cc_aescbc.class",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Apache Commons Crypto",
+   "version": "1.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d5d721770e625825b01c8b0e0e4d755370331578e549e9e8c7879dd7c7b62ef6",
+ "split": "public",
+ "tags": [
+  "class",
+  "release-17"
+ ],
+ "type": "jvm"
+}

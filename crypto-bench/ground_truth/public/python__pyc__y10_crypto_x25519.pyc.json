@@ -10,11 +10,24 @@
    "confidence": "certain",
    "evidence": "app.py:4: X25519PrivateKey.generate()",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "X25519PrivateKey.generate()",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "py/y10_crypto_x25519",
+ "hiding": [
+  "T9-compiled-only"
+ ],
  "input_id": "python/pyc/y10_crypto_x25519.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "cryptography",

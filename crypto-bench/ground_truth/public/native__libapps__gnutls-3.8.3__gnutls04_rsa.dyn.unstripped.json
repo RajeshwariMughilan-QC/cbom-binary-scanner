@@ -1,0 +1,60 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: GNUTLS_PK_RSA, 2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "GNUTLS_PK_RSA, 2048",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/gnutls/gnutls04_rsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/gnutls-3.8.3/gnutls04_rsa.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "GnuTLS",
+   "version": "3.8.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e48e1101989ff9cade6d09dbd5d9c414c8e4cd542b6178f978b2a193a34f4c1b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

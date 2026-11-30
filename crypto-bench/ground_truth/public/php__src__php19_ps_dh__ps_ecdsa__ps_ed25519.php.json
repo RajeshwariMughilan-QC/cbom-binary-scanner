@@ -1,0 +1,96 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "DH",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:9: 'diffie-hellman-group14-sha1'",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp2048"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "'diffie-hellman-group14-sha1'",
+    "file": "app.php",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:10: EC::createKey('secp256r1')",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "EC::createKey('secp256r1')",
+    "file": "app.php",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:10: EC::createKey('secp256r1')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EC::createKey('secp256r1')",
+    "file": "app.php",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:11: EC::createKey('Ed25519')",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EC::createKey('Ed25519')",
+    "file": "app.php",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php19_ps_dh+ps_ecdsa+ps_ed25519",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php19_ps_dh+ps_ecdsa+ps_ed25519.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "phpseclib/phpseclib",
+   "version": "3.0.58"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "589445a9a5e1e296c5daedecde4546a1652a062c8d014a65ab6cd8521a46572a",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

@@ -10,9 +10,11 @@
    "confidence": "certain",
    "evidence": "generating command: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 2048
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -21,11 +23,17 @@
    "confidence": "certain",
    "evidence": "signature hash set by `-sha384` in: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha384.bench.example -days 3650 -sha384",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   }
  ],
  "group": "cert/rsa2048_sha384",
+ "hiding": [],
  "input_id": "certs/x509/pem/rsa2048_sha384.crt",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

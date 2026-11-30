@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new RIPEMD160Digest()",
    "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new RIPEMD160Digest()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc045_bc_dig_ripemd160",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java11/bc045_bc_dig_ripemd160.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

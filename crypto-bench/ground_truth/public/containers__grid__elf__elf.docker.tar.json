@@ -1,0 +1,43 @@
+{
+ "categories": [
+  "containers",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "docker-save image whose single layer holds the elf input in /app. Built by generators/archives/gen_archives_grid.py around botan00_aesgcm.dyn.unstripped; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "file botan00_aesgcm.dyn.unstripped inside the archive: main.cpp:19: \"AES-256/GCM\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/docker-save/elf.docker",
+ "hiding": [],
+ "input_id": "containers/grid/elf/elf.docker.tar",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "Botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "125c9e315bdc8d2b47d147121d46cb6cbe44921e421d378a634088f722143bfa",
+ "split": "public",
+ "tags": [
+  "archive",
+  "docker",
+  "docker-save",
+  "single-layer"
+ ],
+ "type": "container"
+}

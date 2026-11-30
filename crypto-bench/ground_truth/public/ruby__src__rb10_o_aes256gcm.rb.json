@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: OpenSSL::Cipher.new('aes-256-gcm')",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "OpenSSL::Cipher.new('aes-256-gcm')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb10_o_aes256gcm",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb10_o_aes256gcm.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "dc7cd5ac2699dd8c6f8184c1cbd4f0a45e7ae804c4a3bfe34e06ee4b3cb865da",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

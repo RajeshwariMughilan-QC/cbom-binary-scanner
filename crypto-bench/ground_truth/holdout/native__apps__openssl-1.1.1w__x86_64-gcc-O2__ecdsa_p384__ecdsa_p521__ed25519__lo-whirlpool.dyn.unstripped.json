@@ -17,10 +17,17 @@
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "secp384r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 43: ossl_ec_sign(NID_secp384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "evidence": "generated source line 47: ossl_ec_sign(NID_secp521r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp521r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 47
    },
    "usage": "called"
   },
@@ -47,29 +68,57 @@
    "algorithm": "secp521r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "evidence": "generated source line 47: ossl_ec_sign(NID_secp521r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "Ed25519",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_PKEY_ED25519",
+   "evidence": "generated source line 51: EVP_PKEY_ED25519",
    "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_ED25519",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   },
   {
    "algorithm": "Whirlpool",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 99: address of EVP_whirlpool stored in a volatile sink, never called",
+   "evidence": "generated source line 60: address of EVP_whirlpool stored in a volatile sink, never called",
    "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of EVP_whirlpool stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 60
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/ecdsa_p384+ecdsa_p521+ed25519__lo-whirlpool",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521+ed25519__lo-whirlpool.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -78,7 +127,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "7d045545b8feed80aef032d97ee6abd48c7e7b59af3571a6a00ed716aeaaeb89",
+ "sha256": "2ebde1dd088ac3a57600d99a6554973caec8380df4ac832ed3ce32703e6a44b9",
  "split": "holdout",
  "stripped": false,
  "tags": [

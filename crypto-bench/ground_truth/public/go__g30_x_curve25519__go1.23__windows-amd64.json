@@ -21,11 +21,26 @@
    "confidence": "certain",
    "evidence": "main.go:8: curve25519.X25519(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "curve25519.X25519(",
+    "file": "main.go",
+    "line": 8
+   },
    "usage": "called"
   }
  ],
  "group": "go/g30_x_curve25519",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g30_x_curve25519/go1.23/windows-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

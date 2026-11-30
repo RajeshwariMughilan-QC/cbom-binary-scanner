@@ -21,6 +21,13 @@
    "confidence": "certain",
    "evidence": "main.go:11: des.NewTripleDESCipher(",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "des.NewTripleDESCipher(",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -29,8 +36,15 @@
    "confidence": "certain",
    "evidence": "main.go:12: dsa.L2048N256",
    "family": "DSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "dsa.L2048N256",
+    "file": "main.go",
+    "line": 12
    },
    "usage": "called"
   },
@@ -40,6 +54,13 @@
    "confidence": "certain",
    "evidence": "main.go:12: dsa.L2048N256",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "dsa.L2048N256",
+    "file": "main.go",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -48,8 +69,15 @@
    "confidence": "certain",
    "evidence": "main.go:13: ecdh.P256()",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "ecdh.P256()",
+    "file": "main.go",
+    "line": 13
    },
    "usage": "called"
   },
@@ -59,11 +87,26 @@
    "confidence": "certain",
    "evidence": "main.go:13: ecdh.P256()",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ecdh.P256()",
+    "file": "main.go",
+    "line": 13
+   },
    "usage": "called"
   }
  ],
  "group": "go/g04_des3+dsa+ecdh_p256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g04_des3+dsa+ecdh_p256/go1.23/linux-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

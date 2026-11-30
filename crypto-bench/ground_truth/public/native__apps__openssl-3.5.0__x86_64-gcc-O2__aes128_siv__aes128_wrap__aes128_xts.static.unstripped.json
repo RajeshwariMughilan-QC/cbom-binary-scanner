@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,8 +117,10 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "ML-DSA-44",
@@ -127,6 +130,7 @@
   "ML-KEM-512",
   "ML-KEM-768",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -177,6 +181,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SecP256r1MLKEM768",
@@ -188,11 +193,17 @@
   "X25519MLKEM768",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -220,29 +231,58 @@
    "algorithm": "AES-128-SIV",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_CIPHER_fetch(NULL, \"AES-128-SIV\"",
+   "evidence": "generated source line 43: EVP_CIPHER_fetch(NULL, \"AES-128-SIV\"",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_CIPHER_fetch(NULL, \"AES-128-SIV\"",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-KW",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_128_wrap()",
+   "evidence": "generated source line 47: EVP_aes_128_wrap()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_wrap()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-XTS",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_aes_128_xts()",
+   "evidence": "generated source line 51: EVP_aes_128_xts()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_xts()",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/aes128_siv+aes128_wrap+aes128_xts",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

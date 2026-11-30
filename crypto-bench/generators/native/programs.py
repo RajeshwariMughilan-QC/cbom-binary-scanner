@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Small programs that each call a known set of algorithms through a real library, built against the
-library variants produced by libs.py (spec 5.2), plus the library binaries themselves (spec 5.1).
+"""Small programs calling known algorithms through each library variant (spec 5.2), plus the libraries themselves (5.1).
 
-Ground truth is written from the same snippet table that writes the C source: a finding exists iff the
-generated source contains the call (evidence = file:line of that call).
+Ground truth comes from the same snippet table as the C source: a finding
+exists only if the source contains the call (evidence = file:line).
 
     python3 programs.py programs [lib ...]     # build apps
-    python3 programs.py libraries [lib ...]    # emit .so/.a library inputs + their self-listed ground truth
+    python3 programs.py libraries [lib ...]    # emit .so/.a inputs + their self-listed ground truth
 """
 import concurrent.futures as cf
 import hashlib, json, os, re, shutil, subprocess, sys
@@ -79,16 +78,50 @@ def allowed(needs, libdir):
     return True
 
 
+def preamble(pre, bodies):
+    """The snippet preamble with only the static helpers the bodies use (transitively).
+
+    Unused helpers stayed in -O0 builds and added unlisted library references
+    (DECISIONS D18/D19)."""
+    fns, keep_text, i = {}, [], 0
+    for m in re.finditer(r"^static\b[^;{]*?\b(\w+)\s*\([^;{]*\)\s*\{", pre, re.M):
+        if m.start() < i:
+            continue
+        depth, j = 0, m.end() - 1
+        while j < len(pre):
+            depth += {"{": 1, "}": -1}.get(pre[j], 0)
+            j += 1
+            if depth == 0:
+                break
+        keep_text.append(pre[i:m.start()])
+        fns[m.group(1)] = (len(keep_text), pre[m.start():j])
+        keep_text.append(None)
+        i = j
+    keep_text.append(pre[i:])
+    used, text = set(), "\n".join(bodies)
+    while True:
+        new = {n for n in fns if n not in used and re.search(rf"\b{n}\s*\(", text)}
+        if not new:
+            break
+        used |= new
+        text += "\n" + "\n".join(fns[n][1] for n in new)
+    for n, (pos, body) in fns.items():
+        keep_text[pos] = body if n in used else ""
+    return "".join(keep_text)
+
+
 def compose(reg, keys, lo_key=None):
     """returns (source text, evidence map key -> list of (call, lineno))"""
-    out = [reg.pre]
+    out = [preamble(reg.pre, [reg.S[k]["body"] for k in keys])]
     for k in keys + ([lo_key] if False else []):
         out.append(f"static int run_{k}(void) {{\n{reg.S[k]['body']}\n}}\n")
     main = ["int main(int argc, char **argv) {", "  int r = 0;", "  (void)argv; (void)argc;"]
     for k in keys:
         main.append(f"  r |= run_{k}();")
     if lo_key:
-        main.append(f"  volatile void *linked_only_sink = (void *){reg.S[lo_key]['ref']};  /* linked, never called */")
+        # `void * volatile`: the variable is volatile, so the store and the reference survive optimisation (the former
+        # `volatile void *` made only the pointee volatile and -O2 deleted the reference; DECISIONS D18/D19)
+        main.append(f"  void * volatile linked_only_sink = (void *){reg.S[lo_key]['ref']};  /* linked, never called */")
         main.append("  (void)linked_only_sink;")
     main += ['  printf("done %d\\n", r);', "  return r & 0xff;", "}"]
     out.append("\n".join(main) + "\n")
@@ -114,7 +147,8 @@ def compile_prog(libdir, vname, src_text, link, strip, out_path, reg, own, sysli
     defs = " ".join(reg.defs)
     libs_arg = " ".join(f"-l{o}" for o in own)
     if link == "static":
-        L = f"-L{prefix}/lib -Wl,-Bstatic {libs_arg} -Wl,-Bdynamic {' '.join(syslibs)}"
+        # the linker map records which archive members were linked: the file fact behind also_present (DECISIONS D19)
+        L = f"-L{prefix}/lib -Wl,-Bstatic {libs_arg} -Wl,-Bdynamic {' '.join(syslibs)} -Wl,-Map={out_path}.map"
     else:
         L = f"-L{prefix}/lib {libs_arg} {' '.join(syslibs)} -Wl,-rpath-link,{prefix}/lib"
     cmd = (f"{cc} -{v.opt} {'-flto ' if v.lto else ''}-g0 -fno-ident -ffile-prefix-map={d}=. -Wno-deprecated-declarations -Wno-everything "

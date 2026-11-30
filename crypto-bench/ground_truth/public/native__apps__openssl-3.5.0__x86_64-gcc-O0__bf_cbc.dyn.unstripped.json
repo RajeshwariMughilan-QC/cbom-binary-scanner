@@ -17,13 +17,27 @@
    "algorithm": "Blowfish-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_bf_cbc()",
+   "evidence": "generated source line 43: EVP_bf_cbc()",
    "family": "Blowfish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_bf_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/bf_cbc",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O0/bf_cbc.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -32,7 +46,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "08b77bbb7df590bc0e4b634160ad43edc14fe2651710baac90bc68be2ad3229e",
+ "sha256": "002aa8b9831dc75348c8cdce31405ec2cdde19d00e3d5662c7560c44ac5c96dc",
  "split": "public",
  "stripped": false,
  "tags": [

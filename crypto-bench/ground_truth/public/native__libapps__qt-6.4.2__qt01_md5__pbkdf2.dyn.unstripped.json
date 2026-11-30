@@ -1,0 +1,90 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:11: QCryptographicHash::Md5",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "QCryptographicHash::Md5",
+    "file": "main.cpp",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:12: deriveKeyPbkdf2(QCryptographicHash::Sha512",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "deriveKeyPbkdf2(QCryptographicHash::Sha512",
+    "file": "main.cpp",
+    "line": 12
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:12: deriveKeyPbkdf2(QCryptographicHash::Sha512",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "deriveKeyPbkdf2(QCryptographicHash::Sha512",
+    "file": "main.cpp",
+    "line": 12
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/qt/qt01_md5+pbkdf2",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/qt-6.4.2/qt01_md5+pbkdf2.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Qt",
+   "version": "6.4.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5e189d08b1ef3851fbd80b8af34234826e72a8fb7a18c7d96782f7cf7d558310",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

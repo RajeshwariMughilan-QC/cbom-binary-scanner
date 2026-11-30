@@ -17,11 +17,20 @@
    "confidence": "certain",
    "evidence": "generated custom chacha20 implementation (constants inlined); main() runs it on a fixed input",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
    "usage": "called"
   }
  ],
  "group": "adv/chacha20_inlined",
+ "hiding": [
+  "T7-hand-written"
+ ],
  "input_id": "adversarial/custom/chacha20/inlined/gcc-O2",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

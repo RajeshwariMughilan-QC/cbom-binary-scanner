@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""X.509 certificates, private keys, SSH/PuTTY/GPG keys and keystores (spec 5.11).  Runs in WSL Ubuntu.
+"""Certificates, keys (X.509, SSH, PuTTY, GPG) and keystores (spec 5.11). Runs in WSL.
 
-Ground truth is derived from the generating command only: the key type/size/curve and signature hash are chosen
-on the command line, so the expectation is written before the artefact exists.  Key material is random, so the
-bytes differ between rebuilds; the ground truth does not (declared reproducible=False, see DECISIONS.md).
+Ground truth comes from the generating command (key type, size, curve,
+hash). Keys are random, so bytes change between rebuilds but ground truth
+does not (`reproducible=False`).
 """
 import json
 import os

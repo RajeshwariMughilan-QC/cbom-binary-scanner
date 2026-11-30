@@ -1,0 +1,61 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: new BCryptPasswordEncoder(12)",
+   "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "new BCryptPasswordEncoder(12)",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl11_sp_argon2+sp_bcrypt",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl11_sp_argon2+sp_bcrypt.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Spring Security Crypto",
+   "version": "6.3.4"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4fd554f7b40cebce769a171d930eb83c11f47e9c1f17bc201bbd082c54e072d3",
+ "split": "public",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

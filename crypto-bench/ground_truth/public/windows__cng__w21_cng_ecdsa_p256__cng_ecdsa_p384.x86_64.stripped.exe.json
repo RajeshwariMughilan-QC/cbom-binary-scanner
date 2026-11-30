@@ -17,8 +17,15 @@
    "confidence": "certain",
    "evidence": "source line 4: BCRYPT_ECDSA_P256_ALGORITHM",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "BCRYPT_ECDSA_P256_ALGORITHM",
+    "file": "generated source",
+    "line": 4
    },
    "usage": "called"
   },
@@ -28,6 +35,13 @@
    "confidence": "certain",
    "evidence": "source line 4: BCRYPT_ECDSA_P256_ALGORITHM",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "BCRYPT_ECDSA_P256_ALGORITHM",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -36,8 +50,15 @@
    "confidence": "certain",
    "evidence": "source line 5: BCRYPT_ECDSA_P384_ALGORITHM",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "BCRYPT_ECDSA_P384_ALGORITHM",
+    "file": "generated source",
+    "line": 5
    },
    "usage": "called"
   },
@@ -47,11 +68,26 @@
    "confidence": "certain",
    "evidence": "source line 5: BCRYPT_ECDSA_P384_ALGORITHM",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "BCRYPT_ECDSA_P384_ALGORITHM",
+    "file": "generated source",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w21_cng_ecdsa_p256+cng_ecdsa_p384",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "windows/cng/w21_cng_ecdsa_p256+cng_ecdsa_p384.x86_64.stripped.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

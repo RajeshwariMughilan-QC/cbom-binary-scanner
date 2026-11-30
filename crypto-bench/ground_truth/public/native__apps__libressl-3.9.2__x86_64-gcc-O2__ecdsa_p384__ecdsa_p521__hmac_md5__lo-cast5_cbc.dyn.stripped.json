@@ -1,0 +1,160 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 38: ossl_ec_sign(NID_secp384r1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 38
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 38: ossl_ec_sign(NID_secp384r1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 38
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 42: ossl_ec_sign(NID_secp521r1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp521r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 42
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 42: ossl_ec_sign(NID_secp521r1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 42
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 46: ossl_hmac(EVP_md5())",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "MD5"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_md5())",
+    "file": "generated source",
+    "line": 46
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 46: ossl_hmac(EVP_md5())",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_md5())",
+    "file": "generated source",
+    "line": 46
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "CAST5-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 55: address of EVP_cast5_cbc stored in a volatile sink, never called",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_cast5_cbc stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 55
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/libressl-3.9.2/ecdsa_p384+ecdsa_p521+hmac_md5__lo-cast5_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521+hmac_md5__lo-cast5_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d37f26ee853b0051ef06d55565ec787c41263af0f7ca18ffc7dae258d1b620d9",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

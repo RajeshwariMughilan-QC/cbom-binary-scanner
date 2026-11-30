@@ -26,6 +26,15 @@ categories:
   - id: python-api
     name: Python Cryptographic APIs
     description: Python bytecode (.pyc) and frozen executables using hashlib, cryptography, or pycryptodome.
+  - id: javascript-api
+    name: JavaScript / TypeScript Cryptographic APIs
+    description: node:crypto, WebCrypto and npm libraries (crypto-js, node-forge, jose, jsonwebtoken, bcrypt, argon2) in source, bundles, asar and single executables.
+  - id: php-api
+    name: PHP Cryptographic APIs
+    description: openssl_*, sodium_*, hash() and Composer libraries (phpseclib, php-jwt) in source and phar archives.
+  - id: ruby-api
+    name: Ruby Cryptographic APIs
+    description: OpenSSL, Digest and gems (rbnacl, ruby-jwt, bcrypt) in source and .gem packages.
   - id: config-tls
     name: TLS Configuration Settings
     description: TLS/SSL protocol versions, cipher suites, and parameters in server configurations (nginx, apache, openssl.cnf).

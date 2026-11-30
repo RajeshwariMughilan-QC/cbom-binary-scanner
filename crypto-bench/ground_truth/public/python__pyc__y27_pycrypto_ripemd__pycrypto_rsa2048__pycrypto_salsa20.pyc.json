@@ -10,6 +10,13 @@
    "confidence": "certain",
    "evidence": "app.py:4: RIPEMD160.new(",
    "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "RIPEMD160.new(",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -18,8 +25,15 @@
    "confidence": "certain",
    "evidence": "app.py:5: RSA.generate(2048)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "RSA.generate(2048)",
+    "file": "app.py",
+    "line": 5
    },
    "usage": "called"
   },
@@ -29,11 +43,24 @@
    "confidence": "certain",
    "evidence": "app.py:6: Salsa20.new(",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "Salsa20.new(",
+    "file": "app.py",
+    "line": 6
+   },
    "usage": "called"
   }
  ],
  "group": "py/y27_pycrypto_ripemd+pycrypto_rsa2048+pycrypto_salsa20",
+ "hiding": [
+  "T9-compiled-only"
+ ],
  "input_id": "python/pyc/y27_pycrypto_ripemd+pycrypto_rsa2048+pycrypto_salsa20.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "pycryptodome",

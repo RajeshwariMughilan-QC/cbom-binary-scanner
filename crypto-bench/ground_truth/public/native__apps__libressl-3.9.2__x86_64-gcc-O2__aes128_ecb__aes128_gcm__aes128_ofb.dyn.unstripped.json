@@ -17,29 +17,57 @@
    "algorithm": "AES-128-ECB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_128_ecb()",
+   "evidence": "generated source line 43: EVP_aes_128_ecb()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_ecb()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-GCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_128_gcm()",
+   "evidence": "generated source line 47: EVP_aes_128_gcm()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_gcm()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-OFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_aes_128_ofb()",
+   "evidence": "generated source line 51: EVP_aes_128_ofb()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_ofb()",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/aes128_ecb+aes128_gcm+aes128_ofb",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/aes128_ecb+aes128_gcm+aes128_ofb.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

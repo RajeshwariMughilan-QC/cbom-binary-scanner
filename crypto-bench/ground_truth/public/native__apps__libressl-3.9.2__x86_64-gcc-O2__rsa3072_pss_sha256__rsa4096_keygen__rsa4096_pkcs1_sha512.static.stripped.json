@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -116,11 +124,18 @@
    "algorithm": "RSA",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 84: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+   "evidence": "generated source line 37: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 3072,
     "padding": "PSS"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+    "file": "generated source",
+    "line": 37
    },
    "usage": "called"
   },
@@ -128,18 +143,14 @@
    "algorithm": "SHA-256",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 84: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+   "evidence": "generated source line 37: EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
    "family": "SHA-2",
-   "usage": "called"
-  },
-  {
-   "algorithm": "RSA",
-   "category": "native-constants",
-   "confidence": "certain",
-   "evidence": "generated source line 88: ossl_rsa_keygen(4096)",
-   "family": "RSA",
-   "params": {
-    "key_bits": 4096
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(pc, RSA_PKCS1_PSS_PADDING)",
+    "file": "generated source",
+    "line": 37
    },
    "usage": "called"
   },
@@ -147,11 +158,36 @@
    "algorithm": "RSA",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 93: EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+   "evidence": "generated source line 41: ossl_rsa_keygen(4096)",
    "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 4096
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(4096)",
+    "file": "generated source",
+    "line": 41
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-constants",
+   "confidence": "certain",
+   "evidence": "generated source line 46: EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+   "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096,
     "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+    "file": "generated source",
+    "line": 46
    },
    "usage": "called"
   },
@@ -159,13 +195,29 @@
    "algorithm": "SHA-512",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 93: EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+   "evidence": "generated source line 46: EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_DigestSignInit(m, NULL, EVP_sha512(), NULL, k)",
+    "file": "generated source",
+    "line": 46
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/rsa3072_pss_sha256+rsa4096_keygen+rsa4096_pkcs1_sha512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/rsa3072_pss_sha256+rsa4096_keygen+rsa4096_pkcs1_sha512.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

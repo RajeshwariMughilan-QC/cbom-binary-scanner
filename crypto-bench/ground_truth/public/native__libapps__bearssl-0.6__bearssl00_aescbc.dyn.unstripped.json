@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: br_aes_ct_cbcenc_init(&k, key, 16)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "br_aes_ct_cbcenc_init(&k, key, 16)",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/bearssl/bearssl00_aescbc",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/bearssl-0.6/bearssl00_aescbc.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "BearSSL",
+   "version": "0.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b3ca36abe525dd5f6fec912d147108c7e41ab76b705a08ed7148f72194a9098a",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

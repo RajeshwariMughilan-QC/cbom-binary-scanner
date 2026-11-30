@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""C#/.NET inputs (spec 5.8) built on Windows with the .NET SDK 8: net48 (reference assemblies from NuGet), net6.0, net8.0;
-Release/Debug, framework-dependent DLL/EXE, single-file, ReadyToRun, Obfuscar-obfuscated.  NativeAOT needs the MSVC linker and
-.NET 10 types (MLKem/MLDsa/SlhDsa) need a .NET 10 SDK: both are documented gaps.  Run with the repo .venv python on Windows."""
+"""C#/.NET inputs (spec 5.8), built on Windows with .NET SDK 8.
+
+Targets net48, net6.0, net8.0; Release/Debug, DLL/EXE, single-file,
+ReadyToRun, Obfuscar. NativeAOT (needs MSVC) and .NET 10 PQC types are gaps.
+Run with the repo `.venv` Python."""
 import hashlib
 import json
 import os

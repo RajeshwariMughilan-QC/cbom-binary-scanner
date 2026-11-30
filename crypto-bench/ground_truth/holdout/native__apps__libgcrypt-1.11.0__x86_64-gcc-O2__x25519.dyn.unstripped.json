@@ -17,13 +17,27 @@
    "algorithm": "X25519",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: (curve \\\"Curve25519\\\")",
+   "evidence": "generated source line 15: (curve \\\"Curve25519\\\")",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "(curve \\\"Curve25519\\\")",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/x25519",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/x25519.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

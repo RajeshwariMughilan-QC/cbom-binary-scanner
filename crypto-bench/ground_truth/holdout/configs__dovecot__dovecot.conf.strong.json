@@ -1,0 +1,136 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Dovecot ssl settings); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1.2. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: enables TLSv1.3. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: disables TLSv1. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: disables TLSv1.1. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
+   "usage": "config_disabled"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names ECDHE-ECDSA-AES256-GCM-SHA384. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ssl_min_protocol/ssl_cipher_list: cipher list names ECDHE-RSA-AES256-GCM-SHA384. Dovecot 2.3 ssl_* settings (doc.dovecot.org)",
+   "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/dovecot/strong",
+ "hiding": [],
+ "input_id": "configs/dovecot/dovecot.conf.strong",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.3"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "disabled",
+   "version": "1.1"
+  }
+ ],
+ "sha256": "6120dc4bd392955fbc953f5ffe64d2382bfeb62288d76736cf6bd4ff3c29c7bb",
+ "split": "holdout",
+ "tags": [
+  "dovecot",
+  "strong"
+ ],
+ "type": "config"
+}

@@ -1,0 +1,451 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package restic 0.18.0-1+b4 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 4888fb20b272a28b...). Answer key source: method 2 (Go pclntab, debug symbols). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/des.(*tripleDESCipher).BlockSize` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/des.(*tripleDESCipher).Decrypt` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/des.(*tripleDESCipher).Encrypt` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/aes.(*KeySizeError).Error` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/aes.KeySizeError.Error` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/aes.NewCipher` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/aes/gcm.(*CounterKDF).DeriveKey` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `golang.org/x/crypto/argon2..inittask` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `golang.org/x/crypto/argon2.init.0` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `golang.org/x/crypto/argon2.useSSE4` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `go:itab.*golang.org/x/crypto/blake2b.digest,hash.Hash` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `golang.org/x/crypto/blake2b.(*digest).BlockSize` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `golang.org/x/crypto/blake2b.(*digest).MarshalBinary` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `vendor/golang.org/x/crypto/chacha20.(*Cipher).XORKeyStream` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `vendor/golang.org/x/crypto/chacha20.(*Cipher).xorKeyStreamBlocksGeneric` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `go:itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `vendor/golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).NonceSize` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/des.(*KeySizeError).Error` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/des.(*desCipher).BlockSize` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/des.(*desCipher).Decrypt` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `go:itab.*golang.org/x/crypto/ssh.dhGroup,golang.org/x/crypto/ssh.kexAlgorithm` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `golang.org/x/crypto/ssh.(*dhGroup).Client` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `golang.org/x/crypto/ssh.(*dhGroup).Server` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/ecdh.(*PrivateKey).Bytes` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdh.(*PrivateKey).Curve` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdh.(*PrivateKey).ECDH` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/ecdsa.(*PrivateKey).Add` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa.(*PrivateKey).Double` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa.(*PrivateKey).ECDH` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/ed25519.(*PrivateKey).Equal` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ed25519.(*PrivateKey).Public` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ed25519.(*PrivateKey).Seed` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/hkdf..dict.Expand[crypto/internal/fips140.Hash]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/hkdf..dict.Expand[hash.Hash]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `cloud.google.com/go/storage.(*Client).CreateHMACKey` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `cloud.google.com/go/storage.(*Client).CreateHMACKey.func1` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `cloud.google.com/go/storage.(*Client).HMACKeyHandle` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `golang.org/x/oauth2/google/externalaccount.getHmacSha256` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `golang.org/x/oauth2/google/externalaccount.getHmacSha256`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `crypto/internal/fips140/sha3.keccakF1600`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/md5.(*digest).AppendBinary` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/md5.(*digest).BlockSize` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/md5.(*digest).MarshalBinary` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/mlkem.(*DecapsulationKey768).Decapsulate` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/mlkem.(*EncapsulationKey768).bytes` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/mlkem.(*EncapsulationKey768).encapsulate` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `golang.org/x/crypto/pbkdf2.Key` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `golang.org/x/crypto/pbkdf2.Key`; usr/bin/restic: compiled source file `pbkdf2` (debug file restic-dbgsym)",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/tls.aeadChaCha20Poly1305` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `github.com/restic/restic/internal/crypto.poly1305MAC` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `github.com/restic/restic/internal/crypto.poly1305PrepareKey` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/rc4.(*Cipher).Reset` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/rc4.(*Cipher).XORKeyStream` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/rc4.(*KeySizeError).Error` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/rsa.(*PrivateKey).Export` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/rsa.(*PrivateKey).PublicKey` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/rsa.(*PublicKey).Size` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/rsa.DecryptOAEP` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/rsa.decryptOAEP` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `crypto/internal/fips140/rsa.DecryptOAEP`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/rsa.PSSMaxSaltLength` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/rsa.SignPSS` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/rsa.emsaPSSEncode` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/sha1.(*digest).AppendBinary` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/sha1.(*digest).BlockSize` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/sha1.(*digest).ConstantTimeSum` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/sha256.New224` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `crypto/sha256.New224`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/hkdf..dict.Extract[*crypto/internal/fips140/sha256.Digest]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/hkdf..dict.Key[*crypto/internal/fips140/sha256.Digest]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/sha512.New384` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/x509.oidSHA384` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/x509.oidSignatureECDSAWithSHA384` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/ecdsa..dict.newDRBG[*crypto/internal/fips140/sha512.Digest]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/hmac..dict.New[*crypto/internal/fips140/sha512.Digest]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/internal/fips140/sha512.(*Digest).AppendBinary` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/internal/fips140/sha3.NewCShake128` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `crypto/internal/fips140/sha3.NewCShake128`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `golang.org/x/crypto/scrypt.salsaXOR` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: Go function `golang.org/x/crypto/scrypt.salsaXOR`",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/ecdh.(*x25519Curve).GenerateKey` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdh.(*x25519Curve).NewPrivateKey` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdh.(*x25519Curve).NewPublicKey` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `github.com/elithrar/simple-scrypt.(*Params).Check` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `github.com/elithrar/simple-scrypt..stmp_1` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `github.com/elithrar/simple-scrypt.Calibrate` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P224Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/ecdh.p256` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P256Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P256Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/ecdh.p384` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P384Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P384Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/restic: function / object `crypto/ecdh.p521` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P521Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff)); usr/bin/restic: function / object `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P521Point]` (debug file restic-dbgsym (build-id 756bed4a720ba4dbab204d4b08e8f3c5269076ff))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/restic",
+ "hiding": [],
+ "input_id": "realworld/B/restic_0.18.0-1+b4_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4888fb20b272a28b84ac39171b7d7f0d9a58c2aeae51ec28e54684648d66e12c",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

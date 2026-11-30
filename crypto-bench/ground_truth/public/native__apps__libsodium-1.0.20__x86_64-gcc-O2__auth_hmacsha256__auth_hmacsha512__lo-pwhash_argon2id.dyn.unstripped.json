@@ -19,8 +19,15 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_auth_hmacsha256(",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_auth_hmacsha256(",
+    "file": "generated source",
+    "line": 7
    },
    "usage": "called"
   },
@@ -30,6 +37,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_auth_hmacsha256(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_auth_hmacsha256(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -38,8 +52,15 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_auth_hmacsha512(",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_auth_hmacsha512(",
+    "file": "generated source",
+    "line": 11
    },
    "usage": "called"
   },
@@ -49,6 +70,13 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_auth_hmacsha512(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_auth_hmacsha512(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -57,11 +85,25 @@
    "confidence": "certain",
    "evidence": "generated source line 19: address of crypto_pwhash stored in a volatile sink, never called",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "address of crypto_pwhash stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 19
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libsodium-1.0.20/auth_hmacsha256+auth_hmacsha512__lo-pwhash_argon2id",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/auth_hmacsha256+auth_hmacsha512__lo-pwhash_argon2id.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",
@@ -70,7 +112,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "9654fd18b0d02d6288ab2048e0b821d833ca3bf7a55b3e5e66a4770e9f88e0f8",
+ "sha256": "6bc602507622df03d0e589b3116da4d127ae669acb2cba7809074c13013af737",
  "split": "public",
  "stripped": false,
  "tags": [

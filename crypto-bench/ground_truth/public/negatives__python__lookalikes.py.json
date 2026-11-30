@@ -1,0 +1,30 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Python script with no cryptography (CRC32, base64, XOR, random).",
+ "findings": [],
+ "group": "neg/pylib_lookalikes",
+ "hiding": [],
+ "input_id": "negatives/python/lookalikes.py",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "CRC32",
+  "RC4",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "813048110e9b008cb73d729a78703fe8834d2c7b725d9bc6f2ef5fafd2fe685c",
+ "split": "public",
+ "tags": [
+  "crc-table",
+  "decoy",
+  "source-script",
+  "weak-prng"
+ ],
+ "type": "negative"
+}

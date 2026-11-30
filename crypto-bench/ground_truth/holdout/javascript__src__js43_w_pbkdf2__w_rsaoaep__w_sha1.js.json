@@ -1,0 +1,94 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: name: 'PBKDF2', salt",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "name: 'PBKDF2', salt",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: name: 'PBKDF2', salt",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "name: 'PBKDF2', salt",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: name: 'RSA-OAEP'",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "name: 'RSA-OAEP'",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: digest('SHA-1'",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "digest('SHA-1'",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js43_w_pbkdf2+w_rsaoaep+w_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js43_w_pbkdf2+w_rsaoaep+w_sha1.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "06456bdd956c8c120f1d4d0e022da5b4db154a06e7972eb622874837adbfa3db",
+ "split": "holdout",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

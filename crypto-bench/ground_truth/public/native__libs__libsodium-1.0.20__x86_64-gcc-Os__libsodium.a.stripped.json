@@ -17,11 +17,33 @@
  "derivation": "Ground truth is the library's own build-time self-description: ls include/sodium/crypto_*.h of the installed build. Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
  "findings": [
   {
+   "algorithm": "AEGIS-128L",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
+   "family": "AEGIS",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AEGIS-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
+   "family": "AEGIS",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
    "algorithm": "AES-256-GCM",
    "category": "native-library-content",
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -30,6 +52,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -38,6 +62,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -46,6 +72,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -54,6 +82,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
    "usage": "present"
   },
   {
@@ -62,6 +92,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
    "usage": "present"
   },
   {
@@ -70,6 +102,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -78,6 +112,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -86,6 +122,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -94,6 +132,18 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ristretto255",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
+   "family": "Ristretto255",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -102,6 +152,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -110,6 +162,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -118,6 +172,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
    "usage": "present"
   },
   {
@@ -126,6 +182,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "SipHash",
+   "importance": "should_find",
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -134,6 +192,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
    "usage": "present"
   },
   {
@@ -142,6 +202,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
    "usage": "present"
   },
   {
@@ -150,6 +212,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
    "usage": "present"
   },
   {
@@ -158,6 +222,8 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "ae",
    "usage": "present"
   },
   {
@@ -166,11 +232,22 @@
    "confidence": "certain",
    "evidence": "ls include/sodium/crypto_*.h of the installed build (library variant x86_64-gcc-Os, selflist.json of the build)",
    "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   }
  ],
  "group": "lib/libsodium-1.0.20",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/libs/libsodium-1.0.20/x86_64-gcc-Os/libsodium.a.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",

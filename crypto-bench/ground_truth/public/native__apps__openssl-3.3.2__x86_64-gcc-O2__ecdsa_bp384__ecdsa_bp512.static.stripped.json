@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,11 +117,14 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -159,6 +163,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SipHash",
@@ -167,11 +172,17 @@
   "X25519",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -197,10 +208,17 @@
    "algorithm": "ECDSA",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP384r1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_brainpoolP384r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "brainpoolP384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP384r1)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -208,18 +226,32 @@
    "algorithm": "brainpoolP384r1",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP384r1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_brainpoolP384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP384r1)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_brainpoolP512r1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_brainpoolP512r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "brainpoolP512r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP512r1)",
+    "file": "generated source",
+    "line": 39
    },
    "usage": "called"
   },
@@ -227,13 +259,29 @@
    "algorithm": "brainpoolP512r1",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_brainpoolP512r1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_brainpoolP512r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP512r1)",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.3.2/ecdsa_bp384+ecdsa_bp512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/ecdsa_bp384+ecdsa_bp512.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

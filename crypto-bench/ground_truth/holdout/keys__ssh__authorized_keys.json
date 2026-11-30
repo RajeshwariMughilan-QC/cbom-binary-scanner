@@ -1,0 +1,101 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `cat ssh_*.pub > authorized_keys` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "authorized_keys concatenates the .pub files named in the generator",
+   "family": "RSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 1024
+   },
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "authorized_keys concatenates the .pub files named in the generator",
+   "family": "RSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "authorized_keys concatenates the .pub files named in the generator",
+   "family": "RSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 3072
+   },
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "authorized_keys concatenates the .pub files named in the generator",
+   "family": "RSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 4096
+   },
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "authorized_keys concatenates the .pub files named in the generator",
+   "family": "DSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 1024
+   },
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "authorized_keys concatenates the .pub files named in the generator",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/authorized_keys",
+ "hiding": [],
+ "input_id": "keys/ssh/authorized_keys",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d1cd95f097fbe4f6441e6086547bb68ce92d4df47474ea1fc142d645ca406ec5",
+ "split": "holdout",
+ "tags": [
+  "authorized_keys"
+ ],
+ "type": "key"
+}

@@ -1,0 +1,91 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-128",
+  "AES-192",
+  "AES-256",
+  "Blum-Blum-Shub",
+  "DES",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Ed25519",
+  "Ed448",
+  "EdDSA",
+  "Fortuna",
+  "HMAC",
+  "IPsec-IKEv2",
+  "MD5",
+  "OS-RNG",
+  "PBKDF2",
+  "RC2",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "Yarrow"
+ ],
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "esbuild bundle of the app with node-forge 1.3.1 inlined; the app's calls are expected, the rest of the library is present but not scored.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "js10_f_3des.bundle.js:17756: createCipher('3DES-CBC'",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "createCipher('3DES-CBC'",
+    "file": "js10_f_3des.bundle.js",
+    "line": 17756
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js10_f_3des",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "javascript/bundle/js10_f_3des.bundle.js",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "node-forge",
+   "version": "1.3.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "35bcecf15b6da3bfb412b097b37b144da6dfdb0467310ce95a77850c25dd839c",
+ "split": "public",
+ "tags": [
+  "bundled"
+ ],
+ "type": "javascript"
+}

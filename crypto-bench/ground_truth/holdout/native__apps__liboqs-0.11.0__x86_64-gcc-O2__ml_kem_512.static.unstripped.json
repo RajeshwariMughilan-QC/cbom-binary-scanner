@@ -55,11 +55,26 @@
    "confidence": "certain",
    "evidence": "generated source line 8: OQS_KEM_alg_ml_kem_512",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "OQS_KEM_alg_ml_kem_512",
+    "file": "generated source",
+    "line": 8
+   },
    "usage": "called"
   }
  ],
  "group": "app/liboqs-0.11.0/ml_kem_512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/ml_kem_512.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "liboqs",

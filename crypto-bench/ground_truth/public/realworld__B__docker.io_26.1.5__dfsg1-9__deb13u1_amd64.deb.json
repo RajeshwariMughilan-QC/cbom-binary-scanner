@@ -1,0 +1,471 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package docker.io 26.1.5+dfsg1-9+deb13u1 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 142fe32f839a2072...). Answer key source: method 2 (Go pclntab, debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/des.(*tripleDESCipher).BlockSize`; usr/sbin/dockerd: exports `crypto/des.(*tripleDESCipher).Decrypt`; usr/sbin/dockerd: exports `crypto/des.(*tripleDESCipher).Encrypt`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `go:itab.*google.golang.org/grpc/credentials/alts/internal/conn.aes128gcmRekey,google.golan`; usr/sbin/dockerd: exports `google.golang.org/grpc/credentials/alts/internal/conn.(*aes128gcmRekey).Decrypt`; usr/sbin/dockerd: exports `google.golang.org/grpc/credentials/alts/internal/conn.(*aes128gcmRekey).Encrypt`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `github.com/docker/docker/vendor/github.com/moby/swarmkit/v2/ca/pkcs8.oidAES256CBC`; usr/sbin/dockerd: function / object `github.com/docker/docker/vendor/github.com/moby/swarmkit/v2/ca/pkcs8.oidAES256CBC` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `go:link.pkghash.golang.org/x/crypto/blowfish`; usr/sbin/dockerd: exports `go:link.pkghashbytes.golang.org/x/crypto/blowfish`; usr/sbin/dockerd: function / object `go:link.pkghash.golang.org/x/crypto/blowfish` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`; usr/sbin/dockerd: exports `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys`; usr/sbin/dockerd: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph`; usr/sbin/dockerd: exports `go:link.pkghash.golang.org/x/crypto/chacha20`; usr/sbin/dockerd: exports `go:link.pkghash.vendor/golang.org/x/crypto/chacha20`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph`; usr/sbin/dockerd: exports `go:itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD`; usr/sbin/dockerd: exports `go:link.pkghash.vendor/golang.org/x/crypto/chacha20poly1305`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/des.(*KeySizeError).Error`; usr/sbin/dockerd: exports `crypto/des.(*desCipher).BlockSize`; usr/sbin/dockerd: exports `crypto/des.(*desCipher).Decrypt`",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `go:itab.*golang.org/x/crypto/ssh.dhGroup,golang.org/x/crypto/ssh.kexAlgorithm`; usr/sbin/dockerd: exports `golang.org/x/crypto/ssh.(*dhGroup).Client`; usr/sbin/dockerd: exports `golang.org/x/crypto/ssh.(*dhGroup).Server`",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/dsa.Verify`; usr/sbin/dockerd: exports `github.com/zmap/zcrypto/dsa.Verify`; usr/sbin/dockerd: exports `github.com/zmap/zlint/v3/lints/cabf_br.(*dsaParamsMissing).CheckApplies`",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/ecdh.(*PrivateKey).Bytes`; usr/sbin/dockerd: exports `crypto/ecdh.(*PrivateKey).Curve`; usr/sbin/dockerd: exports `crypto/ecdh.(*PrivateKey).ECDH`",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/ecdsa.(*PrivateKey).Add`; usr/sbin/dockerd: exports `crypto/ecdsa.(*PrivateKey).Double`; usr/sbin/dockerd: exports `crypto/ecdsa.(*PrivateKey).ECDH`",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/ed25519.(*Options).HashFunc`; usr/sbin/dockerd: exports `crypto/ed25519.(*PrivateKey).Equal`; usr/sbin/dockerd: exports `crypto/ed25519.(*PrivateKey).Public`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]`; usr/sbin/dockerd: exports `crypto/internal/fips140/hkdf..dict.Expand[crypto/internal/fips140.Hash]`; usr/sbin/dockerd: exports `crypto/internal/fips140/hkdf..dict.Expand[hash.Hash]`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/hmac.New`; usr/sbin/dockerd: exports `crypto/hmac.New.UnwrapNew[go.shape.interface { BlockSize() int; Reset(); Size() int; Sum([`; usr/sbin/dockerd: exports `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`; usr/sbin/dockerd: function / object `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399)); usr/sbin/dockerd: function / object `local.crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `github.com/aws/aws-sdk-go-v2/aws/signer/internal/v4.HMACSHA256`; usr/sbin/dockerd: exports `golang.org/x/oauth2/google/externalaccount.getHmacSha256`; usr/sbin/dockerd: function / object `github.com/aws/aws-sdk-go-v2/aws/signer/internal/v4.HMACSHA256` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/sha3.keccakF1600.abi0`; usr/sbin/dockerd: function / object `crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399)); usr/sbin/dockerd: function / object `local.crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `github.com/google/certificate-transparency-go/x509.oidSignatureMD2WithRSA`; usr/sbin/dockerd: exports `type:.IOMd2U4v`; usr/sbin/dockerd: function / object `github.com/google/certificate-transparency-go/x509.oidSignatureMD2WithRSA` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "MD2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `type:.yfMd4R1n`; usr/sbin/dockerd: function / object `type:.yfMd4R1n` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/md5.(*digest).AppendBinary`; usr/sbin/dockerd: exports `crypto/md5.(*digest).BlockSize`; usr/sbin/dockerd: exports `crypto/md5.(*digest).MarshalBinary`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/mlkem.(*DecapsulationKey768).Bytes`; usr/sbin/dockerd: exports `crypto/internal/fips140/mlkem.(*DecapsulationKey768).Decapsulate`; usr/sbin/dockerd: exports `crypto/internal/fips140/mlkem.(*DecapsulationKey768).EncapsulationKey`",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `github.com/docker/docker/vendor/github.com/moby/swarmkit/v2/ca/pkcs8.oidPKCS5PBKDF2`; usr/sbin/dockerd: exports `go:link.pkghash.golang.org/x/crypto/pbkdf2`; usr/sbin/dockerd: exports `go:link.pkghashbytes.golang.org/x/crypto/pbkdf2`",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/tls.aeadChaCha20Poly1305`; usr/sbin/dockerd: exports `crypto/tls.aeadChaCha20Poly1305\u00b7f`; usr/sbin/dockerd: exports `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/rc4.(*Cipher).Reset`; usr/sbin/dockerd: exports `crypto/rc4.(*Cipher).XORKeyStream`; usr/sbin/dockerd: exports `crypto/rc4.(*KeySizeError).Error`",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/rsa.(*PrivateKey).Export`; usr/sbin/dockerd: exports `crypto/internal/fips140/rsa.(*PrivateKey).PublicKey`; usr/sbin/dockerd: exports `crypto/internal/fips140/rsa.(*PublicKey).Size`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/rsa.DecryptOAEP`; usr/sbin/dockerd: exports `crypto/rsa.decryptOAEP`; usr/sbin/dockerd: exports `github.com/google/certificate-transparency-go/x509.OIDPublicKeyRSAESOAEP`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/rsa.PSSMaxSaltLength`; usr/sbin/dockerd: exports `crypto/internal/fips140/rsa.SignPSS`; usr/sbin/dockerd: exports `crypto/internal/fips140/rsa.emsaPSSEncode`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/sha1.(*digest).AppendBinary`; usr/sbin/dockerd: exports `crypto/sha1.(*digest).BlockSize`; usr/sbin/dockerd: exports `crypto/sha1.(*digest).ConstantTimeSum`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/sha256.New224`; usr/sbin/dockerd: exports `crypto/sha256.New224\u00b7f`; usr/sbin/dockerd: function / object `crypto/sha256.New224` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]`; usr/sbin/dockerd: exports `crypto/internal/fips140/hkdf..dict.Extract[*crypto/internal/fips140/sha256.Digest]`; usr/sbin/dockerd: exports `crypto/internal/fips140/hkdf..dict.Key[*crypto/internal/fips140/sha256.Digest]`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/sha512.New384`; usr/sbin/dockerd: exports `crypto/sha512.New384\u00b7f`; usr/sbin/dockerd: exports `crypto/x509.oidSHA384`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/ecdsa..dict.newDRBG[*crypto/internal/fips140/sha512.Digest]`; usr/sbin/dockerd: exports `crypto/internal/fips140/hmac..dict.New[*crypto/internal/fips140/sha512.Digest]`; usr/sbin/dockerd: exports `crypto/internal/fips140/sha512.(*Digest).AppendBinary`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/internal/fips140/sha3.NewCShake128`; usr/sbin/dockerd: function / object `crypto/internal/fips140/sha3.NewCShake128` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399)); usr/sbin/dockerd: function / object `local.crypto/internal/fips140/sha3.NewCShake128` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `go:link.pkghash.golang.org/x/crypto/salsa20/salsa`; usr/sbin/dockerd: exports `go:link.pkghashbytes.golang.org/x/crypto/salsa20/salsa`; usr/sbin/dockerd: exports `golang.org/x/crypto/salsa20/salsa.HSalsa20`",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/ecdh.(*x25519Curve).GenerateKey`; usr/sbin/dockerd: exports `crypto/ecdh.(*x25519Curve).NewPrivateKey`; usr/sbin/dockerd: exports `crypto/ecdh.(*x25519Curve).NewPublicKey`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `go:link.pkghash.golang.org/x/crypto/ssh/internal/bcrypt_pbkdf`; usr/sbin/dockerd: exports `go:link.pkghashbytes.golang.org/x/crypto/ssh/internal/bcrypt_pbkdf`; usr/sbin/dockerd: function / object `go:link.pkghash.golang.org/x/crypto/ssh/internal/bcrypt_pbkdf` (debug file docker.io-dbgsym (build-id 4a8a028526c89ef4bfc76561f9f7396973170399))",
+   "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P224Point]`; usr/sbin/dockerd: exports `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]`; usr/sbin/dockerd: exports `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/ecdh.p256`; usr/sbin/dockerd: exports `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P256Point]`; usr/sbin/dockerd: exports `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P256Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/ecdh.p384`; usr/sbin/dockerd: exports `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P384Point]`; usr/sbin/dockerd: exports `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P384Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/sbin/dockerd: exports `crypto/ecdh.p521`; usr/sbin/dockerd: exports `crypto/ecdsa..dict.generateFIPS[*crypto/internal/fips140/nistec.P521Point]`; usr/sbin/dockerd: exports `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P521Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/docker.io",
+ "hiding": [],
+ "input_id": "realworld/B/docker.io_26.1.5+dfsg1-9+deb13u1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "142fe32f839a20720b2e6074b8d28d883b01bc45345f7315586b0c2d348dae87",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

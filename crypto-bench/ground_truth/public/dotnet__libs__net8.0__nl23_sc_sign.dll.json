@@ -1,0 +1,47 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:10: PublicKeyAuth.GenerateKeyPair()",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "PublicKeyAuth.GenerateKeyPair()",
+    "file": "Program.cs",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl23_sc_sign",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl23_sc_sign.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Sodium.Core",
+   "version": "1.3.5"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "68767435f07152090a5ce65af0e7ba0292c2ff285a9a9fb54826b1deb81730ff",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

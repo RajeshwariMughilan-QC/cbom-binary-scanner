@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: SHA3_256.HashData(",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "SHA3_256.HashData(",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:6: SHA512.Create()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "SHA512.Create()",
+    "file": "Program.cs",
+    "line": 6
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n21_sha3_256+sha512_create",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
  "input_id": "dotnet/net8.0/n21_sha3_256+sha512_create.singlefile.exe",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

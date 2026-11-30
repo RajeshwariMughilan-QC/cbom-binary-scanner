@@ -1,0 +1,78 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: PASSWORD_ARGON2ID",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PASSWORD_ARGON2ID",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:9: PASSWORD_BCRYPT",
+   "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PASSWORD_BCRYPT",
+    "file": "app.php",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "3DES",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:10: new TripleDES('cbc')",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new TripleDES('cbc')",
+    "file": "app.php",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php15_p_argon2id+p_bcrypt+ps_3des",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php15_p_argon2id+p_bcrypt+ps_3des.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "phpseclib/phpseclib",
+   "version": "3.0.58"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "158a5e100a055254cdcd4b7e04428f7c35df8866ea2f2aca0ab4cbb3b302c2fd",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

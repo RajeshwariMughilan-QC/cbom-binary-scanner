@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new Salsa20Engine()",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "new Salsa20Engine()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:15: SCrypt.generate(",
    "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "SCrypt.generate(",
+    "file": "BenchApp.java",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc066_bc_salsa20+bc_scrypt",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/bc066_bc_salsa20+bc_scrypt.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

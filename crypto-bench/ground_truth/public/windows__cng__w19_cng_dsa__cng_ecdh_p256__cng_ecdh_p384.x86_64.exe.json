@@ -18,6 +18,13 @@
    "confidence": "certain",
    "evidence": "source line 4: BCRYPT_DSA_ALGORITHM",
    "family": "DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "BCRYPT_DSA_ALGORITHM",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -26,8 +33,15 @@
    "confidence": "certain",
    "evidence": "source line 5: BCRYPT_ECDH_P256_ALGORITHM",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "BCRYPT_ECDH_P256_ALGORITHM",
+    "file": "generated source",
+    "line": 5
    },
    "usage": "called"
   },
@@ -37,6 +51,13 @@
    "confidence": "certain",
    "evidence": "source line 5: BCRYPT_ECDH_P256_ALGORITHM",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "BCRYPT_ECDH_P256_ALGORITHM",
+    "file": "generated source",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -45,8 +66,15 @@
    "confidence": "certain",
    "evidence": "source line 6: BCRYPT_ECDH_P384_ALGORITHM",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "BCRYPT_ECDH_P384_ALGORITHM",
+    "file": "generated source",
+    "line": 6
    },
    "usage": "called"
   },
@@ -56,11 +84,25 @@
    "confidence": "certain",
    "evidence": "source line 6: BCRYPT_ECDH_P384_ALGORITHM",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "BCRYPT_ECDH_P384_ALGORITHM",
+    "file": "generated source",
+    "line": 6
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w19_cng_dsa+cng_ecdh_p256+cng_ecdh_p384",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "windows/cng/w19_cng_dsa+cng_ecdh_p256+cng_ecdh_p384.x86_64.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

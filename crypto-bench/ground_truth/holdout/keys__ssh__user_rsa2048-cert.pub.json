@@ -1,0 +1,60 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "OpenSSH user certificate: an RSA-2048 key signed by an ECDSA P-256 CA.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "certified key: ssh-keygen -t rsa -b 2048",
+   "family": "RSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "CA key: ssh-keygen -t ecdsa -b 256 (ecdsa-sha2-nistp256)",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ecdsa-sha2-nistp256 signature hash",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "keysx/user_rsa-cert",
+ "hiding": [],
+ "input_id": "keys/ssh/user_rsa2048-cert.pub",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ebb51c2a5626d139aa6d1462397ab474d7d77a67fa9358f4c8c61f5734b9f63d",
+ "split": "holdout",
+ "tags": [
+  "openssh-certificate",
+  "public"
+ ],
+ "type": "key"
+}

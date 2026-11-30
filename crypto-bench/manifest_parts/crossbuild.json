@@ -1,0 +1,898 @@
+[
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/x86_64-linux-musl/mono00_aead+argon2",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/mono00_aead+argon2",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "62b2c574dde15d7b684a3553f4be05efc33e056c78e4382ab58cbae7d412563b",
+  "size": 324216,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/x86_64-linux-musl/mono00_aead+argon2.stripped",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/mono00_aead+argon2.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2 -s; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a2b6e01471774dbf91775582973a6dfc7e903b6f2f14e2c6c4427d2e5c1c6aeb",
+  "size": 27736,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/riscv64-linux-musl/mono00_aead+argon2",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/mono00_aead+argon2",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5d8fd939bff1d57ea3ef69152cf51303d5ef5850d0ee3e8b71d390b89500122d",
+  "size": 1074064,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/riscv64-linux-musl/mono00_aead+argon2.stripped",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/mono00_aead+argon2.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f6d7634c33466a28594e331a8dd1b80ddbf28d3f5be6f6e1d4bbc33c2ba39577",
+  "size": 69888,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/x86_64-macos/mono00_aead+argon2",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/mono00_aead+argon2",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "505eda9f45ad8bf4040a5a0dc6cc8866bf40aee3864140dd1ba24a5d1b499773",
+  "size": 39537,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/x86_64-macos/mono00_aead+argon2.stripped",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/mono00_aead+argon2.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0becb5413b9e9aec4280449c87436b51f239438fb105e33113523372d19c8caa",
+  "size": 37978,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/aarch64-macos/mono00_aead+argon2",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/mono00_aead+argon2",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c037cb1628276d467d83995352c582b9b902f9755a23b23b8f6e668b6ae5d57d",
+  "size": 68736,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/aarch64-macos/mono00_aead+argon2.stripped",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/mono00_aead+argon2.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dc578f0837380382459f65809c23b813ffed5b1fa513057159219e0918f31566",
+  "size": 67048,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/aarch64-windows-gnu/mono00_aead+argon2.exe",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/mono00_aead+argon2.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1441d7c38739c26422fc5e242154493c1148031b7132b095f619ac76d56391c0",
+  "size": 143360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono00_aead+argon2",
+  "id": "native/crossbuild/aarch64-windows-gnu/mono00_aead+argon2.stripped.exe",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/mono00_aead+argon2.stripped.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bd9059c5265d82013f0b97bd6622a7f8ea43420d477b6908b2ca399ebb6d2547",
+  "size": 34816,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/x86_64-linux-musl/mono01_blake2b+ed25519+x25519",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/mono01_blake2b+ed25519+x25519",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b941b35162773c63712251bff5602b79935c0e1f8212fcde4fcc0bc19c10c7ea",
+  "size": 374600,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/x86_64-linux-musl/mono01_blake2b+ed25519+x25519.stripped",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/mono01_blake2b+ed25519+x25519.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2 -s; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "62393cdd5c64f48d7a34f62799926a72beb8acc5c6f5b4b4b8726d0dee063e62",
+  "size": 44560,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/riscv64-linux-musl/mono01_blake2b+ed25519+x25519",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/mono01_blake2b+ed25519+x25519",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d2d5ed7fe1a12afe0ffe43f08d0b037088ca8e5528976f66e4aecbdc81996310",
+  "size": 1113216,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/riscv64-linux-musl/mono01_blake2b+ed25519+x25519.stripped",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/mono01_blake2b+ed25519+x25519.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2fb7f066b7009d388ed5c6f24706129fbab6ba94c45c7b9f3c789e6ea491cdd6",
+  "size": 76440,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/x86_64-macos/mono01_blake2b+ed25519+x25519",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/mono01_blake2b+ed25519+x25519",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1d1b9a3f8ee4d9a986d82f25e5556f44091778923e0f0ccceeda5b3ddad22019",
+  "size": 57870,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/x86_64-macos/mono01_blake2b+ed25519+x25519.stripped",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/mono01_blake2b+ed25519+x25519.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "59c79c2ecbe8273ff0ad74bd936ee2f62f0c8e8b58b159db5de3a35f83bdf8ba",
+  "size": 55132,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/aarch64-macos/mono01_blake2b+ed25519+x25519",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/mono01_blake2b+ed25519+x25519",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "99214e5c132197099e97eb88b49df80374020eb02ef617d2a464b53897d01086",
+  "size": 86864,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/aarch64-macos/mono01_blake2b+ed25519+x25519.stripped",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/mono01_blake2b+ed25519+x25519.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2533c7d0deb2b39361f5272e2190682cff5710af8cdc7f87b23918f5462172bd",
+  "size": 84136,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/aarch64-windows-gnu/mono01_blake2b+ed25519+x25519.exe",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/mono01_blake2b+ed25519+x25519.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "24e592bdad1871a65589e1fd5eb7f8c096ae53093dd5b8848f0b697103a1d6db",
+  "size": 153600,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/mono01_blake2b+ed25519+x25519",
+  "id": "native/crossbuild/aarch64-windows-gnu/mono01_blake2b+ed25519+x25519.stripped.exe",
+  "licences": [
+   "Monocypher (BSD-2-Clause OR CC0-1.0)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/mono01_blake2b+ed25519+x25519.stripped.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5113b5a6b67fd43b1596a24370f4678bfda231dd5dc96b367552aabd24e9d3bc",
+  "size": 45056,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/x86_64-linux-musl/bear00_aescbc+gcm",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/bear00_aescbc+gcm",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8e6c3f028426483d8c456a21a54cb25d2f580ec909c7902704efaf87207a0da3",
+  "size": 376232,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/x86_64-linux-musl/bear00_aescbc+gcm.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/bear00_aescbc+gcm.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2 -s; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "31f13186feddeafcd1a882f3dfe4e6967b27246ecb83628f83fce6beaf4ab6d8",
+  "size": 14736,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/riscv64-linux-musl/bear00_aescbc+gcm",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/bear00_aescbc+gcm",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "27a62edb4ffef1c46a1ce4175faa923accb0ffedacbb5a90d9a3373df2c21170",
+  "size": 2776664,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/riscv64-linux-musl/bear00_aescbc+gcm.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/bear00_aescbc+gcm.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "281eab62e2dc186557e948448f4bc5bd788177dc5a56cf676ac4c520e6afb925",
+  "size": 14424,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/x86_64-macos/bear00_aescbc+gcm",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/bear00_aescbc+gcm",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "823748438496232e902190a628ed40ce262d96c3f0474da4a5973e54dff397fa",
+  "size": 86747,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/x86_64-macos/bear00_aescbc+gcm.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/bear00_aescbc+gcm.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7b02a81fe2b723be798a33242b318d55c1228083aeded568d5117aa3a00a8003",
+  "size": 26517,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/aarch64-macos/bear00_aescbc+gcm",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/bear00_aescbc+gcm",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9129577c9e08b0a092ffe4adac375093062e34d569cd1be66a5fbdbeb0ed3675",
+  "size": 111568,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/aarch64-macos/bear00_aescbc+gcm.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/bear00_aescbc+gcm.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9ac4e447c74f840834ba075fb40fad921c2bf21c24d50264fd2ba504487deb17",
+  "size": 51400,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/aarch64-windows-gnu/bear00_aescbc+gcm.exe",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/bear00_aescbc+gcm.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "57fc0866adc0d364960cac611ed944f0e1a1e1ffd6797e71ed84542d214db2f0",
+  "size": 130048,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear00_aescbc+gcm",
+  "id": "native/crossbuild/aarch64-windows-gnu/bear00_aescbc+gcm.stripped.exe",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/bear00_aescbc+gcm.stripped.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3f55ee4518a010344dfe7d0d5b466087f3b949d11e986f1263cffb36eb168d8f",
+  "size": 20992,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/x86_64-linux-musl/bear01_chacha+sha256",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/bear01_chacha+sha256",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "235b67d1361ccf96618ca8f0fe52a15efa1b00986a660e65b9cb397c2bff9d99",
+  "size": 351744,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/x86_64-linux-musl/bear01_chacha+sha256.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/bear01_chacha+sha256.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2 -s; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "823cec1ed28fb5e49aef655a30d39472fd1acff9d92060bb52f4456b3ca4bbc9",
+  "size": 8952,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/riscv64-linux-musl/bear01_chacha+sha256",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/bear01_chacha+sha256",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7550093c16169b48806557789e9a4b657de2ec2c3083ccb46f6f3e4b940f4f07",
+  "size": 2758104,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/riscv64-linux-musl/bear01_chacha+sha256.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/bear01_chacha+sha256.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b1e40d3177c7748bdc97c841dd703f24914ed9d5f8680020041f8d2d529f750d",
+  "size": 12904,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/x86_64-macos/bear01_chacha+sha256",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/bear01_chacha+sha256",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0822b80212b0f8d2dad2e945aaf56e88b0e36ef7a203c5031aefb26cb0e3866a",
+  "size": 81722,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/x86_64-macos/bear01_chacha+sha256.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/bear01_chacha+sha256.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "edaab4cc5084846285078902b842ebc90e7b73f53654c54a4fe0a10960b52dcb",
+  "size": 21953,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/aarch64-macos/bear01_chacha+sha256",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/bear01_chacha+sha256",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b15614219effb8ea8d443c151684f5a359e6ce4714cbdee1bece1f84dd096f93",
+  "size": 110560,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/aarch64-macos/bear01_chacha+sha256.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/bear01_chacha+sha256.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2dc07bb3871350160935958099bbc8859f7f541bdb8ec166aed2d3762d3c7bb9",
+  "size": 50904,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/aarch64-windows-gnu/bear01_chacha+sha256.exe",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/bear01_chacha+sha256.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "78cf739f2399419611c4ee460827919f9c1f4a43ca530a91e916ce5c4c3b2792",
+  "size": 127488,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear01_chacha+sha256",
+  "id": "native/crossbuild/aarch64-windows-gnu/bear01_chacha+sha256.stripped.exe",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/bear01_chacha+sha256.stripped.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "728628e01adc9b2f0c7c763c9aed12355a8371bd28c1f18d0eea755c58b847dd",
+  "size": 18944,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/x86_64-linux-musl/bear02_hmac+ec",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/bear02_hmac+ec",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb151cb6a14aae8022d3afc95776efe91a0035ba88ac80a0fe7b5ce4f30a1749",
+  "size": 368296,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/x86_64-linux-musl/bear02_hmac+ec.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-linux-musl/bear02_hmac+ec.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-linux-musl -O2 -s; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1eeba83e6baafb9d5adb52c59d6807c728f597de645bc0dd13f961a08ccb191a",
+  "size": 12728,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/riscv64-linux-musl/bear02_hmac+ec",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/bear02_hmac+ec",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c1a275596e02e8168d9b708e4be4dced85d2509732db80687be00462dee912c7",
+  "size": 3016776,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/riscv64-linux-musl/bear02_hmac+ec.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/riscv64-linux-musl/bear02_hmac+ec.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target riscv64-linux-musl -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "43152be7dec2628f93c9502aecfca91bc91eebcb0f9065a2e2223113aeb386f0",
+  "size": 42192,
+  "type": "native-elf"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/x86_64-macos/bear02_hmac+ec",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/bear02_hmac+ec",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2323821dc1140f477de62581bb62fddbf4dc023f71f7877d277ce3c252aa73d0",
+  "size": 129808,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/x86_64-macos/bear02_hmac+ec.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/x86_64-macos/bear02_hmac+ec.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target x86_64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e6b92e1ba6b21bf0d9f0bb22b25c46cedf1c8a16b234ab3d3bae4de625ecb4ab",
+  "size": 65949,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/aarch64-macos/bear02_hmac+ec",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/bear02_hmac+ec",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a99b275e23339d4222eee2a2898c1d365373b10bab65ccd02ef6f132aec4d673",
+  "size": 150544,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/aarch64-macos/bear02_hmac+ec.stripped",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-macos/bear02_hmac+ec.stripped",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-macos -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47fc43d63f12841a0c3a590742e562a51f5a17e483e14ce298623bf18ad0ee7b",
+  "size": 86776,
+  "type": "native-macho"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/aarch64-windows-gnu/bear02_hmac+ec.exe",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/bear02_hmac+ec.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2d802fa966b6f7ad08af94240f331404db44225897e60190bcaa20a53446a54d",
+  "size": 130048,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/bear02_hmac+ec",
+  "id": "native/crossbuild/aarch64-windows-gnu/bear02_hmac+ec.stripped.exe",
+  "licences": [
+   "BearSSL (MIT)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/bear02_hmac+ec.stripped.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "041aacb9ea1cb05d944c0d11789761afe7d9a324e71f030b3d90d89b1b823eb6",
+  "size": 20992,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/win00_aes128cbc+aes256gcm",
+  "id": "native/crossbuild/aarch64-windows-gnu/win00_aes128cbc+aes256gcm.exe",
+  "licences": [
+   "Windows CNG (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/win00_aes128cbc+aes256gcm.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d55ffbc7d8f21a072ad6dadf265c9a2e7622f2822e9a48f5c0faa36067872da3",
+  "size": 123904,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/win00_aes128cbc+aes256gcm",
+  "id": "native/crossbuild/aarch64-windows-gnu/win00_aes128cbc+aes256gcm.stripped.exe",
+  "licences": [
+   "Windows CNG (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/win00_aes128cbc+aes256gcm.stripped.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "396281ad916f13b71cbb0074ae5bbef988d72c57926d76ba2e5c136c7c9f9520",
+  "size": 14336,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/win01_rsa_oaep+x25519",
+  "id": "native/crossbuild/aarch64-windows-gnu/win01_rsa_oaep+x25519.exe",
+  "licences": [
+   "Windows CNG (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/win01_rsa_oaep+x25519.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b1a079bb18ecd2ce064b336f57d1a6ea08b113349fc7efe67b1607671ec68827",
+  "size": 123904,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/win01_rsa_oaep+x25519",
+  "id": "native/crossbuild/aarch64-windows-gnu/win01_rsa_oaep+x25519.stripped.exe",
+  "licences": [
+   "Windows CNG (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/win01_rsa_oaep+x25519.stripped.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6b85552f7c8fa0fce401b2ca758c1a4ef525f8a3badb1d527c22cd24d954ec95",
+  "size": 15360,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/win02_tls12",
+  "id": "native/crossbuild/aarch64-windows-gnu/win02_tls12.exe",
+  "licences": [
+   "Windows Schannel (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/win02_tls12.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4553202534f1d7ede90baa098096c2076a23b739f4dd6263995cdf4e4b97ee82",
+  "size": 123392,
+  "type": "native-pe"
+ },
+ {
+  "generator": "crossbuild",
+  "group": "cross/win02_tls12",
+  "id": "native/crossbuild/aarch64-windows-gnu/win02_tls12.stripped.exe",
+  "licences": [
+   "Windows Schannel (Windows SDK API)",
+   "generated"
+  ],
+  "path": "native/crossbuild/aarch64-windows-gnu/win02_tls12.stripped.exe",
+  "recipe": "generators/native/gen_crossbuild.py (zig 0.13.0 cc -target aarch64-windows-gnu -O2 -s; cross-compiled, not run (no emulator here); the x86_64-linux-musl build of the same source was run)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "616f59a5e5afd338ad6f427719d95e98c13445ea44c96ad9439d6dd4152f109a",
+  "size": 14336,
+  "type": "native-pe"
+ }
+]

@@ -18,11 +18,26 @@
    "confidence": "certain",
    "evidence": "src/main.rs:2: Sha512::digest",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Sha512::digest",
+    "file": "src/main.rs",
+    "line": 2
+   },
    "usage": "called"
   }
  ],
  "group": "rust/r27_sha512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "rust/r27_sha512/release",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "sha2",

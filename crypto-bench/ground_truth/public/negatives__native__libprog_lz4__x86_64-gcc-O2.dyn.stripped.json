@@ -6,7 +6,11 @@
  "derivation": "Small program linked against lz4-1.10.0 (dyn), a library with no cryptography; built by generators/negatives/gen_negatives.py against the pinned build from generators/native/libs.py.",
  "findings": [],
  "group": "neg/libprog_lz4",
+ "hiding": [],
  "input_id": "negatives/native/libprog_lz4/x86_64-gcc-O2.dyn.stripped",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [
   {
    "name": "lz4",

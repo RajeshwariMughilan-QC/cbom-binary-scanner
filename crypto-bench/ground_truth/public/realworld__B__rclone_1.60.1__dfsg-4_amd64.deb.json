@@ -1,0 +1,601 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package rclone 1.60.1+dfsg-4 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 08259a5634c170ae...). Answer key source: method 2 (Go pclntab, debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/des.(*tripleDESCipher).BlockSize`; usr/bin/rclone: exports `crypto/des.(*tripleDESCipher).Decrypt`; usr/bin/rclone: exports `crypto/des.(*tripleDESCipher).Encrypt`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/youmark/pkcs8.oidAES128CBC`; usr/bin/rclone: function / object `github.com/youmark/pkcs8.oidAES128CBC` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/youmark/pkcs8.oidAES256CBC`; usr/bin/rclone: function / object `github.com/youmark/pkcs8.oidAES256CBC` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/s2k.(*Argon2Config).EncodedMemory`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/s2k.(*Argon2Config).Parallelism`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/s2k.(*Argon2Config).Passes`",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:itab.*golang.org/x/crypto/blake2b.digest,hash.Hash`; usr/bin/rclone: exports `go:link.pkghash.golang.org/x/crypto/blake2b`; usr/bin/rclone: exports `go:link.pkghashbytes.golang.org/x/crypto/blake2b`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:itab.golang.org/x/crypto/blowfish.KeySizeError,error`; usr/bin/rclone: exports `go:link.pkghash.golang.org/x/crypto/blowfish`; usr/bin/rclone: exports `go:link.pkghashbytes.golang.org/x/crypto/blowfish`",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:itab.*golang.org/x/crypto/cast5.Cipher,crypto/cipher.Block`; usr/bin/rclone: exports `go:link.pkghash.golang.org/x/crypto/cast5`; usr/bin/rclone: exports `go:link.pkghashbytes.golang.org/x/crypto/cast5`",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/hirochachacha/go-smb2/internal/crypto/cmac.(*cmac).BlockSize`; usr/bin/rclone: exports `github.com/hirochachacha/go-smb2/internal/crypto/cmac.(*cmac).Reset`; usr/bin/rclone: exports `github.com/hirochachacha/go-smb2/internal/crypto/cmac.(*cmac).Size`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph`; usr/bin/rclone: exports `go:link.pkghash.golang.org/x/crypto/chacha20`; usr/bin/rclone: exports `go:link.pkghash.vendor/golang.org/x/crypto/chacha20`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph`; usr/bin/rclone: exports `go:itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD`; usr/bin/rclone: exports `go:link.pkghash.vendor/golang.org/x/crypto/chacha20poly1305`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/des.(*KeySizeError).Error`; usr/bin/rclone: exports `crypto/des.(*desCipher).BlockSize`; usr/bin/rclone: exports `crypto/des.(*desCipher).Decrypt`",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:itab.*golang.org/x/crypto/ssh.dhGroup,golang.org/x/crypto/ssh.kexAlgorithm`; usr/bin/rclone: exports `golang.org/x/crypto/ssh.(*dhGroup).Client`; usr/bin/rclone: exports `golang.org/x/crypto/ssh.(*dhGroup).Server`",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/dsa..stmp_0`; usr/bin/rclone: exports `crypto/dsa.ErrInvalidPublicKey`; usr/bin/rclone: exports `crypto/dsa.Sign`",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/ecdh.(*PrivateKey).Bytes`; usr/bin/rclone: exports `crypto/ecdh.(*PrivateKey).Curve`; usr/bin/rclone: exports `crypto/ecdh.(*PrivateKey).ECDH`",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/ecdsa.(*PrivateKey).Add`; usr/bin/rclone: exports `crypto/ecdsa.(*PrivateKey).Double`; usr/bin/rclone: exports `crypto/ecdsa.(*PrivateKey).ECDH`",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/ed25519.(*Options).HashFunc`; usr/bin/rclone: exports `crypto/ed25519.(*PrivateKey).Equal`; usr/bin/rclone: exports `crypto/ed25519.(*PrivateKey).Public`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/ecc.(*ed448).GenerateEdDSA`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/ecc.(*ed448).GetCurveName`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/ecc.(*ed448).MarshalBytePoint`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ElGamal",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/elgamal.Decrypt`; usr/bin/rclone: exports `go:link.pkghash.github.com/ProtonMail/go-crypto/openpgp/elgamal`; usr/bin/rclone: exports `go:link.pkghashbytes.github.com/ProtonMail/go-crypto/openpgp/elgamal`",
+   "family": "ElGamal",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/internal/hpke.(*hkdfKDF).LabeledExpand`; usr/bin/rclone: exports `crypto/internal/hpke.(*hkdfKDF).LabeledExtract`; usr/bin/rclone: exports `go:itab.*golang.org/x/crypto/hkdf.hkdf,io.Reader`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/hmac.(*hmac).BlockSize`; usr/bin/rclone: exports `crypto/hmac.(*hmac).Reset`; usr/bin/rclone: exports `crypto/hmac.(*hmac).Size`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/Azure/go-ntlmssp.hmacMd5`; usr/bin/rclone: function / object `github.com/Azure/go-ntlmssp.hmacMd5` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf)); usr/bin/rclone: function / object `local.github.com/Azure/go-ntlmssp.hmacMd5` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/Azure/azure-storage-blob-go/azblob.(*SharedKeyCredential).ComputeHMACSHA256`; usr/bin/rclone: exports `github.com/Azure/azure-storage-blob-go/azblob.(*UserDelegationCredential).ComputeHMACSHA25`; usr/bin/rclone: exports `github.com/Azure/azure-storage-blob-go/azblob.SharedKeyCredential.ComputeHMACSHA256`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/cloudflare/circl/internal/sha3.KeccakF1600`; usr/bin/rclone: exports `golang.org/x/crypto/sha3.keccakF1600.abi0`; usr/bin/rclone: exports `vendor/golang.org/x/crypto/sha3.keccakF1600.abi0`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `type:.C4gp2MD2`; usr/bin/rclone: exports `type:8B/MD2Wv`; usr/bin/rclone: exports `type:md2WcPrM`",
+   "family": "MD2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:itab.*golang.org/x/crypto/md4.digest,hash.Hash`; usr/bin/rclone: exports `go:link.pkghash.golang.org/x/crypto/md4`; usr/bin/rclone: exports `go:link.pkghashbytes.golang.org/x/crypto/md4`",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/md5.(*digest).BlockSize`; usr/bin/rclone: exports `crypto/md5.(*digest).MarshalBinary`; usr/bin/rclone: exports `crypto/md5.(*digest).Reset`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/internal/mlkem768.(*DecapsulationKey).Bytes`; usr/bin/rclone: exports `crypto/internal/mlkem768.(*DecapsulationKey).EncapsulationKey`; usr/bin/rclone: exports `crypto/internal/mlkem768..dict.polyByteDecode[crypto/internal/mlkem768.nttElement]`",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/jcmturner/gofork/x/crypto/pbkdf2.Key64`; usr/bin/rclone: exports `github.com/jcmturner/gokrb5/v8/crypto/rfc3962.StringToPBKDF2`; usr/bin/rclone: exports `github.com/jcmturner/gokrb5/v8/crypto/rfc8009.StringToPBKDF2`",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/tls.aeadChaCha20Poly1305`; usr/bin/rclone: exports `crypto/tls.aeadChaCha20Poly1305\u00b7f`; usr/bin/rclone: exports `go:itab.*golang.org/x/crypto/ssh.chacha20Poly1305Cipher,golang.org/x/crypto/ssh.packetCiph`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/rc4.(*Cipher).Reset`; usr/bin/rclone: exports `crypto/rc4.(*Cipher).XORKeyStream`; usr/bin/rclone: exports `crypto/rc4.(*KeySizeError).Error`",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/rsa.(*PSSOptions).HashFunc`; usr/bin/rclone: exports `crypto/rsa.(*PSSOptions).saltLength`; usr/bin/rclone: exports `crypto/rsa.(*PrivateKey).Decrypt`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/rsa.decryptOAEP`; usr/bin/rclone: function / object `crypto/rsa.decryptOAEP` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf)); usr/bin/rclone: function / object `local.crypto/rsa.decryptOAEP` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/rsa.(*PSSOptions).HashFunc`; usr/bin/rclone: exports `crypto/rsa.(*PSSOptions).saltLength`; usr/bin/rclone: exports `crypto/rsa.SignPSS`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/sha1.(*digest).BlockSize`; usr/bin/rclone: exports `crypto/sha1.(*digest).ConstantTimeSum`; usr/bin/rclone: exports `crypto/sha1.(*digest).MarshalBinary`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/sha256.New224`; usr/bin/rclone: exports `crypto/sha256.New224\u00b7f`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/algorithm.SHA224`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/sha256.(*digest).BlockSize`; usr/bin/rclone: exports `crypto/sha256.(*digest).MarshalBinary`; usr/bin/rclone: exports `crypto/sha256.(*digest).Reset`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/sha512.New384`; usr/bin/rclone: exports `crypto/sha512.New384\u00b7f`; usr/bin/rclone: exports `crypto/x509.oidSHA384`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/sha512.(*digest).BlockSize`; usr/bin/rclone: exports `crypto/sha512.(*digest).MarshalBinary`; usr/bin/rclone: exports `crypto/sha512.(*digest).Reset`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/algorithm.SHA3_256`; usr/bin/rclone: function / object `github.com/ProtonMail/go-crypto/openpgp/internal/algorithm.SHA3_256` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/algorithm.SHA3_512`; usr/bin/rclone: function / object `github.com/ProtonMail/go-crypto/openpgp/internal/algorithm.SHA3_512` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:link.pkghash.golang.org/x/crypto/salsa20/salsa`; usr/bin/rclone: exports `go:link.pkghashbytes.golang.org/x/crypto/salsa20/salsa`; usr/bin/rclone: exports `golang.org/x/crypto/salsa20/salsa.HSalsa20`",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/jzelinskie/whirlpool.(*whirlpool).BlockSize`; usr/bin/rclone: exports `github.com/jzelinskie/whirlpool.(*whirlpool).Reset`; usr/bin/rclone: exports `github.com/jzelinskie/whirlpool.(*whirlpool).Size`",
+   "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/ecdh.(*x25519Curve).GenerateKey`; usr/bin/rclone: exports `crypto/ecdh.(*x25519Curve).NewPrivateKey`; usr/bin/rclone: exports `crypto/ecdh.(*x25519Curve).NewPublicKey`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/ecc.(*x448).Decaps`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/ecc.(*x448).Encaps`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/openpgp/internal/ecc.(*x448).GenerateECDH`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:itab.golang.org/x/crypto/bcrypt.HashVersionTooNewError,error`; usr/bin/rclone: exports `go:itab.golang.org/x/crypto/bcrypt.InvalidCostError,error`; usr/bin/rclone: exports `go:itab.golang.org/x/crypto/bcrypt.InvalidHashPrefixError,error`",
+   "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/brainpool.p256r1`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/brainpool.p256t1`; usr/bin/rclone: function / object `github.com/ProtonMail/go-crypto/brainpool.p256r1` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/brainpool.p384r1`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/brainpool.p384t1`; usr/bin/rclone: function / object `github.com/ProtonMail/go-crypto/brainpool.p384r1` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP512r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/brainpool.p512r1`; usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/brainpool.p512t1`; usr/bin/rclone: function / object `github.com/ProtonMail/go-crypto/brainpool.p512r1` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `go:link.pkghash.golang.org/x/crypto/scrypt`; usr/bin/rclone: exports `go:link.pkghashbytes.golang.org/x/crypto/scrypt`; usr/bin/rclone: exports `golang.org/x/crypto/scrypt.Key`",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/ecdsa.(*nistCurve[*crypto/internal/nistec.P224Point]).pointFromAffine`; usr/bin/rclone: exports `crypto/ecdsa.(*nistCurve[*crypto/internal/nistec.P224Point]).pointToAffine`; usr/bin/rclone: exports `crypto/ecdsa..dict.generateNISTEC[*crypto/internal/nistec.P224Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `github.com/ProtonMail/go-crypto/bitcurves.secp256k1`; usr/bin/rclone: function / object `github.com/ProtonMail/go-crypto/bitcurves.secp256k1` (debug file rclone-dbgsym (build-id c4fcb6a88b438d69f55f63bd666ce355b3cd0bbf))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P256Point]).GenerateKey`; usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P256Point]).NewPrivateKey`; usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P256Point]).NewPublicKey`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P384Point]).GenerateKey`; usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P384Point]).NewPrivateKey`; usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P384Point]).NewPublicKey`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P521Point]).GenerateKey`; usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P521Point]).NewPrivateKey`; usr/bin/rclone: exports `crypto/ecdh.(*nistCurve[*crypto/internal/nistec.P521Point]).NewPublicKey`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/rclone",
+ "hiding": [],
+ "input_id": "realworld/B/rclone_1.60.1+dfsg-4_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "08259a5634c170aed546d0bb8ffbd52c63ef9f8d475a19e592ed37e702501caf",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

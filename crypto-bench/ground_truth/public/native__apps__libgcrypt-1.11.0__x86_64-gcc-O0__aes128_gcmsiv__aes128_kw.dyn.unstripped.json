@@ -1,0 +1,74 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-GCM-SIV",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 17: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_GCM_SIV",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_GCM_SIV",
+    "file": "generated source",
+    "line": 17
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-KW",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 21: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_AESWRAP",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_AESWRAP",
+    "file": "generated source",
+    "line": 21
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/aes128_gcmsiv+aes128_kw",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O0/aes128_gcmsiv+aes128_kw.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "94aaff902d3eb5851170c064063e45269d35df13cb8ddd3e354822e416dd65ef",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

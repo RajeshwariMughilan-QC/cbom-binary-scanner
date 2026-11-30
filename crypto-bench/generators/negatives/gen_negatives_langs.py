@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello-world and crypto-free programs for the JVM and Windows PE toolchains (spec 5.12: a hello world in every language).  Runs in WSL."""
+"""Hello-world and crypto-free programs for the JVM and Windows PE toolchains (spec 5.12). Runs in WSL."""
 import os
 import shutil
 import subprocess

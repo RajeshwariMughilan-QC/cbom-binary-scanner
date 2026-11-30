@@ -76,16 +76,32 @@
    "algorithm": "SEED",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_CIPHER_SEED, GCRY_CIPHER_MODE_CBC",
+   "evidence": "generated source line 17: GCRY_CIPHER_SEED, GCRY_CIPHER_MODE_CBC",
    "family": "SEED",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_SEED, GCRY_CIPHER_MODE_CBC",
+    "file": "generated source",
+    "line": 17
    },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/seed",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/seed.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

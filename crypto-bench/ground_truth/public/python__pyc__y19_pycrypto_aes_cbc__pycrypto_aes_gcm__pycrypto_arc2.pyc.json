@@ -1,0 +1,84 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: AES.new(bytes(16), AES.MODE_CBC",
+   "family": "AES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "AES.new(bytes(16), AES.MODE_CBC",
+    "file": "app.py",
+    "line": 4
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: AES.new(bytes(32), AES.MODE_GCM",
+   "family": "AES",
+   "importance": "must_find",
+   "params": {
+    "mode": "GCM"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "AES.new(bytes(32), AES.MODE_GCM",
+    "file": "app.py",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC2",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: ARC2.new(",
+   "family": "RC2",
+   "importance": "must_find",
+   "params": {
+    "mode": "ECB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "ARC2.new(",
+    "file": "app.py",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y19_pycrypto_aes_cbc+pycrypto_aes_gcm+pycrypto_arc2",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "python/pyc/y19_pycrypto_aes_cbc+pycrypto_aes_gcm+pycrypto_arc2.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "42b10c82e07654635b4a24ea5950b76a5e481f5b8404d39a0da6023667ad3ab1",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

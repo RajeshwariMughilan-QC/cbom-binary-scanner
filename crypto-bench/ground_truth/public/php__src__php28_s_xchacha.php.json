@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "XChaCha20-Poly1305",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php28_s_xchacha",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php28_s_xchacha.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c8daebf42c76e0226a50ab79fda4846a4808a06ca688f737b45c27d8ffc78c6c",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

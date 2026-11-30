@@ -23,8 +23,15 @@
    "confidence": "certain",
    "evidence": "app.py:4: ec.SECP384R1()",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ec.SECP384R1()",
+    "file": "app.py",
+    "line": 4
    },
    "usage": "called"
   },
@@ -34,11 +41,25 @@
    "confidence": "certain",
    "evidence": "app.py:4: ec.SECP384R1()",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ec.SECP384R1()",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "py/y04_crypto_ec_p384",
+ "hiding": [
+  "T11-static-link",
+  "T8-packed-frozen"
+ ],
  "input_id": "python/pyinstaller/y04_crypto_ec_p384",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "cryptography",

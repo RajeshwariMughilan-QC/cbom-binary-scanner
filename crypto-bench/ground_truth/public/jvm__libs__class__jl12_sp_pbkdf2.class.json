@@ -1,0 +1,64 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8()",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl12_sp_pbkdf2",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/class/jl12_sp_pbkdf2.class",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Spring Security Crypto",
+   "version": "6.3.4"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6476e051fc3e2887271ce4096104042e77117eb16a9d3dfe7e9915f87dc73354",
+ "split": "public",
+ "tags": [
+  "class",
+  "release-17"
+ ],
+ "type": "jvm"
+}

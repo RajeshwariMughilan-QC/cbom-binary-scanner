@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -118,21 +126,43 @@
    "algorithm": "Blowfish-CBC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_bf_cbc()",
+   "evidence": "generated source line 43: EVP_bf_cbc()",
    "family": "Blowfish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_bf_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "Camellia-128-CBC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_camellia_128_cbc()",
+   "evidence": "generated source line 47: EVP_camellia_128_cbc()",
    "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_camellia_128_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/bf_cbc+camellia128_cbc",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/bf_cbc+camellia128_cbc.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

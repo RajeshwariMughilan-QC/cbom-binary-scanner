@@ -1,0 +1,79 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: KeyTemplates.get(\"ED25519\")",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "KeyTemplates.get(\"ED25519\")",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:12: KeyTemplates.get(\"HMAC_SHA256_256BITTAG\")",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "KeyTemplates.get(\"HMAC_SHA256_256BITTAG\")",
+    "file": "BenchApp.java",
+    "line": 12
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:12: KeyTemplates.get(\"HMAC_SHA256_256BITTAG\")",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "KeyTemplates.get(\"HMAC_SHA256_256BITTAG\")",
+    "file": "BenchApp.java",
+    "line": 12
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl17_tk_ed25519+tk_hmac",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl17_tk_ed25519+tk_hmac.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Tink",
+   "version": "1.15.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0ce3c592e64e19b8415155a736d9296413fec8cd4359e96a91e1e50b8e313d76",
+ "split": "public",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

@@ -1,0 +1,123 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) reaching OpenSSL through const_get of a computed name and calling every method with public_send; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: 'aes-256-gcm'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'aes-256-gcm'",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: public_send(:new, 2048)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "public_send(:new, 2048)",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:8: 'prime256v1'",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "'prime256v1'",
+    "file": "app.rb",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:9: public_send(:new, 'SHA256')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "public_send(:new, 'SHA256')",
+    "file": "app.rb",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:10: public_send(:new, 'MD5')",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "public_send(:new, 'MD5')",
+    "file": "app.rb",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:11: 'ML-KEM-768'",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "'ML-KEM-768'",
+    "file": "app.rb",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/hiding_ref",
+ "hiding": [
+  "T4-reflection-dynamic-load"
+ ],
+ "input_id": "ruby/hiding/t4_const_get.rb",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b927520be192861adbf88abb75805a199c8ef883ec6b430ed1ce238ab72c5195",
+ "split": "public",
+ "tags": [
+  "dynamic-load"
+ ],
+ "type": "ruby"
+}

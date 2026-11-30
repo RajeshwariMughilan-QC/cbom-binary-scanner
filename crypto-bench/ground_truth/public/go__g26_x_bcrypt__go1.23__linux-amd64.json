@@ -21,11 +21,26 @@
    "confidence": "certain",
    "evidence": "main.go:8: bcrypt.GenerateFromPassword(",
    "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "bcrypt.GenerateFromPassword(",
+    "file": "main.go",
+    "line": 8
+   },
    "usage": "called"
   }
  ],
  "group": "go/g26_x_bcrypt",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g26_x_bcrypt/go1.23/linux-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

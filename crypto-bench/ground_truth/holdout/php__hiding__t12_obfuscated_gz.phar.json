@@ -1,0 +1,85 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP, ECDSA P-256/SHA-256, SHA-256, MD5) obfuscated and packed in a gzip-compressed phar; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "same calls as php/hiding/t1_plain.php (transformed)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "same calls as php/hiding/t1_plain.php (transformed)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "same calls as php/hiding/t1_plain.php (transformed)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "same calls as php/hiding/t1_plain.php (transformed)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "same calls as php/hiding/t1_plain.php (transformed)",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  }
+ ],
+ "group": "php/hiding_ref",
+ "hiding": [
+  "T6-names-stripped",
+  "T8-packed-frozen"
+ ],
+ "input_id": "php/hiding/t12_obfuscated_gz.phar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "17680c2b60a86860a967411187046ec461641876d43d2133decaa9a174335cd5",
+ "split": "holdout",
+ "tags": [
+  "obfuscated",
+  "phar"
+ ],
+ "type": "php"
+}

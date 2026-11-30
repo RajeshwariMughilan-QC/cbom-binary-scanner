@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: md5_init(&c)",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "md5_init(&c)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -27,8 +34,15 @@
    "confidence": "certain",
    "evidence": "generated source line 41: pbkdf2_hmac_sha256(",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "pbkdf2_hmac_sha256(",
+    "file": "generated source",
+    "line": 41
    },
    "usage": "called"
   },
@@ -38,6 +52,13 @@
    "confidence": "certain",
    "evidence": "generated source line 41: pbkdf2_hmac_sha256(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "pbkdf2_hmac_sha256(",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
@@ -46,11 +67,25 @@
    "confidence": "certain",
    "evidence": "generated source line 45: ripemd160_init(&c)",
    "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ripemd160_init(&c)",
+    "file": "generated source",
+    "line": 45
+   },
    "usage": "called"
   }
  ],
  "group": "app/nettle-3.10/md5+pbkdf2_sha256+ripemd160",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/md5+pbkdf2_sha256+ripemd160.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",

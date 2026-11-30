@@ -17,6 +17,13 @@
    "confidence": "certain",
    "evidence": "source line 4: CALG_RC2",
    "family": "RC2",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CALG_RC2",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -25,6 +32,13 @@
    "confidence": "certain",
    "evidence": "source line 5: CALG_RC4",
    "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "CALG_RC4",
+    "file": "generated source",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -33,14 +47,29 @@
    "confidence": "certain",
    "evidence": "source line 6: (1024u << 16)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "(1024u << 16)",
+    "file": "generated source",
+    "line": 6
    },
    "usage": "called"
   }
  ],
  "group": "pe/w07_capi_rc2+capi_rc4+capi_rsa1024",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "windows/capi/w07_capi_rc2+capi_rc4+capi_rsa1024.x86_64.stripped.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

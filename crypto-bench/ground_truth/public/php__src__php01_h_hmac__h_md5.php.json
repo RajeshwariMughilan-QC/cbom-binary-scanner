@@ -1,0 +1,73 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: hash_hmac('sha256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "hash_hmac('sha256'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: hash_hmac('sha256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hash_hmac('sha256'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:7: md5('m')",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "md5('m')",
+    "file": "app.php",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php01_h_hmac+h_md5",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php01_h_hmac+h_md5.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4b03fff6d59bd09b6d0d547bc73462c83894030b377c8f9389c78e720ce134c6",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

@@ -1,0 +1,782 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "SipHash",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libbotan-3-7 3.7.1+dfsg-2 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 3ce0bd37bfe2d3ac...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::TripleDES::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::TripleDES::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::TripleDES::encrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::AES_256_CTR_XOF::AES_256_CTR_XOF()`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::AES_256_CTR_XOF::accepts_input() const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::AES_256_CTR_XOF::add_data(std::span<unsigned char const, 18446744073709551615ul>)`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ARIA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::ARIA_128::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::ARIA_128::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::ARIA_128::encrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "ARIA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Argon2::Argon2(unsigned char, unsigned long, unsigned long, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Argon2::argon2(unsigned char*, unsigned long, char const*, unsigned long, unsigned `; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Argon2::blamka(unsigned long*, unsigned long*)`",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::BLAKE2b::BLAKE2b(unsigned long)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::BLAKE2b::BLAKE2b(unsigned long) [clone .cold]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::BLAKE2b::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::BLAKE2s::BLAKE2s(unsigned long)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::BLAKE2s::BLAKE2s(unsigned long) [clone .cold]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::BLAKE2s::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Blowfish::clear()`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Blowfish::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Blowfish::encrypt_n(unsigned char const*, unsigned char*, unsigned long) const`",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: compiled source file `cast128.cpp` (debug file libbotan-3-7-dbgsym)",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::CMAC::CMAC(std::unique_ptr<Botan::BlockCipher, std::default_delete<Botan::BlockCiph` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::CMAC::CMAC(std::unique_ptr<Botan::BlockCipher, std::default_delete<Botan::BlockCiph` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::CMAC::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::Camellia_F::F(unsigned long, unsigned long)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::Camellia_F::SBOX1` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::Camellia_F::SBOX2` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_stream_chacha20(unsigned char*, unsigned long, unsigned char const*,`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_stream_chacha20_ietf(unsigned char*, unsigned long, unsigned char co`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_stream_chacha20_ietf_xor(unsigned char*, unsigned char const*, unsig`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_aead_chacha20poly1305_decrypt(unsigned char*, unsigned long long*, u`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_aead_chacha20poly1305_decrypt_detached(unsigned char*, unsigned char`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_aead_chacha20poly1305_encrypt(unsigned char*, unsigned long long*, u`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Classic-McEliece",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::mceliece_work_factor(unsigned long, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `botan_privkey_create_mceliece`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `botan_privkey_load_classic_mceliece`",
+   "family": "Classic-McEliece",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::des_decrypt(unsigned int&, unsigned int&, unsigned int const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::des_encrypt(unsigned int&, unsigned int&, unsigned int const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::des_key_schedule(unsigned int*, unsigned char const*)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::TLS::Client_Hello::supported_dh_groups() const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::TLS::Policy::default_dh_group() const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::TLS::Policy::minimum_dh_group_size() const`",
+   "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::DSA_Signature_Operation::algorithm_identifier() const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::DSA_Signature_Operation::algorithm_identifier() const [clone` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::DSA_Signature_Operation::raw_sign(std::span<unsigned char co` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::ECDH_PrivateKey::ECDH_PrivateKey(Botan::ECDH_PrivateKey const&)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::ECDH_PrivateKey::ECDH_PrivateKey(Botan::RandomNumberGenerator&, Botan::EC_Group con`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::ECDH_PrivateKey::ECDH_PrivateKey(Botan::RandomNumberGenerator&, Botan::EC_Group)`",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::ECDSA_PrivateKey::ECDSA_PrivateKey(Botan::RandomNumberGenerator&, Botan::EC_Group c`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::ECDSA_PrivateKey::check_key(Botan::RandomNumberGenerator&, bool) const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::ECDSA_PrivateKey::create_signature_op(Botan::RandomNumberGenerator&, std::basic_str`",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Ed25519_PrivateKey::Ed25519_PrivateKey(Botan::AlgorithmIdentifier const&, std::span`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Ed25519_PrivateKey::Ed25519_PrivateKey(Botan::RandomNumberGenerator&)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Ed25519_PrivateKey::Ed25519_PrivateKey(std::vector<unsigned char, Botan::secure_all`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Ed448Point::base_point()`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Ed448Point::ct_conditional_assign(bool, Botan::Ed448Point const&)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Ed448Point::decode(std::span<unsigned char const, 57ul>)`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ElGamal",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `botan_privkey_create_elgamal`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `botan_privkey_load_elgamal`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `botan_pubkey_load_elgamal`",
+   "family": "ElGamal",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "FrodoKEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::FrodoKEMConstants::FrodoKEMConstants(Botan::FrodoKEMMode)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::FrodoKEMConstants::SHAKE_XOF() const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::FrodoKEMConstants::~FrodoKEMConstants()`",
+   "family": "FrodoKEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::GMAC::GMAC(std::unique_ptr<Botan::BlockCipher, std::default_delete<Botan::BlockCiph` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::GMAC::GMAC(std::unique_ptr<Botan::BlockCipher, std::default_delete<Botan::BlockCiph` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::GMAC::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "GMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::TLS::Cipher_State::hkdf_expand_label(std::vector<unsigned char, Botan::secure_alloc`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::TLS::Cipher_State::hkdf_extract(std::span<unsigned char const, 18446744073709551615`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::hkdf_expand_label(std::basic_string_view<char, std::char_traits<char> >, std::span<`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::basic_string_view<char, std::char_traits<char> >)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::unique_ptr<Botan::MessageAuthenticationCode, std::default`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::unique_ptr<Botan::MessageAuthenticationCode, std::default`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::basic_string_view<char, std::char_traits<char> >)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::unique_ptr<Botan::MessageAuthenticationCode, std::default`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::HMAC_DRBG::HMAC_DRBG(std::unique_ptr<Botan::MessageAuthenticationCode, std::default`",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_auth_hmacsha256(unsigned char*, unsigned char const*, unsigned long,`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_auth_hmacsha256_verify(unsigned char const*, unsigned char const*, u`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Sodium::crypto_auth_hmacsha256(unsigned char*, unsigned char const*, unsigned long,` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_auth_hmacsha512(unsigned char*, unsigned char const*, unsigned long,`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_auth_hmacsha512_verify(unsigned char const*, unsigned char const*, u`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Sodium::crypto_auth_hmacsha512(unsigned char*, unsigned char const*, unsigned long,` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "IDEA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::IDEA::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::IDEA::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const [clone .` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::IDEA::encrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "IDEA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::keccak_int_encoding_size(unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::keccak_int_left_encode(std::span<unsigned char, 18446744073709551615ul>, unsigned l`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::keccak_int_right_encode(std::span<unsigned char, 18446744073709551615ul>, unsigned `",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Kuznyechik",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::Kuznyechik_F::C` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::Kuznyechik_F::IS` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::Kuznyechik_F::IT` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "Kuznyechik",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "LMS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::HSS_Signature::Signed_Pub_Key::Signed_Pub_Key(Botan::LMS_Signature, Botan::LMS_Publ`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::LMS_PrivateKey::sign_and_get_pk(Botan::StrongSpan<Botan::Strong<std::vector<unsigne`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::LMS_PublicKey::lms_compute_root_from_sig(Botan::Strong<std::vector<unsigned char, s`",
+   "family": "LMS",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MD4::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MD4::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MD4::compress_n(std::vector<unsigned int, Botan::secure_allocator<unsigned int> >&,` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MD5::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MD5::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MD5::compress_n(std::vector<unsigned int, Botan::secure_allocator<unsigned int> >&,` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::DilithiumMode::DilithiumMode(Botan::OID const&)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::DilithiumMode::DilithiumMode(std::basic_string_view<char, std::char_traits<char> >)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::DilithiumMode::is_aes() const`",
+   "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::KyberMode::KyberMode(Botan::KyberMode::Mode)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::KyberMode::KyberMode(Botan::OID const&)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::KyberMode::KyberMode(std::basic_string_view<char, std::char_traits<char> >)`",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::PBKDF2::PBKDF2(Botan::MessageAuthenticationCode const&, unsigned long, std::chrono:`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::PBKDF2::derive_key(unsigned char*, unsigned long, char const*, unsigned long, unsig`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::PBKDF2::iterations() const`",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_onetimeauth_poly1305(unsigned char*, unsigned char const*, unsigned `; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_onetimeauth_poly1305_verify(unsigned char const*, unsigned char cons`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::poly1305_blocks(std::vector<unsigned long, Botan::secure_all` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::RC4::RC4(unsigned long)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::RC4::buffer_size() const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::RC4::cipher_bytes(unsigned char const*, unsigned char*, unsigned long)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::RIPEMD_160>::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::RIPEMD_160::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::RIPEMD_160::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::RSA_PrivateKey::RSA_PrivateKey(Botan::AlgorithmIdentifier const&, std::span<unsigne`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::RSA_PrivateKey::RSA_PrivateKey(Botan::BigInt const&, Botan::BigInt const&, Botan::B`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::RSA_PrivateKey::RSA_PrivateKey(Botan::RandomNumberGenerator&, unsigned long, unsign`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::OAEP::OAEP(std::unique_ptr<Botan::HashFunction, std::default_delete<Botan::HashFunc` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::OAEP::OAEP(std::unique_ptr<Botan::HashFunction, std::default_delete<Botan::HashFunc` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::OAEP::OAEP(std::unique_ptr<Botan::HashFunction, std::default_delete<Botan::HashFunc` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::pss_encode(Botan::HashFunction&, std::vector<unsigned char, ` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::pss_encode(Botan::HashFunction&, std::vector<unsigned char, ` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::pss_verify(Botan::HashFunction&, std::vector<unsigned char, ` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SEED",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::SEED::decrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::SEED::encrypt_n(unsigned char const*, unsigned char*, unsigned long) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "SEED",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Certificate_Store_In_Memory::find_cert_by_pubkey_sha1(std::vector<unsigned char, st`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Certificate_Store_In_SQL::find_cert_by_pubkey_sha1(std::vector<unsigned char, std::`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Flatfile_Certificate_Store::find_cert_by_pubkey_sha1(std::vector<unsigned char, std`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_224>::append_counter_and_finalize() [clone .part.0]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_224>::append_padding_bit() [clone .part.0]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_224>::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Certificate_Store_In_Memory::find_cert_by_raw_subject_dn_sha256(std::vector<unsigne`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Certificate_Store_In_SQL::find_cert_by_raw_subject_dn_sha256(std::vector<unsigned c`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Flatfile_Certificate_Store::find_cert_by_raw_subject_dn_sha256(std::vector<unsigned`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_384>::append_counter_and_finalize() [clone .part.0]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_384>::append_padding_bit() [clone .part.0]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_384>::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_hash_sha512(unsigned char*, unsigned char const*, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_512>::append_counter_and_finalize() [clone .part.0]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_512>::append_padding_bit() [clone .part.0]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_512_256>::append_counter_and_finalize() [clone .part.` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_512_256>::append_padding_bit() [clone .part.0]` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SHA_512_256>::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::cSHAKE_128_XOF::copy_state() const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::cSHAKE_128_XOF::name[abi:cxx11]() const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::cSHAKE_128_XOF::new_object() const`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::cSHAKE_256_XOF::copy_state() const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::cSHAKE_256_XOF::name[abi:cxx11]() const`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::cSHAKE_256_XOF::new_object() const`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SLH-DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::SphincsPlus_PrivateKey::SphincsPlus_PrivateKey(Botan::AlgorithmIdentifier const&, s`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::SphincsPlus_PrivateKey::SphincsPlus_PrivateKey(Botan::RandomNumberGenerator&, Botan`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::SphincsPlus_PrivateKey::SphincsPlus_PrivateKey(Botan::RandomNumberGenerator&, Botan`",
+   "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::SM2_PrivateKey::SM2_PrivateKey(Botan::AlgorithmIdentifier const&, std::span<unsigne`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::SM2_PrivateKey::SM2_PrivateKey(Botan::EC_Group, Botan::EC_Scalar)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::SM2_PrivateKey::SM2_PrivateKey(Botan::RandomNumberGenerator&, Botan::EC_Group)`",
+   "family": "SM2",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::MerkleDamgard_Hash<Botan::SM3>::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::SM3::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::SM3::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "SM3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::SM4_SBOX` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::SM4_SBOX_T` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::SM4::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "SM4",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_stream_salsa20(unsigned char*, unsigned long, unsigned char const*, `; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_stream_salsa20_xor(unsigned char*, unsigned char const*, unsigned lo`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_stream_salsa20_xor_ic(unsigned char*, unsigned char const*, unsigned`",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Serpent",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Serpent::avx2_decrypt_8(unsigned char const*, unsigned char*) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Serpent::avx2_encrypt_8(unsigned char const*, unsigned char*) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Serpent::avx512_decrypt_16(unsigned char const*, unsigned char*) const` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "Serpent",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::STREEBOG_Ax` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::STREEBOG_C` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Streebog::Streebog(unsigned long)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "Streebog",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Twofish::EXP_TO_POLY` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Twofish::MDS0` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Twofish::MDS1` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "Twofish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Whirlpool::add_data(std::span<unsigned char const, 18446744073709551615ul>)` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Whirlpool::clear()` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::Whirlpool::compress_n(std::vector<unsigned long, Botan::secure_allocator<unsigned l` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_box_curve25519xsalsa20poly1305(unsigned char*, unsigned char const*,`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_box_curve25519xsalsa20poly1305_beforenm(unsigned char*, unsigned cha`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_box_curve25519xsalsa20poly1305_keypair(unsigned char*, unsigned char`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::X448_PrivateKey::X448_PrivateKey(Botan::AlgorithmIdentifier const&, std::span<unsig`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::X448_PrivateKey::X448_PrivateKey(Botan::RandomNumberGenerator&)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::X448_PrivateKey::X448_PrivateKey(std::span<unsigned char const, 1844674407370955161`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_aead_xchacha20poly1305_ietf_decrypt(unsigned char*, unsigned long lo`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_aead_xchacha20poly1305_ietf_decrypt_detached(unsigned char*, unsigne`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Sodium::crypto_aead_xchacha20poly1305_ietf_encrypt(unsigned char*, unsigned long lo`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XMSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::XMSS_Parameters::XMSS_Parameters(Botan::XMSS_Parameters const&)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::XMSS_Parameters::XMSS_Parameters(Botan::XMSS_Parameters::xmss_algorithm_t)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::XMSS_Parameters::XMSS_Parameters(std::basic_string_view<char, std::char_traits<char`",
+   "family": "XMSS",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Bcrypt_PBKDF::Bcrypt_PBKDF(unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Bcrypt_PBKDF::derive_key(unsigned char*, unsigned long, char const*, unsigned long,`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Bcrypt_PBKDF::iterations() const`",
+   "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Scrypt::Scrypt(unsigned long, unsigned long, unsigned long)`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Scrypt::derive_key(unsigned char*, unsigned long, char const*, unsigned long, unsig`; usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: exports `Botan::Scrypt::iterations() const`",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::AffineCurvePoint<Botan::(anonymous namespace)::IntMod<Botan:` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::AffineCurvePoint<Botan::(anonymous namespace)::IntMod<Botan:` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::AffineCurvePoint<Botan::(anonymous namespace)::IntMod<Botan:` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::AffineCurvePoint<Botan::(anonymous namespace)::IntMod<Botan:` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::AffineCurvePoint<Botan::(anonymous namespace)::IntMod<Botan:` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e)); usr/lib/x86_64-linux-gnu/libbotan-3.so.7.7.1: function / object `Botan::(anonymous namespace)::BlindedScalarBits<Botan::PCurve::(anonymous namespace)::secp` (debug file libbotan-3-7-dbgsym (build-id 3417caa475ab115b4619aca33a533afa7b4ebc9e))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/botan3",
+ "hiding": [],
+ "input_id": "realworld/C/libbotan-3-7_3.7.1+dfsg-2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3ce0bd37bfe2d3ac1f29d80f1fdb402d1a9204ad951c26a0656e3d49a2f019c3",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

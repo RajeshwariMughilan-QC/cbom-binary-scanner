@@ -1,0 +1,34 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "JSON Web Key written by jwcrypto with the parameters in the evidence.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "kty=OKP crv=Ed25519 alg=EdDSA",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  }
+ ],
+ "group": "keysx/jwk_ed25519_eddsa",
+ "hiding": [],
+ "input_id": "keys/jwk/jwk_ed25519_eddsa.json",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2b1debde14ee5b241b16a061469739238c74517a7406e904f04e3bc641e92b0d",
+ "split": "public",
+ "tags": [
+  "json",
+  "jwk"
+ ],
+ "type": "key"
+}

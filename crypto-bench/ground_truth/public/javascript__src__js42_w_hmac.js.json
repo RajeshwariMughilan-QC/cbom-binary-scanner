@@ -1,0 +1,59 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: name: 'HMAC', hash: 'SHA-256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "name: 'HMAC', hash: 'SHA-256'",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: name: 'HMAC', hash: 'SHA-256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "name: 'HMAC', hash: 'SHA-256'",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js42_w_hmac",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js42_w_hmac.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "adf236239c155aef963594bcaae4898edaf6caa220c17b22f7f171550ac2bf60",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

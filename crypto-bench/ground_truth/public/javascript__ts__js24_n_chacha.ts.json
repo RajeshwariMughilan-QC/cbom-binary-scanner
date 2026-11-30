@@ -1,0 +1,41 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.ts:6: 'chacha20-poly1305'",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "'chacha20-poly1305'",
+    "file": "app.ts",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js24_n_chacha",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/ts/js24_n_chacha.ts",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "daa09cb1793e887bfbee8eeec7c7f1e14facfe117cd6b858551e8eded4293c7f",
+ "split": "public",
+ "tags": [
+  "source-script",
+  "typescript"
+ ],
+ "type": "javascript"
+}

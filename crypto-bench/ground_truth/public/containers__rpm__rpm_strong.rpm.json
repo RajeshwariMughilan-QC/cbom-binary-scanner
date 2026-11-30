@@ -57,6 +57,14 @@
    "confidence": "certain",
    "evidence": "file aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped inside the archive: generated source line 39: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "archive_member": "aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped",
+    "code": "mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   },
   {
@@ -65,6 +73,14 @@
    "confidence": "certain",
    "evidence": "file aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped inside the archive: generated source line 45: mbedtls_aes_crypt_cfb128(",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "archive_member": "aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped",
+    "code": "mbedtls_aes_crypt_cfb128(",
+    "file": "generated source",
+    "line": 45
+   },
    "usage": "called"
   },
   {
@@ -73,6 +89,14 @@
    "confidence": "certain",
    "evidence": "file aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped inside the archive: generated source line 53: address of mbedtls_aes_crypt_cbc stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "archive_member": "aes128_ccm+aes128_cfb__lo-aes256_cbc.static.unstripped",
+    "code": "address of mbedtls_aes_crypt_cbc stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 53
+   },
    "usage": "linked_only"
   },
   {
@@ -81,9 +105,11 @@
    "confidence": "certain",
    "evidence": "file rsa2048_sha256.crt inside the archive: generating command: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 2048
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -92,11 +118,17 @@
    "confidence": "certain",
    "evidence": "file rsa2048_sha256.crt inside the archive: signature hash set by `-sha256` in: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   }
  ],
  "group": "arch/rpm/rpm_strong",
+ "hiding": [],
  "input_id": "containers/rpm/rpm_strong.rpm",
+ "layers": [
+  "L4-containers"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

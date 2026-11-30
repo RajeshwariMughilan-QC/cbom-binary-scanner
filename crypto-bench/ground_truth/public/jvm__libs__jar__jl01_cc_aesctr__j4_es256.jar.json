@@ -1,0 +1,83 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:15: getCipherInstance(\"AES/CTR/NoPadding\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "getCipherInstance(\"AES/CTR/NoPadding\"",
+    "file": "BenchApp.java",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:16: EllipticCurves.P256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "EllipticCurves.P256",
+    "file": "BenchApp.java",
+    "line": 16
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:16: EllipticCurves.P256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EllipticCurves.P256",
+    "file": "BenchApp.java",
+    "line": 16
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl01_cc_aesctr+j4_es256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl01_cc_aesctr+j4_es256.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Apache Commons Crypto",
+   "version": "1.2.0"
+  },
+  {
+   "name": "jose4j",
+   "version": "0.9.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a1b49481ce3ab34ee54dab4f7397b17234845e54379202989f3b0d2e13f8384d",
+ "split": "public",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

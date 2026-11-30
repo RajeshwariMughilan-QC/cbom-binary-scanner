@@ -10,11 +10,24 @@
    "confidence": "certain",
    "evidence": "app.py:4: curve='Ed25519'",
    "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "curve='Ed25519'",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "py/y24_pycrypto_ed25519",
+ "hiding": [
+  "T9-compiled-only"
+ ],
  "input_id": "python/pyc/y24_pycrypto_ed25519.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "pycryptodome",

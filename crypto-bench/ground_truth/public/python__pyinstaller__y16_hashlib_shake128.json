@@ -23,11 +23,25 @@
    "confidence": "certain",
    "evidence": "app.py:5: hashlib.shake_128(b\"x\")",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hashlib.shake_128(b\"x\")",
+    "file": "app.py",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "py/y16_hashlib_shake128",
+ "hiding": [
+  "T11-static-link",
+  "T8-packed-frozen"
+ ],
  "input_id": "python/pyinstaller/y16_hashlib_shake128",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

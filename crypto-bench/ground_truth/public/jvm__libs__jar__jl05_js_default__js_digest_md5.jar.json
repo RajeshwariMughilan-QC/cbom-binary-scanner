@@ -1,0 +1,76 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "PBKDF1",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:9: new StandardPBEStringEncryptor(); e.setPassword",
+   "family": "PBKDF1",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "new StandardPBEStringEncryptor(); e.setPassword",
+    "file": "BenchApp.java",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:9: new StandardPBEStringEncryptor(); e.setPassword",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new StandardPBEStringEncryptor(); e.setPassword",
+    "file": "BenchApp.java",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DES",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:9: new StandardPBEStringEncryptor(); e.setPassword",
+   "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new StandardPBEStringEncryptor(); e.setPassword",
+    "file": "BenchApp.java",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl05_js_default+js_digest_md5",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl05_js_default+js_digest_md5.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Jasypt",
+   "version": "1.9.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1850c9c677a74dba00cf051a844051e5fa9ebc38741c8f7f7a54477ab4905970",
+ "split": "public",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

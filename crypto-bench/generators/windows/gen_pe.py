@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Windows PE inputs (spec 5.3): programs using CNG (BCryptOpenAlgorithmProvider with each BCRYPT_*_ALGORITHM identifier),
-legacy CryptoAPI (CryptAcquireContext, CALG_*) and NCrypt, cross-compiled with mingw-w64 (x86-64 and i686, EXE and DLL,
-unstripped and stripped).  clang-cl/MSVC are not available here (see DECISIONS).  Runs in WSL."""
+"""Windows PE inputs (spec 5.3). Runs in WSL.
+
+CNG (BCryptOpenAlgorithmProvider with each BCRYPT_*_ALGORITHM), legacy
+CryptoAPI (CryptAcquireContext, CALG_*) and NCrypt programs, cross-compiled
+with mingw-w64: x86-64 and i686, EXE and DLL, stripped and not.
+clang-cl/MSVC are unavailable (see DECISIONS)."""
 import json
 import os
 import shutil

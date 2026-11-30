@@ -15,15 +15,28 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: Cipher.getInstance(\"AES/CBC/PKCS5Padding\")",
    "family": "AES",
+   "importance": "must_find",
    "params": {
     "mode": "CBC",
     "padding": "PKCS7"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "Cipher.getInstance(\"AES/CBC/PKCS5Padding\")",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   }
  ],
  "group": "jvm/p000_aes_cbc_pkcs5",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/p000_aes_cbc_pkcs5.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

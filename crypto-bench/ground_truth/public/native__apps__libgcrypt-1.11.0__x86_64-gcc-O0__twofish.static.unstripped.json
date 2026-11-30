@@ -78,16 +78,31 @@
    "algorithm": "Twofish",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_CIPHER_TWOFISH, GCRY_CIPHER_MODE_CBC",
+   "evidence": "generated source line 17: GCRY_CIPHER_TWOFISH, GCRY_CIPHER_MODE_CBC",
    "family": "Twofish",
+   "importance": "must_find",
    "params": {
     "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_TWOFISH, GCRY_CIPHER_MODE_CBC",
+    "file": "generated source",
+    "line": 17
    },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/twofish",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O0/twofish.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",
@@ -96,7 +111,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "97aae8a8289543e707818ef6fcf54c90ddbcb373dc8d899bbdde37a9ca97346f",
+ "sha256": "11707113ab74293eb873fefefb0500c593cedf3212194891b12668cbebea0277",
  "split": "public",
  "stripped": false,
  "tags": [

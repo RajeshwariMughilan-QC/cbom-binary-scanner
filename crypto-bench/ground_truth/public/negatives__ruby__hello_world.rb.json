@@ -1,0 +1,26 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Hand-written Ruby with no cryptography.",
+ "findings": [],
+ "group": "neg/rb_hello_world",
+ "hiding": [],
+ "input_id": "negatives/ruby/hello_world.rb",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "5585ce52c4d777c4f84a8f0276dcadc8499e5d6fcacf90e5d7826896d7edc810",
+ "split": "public",
+ "tags": [
+  "no-crypto",
+  "ruby"
+ ],
+ "type": "negative"
+}

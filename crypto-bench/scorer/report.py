@@ -45,12 +45,12 @@ def render_markdown(scores: Dict[str, Any], meta: Dict[str, Any], gt_stats: Dict
     L: List[str] = []
     A = L.append
     A("# Cryptography detection benchmark - report\n")
-    A(f"Run `{meta.get('run_id')}`{(' (' + meta['label'] + ')') if meta.get('label') else ''}; splits scored: {', '.join(meta.get('splits', []))}; jobs {meta.get('jobs')}; "
+    A(f"Run `{meta.get('run_id')}`{(' (' + meta['label'] + ')') if meta.get('label') else ''}; answer key **{meta.get('gt_version', 'current')}**; splits scored: {', '.join(meta.get('splits', []))}; jobs {meta.get('jobs')}; "
       f"sample: {meta.get('sample') or 'all inputs'}; non-security usage scored **{scores.get('non_security')}**; started {meta.get('started')}; wall {meta.get('wall_s', '?')} s.\n")
     if meta.get("tool_caps"):
         A("Slow tools were run on a stratified deterministic subset: " + ", ".join(f"{k} capped at {v} inputs" for k, v in meta["tool_caps"].items()) + " (their coverage below is therefore below 100%; rerun with --no-caps for all).\n")
     A("**Read the coverage matrix first.** Every aggregate is computed only over inputs in categories the tool claims; there is no overall ranking. "
-      "`-` means not measurable (zero denominator), never a perfect score. Names the vocabulary cannot place are *unmapped*: excluded from precision and counted per row. "
+      "`-` means not measurable (zero denominator), never a perfect score. Names the vocabulary cannot place are *unmapped*: excluded from precision and counted per row; tool labels the adapter documents as *non-crypto* (compression, encoding tables) or as crypto-related *without an algorithm* (hash padding, a prime table, a CryptoAPI import) have their own columns and are also unscored. "
       "Tool errors, timeouts and size skips are their own metric (section 8) and are never scored as `found nothing`.\n")
     A("## 0. Benchmark contents\n")
     A(md_table(["measure", "value"], [[k, v] for k, v in gt_stats.items()]))
@@ -72,8 +72,8 @@ def render_markdown(scores: Dict[str, Any], meta: Dict[str, Any], gt_stats: Dict
         A(f"In scope {t['inputs_in_scope']} inputs; processed {o['processed']} (coverage {f(o['coverage'], True)}).\n")
         rows = []
         for c, a in list(t["by_category"].items()) + [("**all claimed**", o)]:
-            rows.append([c, a["processed"], f(a["coverage"], True)] + prf_cells(a["family"]) + prf_cells(a["algorithm"]) + prf_cells(a["parameters"]) + [f(a["param_accuracy"]["accuracy"], True), a["unmapped_findings"]])
-        A(md_table(["category", "n", "cov", "fam P", "fam R", "fam F1", "alg P", "alg R", "alg F1", "par P", "par R", "par F1", "param acc", "unmapped"], rows))
+            rows.append([c, a["processed"], f(a["coverage"], True)] + prf_cells(a["family"]) + prf_cells(a["algorithm"]) + prf_cells(a["parameters"]) + [f(a["param_accuracy"]["accuracy"], True), a["unmapped_findings"], a.get("non_crypto_findings", 0), a.get("crypto_no_algorithm_findings", 0)])
+        A(md_table(["category", "n", "cov", "fam P", "fam R", "fam F1", "alg P", "alg R", "alg F1", "par P", "par R", "par F1", "param acc", "unmapped", "non-crypto", "no alg"], rows))
         A("by input type\n\n" + md_table(["type", "n", "alg P", "alg R", "alg F1", "par P", "par R", "par F1"], [[ty, a["processed"]] + prf_cells(a["algorithm"]) + prf_cells(a["parameters"]) for ty, a in t["by_type"].items()]))
     A("## 4. Hard cases (algorithm level, by build condition)\n")
     rows = []

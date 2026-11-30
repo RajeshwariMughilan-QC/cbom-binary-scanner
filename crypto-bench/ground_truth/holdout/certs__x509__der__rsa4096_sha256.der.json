@@ -10,9 +10,11 @@
    "confidence": "certain",
    "evidence": "generating command: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha256.bench.example -days 3650 -sha256",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 4096
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -21,11 +23,17 @@
    "confidence": "certain",
    "evidence": "signature hash set by `-sha256` in: openssl req -x509 -newkey rsa:4096 -nodes -subj /CN=rsa4096_sha256.bench.example -days 3650 -sha256",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   }
  ],
  "group": "cert/rsa4096_sha256",
+ "hiding": [],
  "input_id": "certs/x509/der/rsa4096_sha256.der",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

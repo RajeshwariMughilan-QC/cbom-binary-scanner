@@ -6,7 +6,11 @@
  "derivation": "Small program linked against sqlite-3.46.1 (dyn), a library with no cryptography; built by generators/negatives/gen_negatives.py against the pinned build from generators/native/libs.py.",
  "findings": [],
  "group": "neg/libprog_sqlite",
+ "hiding": [],
  "input_id": "negatives/native/libprog_sqlite/x86_64-gcc-O2.dyn",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [
   {
    "name": "sqlite",

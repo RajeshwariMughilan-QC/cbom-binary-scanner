@@ -17,10 +17,17 @@
    "algorithm": "PBKDF2",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC(",
+   "evidence": "generated source line 31: PKCS5_PBKDF2_HMAC(",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC(",
+    "file": "generated source",
+    "line": 31
    },
    "usage": "called"
   },
@@ -28,21 +35,43 @@
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC(",
+   "evidence": "generated source line 31: PKCS5_PBKDF2_HMAC(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC(",
+    "file": "generated source",
+    "line": 31
+   },
    "usage": "called"
   },
   {
    "algorithm": "Poly1305",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_PKEY_POLY1305",
+   "evidence": "generated source line 35: EVP_PKEY_POLY1305",
    "family": "Poly1305",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "EVP_PKEY_POLY1305",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/pbkdf2_sha256+poly1305",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/pbkdf2_sha256+poly1305.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

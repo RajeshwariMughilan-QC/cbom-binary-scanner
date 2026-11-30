@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "Protocols\\TLS 1.2\\Server Enabled=1: enables TLSv1.2. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "Protocols\\TLS 1.3\\Server Enabled=1: enables TLSv1.3. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "Protocols\\TLS 1.0\\Server Enabled=0: disables TLSv1. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
    "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
    "usage": "config_disabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "Protocols\\TLS 1.1\\Server Enabled=0: disables TLSv1.1. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
    "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
    "usage": "config_disabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "Protocols\\SSL 3.0\\Server Enabled=0: disables SSLv3. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
    "family": "Protocol",
+   "importance": "must_not_find",
+   "primitive": "protocol",
    "usage": "config_disabled"
   },
   {
@@ -50,6 +60,8 @@
    "confidence": "certain",
    "evidence": "Ciphers\\RC4 128/128 Enabled=0. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
    "family": "RC4",
+   "importance": "must_not_find",
+   "primitive": "stream-cipher",
    "usage": "config_disabled"
   },
   {
@@ -58,11 +70,17 @@
    "confidence": "certain",
    "evidence": "Ciphers\\Triple DES 168 Enabled=0. Windows Schannel registry settings (Microsoft docs: TLS registry settings)",
    "family": "3DES",
+   "importance": "must_not_find",
+   "primitive": "block-cipher",
    "usage": "config_disabled"
   }
  ],
  "group": "cfg/schannel/strong",
+ "hiding": [],
  "input_id": "configs/schannel/strong.reg",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

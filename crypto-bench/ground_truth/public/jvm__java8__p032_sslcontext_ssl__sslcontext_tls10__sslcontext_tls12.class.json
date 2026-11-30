@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: SSLContext.getInstance(\"SSL\")",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SSLContext.getInstance(\"SSL\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -23,6 +30,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:13: SSLContext.getInstance(\"TLSv1\")",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SSLContext.getInstance(\"TLSv1\")",
+    "file": "BenchApp.java",
+    "line": 13
+   },
    "usage": "called"
   },
   {
@@ -31,11 +45,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:16: SSLContext.getInstance(\"TLSv1.2\")",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SSLContext.getInstance(\"TLSv1.2\")",
+    "file": "BenchApp.java",
+    "line": 16
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p032_sslcontext_ssl+sslcontext_tls10+sslcontext_tls12",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java8/p032_sslcontext_ssl+sslcontext_tls10+sslcontext_tls12.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

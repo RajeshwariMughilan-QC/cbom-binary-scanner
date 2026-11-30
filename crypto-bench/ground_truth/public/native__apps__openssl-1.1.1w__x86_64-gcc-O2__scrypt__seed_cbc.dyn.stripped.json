@@ -17,21 +17,43 @@
    "algorithm": "scrypt",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_PBE_scrypt(",
+   "evidence": "generated source line 43: EVP_PBE_scrypt(",
    "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_PBE_scrypt(",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "SEED-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_seed_cbc()",
+   "evidence": "generated source line 47: EVP_seed_cbc()",
    "family": "SEED",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_seed_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/scrypt+seed_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/scrypt+seed_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

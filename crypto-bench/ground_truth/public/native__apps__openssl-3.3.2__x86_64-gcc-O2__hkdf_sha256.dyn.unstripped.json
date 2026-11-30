@@ -17,10 +17,17 @@
    "algorithm": "HKDF",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 83: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+   "evidence": "generated source line 32: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
    "family": "HKDF",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+    "file": "generated source",
+    "line": 32
    },
    "usage": "called"
   },
@@ -28,13 +35,27 @@
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 83: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+   "evidence": "generated source line 32: EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256())",
+    "file": "generated source",
+    "line": 32
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.3.2/hkdf_sha256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/hkdf_sha256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

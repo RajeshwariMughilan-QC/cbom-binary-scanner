@@ -6,6 +6,7 @@
   "AES-192-GCM",
   "AES-256",
   "AES-256-GCM",
+  "AES-EAX",
   "CAST5",
   "CMAC",
   "Camellia-128",
@@ -69,6 +70,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "yarrow256_init(&c, 0, NULL)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -77,6 +85,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "yarrow256_init(&c, 0, NULL)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -85,6 +100,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "yarrow256_init(&c, 0, NULL)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -93,11 +115,26 @@
    "confidence": "certain",
    "evidence": "generated source line 44: address of sha1_init stored in a volatile sink, never called",
    "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of sha1_init stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/nettle-3.10/yarrow_rng__lo-sha1",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",
@@ -106,7 +143,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "614ff6aac78efb3bd9c554e9867a1b98a274d4f853d559a9625567736fb7e028",
+ "sha256": "faea25e60d863329dd7a260edcc7da73cde4ab71b60f1f6bd80cbbc0a90d92a6",
  "split": "public",
  "stripped": false,
  "tags": [

@@ -17,29 +17,57 @@
    "algorithm": "KBKDF",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_KDF_fetch(NULL, \"KBKDF\"",
+   "evidence": "generated source line 40: EVP_KDF_fetch(NULL, \"KBKDF\"",
    "family": "KBKDF",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_KDF_fetch(NULL, \"KBKDF\"",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "MD4",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_md4()",
+   "evidence": "generated source line 44: EVP_md4()",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md4()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-OFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_aes_256_ofb stored in a volatile sink, never called",
+   "evidence": "generated source line 52: address of EVP_aes_256_ofb stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_256_ofb stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/kbkdf+md4__lo-aes256_ofb",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/kbkdf+md4__lo-aes256_ofb.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +76,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "b480cd5518e39e055cbb4dac61f41c67f5aae11561e2a939d4ede8e61ba71fea",
+ "sha256": "094b42264665dc839bc77933a15394956641ccd877779e91f70bb650f3f6e37c",
  "split": "public",
  "stripped": false,
  "tags": [

@@ -1,0 +1,100 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package gfortran-13-x86-64-linux-gnux32 13.3.0-16cross1 (stratum D: random package (base rate)), unchanged from snapshot.debian.org (sha256 f726e9f4ec9474db...). Answer key source: method 2 (dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `gen_aesenc(rtx_def*, rtx_def*, rtx_def*)`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `md5_buffer`; usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `md5_finish_ctx`; usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `md5_init_ctx`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `gen_sha1msg1(rtx_def*, rtx_def*, rtx_def*)`; usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `gen_sha1msg2(rtx_def*, rtx_def*, rtx_def*)`; usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `gen_sha1nexte(rtx_def*, rtx_def*, rtx_def*)`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `gen_sha256msg1(rtx_def*, rtx_def*, rtx_def*)`; usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `gen_sha256msg2(rtx_def*, rtx_def*, rtx_def*)`; usr/libexec/gcc-cross/x86_64-linux-gnux32/13/f951: exports `gen_sha256rnds2(rtx_def*, rtx_def*, rtx_def*, rtx_def*)`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/gcc-13-cross-ports",
+ "hiding": [],
+ "input_id": "realworld/D/gfortran-13-x86-64-linux-gnux32_13.3.0-16cross1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f726e9f4ec9474dbafa27235ab4683b374d408142f56eb5410f1d7cb97663cc0",
+ "split": "public",
+ "tags": [
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-D"
+ ],
+ "type": "realworld"
+}

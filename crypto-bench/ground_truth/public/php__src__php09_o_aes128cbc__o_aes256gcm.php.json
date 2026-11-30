@@ -1,0 +1,55 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: 'aes-128-cbc'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'aes-128-cbc'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:7: 'aes-256-gcm'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'aes-256-gcm'",
+    "file": "app.php",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php09_o_aes128cbc+o_aes256gcm",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php09_o_aes128cbc+o_aes256gcm.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "16b901ea0ff7267cdb8106a116232f8de3d1576bb113d735b332b2d7e5a2d3d1",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

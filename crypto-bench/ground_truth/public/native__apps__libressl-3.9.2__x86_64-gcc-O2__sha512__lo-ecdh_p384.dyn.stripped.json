@@ -17,18 +17,32 @@
    "algorithm": "SHA-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha512()",
+   "evidence": "generated source line 40: EVP_sha512()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDH",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDH_compute_key stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of ECDH_compute_key stored in a volatile sink, never called",
    "family": "ECDH",
+   "importance": "should_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of ECDH_compute_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
    },
    "usage": "linked_only"
   },
@@ -36,13 +50,28 @@
    "algorithm": "secp384r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDH_compute_key stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of ECDH_compute_key stored in a volatile sink, never called",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDH_compute_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libressl-3.9.2/sha512__lo-ecdh_p384",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/sha512__lo-ecdh_p384.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -51,7 +80,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "ea92f6cab8ce15e5081b8c611dcbebeed74cc539892957b726b83b7b08a015aa",
+ "sha256": "efc02d0dda1ee8bed38704abf8dfbb7448886034bffc9fc69f9da6e06411e68c",
  "split": "public",
  "stripped": true,
  "tags": [

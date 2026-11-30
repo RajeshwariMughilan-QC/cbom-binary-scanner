@@ -1,0 +1,712 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "ECC",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libgcrypt20 1.11.0-7+deb13u1 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 f0eb41f8cb40896e...). Answer key source: method 2 (debug symbols); method 1 (gpg --version, gpgsm --version). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_3des_amd64_cbc_dec` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_3des_amd64_cfb_dec` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_3des_amd64_crypt_blk3` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists 3DES",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__aria_aesni_avx2_crypt_32way` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__aria_aesni_avx2_ctr_gen_keystream_32way` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__aria_aesni_avx_crypt_16way` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists AES",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-OCB",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_aes_ocb_auth` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_aes_ocb_crypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists AES",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-XTS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_aes_xts_crypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists AES",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ARIA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_aria_cbc_dec` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_aria_cbc_dec.part.0` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_aria_cbc_enc` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "ARIA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `argon2_compute_segment` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `argon2_fill_first_blocks.isra.0` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_blake2b_avx2_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_blake2b_avx512_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_blake2b_160_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2s",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_blake2s_avx512_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_blake2s_avx_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_blake2s_128_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__blowfish_dec_blk4` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__blowfish_enc_blk1` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__blowfish_enc_blk4` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists BLOWFISH",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__cast5_dec_blk4` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__cast5_enc_blk4` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_cast5_amd64_cbc_dec` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists CAST5",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_cipher_cmac_authenticate` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_cipher_cmac_check_tag` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_cipher_cmac_get_tag` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__camellia_avx_setup128` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__camellia_avx_setup256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__camellia_dec_blk16` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpgsm --version` lists CAMELLIA128",
+   "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_chacha20_avx2_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_chacha20_ssse3_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_chacha20_amd64_avx2_blocks8` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_chacha20_poly1305_amd64_avx2_blocks8` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_chacha20_poly1305_amd64_ssse3_blocks1` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_chacha20_poly1305_amd64_ssse3_blocks4` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Classic-McEliece",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mceliece6688128f_dec` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mceliece6688128f_enc` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mceliece6688128f_keypair` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "Classic-McEliece",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `des_ecb_crypt.isra.0` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `des_key_schedule` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `des_setkey.isra.0` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `dsa_generate` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `dsa_sign` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `dsa_verify` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists DSA",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: compiled source file `ecc-ecdh.c` (debug file libgcrypt20-dbgsym); method 1: `gpg --version` lists ECDH",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_ecc_ecdsa_sign` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_ecc_ecdsa_verify` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `ecdsa_sample_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists ECDSA",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mpi_ec_ed25519_mod` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `ed25519_sample_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `ed25519_sample_data_bad` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists EDDSA",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `ecc_ed448_recover_x` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `ed448_sample_data` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `ed448_sample_data_bad` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists EDDSA",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ElGamal",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_generate_elg_prime` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_pubkey_spec_elg` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_register_pk_elg_progress` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists ELG",
+   "family": "ElGamal",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_gmac_aes` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_gmac_aria` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_gmac_camellia` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "GMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GOST28147-89",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_cipher_spec_gost28147` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_cipher_spec_gost28147_mesh` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_cmac_gost28147` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "GOST28147-89",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_blake2b_160` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_blake2b_256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_blake2b_384` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_md5` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha1` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha512` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha512_224` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha512_256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "IDEA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `idea_decrypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `idea_encrypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists IDEA",
+   "family": "IDEA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `KeccakF1600_ce` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_keccak_absorb_blocks_avx512` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_keccak_f1600_state_permute64_avx512` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_md4` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_md4` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `md4_final` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_md5` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_md5` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `md5_final` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpgsm --version` lists MD5",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mlkem_decap` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mlkem_encap` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mlkem_keypair` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_chacha20_poly1305_amd64_avx2_blocks8` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_chacha20_poly1305_amd64_ssse3_blocks1` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_chacha20_poly1305_amd64_ssse3_blocks4` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_arcfour_amd64` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_cipher_spec_arcfour` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `arcfour_setkey` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_rmd160` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_rmd160` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_rmd160_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists RIPEMD160",
+   "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_pk_util_get_rsa_use_e` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_pubkey_spec_rsa` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_rsa_oaep_decode` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists RSA",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_rsa_oaep_decode` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_rsa_oaep_encode` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists RSA",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_rsa_pss_encode` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_rsa_pss_verify` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `pss_verify_cmp` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists RSA",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SEED",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `seed_decrypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `seed_encrypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpgsm --version` lists SEED",
+   "family": "SEED",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha1` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha1` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha1_hash_buffer` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists SHA1",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha224` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha224` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha224_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists SHA256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha256_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists SHA256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha384` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha384` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha384_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists SHA256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha512` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha512_224` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha512_256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists SHA256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha512_224` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha512_224` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha512_224_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists SHA256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha512_256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha512_256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha512_256_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists SHA256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha3_224` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha3_224` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha3_224_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha3_256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha3_256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha3_256_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha3_384` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha3_384` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha3_384_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sha3_512` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sha3_512` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sha3_512_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_shake128` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_shake128_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `oid_spec_shake128` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_shake256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_shake256_hash_buffers` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `crypto_xof_shake256` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_ecc_sm2_decrypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_ecc_sm2_encrypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_ecc_sm2_sign` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SM2",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_sm3` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_sm3` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_sm3_avx2_consts` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SM3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__sm4_crypt_blk16` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__sm4_crypt_blk8` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__sm4_gfni_crypt_blk16` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "SM4",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_cipher_spec_salsa20` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_salsa20_amd64_encrypt_blocks` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_salsa20_amd64_ivsetup` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Serpent",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__serpent_dec_blk16` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__serpent_dec_blk8` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__serpent_enc_blk16` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpgsm --version` lists SERPENT128",
+   "family": "Serpent",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__twofish_dec_blk16` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__twofish_dec_blk3` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `__twofish_enc_blk16` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpg --version` lists TWOFISH",
+   "family": "Twofish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_digest_spec_whirlpool` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_mac_type_spec_hmac_whirlpool` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_whirlpool_transform_amd64` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); method 1: `gpgsm --version` lists WHIRLPOOL",
+   "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `curve25519_bad_points` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `curve448_bad_points` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `_gcry_kdf_scrypt` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `scrypt_block_mix` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d)); usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: compiled source file `scrypt.c` (debug file libgcrypt20-dbgsym)",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libgcrypt.so.20.5.0: function / object `ec_secp256k1_mod` (debug file libgcrypt20-dbgsym (build-id dbef5ef7f710fe4b77170f034e6996ab6148a71d))",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/libgcrypt20",
+ "hiding": [],
+ "input_id": "realworld/C/libgcrypt20_1.11.0-7+deb13u1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f0eb41f8cb40896e0822e9ab65611e8383c12b721c76c54764f744abb4a8c247",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

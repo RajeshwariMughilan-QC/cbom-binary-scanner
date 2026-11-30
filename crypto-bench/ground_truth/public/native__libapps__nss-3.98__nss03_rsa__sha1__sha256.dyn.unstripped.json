@@ -1,0 +1,90 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:15: PK11RSAGenParams p = {2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "PK11RSAGenParams p = {2048",
+    "file": "main.c",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:16: PK11_HashBuf(SEC_OID_SHA1",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PK11_HashBuf(SEC_OID_SHA1",
+    "file": "main.c",
+    "line": 16
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:17: PK11_HashBuf(SEC_OID_SHA256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PK11_HashBuf(SEC_OID_SHA256",
+    "file": "main.c",
+    "line": 17
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/nss/nss03_rsa+sha1+sha256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/nss-3.98/nss03_rsa+sha1+sha256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "NSS",
+   "version": "3.98"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2ca07369a4948c3fa9d3914392f0c58077d12a990fdd8eb32be94578ca0ae7a9",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

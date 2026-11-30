@@ -1,0 +1,76 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RC4",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: CryptoJS.RC4.encrypt(",
+   "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "CryptoJS.RC4.encrypt(",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: CryptoJS.RIPEMD160(",
+   "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoJS.RIPEMD160(",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: CryptoJS.SHA1(",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoJS.SHA1(",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js07_cj_rc4+cj_ripemd160+cj_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js07_cj_rc4+cj_ripemd160+cj_sha1.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "crypto-js",
+   "version": "4.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "25ded1db3af6b9c457bb098d37c981a90ceebcb7f7b4bbbbb6d6c60ce6cb7286",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

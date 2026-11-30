@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: \"default_tls13\"",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "\"default_tls13\"",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: \"default_tls13\"",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "\"default_tls13\"",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/s2n/s2n00_default13",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/s2n-1.7.13/s2n00_default13.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "s2n-tls",
+   "version": "1.7.13"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bdb6ac038e8ec448b8400313c349c629caff018651ed0326c166459c3a012426",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

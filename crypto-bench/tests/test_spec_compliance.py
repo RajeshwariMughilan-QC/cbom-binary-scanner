@@ -107,5 +107,5 @@ def test_each_spec4_algorithm_appears_in_at_least_three_ground_truth_files(recs,
 
 
 def test_each_input_type_in_the_suite_is_known(recs):
-    assert {r["type"] for r in recs} <= {"native-elf", "native-pe", "native-macho", "small-app", "go", "rust", "jvm", "android", "dotnet", "python", "config", "key", "cert", "keystore",
+    assert {r["type"] for r in recs} <= {"native-elf", "native-pe", "native-macho", "small-app", "go", "rust", "jvm", "android", "dotnet", "python", "javascript", "php", "ruby", "realworld", "config", "key", "cert", "keystore",
                                          "container", "firmware", "negative", "adversarial", "source"}

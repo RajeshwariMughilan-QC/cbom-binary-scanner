@@ -1,0 +1,46 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2i",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.ts:6: type: argon2.argon2i",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "type: argon2.argon2i",
+    "file": "app.ts",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js00_a_argon2i",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/ts/js00_a_argon2i.ts",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "argon2",
+   "version": "0.41.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9fd3c50e4f871aebf5dfa4e5542e698bb414aef848d8e3099073369bbff45632",
+ "split": "public",
+ "tags": [
+  "source-script",
+  "typescript"
+ ],
+ "type": "javascript"
+}

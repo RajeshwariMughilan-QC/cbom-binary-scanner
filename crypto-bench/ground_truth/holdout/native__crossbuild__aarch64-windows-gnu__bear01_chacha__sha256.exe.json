@@ -1,0 +1,104 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "DES",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC",
+  "HMAC-DRBG",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "TLS-PRF",
+  "X25519",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "arch": "aarch64",
+ "build": {
+  "compiler": "zig cc 0.13.0",
+  "link": "static",
+  "opt": "O2",
+  "target": "aarch64-windows-gnu"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates; BearSSL compiled from its pinned source into the binary (its own listing is present, not scored); each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: br_poly1305_ctmul_run(",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "br_poly1305_ctmul_run(",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: br_sha256_init(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "br_sha256_init(",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "cross/bear01_chacha+sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "native/crossbuild/aarch64-windows-gnu/bear01_chacha+sha256.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "BearSSL",
+   "version": "0.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "78cf739f2399419611c4ee460827919f9c1f4a43ca530a91e916ce5c4c3b2792",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "static-link",
+  "unstripped",
+  "windows",
+  "zig"
+ ],
+ "type": "native-pe"
+}

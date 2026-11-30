@@ -1,0 +1,78 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HKDF",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: HKDF(b'k', 32, b'salt', SHA256)",
+   "family": "HKDF",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "HKDF(b'k', 32, b'salt', SHA256)",
+    "file": "app.py",
+    "line": 4
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: HKDF(b'k', 32, b'salt', SHA256)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "HKDF(b'k', 32, b'salt', SHA256)",
+    "file": "app.py",
+    "line": 4
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Keccak-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: keccak.new(digest_bits=256",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "keccak.new(digest_bits=256",
+    "file": "app.py",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y25_pycrypto_hkdf+pycrypto_keccak",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/script/y25_pycrypto_hkdf+pycrypto_keccak.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "pycryptodome",
+   "version": "3.21.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "073244f153225f476839d5546f666579d91f4e714ec442e823b0fff7cea20ee6",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

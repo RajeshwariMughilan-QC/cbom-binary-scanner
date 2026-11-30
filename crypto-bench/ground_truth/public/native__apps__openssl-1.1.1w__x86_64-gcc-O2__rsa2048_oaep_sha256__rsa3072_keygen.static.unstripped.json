@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,11 +175,18 @@
    "algorithm": "RSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 84: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+   "evidence": "generated source line 37: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+    "file": "generated source",
+    "line": 37
    },
    "usage": "called"
   },
@@ -180,24 +194,46 @@
    "algorithm": "SHA-256",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 84: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+   "evidence": "generated source line 37: EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_set_rsa_padding(c, RSA_PKCS1_OAEP_PADDING)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
    "algorithm": "RSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 88: ossl_rsa_keygen(3072)",
+   "evidence": "generated source line 41: ossl_rsa_keygen(3072)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 3072
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(3072)",
+    "file": "generated source",
+    "line": 41
    },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/rsa2048_oaep_sha256+rsa3072_keygen",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/rsa2048_oaep_sha256+rsa3072_keygen.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

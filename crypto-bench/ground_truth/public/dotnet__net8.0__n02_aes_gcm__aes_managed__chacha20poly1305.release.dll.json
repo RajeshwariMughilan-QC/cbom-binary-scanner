@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: new AesGcm(new byte[32])",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new AesGcm(new byte[32])",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -23,6 +30,13 @@
    "confidence": "certain",
    "evidence": "Program.cs:6: new AesManaged()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new AesManaged()",
+    "file": "Program.cs",
+    "line": 6
+   },
    "usage": "called"
   },
   {
@@ -31,11 +45,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:7: new ChaCha20Poly1305(new byte[32])",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "new ChaCha20Poly1305(new byte[32])",
+    "file": "Program.cs",
+    "line": 7
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n02_aes_gcm+aes_managed+chacha20poly1305",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "dotnet/net8.0/n02_aes_gcm+aes_managed+chacha20poly1305.release.dll",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

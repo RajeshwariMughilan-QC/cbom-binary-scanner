@@ -1,0 +1,74 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:5: pbkdf2Sync(",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "pbkdf2Sync(",
+    "file": "app.mjs",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:5: pbkdf2Sync(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "pbkdf2Sync(",
+    "file": "app.mjs",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "OS-RNG",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:6: randomBytes(32)",
+   "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "randomBytes(32)",
+    "file": "app.mjs",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js33_n_pbkdf2+n_random",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/esm/js33_n_pbkdf2+n_random.mjs",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1a7a1cc1edbde45ebb68fb632df6b95a4d7880eb489ab34c43c062f2937f5722",
+ "split": "public",
+ "tags": [
+  "es-module",
+  "source-script"
+ ],
+ "type": "javascript"
+}

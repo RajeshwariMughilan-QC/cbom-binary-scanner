@@ -1,0 +1,137 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "profile": "release",
+  "rustc": "rustc 1.86.0 (05f9846f8 2025-03-31)",
+  "target": "x86_64-apple-darwin"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "The same program as the x86_64 Linux input, cross-compiled; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t1.rs:12: Aes256Gcm::new(",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "Aes256Gcm::new(",
+    "file": "src/bin/hid_t1.rs",
+    "line": 12
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t1.rs:13: RsaPrivateKey::new(&mut rng, 2048)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "RsaPrivateKey::new(&mut rng, 2048)",
+    "file": "src/bin/hid_t1.rs",
+    "line": 13
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t1.rs:14: P256Key::random(",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "P256Key::random(",
+    "file": "src/bin/hid_t1.rs",
+    "line": 14
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t1.rs:15: Sha256::digest(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Sha256::digest(",
+    "file": "src/bin/hid_t1.rs",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t1.rs:16: Md5::digest(",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Md5::digest(",
+    "file": "src/bin/hid_t1.rs",
+    "line": 16
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t1.rs:17: MlKem768::generate(",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "MlKem768::generate(",
+    "file": "src/bin/hid_t1.rs",
+    "line": 17
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rslib/hiding_ref",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "rust/cross/x86_64-apple-darwin/hid_t1",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ebfa97ba1b4331f0950b24eda81c3b4f38920f7ad699582873c532c833a7fcf5",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "darwin",
+  "release",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "rust"
+}

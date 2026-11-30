@@ -1,0 +1,47 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:10: SignatureAlgorithm.Ed25519",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "SignatureAlgorithm.Ed25519",
+    "file": "Program.cs",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl16_ns_ed25519",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl16_ns_ed25519.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "NSec.Cryptography",
+   "version": "24.4.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f5a48428846d5ba2d614b0832330d0f16a729930513355cdf5d7dafb88f6afd1",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

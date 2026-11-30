@@ -1,0 +1,97 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:5: algorithm: 'HS256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "algorithm: 'HS256'",
+    "file": "app.mjs",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:5: algorithm: 'HS256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm: 'HS256'",
+    "file": "app.mjs",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:6: algorithm: 'HS512'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "algorithm: 'HS512'",
+    "file": "app.mjs",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:6: algorithm: 'HS512'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm: 'HS512'",
+    "file": "app.mjs",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js21_jw_hs256+jw_hs512",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/esm/js21_jw_hs256+jw_hs512.mjs",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jsonwebtoken",
+   "version": "9.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9155a75cb8c05c66d0ae5df0883db722b86fda083d02ad66bc3a54971efc3e72",
+ "split": "public",
+ "tags": [
+  "es-module",
+  "source-script"
+ ],
+ "type": "javascript"
+}

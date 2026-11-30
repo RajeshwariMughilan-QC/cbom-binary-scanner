@@ -21,9 +21,16 @@
    "confidence": "certain",
    "evidence": "main.go:11: rsa.SignPSS(",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 3072,
     "padding": "PSS"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "rsa.SignPSS(",
+    "file": "main.go",
+    "line": 11
    },
    "usage": "called"
   },
@@ -33,6 +40,13 @@
    "confidence": "certain",
    "evidence": "main.go:11: rsa.SignPSS(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "rsa.SignPSS(",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -41,11 +55,26 @@
    "confidence": "certain",
    "evidence": "main.go:11: rsa.SignPSS(",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "rsa.SignPSS(",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   }
  ],
  "group": "go/g17_rsa_pss",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g17_rsa_pss/go1.21/linux-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

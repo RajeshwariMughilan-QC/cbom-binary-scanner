@@ -10,6 +10,13 @@
    "confidence": "certain",
    "evidence": "package/index.js:2: crypto.createHash('md5')",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto.createHash('md5')",
+    "file": "package/index.js",
+    "line": 2
+   },
    "usage": "called"
   },
   {
@@ -18,6 +25,13 @@
    "confidence": "certain",
    "evidence": "package/index.js:3: createCipheriv('aes-256-gcm'",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "createCipheriv('aes-256-gcm'",
+    "file": "package/index.js",
+    "line": 3
+   },
    "usage": "called"
   },
   {
@@ -26,6 +40,13 @@
    "confidence": "certain",
    "evidence": "package/index.js:4: createSign('RSA-SHA256')",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "source_location": {
+    "code": "createSign('RSA-SHA256')",
+    "file": "package/index.js",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -34,6 +55,13 @@
    "confidence": "certain",
    "evidence": "package/index.js:4: createSign('RSA-SHA256')",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "createSign('RSA-SHA256')",
+    "file": "package/index.js",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -42,11 +70,22 @@
    "confidence": "certain",
    "evidence": "package/index.js:5: crypto.randomBytes(16)",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "crypto.randomBytes(16)",
+    "file": "package/index.js",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "arch/npm/benchapp",
+ "hiding": [],
  "input_id": "containers/npm/benchapp-1.0.0.tgz",
+ "layers": [
+  "L4-containers"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

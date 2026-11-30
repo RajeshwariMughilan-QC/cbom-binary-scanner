@@ -1,0 +1,109 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "CMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "family": "CMAC",
+   "importance": "must_find",
+   "params": {
+    "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 44: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DES-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: EVP_des_cbc()",
+   "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_des_cbc()",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-KW",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 56: address of EVP_aes_256_wrap stored in a volatile sink, never called",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_256_wrap stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 56
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/libressl-3.9.2/cmac_aes128+des_cbc__lo-aes256_wrap",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/cmac_aes128+des_cbc__lo-aes256_wrap.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "13db05aae9baae5b2ac9d3516ada98ccda8ec66c0e6130e6fbbd1d1d57b0ad5b",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

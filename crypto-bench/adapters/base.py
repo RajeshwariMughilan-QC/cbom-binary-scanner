@@ -1,13 +1,13 @@
-"""Adapter contract (spec section 9) and the shared, measured process runner.
+"""Adapter contract (spec section 9) and a measured process runner.
 
     class Adapter:
         name, version (recorded in every result), categories (what the tool claims)
-        available()  -> (bool, reason)          honest: never pretend
-        run(input_path, workdir, timeout_s) -> RawResult      raw tool words are stored verbatim
-        normalise(raw) -> ToolOutput             mapping into the vocabulary lives here and only here
+        available()  -> (bool, reason)          never pretend
+        run(input_path, workdir, timeout_s) -> RawResult      raw tool output kept verbatim
+        normalise(raw) -> ToolOutput             the only place mapping to the vocabulary happens
 
-Every run is measured: wall-clock seconds and peak resident memory of the tool's process tree.
-Tools that live in WSL are started through tools/measure.py (resource.getrusage), Windows tools through psutil.
+Every run records wall time and peak memory of the tool's process tree:
+WSL tools via tools/measure.py (getrusage), Windows tools via psutil.
 """
 from __future__ import annotations
 
@@ -109,7 +109,7 @@ def exec_windows(argv: List[str], timeout_s: int, cwd: Optional[Path] = None, en
 
 
 def exec_wsl(argv: List[str], timeout_s: int, env: Optional[Dict[str, str]] = None) -> Tuple[int, str, str, float, int, bool]:
-    """Run inside WSL through tools/measure.py, which reports wall time and peak RSS of the child on its last stderr line."""
+    """Run in WSL via tools/measure.py (prints wall time and peak RSS on its last stderr line)."""
     helper = to_wsl_path(ROOT / "tools" / "measure.py")
     envs = [f"{k}={v}" for k, v in (env or {}).items()]
     # --exec, not "--": with "--" wsl.exe hands the joined arguments to a shell first, which expands `$var`

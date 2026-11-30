@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 8: OQS_KEM_alg_kyber_1024",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "OQS_KEM_alg_kyber_1024",
+    "file": "generated source",
+    "line": 8
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 12: OQS_KEM_alg_kyber_512",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "OQS_KEM_alg_kyber_512",
+    "file": "generated source",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -35,11 +49,26 @@
    "confidence": "certain",
    "evidence": "generated source line 16: OQS_KEM_alg_kyber_768",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "OQS_KEM_alg_kyber_768",
+    "file": "generated source",
+    "line": 16
+   },
    "usage": "called"
   }
  ],
  "group": "app/liboqs-0.11.0/kyber_1024+kyber_512+kyber_768",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/kyber_1024+kyber_512+kyber_768.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "liboqs",

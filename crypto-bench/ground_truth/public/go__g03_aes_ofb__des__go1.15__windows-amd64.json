@@ -21,8 +21,15 @@
    "confidence": "certain",
    "evidence": "main.go:10: cipher.NewOFB(b",
    "family": "AES",
+   "importance": "must_find",
    "params": {
     "mode": "OFB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "cipher.NewOFB(b",
+    "file": "main.go",
+    "line": 10
    },
    "usage": "called"
   },
@@ -32,11 +39,26 @@
    "confidence": "certain",
    "evidence": "main.go:11: des.NewCipher(",
    "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "des.NewCipher(",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   }
  ],
  "group": "go/g03_aes_ofb+des",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g03_aes_ofb+des/go1.15/windows-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: new ChaCha20()",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "new ChaCha20()",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php18_ps_chacha",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php18_ps_chacha.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "phpseclib/phpseclib",
+   "version": "3.0.58"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "005c2c30056b7b671fbe655503f373d8fea8f7bb0e0b81ed0cb2bbdad5d17896",
+ "split": "holdout",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

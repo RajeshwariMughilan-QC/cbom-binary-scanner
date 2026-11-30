@@ -17,21 +17,42 @@
    "algorithm": "ARIA-256-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_aria_setkey_enc(&c, K, 256)",
+   "evidence": "generated source line 36: mbedtls_aria_setkey_enc(&c, K, 256)",
    "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aria_setkey_enc(&c, K, 256)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 47: address of mbedtls_sha512 stored in a volatile sink, never called",
+   "evidence": "generated source line 44: address of mbedtls_sha512 stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of mbedtls_sha512 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/mbedtls-3.6.2/aria256_cbc__lo-sha512",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aria256_cbc__lo-sha512.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "c97fb40149b48b4ab7860c984454bb841d98d0f6b51dc95bc3ca40b3e0b0c7a6",
+ "sha256": "b91aabb205f6bb0d35ca9d44f91635358a329d7fceb4f578ef8a7117f9cb7349",
  "split": "public",
  "stripped": false,
  "tags": [

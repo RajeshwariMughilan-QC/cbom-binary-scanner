@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms: enables SSLv3. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide); protocols absent from the list are enabled",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms: enables TLSv1. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide); protocols absent from the list are enabled",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms: enables TLSv1.1. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide); protocols absent from the list are enabled",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms: enables TLSv1.2. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide); protocols absent from the list are enabled",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms: enables TLSv1.3. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide); protocols absent from the list are enabled",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -50,6 +60,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms does not list RC4: still negotiable. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide)",
    "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
    "usage": "config_enabled"
   },
   {
@@ -58,6 +70,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms does not list DES: still negotiable. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide)",
    "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -66,6 +80,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms does not list 3DES_EDE_CBC: still negotiable. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide)",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -74,6 +90,8 @@
    "confidence": "certain",
    "evidence": "jdk.tls.disabledAlgorithms does not list MD5withRSA. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide)",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -82,6 +100,8 @@
    "confidence": "certain",
    "evidence": "keystore.type=jks. OpenJDK 17 java.security (jdk.tls.disabledAlgorithms; Oracle JDK security guide)",
    "family": "Format",
+   "importance": "must_find",
+   "primitive": "format",
    "usage": "config_enabled"
   },
   {
@@ -90,11 +110,17 @@
    "confidence": "certain",
    "evidence": "jdk.certpath.disabledAlgorithms lists SHA1 for jdkCA & TLSServer",
    "family": "SHA-1",
+   "importance": "must_not_find",
+   "primitive": "hash",
    "usage": "config_disabled"
   }
  ],
  "group": "cfg/java_security/weak_empty",
+ "hiding": [],
  "input_id": "configs/java/java.security.weak_empty",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

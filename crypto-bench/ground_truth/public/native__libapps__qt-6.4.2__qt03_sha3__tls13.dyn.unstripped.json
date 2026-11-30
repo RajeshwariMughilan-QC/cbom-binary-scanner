@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:11: QCryptographicHash::Sha3_256",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "QCryptographicHash::Sha3_256",
+    "file": "main.cpp",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "TLS-1.3",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:12: QSsl::TlsV1_3OrLater",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "QSsl::TlsV1_3OrLater",
+    "file": "main.cpp",
+    "line": 12
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/qt/qt03_sha3+tls13",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/qt-6.4.2/qt03_sha3+tls13.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Qt",
+   "version": "6.4.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bbdb47e5d6825ace04ef612d6d4adabec9d8d2791d1d44e55be7974ddfa29684",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

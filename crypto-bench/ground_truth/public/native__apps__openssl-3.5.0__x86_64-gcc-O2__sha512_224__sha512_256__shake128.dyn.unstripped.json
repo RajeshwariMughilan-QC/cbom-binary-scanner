@@ -17,29 +17,57 @@
    "algorithm": "SHA-512/224",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha512_224()",
+   "evidence": "generated source line 40: EVP_sha512_224()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512_224()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512/256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_sha512_256()",
+   "evidence": "generated source line 44: EVP_sha512_256()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512_256()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHAKE128",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_shake128()",
+   "evidence": "generated source line 48: EVP_shake128()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_shake128()",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/sha512_224+sha512_256+shake128",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/sha512_224+sha512_256+shake128.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

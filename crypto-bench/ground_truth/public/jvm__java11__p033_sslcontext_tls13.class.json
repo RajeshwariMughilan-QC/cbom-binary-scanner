@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: SSLContext.getInstance(\"TLSv1.3\")",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SSLContext.getInstance(\"TLSv1.3\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p033_sslcontext_tls13",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java11/p033_sslcontext_tls13.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

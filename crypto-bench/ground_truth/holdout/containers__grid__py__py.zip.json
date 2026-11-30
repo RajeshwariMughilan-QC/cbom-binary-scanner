@@ -1,0 +1,44 @@
+{
+ "categories": [
+  "containers",
+  "python-api"
+ ],
+ "derivation": "zip holding the py input. Built by generators/archives/gen_archives_grid.py around pl00_cr_dh_modp2048.py; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "DH",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "file pl00_cr_dh_modp2048.py inside the archive: app.py:7: serialization.load_pem_parameters(",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp2048"
+   },
+   "primitive": "key-agree",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/zip/py",
+ "hiding": [],
+ "input_id": "containers/grid/py/py.zip",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d773e44cd66e4b0e96e3b3b26db4c41bfe114efdfbbb2c45fe352c6ee173b82c",
+ "split": "holdout",
+ "tags": [
+  "archive",
+  "compressed",
+  "zip"
+ ],
+ "type": "container"
+}

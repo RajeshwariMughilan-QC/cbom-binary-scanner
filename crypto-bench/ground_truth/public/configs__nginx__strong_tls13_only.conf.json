@@ -10,11 +10,17 @@
    "confidence": "certain",
    "evidence": "ssl_protocols/ssl_ciphers: enables TLSv1.3. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/nginx/strong_tls13_only",
+ "hiding": [],
  "input_id": "configs/nginx/strong_tls13_only.conf",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

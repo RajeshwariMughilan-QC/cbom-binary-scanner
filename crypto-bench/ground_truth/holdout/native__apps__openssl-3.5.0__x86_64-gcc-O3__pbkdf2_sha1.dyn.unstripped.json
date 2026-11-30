@@ -17,10 +17,17 @@
    "algorithm": "PBKDF2",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "evidence": "generated source line 31: PKCS5_PBKDF2_HMAC_SHA1(",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC_SHA1(",
+    "file": "generated source",
+    "line": 31
    },
    "usage": "called"
   },
@@ -28,13 +35,27 @@
    "algorithm": "SHA-1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "evidence": "generated source line 31: PKCS5_PBKDF2_HMAC_SHA1(",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC_SHA1(",
+    "file": "generated source",
+    "line": 31
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/pbkdf2_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O3/pbkdf2_sha1.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

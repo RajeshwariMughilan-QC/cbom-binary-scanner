@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -118,13 +126,28 @@
    "algorithm": "Whirlpool",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_whirlpool()",
+   "evidence": "generated source line 40: EVP_whirlpool()",
    "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_whirlpool()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/whirlpool",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/whirlpool.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -133,7 +156,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "b1bcc497ad1088ef573ca1b534d665a68f8365d85d402af1dc2dae29317c6ed0",
+ "sha256": "a620fc48767ee8b9096f84aa85e4bdff513bea963e645ac70a47f431a55caaa0",
  "split": "holdout",
  "stripped": false,
  "tags": [

@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,8 +117,10 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "ML-DSA-44",
@@ -127,6 +130,7 @@
   "ML-KEM-512",
   "ML-KEM-768",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -177,6 +181,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SecP256r1MLKEM768",
@@ -188,11 +193,17 @@
   "X25519MLKEM768",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -220,10 +231,17 @@
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp521r1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp521r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp521r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -231,13 +249,28 @@
    "algorithm": "secp521r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp521r1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp521r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/ecdsa_p521",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/ecdsa_p521.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

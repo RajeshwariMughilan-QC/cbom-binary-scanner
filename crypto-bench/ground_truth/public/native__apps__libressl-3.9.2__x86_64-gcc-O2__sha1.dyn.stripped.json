@@ -17,13 +17,28 @@
    "algorithm": "SHA-1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha1()",
+   "evidence": "generated source line 40: EVP_sha1()",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha1()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/sha1",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/sha1.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: aes128_set_encrypt_key(&c, K)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "aes128_set_encrypt_key(&c, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 41: gcm_aes128_set_key(&c, K)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "gcm_aes128_set_key(&c, K)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
@@ -35,11 +49,26 @@
    "confidence": "certain",
    "evidence": "generated source line 49: address of blowfish_set_key stored in a volatile sink, never called",
    "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of blowfish_set_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 49
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/nettle-3.10/aes128_ctr+aes128_gcm__lo-blowfish",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/aes128_ctr+aes128_gcm__lo-blowfish.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",
@@ -48,7 +77,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "448abbd04fad317c30a6a435cc4db31630f79a7b067b672a5a805275f48c1c06",
+ "sha256": "56bc6f8c3fdab64c4b418ca1e89866933d246e376a9ec7a031faf9198928fb0c",
  "split": "public",
  "stripped": true,
  "tags": [

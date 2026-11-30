@@ -1,0 +1,83 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "The program packaged as a .gem (lib/cbapp.rb + bin/cbapp); the program's calls are expected.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:7: 'RS256'",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "'RS256'",
+    "file": "lib/cbapp.rb",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:7: 'RS256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "'RS256'",
+    "file": "lib/cbapp.rb",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:8: ChaCha20Poly1305IETF.new(",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "ChaCha20Poly1305IETF.new(",
+    "file": "lib/cbapp.rb",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb05_j_rs256+n_aead",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "ruby/gem/rb05_j_rs256+n_aead.gem",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "jwt",
+   "version": "3.3.0"
+  },
+  {
+   "name": "rbnacl",
+   "version": "7.1.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a43d6fbef1fb6a891aa77162b9a16b1c84f1b52e04c7a6ee8759a4ee89068d18",
+ "split": "public",
+ "tags": [
+  "gem"
+ ],
+ "type": "ruby"
+}

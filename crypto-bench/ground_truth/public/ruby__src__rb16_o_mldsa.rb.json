@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ML-DSA-65",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: generate_key('ML-DSA-65')",
+   "family": "ML-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "generate_key('ML-DSA-65')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb16_o_mldsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb16_o_mldsa.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "cd3658ca87795e1f9ef19241e05ac7180c842740b47eb9013cfcb0f80274a436",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

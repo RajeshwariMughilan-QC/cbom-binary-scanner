@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: PasswordHash.argon2id(",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PasswordHash.argon2id(",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb06_n_argon2",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb06_n_argon2.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "rbnacl",
+   "version": "7.1.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "18352f0a4e03c53a23bbfe33a1c3c28e61e3bcec394c97b551dae653a8aa2f2c",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

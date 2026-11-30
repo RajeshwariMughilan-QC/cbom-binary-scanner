@@ -1,0 +1,192 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-EAX",
+  "AES-GCM",
+  "AES-XTS",
+  "ARIA",
+  "BLAKE2b",
+  "BLAKE2s",
+  "Blowfish",
+  "Blum-Blum-Shub",
+  "CAST5",
+  "CHAM",
+  "CMAC",
+  "Camellia",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "DES",
+  "DH",
+  "DSA",
+  "ECDH",
+  "ECDSA",
+  "ESIGN",
+  "Ed25519",
+  "ElGamal",
+  "GOST28147-89",
+  "HC-128",
+  "HC-256",
+  "HIGHT",
+  "HMAC",
+  "IDEA",
+  "Kalyna",
+  "Keccak",
+  "LEA",
+  "LSH-256",
+  "LSH-512",
+  "LUC",
+  "MARS",
+  "MD2",
+  "MD4",
+  "MD5",
+  "MQV",
+  "OS-RNG",
+  "Panama",
+  "Poly1305",
+  "RC2",
+  "RC4",
+  "RC5",
+  "RC6",
+  "RIPEMD-160",
+  "RSA",
+  "Rabbit",
+  "Rabin",
+  "Rabin-Williams",
+  "SAFER",
+  "SEAL",
+  "SEED",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "SHACAL-2",
+  "SHAKE128",
+  "SHAKE256",
+  "SHARK",
+  "SIMECK",
+  "SIMON",
+  "SM3",
+  "SM4",
+  "SPECK",
+  "Salsa20",
+  "Serpent",
+  "Skipjack",
+  "Sosemanuk",
+  "Square",
+  "TEA",
+  "TTMAC",
+  "Threefish",
+  "Tiger",
+  "Twofish",
+  "VMAC",
+  "WAKE",
+  "Whirlpool",
+  "X25519",
+  "XSalsa20-Poly1305",
+  "XTEA",
+  "XTR",
+  "scrypt"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "static",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line. Statically linked: the library's own listing (selflist.json) is present, not scored.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:21: PKCS5_PBKDF2_HMAC<CryptoPP::SHA256>",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC<CryptoPP::SHA256>",
+    "file": "main.cpp",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:21: PKCS5_PBKDF2_HMAC<CryptoPP::SHA256>",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC<CryptoPP::SHA256>",
+    "file": "main.cpp",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:22: GenerateRandomWithKeySize(rng, 2048)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "GenerateRandomWithKeySize(rng, 2048)",
+    "file": "main.cpp",
+    "line": 22
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/cryptopp/cryptopp05_pbkdf2+rsa",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/libapps/cryptopp-8.9.0/cryptopp05_pbkdf2+rsa.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Crypto++",
+   "version": "8.9.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5995eaf5136a70e6856936e7f039df7404fc671261ee1e8d56b546de75861103",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "stripped"
+ ],
+ "type": "small-app"
+}

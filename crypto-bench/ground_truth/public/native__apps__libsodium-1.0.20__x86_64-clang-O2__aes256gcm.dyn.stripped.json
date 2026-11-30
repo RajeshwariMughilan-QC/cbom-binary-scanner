@@ -19,11 +19,26 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_aead_aes256gcm_encrypt(",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "crypto_aead_aes256gcm_encrypt(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   }
  ],
  "group": "app/libsodium-1.0.20/aes256gcm",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-clang-O2/aes256gcm.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",

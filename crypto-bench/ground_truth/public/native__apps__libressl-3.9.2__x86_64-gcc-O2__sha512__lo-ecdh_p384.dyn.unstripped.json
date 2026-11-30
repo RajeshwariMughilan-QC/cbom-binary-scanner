@@ -17,18 +17,32 @@
    "algorithm": "SHA-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha512()",
+   "evidence": "generated source line 40: EVP_sha512()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDH",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDH_compute_key stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of ECDH_compute_key stored in a volatile sink, never called",
    "family": "ECDH",
+   "importance": "should_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of ECDH_compute_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
    },
    "usage": "linked_only"
   },
@@ -36,13 +50,27 @@
    "algorithm": "secp384r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDH_compute_key stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of ECDH_compute_key stored in a volatile sink, never called",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDH_compute_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libressl-3.9.2/sha512__lo-ecdh_p384",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/sha512__lo-ecdh_p384.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -51,7 +79,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "6b743f0582c5feb3cd898a0effe43874d91de5de8b70fe121eb97f555614cecf",
+ "sha256": "b4f825ede9b5f1c80324b533d93f4853882a08ddfd04f02058dabc8ab7b95294",
  "split": "public",
  "stripped": false,
  "tags": [

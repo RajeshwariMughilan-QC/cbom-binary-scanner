@@ -1,0 +1,99 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: JWSAlgorithm.HS256",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "JWSAlgorithm.HS256",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: JWSAlgorithm.HS256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "JWSAlgorithm.HS256",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: JWEAlgorithm.RSA_OAEP_256",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 3072,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "JWEAlgorithm.RSA_OAEP_256",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: JWEAlgorithm.RSA_OAEP_256",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "JWEAlgorithm.RSA_OAEP_256",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl09_nb_hs256+nb_jwe",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl09_nb_hs256+nb_jwe.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Nimbus JOSE+JWT",
+   "version": "9.41.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2f123f903f7ebf97a35f3e779745ca444bf532208bb2c781d2a15258505a9026",
+ "split": "public",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

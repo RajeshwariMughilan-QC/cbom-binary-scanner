@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:7: phash.md5_crypt.hash(",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "phash.md5_crypt.hash(",
+    "file": "app.py",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/pl10_pl_md5crypt",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/libs/pl10_pl_md5crypt.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "passlib",
+   "version": "1.7.4"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "894696ae16eefcb910829ab280734c6c0506f0914a13d2dd8519489825dc5797",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

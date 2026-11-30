@@ -10,8 +10,15 @@
    "confidence": "certain",
    "evidence": "app.py:4: PBKDF2HMAC(algorithm=hashes.SHA256()",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PBKDF2HMAC(algorithm=hashes.SHA256()",
+    "file": "app.py",
+    "line": 4
    },
    "usage": "called"
   },
@@ -21,6 +28,13 @@
    "confidence": "certain",
    "evidence": "app.py:4: PBKDF2HMAC(algorithm=hashes.SHA256()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PBKDF2HMAC(algorithm=hashes.SHA256()",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -29,8 +43,15 @@
    "confidence": "certain",
    "evidence": "app.py:5: key_size=1024",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "key_size=1024",
+    "file": "app.py",
+    "line": 5
    },
    "usage": "called"
   },
@@ -40,14 +61,27 @@
    "confidence": "certain",
    "evidence": "app.py:6: key_size=2048",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "key_size=2048",
+    "file": "app.py",
+    "line": 6
    },
    "usage": "called"
   }
  ],
  "group": "py/y07_crypto_pbkdf2+crypto_rsa1024+crypto_rsa2048",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "python/script/y07_crypto_pbkdf2+crypto_rsa1024+crypto_rsa2048.py",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "cryptography",

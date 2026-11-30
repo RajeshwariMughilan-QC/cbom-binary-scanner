@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -66,21 +70,43 @@
    "algorithm": "AES-128-KW",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_nist_kw_setkey(&k, MBEDTLS_CIPHER_ID_AES, K, 128, 1)",
+   "evidence": "generated source line 36: mbedtls_nist_kw_setkey(&k, MBEDTLS_CIPHER_ID_AES, K, 128, 1)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_nist_kw_setkey(&k, MBEDTLS_CIPHER_ID_AES, K, 128, 1)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-OFB",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 45: mbedtls_aes_crypt_ofb(",
+   "evidence": "generated source line 42: mbedtls_aes_crypt_ofb(",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aes_crypt_ofb(",
+    "file": "generated source",
+    "line": 42
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_kw+aes128_ofb.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

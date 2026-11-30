@@ -1,0 +1,61 @@
+{
+ "arch": "aarch64",
+ "build": {
+  "compiler": "zig cc 0.13.0",
+  "link": "dynamic",
+  "opt": "O2",
+  "target": "aarch64-windows-gnu"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:10: SP_PROT_TLS1_2_CLIENT",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SP_PROT_TLS1_2_CLIENT",
+    "file": "main.c",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "cross/win02_tls12",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/crossbuild/aarch64-windows-gnu/win02_tls12.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Windows Schannel",
+   "version": "mingw-w64"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4553202534f1d7ede90baa098096c2076a23b739f4dd6263995cdf4e4b97ee82",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "unstripped",
+  "windows",
+  "zig"
+ ],
+ "type": "native-pe"
+}

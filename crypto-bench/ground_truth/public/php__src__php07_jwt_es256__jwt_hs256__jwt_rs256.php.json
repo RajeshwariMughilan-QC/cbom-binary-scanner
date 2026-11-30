@@ -1,0 +1,100 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: 'ES256'",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "'ES256'",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: 'ES256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "'ES256'",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:9: 'HS256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "'HS256'",
+    "file": "app.php",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:10: 'RS256'",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "'RS256'",
+    "file": "app.php",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php07_jwt_es256+jwt_hs256+jwt_rs256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php07_jwt_es256+jwt_hs256+jwt_rs256.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "firebase/php-jwt",
+   "version": "7.2.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "06a4bf37440ccb17ad959e28e24958e8500f8a7a9a8b7303e76ca9e48a812c02",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

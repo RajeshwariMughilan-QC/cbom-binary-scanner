@@ -1,0 +1,65 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-512",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:6: forge.md.sha512.create()",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "forge.md.sha512.create()",
+    "file": "app.mjs",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:7: enc: 'A256GCM'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "enc: 'A256GCM'",
+    "file": "app.mjs",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js17_f_sha512+j_a256gcm",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/esm/js17_f_sha512+j_a256gcm.mjs",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jose",
+   "version": "5.9.6"
+  },
+  {
+   "name": "node-forge",
+   "version": "1.3.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a5527a2fbfe8345536c5028e290c6bc621fc362c8c5a82782a861c612af6d712",
+ "split": "public",
+ "tags": [
+  "es-module",
+  "source-script"
+ ],
+ "type": "javascript"
+}

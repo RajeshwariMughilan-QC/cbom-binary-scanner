@@ -17,18 +17,32 @@
    "algorithm": "SM3",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sm3()",
+   "evidence": "generated source line 40: EVP_sm3()",
    "family": "SM3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sm3()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "CMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of CMAC_Init stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of CMAC_Init stored in a volatile sink, never called",
    "family": "CMAC",
+   "importance": "should_find",
    "params": {
     "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "address of CMAC_Init stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
    },
    "usage": "linked_only"
   },
@@ -36,13 +50,28 @@
    "algorithm": "AES-128-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of CMAC_Init stored in a volatile sink, never called",
+   "evidence": "generated source line 47: address of CMAC_Init stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of CMAC_Init stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.5.0/sm3__lo-cmac_aes128",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/sm3__lo-cmac_aes128.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -51,7 +80,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "1219e3625aa53de824a7925a69f0443c638397f2da3fa2542347b885865f2f43",
+ "sha256": "14a4f0f13922de2cf7aa40b00da406e933c699cab0af8387ac05400252929bcf",
  "split": "public",
  "stripped": true,
  "tags": [

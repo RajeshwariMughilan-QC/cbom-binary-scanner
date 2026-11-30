@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -118,10 +126,17 @@
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 38: ossl_ec_sign(NID_secp384r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 38
    },
    "usage": "called"
   },
@@ -129,18 +144,32 @@
    "algorithm": "secp384r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp384r1)",
+   "evidence": "generated source line 38: ossl_ec_sign(NID_secp384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp384r1)",
+    "file": "generated source",
+    "line": 38
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "evidence": "generated source line 42: ossl_ec_sign(NID_secp521r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp521r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 42
    },
    "usage": "called"
   },
@@ -148,18 +177,32 @@
    "algorithm": "secp521r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_secp521r1)",
+   "evidence": "generated source line 42: ossl_ec_sign(NID_secp521r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp521r1)",
+    "file": "generated source",
+    "line": 42
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 90: ossl_hmac(EVP_md5())",
+   "evidence": "generated source line 46: ossl_hmac(EVP_md5())",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "MD5"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "ossl_hmac(EVP_md5())",
+    "file": "generated source",
+    "line": 46
    },
    "usage": "called"
   },
@@ -167,13 +210,28 @@
    "algorithm": "MD5",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 90: ossl_hmac(EVP_md5())",
+   "evidence": "generated source line 46: ossl_hmac(EVP_md5())",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "ossl_hmac(EVP_md5())",
+    "file": "generated source",
+    "line": 46
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/ecdsa_p384+ecdsa_p521+hmac_md5",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/ecdsa_p384+ecdsa_p521+hmac_md5.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_chachapoly_encrypt_and_tag(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "mbedtls_chachapoly_encrypt_and_tag(",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -27,8 +34,15 @@
    "confidence": "certain",
    "evidence": "generated source line 44: mbedtls_cipher_info_from_type(MBEDTLS_CIPHER_AES_128_ECB)",
    "family": "CMAC",
+   "importance": "must_find",
    "params": {
     "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "mbedtls_cipher_info_from_type(MBEDTLS_CIPHER_AES_128_ECB)",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "called"
   },
@@ -38,6 +52,13 @@
    "confidence": "certain",
    "evidence": "generated source line 44: mbedtls_cipher_info_from_type(MBEDTLS_CIPHER_AES_128_ECB)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_cipher_info_from_type(MBEDTLS_CIPHER_AES_128_ECB)",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
@@ -46,11 +67,25 @@
    "confidence": "certain",
    "evidence": "generated source line 35: mbedtls_ctr_drbg_seed(",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_ctr_drbg_seed(",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/chacha20_poly1305+cmac_aes128+ctr_drbg",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-Os/chacha20_poly1305+cmac_aes128+ctr_drbg.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

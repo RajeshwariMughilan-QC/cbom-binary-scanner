@@ -19,8 +19,15 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_auth_hmacsha256(",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_auth_hmacsha256(",
+    "file": "generated source",
+    "line": 7
    },
    "usage": "called"
   },
@@ -30,6 +37,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_auth_hmacsha256(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_auth_hmacsha256(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -38,8 +52,15 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_auth_hmacsha512(",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_auth_hmacsha512(",
+    "file": "generated source",
+    "line": 11
    },
    "usage": "called"
   },
@@ -49,11 +70,25 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_auth_hmacsha512(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_auth_hmacsha512(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   }
  ],
  "group": "app/libsodium-1.0.20/auth_hmacsha256+auth_hmacsha512",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/auth_hmacsha256+auth_hmacsha512.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",

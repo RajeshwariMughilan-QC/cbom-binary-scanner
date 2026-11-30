@@ -20,8 +20,15 @@
    "confidence": "certain",
    "evidence": "main.go:11: hmac.New(sha256.New",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "hmac.New(sha256.New",
+    "file": "main.go",
+    "line": 11
    },
    "usage": "called"
   },
@@ -31,6 +38,13 @@
    "confidence": "certain",
    "evidence": "main.go:11: hmac.New(sha256.New",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hmac.New(sha256.New",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -39,6 +53,13 @@
    "confidence": "certain",
    "evidence": "main.go:12: md5.Sum(",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "md5.Sum(",
+    "file": "main.go",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -47,11 +68,27 @@
    "confidence": "certain",
    "evidence": "main.go:13: mlkem.GenerateKey1024()",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "mlkem.GenerateKey1024()",
+    "file": "main.go",
+    "line": 13
+   },
    "usage": "called"
   }
  ],
  "group": "go/g10_hmac_sha256+md5+mlkem1024",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "go/g10_hmac_sha256+md5+mlkem1024/go1.26/linux-amd64-stripped-trimpath",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

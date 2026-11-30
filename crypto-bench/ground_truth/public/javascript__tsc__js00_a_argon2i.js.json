@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "JavaScript compiled by tsc from the TypeScript source; same calls, evidence lines of the compiled file.",
+ "findings": [
+  {
+   "algorithm": "Argon2i",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: type: argon2.argon2i",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "type: argon2.argon2i",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js00_a_argon2i",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "javascript/tsc/js00_a_argon2i.js",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "argon2",
+   "version": "0.41.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1462c39f6652e63561084542a2382b8f8588679361ea8cf2995359ff93db9e8a",
+ "split": "public",
+ "tags": [
+  "compiled-from-typescript"
+ ],
+ "type": "javascript"
+}

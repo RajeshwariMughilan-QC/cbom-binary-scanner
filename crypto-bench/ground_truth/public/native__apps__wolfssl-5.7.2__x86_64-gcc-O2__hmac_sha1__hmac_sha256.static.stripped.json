@@ -71,8 +71,15 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_HmacSetKey(&h, WC_SHA, K, 16)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "wc_HmacSetKey(&h, WC_SHA, K, 16)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -82,6 +89,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_HmacSetKey(&h, WC_SHA, K, 16)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_HmacSetKey(&h, WC_SHA, K, 16)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -90,8 +104,15 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_HmacSetKey(&h, WC_SHA256, K, 16)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "wc_HmacSetKey(&h, WC_SHA256, K, 16)",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "called"
   },
@@ -101,11 +122,27 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_HmacSetKey(&h, WC_SHA256, K, 16)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_HmacSetKey(&h, WC_SHA256, K, 16)",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/wolfssl-5.7.2/hmac_sha1+hmac_sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/hmac_sha1+hmac_sha256.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",

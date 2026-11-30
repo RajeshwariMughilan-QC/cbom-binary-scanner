@@ -78,29 +78,58 @@
    "algorithm": "AES-128-OCB",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_OCB",
+   "evidence": "generated source line 17: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_OCB",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_OCB",
+    "file": "generated source",
+    "line": 17
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-OFB",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_OFB",
+   "evidence": "generated source line 21: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_OFB",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_OFB",
+    "file": "generated source",
+    "line": 21
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-SIV",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 31: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_SIV",
+   "evidence": "generated source line 25: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_SIV",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_SIV",
+    "file": "generated source",
+    "line": 25
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/aes128_ocb+aes128_ofb+aes128_siv",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/aes128_ocb+aes128_ofb+aes128_siv.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

@@ -10,11 +10,24 @@
    "confidence": "certain",
    "evidence": "app.py:5: hashlib.shake_128(b\"x\")",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hashlib.shake_128(b\"x\")",
+    "file": "app.py",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "py/y16_hashlib_shake128",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "python/script/y16_hashlib_shake128.py",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

@@ -1,0 +1,93 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against libgcrypt 1.11.0 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 15: gcry_kdf_derive(\"pw\", 2, GCRY_KDF_PBKDF2, GCRY_MD_SHA256",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "gcry_kdf_derive(\"pw\", 2, GCRY_KDF_PBKDF2, GCRY_MD_SHA256",
+    "file": "generated source",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 15: gcry_kdf_derive(\"pw\", 2, GCRY_KDF_PBKDF2, GCRY_MD_SHA256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "gcry_kdf_derive(\"pw\", 2, GCRY_KDF_PBKDF2, GCRY_MD_SHA256",
+    "file": "generated source",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 19: GCRY_MAC_POLY1305",
+   "family": "Poly1305",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "GCRY_MAC_POLY1305",
+    "file": "generated source",
+    "line": 19
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/libgcrypt-1.11.0/pbkdf2_sha256+poly1305_mac",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/pbkdf2_sha256+poly1305_mac.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "libgcrypt",
+   "version": "1.11.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "7bccea409937b7b20231cf02aa143d5abe819f0d8ba5f8facc8c2125e68d685a",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "stripped"
+ ],
+ "type": "small-app"
+}

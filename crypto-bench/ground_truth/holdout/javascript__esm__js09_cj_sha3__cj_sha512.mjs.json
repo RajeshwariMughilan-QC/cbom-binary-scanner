@@ -1,0 +1,61 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Keccak-512",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:5: CryptoJS.SHA3(",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoJS.SHA3(",
+    "file": "app.mjs",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:6: CryptoJS.SHA512(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "CryptoJS.SHA512(",
+    "file": "app.mjs",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js09_cj_sha3+cj_sha512",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/esm/js09_cj_sha3+cj_sha512.mjs",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "crypto-js",
+   "version": "4.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d82120ca3c915e24b2ddf7fd5edc90a78dee0f9ca99f290d6cb1761223105518",
+ "split": "holdout",
+ "tags": [
+  "es-module",
+  "source-script"
+ ],
+ "type": "javascript"
+}

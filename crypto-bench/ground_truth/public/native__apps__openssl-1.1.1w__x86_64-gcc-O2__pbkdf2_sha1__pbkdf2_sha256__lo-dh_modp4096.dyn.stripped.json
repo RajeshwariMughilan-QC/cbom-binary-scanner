@@ -17,10 +17,17 @@
    "algorithm": "PBKDF2",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "evidence": "generated source line 31: PKCS5_PBKDF2_HMAC_SHA1(",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC_SHA1(",
+    "file": "generated source",
+    "line": 31
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "SHA-1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC_SHA1(",
+   "evidence": "generated source line 31: PKCS5_PBKDF2_HMAC_SHA1(",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC_SHA1(",
+    "file": "generated source",
+    "line": 31
+   },
    "usage": "called"
   },
   {
    "algorithm": "PBKDF2",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: PKCS5_PBKDF2_HMAC(",
+   "evidence": "generated source line 35: PKCS5_PBKDF2_HMAC(",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC(",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -47,21 +68,43 @@
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: PKCS5_PBKDF2_HMAC(",
+   "evidence": "generated source line 35: PKCS5_PBKDF2_HMAC(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC(",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "DH-modp4096",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of BN_get_rfc3526_prime_4096 stored in a volatile sink, never called",
+   "evidence": "generated source line 43: address of BN_get_rfc3526_prime_4096 stored in a volatile sink, never called",
    "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of BN_get_rfc3526_prime_4096 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/pbkdf2_sha1+pbkdf2_sha256__lo-dh_modp4096",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/pbkdf2_sha1+pbkdf2_sha256__lo-dh_modp4096.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -70,7 +113,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "508a31af8f0107301f1ad9aed1bb641e69b2e81cf7b7d7d46975f01f0a6471f6",
+ "sha256": "d4cd70c6b835ba516b94fbd66c22945365c3a05458bc1104c18512eacfa32e4a",
  "split": "public",
  "stripped": true,
  "tags": [

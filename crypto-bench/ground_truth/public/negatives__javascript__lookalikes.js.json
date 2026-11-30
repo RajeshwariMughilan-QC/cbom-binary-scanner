@@ -1,0 +1,30 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Hand-written JavaScript with no cryptography.",
+ "findings": [],
+ "group": "neg/js_lookalikes",
+ "hiding": [],
+ "input_id": "negatives/javascript/lookalikes.js",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "CRC32",
+  "RC4",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "25078ed0227fefa86cd9efb6559dbaa414e5cadfa6a1126fd8b4a65921bfa595",
+ "split": "public",
+ "tags": [
+  "crc-table",
+  "decoy",
+  "javascript",
+  "weak-prng"
+ ],
+ "type": "negative"
+}

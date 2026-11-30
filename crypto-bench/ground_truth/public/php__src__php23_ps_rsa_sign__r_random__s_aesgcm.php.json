@@ -1,0 +1,94 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: RSA::createKey(1024)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 1024,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "RSA::createKey(1024)",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: RSA::createKey(1024)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "RSA::createKey(1024)",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "OS-RNG",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:9: random_bytes(32)",
+   "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "random_bytes(32)",
+    "file": "app.php",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:10: sodium_crypto_aead_aes256gcm_encrypt(",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "sodium_crypto_aead_aes256gcm_encrypt(",
+    "file": "app.php",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php23_ps_rsa_sign+r_random+s_aesgcm",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php23_ps_rsa_sign+r_random+s_aesgcm.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "phpseclib/phpseclib",
+   "version": "3.0.58"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8c9f9fe15fa02496c5cf4710261343193430839116daf1367129cde053ea0c15",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

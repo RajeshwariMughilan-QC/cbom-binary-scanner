@@ -15,10 +15,12 @@
   "Curve448",
   "DES",
   "DH",
+  "EC-JPAKE",
   "ECDH",
   "ECDSA",
   "HKDF",
   "HMAC-DRBG",
+  "LMS",
   "MD5",
   "PBKDF2",
   "Poly1305",
@@ -38,7 +40,9 @@
   "brainpoolP256r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -68,8 +72,15 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 1024, 65537)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 1024, 65537)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -79,6 +90,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 1024, 65537)",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 1024, 65537)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -87,14 +105,29 @@
    "confidence": "certain",
    "evidence": "generated source line 45: mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 2048, 65537)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "mbedtls_rsa_gen_key(&r, mbedtls_ctr_drbg_random, &d, 2048, 65537)",
+    "file": "generated source",
+    "line": 45
    },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/rsa1024_keygen+rsa2048_keygen",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/rsa1024_keygen+rsa2048_keygen.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

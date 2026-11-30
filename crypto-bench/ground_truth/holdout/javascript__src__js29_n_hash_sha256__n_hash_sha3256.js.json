@@ -1,0 +1,56 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: createHash('sha256')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "createHash('sha256')",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: createHash('sha3-256')",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "createHash('sha3-256')",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js29_n_hash_sha256+n_hash_sha3256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js29_n_hash_sha256+n_hash_sha3256.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "05d681c3e2d45a01aadf5c3fa821ded2b6c327e622e3032578f8d6266b815e04",
+ "split": "holdout",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

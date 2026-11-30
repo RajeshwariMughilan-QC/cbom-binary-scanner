@@ -17,11 +17,26 @@
    "confidence": "certain",
    "evidence": "source line 4: BCRYPT_3DES_ALGORITHM",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "BCRYPT_3DES_ALGORITHM",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w12_cng_3des",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "windows/cng/w12_cng_3des.i386.stripped.dll",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

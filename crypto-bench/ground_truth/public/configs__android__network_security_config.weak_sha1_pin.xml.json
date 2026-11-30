@@ -10,11 +10,17 @@
    "confidence": "certain",
    "evidence": "<pin digest=\"SHA-1\"> (Android NSC pin digest attribute; SHA-1 digests are accepted but legacy)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/android_nsc/weak_sha1_pin",
+ "hiding": [],
  "input_id": "configs/android/network_security_config.weak_sha1_pin.xml",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

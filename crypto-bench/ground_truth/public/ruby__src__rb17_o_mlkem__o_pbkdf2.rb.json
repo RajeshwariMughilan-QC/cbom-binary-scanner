@@ -1,0 +1,73 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: generate_key('ML-KEM-768')",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "generate_key('ML-KEM-768')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: OpenSSL::KDF.pbkdf2_hmac(",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "OpenSSL::KDF.pbkdf2_hmac(",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: OpenSSL::KDF.pbkdf2_hmac(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "OpenSSL::KDF.pbkdf2_hmac(",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb17_o_mlkem+o_pbkdf2",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb17_o_mlkem+o_pbkdf2.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "65444edf4f1981423ef390a7d17e7b4ef50938faf293ad8f88578d1b592e2d77",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

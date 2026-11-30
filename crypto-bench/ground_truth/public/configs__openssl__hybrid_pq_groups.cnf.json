@@ -1,0 +1,65 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "OpenSSL configuration written by the generator; expectations are the MinProtocol and Groups lines.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.3",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "MinProtocol = TLSv1.3",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "X25519MLKEM768",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Groups = X25519MLKEM768:...",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SecP256r1MLKEM768",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Groups = ...:SecP256r1MLKEM768:...",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "Groups = ...:X25519",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfgx/openssl_hybrid",
+ "hiding": [],
+ "input_id": "configs/openssl/hybrid_pq_groups.cnf",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ef8d52de449367a517da51305b4e14acb0b2e3d5358d91b3923a299a022f5d34",
+ "split": "public",
+ "tags": [
+  "openssl",
+  "pqc",
+  "strong"
+ ],
+ "type": "config"
+}

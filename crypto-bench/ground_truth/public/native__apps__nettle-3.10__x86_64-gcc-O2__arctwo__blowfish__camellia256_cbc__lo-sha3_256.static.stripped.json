@@ -6,6 +6,7 @@
   "AES-192-GCM",
   "AES-256",
   "AES-256-GCM",
+  "AES-EAX",
   "CAST5",
   "CMAC",
   "Camellia-128",
@@ -67,6 +68,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: arctwo_set_key(&c, 16, K)",
    "family": "RC2",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "arctwo_set_key(&c, 16, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -75,6 +83,13 @@
    "confidence": "certain",
    "evidence": "generated source line 41: blowfish_set_key(&c, 16, K)",
    "family": "Blowfish",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "blowfish_set_key(&c, 16, K)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
@@ -83,6 +98,13 @@
    "confidence": "certain",
    "evidence": "generated source line 45: camellia256_set_encrypt_key(&c, K)",
    "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "camellia256_set_encrypt_key(&c, K)",
+    "file": "generated source",
+    "line": 45
+   },
    "usage": "called"
   },
   {
@@ -91,11 +113,27 @@
    "confidence": "certain",
    "evidence": "generated source line 54: address of sha3_256_init stored in a volatile sink, never called",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of sha3_256_init stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 54
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/nettle-3.10/arctwo+blowfish+camellia256_cbc__lo-sha3_256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/arctwo+blowfish+camellia256_cbc__lo-sha3_256.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",
@@ -104,7 +142,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "58314eb9ace3a0505985a4cee7991e8fc03ee5d9c73cfcafec34d22c0b61e926",
+ "sha256": "894ad2762d4ef4eab187a2020b5eec2bfd11372de5f43aa0c8d928c61c488955",
  "split": "public",
  "stripped": true,
  "tags": [

@@ -18,6 +18,13 @@
    "confidence": "certain",
    "evidence": "source line 4: BCRYPT_RNG_ALGORITHM",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "BCRYPT_RNG_ALGORITHM",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   },
   {
@@ -26,6 +33,13 @@
    "confidence": "certain",
    "evidence": "source line 5: BCRYPT_RSA_ALGORITHM",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "source_location": {
+    "code": "BCRYPT_RSA_ALGORITHM",
+    "file": "generated source",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -34,11 +48,25 @@
    "confidence": "certain",
    "evidence": "source line 6: BCRYPT_SHA1_ALGORITHM",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "BCRYPT_SHA1_ALGORITHM",
+    "file": "generated source",
+    "line": 6
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w27_cng_rng+cng_rsa+cng_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "windows/cng/w27_cng_rng+cng_rsa+cng_sha1.x86_64.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

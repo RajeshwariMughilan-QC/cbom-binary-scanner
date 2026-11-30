@@ -22,6 +22,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -30,6 +32,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-CBC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -38,6 +52,38 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-CFB",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-CTR",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-EAX",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "ae",
    "usage": "present"
   },
   {
@@ -46,6 +92,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -54,6 +102,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -62,6 +112,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-OFB",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -70,6 +132,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-XTS",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -78,6 +152,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ARIA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -86,6 +162,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -94,6 +172,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -102,6 +182,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -110,6 +192,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -118,6 +202,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -126,6 +212,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -134,6 +222,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -142,6 +232,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -150,6 +242,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -158,6 +252,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
    "usage": "present"
   },
   {
@@ -166,6 +262,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Curve25519",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -174,6 +282,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -182,6 +292,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DLIES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "DLIES",
+   "importance": "should_find",
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -190,6 +312,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -198,6 +322,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -206,6 +332,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -214,6 +342,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -222,6 +352,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
    "usage": "present"
   },
   {
@@ -230,6 +362,38 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECGDSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ECGDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECIES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ECIES",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECKCDSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ECKCDSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -238,6 +402,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -246,6 +412,28 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ElGamal",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ElGamal",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "FRP256v1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -254,6 +442,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "FrodoKEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -262,6 +452,28 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "GMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GOST-R-34.10-2001",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "GOST R 34.10",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GOST-R-34.10-2012",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "GOST R 34.10",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -270,6 +482,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "GOST R 34.11-94",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -278,6 +492,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "GOST28147-89",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -286,6 +502,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -294,6 +512,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -302,6 +522,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
    "usage": "present"
   },
   {
@@ -310,6 +532,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "IDEA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -318,6 +542,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "KBKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "KMAC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "KMAC",
+   "importance": "should_find",
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -326,6 +562,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -334,6 +572,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Kuznyechik",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -342,6 +582,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -350,6 +592,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
    "usage": "present"
   },
   {
@@ -358,6 +602,28 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "LMS",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "LMS",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Lion",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "Lion",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -366,6 +632,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -374,6 +642,78 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-1024",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Noekeon",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "Noekeon",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -382,6 +722,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -390,6 +732,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -398,6 +742,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
    "usage": "present"
   },
   {
@@ -406,6 +752,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -414,6 +762,38 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PKCS1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -422,6 +802,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SEED",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -430,6 +812,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -438,6 +822,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -446,6 +832,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -454,6 +842,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -462,6 +852,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -470,6 +862,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -478,6 +872,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -486,6 +882,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -494,6 +892,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -502,6 +902,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHACAL-2",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SHACAL-2",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -510,6 +922,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -518,6 +932,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -526,6 +942,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -534,6 +952,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SM2",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -542,6 +962,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SM3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -550,6 +972,28 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SM4",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SRP",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SRP",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SSKDF",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SSKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -558,6 +1002,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
    "usage": "present"
   },
   {
@@ -566,6 +1012,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Serpent",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -574,6 +1022,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "SipHash",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Skein-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "Skein",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -582,6 +1042,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Streebog",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -590,6 +1052,28 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Streebog",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "TLS-PRF",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "TLS-PRF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Threefish",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "Threefish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -598,6 +1082,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Twofish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -606,6 +1092,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "Whirlpool",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -614,6 +1102,8 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
    "usage": "present"
   },
   {
@@ -622,6 +1112,18 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XMSS",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "XMSS",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -630,6 +1132,58 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP256r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP384r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP512r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "cSHAKE128",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "cSHAKE256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -638,11 +1192,82 @@
    "confidence": "certain",
    "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
    "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp192r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256k1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define BOTAN_HAS_* in build/include/public/botan/build.h of this configuration (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   }
  ],
  "group": "lib/botan-3.6.1",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/libs/botan-3.6.1/aarch64-gcc-O2/libbotan-3.a.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "botan",

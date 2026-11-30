@@ -13,15 +13,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java: Cipher.getInstance(\"RSA/ECB/PKCS1Padding\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096,
     "padding": "PKCS1"
    },
+   "primitive": "pke",
    "usage": "called"
   }
  ],
  "group": "jvm/pg/rsa_pkcs1_4096",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "jvm/obfuscated/proguard/rsa_pkcs1_4096.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

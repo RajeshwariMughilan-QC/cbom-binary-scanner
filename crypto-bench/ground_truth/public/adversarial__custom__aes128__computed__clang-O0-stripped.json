@@ -16,11 +16,21 @@
    "confidence": "certain",
    "evidence": "generated custom aes128 implementation (constants computed); main() runs it on a fixed input",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "called"
   }
  ],
  "group": "adv/aes128_computed",
+ "hiding": [
+  "T6-names-stripped",
+  "T7-hand-written"
+ ],
  "input_id": "adversarial/custom/aes128/computed/clang-O0-stripped",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

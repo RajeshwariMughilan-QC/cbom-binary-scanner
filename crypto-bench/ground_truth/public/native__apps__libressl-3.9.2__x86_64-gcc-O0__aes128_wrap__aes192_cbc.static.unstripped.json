@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -118,21 +126,43 @@
    "algorithm": "AES-128-KW",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_128_wrap()",
+   "evidence": "generated source line 43: EVP_aes_128_wrap()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_wrap()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-192-CBC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_192_cbc()",
+   "evidence": "generated source line 47: EVP_aes_192_cbc()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_192_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/aes128_wrap+aes192_cbc",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/aes128_wrap+aes192_cbc.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -141,7 +171,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "77f9c4f4534ec1ce548eebb41f12649b8bdd8e1e0700a2933edc2315dfb8738e",
+ "sha256": "be424abdbab51305459796881e0104bb1e1aa70377ea3a6f4e4cf43bb0120407",
  "split": "public",
  "stripped": false,
  "tags": [

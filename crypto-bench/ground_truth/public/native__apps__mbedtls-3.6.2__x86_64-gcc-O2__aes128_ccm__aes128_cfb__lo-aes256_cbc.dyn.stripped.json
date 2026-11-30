@@ -17,29 +17,58 @@
    "algorithm": "AES-128-CCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
+   "evidence": "generated source line 36: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-CFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 45: mbedtls_aes_crypt_cfb128(",
+   "evidence": "generated source line 42: mbedtls_aes_crypt_cfb128(",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aes_crypt_cfb128(",
+    "file": "generated source",
+    "line": 42
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 53: address of mbedtls_aes_crypt_cbc stored in a volatile sink, never called",
+   "evidence": "generated source line 50: address of mbedtls_aes_crypt_cbc stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of mbedtls_aes_crypt_cbc stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb__lo-aes256_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes256_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -48,7 +77,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "a455779ccc3b2dcfd89975cfc87422f763bf9ec70d37fd455bb49ddfdd99dfbb",
+ "sha256": "4bab235e13941dd5f8ff00ed4935cdd8bc7120d5a08801a86537630eae03d6e6",
  "split": "public",
  "stripped": true,
  "tags": [

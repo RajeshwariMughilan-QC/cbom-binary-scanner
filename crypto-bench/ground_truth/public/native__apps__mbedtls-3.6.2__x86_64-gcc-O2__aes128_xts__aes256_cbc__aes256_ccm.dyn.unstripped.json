@@ -17,29 +17,57 @@
    "algorithm": "AES-128-XTS",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_aes_xts_setkey_enc(&x, kk, 256)",
+   "evidence": "generated source line 36: mbedtls_aes_xts_setkey_enc(&x, kk, 256)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aes_xts_setkey_enc(&x, kk, 256)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 44: mbedtls_aes_setkey_enc(&c, K, 256)",
+   "evidence": "generated source line 41: mbedtls_aes_setkey_enc(&c, K, 256)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aes_setkey_enc(&c, K, 256)",
+    "file": "generated source",
+    "line": 41
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-CCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 49: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 256)",
+   "evidence": "generated source line 46: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 256)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 256)",
+    "file": "generated source",
+    "line": 46
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/aes128_xts+aes256_cbc+aes256_ccm",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_xts+aes256_cbc+aes256_ccm.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

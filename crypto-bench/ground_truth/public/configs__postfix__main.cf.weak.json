@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "smtpd_tls_protocols: enables SSLv3. Postfix 3.8 smtpd_tls_* (postconf(5))",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "smtpd_tls_protocols: enables TLSv1. Postfix 3.8 smtpd_tls_* (postconf(5))",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "smtpd_tls_protocols: enables TLSv1.1. Postfix 3.8 smtpd_tls_* (postconf(5))",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "smtpd_tls_protocols: enables TLSv1.2. Postfix 3.8 smtpd_tls_* (postconf(5))",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "smtpd_tls_protocols: enables TLSv1.3. Postfix 3.8 smtpd_tls_* (postconf(5))",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -50,11 +60,17 @@
    "confidence": "certain",
    "evidence": "smtpd_tls_dh1024_param_file (1024-bit DH parameters named in the directive)",
    "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/postfix/weak",
+ "hiding": [],
  "input_id": "configs/postfix/main.cf.weak",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

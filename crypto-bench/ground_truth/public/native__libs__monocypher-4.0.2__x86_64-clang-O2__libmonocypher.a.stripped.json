@@ -1,0 +1,149 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "clang",
+  "hw_crypto": true,
+  "link": "static-archive",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "bc1ca30b1b2654e4e7daf2492c0d204200e55137f23fda6b7142fd7d523bd6b4"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: function prototypes declared in monocypher.h. Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [
+  {
+   "algorithm": "Argon2d",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2i",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "EdDSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XChaCha20",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XChaCha20-Poly1305",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "function prototypes declared in monocypher.h (library variant x86_64-clang-O2, selflist.json of the build)",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  }
+ ],
+ "group": "lib/monocypher-4.0.2",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/libs/monocypher-4.0.2/x86_64-clang-O2/libmonocypher.a.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Monocypher",
+   "version": "4.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4e9d5c1a0dacdec8e1a948a814e8db971f8d20dd162a8c2afdc679bf65a7f98d",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "clang",
+  "static-archive",
+  "stripped"
+ ],
+ "type": "native-elf"
+}

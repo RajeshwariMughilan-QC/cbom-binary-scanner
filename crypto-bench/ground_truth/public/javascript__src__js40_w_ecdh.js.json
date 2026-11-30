@@ -1,0 +1,44 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ECDH",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: name: 'ECDH', namedCurve: 'P-384'",
+   "family": "ECDH",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "name: 'ECDH', namedCurve: 'P-384'",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js40_w_ecdh",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js40_w_ecdh.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "079f96c6f7308964bba95b990b5650edd45d20fbb4fbc0230600115fe0fc550a",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

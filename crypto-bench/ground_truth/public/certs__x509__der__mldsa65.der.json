@@ -10,11 +10,17 @@
    "confidence": "certain",
    "evidence": "generating command: openssl req -x509 -newkey ML-DSA-65 -nodes -subj /CN=mldsa65.bench.example -days 3650",
    "family": "ML-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   }
  ],
  "group": "cert/mldsa65",
+ "hiding": [],
  "input_id": "certs/x509/der/mldsa65.der",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

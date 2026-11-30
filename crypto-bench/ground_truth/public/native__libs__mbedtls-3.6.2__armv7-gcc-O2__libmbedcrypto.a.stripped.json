@@ -22,6 +22,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -30,6 +32,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -38,6 +42,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -46,6 +52,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -54,6 +62,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -62,6 +72,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "ARIA",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -70,6 +82,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -78,6 +92,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
    "usage": "present"
   },
   {
@@ -86,6 +102,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -94,6 +112,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
    "usage": "present"
   },
   {
@@ -102,6 +122,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
    "usage": "present"
   },
   {
@@ -110,6 +132,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -118,6 +142,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -126,6 +152,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -134,6 +162,18 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "DH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "EC-JPAKE",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
+   "family": "EC-JPAKE",
+   "importance": "should_find",
+   "primitive": "key-agree",
    "usage": "present"
   },
   {
@@ -142,6 +182,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
    "usage": "present"
   },
   {
@@ -150,6 +192,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -158,6 +202,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -166,6 +212,18 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "LMS",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
+   "family": "LMS",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -174,6 +232,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -182,6 +242,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -190,6 +252,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
    "usage": "present"
   },
   {
@@ -198,6 +262,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -206,6 +272,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -214,6 +282,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -222,6 +292,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -230,6 +302,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -238,6 +312,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -246,6 +322,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -254,6 +332,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -262,6 +342,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -270,6 +352,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -278,6 +362,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -286,6 +372,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
    "usage": "present"
   },
   {
@@ -294,6 +382,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
    "usage": "present"
   },
   {
@@ -302,6 +392,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -310,6 +402,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -318,6 +412,18 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp192k1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -326,6 +432,18 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224k1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -334,6 +452,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -342,6 +462,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -350,6 +472,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -358,6 +482,8 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   },
   {
@@ -366,11 +492,22 @@
    "confidence": "certain",
    "evidence": "active #define MBEDTLS_*_C / MBEDTLS_ECP_DP_*_ENABLED in include/mbedtls/mbedtls_config.h after scripts/config.py edits (library variant armv7-gcc-O2, selflist.json of the build)",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
    "usage": "present"
   }
  ],
  "group": "lib/mbedtls-3.6.2",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/libs/mbedtls-3.6.2/armv7-gcc-O2/libmbedcrypto.a.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

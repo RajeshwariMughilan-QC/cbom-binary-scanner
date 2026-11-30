@@ -17,29 +17,57 @@
    "algorithm": "AES-256-OCB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_256_ocb()",
+   "evidence": "generated source line 43: EVP_aes_256_ocb()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_ocb()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-OFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_256_ofb()",
+   "evidence": "generated source line 47: EVP_aes_256_ofb()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_ofb()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-KW",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_aes_256_wrap()",
+   "evidence": "generated source line 51: EVP_aes_256_wrap()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_wrap()",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/aes256_ocb+aes256_ofb+aes256_wrap",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/aes256_ocb+aes256_ofb+aes256_wrap.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +76,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "86f62ba1b247b823fa1234775ce4f6d85059cd2786b97eca5c821eae960b48f8",
+ "sha256": "ca4bdc85edb9708157011bc75dbb81203cc1983e08bc2482ff8f5e45d938ec33",
  "split": "public",
  "stripped": false,
  "tags": [

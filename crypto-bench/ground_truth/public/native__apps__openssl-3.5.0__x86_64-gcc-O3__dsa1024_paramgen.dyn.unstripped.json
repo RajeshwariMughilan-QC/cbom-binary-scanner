@@ -17,16 +17,30 @@
    "algorithm": "DSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: DSA_generate_parameters_ex(d, 1024",
+   "evidence": "generated source line 31: DSA_generate_parameters_ex(d, 1024",
    "family": "DSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "DSA_generate_parameters_ex(d, 1024",
+    "file": "generated source",
+    "line": 31
    },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/dsa1024_paramgen",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O3/dsa1024_paramgen.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

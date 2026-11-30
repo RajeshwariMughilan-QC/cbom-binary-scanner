@@ -10,11 +10,17 @@
    "confidence": "certain",
    "evidence": "generating command: openssl req -x509 -newkey SLH-DSA-SHA2-128s -nodes -subj /CN=slhdsa_sha2_128s.bench.example -days 3650",
    "family": "SLH-DSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   }
  ],
  "group": "cert/slhdsa_sha2_128s",
+ "hiding": [],
  "input_id": "certs/x509/der/slhdsa_sha2_128s.der",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

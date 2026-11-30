@@ -17,21 +17,42 @@
    "algorithm": "DH-modp2048",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: BN_get_rfc3526_prime_2048(NULL)",
+   "evidence": "generated source line 31: BN_get_rfc3526_prime_2048(NULL)",
    "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "BN_get_rfc3526_prime_2048(NULL)",
+    "file": "generated source",
+    "line": 31
+   },
    "usage": "called"
   },
   {
    "algorithm": "DH-modp4096",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: BN_get_rfc3526_prime_4096(NULL)",
+   "evidence": "generated source line 35: BN_get_rfc3526_prime_4096(NULL)",
    "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "BN_get_rfc3526_prime_4096(NULL)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.3.2/dh_modp2048+dh_modp4096",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dh_modp2048+dh_modp4096.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

@@ -21,6 +21,13 @@
    "confidence": "certain",
    "evidence": "main.go:9: sha512.Sum512_256(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha512.Sum512_256(",
+    "file": "main.go",
+    "line": 9
+   },
    "usage": "called"
   },
   {
@@ -29,6 +36,13 @@
    "confidence": "certain",
    "evidence": "main.go:10: tls.VersionTLS10",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "tls.VersionTLS10",
+    "file": "main.go",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -37,11 +51,26 @@
    "confidence": "certain",
    "evidence": "main.go:11: tls.VersionTLS12",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "tls.VersionTLS12",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   }
  ],
  "group": "go/g22_sha512_256+tls10+tls12",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g22_sha512_256+tls10+tls12/go1.18/linux-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

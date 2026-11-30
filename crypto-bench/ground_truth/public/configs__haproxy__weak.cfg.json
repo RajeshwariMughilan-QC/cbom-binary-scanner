@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: enables SSLv3. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: enables TLSv1. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: enables TLSv1.1. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: enables TLSv1.2. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: enables TLSv1.3. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -50,6 +60,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -58,6 +70,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -66,6 +80,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -74,6 +90,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -82,6 +100,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: cipher list names AES128-SHA. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -90,6 +110,8 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: cipher list names AES128-SHA. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -98,11 +120,17 @@
    "confidence": "certain",
    "evidence": "ssl-default-bind-options/ciphers: cipher list names DES-CBC3-SHA. HAProxy 2.8 (ssl-min-ver default TLSv1.2 since 2.2; HAProxy configuration manual)",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/haproxy/weak",
+ "hiding": [],
  "input_id": "configs/haproxy/weak.cfg",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

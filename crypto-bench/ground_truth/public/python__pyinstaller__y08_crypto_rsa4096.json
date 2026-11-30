@@ -23,14 +23,28 @@
    "confidence": "certain",
    "evidence": "app.py:4: key_size=4096",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "key_size=4096",
+    "file": "app.py",
+    "line": 4
    },
    "usage": "called"
   }
  ],
  "group": "py/y08_crypto_rsa4096",
+ "hiding": [
+  "T11-static-link",
+  "T8-packed-frozen"
+ ],
  "input_id": "python/pyinstaller/y08_crypto_rsa4096",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "cryptography",

@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_RNG_GenerateBlock(",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "wc_RNG_GenerateBlock(",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_RNG_GenerateBlock(",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "wc_RNG_GenerateBlock(",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -35,14 +49,29 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_MakeRsaKey(&k, 1024, 65537, &g)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "wc_MakeRsaKey(&k, 1024, 65537, &g)",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "called"
   }
  ],
  "group": "app/wolfssl-5.7.2/rng+rsa1024_keygen",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/rng+rsa1024_keygen.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",

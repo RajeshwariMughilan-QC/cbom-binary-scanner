@@ -8,7 +8,11 @@
  "derivation": "mingw-w64 program that calls only kernel32/msvcrt: no CNG, CAPI or NCrypt.",
  "findings": [],
  "group": "neg/pe_cwd",
+ "hiding": [],
  "input_id": "negatives/windows/cwd.i386.exe",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [],
  "must_not_report": [
   "AES",

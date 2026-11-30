@@ -1,0 +1,69 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "From-scratch SHA-256 and ChaCha20 block function in Go (no crypto package imported); only the constants and the structure reveal them.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.go:17: func mySHA256(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "func mySHA256(",
+    "file": "main.go",
+    "line": 17
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.go:57: func myChaCha20Block(",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "func myChaCha20Block(",
+    "file": "main.go",
+    "line": 57
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "golib/hiding_ref",
+ "hiding": [
+  "T11-static-link",
+  "T7-hand-written"
+ ],
+ "input_id": "go/hiding/t7_handwritten",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Go standard library",
+   "version": "go1.26.8"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "26e2eb9cc6d999da93ab146ee7b7d02ffc25df0a45a1a22776d099b0e4ea0e67",
+ "split": "public",
+ "tags": [
+  "amd64",
+  "custom-implementation",
+  "linux",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "go"
+}

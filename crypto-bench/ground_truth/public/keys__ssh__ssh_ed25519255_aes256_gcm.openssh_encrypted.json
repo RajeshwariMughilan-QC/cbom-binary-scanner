@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -t ed25519",
    "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
    "usage": "present"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -Z aes256-gcm@openssh.com",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
    "usage": "present"
   },
   {
@@ -26,11 +30,17 @@
    "confidence": "certain",
    "evidence": "ssh-keygen -a 16 (bcrypt_pbkdf, OpenSSH new key format)",
    "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   }
  ],
  "group": "sshkey/ssh_ed25519255_aes256_gcm",
+ "hiding": [],
  "input_id": "keys/ssh/ssh_ed25519255_aes256_gcm.openssh_encrypted",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

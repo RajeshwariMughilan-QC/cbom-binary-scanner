@@ -1,0 +1,123 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_chacha20_poly1305()",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "EVP_chacha20_poly1305()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "family": "CMAC",
+   "importance": "must_find",
+   "params": {
+    "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 48: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DES-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 52: EVP_des_cbc()",
+   "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_des_cbc()",
+    "file": "generated source",
+    "line": 52
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-KW",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 61: address of EVP_aes_256_wrap stored in a volatile sink, never called",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_256_wrap stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 61
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/chacha20_poly1305+cmac_aes128+des_cbc__lo-aes256_wrap",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128+des_cbc__lo-aes256_wrap.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a71170a885d036b5de4e8fe1cc40fce3a16c6f5da822f9e0488e83dd10cf5002",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

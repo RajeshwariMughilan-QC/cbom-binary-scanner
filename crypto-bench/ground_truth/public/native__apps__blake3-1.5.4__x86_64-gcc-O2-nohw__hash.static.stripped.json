@@ -23,11 +23,27 @@
    "confidence": "certain",
    "evidence": "generated source line 6: blake3_hasher_init(&h)",
    "family": "BLAKE3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "blake3_hasher_init(&h)",
+    "file": "generated source",
+    "line": 6
+   },
    "usage": "called"
   }
  ],
  "group": "app/blake3-1.5.4/hash",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/blake3-1.5.4/x86_64-gcc-O2-nohw/hash.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "BLAKE3",

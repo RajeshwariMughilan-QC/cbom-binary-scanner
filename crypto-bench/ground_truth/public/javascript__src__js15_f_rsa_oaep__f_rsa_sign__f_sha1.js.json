@@ -1,0 +1,100 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: generateKeyPair({ bits: 2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "generateKeyPair({ bits: 2048",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: generateKeyPair({ bits: 1024",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 1024,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "generateKeyPair({ bits: 1024",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: generateKeyPair({ bits: 1024",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "generateKeyPair({ bits: 1024",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: forge.md.sha1.create()",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "forge.md.sha1.create()",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js15_f_rsa_oaep+f_rsa_sign+f_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js15_f_rsa_oaep+f_rsa_sign+f_sha1.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "node-forge",
+   "version": "1.3.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4c1a062ad82e1782d79721cae3e95fb7daac91734bda1d886f83199c8fd7f60e",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

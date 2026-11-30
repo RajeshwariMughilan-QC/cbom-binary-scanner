@@ -1,0 +1,370 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package micro 2.0.14-1+b6 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 b1a1c49ae7774aff...). Answer key source: method 2 (Go pclntab). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/des.(*tripleDESCipher).BlockSize`; usr/bin/micro: Go function `crypto/des.(*tripleDESCipher).Decrypt`; usr/bin/micro: Go function `crypto/des.(*tripleDESCipher).Encrypt`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/aes.(*KeySizeError).Error`; usr/bin/micro: Go function `crypto/aes.KeySizeError.Error`; usr/bin/micro: Go function `crypto/aes.NewCipher`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`; usr/bin/micro: Go function `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys`; usr/bin/micro: Go function `crypto/internal/fips140/aes/gcm.(*CounterKDF).DeriveKey`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`; usr/bin/micro: Go function `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `vendor/golang.org/x/crypto/chacha20.(*Cipher).XORKeyStream`; usr/bin/micro: Go function `vendor/golang.org/x/crypto/chacha20.(*Cipher).xorKeyStreamBlocksGeneric`; usr/bin/micro: Go function `vendor/golang.org/x/crypto/chacha20.hChaCha20`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `vendor/golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).NonceSize`; usr/bin/micro: Go function `vendor/golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Open`; usr/bin/micro: Go function `vendor/golang.org/x/crypto/chacha20poly1305.(*chacha20poly1305).Overhead`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/des.(*KeySizeError).Error`; usr/bin/micro: Go function `crypto/des.(*desCipher).BlockSize`; usr/bin/micro: Go function `crypto/des.(*desCipher).Decrypt`",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/ecdh.(*PrivateKey).Bytes`; usr/bin/micro: Go function `crypto/ecdh.(*PrivateKey).Curve`; usr/bin/micro: Go function `crypto/ecdh.(*PrivateKey).ECDH`",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/ecdsa.(*PublicKey).Add`; usr/bin/micro: Go function `crypto/ecdsa.(*PublicKey).Double`; usr/bin/micro: Go function `crypto/ecdsa.(*PublicKey).ECDH`",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/ed25519.(*PublicKey).Equal`; usr/bin/micro: Go function `crypto/ed25519.PublicKey.Equal`; usr/bin/micro: Go function `crypto/ed25519.VerifyWithOptions`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/hkdf.Expand[go.shape.*uint8]`; usr/bin/micro: Go function `crypto/internal/fips140/hkdf.Expand[go.shape.interface { BlockSize() int; Reset(); Size() `; usr/bin/micro: Go function `crypto/internal/fips140/hkdf.Extract[go.shape.*uint8]`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/hmac.New`; usr/bin/micro: Go function `crypto/hmac.New.UnwrapNew[go.shape.interface { BlockSize() int; Reset(); Size() int; Sum([`; usr/bin/micro: Go function `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/sha3.keccakF1600`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/md5.(*digest).AppendBinary`; usr/bin/micro: Go function `crypto/md5.(*digest).BlockSize`; usr/bin/micro: Go function `crypto/md5.(*digest).MarshalBinary`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/mlkem.(*DecapsulationKey768).Decapsulate`; usr/bin/micro: Go function `crypto/internal/fips140/mlkem.(*EncapsulationKey768).bytes`; usr/bin/micro: Go function `crypto/internal/fips140/mlkem.(*EncapsulationKey768).encapsulate`",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/tls.aeadChaCha20Poly1305`; usr/bin/micro: Go function `vendor/golang.org/x/crypto/chacha20poly1305.chacha20Poly1305Open`; usr/bin/micro: Go function `vendor/golang.org/x/crypto/chacha20poly1305.chacha20Poly1305Seal`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/rc4.(*Cipher).Reset`; usr/bin/micro: Go function `crypto/rc4.(*Cipher).XORKeyStream`; usr/bin/micro: Go function `crypto/rc4.(*KeySizeError).Error`",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/rsa.Encrypt`; usr/bin/micro: Go function `crypto/internal/fips140/rsa.VerifyPKCS1v15`; usr/bin/micro: Go function `crypto/internal/fips140/rsa.checkPublicKey`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/rsa.emsaPSSVerify`; usr/bin/micro: Go function `crypto/internal/fips140/rsa.verifyPSS`; usr/bin/micro: Go function `crypto/rsa.(*PSSOptions).HashFunc`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/sha1.(*digest).AppendBinary`; usr/bin/micro: Go function `crypto/sha1.(*digest).BlockSize`; usr/bin/micro: Go function `crypto/sha1.(*digest).ConstantTimeSum`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/sha256.New224`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/sha256.(*Digest).AppendBinary`; usr/bin/micro: Go function `crypto/internal/fips140/sha256.(*Digest).BlockSize`; usr/bin/micro: Go function `crypto/internal/fips140/sha256.(*Digest).MarshalBinary`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/sha512.New384`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/sha512.(*Digest).AppendBinary`; usr/bin/micro: Go function `crypto/internal/fips140/sha512.(*Digest).BlockSize`; usr/bin/micro: Go function `crypto/internal/fips140/sha512.(*Digest).MarshalBinary`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/internal/fips140/sha3.NewCShake128`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/ecdh.(*x25519Curve).GenerateKey`; usr/bin/micro: Go function `crypto/ecdh.(*x25519Curve).NewPrivateKey`; usr/bin/micro: Go function `crypto/ecdh.(*x25519Curve).NewPublicKey`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/ecdsa.publicKeyToFIPS[go.shape.*crypto/internal/fips140/nistec.P224Point]`; usr/bin/micro: Go function `crypto/ecdsa.verifyFIPS[go.shape.*crypto/internal/fips140/nistec.P224Point]`; usr/bin/micro: Go function `crypto/elliptic.(*nistCurve[*crypto/internal/fips140/nistec.P224Point]).Add`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/ecdsa.publicKeyToFIPS[go.shape.*crypto/internal/fips140/nistec.P256Point]`; usr/bin/micro: Go function `crypto/ecdsa.verifyFIPS[go.shape.*crypto/internal/fips140/nistec.P256Point]`; usr/bin/micro: Go function `crypto/elliptic.(*nistCurve[*crypto/internal/fips140/nistec.P256Point]).Add`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/ecdsa.publicKeyToFIPS[go.shape.*crypto/internal/fips140/nistec.P384Point]`; usr/bin/micro: Go function `crypto/ecdsa.verifyFIPS[go.shape.*crypto/internal/fips140/nistec.P384Point]`; usr/bin/micro: Go function `crypto/elliptic.(*nistCurve[*crypto/internal/fips140/nistec.P384Point]).Add`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/micro: Go function `crypto/ecdsa.publicKeyToFIPS[go.shape.*crypto/internal/fips140/nistec.P521Point]`; usr/bin/micro: Go function `crypto/ecdsa.verifyFIPS[go.shape.*crypto/internal/fips140/nistec.P521Point]`; usr/bin/micro: Go function `crypto/elliptic.(*nistCurve[*crypto/internal/fips140/nistec.P521Point]).Add`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/micro",
+ "hiding": [],
+ "input_id": "realworld/B/micro_2.0.14-1+b6_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b1a1c49ae7774aff5b23ace1cd6cb08f9feb1ba4377dbc7137e96dcd89cef067",
+ "split": "public",
+ "tags": [
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

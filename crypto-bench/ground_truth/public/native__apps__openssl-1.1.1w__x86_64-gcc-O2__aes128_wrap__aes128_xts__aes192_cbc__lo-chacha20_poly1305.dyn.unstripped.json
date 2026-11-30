@@ -17,37 +17,72 @@
    "algorithm": "AES-128-KW",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_128_wrap()",
+   "evidence": "generated source line 43: EVP_aes_128_wrap()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_wrap()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-XTS",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_128_xts()",
+   "evidence": "generated source line 47: EVP_aes_128_xts()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_xts()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-192-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_aes_192_cbc()",
+   "evidence": "generated source line 51: EVP_aes_192_cbc()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_192_cbc()",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   },
   {
    "algorithm": "ChaCha20-Poly1305",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 99: address of EVP_chacha20_poly1305 stored in a volatile sink, never called",
+   "evidence": "generated source line 60: address of EVP_chacha20_poly1305 stored in a volatile sink, never called",
    "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "address of EVP_chacha20_poly1305 stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 60
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/aes128_wrap+aes128_xts+aes192_cbc__lo-chacha20_poly1305",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/aes128_wrap+aes128_xts+aes192_cbc__lo-chacha20_poly1305.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -56,7 +91,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "0890cfc43ce3f173ce13f88d7dbdede9b31b0f3bb8285c7f721019b19aa75741",
+ "sha256": "a55fc409ee72ecb91bf064af04c4507cf586366273504bbd1f25be3872e10c0e",
  "split": "public",
  "stripped": false,
  "tags": [

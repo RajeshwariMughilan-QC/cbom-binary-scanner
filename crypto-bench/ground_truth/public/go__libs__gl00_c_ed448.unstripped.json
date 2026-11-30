@@ -1,0 +1,61 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "go": "go1.26.8",
+  "goarch": "amd64",
+  "goos": "linux",
+  "stripped": false
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates, built and run; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed448",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.go:10: ed448.GenerateKey(",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "ed448.GenerateKey(",
+    "file": "main.go",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "golib/gl00_c_ed448",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "go/libs/gl00_c_ed448.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "github.com/cloudflare/circl",
+   "version": "v1.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bd28a701f498f3f2c52a451d64f7155d0c6690cee4447fd84a363e5839a3ac88",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "amd64",
+  "linux",
+  "static-link",
+  "trimpath",
+  "unstripped"
+ ],
+ "type": "go"
+}

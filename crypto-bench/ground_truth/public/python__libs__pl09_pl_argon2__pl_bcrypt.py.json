@@ -1,0 +1,60 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:7: phash.argon2.hash(",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "phash.argon2.hash(",
+    "file": "app.py",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:8: phash.bcrypt.hash(",
+   "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "phash.bcrypt.hash(",
+    "file": "app.py",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/pl09_pl_argon2+pl_bcrypt",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/libs/pl09_pl_argon2+pl_bcrypt.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "passlib",
+   "version": "1.7.4"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "47fa18d3522a869684d6db80a2a6f9336dea450eb4f77ee9bc2ed532a7b01b59",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

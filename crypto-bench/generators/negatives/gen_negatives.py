@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""No-crypto programs and decoys (spec 5.12).  Runs in WSL.
+"""No-crypto programs and decoys (spec 5.12). Runs in WSL.
 
-Every decoy table is *computed* here from its definition (CRC polynomial, sin(), a seeded PRNG, a Miller-Rabin prime
-search) and written into C source by the script - nothing is typed by hand.  Ground truth: `findings: []` plus
-`must_not_report` naming what a careless detector would report.
+Decoy tables are computed (CRC polynomial, sin(), seeded PRNG, Miller-Rabin
+prime search), never typed. Ground truth: `findings: []` plus
+`must_not_report` listing what a careless detector would report.
 """
 import math
 import os

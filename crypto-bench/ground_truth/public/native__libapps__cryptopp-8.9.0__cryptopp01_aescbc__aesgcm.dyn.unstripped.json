@@ -1,0 +1,72 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:21: CBC_Mode<CryptoPP::AES>::Encryption",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CBC_Mode<CryptoPP::AES>::Encryption",
+    "file": "main.cpp",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:22: GCM<CryptoPP::AES>::Encryption",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCM<CryptoPP::AES>::Encryption",
+    "file": "main.cpp",
+    "line": 22
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/cryptopp/cryptopp01_aescbc+aesgcm",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/cryptopp-8.9.0/cryptopp01_aescbc+aesgcm.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Crypto++",
+   "version": "8.9.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "faee81953df3b8eebf96037431069c8ca7c86c1cce7bcf6196ab05dc3a00bac3",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

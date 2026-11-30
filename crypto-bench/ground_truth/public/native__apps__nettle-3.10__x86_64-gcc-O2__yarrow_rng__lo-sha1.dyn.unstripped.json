@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "yarrow256_init(&c, 0, NULL)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "yarrow256_init(&c, 0, NULL)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -35,6 +49,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: yarrow256_init(&c, 0, NULL)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "yarrow256_init(&c, 0, NULL)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -43,11 +64,25 @@
    "confidence": "certain",
    "evidence": "generated source line 44: address of sha1_init stored in a volatile sink, never called",
    "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of sha1_init stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/nettle-3.10/yarrow_rng__lo-sha1",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/yarrow_rng__lo-sha1.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",
@@ -56,7 +91,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "becbe111890a323f23768a9100fa417d505a2a177a1330ec48f399e7b4d40017",
+ "sha256": "3d2e96c638ccd595d45d482ba32d342b82391fca910ef147437fb7afe369feca",
  "split": "public",
  "stripped": false,
  "tags": [

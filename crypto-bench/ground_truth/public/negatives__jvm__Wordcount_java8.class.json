@@ -5,7 +5,11 @@
  "derivation": "javac 17.0.20.1 --release 8: a program with no cryptography.",
  "findings": [],
  "group": "neg/jvm_Wordcount",
+ "hiding": [],
  "input_id": "negatives/jvm/Wordcount_java8.class",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [],
  "must_not_report": [
   "AES",

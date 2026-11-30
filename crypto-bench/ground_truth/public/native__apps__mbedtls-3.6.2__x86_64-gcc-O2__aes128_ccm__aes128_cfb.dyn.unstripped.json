@@ -17,21 +17,42 @@
    "algorithm": "AES-128-CCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
+   "evidence": "generated source line 36: mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_ccm_setkey(&c, MBEDTLS_CIPHER_ID_AES, K, 128)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-CFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 45: mbedtls_aes_crypt_cfb128(",
+   "evidence": "generated source line 42: mbedtls_aes_crypt_cfb128(",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aes_crypt_cfb128(",
+    "file": "generated source",
+    "line": 42
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/aes128_ccm+aes128_cfb",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

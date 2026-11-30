@@ -34,11 +34,26 @@
    "confidence": "certain",
    "evidence": "generated source line 9: crypto_x25519_public_key(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "crypto_x25519_public_key(",
+    "file": "generated source",
+    "line": 9
+   },
    "usage": "called"
   }
  ],
  "group": "app/monocypher-4.0.2/x25519",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/monocypher-4.0.2/x86_64-gcc-O2/x25519.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Monocypher",

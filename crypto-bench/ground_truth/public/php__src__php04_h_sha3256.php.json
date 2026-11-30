@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA3-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: hash('sha3-256'",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hash('sha3-256'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php04_h_sha3256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php04_h_sha3256.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "70b8d47d7270832cd916ebd6c4f18a58505731d0697d7799e1ccea6a42c3e53c",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

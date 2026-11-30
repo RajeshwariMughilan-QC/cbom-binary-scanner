@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -168,10 +175,17 @@
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -179,18 +193,32 @@
    "algorithm": "secp256k1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_secp256k1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_secp256k1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_secp256k1)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
    },
    "usage": "called"
   },
@@ -198,13 +226,28 @@
    "algorithm": "secp256r1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ec_sign(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 39: ossl_ec_sign(NID_X9_62_prime256v1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/ecdsa_k256+ecdsa_p256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/ecdsa_k256+ecdsa_p256.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -213,7 +256,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "5fbbf36f06deb7ef48b87f63d8628d960953b27420b71b5e8f94c43c9bbca4b9",
+ "sha256": "b19ab246023645445434db4c5b49d173c5262a338bdf5f48c99a3e4c9a1acc1e",
  "split": "public",
  "stripped": false,
  "tags": [

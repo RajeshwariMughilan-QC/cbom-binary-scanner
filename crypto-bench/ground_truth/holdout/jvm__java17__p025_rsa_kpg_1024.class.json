@@ -15,14 +15,27 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: g.initialize(1024)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "g.initialize(1024)",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   }
  ],
  "group": "jvm/p025_rsa_kpg_1024",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/p025_rsa_kpg_1024.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

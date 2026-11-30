@@ -1,0 +1,511 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libnettle8t64 3.10.1-1 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 1b03d4a9cd9c8143...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cmac_des3`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cmac_des3_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cmac_des3_set_key`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_aes128_decrypt_aesni`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_aes128_decrypt_c`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_aes128_encrypt_aesni`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_gcm_aes_decrypt`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_gcm_aes_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_gcm_aes_encrypt`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Blowfish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_blowfish_encround`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_blowfish_initial_ctx`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_blowfish128_set_key`",
+   "family": "Blowfish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CAST5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cast128`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cast128_decrypt`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cast128_encrypt`",
+   "family": "CAST5",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cmac128_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cmac128_init`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_cmac128_set_key`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Camellia",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_camellia_absorb`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_camellia_crypt`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_camellia_invert_key`",
+   "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_chacha_core`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_chacha_crypt`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_chacha_crypt32`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_chacha_poly1305`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_chacha_poly1305_decrypt`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_chacha_poly1305_digest`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_des_check_parity`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_des_decrypt`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_des_encrypt`",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "GOST28147-89",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_gost28147_encrypt_block`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_gost28147_param_CryptoPro_3411`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_gost28147_param_test_3411`",
+   "family": "GOST28147-89",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hkdf_expand`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hkdf_extract`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: function / object `nettle_hkdf_expand` (debug file libnettle8t64-dbgsym (build-id d2b54dceb72e68039814fd0940dded29077d3356))",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_gosthash94`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_gosthash94_digest`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_md5`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_md5_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_md5_set_key`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha1`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha1_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha1_set_key`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha256`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha256_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha256_set_key`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha512`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha512_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha512_set_key`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_md2`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_md2_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_md2_init`",
+   "family": "MD2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_md4`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_md4_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_md4_init`",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_MD5Final`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_MD5Init`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_MD5Update`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_pbkdf2`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_pbkdf2_hmac_gosthash94cp`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_pbkdf2_hmac_sha1`",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_poly1305_block`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_poly1305_blocks`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_poly1305_digest`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_arcfour_crypt`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_arcfour_set_key`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: function / object `nettle_arcfour_crypt` (debug file libnettle8t64-dbgsym (build-id d2b54dceb72e68039814fd0940dded29077d3356))",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_ripemd160_compress`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_ripemd160`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_ripemd160_digest`",
+   "family": "RIPEMD",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_sha1_compress_sha_ni`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_sha1_compress_x86_64`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_balloon_sha1`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha224`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha224_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha224_set_key`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_sha256_compress_n`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_sha256_compress_n_sha_ni`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_sha256_compress_n_x86_64`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_balloon_sha384`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha384`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha384_digest`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_sha512_compress`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_balloon_sha512`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sha512`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha512_224`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha512_224_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha512_224_init`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512/256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha512_256`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha512_256_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha512_256_init`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_224`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_224_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_224_init`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_256`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_256_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_256_init`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_384`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_384_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_384_init`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA3-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_512`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_512_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_sha3_512_init`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: compiled source file `shake128.c` (debug file libnettle8t64-dbgsym)",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: compiled source file `shake256.c` (debug file libnettle8t64-dbgsym)",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM3",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sm3`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sm3_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_sm3_set_key`",
+   "family": "SM3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_gcm_sm4`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_gcm_sm4_decrypt`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_gcm_sm4_digest`",
+   "family": "SM4",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_salsa20_2core`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_salsa20_core`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_salsa20_crypt`",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Serpent",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_serpent128`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_serpent128_set_key`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_serpent192`",
+   "family": "Serpent",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Streebog-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_streebog256`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_streebog256_digest`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_hmac_streebog256_set_key`",
+   "family": "Streebog",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Twofish",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_twofish128`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_twofish128_set_key`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_twofish192`",
+   "family": "Twofish",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "UMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_umac_l2`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_umac_l2_final`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `_nettle_umac_l2_init`",
+   "family": "UMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_blowfish_bcrypt_hash`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: exports `nettle_blowfish_bcrypt_verify`; usr/lib/x86_64-linux-gnu/libnettle.so.8.10: function / object `nettle_blowfish_bcrypt_hash` (debug file libnettle8t64-dbgsym (build-id d2b54dceb72e68039814fd0940dded29077d3356))",
+   "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/nettle",
+ "hiding": [],
+ "input_id": "realworld/C/libnettle8t64_3.10.1-1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1b03d4a9cd9c8143ba50fe6396f36937e901a317d492d179f4596862c1731cfe",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

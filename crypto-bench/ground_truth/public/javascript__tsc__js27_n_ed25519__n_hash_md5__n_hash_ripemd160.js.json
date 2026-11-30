@@ -1,0 +1,70 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "JavaScript compiled by tsc from the TypeScript source; same calls, evidence lines of the compiled file.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: 'ed25519'",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "'ed25519'",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:9: createHash('md5')",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "createHash('md5')",
+    "file": "app.js",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RIPEMD-160",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:10: createHash('ripemd160')",
+   "family": "RIPEMD",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "createHash('ripemd160')",
+    "file": "app.js",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js27_n_ed25519+n_hash_md5+n_hash_ripemd160",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "javascript/tsc/js27_n_ed25519+n_hash_md5+n_hash_ripemd160.js",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "394e8bdee9845b191dbd643cd23e9da719f75afb07d282eec56f891f63559555",
+ "split": "public",
+ "tags": [
+  "compiled-from-typescript"
+ ],
+ "type": "javascript"
+}

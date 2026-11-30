@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:15: PK11_HashBuf(SEC_OID_MD5",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PK11_HashBuf(SEC_OID_MD5",
+    "file": "main.c",
+    "line": 15
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/nss/nss02_md5",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/nss-3.98/nss02_md5.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "NSS",
+   "version": "3.98"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d96d0e32623244fee4111ca3cb4250a6e3b48e59cfba8c573b559b1ab419bebd",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

@@ -1,0 +1,30 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Hand-written Ruby with no cryptography.",
+ "findings": [],
+ "group": "neg/rb_lookalikes",
+ "hiding": [],
+ "input_id": "negatives/ruby/lookalikes.rb",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "CRC32",
+  "RC4",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "ac2c7bd69885e6ab16f13e5c46fee9bc058032a1c0d6860a5efc43ca35e37f6f",
+ "split": "holdout",
+ "tags": [
+  "crc-table",
+  "decoy",
+  "ruby",
+  "weak-prng"
+ ],
+ "type": "negative"
+}

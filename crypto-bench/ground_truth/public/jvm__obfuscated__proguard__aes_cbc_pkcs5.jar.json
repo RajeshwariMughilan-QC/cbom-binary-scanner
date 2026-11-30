@@ -13,15 +13,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java: Cipher.getInstance(\"AES/CBC/PKCS5Padding\") (obfuscated by ProGuard 7.5.0: renaming/shrinking, string constants kept in clear)",
    "family": "AES",
+   "importance": "must_find",
    "params": {
     "mode": "CBC",
     "padding": "PKCS7"
    },
+   "primitive": "block-cipher",
    "usage": "called"
   }
  ],
  "group": "jvm/pg/aes_cbc_pkcs5",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "jvm/obfuscated/proguard/aes_cbc_pkcs5.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

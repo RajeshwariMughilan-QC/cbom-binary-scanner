@@ -1,0 +1,87 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:19: Ed25519_PrivateKey k(rng)",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "Ed25519_PrivateKey k(rng)",
+    "file": "main.cpp",
+    "line": 19
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:20: HashFunction::create(\"MD5\")",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "HashFunction::create(\"MD5\")",
+    "file": "main.cpp",
+    "line": 20
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:21: HashFunction::create(\"SHA-256\")",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "HashFunction::create(\"SHA-256\")",
+    "file": "main.cpp",
+    "line": 21
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/botan/botan03_ed25519+hash_md5+hash_sha256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/botan-3.6.1/botan03_ed25519+hash_md5+hash_sha256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3de25ac8325f45a759c88b9491f326c4fb39b5909d67dd629e8ac926404532f6",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

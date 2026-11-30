@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Builds the pinned crypto libraries (WSL Ubuntu) for the variant matrix and records each library's own
-algorithm listing.  Re-entrant: a variant with <prefix>/.done is skipped.
+"""Build the pinned crypto libraries (WSL) for the variant matrix and record each library's own algorithm listing.
+
+Re-entrant: a variant with `<prefix>/.done` is skipped.
 
     python3 libs.py list                     # show the matrix
     python3 libs.py build [lib ...] [--variants x86_64-gcc-O2,...] [--jobs 8]
 
-Matrix per library (spec 5.1):  arch x compiler x optimisation x hardware-crypto x LTO.
-Variant name:  <arch>-<cc>-<opt>[-nohw][-lto]
-Outputs:       /root/blibs/<lib>/<variant>/{lib,include,bin}  +  selflist.json (the library describing itself)
+Matrix (spec 5.1): arch x compiler x optimisation x hardware crypto x LTO.
+Variant name: `<arch>-<cc>-<opt>[-nohw][-lto]`.
+Output: `/root/blibs/<lib>/<variant>/{lib,include,bin}` plus `selflist.json`.
 """
 import json, os, re, shutil, subprocess, sys, tarfile, time
 from pathlib import Path
@@ -372,6 +373,8 @@ def build_argon2(v, name, prefix, log):
     opt = "OPTTARGET=none" if not v.hw or v.cross else ""
     sh(f"make -j{JOBS} CC='{v.CC}' AR='{v.AR}' OPTTARGET=none CFLAGS='{v.cflags} -fPIC -Iinclude -Isrc -pthread' libs 2>&1 | tail -3 ; ls", src, v, log)
     sh(f"mkdir -p {prefix}/lib {prefix}/include && cp libargon2.a {prefix}/lib/ && (cp libargon2.so* {prefix}/lib/ || true) && cp include/argon2.h {prefix}/include/", src, v, log)
+    # the Makefile installs only libargon2.so.1; without the unversioned link -largon2 silently took the archive (DECISIONS D18/D19)
+    sh(f"cd {prefix}/lib && [ -e libargon2.so.1 ] && ln -sf libargon2.so.1 libargon2.so || true", src, v, log)
     return {"command": "argon2 reference implementation: argon2.h (Argon2d, Argon2i, Argon2id)", "names": ["Argon2d", "Argon2i", "Argon2id"]}
 
 

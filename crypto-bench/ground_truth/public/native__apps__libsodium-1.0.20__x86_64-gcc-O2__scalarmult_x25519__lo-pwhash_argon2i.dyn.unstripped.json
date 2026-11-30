@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_scalarmult_curve25519_base(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "crypto_scalarmult_curve25519_base(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -27,11 +34,25 @@
    "confidence": "certain",
    "evidence": "generated source line 14: address of crypto_pwhash stored in a volatile sink, never called",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "address of crypto_pwhash stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 14
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libsodium-1.0.20/scalarmult_x25519__lo-pwhash_argon2i",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/scalarmult_x25519__lo-pwhash_argon2i.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "546269ca98ccaa8b6be7ad2305071fb98cc9607859f0bf22b528945bc41d0d76",
+ "sha256": "632c4b3477f194c7711d36ec0d1ec23eaade230a989d8aab65e17c15f9f1efff",
  "split": "public",
  "stripped": false,
  "tags": [

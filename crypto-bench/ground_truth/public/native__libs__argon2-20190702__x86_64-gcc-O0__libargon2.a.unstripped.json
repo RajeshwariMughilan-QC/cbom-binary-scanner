@@ -23,6 +23,8 @@
    "confidence": "certain",
    "evidence": "argon2 reference implementation: argon2.h (Argon2d, Argon2i, Argon2id) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -31,6 +33,8 @@
    "confidence": "certain",
    "evidence": "argon2 reference implementation: argon2.h (Argon2d, Argon2i, Argon2id) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   },
   {
@@ -39,11 +43,21 @@
    "confidence": "certain",
    "evidence": "argon2 reference implementation: argon2.h (Argon2d, Argon2i, Argon2id) (library variant x86_64-gcc-O0, selflist.json of the build)",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
    "usage": "present"
   }
  ],
  "group": "lib/argon2-20190702",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/libs/argon2-20190702/x86_64-gcc-O0/libargon2.a.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Argon2 (reference)",

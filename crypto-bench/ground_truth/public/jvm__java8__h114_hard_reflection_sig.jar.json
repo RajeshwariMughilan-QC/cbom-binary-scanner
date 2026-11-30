@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getMethod(\"getInstance\", String.class).invoke(null, \"SHA256withRSA\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "getMethod(\"getInstance\", String.class).invoke(null, \"SHA256withRSA\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -23,14 +30,27 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getMethod(\"getInstance\", String.class).invoke(null, \"SHA256withRSA\")",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "getMethod(\"getInstance\", String.class).invoke(null, \"SHA256withRSA\")",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   }
  ],
  "group": "jvm/h114_hard_reflection_sig",
+ "hiding": [
+  "T4-reflection-dynamic-load"
+ ],
  "input_id": "jvm/java8/h114_hard_reflection_sig.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

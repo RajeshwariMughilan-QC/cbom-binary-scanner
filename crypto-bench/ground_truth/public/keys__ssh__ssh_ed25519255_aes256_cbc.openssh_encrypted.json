@@ -1,0 +1,60 @@
+{
+ "categories": [
+  "ssh-keys"
+ ],
+ "derivation": "Artefact created by `ssh-keygen -t ed25519 -Z aes256-cbc -a 16 -N <pw>` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -t ed25519",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -Z aes256-cbc",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "ssh-keys",
+   "confidence": "certain",
+   "evidence": "ssh-keygen -a 16 (bcrypt_pbkdf, OpenSSH new key format)",
+   "family": "bcrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  }
+ ],
+ "group": "sshkey/ssh_ed25519255_aes256_cbc",
+ "hiding": [],
+ "input_id": "keys/ssh/ssh_ed25519255_aes256_cbc.openssh_encrypted",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1b7f8d007fd3575e6e5d3bd2a85da2e6d94d1287637910298d9e79d3f16cf1b6",
+ "split": "public",
+ "tags": [
+  "encrypted",
+  "openssh-format"
+ ],
+ "type": "key",
+ "weaknesses": [
+  {
+   "id": "ssh-cbc-cipher",
+   "source": "CPNI-957037 / OpenSSH deprecation of CBC ciphers (CVE-2008-5161)"
+  }
+ ]
+}

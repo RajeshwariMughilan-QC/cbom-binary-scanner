@@ -1,0 +1,75 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: OpenSSL::PKey::RSA.new(2048)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "OpenSSL::PKey::RSA.new(2048)",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: OpenSSL::KDF.scrypt(",
+   "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "OpenSSL::KDF.scrypt(",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA3-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: OpenSSL::Digest.new('SHA3-256')",
+   "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "OpenSSL::Digest.new('SHA3-256')",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb19_o_rsa_oaep+o_scrypt+o_sha3",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb19_o_rsa_oaep+o_scrypt+o_sha3.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "632d744186e864c6a5fe977b2ee95a4acb82bcdf65a2332b03e1ec557a4f022d",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

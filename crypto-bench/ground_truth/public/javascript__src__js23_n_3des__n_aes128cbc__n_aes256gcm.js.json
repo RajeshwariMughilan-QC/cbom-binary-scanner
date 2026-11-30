@@ -1,0 +1,74 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:5: 'des-ede3-cbc'",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'des-ede3-cbc'",
+    "file": "app.js",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:6: 'aes-128-cbc'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'aes-128-cbc'",
+    "file": "app.js",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: 'aes-256-gcm'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'aes-256-gcm'",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js23_n_3des+n_aes128cbc+n_aes256gcm",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/src/js23_n_3des+n_aes128cbc+n_aes256gcm.js",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "6034f5f4ea130ad19f8610fadd3a9dc8f68ba78b22bbbfe7138773b87b8a6f95",
+ "split": "public",
+ "tags": [
+  "commonjs",
+  "source-script"
+ ],
+ "type": "javascript"
+}

@@ -32,6 +32,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_box_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -40,6 +48,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 7: crypto_box_keypair(",
    "family": "Salsa",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_box_keypair(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -48,6 +64,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 11: crypto_aead_chacha20poly1305_ietf_encrypt(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_aead_chacha20poly1305_ietf_encrypt(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -56,6 +80,14 @@
    "confidence": "certain",
    "evidence": "file box_x25519+chacha20poly1305_ietf+generichash.static.unstripped inside the archive: generated source line 15: crypto_generichash(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "archive_member": "box_x25519+chacha20poly1305_ietf+generichash.static.unstripped",
+    "code": "crypto_generichash(",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   },
   {
@@ -64,9 +96,11 @@
    "confidence": "certain",
    "evidence": "file rsa2048_sha256.crt inside the archive: generating command: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 2048
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -75,11 +109,17 @@
    "confidence": "certain",
    "evidence": "file rsa2048_sha256.crt inside the archive: signature hash set by `-sha256` in: openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=rsa2048_sha256.bench.example -days 3650 -sha256",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   }
  ],
  "group": "arch/docker-save/save_style",
+ "hiding": [],
  "input_id": "containers/docker/save_style.tar",
+ "layers": [
+  "L4-containers"
+ ],
  "libraries": [
   {
    "name": "libsodium",

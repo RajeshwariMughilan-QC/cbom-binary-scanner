@@ -1,0 +1,601 @@
+[
+ {
+  "generator": "ruby",
+  "group": "rb/rb00_b_bcrypt",
+  "id": "ruby/src/rb00_b_bcrypt.rb",
+  "licences": [
+   "bcrypt (MIT)",
+   "generated"
+  ],
+  "path": "ruby/src/rb00_b_bcrypt.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4ca7397dcadf8244b7375d58ce113876cda15e388fec1dcc183783aac09028c7",
+  "size": 195,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb00_b_bcrypt",
+  "id": "ruby/gem/rb00_b_bcrypt.gem",
+  "licences": [
+   "bcrypt (MIT)",
+   "generated"
+  ],
+  "path": "ruby/gem/rb00_b_bcrypt.gem",
+  "recipe": "generators/ruby/gen_ruby.py (gem build)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ea755fe8d360524bdf72b86f3fd4e52741354c5c4c0c847b9ec4c820c800ce45",
+  "size": 4096,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb01_d_md5+d_rmd160",
+  "id": "ruby/src/rb01_d_md5+d_rmd160.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb01_d_md5+d_rmd160.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e39610a95255414327ae591c1b2b3efa59e42c5738e302ad2661fa96c6614b43",
+  "size": 214,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb02_d_sha1",
+  "id": "ruby/src/rb02_d_sha1.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb02_d_sha1.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "19e91c399c1efd22677060b6847e100568decbee1982e0fcaafb30dbac30112a",
+  "size": 183,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb03_d_sha256+d_sha512+j_es256",
+  "id": "ruby/src/rb03_d_sha256+d_sha512+j_es256.rb",
+  "licences": [
+   "generated",
+   "jwt (MIT)"
+  ],
+  "path": "ruby/src/rb03_d_sha256+d_sha512+j_es256.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c8f04261ccc420365319f660ee5f5959f55bdd60add21da8a675eee1e0efc4f1",
+  "size": 323,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb03_d_sha256+d_sha512+j_es256",
+  "id": "ruby/gem/rb03_d_sha256+d_sha512+j_es256.gem",
+  "licences": [
+   "generated",
+   "jwt (MIT)"
+  ],
+  "path": "ruby/gem/rb03_d_sha256+d_sha512+j_es256.gem",
+  "recipe": "generators/ruby/gen_ruby.py (gem build)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "fb2ce70bb73020065c435e0a4365b6b283f037801998168948236dfde8cec050",
+  "size": 4096,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb04_j_hs256",
+  "id": "ruby/src/rb04_j_hs256.rb",
+  "licences": [
+   "generated",
+   "jwt (MIT)"
+  ],
+  "path": "ruby/src/rb04_j_hs256.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d49b84af91dfe3094ac8fd681673a602d5fca3b593809f925eea8d9b49e71354",
+  "size": 192,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb05_j_rs256+n_aead",
+  "id": "ruby/src/rb05_j_rs256+n_aead.rb",
+  "licences": [
+   "generated",
+   "jwt (MIT)",
+   "rbnacl (MIT)"
+  ],
+  "path": "ruby/src/rb05_j_rs256+n_aead.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "86ae50caff3e489c5056c77841c9289c3fc1f6b848b85a73fa1892fbb7001872",
+  "size": 335,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb05_j_rs256+n_aead",
+  "id": "ruby/gem/rb05_j_rs256+n_aead.gem",
+  "licences": [
+   "generated",
+   "jwt (MIT)",
+   "rbnacl (MIT)"
+  ],
+  "path": "ruby/gem/rb05_j_rs256+n_aead.gem",
+  "recipe": "generators/ruby/gen_ruby.py (gem build)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a43d6fbef1fb6a891aa77162b9a16b1c84f1b52e04c7a6ee8759a4ee89068d18",
+  "size": 4096,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb06_n_argon2",
+  "id": "ruby/src/rb06_n_argon2.rb",
+  "licences": [
+   "generated",
+   "rbnacl (MIT)"
+  ],
+  "path": "ruby/src/rb06_n_argon2.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "18352f0a4e03c53a23bbfe33a1c3c28e61e3bcec394c97b551dae653a8aa2f2c",
+  "size": 220,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb06_n_argon2",
+  "id": "ruby/gem/rb06_n_argon2.gem",
+  "licences": [
+   "generated",
+   "rbnacl (MIT)"
+  ],
+  "path": "ruby/gem/rb06_n_argon2.gem",
+  "recipe": "generators/ruby/gen_ruby.py (gem build)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2b1ba86c51752d255172581cc8990319ef3ba7a38d38d6c148f3aead709d18a2",
+  "size": 4096,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb07_n_blake2b+n_box+n_secretbox",
+  "id": "ruby/src/rb07_n_blake2b+n_box+n_secretbox.rb",
+  "licences": [
+   "generated",
+   "rbnacl (MIT)"
+  ],
+  "path": "ruby/src/rb07_n_blake2b+n_box+n_secretbox.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6c1b7bd4497ba91c67fdd29d7109a8e7ba08738fdaf287427f06a791d489eaac",
+  "size": 278,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb08_n_sha256",
+  "id": "ruby/src/rb08_n_sha256.rb",
+  "licences": [
+   "generated",
+   "rbnacl (MIT)"
+  ],
+  "path": "ruby/src/rb08_n_sha256.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ab884c1fac656384d394070af43bfc35e9255e0cfe8ba347ed6ba0c933dff954",
+  "size": 180,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb09_n_sign+o_aes128cbc",
+  "id": "ruby/src/rb09_n_sign+o_aes128cbc.rb",
+  "licences": [
+   "generated",
+   "rbnacl (MIT)"
+  ],
+  "path": "ruby/src/rb09_n_sign+o_aes128cbc.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "008048ebe3955730ae614e8c3046e15d9936c1128af8c7b6445436146886b5d0",
+  "size": 333,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb10_o_aes256gcm",
+  "id": "ruby/src/rb10_o_aes256gcm.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb10_o_aes256gcm.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "dc7cd5ac2699dd8c6f8184c1cbd4f0a45e7ae804c4a3bfe34e06ee4b3cb865da",
+  "size": 276,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb11_o_chacha20poly1305+o_desede3cbc+o_dh",
+  "id": "ruby/src/rb11_o_chacha20poly1305+o_desede3cbc+o_dh.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb11_o_chacha20poly1305+o_desede3cbc+o_dh.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4d4c336fafda664db7d961b00869b5f560c3f66d27d04cd7e203a0dabe2875b3",
+  "size": 463,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb12_o_digest_md5",
+  "id": "ruby/src/rb12_o_digest_md5.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb12_o_digest_md5.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c3c66624c389908cd6c60532ecb028dd3d19bf027d09a39bb53503826c86f533",
+  "size": 195,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb12_o_digest_md5",
+  "id": "ruby/gem/rb12_o_digest_md5.gem",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/gem/rb12_o_digest_md5.gem",
+  "recipe": "generators/ruby/gen_ruby.py (gem build)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "725cb58205e466ed19a163efd198698a6178136bc4e4af2ad104f0f713603b9b",
+  "size": 4096,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb13_o_digest_sha256+o_digest_sha512",
+  "id": "ruby/src/rb13_o_digest_sha256+o_digest_sha512.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb13_o_digest_sha256+o_digest_sha512.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "916d6d6898708c413c9f3961937ce537357dc134e0f8176457ae0a9190f41823",
+  "size": 242,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb14_o_ecdsa",
+  "id": "ruby/src/rb14_o_ecdsa.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb14_o_ecdsa.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4ff36c39959dfef88dff0938139f077f0f7dd6485de8c12c303df0c1c8ccb801",
+  "size": 217,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb15_o_ed25519+o_hkdf+o_hmac",
+  "id": "ruby/src/rb15_o_ed25519+o_hkdf+o_hmac.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb15_o_ed25519+o_hkdf+o_hmac.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4298c0632e9b21ffb30cc541b2c30d30363a6d7da872188f42293ae2bc91a1e8",
+  "size": 337,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb16_o_mldsa",
+  "id": "ruby/src/rb16_o_mldsa.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb16_o_mldsa.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cd3658ca87795e1f9ef19241e05ac7180c842740b47eb9013cfcb0f80274a436",
+  "size": 211,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb17_o_mlkem+o_pbkdf2",
+  "id": "ruby/src/rb17_o_mlkem+o_pbkdf2.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb17_o_mlkem+o_pbkdf2.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "65444edf4f1981423ef390a7d17e7b4ef50938faf293ad8f88578d1b592e2d77",
+  "size": 293,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb18_o_rsa1024_sign",
+  "id": "ruby/src/rb18_o_rsa1024_sign.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb18_o_rsa1024_sign.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "c2943bb56214b983f7936bbc0187c3616ac0178232eb468745f934311bc643a4",
+  "size": 205,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb18_o_rsa1024_sign",
+  "id": "ruby/gem/rb18_o_rsa1024_sign.gem",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/gem/rb18_o_rsa1024_sign.gem",
+  "recipe": "generators/ruby/gen_ruby.py (gem build)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8a297b248879ab22bff1f84801b884bec55f267a4514e7c3203b8ec003a66050",
+  "size": 4096,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb19_o_rsa_oaep+o_scrypt+o_sha3",
+  "id": "ruby/src/rb19_o_rsa_oaep+o_scrypt+o_sha3.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb19_o_rsa_oaep+o_scrypt+o_sha3.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "632d744186e864c6a5fe977b2ee95a4acb82bcdf65a2332b03e1ec557a4f022d",
+  "size": 387,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb20_o_tls12",
+  "id": "ruby/src/rb20_o_tls12.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb20_o_tls12.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "65420fb8b2a0f71564e18110a4582e9309b0487a13cb2aa1701fc20640f60c85",
+  "size": 239,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/rb21_o_x25519+r_random",
+  "id": "ruby/src/rb21_o_x25519+r_random.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/src/rb21_o_x25519+r_random.rb",
+  "recipe": "generators/ruby/gen_ruby.py (run with Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "28330cd1f4da626de474938caa4c1ad320e9a2759a30e7d7aeab7b7b02737182",
+  "size": 248,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/hiding_ref",
+  "id": "ruby/hiding/t1_plain.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/hiding/t1_plain.rb",
+  "recipe": "generators/ruby/gen_ruby.py (hiding reference app; Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e80549b8abbad03664d47944316d2bb8614e2d0880958940b13d0bb06176d2a6",
+  "size": 577,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/hiding_ref",
+  "id": "ruby/hiding/t2_wrappers.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/hiding/t2_wrappers.rb",
+  "recipe": "generators/ruby/gen_ruby.py (hiding reference app; Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8989486a78aa88c11c20993ec15ec9a0b009e1603f8be2c01561d057ec3c1251",
+  "size": 743,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/hiding_ref",
+  "id": "ruby/hiding/t3_config.gem",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/hiding/t3_config.gem",
+  "recipe": "generators/ruby/gen_ruby.py (hiding reference app; Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bc95fef506d00fc543ca8476179cf7b6e84d093a178113f441763a46f10874ef",
+  "size": 4608,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/hiding_ref",
+  "id": "ruby/hiding/t4_const_get.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/hiding/t4_const_get.rb",
+  "recipe": "generators/ruby/gen_ruby.py (hiding reference app; Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b927520be192861adbf88abb75805a199c8ef883ec6b430ed1ce238ab72c5195",
+  "size": 772,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/hiding_ref",
+  "id": "ruby/hiding/t5_base64_names.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/hiding/t5_base64_names.rb",
+  "recipe": "generators/ruby/gen_ruby.py (hiding reference app; Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4b25bc8f9d672b2cea796b3f769254de55474c7ef29b69f2147e6dda77e3e839",
+  "size": 618,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/hiding_ref",
+  "id": "ruby/hiding/t6_obfuscated.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/hiding/t6_obfuscated.rb",
+  "recipe": "generators/ruby/gen_ruby.py (hiding reference app; Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "7cc5a16e06c3e54411212015024797aa1a11bcdb4bb814790f981c8ebbd39085",
+  "size": 763,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/hiding_ref",
+  "id": "ruby/hiding/t8_app.gem",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/hiding/t8_app.gem",
+  "recipe": "generators/ruby/gen_ruby.py (hiding reference app; Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4d8eaf0a9b9ae262cfddd141a9c3e24078015843ca5075edff152e4e65744dec",
+  "size": 4608,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "rb/hiding_ref",
+  "id": "ruby/hiding/t12_obfuscated.gem",
+  "licences": [
+   "generated"
+  ],
+  "path": "ruby/hiding/t12_obfuscated.gem",
+  "recipe": "generators/ruby/gen_ruby.py (hiding reference app; Ruby 3.3.13 OpenSSL 3.5.7 9 Jun 2026)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "9def014de3ed94cadb62d8bfaa73faae729e2b14a529d25be01d85ef68541a9e",
+  "size": 4608,
+  "type": "ruby"
+ },
+ {
+  "generator": "ruby",
+  "group": "neg/rb_hello_world",
+  "id": "negatives/ruby/hello_world.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/ruby/hello_world.rb",
+  "recipe": "generators/ruby/gen_ruby.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "5585ce52c4d777c4f84a8f0276dcadc8499e5d6fcacf90e5d7826896d7edc810",
+  "size": 20,
+  "type": "negative"
+ },
+ {
+  "generator": "ruby",
+  "group": "neg/rb_strings_only",
+  "id": "negatives/ruby/strings_only.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/ruby/strings_only.rb",
+  "recipe": "generators/ruby/gen_ruby.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "39e2e0e0f47aed762cc7c8aa44ef419db393fd7e1c06bbd4ea345eecb76e3b5d",
+  "size": 246,
+  "type": "negative"
+ },
+ {
+  "generator": "ruby",
+  "group": "neg/rb_lookalikes",
+  "id": "negatives/ruby/lookalikes.rb",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/ruby/lookalikes.rb",
+  "recipe": "generators/ruby/gen_ruby.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ac2c7bd69885e6ab16f13e5c46fee9bc058032a1c0d6860a5efc43ca35e37f6f",
+  "size": 197,
+  "type": "negative"
+ }
+]

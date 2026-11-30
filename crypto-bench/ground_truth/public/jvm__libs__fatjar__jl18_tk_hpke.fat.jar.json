@@ -1,0 +1,132 @@
+{
+ "also_present": [
+  "AES",
+  "AES-128",
+  "AES-192",
+  "AES-256",
+  "AES-SIV",
+  "Blum-Blum-Shub",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "ECDH",
+  "ECDSA",
+  "Ed25519",
+  "Ed448",
+  "EdDSA",
+  "Fortuna",
+  "HKDF",
+  "HMAC",
+  "HPKE",
+  "OS-RNG",
+  "RSA",
+  "SHA-2",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHA1PRNG",
+  "SecureRandom",
+  "X25519",
+  "X448",
+  "XChaCha",
+  "XChaCha20",
+  "XChaCha20-Poly1305",
+  "XDH",
+  "Yarrow"
+ ],
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line. The libraries are inside the jar: their other algorithms are present, not scored.",
+ "findings": [
+  {
+   "algorithm": "HPKE",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: KeyTemplates.get(\"DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM\")",
+   "family": "HPKE",
+   "importance": "must_find",
+   "primitive": "pke",
+   "source_location": {
+    "code": "KeyTemplates.get(\"DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM\")",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: KeyTemplates.get(\"DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM\")",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "KeyTemplates.get(\"DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM\")",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: KeyTemplates.get(\"DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM\")",
+   "family": "HKDF",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "KeyTemplates.get(\"DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM\")",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: KeyTemplates.get(\"DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM\")",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "KeyTemplates.get(\"DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM\")",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl18_tk_hpke",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "jvm/libs/fatjar/jl18_tk_hpke.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "Tink",
+   "version": "1.15.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "53b102f78fe6b359fadf263bb91ebb98db730f8c51e095ad506979da46c5d3b0",
+ "split": "public",
+ "tags": [
+  "fatjar",
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

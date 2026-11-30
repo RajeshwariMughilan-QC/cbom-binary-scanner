@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: chacha_poly1305_set_key(&c, K)",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "chacha_poly1305_set_key(&c, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -27,14 +34,28 @@
    "confidence": "certain",
    "evidence": "generated source line 41: cmac_aes128_set_key(&c, K)",
    "family": "CMAC",
+   "importance": "must_find",
    "params": {
     "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "cmac_aes128_set_key(&c, K)",
+    "file": "generated source",
+    "line": 41
    },
    "usage": "called"
   }
  ],
  "group": "app/nettle-3.10/chacha20_poly1305+cmac_aes128",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/chacha20_poly1305+cmac_aes128.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",

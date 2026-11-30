@@ -1,0 +1,76 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: OpenSSL::Cipher.new('chacha20-poly1305')",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "OpenSSL::Cipher.new('chacha20-poly1305')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "3DES",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: OpenSSL::Cipher.new('des-ede3-cbc')",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "OpenSSL::Cipher.new('des-ede3-cbc')",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "DH",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: 'group' => 'ffdhe2048'",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "ffdhe2048"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "'group' => 'ffdhe2048'",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb11_o_chacha20poly1305+o_desede3cbc+o_dh",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb11_o_chacha20poly1305+o_desede3cbc+o_dh.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4d4c336fafda664db7d961b00869b5f560c3f66d27d04cd7e203a0dabe2875b3",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

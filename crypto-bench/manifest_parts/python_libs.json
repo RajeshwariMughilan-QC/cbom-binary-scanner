@@ -1,0 +1,383 @@
+[
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl00_cr_dh_modp2048",
+  "id": "python/libs/pl00_cr_dh_modp2048.py",
+  "licences": [
+   "cryptography (Apache-2.0 OR BSD-3-Clause)",
+   "generated"
+  ],
+  "path": "python/libs/pl00_cr_dh_modp2048.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2ceb6c955f1e244622e1c7e8f614b6c7259f9878d19789236266045d135fff68",
+  "size": 836,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl01_cx_aesgcm+cx_sha3",
+  "id": "python/libs/pl01_cx_aesgcm+cx_sha3.py",
+  "licences": [
+   "generated",
+   "pycryptodomex (BSD-2-Clause / Public Domain)"
+  ],
+  "path": "python/libs/pl01_cx_aesgcm+cx_sha3.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d9cc6304538ddd8864c3811b4068bfe62fa631dcc7f740d215d057ba8c5430e0",
+  "size": 378,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl02_gpg_keyinput",
+  "id": "python/libs/pl02_gpg_keyinput.py",
+  "licences": [
+   "generated",
+   "python-gnupg (BSD-3-Clause)"
+  ],
+  "path": "python/libs/pl02_gpg_keyinput.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6edb5005f894bd4218396fee15f462f4a9ca51192565fb65c31d7cf86034744f",
+  "size": 331,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl03_gpg_symmetric+jc_ec+jc_jwe",
+  "id": "python/libs/pl03_gpg_symmetric+jc_ec+jc_jwe.py",
+  "licences": [
+   "generated",
+   "jwcrypto (LGPL-3.0-or-later)",
+   "python-gnupg (BSD-3-Clause)"
+  ],
+  "path": "python/libs/pl03_gpg_symmetric+jc_ec+jc_jwe.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "376171dd0f599ad97827e3356930d27490e2e6bc07e40ad9c3c5193983cea049",
+  "size": 561,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl04_jc_jws",
+  "id": "python/libs/pl04_jc_jws.py",
+  "licences": [
+   "generated",
+   "jwcrypto (LGPL-3.0-or-later)"
+  ],
+  "path": "python/libs/pl04_jc_jws.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "92057f3b369777e092ad2ee8f6d4911bdfee6aa78c19cc3a5d8962c4885648a6",
+  "size": 338,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl05_jc_rsa+jwt_eddsa",
+  "id": "python/libs/pl05_jc_rsa+jwt_eddsa.py",
+  "licences": [
+   "PyJWT (MIT)",
+   "cryptography (Apache-2.0 OR BSD-3-Clause)",
+   "generated",
+   "jwcrypto (LGPL-3.0-or-later)"
+  ],
+  "path": "python/libs/pl05_jc_rsa+jwt_eddsa.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cba91b524220d71e238d01d127a9007bb8dfb7788fef8143c7b5975124661f4e",
+  "size": 498,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl06_jwt_es256",
+  "id": "python/libs/pl06_jwt_es256.py",
+  "licences": [
+   "PyJWT (MIT)",
+   "cryptography (Apache-2.0 OR BSD-3-Clause)",
+   "generated"
+  ],
+  "path": "python/libs/pl06_jwt_es256.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "22c58ebd1dbaadd797d88aec3bf5d978e83ace2c6999ac6e9ed676e806f4b04c",
+  "size": 423,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl07_jwt_hs256+jwt_rs256+oqs_mldsa",
+  "id": "python/libs/pl07_jwt_hs256+jwt_rs256+oqs_mldsa.py",
+  "licences": [
+   "PyJWT (MIT)",
+   "cryptography (Apache-2.0 OR BSD-3-Clause)",
+   "generated",
+   "liboqs-python (MIT)"
+  ],
+  "path": "python/libs/pl07_jwt_hs256+jwt_rs256+oqs_mldsa.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1c1a97efc57b595e30a0ecffacb6e260a25df41b9f2f44336e12901224784cca",
+  "size": 582,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl08_oqs_mlkem",
+  "id": "python/libs/pl08_oqs_mlkem.py",
+  "licences": [
+   "generated",
+   "liboqs-python (MIT)"
+  ],
+  "path": "python/libs/pl08_oqs_mlkem.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ec2560741cc89aca18716fa6fb7f35a45e3f102c231330a89d522603f0d83ea1",
+  "size": 289,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl09_pl_argon2+pl_bcrypt",
+  "id": "python/libs/pl09_pl_argon2+pl_bcrypt.py",
+  "licences": [
+   "generated",
+   "passlib (BSD-3-Clause)"
+  ],
+  "path": "python/libs/pl09_pl_argon2+pl_bcrypt.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "47fa18d3522a869684d6db80a2a6f9336dea450eb4f77ee9bc2ed532a7b01b59",
+  "size": 287,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl10_pl_md5crypt",
+  "id": "python/libs/pl10_pl_md5crypt.py",
+  "licences": [
+   "generated",
+   "passlib (BSD-3-Clause)"
+  ],
+  "path": "python/libs/pl10_pl_md5crypt.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "894696ae16eefcb910829ab280734c6c0506f0914a13d2dd8519489825dc5797",
+  "size": 262,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl11_pl_pbkdf2+pl_sha512crypt+pm_ecdsa",
+  "id": "python/libs/pl11_pl_pbkdf2+pl_sha512crypt+pm_ecdsa.py",
+  "licences": [
+   "cryptography (Apache-2.0 OR BSD-3-Clause)",
+   "generated",
+   "paramiko (LGPL-2.1-or-later)",
+   "passlib (BSD-3-Clause)"
+  ],
+  "path": "python/libs/pl11_pl_pbkdf2+pl_sha512crypt+pm_ecdsa.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e291871f71385781f699c236c13e5e0b6f4ea1698eeaa8b4f534e2a43a9f9eef",
+  "size": 499,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/pl12_pm_rsa",
+  "id": "python/libs/pl12_pm_rsa.py",
+  "licences": [
+   "generated",
+   "paramiko (LGPL-2.1-or-later)"
+  ],
+  "path": "python/libs/pl12_pm_rsa.py",
+  "recipe": "generators/python/gen_python_libs.py (Python 3.12.3; run before emission)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "ce8f4adc826a1c896b8b7a793d7ea545c645e37c7bc293bac44c4af3b6ec1010",
+  "size": 248,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t1_plain.py",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t1_plain.py",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "27d33dd5ad3659f8521add3eca5d44163e7623322b5484bd0ffcdca9a19c1cc9",
+  "size": 899,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t2_wrappers.py",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t2_wrappers.py",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "32c4cc10fa1e5cc86f61cec708ae81ff0c0c66d76120cc5e0bdf50d0438b5cbb",
+  "size": 1124,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t3_config.pyz",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t3_config.pyz",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8d6c60af5f11f10f495d7f36b7025e01fba08a96b0f7dd26fdf8d3598145b45a",
+  "size": 1697,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t4_importlib.py",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t4_importlib.py",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "2adc07791458755655f021e0dc4b98673a8e4a4dff1b443c5f8ac5f28fcbefde",
+  "size": 1210,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t5_base64_names.py",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t5_base64_names.py",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "3af2c51c552619e5446e0517e6082a7937495f262a5b152f77ef22a718cf40d4",
+  "size": 1017,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t6_obfuscated.py",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t6_obfuscated.py",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "8799d1bc889d647946a3bdeac431dd9ab51f8940ca87a31e48d9494b53f06dd6",
+  "size": 868,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t8_app.pyz",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t8_app.pyz",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a6bcdc549fe9010f0c5d1c9cf0d5344481347742dc83bc9140e8b875eb2f1e96",
+  "size": 1164,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t10_c_extension.so",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t10_c_extension.so",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "bc39773143a41fe729328b57b6ca80f1fa81dc8e150e2315682855e1fc1e878b",
+  "size": 16336,
+  "type": "small-app"
+ },
+ {
+  "generator": "python_libs",
+  "group": "pylib/hiding_ref",
+  "id": "python/hiding/t12_obfuscated.pyz",
+  "licences": [
+   "generated"
+  ],
+  "path": "python/hiding/t12_obfuscated.pyz",
+  "recipe": "generators/python/gen_python_libs.py (hiding reference app; Python 3.12.3)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f8017cc507b04009082c2b0853ee9120cab84873c2bffc231df20a3ae4822c37",
+  "size": 1133,
+  "type": "python"
+ },
+ {
+  "generator": "python_libs",
+  "group": "neg/pylib_strings_only",
+  "id": "negatives/python/strings_only.py",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/python/strings_only.py",
+  "recipe": "generators/python/gen_python_libs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0edbe23ddc73fe6c0a3ad54168cea13b07e94db318b0cb3e4dd198e4d3767f3f",
+  "size": 172,
+  "type": "negative"
+ },
+ {
+  "generator": "python_libs",
+  "group": "neg/pylib_lookalikes",
+  "id": "negatives/python/lookalikes.py",
+  "licences": [
+   "generated"
+  ],
+  "path": "negatives/python/lookalikes.py",
+  "recipe": "generators/python/gen_python_libs.py",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "813048110e9b008cb73d729a78703fe8834d2c7b725d9bc6f2ef5fafd2fe685c",
+  "size": 213,
+  "type": "negative"
+ }
+]

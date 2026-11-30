@@ -17,10 +17,17 @@
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "evidence": "generated source line 36: mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 36
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "evidence": "generated source line 36: mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 43: mbedtls_md_info_from_type(MBEDTLS_MD_SHA512)",
+   "evidence": "generated source line 40: mbedtls_md_info_from_type(MBEDTLS_MD_SHA512)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "mbedtls_md_info_from_type(MBEDTLS_MD_SHA512)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -47,13 +68,28 @@
    "algorithm": "SHA-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 43: mbedtls_md_info_from_type(MBEDTLS_MD_SHA512)",
+   "evidence": "generated source line 40: mbedtls_md_info_from_type(MBEDTLS_MD_SHA512)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_md_info_from_type(MBEDTLS_MD_SHA512)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/hmac_sha256+hmac_sha512",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hmac_sha256+hmac_sha512.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",

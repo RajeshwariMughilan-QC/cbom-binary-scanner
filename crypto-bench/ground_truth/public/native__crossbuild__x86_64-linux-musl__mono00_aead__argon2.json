@@ -1,0 +1,89 @@
+{
+ "also_present": [
+  "Argon2d",
+  "Argon2i",
+  "Argon2id",
+  "BLAKE2b",
+  "ChaCha20",
+  "EdDSA",
+  "Poly1305",
+  "X25519",
+  "XChaCha20",
+  "XChaCha20-Poly1305"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "compiler": "zig cc 0.13.0",
+  "link": "static",
+  "opt": "O2",
+  "target": "x86_64-linux-musl"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates; Monocypher compiled from its pinned source into the binary (its own listing is present, not scored); each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "XChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: crypto_aead_lock(",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "crypto_aead_lock(",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:10: CRYPTO_ARGON2_ID",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "CRYPTO_ARGON2_ID",
+    "file": "main.c",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "cross/mono00_aead+argon2",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "native/crossbuild/x86_64-linux-musl/mono00_aead+argon2",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Monocypher",
+   "version": "4.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "62b2c574dde15d7b684a3553f4be05efc33e056c78e4382ab58cbae7d412563b",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "linux",
+  "static-link",
+  "unstripped",
+  "zig"
+ ],
+ "type": "native-elf"
+}

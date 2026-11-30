@@ -17,18 +17,32 @@
    "algorithm": "AES-256-CTR",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_256_ctr()",
+   "evidence": "generated source line 43: EVP_aes_256_ctr()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_ctr()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "evidence": "generated source line 50: address of ECDSA_do_sign stored in a volatile sink, never called",
    "family": "ECDSA",
+   "importance": "should_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
    },
    "usage": "linked_only"
   },
@@ -36,13 +50,27 @@
    "algorithm": "secp384r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "evidence": "generated source line 50: address of ECDSA_do_sign stored in a volatile sink, never called",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/aes256_ctr__lo-ecdsa_p384",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/aes256_ctr__lo-ecdsa_p384.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -51,7 +79,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "8f6417da63e5bb2d889c71e3e01a068dc79fe1d71ae348b8b7e203fe255a0569",
+ "sha256": "39771128af4b6108ebdfb0e18d60e18a78de80ca6e1eaddc4bf1820236ca7c10",
  "split": "public",
  "stripped": false,
  "tags": [

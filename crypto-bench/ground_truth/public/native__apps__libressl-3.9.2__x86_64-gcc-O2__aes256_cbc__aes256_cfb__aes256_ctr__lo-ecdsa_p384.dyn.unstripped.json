@@ -1,0 +1,123 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against LibreSSL 3.9.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_aes_256_cbc()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: EVP_aes_256_cfb128()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_cfb128()",
+    "file": "generated source",
+    "line": 47
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 51: EVP_aes_256_ctr()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_ctr()",
+    "file": "generated source",
+    "line": 51
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 60: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "params": {
+    "curve": "secp384r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 60
+   },
+   "usage": "linked_only"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 60: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 60
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/libressl-3.9.2/aes256_cbc+aes256_cfb+aes256_ctr__lo-ecdsa_p384",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/aes256_cbc+aes256_cfb+aes256_ctr__lo-ecdsa_p384.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "LibreSSL",
+   "version": "3.9.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bb946194d59831785da0b6ffb8b8fef922b42f8e9d9b70e9cf3a53e7b775879e",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

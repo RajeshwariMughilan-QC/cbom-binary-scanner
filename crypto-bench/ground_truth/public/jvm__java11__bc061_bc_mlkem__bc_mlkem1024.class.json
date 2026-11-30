@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:5: MLKEMParameters.ml_kem_768",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "MLKEMParameters.ml_kem_768",
+    "file": "BenchApp.java",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:8: MLKEMParameters.ml_kem_1024",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "MLKEMParameters.ml_kem_1024",
+    "file": "BenchApp.java",
+    "line": 8
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc061_bc_mlkem+bc_mlkem1024",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java11/bc061_bc_mlkem+bc_mlkem1024.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

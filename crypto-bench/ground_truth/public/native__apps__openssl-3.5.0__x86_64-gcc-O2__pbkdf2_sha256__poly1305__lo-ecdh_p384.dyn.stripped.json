@@ -17,10 +17,17 @@
    "algorithm": "PBKDF2",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC(",
+   "evidence": "generated source line 31: PKCS5_PBKDF2_HMAC(",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC(",
+    "file": "generated source",
+    "line": 31
    },
    "usage": "called"
   },
@@ -28,26 +35,47 @@
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: PKCS5_PBKDF2_HMAC(",
+   "evidence": "generated source line 31: PKCS5_PBKDF2_HMAC(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PKCS5_PBKDF2_HMAC(",
+    "file": "generated source",
+    "line": 31
+   },
    "usage": "called"
   },
   {
    "algorithm": "Poly1305",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_PKEY_POLY1305",
+   "evidence": "generated source line 35: EVP_PKEY_POLY1305",
    "family": "Poly1305",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "EVP_PKEY_POLY1305",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDH",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 95: address of ECDH_compute_key stored in a volatile sink, never called",
+   "evidence": "generated source line 44: address of ECDH_compute_key stored in a volatile sink, never called",
    "family": "ECDH",
+   "importance": "should_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "address of ECDH_compute_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "linked_only"
   },
@@ -55,13 +83,28 @@
    "algorithm": "secp384r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 95: address of ECDH_compute_key stored in a volatile sink, never called",
+   "evidence": "generated source line 44: address of ECDH_compute_key stored in a volatile sink, never called",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDH_compute_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.5.0/pbkdf2_sha256+poly1305__lo-ecdh_p384",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/pbkdf2_sha256+poly1305__lo-ecdh_p384.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -70,7 +113,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "94b53c03cac5b43a9e7ec202d63a284adb62642118402e2646da91ba089534d0",
+ "sha256": "1c73faaa39afcdba6bdc356d47312daf3dfb1ab4ddcf8db3858e36cc08ad5bca",
  "split": "public",
  "stripped": true,
  "tags": [

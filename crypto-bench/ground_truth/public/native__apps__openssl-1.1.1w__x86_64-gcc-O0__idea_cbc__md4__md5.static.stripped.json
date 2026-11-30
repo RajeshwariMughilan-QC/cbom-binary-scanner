@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -166,29 +173,59 @@
    "algorithm": "IDEA-CBC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_idea_cbc()",
+   "evidence": "generated source line 52: EVP_idea_cbc()",
    "family": "IDEA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_idea_cbc()",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "called"
   },
   {
    "algorithm": "MD4",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_md4()",
+   "evidence": "generated source line 56: EVP_md4()",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md4()",
+    "file": "generated source",
+    "line": 56
+   },
    "usage": "called"
   },
   {
    "algorithm": "MD5",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_md5()",
+   "evidence": "generated source line 60: EVP_md5()",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md5()",
+    "file": "generated source",
+    "line": 60
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/idea_cbc+md4+md5",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/idea_cbc+md4+md5.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -197,7 +234,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "8818e2c73be629ef2de770579c8eb4013b6d657d25effba994229e34e88c3809",
+ "sha256": "d9f29293a1b10f19d1740b863993270fdce74ed827c931cdfadacdd77aeeed35",
  "split": "public",
  "stripped": true,
  "tags": [

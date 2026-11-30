@@ -1,0 +1,91 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: generate_key('ED25519')",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "generate_key('ED25519')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: OpenSSL::KDF.hkdf(",
+   "family": "HKDF",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "OpenSSL::KDF.hkdf(",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: OpenSSL::KDF.hkdf(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "OpenSSL::KDF.hkdf(",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: OpenSSL::HMAC.hexdigest('SHA256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "OpenSSL::HMAC.hexdigest('SHA256'",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb15_o_ed25519+o_hkdf+o_hmac",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb15_o_ed25519+o_hkdf+o_hmac.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4298c0632e9b21ffb30cc541b2c30d30363a6d7da872188f42293ae2bc91a1e8",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

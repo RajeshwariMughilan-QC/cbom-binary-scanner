@@ -17,29 +17,57 @@
    "algorithm": "Camellia-256-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_camellia_256_cbc()",
+   "evidence": "generated source line 43: EVP_camellia_256_cbc()",
    "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_camellia_256_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "CAST5-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_cast5_cbc()",
+   "evidence": "generated source line 47: EVP_cast5_cbc()",
    "family": "CAST5",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_cast5_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "ChaCha20-Poly1305",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_chacha20_poly1305()",
+   "evidence": "generated source line 51: EVP_chacha20_poly1305()",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "EVP_chacha20_poly1305()",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/camellia256_cbc+cast5_cbc+chacha20_poly1305",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/camellia256_cbc+cast5_cbc+chacha20_poly1305.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -48,7 +76,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "f045a4be73f05df4e3b955b263de4ee1346941eeb985aa38887f3b0ae4144e52",
+ "sha256": "4fc3eeb8043a7dc8832925ef29a3bef9ec49e1bbd59e4ca108b1f0dacda6e2fd",
  "split": "public",
  "stripped": false,
  "tags": [

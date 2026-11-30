@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: new AesCcm(new byte[16])",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new AesCcm(new byte[16])",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n00_aes_ccm",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
  "input_id": "dotnet/net8.0/n00_aes_ccm.singlefile.exe",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

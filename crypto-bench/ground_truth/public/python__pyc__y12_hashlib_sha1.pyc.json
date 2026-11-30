@@ -10,11 +10,24 @@
    "confidence": "certain",
    "evidence": "app.py:5: hashlib.sha1(b\"x\")",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hashlib.sha1(b\"x\")",
+    "file": "app.py",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "py/y12_hashlib_sha1",
+ "hiding": [
+  "T9-compiled-only"
+ ],
  "input_id": "python/pyc/y12_hashlib_sha1.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

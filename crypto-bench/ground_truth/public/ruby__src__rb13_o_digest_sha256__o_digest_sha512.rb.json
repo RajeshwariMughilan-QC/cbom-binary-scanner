@@ -1,0 +1,55 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: OpenSSL::Digest.new('SHA256')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "OpenSSL::Digest.new('SHA256')",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:6: OpenSSL::Digest.new('SHA512')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "OpenSSL::Digest.new('SHA512')",
+    "file": "app.rb",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb13_o_digest_sha256+o_digest_sha512",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb13_o_digest_sha256+o_digest_sha512.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "916d6d6898708c413c9f3961937ce537357dc134e0f8176457ae0a9190f41823",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

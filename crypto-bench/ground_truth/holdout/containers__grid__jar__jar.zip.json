@@ -1,0 +1,68 @@
+{
+ "categories": [
+  "containers",
+  "jvm-api"
+ ],
+ "derivation": "zip holding the jar input. Built by generators/archives/gen_archives_grid.py around jl01_cc_aesctr+j4_es256.jar; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "file jl01_cc_aesctr+j4_es256.jar inside the archive: BenchApp.java:15: getCipherInstance(\"AES/CTR/NoPadding\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "file jl01_cc_aesctr+j4_es256.jar inside the archive: BenchApp.java:16: EllipticCurves.P256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "file jl01_cc_aesctr+j4_es256.jar inside the archive: BenchApp.java:16: EllipticCurves.P256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/zip/jar",
+ "hiding": [],
+ "input_id": "containers/grid/jar/jar.zip",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "Apache Commons Crypto",
+   "version": "1.2.0"
+  },
+  {
+   "name": "jose4j",
+   "version": "0.9.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b96036c38cf580d578386b59c46d45aebc8a863a62ec285be6e861ff02cf66a1",
+ "split": "holdout",
+ "tags": [
+  "archive",
+  "compressed",
+  "zip"
+ ],
+ "type": "container"
+}

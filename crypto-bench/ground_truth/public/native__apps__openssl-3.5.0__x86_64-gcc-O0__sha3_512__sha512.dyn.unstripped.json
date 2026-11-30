@@ -17,21 +17,42 @@
    "algorithm": "SHA3-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha3_512()",
+   "evidence": "generated source line 40: EVP_sha3_512()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha3_512()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_sha512()",
+   "evidence": "generated source line 44: EVP_sha512()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/sha3_512+sha512",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O0/sha3_512+sha512.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "740a1fdbfb732be69a8e00a23255d47fa8e8af588a2afdd4b2a186a2f7b7f5f4",
+ "sha256": "c30339fe37a2569d773edda4a8fe8019eaeea548668bca1244eba751e339d074",
  "split": "public",
  "stripped": false,
  "tags": [

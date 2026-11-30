@@ -1,0 +1,66 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:11: SecurityAlgorithms.RsaSha256",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 2048,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "SecurityAlgorithms.RsaSha256",
+    "file": "Program.cs",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:11: SecurityAlgorithms.RsaSha256",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "SecurityAlgorithms.RsaSha256",
+    "file": "Program.cs",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl10_jwt_rs256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl10_jwt_rs256.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "System.IdentityModel.Tokens.Jwt",
+   "version": "8.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2f2d41a84c878f287876a49794243f4bc51a9c0652abe4d1a2e2aee93a46e0cd",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 39: mbedtls_sha512(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_sha512(",
+    "file": "generated source",
+    "line": 39
+   },
    "usage": "called"
   },
   {
@@ -27,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 44: mbedtls_ssl_conf_min_tls_version(&c, MBEDTLS_SSL_VERSION_TLS1_2)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "mbedtls_ssl_conf_min_tls_version(&c, MBEDTLS_SSL_VERSION_TLS1_2)",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
@@ -35,6 +49,13 @@
    "confidence": "certain",
    "evidence": "generated source line 49: mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
+    "file": "generated source",
+    "line": 49
+   },
    "usage": "called"
   },
   {
@@ -43,6 +64,13 @@
    "confidence": "certain",
    "evidence": "generated source line 49: mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
    "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_ecp_group_load(&g, MBEDTLS_ECP_DP_CURVE25519)",
+    "file": "generated source",
+    "line": 49
+   },
    "usage": "called"
   },
   {
@@ -51,11 +79,25 @@
    "confidence": "certain",
    "evidence": "generated source line 58: address of mbedtls_ssl_config_defaults stored in a volatile sink, never called",
    "family": "Protocol",
+   "importance": "should_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "address of mbedtls_ssl_config_defaults stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 58
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/mbedtls-3.6.2/sha512+tls12_client+x25519__lo-dtls_client",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/sha512+tls12_client+x25519__lo-dtls_client.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -64,7 +106,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "c57406e711f0df7eca907fb5f238243ba2e63525c97395465489b04825b2d4b5",
+ "sha256": "e7a798b89503ed308b2452a0715323c69062511b261933028789508e4ce83b64",
  "split": "public",
  "stripped": false,
  "tags": [

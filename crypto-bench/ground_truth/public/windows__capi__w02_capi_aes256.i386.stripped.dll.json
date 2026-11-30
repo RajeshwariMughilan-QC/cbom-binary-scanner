@@ -17,11 +17,26 @@
    "confidence": "certain",
    "evidence": "source line 4: CALG_AES_256",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CALG_AES_256",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w02_capi_aes256",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "windows/capi/w02_capi_aes256.i386.stripped.dll",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

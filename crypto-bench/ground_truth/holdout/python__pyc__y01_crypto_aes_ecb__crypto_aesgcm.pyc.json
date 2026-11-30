@@ -1,0 +1,63 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: modes.ECB()",
+   "family": "AES",
+   "importance": "must_find",
+   "params": {
+    "mode": "ECB"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "modes.ECB()",
+    "file": "app.py",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:6: AESGCM.generate_key(bit_length=256)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "AESGCM.generate_key(bit_length=256)",
+    "file": "app.py",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y01_crypto_aes_ecb+crypto_aesgcm",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "python/pyc/y01_crypto_aes_ecb+crypto_aesgcm.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "a13b5f033c4c62470eadb2396b44e6144c0db7ce4474624ccc05075de6ec5bf4",
+ "split": "holdout",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

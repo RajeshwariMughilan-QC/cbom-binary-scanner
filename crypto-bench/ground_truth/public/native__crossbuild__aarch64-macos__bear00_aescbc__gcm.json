@@ -1,0 +1,104 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-CCM",
+  "AES-GCM",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "DES",
+  "ECDH",
+  "ECDSA",
+  "HKDF",
+  "HMAC",
+  "HMAC-DRBG",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-384",
+  "SHA-512",
+  "TLS-PRF",
+  "X25519",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "arch": "aarch64",
+ "build": {
+  "compiler": "zig cc 0.13.0",
+  "link": "static",
+  "opt": "O2",
+  "target": "aarch64-macos"
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates; BearSSL compiled from its pinned source into the binary (its own listing is present, not scored); each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:8: br_aes_ct_cbcenc_init(&k, key, 16)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "br_aes_ct_cbcenc_init(&k, key, 16)",
+    "file": "main.c",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: br_gcm_init(",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "br_gcm_init(",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "cross/bear00_aescbc+gcm",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "native/crossbuild/aarch64-macos/bear00_aescbc+gcm",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "BearSSL",
+   "version": "0.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9129577c9e08b0a092ffe4adac375093062e34d569cd1be66a5fbdbeb0ed3675",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "macos",
+  "static-link",
+  "unstripped",
+  "zig"
+ ],
+ "type": "native-macho"
+}

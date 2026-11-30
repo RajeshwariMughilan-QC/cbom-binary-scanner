@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 9: CRYPTO_ARGON2_ID",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "CRYPTO_ARGON2_ID",
+    "file": "generated source",
+    "line": 9
+   },
    "usage": "called"
   },
   {
@@ -27,11 +34,25 @@
    "confidence": "certain",
    "evidence": "generated source line 13: crypto_blake2b(",
    "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_blake2b(",
+    "file": "generated source",
+    "line": 13
+   },
    "usage": "called"
   }
  ],
  "group": "app/monocypher-4.0.2/argon2+blake2b",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/monocypher-4.0.2/x86_64-gcc-O2/argon2+blake2b.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Monocypher",

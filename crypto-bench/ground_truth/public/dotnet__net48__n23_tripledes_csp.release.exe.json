@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: new TripleDESCryptoServiceProvider()",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new TripleDESCryptoServiceProvider()",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n23_tripledes_csp",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "dotnet/net48/n23_tripledes_csp.release.exe",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

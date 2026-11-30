@@ -1,0 +1,76 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "go": "go1.26.8",
+  "goarch": "amd64",
+  "goos": "linux",
+  "stripped": false
+ },
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates, built and run; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ML-DSA-65",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.go:11: mldsa65.GenerateKey(",
+   "family": "ML-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "mldsa65.GenerateKey(",
+    "file": "main.go",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.go:12: mlkem768.GenerateKeyPair(",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "mlkem768.GenerateKeyPair(",
+    "file": "main.go",
+    "line": 12
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "golib/gl01_c_mldsa+c_mlkem",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "go/libs/gl01_c_mldsa+c_mlkem.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "github.com/cloudflare/circl",
+   "version": "v1.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4e0778992bfde78b7dda8b32d398fce6eb2547c8058acdf0a325086667eeabf3",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "amd64",
+  "linux",
+  "static-link",
+  "trimpath",
+  "unstripped"
+ ],
+ "type": "go"
+}

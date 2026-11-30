@@ -1,0 +1,79 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: Encryptors.stronger(",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "Encryptors.stronger(",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: Encryptors.stronger(",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "Encryptors.stronger(",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:10: Encryptors.stronger(",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Encryptors.stronger(",
+    "file": "BenchApp.java",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl14_sp_stronger",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl14_sp_stronger.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Spring Security Crypto",
+   "version": "6.3.4"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fc1e387f817e5af00b7055ab20b27334cb258ecebb8bb4187ae3e8c3c1e3e4ed",
+ "split": "holdout",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

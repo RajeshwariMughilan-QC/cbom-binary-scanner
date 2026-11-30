@@ -1,0 +1,69 @@
+{
+ "also_present": [
+  "AES",
+  "HMAC",
+  "MD5",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "TLS"
+ ],
+ "categories": [
+  "native-constants",
+  "python-api"
+ ],
+ "derivation": "Nuitka-compiled executable of the same script (hard case: Python compiled to C).",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.pbkdf2_hmac(\"sha256\"",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "hashlib.pbkdf2_hmac(\"sha256\"",
+    "file": "app.py",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.pbkdf2_hmac(\"sha256\"",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hashlib.pbkdf2_hmac(\"sha256\"",
+    "file": "app.py",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y18_pbkdf2",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "python/nuitka/y18_pbkdf2",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "05b4389012e6191af8f79f6f7aafd03dfbd633940d3265bb75755540bdc2e7fa",
+ "split": "public",
+ "tags": [
+  "compiled-python",
+  "nuitka"
+ ],
+ "type": "python"
+}

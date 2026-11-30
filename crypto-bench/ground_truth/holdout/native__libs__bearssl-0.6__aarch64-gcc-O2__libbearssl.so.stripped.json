@@ -1,0 +1,298 @@
+{
+ "arch": "aarch64",
+ "build": {
+  "arch": "aarch64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "shared",
+  "lto": false,
+  "opt": "O2",
+  "source_sha256": "6705bba1714961b41a728dfc5debbe348d2966c117649392f8c8139efc83ff14"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content"
+ ],
+ "derivation": "Ground truth is the library's own build-time self-description: ls inc/bearssl_*.h (one public header per primitive family). Names are mapped to the vocabulary; names outside the vocabulary are not scored.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-CCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Curve25519",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "TLS-PRF",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "TLS-PRF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-library-content",
+   "confidence": "certain",
+   "evidence": "ls inc/bearssl_*.h (one public header per primitive family) (library variant aarch64-gcc-O2, selflist.json of the build)",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "lib/bearssl-0.6",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/libs/bearssl-0.6/aarch64-gcc-O2/libbearssl.so.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "bearssl",
+   "version": "0.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "91d76562c22aa64bd9de8a22422ff34ffcd99768ffd6cd814fe42ce677bad827",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "gcc",
+  "shared",
+  "stripped"
+ ],
+ "type": "native-elf"
+}

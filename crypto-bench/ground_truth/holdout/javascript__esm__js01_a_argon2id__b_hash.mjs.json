@@ -1,0 +1,65 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Argon2id",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:6: type: argon2.argon2id",
+   "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "type: argon2.argon2id",
+    "file": "app.mjs",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.mjs:7: bcrypt.hash(",
+   "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "bcrypt.hash(",
+    "file": "app.mjs",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js01_a_argon2id+b_hash",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/esm/js01_a_argon2id+b_hash.mjs",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "argon2",
+   "version": "0.41.1"
+  },
+  {
+   "name": "bcrypt",
+   "version": "5.1.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2ba44323bb6b883c251f15c87891c45a42ce85dc8584147952971f662e34cb15",
+ "split": "holdout",
+ "tags": [
+  "es-module",
+  "source-script"
+ ],
+ "type": "javascript"
+}

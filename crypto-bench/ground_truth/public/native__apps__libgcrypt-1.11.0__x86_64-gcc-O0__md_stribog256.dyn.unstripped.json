@@ -17,13 +17,27 @@
    "algorithm": "Streebog-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_MD_STRIBOG256",
+   "evidence": "generated source line 12: GCRY_MD_STRIBOG256",
    "family": "Streebog",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "GCRY_MD_STRIBOG256",
+    "file": "generated source",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/md_stribog256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O0/md_stribog256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",
@@ -32,7 +46,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "3e9719af1edca02158d93bc8a4091915f56915be017246fc478b73984fefdfa4",
+ "sha256": "a31677ba93736525d68a03cb07fd5660fbaf9849588f4d10787354f9d7e77c5b",
  "split": "public",
  "stripped": false,
  "tags": [

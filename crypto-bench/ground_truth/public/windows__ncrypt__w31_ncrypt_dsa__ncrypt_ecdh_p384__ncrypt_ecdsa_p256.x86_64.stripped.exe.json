@@ -17,6 +17,13 @@
    "confidence": "certain",
    "evidence": "source line 5: BCRYPT_DSA_ALGORITHM",
    "family": "DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "BCRYPT_DSA_ALGORITHM",
+    "file": "generated source",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -25,8 +32,15 @@
    "confidence": "certain",
    "evidence": "source line 6: BCRYPT_ECDH_P384_ALGORITHM",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "BCRYPT_ECDH_P384_ALGORITHM",
+    "file": "generated source",
+    "line": 6
    },
    "usage": "called"
   },
@@ -36,6 +50,13 @@
    "confidence": "certain",
    "evidence": "source line 6: BCRYPT_ECDH_P384_ALGORITHM",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "BCRYPT_ECDH_P384_ALGORITHM",
+    "file": "generated source",
+    "line": 6
+   },
    "usage": "called"
   },
   {
@@ -44,8 +65,15 @@
    "confidence": "certain",
    "evidence": "source line 7: BCRYPT_ECDSA_P256_ALGORITHM",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "BCRYPT_ECDSA_P256_ALGORITHM",
+    "file": "generated source",
+    "line": 7
    },
    "usage": "called"
   },
@@ -55,11 +83,26 @@
    "confidence": "certain",
    "evidence": "source line 7: BCRYPT_ECDSA_P256_ALGORITHM",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "BCRYPT_ECDSA_P256_ALGORITHM",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w31_ncrypt_dsa+ncrypt_ecdh_p384+ncrypt_ecdsa_p256",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "windows/ncrypt/w31_ncrypt_dsa+ncrypt_ecdh_p384+ncrypt_ecdsa_p256.x86_64.stripped.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

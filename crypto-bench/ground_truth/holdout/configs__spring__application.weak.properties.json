@@ -1,0 +1,129 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (Spring server.ssl properties); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: enables TLSv1. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: enables TLSv1.1. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "TLS-1.2",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: enables TLSv1.2. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_RSA_WITH_3DES_EDE_CBC_SHA. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "3DES-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_RSA_WITH_3DES_EDE_CBC_SHA. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_RSA_WITH_3DES_EDE_CBC_SHA. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_RSA_WITH_AES_128_CBC_SHA. Spring Boot 3 server.ssl.* (documentation)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/spring/weak",
+ "hiding": [],
+ "input_id": "configs/spring/application.weak.properties",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.0"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.1"
+  },
+  {
+   "name": "TLS",
+   "status": "enabled",
+   "version": "1.2"
+  }
+ ],
+ "sha256": "9aed4e675dce743f3dc69ce989a44c1d7ee2970c14de4fe905a0a502e09e0175",
+ "split": "holdout",
+ "tags": [
+  "properties",
+  "weak"
+ ],
+ "type": "config",
+ "weaknesses": [
+  {
+   "id": "tls-1.0-enabled",
+   "source": "RFC 8996 (TLS 1.0 deprecated)"
+  },
+  {
+   "id": "tls-1.1-enabled",
+   "source": "RFC 8996 (TLS 1.1 deprecated)"
+  },
+  {
+   "id": "weak-cipher-3des",
+   "source": "NIST SP 800-131A Rev.2 / Sweet32 (CVE-2016-2183)"
+  },
+  {
+   "id": "keystore-jks-legacy",
+   "source": "JDK-8061231 / JEP 229 (JKS proprietary format superseded by PKCS12)"
+  }
+ ]
+}

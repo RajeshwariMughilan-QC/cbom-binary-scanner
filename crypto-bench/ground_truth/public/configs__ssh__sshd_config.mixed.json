@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "sshd_config: Ciphers lists aes256-gcm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "sshd_config: Ciphers lists aes128-ctr. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "sshd_config: Ciphers lists aes128-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -34,9 +40,11 @@
    "confidence": "certain",
    "evidence": "sshd_config: MACs lists hmac-sha2-256. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
    },
+   "primitive": "mac",
    "usage": "config_enabled"
   },
   {
@@ -45,9 +53,11 @@
    "confidence": "certain",
    "evidence": "sshd_config: MACs lists hmac-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
    },
+   "primitive": "mac",
    "usage": "config_enabled"
   },
   {
@@ -56,6 +66,8 @@
    "confidence": "certain",
    "evidence": "sshd_config: KexAlgorithms lists curve25519-sha256. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -64,9 +76,11 @@
    "confidence": "certain",
    "evidence": "sshd_config: KexAlgorithms lists diffie-hellman-group14-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "DH",
+   "importance": "must_find",
    "params": {
     "group": "modp2048"
    },
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -75,6 +89,8 @@
    "confidence": "certain",
    "evidence": "sshd_config: HostKeyAlgorithms lists ssh-ed25519. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
    "usage": "config_enabled"
   },
   {
@@ -83,6 +99,8 @@
    "confidence": "certain",
    "evidence": "sshd_config: HostKeyAlgorithms lists ssh-rsa. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -91,11 +109,17 @@
    "confidence": "certain",
    "evidence": "the file sets `Protocol 2`. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/sshd/mixed",
+ "hiding": [],
  "input_id": "configs/ssh/sshd_config.mixed",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

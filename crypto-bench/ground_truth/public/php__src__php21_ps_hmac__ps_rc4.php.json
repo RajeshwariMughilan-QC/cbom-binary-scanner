@@ -1,0 +1,78 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:9: $ph->setKey('key')",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "$ph->setKey('key')",
+    "file": "app.php",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:9: $ph->setKey('key')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "$ph->setKey('key')",
+    "file": "app.php",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:10: new RC4()",
+   "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "new RC4()",
+    "file": "app.php",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php21_ps_hmac+ps_rc4",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php21_ps_hmac+ps_rc4.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "phpseclib/phpseclib",
+   "version": "3.0.58"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f7af959e436ba512d6aff15553c2ee497186d005b13db2be9dc0ed4d0eee88f2",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

@@ -1,0 +1,123 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) importing modules with importlib by computed names and reaching functions with getattr; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:10: 'AES' + 'GCM'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'AES' + 'GCM'",
+    "file": "app.py",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:12: key_size=2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "key_size=2048",
+    "file": "app.py",
+    "line": 12
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:14: 'SECP' + '256R1'",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "'SECP' + '256R1'",
+    "file": "app.py",
+    "line": 14
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:15: 'sha' + '256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "'sha' + '256'",
+    "file": "app.py",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:16: 'md' + '5'",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "'md' + '5'",
+    "file": "app.py",
+    "line": 16
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:18: 'ML-KEM-768'",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "'ML-KEM-768'",
+    "file": "app.py",
+    "line": 18
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/hiding_ref",
+ "hiding": [
+  "T4-reflection-dynamic-load"
+ ],
+ "input_id": "python/hiding/t4_importlib.py",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "2adc07791458755655f021e0dc4b98673a8e4a4dff1b443c5f8ac5f28fcbefde",
+ "split": "public",
+ "tags": [
+  "dynamic-load"
+ ],
+ "type": "python"
+}

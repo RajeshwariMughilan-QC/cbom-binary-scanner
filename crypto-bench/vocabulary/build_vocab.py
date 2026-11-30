@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 R = {}
+V2 = True   # the listing additions below are part of the one answer key (DECISIONS D17)
 
 
 def rec(id, family, primitive, aliases=(), algorithm=None, kind="crypto", **params):
@@ -272,6 +273,32 @@ for n, al in [("MAYO", ["mayo"]), ("CROSS", ["crossrsdp", "crossrsdpg"]), ("LMOT
 R["Falcon"]["aliases"] += ["falconpadded"]
 for n in ("mceliece460896", "mceliece6960119", "mceliece8192128"):
     R["Classic-McEliece"]["aliases"] += [n]
+# algorithms added for the libraries' self-listings (DECISIONS D15)
+if V2:
+    # algorithms implemented by benchmark libraries (Crypto++, libtomcrypt, Botan, libsodium, mbed TLS) whose self-listings name them;
+    # before 2026-10-19 they were missing here, so libnames.py dropped them from the libraries' ground truth
+    for n, al in [("MARS", []), ("3-Way", ["ThreeWay", "3way"]), ("Square", []), ("SHARK", []), ("MISTY1", ["Misty1", "MISTY"]), ("Kalyna", ["DSTU-7624"]),
+                  ("SIMON", ["Simon64", "Simon128"]), ("SPECK", ["Speck64", "Speck128"]), ("CHAM", []), ("HIGHT", []), ("SIMECK", [])]:
+        rec(n, n, "block-cipher", al)
+    for n, al in [("WAKE", ["WAKE-OFB"]), ("Turing", []), ("Rabbit", []), ("SEAL", ["SEAL-3.0"]), ("Panama", []), ("ACSS", [])]:
+        rec(n, n, "stream-cipher", al)
+    for n, al in [("LSH-256", ["LSH256"]), ("LSH-512", ["LSH512"]), ("Skein-512", ["Skein512", "Skein"])]:
+        rec(n, n.split("-")[0], "hash", al)
+    for n, al in [("VMAC", []), ("TTMAC", ["Two-Track-MAC"]), ("X9.19-MAC", ["ANSI-X9.19-MAC", "Retail-MAC"])]:
+        rec(n, n, "mac", al)
+    rec("AES-EAX", "AES", "ae", ["EAX", "AEAD-EAX"], algorithm="AES", mode="EAX")
+    rec("AEGIS-128L", "AEGIS", "ae", ["aegis128l"])
+    rec("AEGIS-256", "AEGIS", "ae", ["aegis256"])
+    rec("Lion", "Lion", "block-cipher", [])
+    for n, fam, prim, al in [("LUC", "LUC", "pke", []), ("ESIGN", "ESIGN", "signature", []), ("Rabin", "Rabin", "pke", []),
+                             ("Rabin-Williams", "Rabin", "signature", ["RabinWilliams"]), ("XTR", "XTR", "pke", ["XTR-DH"]), ("MQV", "MQV", "key-agree", ["ECMQV"]),
+                             ("ECGDSA", "ECGDSA", "signature", []), ("ECKCDSA", "ECKCDSA", "signature", ["EC-KCDSA"]),
+                             ("GOST-R-34.10-2001", "GOST R 34.10", "signature", ["GOST34.10-2001"]), ("GOST-R-34.10-2012", "GOST R 34.10", "signature", ["GOST34.10-2012"]),
+                             ("EC-JPAKE", "EC-JPAKE", "key-agree", ["ECJPAKE"]), ("DLIES", "DLIES", "pke", []),
+                             ("Ristretto255", "Ristretto255", "curve", ["ristretto"])]:
+        rec(n, fam, prim, al)
+    R["SRP"]["aliases"] += ["SRP6", "SRP-6"]
+    rec("Blum-Blum-Shub", "RNG", "rng", ["BBS", "BlumBlumShub"])
 
 seen = {}
 for r in R.values():

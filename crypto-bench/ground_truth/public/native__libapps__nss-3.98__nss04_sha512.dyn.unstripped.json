@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-512",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:15: PK11_HashBuf(SEC_OID_SHA512",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "PK11_HashBuf(SEC_OID_SHA512",
+    "file": "main.c",
+    "line": 15
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/nss/nss04_sha512",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/nss-3.98/nss04_sha512.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "NSS",
+   "version": "3.98"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ae9c54895986f74b495595093797ee4121a324ed05676fd8bc624e0761333f4e",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

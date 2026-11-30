@@ -1,10 +1,10 @@
-"""Tool adapters.  `all_adapters()` returns every adapter class instance; availability is checked by the runner."""
+"""Scanner adapters: bin-analyzer (ours) and qdrishti-binary.  `all_adapters()` returns both; availability is checked by the runner."""
 import importlib
 
+# The two scanners compared (DECISIONS D4): our scanner as shipped in the QDrishti image, and QDrishti's own binary-scan.
 _MODULES = [
-    ("cbom_scan", "CbomScanAdapter"), ("capa", "CapaAdapter"), ("yara_findcrypt", "YaraFindcryptAdapter"), ("signsrch", "SignsrchAdapter"),
-    ("cbomkit_theia", "CbomkitTheiaAdapter"), ("java_sast", "CryptoAnalysisAdapter"), ("java_sast", "CryptoGuardAdapter"),
-    ("mobsf", "MobsfAdapter"), ("ssh_audit", "SshAuditAdapter"), ("testssl_sslyze", "SslyzeAdapter"), ("testssl_sslyze", "TestsslAdapter"), ("syft", "SyftAdapter"), ("cve_bin_tool", "CveBinToolAdapter"),
+    ("bin_analyzer", "BinAnalyzerAdapter"),
+    ("qdrishti_binary", "QdrishtiBinaryAdapter"),
 ]
 
 

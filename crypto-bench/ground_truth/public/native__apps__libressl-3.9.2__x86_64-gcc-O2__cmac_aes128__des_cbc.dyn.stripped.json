@@ -17,10 +17,17 @@
    "algorithm": "CMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 83: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "evidence": "generated source line 44: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
    "family": "CMAC",
+   "importance": "must_find",
    "params": {
     "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "called"
   },
@@ -28,21 +35,43 @@
    "algorithm": "AES-128-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 83: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "evidence": "generated source line 44: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "DES-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 87: EVP_des_cbc()",
+   "evidence": "generated source line 48: EVP_des_cbc()",
    "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_des_cbc()",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/cmac_aes128+des_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/cmac_aes128+des_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

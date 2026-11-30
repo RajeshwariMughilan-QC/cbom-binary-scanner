@@ -18,11 +18,25 @@
    "confidence": "certain",
    "evidence": "source line 4: BCRYPT_DH_ALGORITHM",
    "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "BCRYPT_DH_ALGORITHM",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w18_cng_dh",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "windows/cng/w18_cng_dh.i386.dll",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

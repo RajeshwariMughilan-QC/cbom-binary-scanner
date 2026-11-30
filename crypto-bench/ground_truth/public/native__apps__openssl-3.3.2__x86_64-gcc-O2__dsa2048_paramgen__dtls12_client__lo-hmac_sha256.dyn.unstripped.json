@@ -17,10 +17,17 @@
    "algorithm": "DSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: DSA_generate_parameters_ex(d, 2048",
+   "evidence": "generated source line 31: DSA_generate_parameters_ex(d, 2048",
    "family": "DSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "DSA_generate_parameters_ex(d, 2048",
+    "file": "generated source",
+    "line": 31
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "DTLS-1.2",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: SSL_CTX_set_min_proto_version(c, DTLS1_2_VERSION)",
+   "evidence": "generated source line 35: SSL_CTX_set_min_proto_version(c, DTLS1_2_VERSION)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SSL_CTX_set_min_proto_version(c, DTLS1_2_VERSION)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   },
   {
    "algorithm": "HMAC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of HMAC stored in a volatile sink, never called",
+   "evidence": "generated source line 43: address of HMAC stored in a volatile sink, never called",
    "family": "HMAC",
+   "importance": "should_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "address of HMAC stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
    },
    "usage": "linked_only"
   },
@@ -47,13 +68,27 @@
    "algorithm": "SHA-256",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of HMAC stored in a volatile sink, never called",
+   "evidence": "generated source line 43: address of HMAC stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of HMAC stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/dsa2048_paramgen+dtls12_client__lo-hmac_sha256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/dsa2048_paramgen+dtls12_client__lo-hmac_sha256.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -62,7 +97,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "f391026dad906e6eec2ebba78eb330e130773cb76e4aa250084d3bb16b10b7b5",
+ "sha256": "c1ff70ca5dec5254155a3d45d645b1f45218379e777575ac584e3596a4ae9f4f",
  "split": "public",
  "stripped": false,
  "tags": [

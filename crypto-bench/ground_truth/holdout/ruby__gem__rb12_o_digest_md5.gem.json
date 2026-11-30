@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "The program packaged as a .gem (lib/cbapp.rb + bin/cbapp); the program's calls are expected.",
+ "findings": [
+  {
+   "algorithm": "MD5",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:5: OpenSSL::Digest.new('MD5')",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "OpenSSL::Digest.new('MD5')",
+    "file": "lib/cbapp.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb12_o_digest_md5",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "ruby/gem/rb12_o_digest_md5.gem",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "725cb58205e466ed19a163efd198698a6178136bc4e4af2ad104f0f713603b9b",
+ "split": "holdout",
+ "tags": [
+  "gem"
+ ],
+ "type": "ruby"
+}

@@ -16,6 +16,9 @@ class Finding:
     evidence: str
     category: str
     params: Dict[str, Any] = field(default_factory=dict)
+    primitive: Optional[str] = None
+    importance: Optional[str] = None                     # must_find | should_find | not_scored | must_not_find
+    source_location: Dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "Finding":
@@ -27,6 +30,9 @@ class Finding:
             evidence=d["evidence"],
             category=d["category"],
             params=d.get("params", {}),
+            primitive=d.get("primitive"),
+            importance=d.get("importance"),
+            source_location=d.get("source_location", {}),
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -40,6 +46,11 @@ class Finding:
         }
         if self.params:
             res["params"] = self.params
+        for k in ("primitive", "importance"):
+            if getattr(self, k):
+                res[k] = getattr(self, k)
+        if self.source_location:
+            res["source_location"] = self.source_location
         return res
 
 
@@ -63,6 +74,8 @@ class GroundTruthRecord:
     stripped: Optional[bool] = None
     protocols: List[Dict[str, str]] = field(default_factory=list)
     weaknesses: List[Dict[str, str]] = field(default_factory=list)
+    layers: List[str] = field(default_factory=list)      # L1-libraries ... L7-real-world (tools/annotate_answer_key.py)
+    hiding: List[str] = field(default_factory=list)      # T1-plain ... T12-stacked
 
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "GroundTruthRecord":
@@ -74,6 +87,7 @@ class GroundTruthRecord:
             group=d.get("group", ""), negative=d.get("negative", False), also_present=d.get("also_present", []),
             tags=d.get("tags", []), build=d.get("build", {}), arch=d.get("arch"), stripped=d.get("stripped"),
             protocols=d.get("protocols", []), weaknesses=d.get("weaknesses", []),
+            layers=d.get("layers", []), hiding=d.get("hiding", []),
         )
 
 

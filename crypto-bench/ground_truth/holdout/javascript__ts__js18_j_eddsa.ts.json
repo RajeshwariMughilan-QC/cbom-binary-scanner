@@ -1,0 +1,46 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.ts:6: generateKeyPair('EdDSA')",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "generateKeyPair('EdDSA')",
+    "file": "app.ts",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js18_j_eddsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/ts/js18_j_eddsa.ts",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jose",
+   "version": "5.9.6"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1f3bc21043f9024e53270e9c07c1e14cbbfe72d3c817f8ea1a678b8bea8bb35d",
+ "split": "holdout",
+ "tags": [
+  "source-script",
+  "typescript"
+ ],
+ "type": "javascript"
+}

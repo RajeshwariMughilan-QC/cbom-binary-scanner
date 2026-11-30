@@ -18,11 +18,25 @@
    "confidence": "certain",
    "evidence": "source line 4: CALG_HMAC",
    "family": "HMAC",
+   "importance": "must_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "CALG_HMAC",
+    "file": "generated source",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "pe/w04_capi_hmac",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "windows/capi/w04_capi_hmac.x86_64.dll",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

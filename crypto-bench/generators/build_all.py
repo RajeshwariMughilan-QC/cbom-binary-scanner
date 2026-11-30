@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Runs every generator in the right environment (Windows host or WSL Ubuntu) and nothing else.
+"""Run every generator in its environment (Windows or WSL).
 
     python generators/build_all.py [--steps a,b,c] [--with-libs]
 
-Steps marked `libs` build third-party libraries from source (hours); they are skipped unless --with-libs is given
-(the built libraries are cached in WSL under /root/blibs and verified by the source sha256 in sources.lock.json).
+`libs` steps build third-party libraries from source (hours) and run only
+with `--with-libs`; results are cached in WSL under /root/blibs, verified
+against sources.lock.json.
 """
 import argparse
 import os

@@ -82,6 +82,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDSA",
@@ -137,10 +138,16 @@
   "Whirlpool",
   "X25519",
   "X448",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -166,10 +173,17 @@
    "algorithm": "ECDH",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ecdh(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 36: ossl_ecdh(NID_X9_62_prime256v1)",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "ossl_ecdh(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 36
    },
    "usage": "called"
   },
@@ -177,18 +191,32 @@
    "algorithm": "secp256r1",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ecdh(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 36: ossl_ecdh(NID_X9_62_prime256v1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ecdh(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDH",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ecdh(NID_secp384r1)",
+   "evidence": "generated source line 40: ossl_ecdh(NID_secp384r1)",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "ossl_ecdh(NID_secp384r1)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -196,13 +224,29 @@
    "algorithm": "secp384r1",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ecdh(NID_secp384r1)",
+   "evidence": "generated source line 40: ossl_ecdh(NID_secp384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ecdh(NID_secp384r1)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-1.1.1w/ecdh_p256+ecdh_p384",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ecdh_p256+ecdh_p384.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

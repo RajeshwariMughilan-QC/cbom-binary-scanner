@@ -1,0 +1,181 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package containers-storage 1.57.2+ds1-1+b2 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 e613084ea33a43ed...). Answer key source: method 2 (Go pclntab, debug symbols). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140/aes.(*Block).BlockSize` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/aes.(*CBCDecrypter).CryptBlocks` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/aes.(*CBCEncrypter).CryptBlocks` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/aes/gcm.(*CounterKDF).DeriveKey` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e))",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: Go function `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140deps/cpu.S390XHasECDSA` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e))",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140/hmac.(*HMAC).BlockSize` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/hmac.(*HMAC).Reset` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/hmac.(*HMAC).Size` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e))",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: Go function `crypto/internal/fips140/sha3.keccakF1600`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/md5.(*digest).BlockSize` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/md5.(*digest).MarshalBinary` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/md5.(*digest).Reset` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e))",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/sha1.(*digest).BlockSize` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/sha1.(*digest).MarshalBinary` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/sha1.(*digest).Reset` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e))",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/sha256.New224` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: Go function `crypto/sha256.New224`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140/hmac..dict.New[*crypto/internal/fips140/sha256.Digest]` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/sha256.(*Digest).AppendBinary` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/sha256.(*Digest).BlockSize` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140/sha512.(*Digest).Reset` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/sha512.(*Digest).Sum` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: function / object `crypto/internal/fips140/sha512.(*Digest).Write` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/containers-storage: function / object `crypto/internal/fips140/sha3.NewCShake128` (debug file containers-storage-dbgsym (build-id 2212c9ba0afea7cb867280525424397e905e338e)); usr/bin/containers-storage: Go function `crypto/internal/fips140/sha3.NewCShake128`",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/golang-github-containers-storage",
+ "hiding": [],
+ "input_id": "realworld/B/containers-storage_1.57.2+ds1-1+b2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e613084ea33a43edb00567232a409b4b0fa61bbff86975fb5fd318ec03b335f4",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

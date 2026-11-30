@@ -1,0 +1,97 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Node before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "HMAC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.ts:6: algorithm: 'HS256'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "algorithm: 'HS256'",
+    "file": "app.ts",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.ts:6: algorithm: 'HS256'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm: 'HS256'",
+    "file": "app.ts",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.ts:7: algorithm: 'HS512'",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "algorithm: 'HS512'",
+    "file": "app.ts",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.ts:7: algorithm: 'HS512'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "algorithm: 'HS512'",
+    "file": "app.ts",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js21_jw_hs256+jw_hs512",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "javascript/ts/js21_jw_hs256+jw_hs512.ts",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jsonwebtoken",
+   "version": "9.0.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "529eb0830744363c5dc3c7dc06a958bd51b1e9ca2d382f9906f23ef08efe8a32",
+ "split": "public",
+ "tags": [
+  "source-script",
+  "typescript"
+ ],
+ "type": "javascript"
+}

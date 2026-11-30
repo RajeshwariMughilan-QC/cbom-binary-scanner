@@ -1,0 +1,28 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "javac 17.0.20.1 --release 8, packaged as a jar: a program with no cryptography.",
+ "findings": [],
+ "group": "neg/jvm_Sorter",
+ "hiding": [],
+ "input_id": "negatives/jvm/Sorter_java8.jar",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "9915a38375f529d9f9ad34ef242f3f589edb065ee0b0103a267dc6aad4f0ae2d",
+ "split": "public",
+ "tags": [
+  "jar",
+  "jvm",
+  "no-crypto",
+  "release-8"
+ ],
+ "type": "negative"
+}

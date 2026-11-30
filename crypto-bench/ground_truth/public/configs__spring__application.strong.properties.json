@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "server.ssl.enabled-protocols/ciphers: enables TLSv1.2. Spring Boot 3 server.ssl.* (documentation)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "server.ssl.enabled-protocols/ciphers: enables TLSv1.3. Spring Boot 3 server.ssl.* (documentation)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -26,6 +30,8 @@
    "confidence": "certain",
    "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_AES_256_GCM_SHA384. Spring Boot 3 server.ssl.* (documentation)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -34,6 +40,8 @@
    "confidence": "certain",
    "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_AES_256_GCM_SHA384. Spring Boot 3 server.ssl.* (documentation)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -42,6 +50,8 @@
    "confidence": "certain",
    "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384. Spring Boot 3 server.ssl.* (documentation)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -50,11 +60,17 @@
    "confidence": "certain",
    "evidence": "server.ssl.enabled-protocols/ciphers: cipher list names TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384. Spring Boot 3 server.ssl.* (documentation)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/spring/strong",
+ "hiding": [],
  "input_id": "configs/spring/application.strong.properties",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

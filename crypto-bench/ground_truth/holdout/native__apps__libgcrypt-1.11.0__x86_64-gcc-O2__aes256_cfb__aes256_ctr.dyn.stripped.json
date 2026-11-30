@@ -17,21 +17,43 @@
    "algorithm": "AES-256-CFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_CIPHER_AES256, GCRY_CIPHER_MODE_CFB",
+   "evidence": "generated source line 17: GCRY_CIPHER_AES256, GCRY_CIPHER_MODE_CFB",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES256, GCRY_CIPHER_MODE_CFB",
+    "file": "generated source",
+    "line": 17
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-CTR",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 27: GCRY_CIPHER_AES256, GCRY_CIPHER_MODE_CTR",
+   "evidence": "generated source line 21: GCRY_CIPHER_AES256, GCRY_CIPHER_MODE_CTR",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES256, GCRY_CIPHER_MODE_CTR",
+    "file": "generated source",
+    "line": 21
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/aes256_cfb+aes256_ctr",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/aes256_cfb+aes256_ctr.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

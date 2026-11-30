@@ -17,10 +17,17 @@
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: (curve \\\"NIST P-521\\\")",
+   "evidence": "generated source line 15: (curve \\\"NIST P-521\\\")",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "secp521r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "(curve \\\"NIST P-521\\\")",
+    "file": "generated source",
+    "line": 15
    },
    "usage": "called"
   },
@@ -28,21 +35,43 @@
    "algorithm": "secp521r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 23: (curve \\\"NIST P-521\\\")",
+   "evidence": "generated source line 15: (curve \\\"NIST P-521\\\")",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "(curve \\\"NIST P-521\\\")",
+    "file": "generated source",
+    "line": 15
+   },
    "usage": "called"
   },
   {
    "algorithm": "Ed25519",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 27: (curve \\\"Ed25519\\\")",
+   "evidence": "generated source line 19: (curve \\\"Ed25519\\\")",
    "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "(curve \\\"Ed25519\\\")",
+    "file": "generated source",
+    "line": 19
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/ecc_p521+ed25519",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2/ecc_p521+ed25519.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

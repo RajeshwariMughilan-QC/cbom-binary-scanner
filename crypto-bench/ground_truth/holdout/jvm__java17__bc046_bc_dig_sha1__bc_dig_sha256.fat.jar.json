@@ -70,6 +70,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new SHA1Digest()",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new SHA1Digest()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -78,11 +85,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:15: new SHA256Digest()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new SHA256Digest()",
+    "file": "BenchApp.java",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc046_bc_dig_sha1+bc_dig_sha256",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
  "input_id": "jvm/java17/bc046_bc_dig_sha1+bc_dig_sha256.fat.jar",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

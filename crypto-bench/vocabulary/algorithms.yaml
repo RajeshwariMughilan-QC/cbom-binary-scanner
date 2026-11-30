@@ -4346,6 +4346,8 @@ algorithms:
   aliases:
   - srp
   - SRP-6a
+  - SRP6
+  - SRP-6
 - id: secp192k1
   family: EC-curve
   algorithm: secp192k1
@@ -4413,3 +4415,283 @@ algorithms:
   kind: crypto
   aliases:
   - lmots
+- id: MARS
+  family: MARS
+  algorithm: MARS
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: 3-Way
+  family: 3-Way
+  algorithm: 3-Way
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - ThreeWay
+  - 3way
+- id: Square
+  family: Square
+  algorithm: Square
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: SHARK
+  family: SHARK
+  algorithm: SHARK
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: MISTY1
+  family: MISTY1
+  algorithm: MISTY1
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - Misty1
+  - MISTY
+- id: Kalyna
+  family: Kalyna
+  algorithm: Kalyna
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - DSTU-7624
+- id: SIMON
+  family: SIMON
+  algorithm: SIMON
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - Simon64
+  - Simon128
+- id: SPECK
+  family: SPECK
+  algorithm: SPECK
+  primitive: block-cipher
+  kind: crypto
+  aliases:
+  - Speck64
+  - Speck128
+- id: CHAM
+  family: CHAM
+  algorithm: CHAM
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: HIGHT
+  family: HIGHT
+  algorithm: HIGHT
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: SIMECK
+  family: SIMECK
+  algorithm: SIMECK
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: WAKE
+  family: WAKE
+  algorithm: WAKE
+  primitive: stream-cipher
+  kind: crypto
+  aliases:
+  - WAKE-OFB
+- id: Turing
+  family: Turing
+  algorithm: Turing
+  primitive: stream-cipher
+  kind: crypto
+  aliases: []
+- id: Rabbit
+  family: Rabbit
+  algorithm: Rabbit
+  primitive: stream-cipher
+  kind: crypto
+  aliases: []
+- id: SEAL
+  family: SEAL
+  algorithm: SEAL
+  primitive: stream-cipher
+  kind: crypto
+  aliases:
+  - SEAL-3.0
+- id: Panama
+  family: Panama
+  algorithm: Panama
+  primitive: stream-cipher
+  kind: crypto
+  aliases: []
+- id: ACSS
+  family: ACSS
+  algorithm: ACSS
+  primitive: stream-cipher
+  kind: crypto
+  aliases: []
+- id: LSH-256
+  family: LSH
+  algorithm: LSH-256
+  primitive: hash
+  kind: crypto
+  aliases:
+  - LSH256
+- id: LSH-512
+  family: LSH
+  algorithm: LSH-512
+  primitive: hash
+  kind: crypto
+  aliases:
+  - LSH512
+- id: Skein-512
+  family: Skein
+  algorithm: Skein-512
+  primitive: hash
+  kind: crypto
+  aliases:
+  - Skein512
+  - Skein
+- id: VMAC
+  family: VMAC
+  algorithm: VMAC
+  primitive: mac
+  kind: crypto
+  aliases: []
+- id: TTMAC
+  family: TTMAC
+  algorithm: TTMAC
+  primitive: mac
+  kind: crypto
+  aliases:
+  - Two-Track-MAC
+- id: X9.19-MAC
+  family: X9.19-MAC
+  algorithm: X9.19-MAC
+  primitive: mac
+  kind: crypto
+  aliases:
+  - ANSI-X9.19-MAC
+  - Retail-MAC
+- id: AES-EAX
+  family: AES
+  algorithm: AES
+  primitive: ae
+  kind: crypto
+  params:
+    mode: EAX
+  aliases:
+  - EAX
+  - AEAD-EAX
+- id: AEGIS-128L
+  family: AEGIS
+  algorithm: AEGIS-128L
+  primitive: ae
+  kind: crypto
+  aliases:
+  - aegis128l
+- id: AEGIS-256
+  family: AEGIS
+  algorithm: AEGIS-256
+  primitive: ae
+  kind: crypto
+  aliases:
+  - aegis256
+- id: Lion
+  family: Lion
+  algorithm: Lion
+  primitive: block-cipher
+  kind: crypto
+  aliases: []
+- id: LUC
+  family: LUC
+  algorithm: LUC
+  primitive: pke
+  kind: crypto
+  aliases: []
+- id: ESIGN
+  family: ESIGN
+  algorithm: ESIGN
+  primitive: signature
+  kind: crypto
+  aliases: []
+- id: Rabin
+  family: Rabin
+  algorithm: Rabin
+  primitive: pke
+  kind: crypto
+  aliases: []
+- id: Rabin-Williams
+  family: Rabin
+  algorithm: Rabin-Williams
+  primitive: signature
+  kind: crypto
+  aliases:
+  - RabinWilliams
+- id: XTR
+  family: XTR
+  algorithm: XTR
+  primitive: pke
+  kind: crypto
+  aliases:
+  - XTR-DH
+- id: MQV
+  family: MQV
+  algorithm: MQV
+  primitive: key-agree
+  kind: crypto
+  aliases:
+  - ECMQV
+- id: ECGDSA
+  family: ECGDSA
+  algorithm: ECGDSA
+  primitive: signature
+  kind: crypto
+  aliases: []
+- id: ECKCDSA
+  family: ECKCDSA
+  algorithm: ECKCDSA
+  primitive: signature
+  kind: crypto
+  aliases:
+  - EC-KCDSA
+- id: GOST-R-34.10-2001
+  family: GOST R 34.10
+  algorithm: GOST-R-34.10-2001
+  primitive: signature
+  kind: crypto
+  aliases:
+  - GOST34.10-2001
+- id: GOST-R-34.10-2012
+  family: GOST R 34.10
+  algorithm: GOST-R-34.10-2012
+  primitive: signature
+  kind: crypto
+  aliases:
+  - GOST34.10-2012
+- id: EC-JPAKE
+  family: EC-JPAKE
+  algorithm: EC-JPAKE
+  primitive: key-agree
+  kind: crypto
+  aliases:
+  - ECJPAKE
+- id: DLIES
+  family: DLIES
+  algorithm: DLIES
+  primitive: pke
+  kind: crypto
+  aliases: []
+- id: Ristretto255
+  family: Ristretto255
+  algorithm: Ristretto255
+  primitive: curve
+  kind: crypto
+  aliases:
+  - ristretto
+- id: Blum-Blum-Shub
+  family: RNG
+  algorithm: Blum-Blum-Shub
+  primitive: rng
+  kind: crypto
+  aliases:
+  - BBS
+  - BlumBlumShub

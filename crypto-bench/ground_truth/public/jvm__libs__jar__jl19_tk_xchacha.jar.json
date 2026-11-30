@@ -1,0 +1,46 @@
+{
+ "categories": [
+  "jvm-api"
+ ],
+ "derivation": "Program generated from snippet templates, compiled and run against the pinned libraries; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "XChaCha20-Poly1305",
+   "category": "jvm-api",
+   "confidence": "certain",
+   "evidence": "BenchApp.java:11: KeyTemplates.get(\"XCHACHA20_POLY1305\")",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "KeyTemplates.get(\"XCHACHA20_POLY1305\")",
+    "file": "BenchApp.java",
+    "line": 11
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "jvmlib/jl19_tk_xchacha",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "jvm/libs/jar/jl19_tk_xchacha.jar",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "Tink",
+   "version": "1.15.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f8a0b16f76dbfcf206e1e9918ed04aa71afc8c4a9b0c1471e25d463e7c581120",
+ "split": "public",
+ "tags": [
+  "jar",
+  "release-17"
+ ],
+ "type": "jvm"
+}

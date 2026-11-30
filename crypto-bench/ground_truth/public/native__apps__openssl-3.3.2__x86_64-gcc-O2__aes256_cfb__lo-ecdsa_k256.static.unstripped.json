@@ -98,6 +98,7 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DH",
   "DSA",
   "ECDH",
@@ -116,11 +117,14 @@
   "IDEA-OFB",
   "KBKDF",
   "KMAC",
-  "Keccak",
+  "Keccak-224",
   "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
   "MD4",
   "MD5",
   "PBKDF2",
+  "PKCS12-KDF",
   "Poly1305",
   "RC2",
   "RC2-CBC",
@@ -159,6 +163,7 @@
   "SM4-CTR",
   "SM4-ECB",
   "SM4-OFB",
+  "SSH-KDF",
   "SSKDF",
   "SSLv3",
   "SipHash",
@@ -167,11 +172,17 @@
   "X25519",
   "X448",
   "X9.63-KDF",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
   "scrypt",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -199,18 +210,32 @@
    "algorithm": "AES-256-CFB",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_256_cfb128()",
+   "evidence": "generated source line 43: EVP_aes_256_cfb128()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_cfb128()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDSA",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "evidence": "generated source line 50: address of ECDSA_do_sign stored in a volatile sink, never called",
    "family": "ECDSA",
+   "importance": "should_find",
    "params": {
     "curve": "secp256k1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
    },
    "usage": "linked_only"
   },
@@ -218,13 +243,28 @@
    "algorithm": "secp256k1",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 89: address of ECDSA_do_sign stored in a volatile sink, never called",
+   "evidence": "generated source line 50: address of ECDSA_do_sign stored in a volatile sink, never called",
    "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "address of ECDSA_do_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 50
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-3.3.2/aes256_cfb__lo-ecdsa_k256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes256_cfb__lo-ecdsa_k256.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -233,7 +273,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "c73e7c5e0e172c0b5500180036d215b662db87baecda0dd6d362b3fb5d1a2010",
+ "sha256": "b8d6982f67ab9badbdccbf10e33857d31d78d07fb255374f8b61a17e037e749d",
  "split": "public",
  "stripped": false,
  "tags": [

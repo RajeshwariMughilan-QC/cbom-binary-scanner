@@ -1,0 +1,94 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-256-XTS",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_aes_256_xts()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_xts()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ARIA-128-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: EVP_aria_128_gcm()",
+   "family": "ARIA",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aria_128_gcm()",
+    "file": "generated source",
+    "line": 47
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 55: address of RSA_generate_key_ex stored in a volatile sink, never called",
+   "family": "RSA",
+   "importance": "should_find",
+   "params": {
+    "key_bits": 3072
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "address of RSA_generate_key_ex stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 55
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/aes256_xts+aria128_gcm__lo-rsa3072_keygen",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/aes256_xts+aria128_gcm__lo-rsa3072_keygen.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "3742c1fe2a0a1f0ee0b0e3d991ae4ab632c5464ca0b73d5931f9590bc543cef5",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

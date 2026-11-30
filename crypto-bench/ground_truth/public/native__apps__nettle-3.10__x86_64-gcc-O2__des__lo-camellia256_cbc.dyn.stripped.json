@@ -19,6 +19,13 @@
    "confidence": "certain",
    "evidence": "generated source line 37: des_set_key(&c, K)",
    "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "des_set_key(&c, K)",
+    "file": "generated source",
+    "line": 37
+   },
    "usage": "called"
   },
   {
@@ -27,11 +34,26 @@
    "confidence": "certain",
    "evidence": "generated source line 44: address of camellia256_set_encrypt_key stored in a volatile sink, never called",
    "family": "Camellia",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of camellia256_set_encrypt_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/nettle-3.10/des__lo-camellia256_cbc",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/nettle-3.10/x86_64-gcc-O2/des__lo-camellia256_cbc.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Nettle",
@@ -40,7 +62,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "a39050dc733fb49b7e15d9640b4ae585f5ad76e80afa72d1fc9e775f20468d3f",
+ "sha256": "6253846a220f0be751c2bf86dcfc60f52f89d6cb572fb922d852e6888c167175",
  "split": "public",
  "stripped": true,
  "tags": [

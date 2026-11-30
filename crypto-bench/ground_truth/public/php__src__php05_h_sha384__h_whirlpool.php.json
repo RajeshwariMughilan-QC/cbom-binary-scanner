@@ -1,0 +1,55 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-384",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: hash('sha384'",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hash('sha384'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Whirlpool",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:7: hash('whirlpool'",
+   "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hash('whirlpool'",
+    "file": "app.php",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php05_h_sha384+h_whirlpool",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php05_h_sha384+h_whirlpool.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "bd80885e9facb5604c37627122dd45c88669326c03d4633c89895c60ff2fd987",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

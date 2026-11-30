@@ -1,0 +1,62 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Program generated from snippet templates, built and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:21: new GcmBlockCipher(new AesEngine())",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new GcmBlockCipher(new AesEngine())",
+    "file": "Program.cs",
+    "line": 21
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "bcrypt",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:22: OpenBsdBCrypt.Generate(",
+   "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "OpenBsdBCrypt.Generate(",
+    "file": "Program.cs",
+    "line": 22
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/nl01_bc_aesgcm+bc_bcrypt",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "dotnet/libs/net8.0/nl01_bc_aesgcm+bc_bcrypt.dll",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "BouncyCastle.Cryptography",
+   "version": "2.4.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ffeb587f2d7cc1f2e5ff9b496a98e6151ba9be4e213c08578f2589fcf620eb08",
+ "split": "public",
+ "tags": [
+  "managed",
+  "net8.0",
+  "release"
+ ],
+ "type": "dotnet"
+}

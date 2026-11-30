@@ -20,11 +20,27 @@
    "confidence": "certain",
    "evidence": "main.go:8: sha1.Sum(",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sha1.Sum(",
+    "file": "main.go",
+    "line": 8
+   },
    "usage": "called"
   }
  ],
  "group": "go/g18_sha1",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "go/g18_sha1/go1.23/windows-amd64-stripped-trimpath",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

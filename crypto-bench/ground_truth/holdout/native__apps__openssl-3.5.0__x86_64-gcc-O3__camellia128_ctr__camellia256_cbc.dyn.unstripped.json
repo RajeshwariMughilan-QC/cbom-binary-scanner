@@ -1,0 +1,74 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O3"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.5.0 built by generators/native/libs.py (x86_64-gcc-O3). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "Camellia-128-CTR",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_camellia_128_ctr()",
+   "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_camellia_128_ctr()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Camellia-256-CBC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: EVP_camellia_256_cbc()",
+   "family": "Camellia",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_camellia_256_cbc()",
+    "file": "generated source",
+    "line": 47
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-3.5.0/camellia128_ctr+camellia256_cbc",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O3/camellia128_ctr+camellia256_cbc.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.5.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "03f9188805436cf84b31b92de9fc05d0dc7d3176b5d013c0878ce8fa1b2fdda1",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O3",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

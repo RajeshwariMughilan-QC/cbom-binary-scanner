@@ -1,0 +1,131 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) with the AES and RSA key sizes base64-encoded; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t5.rs:13: MzI=",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "MzI=",
+    "file": "src/bin/hid_t5.rs",
+    "line": 13
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t5.rs:14: MjA0OA==",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "MjA0OA==",
+    "file": "src/bin/hid_t5.rs",
+    "line": 14
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t5.rs:15: P256Key::random(",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "P256Key::random(",
+    "file": "src/bin/hid_t5.rs",
+    "line": 15
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t5.rs:16: Sha256::digest(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Sha256::digest(",
+    "file": "src/bin/hid_t5.rs",
+    "line": 16
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t5.rs:17: Md5::digest(",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Md5::digest(",
+    "file": "src/bin/hid_t5.rs",
+    "line": 17
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "src/bin/hid_t5.rs:18: MlKem768::generate(",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "MlKem768::generate(",
+    "file": "src/bin/hid_t5.rs",
+    "line": 18
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rslib/hiding_ref",
+ "hiding": [
+  "T11-static-link",
+  "T5-encrypted-strings"
+ ],
+ "input_id": "rust/hiding/t5_base64_sizes",
+ "layers": [
+  "L2-hiding",
+  "L3-native-builds"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "d1a34779c3b322c72a49a4f4be1c51cd4e194d1ae3b994f78e116a76b62b90e9",
+ "split": "public",
+ "tags": [
+  "encoded-strings",
+  "release",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "rust"
+}

@@ -17,29 +17,58 @@
    "algorithm": "AES-128-SIV",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_CIPHER_fetch(NULL, \"AES-128-SIV\"",
+   "evidence": "generated source line 43: EVP_CIPHER_fetch(NULL, \"AES-128-SIV\"",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_CIPHER_fetch(NULL, \"AES-128-SIV\"",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-KW",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_128_wrap()",
+   "evidence": "generated source line 47: EVP_aes_128_wrap()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_wrap()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-XTS",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_aes_128_xts()",
+   "evidence": "generated source line 51: EVP_aes_128_xts()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_xts()",
+    "file": "generated source",
+    "line": 51
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/aes128_siv+aes128_wrap+aes128_xts",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/aes128_siv+aes128_wrap+aes128_xts.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

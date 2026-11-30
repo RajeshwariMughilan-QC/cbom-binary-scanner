@@ -7,7 +7,11 @@
  "derivation": "Rust hello world: no cryptography.",
  "findings": [],
  "group": "neg/rust_hello",
+ "hiding": [],
  "input_id": "negatives/rust/hello_world-stripped",
+ "layers": [
+  "L6-negatives"
+ ],
  "libraries": [],
  "must_not_report": [
   "AES",

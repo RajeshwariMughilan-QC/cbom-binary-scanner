@@ -1,0 +1,49 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "shared",
+  "lto": false,
+  "opt": "O0",
+  "source_sha256": "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b"
+ },
+ "categories": [
+  "library-version",
+  "native-constants",
+  "native-library-content",
+  "native-symbols"
+ ],
+ "derivation": "Crypto-free library (negative): contains no cryptographic algorithm.",
+ "findings": [],
+ "group": "lib/lz4-1.10.0",
+ "hiding": [],
+ "input_id": "native/libs/lz4-1.10.0/x86_64-gcc-O0/liblz4.so.unstripped",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [
+  {
+   "name": "lz4",
+   "version": "1.10.0"
+  }
+ ],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "c15ac02d7fb4713694b7d45a5dc88b554a6081a6133b34a93aed411e65a090c9",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "gcc",
+  "shared",
+  "unstripped"
+ ],
+ "type": "native-elf"
+}

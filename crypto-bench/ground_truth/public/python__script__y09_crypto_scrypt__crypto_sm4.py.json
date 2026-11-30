@@ -1,0 +1,63 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "scrypt",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:4: Scrypt(salt=",
+   "family": "scrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "Scrypt(salt=",
+    "file": "app.py",
+    "line": 4
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: algorithms.SM4(",
+   "family": "SM4",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "algorithms.SM4(",
+    "file": "app.py",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y09_crypto_scrypt+crypto_sm4",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/script/y09_crypto_scrypt+crypto_sm4.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "cryptography",
+   "version": "43.0.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f1c8aa062b416ba88718faf850b8dd0ae25c18b082a5b2c05564a711e3de56a0",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}

@@ -19,11 +19,25 @@
    "confidence": "certain",
    "evidence": "generated source line 8: OQS_SIG_alg_sphincs_shake_256f_simple",
    "family": "SLH-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "OQS_SIG_alg_sphincs_shake_256f_simple",
+    "file": "generated source",
+    "line": 8
+   },
    "usage": "called"
   }
  ],
  "group": "app/liboqs-0.11.0/sphincs_shake_256f",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/liboqs-0.11.0/x86_64-gcc-O2/sphincs_shake_256f.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "liboqs",

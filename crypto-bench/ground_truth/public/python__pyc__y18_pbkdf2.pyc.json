@@ -1,0 +1,58 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Bytecode compiled from the script (Python 3.12.3); same expectations.",
+ "findings": [
+  {
+   "algorithm": "PBKDF2",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.pbkdf2_hmac(\"sha256\"",
+   "family": "PBKDF2",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "hashlib.pbkdf2_hmac(\"sha256\"",
+    "file": "app.py",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:5: hashlib.pbkdf2_hmac(\"sha256\"",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hashlib.pbkdf2_hmac(\"sha256\"",
+    "file": "app.py",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "py/y18_pbkdf2",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "python/pyc/y18_pbkdf2.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "5768be4fa8120841bf7fa50057ecb1175729f80063c9088eb975157e4fd09acd",
+ "split": "public",
+ "tags": [
+  "pyc"
+ ],
+ "type": "python"
+}

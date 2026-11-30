@@ -17,21 +17,42 @@
    "algorithm": "AES-128-KW",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 39: mbedtls_nist_kw_setkey(&k, MBEDTLS_CIPHER_ID_AES, K, 128, 1)",
+   "evidence": "generated source line 36: mbedtls_nist_kw_setkey(&k, MBEDTLS_CIPHER_ID_AES, K, 128, 1)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_nist_kw_setkey(&k, MBEDTLS_CIPHER_ID_AES, K, 128, 1)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-OFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 45: mbedtls_aes_crypt_ofb(",
+   "evidence": "generated source line 42: mbedtls_aes_crypt_ofb(",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mbedtls_aes_crypt_ofb(",
+    "file": "generated source",
+    "line": 42
+   },
    "usage": "called"
   }
  ],
  "group": "app/mbedtls-3.6.2/aes128_kw+aes128_ofb",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O0/aes128_kw+aes128_ofb.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "mbed TLS",
@@ -40,7 +61,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "573f39e5321679abc097b12c7669f42468a25abd254c56fcadd9589d01b8fd2a",
+ "sha256": "66cd2231bd2e0e05591961c3ab5a96b4c8d774eed92c11dcdf71ee50786a23b6",
  "split": "public",
  "stripped": false,
  "tags": [

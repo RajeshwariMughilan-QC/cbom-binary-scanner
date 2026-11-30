@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:5: MLDSAParameters.ml_dsa_44",
    "family": "ML-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "MLDSAParameters.ml_dsa_44",
+    "file": "BenchApp.java",
+    "line": 5
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:8: MLDSAParameters.ml_dsa_65",
    "family": "ML-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "MLDSAParameters.ml_dsa_65",
+    "file": "BenchApp.java",
+    "line": 8
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc059_bc_mldsa44+bc_mldsa65",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/bc059_bc_mldsa44+bc_mldsa65.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

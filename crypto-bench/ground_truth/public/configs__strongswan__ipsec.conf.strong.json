@@ -10,6 +10,8 @@
    "confidence": "certain",
    "evidence": "ike=aes256gcm16-prfsha384-ecp384! / esp=aes256gcm16!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -18,6 +20,8 @@
    "confidence": "certain",
    "evidence": "ike=aes256gcm16-prfsha384-ecp384! / esp=aes256gcm16!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -26,9 +30,11 @@
    "confidence": "certain",
    "evidence": "ike=aes256gcm16-prfsha384-ecp384! / esp=aes256gcm16!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
    },
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -37,11 +43,17 @@
    "confidence": "certain",
    "evidence": "ike=aes256gcm16-prfsha384-ecp384! / esp=aes256gcm16!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
    "usage": "config_enabled"
   }
  ],
  "group": "cfg/strongswan/strong",
+ "hiding": [],
  "input_id": "configs/strongswan/ipsec.conf.strong",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

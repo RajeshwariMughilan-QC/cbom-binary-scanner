@@ -1,0 +1,35 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants"
+ ],
+ "derivation": "Go hello world: the runtime and fmt only, no crypto/* package.",
+ "findings": [],
+ "group": "neg/go_hello",
+ "hiding": [],
+ "input_id": "negatives/go/hello_go1.18_linux-amd64-stripped-trimpath",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "7e477a92ebed44e9d987617d56f6ae6406ecee04440720d09a8412c9d3e657f1",
+ "split": "holdout",
+ "stripped": true,
+ "tags": [
+  "decoy",
+  "go1.18",
+  "linux",
+  "no-crypto",
+  "static-link",
+  "stripped"
+ ],
+ "type": "negative"
+}

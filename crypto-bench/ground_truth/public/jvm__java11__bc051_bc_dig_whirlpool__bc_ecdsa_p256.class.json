@@ -15,6 +15,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new WhirlpoolDigest()",
    "family": "Whirlpool",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "new WhirlpoolDigest()",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -23,11 +30,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:15: new ECDSASigner()",
    "family": "ECDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "new ECDSASigner()",
+    "file": "BenchApp.java",
+    "line": 15
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc051_bc_dig_whirlpool+bc_ecdsa_p256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java11/bc051_bc_dig_whirlpool+bc_ecdsa_p256.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

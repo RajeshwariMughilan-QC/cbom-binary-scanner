@@ -1,0 +1,132 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-128",
+  "AES-192",
+  "AES-256",
+  "Blowfish",
+  "Blum-Blum-Shub",
+  "ChaCha20",
+  "ChaCha20-Poly1305",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "DSA",
+  "ECDH",
+  "ECDSA",
+  "Ed25519",
+  "Ed448",
+  "EdDSA",
+  "FRP256v1",
+  "Fortuna",
+  "HMAC",
+  "Keccak",
+  "Keccak-224",
+  "Keccak-256",
+  "Keccak-384",
+  "Keccak-512",
+  "MD5",
+  "OS-RNG",
+  "PBKDF2",
+  "Poly1305",
+  "RC2",
+  "RC4",
+  "RSA",
+  "SHA-1",
+  "SHA-2",
+  "SHA-224",
+  "SHA-256",
+  "SHA-3",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHA1PRNG",
+  "SHA3-224",
+  "SHA3-256",
+  "SHA3-384",
+  "SHA3-512",
+  "SHAKE",
+  "SHAKE128",
+  "SHAKE256",
+  "SM2-curve",
+  "Salsa20",
+  "SecureRandom",
+  "Twofish",
+  "UMAC",
+  "X25519",
+  "X448",
+  "XChaCha20",
+  "XChaCha20-Poly1305",
+  "XDH",
+  "XSalsa20-Poly1305",
+  "Yarrow",
+  "bcrypt",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
+  "brainpoolP256r1",
+  "brainpoolP320r1",
+  "brainpoolP384r1",
+  "brainpoolP512r1",
+  "cSHAKE128",
+  "cSHAKE256",
+  "secp192k1",
+  "secp192r1",
+  "secp224k1",
+  "secp224r1",
+  "secp256k1",
+  "secp256r1",
+  "secp384r1",
+  "secp521r1"
+ ],
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "phar archive of the program with the project's Composer vendor/ (phpseclib and php-jwt: present, not scored); the program's calls are expected.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: new ChaCha20()",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "new ChaCha20()",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php18_ps_chacha",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "php/phar/php18_ps_chacha.phar",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "firebase/php-jwt",
+   "version": "7.2.1"
+  },
+  {
+   "name": "phpseclib/phpseclib",
+   "version": "3.0.58"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "f6f3b0e57d9aeb68ef3d02f24d88927a383b34b80f70b55e0a9efd92fdab59e7",
+ "split": "holdout",
+ "tags": [
+  "phar"
+ ],
+ "type": "php"
+}

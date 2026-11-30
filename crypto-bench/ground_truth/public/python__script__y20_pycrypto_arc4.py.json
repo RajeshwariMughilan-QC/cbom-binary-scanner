@@ -10,11 +10,24 @@
    "confidence": "certain",
    "evidence": "app.py:4: ARC4.new(",
    "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "ARC4.new(",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "py/y20_pycrypto_arc4",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "python/script/y20_pycrypto_arc4.py",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "pycryptodome",

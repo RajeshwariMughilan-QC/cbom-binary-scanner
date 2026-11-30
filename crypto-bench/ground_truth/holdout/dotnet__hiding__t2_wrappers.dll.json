@@ -1,0 +1,125 @@
+{
+ "categories": [
+  "dotnet-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP/SHA-256, ECDSA P-256/SHA-256, SHA-256, MD5, ML-KEM-768) with every call going through the program's own wrapper class; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:9: Wrap.Gcm(32)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "Wrap.Gcm(32)",
+    "file": "Program.cs",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:10: Wrap.Rsa(2048)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "Wrap.Rsa(2048)",
+    "file": "Program.cs",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:11: ECCurve.NamedCurves.nistP256",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ECCurve.NamedCurves.nistP256",
+    "file": "Program.cs",
+    "line": 11
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:12: Wrap.Digest(\"SHA256\")",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Wrap.Digest(\"SHA256\")",
+    "file": "Program.cs",
+    "line": 12
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:13: Wrap.Digest(\"MD5\")",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Wrap.Digest(\"MD5\")",
+    "file": "Program.cs",
+    "line": 13
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "dotnet-api",
+   "confidence": "certain",
+   "evidence": "Program.cs:14: Wrap.Kem(MLKemAlgorithm.MLKem768)",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "Wrap.Kem(MLKemAlgorithm.MLKem768)",
+    "file": "Program.cs",
+    "line": 14
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "dotnetlib/hiding_ref",
+ "hiding": [
+  "T2-wrapper"
+ ],
+ "input_id": "dotnet/hiding/t2_wrappers.dll",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "33e049e28bb2d04e13ae6352dcbc25b5d92511dab11ed3f572e94a22efdacc0a",
+ "split": "holdout",
+ "tags": [
+  "managed",
+  "net10.0",
+  "wrapper"
+ ],
+ "type": "dotnet"
+}

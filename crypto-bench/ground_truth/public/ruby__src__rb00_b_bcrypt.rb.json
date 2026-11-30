@@ -1,0 +1,45 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "bcrypt",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:5: BCrypt::Password.create(",
+   "family": "bcrypt",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "BCrypt::Password.create(",
+    "file": "app.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb00_b_bcrypt",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb00_b_bcrypt.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "bcrypt",
+   "version": "3.1.22"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "4ca7397dcadf8244b7375d58ce113876cda15e388fec1dcc183783aac09028c7",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

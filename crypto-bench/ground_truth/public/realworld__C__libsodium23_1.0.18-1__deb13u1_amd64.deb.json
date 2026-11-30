@@ -1,0 +1,242 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "SipHash",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package libsodium23 1.0.18-1+deb13u1 (stratum C: crypto library), unchanged from snapshot.debian.org (sha256 9ff9d97bb7ce3aee...). Answer key source: method 2 (debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_aes256gcm_abytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_aes256gcm_beforenm`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_aes256gcm_decrypt`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2i",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_argon2i`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_argon2i_alg_argon2i13`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_argon2i_bytes_max`",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Argon2id",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_argon2id`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_argon2id_alg_argon2id13`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_argon2id_bytes_max`",
+   "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "BLAKE2b",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_generichash_blake2b`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_generichash_blake2b_bytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_generichash_blake2b_bytes_max`",
+   "family": "BLAKE2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_stream_chacha20`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_stream_chacha20_ietf`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_stream_chacha20_ietf_keybytes`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_chacha20poly1305_abytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_chacha20poly1305_decrypt`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_chacha20poly1305_decrypt_detached`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_core_ed25519_add`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_core_ed25519_bytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_core_ed25519_from_hash`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha256`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha256_bytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha256_final`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha256`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha256_bytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha256_final`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha512`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha512_bytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_auth_hmacsha512_final`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "PBKDF2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: function / object `PBKDF2_SHA256` (debug file libsodium23-dbgsym (build-id b1802357f79569225ae81feb8bbbe79305a13190)); usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: compiled source file `pbkdf2-sha256.c` (debug file libsodium23-dbgsym)",
+   "family": "PBKDF2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_onetimeauth_poly1305`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_onetimeauth_poly1305_bytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_onetimeauth_poly1305_final`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_hash_sha256`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_hash_sha256_bytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_hash_sha256_final`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_hash_sha512`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_hash_sha512_bytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_hash_sha512_final`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Salsa20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_core_salsa20`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_core_salsa20_constbytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_core_salsa20_inputbytes`",
+   "family": "Salsa",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_box_curve25519xchacha20poly1305_beforenm`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_box_curve25519xchacha20poly1305_beforenmbytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_box_curve25519xchacha20poly1305_detached`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "XChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_xchacha20poly1305_ietf_abytes`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_xchacha20poly1305_ietf_decrypt`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_aead_xchacha20poly1305_ietf_decrypt_detached`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "scrypt",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_scryptsalsa208sha256`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_scryptsalsa208sha256_bytes_max`; usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0: exports `crypto_pwhash_scryptsalsa208sha256_bytes_min`",
+   "family": "scrypt",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/libsodium",
+ "hiding": [],
+ "input_id": "realworld/C/libsodium23_1.0.18-1+deb13u1_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9ff9d97bb7ce3aee7f6e6ec3a785cdbe237454a7b9fd84728121bc4ef2bebebe",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-C"
+ ],
+ "type": "realworld"
+}

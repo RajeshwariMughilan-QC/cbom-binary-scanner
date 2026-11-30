@@ -17,10 +17,17 @@
    "algorithm": "ECDH",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ecdh(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 36: ossl_ecdh(NID_X9_62_prime256v1)",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "ossl_ecdh(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 36
    },
    "usage": "called"
   },
@@ -28,18 +35,32 @@
    "algorithm": "secp256r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ecdh(NID_X9_62_prime256v1)",
+   "evidence": "generated source line 36: ossl_ecdh(NID_X9_62_prime256v1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ecdh(NID_X9_62_prime256v1)",
+    "file": "generated source",
+    "line": 36
+   },
    "usage": "called"
   },
   {
    "algorithm": "ECDH",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ecdh(NID_secp384r1)",
+   "evidence": "generated source line 40: ossl_ecdh(NID_secp384r1)",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp384r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "ossl_ecdh(NID_secp384r1)",
+    "file": "generated source",
+    "line": 40
    },
    "usage": "called"
   },
@@ -47,21 +68,42 @@
    "algorithm": "secp384r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: ossl_ecdh(NID_secp384r1)",
+   "evidence": "generated source line 40: ossl_ecdh(NID_secp384r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ecdh(NID_secp384r1)",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "Poly1305",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_PKEY_new_raw_private_key stored in a volatile sink, never called",
+   "evidence": "generated source line 48: address of EVP_PKEY_new_raw_private_key stored in a volatile sink, never called",
    "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "source_location": {
+    "code": "address of EVP_PKEY_new_raw_private_key stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/ecdh_p256+ecdh_p384__lo-poly1305",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/ecdh_p256+ecdh_p384__lo-poly1305.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -70,7 +112,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "757f6fcaaccc84828b5c76a68311952980383f96c9b56453398978fcb9f4e8d1",
+ "sha256": "04ac6896ae9dafc6fcc869b4287f47da1b5550332b4cfc09c3dadc3b23383d23",
  "split": "public",
  "stripped": false,
  "tags": [

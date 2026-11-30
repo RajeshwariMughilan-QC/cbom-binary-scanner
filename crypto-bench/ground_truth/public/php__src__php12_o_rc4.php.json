@@ -1,0 +1,40 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "RC4",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: 'rc4'",
+   "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "'rc4'",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php12_o_rc4",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php12_o_rc4.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "30390167e06f179abaecc697ad1a7cf0948327bc23c02b2e99984b9df184f34a",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

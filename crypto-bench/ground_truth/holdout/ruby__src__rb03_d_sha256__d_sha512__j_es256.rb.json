@@ -1,0 +1,78 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in Ruby before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:7: Digest::SHA256.hexdigest(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Digest::SHA256.hexdigest(",
+    "file": "app.rb",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:8: Digest::SHA512.hexdigest(",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Digest::SHA512.hexdigest(",
+    "file": "app.rb",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "app.rb:9: 'ES256'",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "'ES256'",
+    "file": "app.rb",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb03_d_sha256+d_sha512+j_es256",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "ruby/src/rb03_d_sha256+d_sha512+j_es256.rb",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jwt",
+   "version": "3.3.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "c8f04261ccc420365319f660ee5f5959f55bdd60add21da8a675eee1e0efc4f1",
+ "split": "holdout",
+ "tags": [
+  "source-script"
+ ],
+ "type": "ruby"
+}

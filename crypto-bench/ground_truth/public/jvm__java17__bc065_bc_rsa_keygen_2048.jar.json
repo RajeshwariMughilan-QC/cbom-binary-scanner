@@ -15,14 +15,27 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new RSAKeyGenerationParameters(java.math.BigInteger.valueOf(65537), new java.security.SecureRandom(), 2048, 80)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "new RSAKeyGenerationParameters(java.math.BigInteger.valueOf(65537), new java.security.SecureRandom(), 2048, 80)",
+    "file": "BenchApp.java",
+    "line": 12
    },
    "usage": "called"
   }
  ],
  "group": "jvm/bc065_bc_rsa_keygen_2048",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/bc065_bc_rsa_keygen_2048.jar",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

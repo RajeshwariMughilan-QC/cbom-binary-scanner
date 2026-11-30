@@ -1,0 +1,177 @@
+{
+ "also_present": [
+  "3DES",
+  "AES",
+  "AES-192",
+  "AES-256",
+  "AES-CCM",
+  "AES-CFB",
+  "AES-GCM",
+  "AES-OFB",
+  "AES-SIV",
+  "AES-XTS",
+  "BLAKE2b",
+  "BLAKE2s",
+  "CMAC",
+  "Camellia",
+  "ChaCha20",
+  "Curve25519",
+  "Curve448",
+  "DES",
+  "DH",
+  "DSA",
+  "ECC",
+  "Ed25519",
+  "Ed448",
+  "GMAC",
+  "HMAC",
+  "HMAC-MD5",
+  "HMAC-SHA-224",
+  "HMAC-SHA-256",
+  "HMAC-SHA-384",
+  "HMAC-SHA-512",
+  "MD2",
+  "MD4",
+  "MD5",
+  "Poly1305",
+  "RC4",
+  "RIPEMD",
+  "RSA",
+  "SHA-1",
+  "SHA-224",
+  "SHA-256",
+  "SHA-3",
+  "SHA-384",
+  "SHA-512",
+  "SHA-512/224",
+  "SHA-512/256",
+  "SHAKE128",
+  "SHAKE256",
+  "SipHash",
+  "XChaCha20"
+ ],
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "static",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "library-version",
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against wolfSSL 5.7.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp521r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Hash-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 40: wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+   "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "wc_ecc_make_key_ex(&g, 66, &k, ECC_SECP521R1)",
+    "file": "generated source",
+    "line": 40
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 44: wc_ed25519_make_key(",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ed25519_make_key(",
+    "file": "generated source",
+    "line": 44
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "Ed448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "generated source line 48: wc_ed448_make_key(",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "wc_ed448_make_key(",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/wolfssl-5.7.2/ecdsa_p521+ed25519+ed448",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
+ "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/ecdsa_p521+ed25519+ed448.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "wolfSSL",
+   "version": "5.7.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "12c9ec30a3999f69b2c58939119adf557cd05d70e6bf8bf607f2e3a08ddb53e9",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "gcc",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

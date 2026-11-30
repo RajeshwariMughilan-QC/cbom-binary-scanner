@@ -15,9 +15,16 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: Signature.getInstance(\"RSASSA-PSS\")",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 3072,
     "padding": "PSS"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "Signature.getInstance(\"RSASSA-PSS\")",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   },
@@ -27,11 +34,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: Signature.getInstance(\"RSASSA-PSS\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Signature.getInstance(\"RSASSA-PSS\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p030_sig_rsa_pss",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/p030_sig_rsa_pss.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

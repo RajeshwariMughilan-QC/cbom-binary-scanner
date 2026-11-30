@@ -1,0 +1,422 @@
+[
+ {
+  "generator": "archives_grid",
+  "group": "grid/zip/jar",
+  "id": "containers/grid/jar/jar.zip",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/jar.zip",
+  "recipe": "generators/archives/gen_archives_grid.py (zip)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "b96036c38cf580d578386b59c46d45aebc8a863a62ec285be6e861ff02cf66a1",
+  "size": 1425,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/tar.gz/jar.tar",
+  "id": "containers/grid/jar/jar.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/jar.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (tar.gz)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "4415e060eb39c9f6651eda5a614f89060ed25f12e6193d85e71a303ece655a57",
+  "size": 1417,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/deb/jar",
+  "id": "containers/grid/jar/jar.deb",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/jar.deb",
+  "recipe": "generators/archives/gen_archives_grid.py (deb)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "12628b6e69ffb29e136b3f7d128b4f5e7602643afa8439ca550c8f634826291b",
+  "size": 1960,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/rpm/jar",
+  "id": "containers/grid/jar/jar.rpm",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/jar.rpm",
+  "recipe": "generators/archives/gen_archives_grid.py (rpm)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "4642ef7b503ead0f2920ebee9221b907f5a8f51450cbe3722319d685c1217f89",
+  "size": 7430,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/iso/jar",
+  "id": "containers/grid/jar/jar.iso",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/jar.iso",
+  "recipe": "generators/archives/gen_archives_grid.py (iso)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "e18f5d6a7e640fc7e08ae28c5552c0a0a85314ca03dac6a8ef09f42a34be5087",
+  "size": 372736,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/docker-save/jar.docker",
+  "id": "containers/grid/jar/jar.docker.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/jar.docker.tar",
+  "recipe": "generators/archives/gen_archives_grid.py (docker-save)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cc289f83efc284c39a059dc2aecf37c6962cbea75a1df22b42522cdb1c500cfb",
+  "size": 20480,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/nested/jar.nested2.tar",
+  "id": "containers/grid/jar/jar.nested2.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/jar.nested2.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "18c016f33c30f49e907f6b45fe85bc490c6d8dac571d0fce99a4b63480c87654",
+  "size": 1538,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/nested/jar.nested3.tar",
+  "id": "containers/grid/jar/jar.nested3.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/jar.nested3.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f1dc90aec5962d89ce41b0ae851a41d014be6f84c8d6541834905ec63ce81068",
+  "size": 1658,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/zip/elf",
+  "id": "containers/grid/elf/elf.zip",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/elf/elf.zip",
+  "recipe": "generators/archives/gen_archives_grid.py (zip)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "cc538a2e5b21ed67340bed8cd1569736aad64110eee360541389daa2afb1a085",
+  "size": 3145,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/tar.gz/elf.tar",
+  "id": "containers/grid/elf/elf.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/elf/elf.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (tar.gz)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "0a1a4f6f34c81f4bfdd21f0615524172310836ccc7848ed78d682295631953ab",
+  "size": 3054,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/deb/elf",
+  "id": "containers/grid/elf/elf.deb",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/elf/elf.deb",
+  "recipe": "generators/archives/gen_archives_grid.py (deb)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "a2d562b7365b4cfc1ef4feadd90a22243d4cc9e8b176459540e2981ba472626c",
+  "size": 3256,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/rpm/elf",
+  "id": "containers/grid/elf/elf.rpm",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/elf/elf.rpm",
+  "recipe": "generators/archives/gen_archives_grid.py (rpm)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "2f51173d83fb1adb69ec8e0a3e822bf3be6e451e01266e3df5bc9b3e52e0485b",
+  "size": 10187,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/iso/elf",
+  "id": "containers/grid/elf/elf.iso",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/elf/elf.iso",
+  "recipe": "generators/archives/gen_archives_grid.py (iso)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "50148e930efa723fef97e9b3fdda0db54fb405277dd4f10e9e375e78b9206960",
+  "size": 389120,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/docker-save/elf.docker",
+  "id": "containers/grid/elf/elf.docker.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/elf/elf.docker.tar",
+  "recipe": "generators/archives/gen_archives_grid.py (docker-save)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "125c9e315bdc8d2b47d147121d46cb6cbe44921e421d378a634088f722143bfa",
+  "size": 30720,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/nested/elf.nested2.tar",
+  "id": "containers/grid/elf/elf.nested2.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/elf/elf.nested2.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6849f11d4d7b6bd672c2de8394272627cd28451fcc9ae54a24993a793ba7ec68",
+  "size": 3243,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/nested/elf.nested3.tar",
+  "id": "containers/grid/elf/elf.nested3.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/elf/elf.nested3.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "6fbdea404d9311d6f25d910e62033221a6816b7f2c518fb0f19f2328a12ea007",
+  "size": 3284,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/zip/py",
+  "id": "containers/grid/py/py.zip",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/py/py.zip",
+  "recipe": "generators/archives/gen_archives_grid.py (zip)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "d773e44cd66e4b0e96e3b3b26db4c41bfe114efdfbbb2c45fe352c6ee173b82c",
+  "size": 760,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/tar.gz/py.tar",
+  "id": "containers/grid/py/py.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/py/py.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (tar.gz)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "999fff0671d663f188a19d3a940f04f3a28de33d198b04a242ed5db800ae20d8",
+  "size": 737,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/deb/py",
+  "id": "containers/grid/py/py.deb",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/py/py.deb",
+  "recipe": "generators/archives/gen_archives_grid.py (deb)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "506c59d4bcea059a1768e84dc010921eb34e390e85420536928c6f7a40ad6763",
+  "size": 1360,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/rpm/py",
+  "id": "containers/grid/py/py.rpm",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/py/py.rpm",
+  "recipe": "generators/archives/gen_archives_grid.py (rpm)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "6a6472e08ad3fe4065bd0be2742c5fdd20552334628a7675b1ac8221d2c246b5",
+  "size": 6818,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/iso/py",
+  "id": "containers/grid/py/py.iso",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/py/py.iso",
+  "recipe": "generators/archives/gen_archives_grid.py (iso)",
+  "repro_note": "package/image headers carry build metadata",
+  "reproducible": false,
+  "sha256": "fd8e7d4ebaf124a0f4f33d0056d021bb9474f0e937e2d9a79fb052b4c96ea1b2",
+  "size": 372736,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/docker-save/py.docker",
+  "id": "containers/grid/py/py.docker.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/py/py.docker.tar",
+  "recipe": "generators/archives/gen_archives_grid.py (docker-save)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "a38b365dab18f4cbfd35936766322decf6abba8c2333f9267db60d062a28531d",
+  "size": 20480,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/nested/py.nested2.tar",
+  "id": "containers/grid/py/py.nested2.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/py/py.nested2.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "212db4a2a48619e4ae1eb13a534dbf49c95e06af1cad3920fb4d1faf7aa00c87",
+  "size": 865,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/nested/py.nested3.tar",
+  "id": "containers/grid/py/py.nested3.tar.gz",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/py/py.nested3.tar.gz",
+  "recipe": "generators/archives/gen_archives_grid.py (nested)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "e7e0b34fbb558b383d96d33bb109688aa260db7661c8acfec6c86da3c6c77902",
+  "size": 963,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/springboot/springboot",
+  "id": "containers/grid/jar/springboot.jar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/springboot.jar",
+  "recipe": "generators/archives/gen_archives_grid.py (springboot)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "60fa7b70fdcf437cd097528cb526547c5cc54cfd52eaabb5e55271afdc4f4eb6",
+  "size": 1837,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/war/app",
+  "id": "containers/grid/jar/app.war",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/app.war",
+  "recipe": "generators/archives/gen_archives_grid.py (war)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "f4cf5fc25ccd83d213399c588773d5f8b3dcde63c21b3eef203d7bd57839035e",
+  "size": 1568,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/ear/app",
+  "id": "containers/grid/jar/app.ear",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/app.ear",
+  "recipe": "generators/archives/gen_archives_grid.py (ear)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "826ddb67db9266d4a8e73f9550e7df74f5e7d71bcf506bebf07cdfc8002b00ca",
+  "size": 1780,
+  "type": "container"
+ },
+ {
+  "generator": "archives_grid",
+  "group": "grid/docker-save/ear_chain.docker",
+  "id": "containers/grid/jar/ear_chain.docker.tar",
+  "licences": [
+   "union of component licences (see their manifest entries)"
+  ],
+  "path": "containers/grid/jar/ear_chain.docker.tar",
+  "recipe": "generators/archives/gen_archives_grid.py (docker-save)",
+  "repro_note": "",
+  "reproducible": true,
+  "sha256": "1a1903a5cdd26d2fd2018bfff412e4534433ceadbd38d417b7855f023e1940d3",
+  "size": 20480,
+  "type": "container"
+ }
+]

@@ -15,15 +15,28 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: getInstance(",
    "family": "AES",
+   "importance": "must_find",
    "params": {
     "mode": "CBC",
     "padding": "PKCS7"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "getInstance(",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   }
  ],
  "group": "jvm/h103_hard_properties_cipher",
+ "hiding": [
+  "T3-runtime-name"
+ ],
  "input_id": "jvm/java17/h103_hard_properties_cipher.class",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

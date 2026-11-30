@@ -1,0 +1,55 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Program generated from snippet templates and executed in PHP before emission; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "BLAKE2b",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:6: sodium_crypto_generichash(",
+   "family": "BLAKE2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "sodium_crypto_generichash(",
+    "file": "app.php",
+    "line": 6
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:7: sodium_crypto_kx_keypair()",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "sodium_crypto_kx_keypair()",
+    "file": "app.php",
+    "line": 7
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/php25_s_generichash+s_kx",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "php/src/php25_s_generichash+s_kx.php",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "fb9499ebd2a3dda04dc127fb7aaf10cfe7a744c5031f37ca6c3c234322a95fb7",
+ "split": "public",
+ "tags": [
+  "source-script"
+ ],
+ "type": "php"
+}

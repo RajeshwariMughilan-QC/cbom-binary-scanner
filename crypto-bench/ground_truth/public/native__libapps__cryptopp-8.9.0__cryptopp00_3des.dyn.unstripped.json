@@ -1,0 +1,60 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "g++",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.cpp:21: CBC_Mode<CryptoPP::DES_EDE3>",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CBC_Mode<CryptoPP::DES_EDE3>",
+    "file": "main.cpp",
+    "line": 21
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/cryptopp/cryptopp00_3des",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/cryptopp-8.9.0/cryptopp00_3des.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Crypto++",
+   "version": "8.9.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ac6a19e4caaaba2dddd331f99ede619dc27faf01a1113bc305227c848b552dba",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

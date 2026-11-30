@@ -17,18 +17,14 @@
    "algorithm": "RIPEMD-160",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_ripemd160()",
+   "evidence": "generated source line 44: EVP_ripemd160()",
    "family": "RIPEMD",
-   "usage": "called"
-  },
-  {
-   "algorithm": "RSA",
-   "category": "native-api",
-   "confidence": "certain",
-   "evidence": "generated source line 86: ossl_rsa_keygen(1024)",
-   "family": "RSA",
-   "params": {
-    "key_bits": 1024
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_ripemd160()",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "called"
   },
@@ -36,16 +32,48 @@
    "algorithm": "RSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: ossl_rsa_keygen(2048)",
+   "evidence": "generated source line 48: ossl_rsa_keygen(1024)",
    "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 1024
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(1024)",
+    "file": "generated source",
+    "line": 48
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 52: ossl_rsa_keygen(2048)",
+   "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "ossl_rsa_keygen(2048)",
+    "file": "generated source",
+    "line": 52
    },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/ripemd160+rsa1024_keygen+rsa2048_keygen",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/ripemd160+rsa1024_keygen+rsa2048_keygen.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

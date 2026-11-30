@@ -1,0 +1,61 @@
+{
+ "categories": [
+  "config-tls"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (strongSwan ike/esp proposals); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "AES-256-CBC",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ike=aes256-sha256-modp2048! / esp=aes256-sha256!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ike=aes256-sha256-modp2048! / esp=aes256-sha256!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH-modp2048",
+   "category": "config-tls",
+   "confidence": "certain",
+   "evidence": "ike=aes256-sha256-modp2048! / esp=aes256-sha256!. strongSwan ipsec.conf(5) / swanctl proposals (ike=, esp=)",
+   "family": "DH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/strongswan/modp2048_sha256",
+ "hiding": [],
+ "input_id": "configs/strongswan/ipsec.conf.modp2048_sha256",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "IPsec-IKEv2",
+   "status": "enabled",
+   "version": "2"
+  }
+ ],
+ "sha256": "88f8e8409cc368528e731ec825e685f14098f14abdc9dd039376986a429f8d02",
+ "split": "public",
+ "tags": [
+  "ipsec",
+  "strong"
+ ],
+ "type": "config"
+}

@@ -1,0 +1,431 @@
+{
+ "also_present": [
+  "Blum-Blum-Shub",
+  "DTLS",
+  "DTLS-1.0",
+  "DTLS-1.2",
+  "Fortuna",
+  "IPsec-IKEv2",
+  "JCEKS",
+  "JKS",
+  "Mersenne-Twister",
+  "OS-RNG",
+  "OpenSSH-key",
+  "PGP-key",
+  "PKCS#12",
+  "PKCS#8",
+  "PuTTY-ppk",
+  "SHA1PRNG",
+  "SSH-1",
+  "SSH-2",
+  "SSLv2",
+  "SSLv3",
+  "SecureRandom",
+  "TLS",
+  "TLS-1.0",
+  "TLS-1.1",
+  "TLS-1.2",
+  "TLS-1.3",
+  "X.509",
+  "Yarrow"
+ ],
+ "arch": "x86_64",
+ "categories": [
+  "containers",
+  "library-version",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Debian 13.7 package kubectl 1.32.3+ds-2 (stratum B: built from Go / Rust), unchanged from snapshot.debian.org (sha256 9825aaf4c1491302...). Answer key source: method 2 (Go pclntab, debug symbols, dynamic symbol table). Built by generators/realworld/gen_realworld.py from realworld/l7/evidence and realworld/l7/selfreport.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/des.(*tripleDESCipher).BlockSize`; usr/bin/kubectl: exports `crypto/des.(*tripleDESCipher).Decrypt`; usr/bin/kubectl: exports `crypto/des.(*tripleDESCipher).Encrypt`",
+   "family": "3DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/aes.(*KeySizeError).Error`; usr/bin/kubectl: exports `crypto/aes.KeySizeError.Error`; usr/bin/kubectl: exports `crypto/aes.NewCipher`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "AES-GCM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`; usr/bin/kubectl: exports `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys`; usr/bin/kubectl: exports `crypto/internal/fips140/aes/gcm.(*CounterKDF).DeriveKey`",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "CMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/aes/gcm.(*CMAC).MAC`; usr/bin/kubectl: exports `crypto/internal/fips140/aes/gcm.(*CMAC).deriveSubkeys`; usr/bin/kubectl: function / object `crypto/internal/fips140/aes/gcm.(*CMAC).MAC` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "CMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `go:link.pkghash.vendor/golang.org/x/crypto/chacha20`; usr/bin/kubectl: exports `go:link.pkghashbytes.vendor/golang.org/x/crypto/chacha20`; usr/bin/kubectl: exports `vendor/golang.org/x/crypto/chacha20.(*Cipher).XORKeyStream`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `go:itab.*vendor/golang.org/x/crypto/chacha20poly1305.chacha20poly1305,crypto/cipher.AEAD`; usr/bin/kubectl: exports `go:link.pkghash.vendor/golang.org/x/crypto/chacha20poly1305`; usr/bin/kubectl: exports `go:link.pkghashbytes.vendor/golang.org/x/crypto/chacha20poly1305`",
+   "family": "ChaCha",
+   "importance": "should_find",
+   "primitive": "ae",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DES",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/des.(*KeySizeError).Error`; usr/bin/kubectl: exports `crypto/des.(*desCipher).BlockSize`; usr/bin/kubectl: exports `crypto/des.(*desCipher).Decrypt`",
+   "family": "DES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "DSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `go:link.pkghash.crypto/dsa`; usr/bin/kubectl: exports `go:link.pkghashbytes.crypto/dsa`; usr/bin/kubectl: function / object `go:link.pkghash.crypto/dsa` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "DSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDH",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/ecdh.(*PrivateKey).Bytes`; usr/bin/kubectl: exports `crypto/ecdh.(*PrivateKey).Curve`; usr/bin/kubectl: exports `crypto/ecdh.(*PrivateKey).ECDH`",
+   "family": "ECDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/ecdsa.(*PrivateKey).Add`; usr/bin/kubectl: exports `crypto/ecdsa.(*PrivateKey).Double`; usr/bin/kubectl: exports `crypto/ecdsa.(*PrivateKey).ECDH`",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/ed25519.(*Options).HashFunc`; usr/bin/kubectl: exports `crypto/ed25519.(*PrivateKey).Equal`; usr/bin/kubectl: exports `crypto/ed25519.(*PrivateKey).Public`",
+   "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HKDF",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]`; usr/bin/kubectl: exports `crypto/internal/fips140/hkdf..dict.Expand[crypto/internal/fips140.Hash]`; usr/bin/kubectl: exports `crypto/internal/fips140/hkdf..dict.Expand[hash.Hash]`",
+   "family": "HKDF",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/hmac.New`; usr/bin/kubectl: exports `crypto/hmac.New.UnwrapNew[go.shape.interface { BlockSize() int; Reset(); Size() int; Sum([`; usr/bin/kubectl: exports `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`",
+   "family": "HMAC",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate`; usr/bin/kubectl: function / object `crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7)); usr/bin/kubectl: function / object `local.crypto/internal/fips140/ecdsa.(*hmacDRBG).Generate` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "DRBG",
+   "importance": "should_find",
+   "primitive": "drbg",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Keccak",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/sha3.keccakF1600.abi0`; usr/bin/kubectl: function / object `crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7)); usr/bin/kubectl: function / object `local.crypto/internal/fips140/sha3.keccakF1600.abi0` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD2",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `type:.IOMd2U4v`; usr/bin/kubectl: function / object `type:.IOMd2U4v` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "MD2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `type:.yfMd4R1n`; usr/bin/kubectl: function / object `type:.yfMd4R1n` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "MD4",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/md5.(*digest).AppendBinary`; usr/bin/kubectl: exports `crypto/md5.(*digest).BlockSize`; usr/bin/kubectl: exports `crypto/md5.(*digest).MarshalBinary`",
+   "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "ML-KEM",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/mlkem.(*DecapsulationKey768).Bytes`; usr/bin/kubectl: exports `crypto/internal/fips140/mlkem.(*DecapsulationKey768).Decapsulate`; usr/bin/kubectl: exports `crypto/internal/fips140/mlkem.(*DecapsulationKey768).EncapsulationKey`",
+   "family": "ML-KEM",
+   "importance": "should_find",
+   "primitive": "kem",
+   "usage": "present"
+  },
+  {
+   "algorithm": "Poly1305",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/tls.aeadChaCha20Poly1305`; usr/bin/kubectl: exports `crypto/tls.aeadChaCha20Poly1305\u00b7f`; usr/bin/kubectl: exports `go:link.pkghash.vendor/golang.org/x/crypto/internal/poly1305`",
+   "family": "Poly1305",
+   "importance": "should_find",
+   "primitive": "mac",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RC4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/rc4.(*Cipher).Reset`; usr/bin/kubectl: exports `crypto/rc4.(*Cipher).XORKeyStream`; usr/bin/kubectl: exports `crypto/rc4.(*KeySizeError).Error`",
+   "family": "RC4",
+   "importance": "should_find",
+   "primitive": "stream-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/rsa.(*PrivateKey).Export`; usr/bin/kubectl: exports `crypto/internal/fips140/rsa.(*PrivateKey).PublicKey`; usr/bin/kubectl: exports `crypto/internal/fips140/rsa.(*PublicKey).Size`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-OAEP",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/rsa.DecryptOAEP`; usr/bin/kubectl: exports `crypto/rsa.decryptOAEP`; usr/bin/kubectl: function / object `crypto/internal/fips140/rsa.DecryptOAEP` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "RSA-PSS",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/rsa.PSSMaxSaltLength`; usr/bin/kubectl: exports `crypto/internal/fips140/rsa.SignPSS`; usr/bin/kubectl: exports `crypto/internal/fips140/rsa.emsaPSSEncode`",
+   "family": "RSA",
+   "importance": "should_find",
+   "primitive": "pke",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/sha1.(*digest).AppendBinary`; usr/bin/kubectl: exports `crypto/sha1.(*digest).BlockSize`; usr/bin/kubectl: exports `crypto/sha1.(*digest).ConstantTimeSum`",
+   "family": "SHA-1",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-224",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/sha256.New224`; usr/bin/kubectl: exports `crypto/sha256.New224\u00b7f`; usr/bin/kubectl: function / object `crypto/sha256.New224` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/hkdf..dict.Expand[*crypto/internal/fips140/sha256.Digest]`; usr/bin/kubectl: exports `crypto/internal/fips140/hkdf..dict.Extract[*crypto/internal/fips140/sha256.Digest]`; usr/bin/kubectl: exports `crypto/internal/fips140/hkdf..dict.Key[*crypto/internal/fips140/sha256.Digest]`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-384",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/sha512.New384`; usr/bin/kubectl: exports `crypto/sha512.New384\u00b7f`; usr/bin/kubectl: exports `crypto/x509.oidSHA384`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-512",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/ecdsa..dict.newDRBG[*crypto/internal/fips140/sha512.Digest]`; usr/bin/kubectl: exports `crypto/internal/fips140/hmac..dict.New[*crypto/internal/fips140/sha512.Digest]`; usr/bin/kubectl: exports `crypto/internal/fips140/sha512.(*Digest).AppendBinary`",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHAKE128",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/internal/fips140/sha3.NewCShake128`; usr/bin/kubectl: function / object `crypto/internal/fips140/sha3.NewCShake128` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7)); usr/bin/kubectl: function / object `local.crypto/internal/fips140/sha3.NewCShake128` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "SHA-3",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SM4",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `type:bMXtSM4D`; usr/bin/kubectl: function / object `type:bMXtSM4D` (debug file kubectl-dbgsym (build-id 8b23db8755932e9eedb68e0a640a00ad884c36b7))",
+   "family": "SM4",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/ecdh.(*x25519Curve).GenerateKey`; usr/bin/kubectl: exports `crypto/ecdh.(*x25519Curve).NewPrivateKey`; usr/bin/kubectl: exports `crypto/ecdh.(*x25519Curve).NewPublicKey`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "X448",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `github.com/x448/float16.f16bitsToF32bits`; usr/bin/kubectl: exports `github.com/x448/float16.f32bitsToF16bits`; usr/bin/kubectl: exports `go:link.pkghash.github.com/x448/float16`",
+   "family": "XDH",
+   "importance": "should_find",
+   "primitive": "key-agree",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp224r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]`; usr/bin/kubectl: exports `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P224Point]`; usr/bin/kubectl: exports `crypto/ecdsa..dict.signFIPSDeterministic[*crypto/internal/fips140/nistec.P224Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp256r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/ecdh.p256`; usr/bin/kubectl: exports `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P256Point]`; usr/bin/kubectl: exports `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P256Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/ecdh.p384`; usr/bin/kubectl: exports `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P384Point]`; usr/bin/kubectl: exports `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P384Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "secp521r1",
+   "category": "native-symbols",
+   "confidence": "certain",
+   "evidence": "method 2: usr/bin/kubectl: exports `crypto/ecdh.p521`; usr/bin/kubectl: exports `crypto/ecdsa..dict.privateKeyToFIPS[*crypto/internal/fips140/nistec.P521Point]`; usr/bin/kubectl: exports `crypto/ecdsa..dict.publicKeyToFIPS[*crypto/internal/fips140/nistec.P521Point]`",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  }
+ ],
+ "group": "realworld/kubernetes",
+ "hiding": [],
+ "input_id": "realworld/B/kubectl_1.32.3+ds-2_amd64.deb",
+ "layers": [
+  "L7-real-world"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "9825aaf4c14913027aae04af8688e580459f781c829bd5de00cc4dc2cc5a867f",
+ "split": "public",
+ "tags": [
+  "dbgsym",
+  "deb",
+  "debian-13",
+  "real-world",
+  "stratum-B"
+ ],
+ "type": "realworld"
+}

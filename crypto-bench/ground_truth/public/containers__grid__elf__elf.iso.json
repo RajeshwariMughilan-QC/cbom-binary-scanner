@@ -1,0 +1,42 @@
+{
+ "categories": [
+  "containers",
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "ISO 9660 image (Rock Ridge + Joliet) holding the elf input. Built by generators/archives/gen_archives_grid.py around botan00_aesgcm.dyn.unstripped; expectation is the union of the components' answer keys.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "file botan00_aesgcm.dyn.unstripped inside the archive: main.cpp:19: \"AES-256/GCM\"",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "called"
+  }
+ ],
+ "group": "grid/iso/elf",
+ "hiding": [],
+ "input_id": "containers/grid/elf/elf.iso",
+ "layers": [
+  "L4-containers"
+ ],
+ "libraries": [
+  {
+   "name": "Botan",
+   "version": "3.6.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "50148e930efa723fef97e9b3fdda0db54fb405277dd4f10e9e375e78b9206960",
+ "split": "public",
+ "tags": [
+  "archive",
+  "filesystem-image",
+  "iso"
+ ],
+ "type": "container"
+}

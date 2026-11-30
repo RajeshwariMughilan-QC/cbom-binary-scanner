@@ -1,0 +1,59 @@
+{
+ "categories": [
+  "ruby-api"
+ ],
+ "derivation": "The program packaged as a .gem (lib/cbapp.rb + bin/cbapp); the program's calls are expected.",
+ "findings": [
+  {
+   "algorithm": "RSA",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:5: OpenSSL::PKey::RSA.new(1024)",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "key_bits": 1024,
+    "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "OpenSSL::PKey::RSA.new(1024)",
+    "file": "lib/cbapp.rb",
+    "line": 5
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "ruby-api",
+   "confidence": "certain",
+   "evidence": "lib/cbapp.rb:5: OpenSSL::PKey::RSA.new(1024)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "OpenSSL::PKey::RSA.new(1024)",
+    "file": "lib/cbapp.rb",
+    "line": 5
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "rb/rb18_o_rsa1024_sign",
+ "hiding": [
+  "T8-packed-frozen"
+ ],
+ "input_id": "ruby/gem/rb18_o_rsa1024_sign.gem",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "8a297b248879ab22bff1f84801b884bec55f267a4514e7c3203b8ec003a66050",
+ "split": "public",
+ "tags": [
+  "gem"
+ ],
+ "type": "ruby"
+}

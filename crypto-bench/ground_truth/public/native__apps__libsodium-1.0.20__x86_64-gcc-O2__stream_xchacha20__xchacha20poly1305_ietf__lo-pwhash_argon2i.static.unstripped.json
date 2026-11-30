@@ -1,5 +1,7 @@
 {
  "also_present": [
+  "AEGIS-128L",
+  "AEGIS-256",
   "AES-256-GCM",
   "Argon2i",
   "Argon2id",
@@ -10,6 +12,7 @@
   "HKDF",
   "HMAC",
   "Poly1305",
+  "Ristretto255",
   "SHA-256",
   "SHA-512",
   "Salsa20",
@@ -43,6 +46,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_stream_xchacha20_xor(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "crypto_stream_xchacha20_xor(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -51,6 +61,13 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_aead_xchacha20poly1305_ietf_encrypt(",
    "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "crypto_aead_xchacha20poly1305_ietf_encrypt(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -59,11 +76,26 @@
    "confidence": "certain",
    "evidence": "generated source line 19: address of crypto_pwhash stored in a volatile sink, never called",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "address of crypto_pwhash stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 19
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libsodium-1.0.20/stream_xchacha20+xchacha20poly1305_ietf__lo-pwhash_argon2i",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/stream_xchacha20+xchacha20poly1305_ietf__lo-pwhash_argon2i.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",
@@ -72,7 +104,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "3a49c50bed263e2c99d1138cc489d4c33434d6af2b6f53d76affd7504c521cbb",
+ "sha256": "3a5089780ec8d6e15b1ffeee4178e6263186c76970043874e988c64678c15f3b",
  "split": "public",
  "stripped": false,
  "tags": [

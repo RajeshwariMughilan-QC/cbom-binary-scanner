@@ -21,8 +21,15 @@
    "confidence": "certain",
    "evidence": "main.go:11: rsa.GenerateKey(rand.Reader, 4096)",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 4096
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "rsa.GenerateKey(rand.Reader, 4096)",
+    "file": "main.go",
+    "line": 11
    },
    "usage": "called"
   },
@@ -32,6 +39,13 @@
    "confidence": "certain",
    "evidence": "main.go:11: rsa.GenerateKey(rand.Reader, 4096)",
    "family": "RNG",
+   "importance": "must_find",
+   "primitive": "rng",
+   "source_location": {
+    "code": "rsa.GenerateKey(rand.Reader, 4096)",
+    "file": "main.go",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -40,9 +54,16 @@
    "confidence": "certain",
    "evidence": "main.go:12: rsa.EncryptOAEP(sha256.New()",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "rsa.EncryptOAEP(sha256.New()",
+    "file": "main.go",
+    "line": 12
    },
    "usage": "called"
   },
@@ -52,6 +73,13 @@
    "confidence": "certain",
    "evidence": "main.go:12: rsa.EncryptOAEP(sha256.New()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "rsa.EncryptOAEP(sha256.New()",
+    "file": "main.go",
+    "line": 12
+   },
    "usage": "called"
   },
   {
@@ -60,15 +88,30 @@
    "confidence": "certain",
    "evidence": "main.go:13: rsa.SignPKCS1v15(",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "rsa.SignPKCS1v15(",
+    "file": "main.go",
+    "line": 13
    },
    "usage": "called"
   }
  ],
  "group": "go/g16_rsa_4096+rsa_oaep+rsa_pkcs1v15",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g16_rsa_4096+rsa_oaep+rsa_pkcs1v15/go1.23/linux-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

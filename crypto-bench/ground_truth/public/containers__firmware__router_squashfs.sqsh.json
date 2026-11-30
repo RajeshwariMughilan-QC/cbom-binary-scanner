@@ -35,6 +35,14 @@
    "confidence": "certain",
    "evidence": "file aes256gcm.static.unstripped inside the archive: generated source line 7: crypto_aead_aes256gcm_encrypt(",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "archive_member": "aes256gcm.static.unstripped",
+    "code": "crypto_aead_aes256gcm_encrypt(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -43,6 +51,14 @@
    "confidence": "certain",
    "evidence": "file argon2d.static.unstripped inside the archive: generated source line 6: argon2d_hash_raw(",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "archive_member": "argon2d.static.unstripped",
+    "code": "argon2d_hash_raw(",
+    "file": "generated source",
+    "line": 6
+   },
    "usage": "called"
   },
   {
@@ -51,6 +67,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: Ciphers lists aes128-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -59,6 +77,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: Ciphers lists 3des-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "3DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -67,6 +87,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: Ciphers lists aes256-cbc. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -75,9 +97,11 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: MACs lists hmac-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-1"
    },
+   "primitive": "mac",
    "usage": "config_enabled"
   },
   {
@@ -86,9 +110,11 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: MACs lists hmac-md5. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "MD5"
    },
+   "primitive": "mac",
    "usage": "config_enabled"
   },
   {
@@ -97,9 +123,11 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: KexAlgorithms lists diffie-hellman-group1-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "DH",
+   "importance": "must_find",
    "params": {
     "group": "modp1024"
    },
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -108,9 +136,11 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: KexAlgorithms lists diffie-hellman-group14-sha1. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "DH",
+   "importance": "must_find",
    "params": {
     "group": "modp2048"
    },
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -119,6 +149,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: HostKeyAlgorithms lists ssh-rsa. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
    "usage": "config_enabled"
   },
   {
@@ -127,6 +159,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: sshd_config: HostKeyAlgorithms lists ssh-dss. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "DSA",
+   "importance": "must_find",
+   "primitive": "signature",
    "usage": "config_enabled"
   },
   {
@@ -135,6 +169,8 @@
    "confidence": "certain",
    "evidence": "file sshd_config.weak_cbc inside the archive: the file sets `Protocol 2`. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -143,9 +179,11 @@
    "confidence": "certain",
    "evidence": "file rsa1024_md5.crt inside the archive: generating command: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_md5.bench.example -days 3650 -md5",
    "family": "RSA",
+   "importance": "should_find",
    "params": {
     "key_bits": 1024
    },
+   "primitive": "pke",
    "usage": "present"
   },
   {
@@ -154,6 +192,8 @@
    "confidence": "certain",
    "evidence": "file rsa1024_md5.crt inside the archive: signature hash set by `-md5` in: openssl req -x509 -newkey rsa:1024 -nodes -subj /CN=rsa1024_md5.bench.example -days 3650 -md5",
    "family": "MD5",
+   "importance": "should_find",
+   "primitive": "hash",
    "usage": "present"
   },
   {
@@ -162,6 +202,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -170,6 +212,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1.1. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -178,6 +222,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: enables TLSv1.2. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
    "usage": "config_enabled"
   },
   {
@@ -186,6 +232,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "ECDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
    "usage": "config_enabled"
   },
   {
@@ -194,6 +242,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
    "usage": "config_enabled"
   },
   {
@@ -202,6 +252,8 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names ECDHE-RSA-AES128-GCM-SHA256. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   },
   {
@@ -210,11 +262,17 @@
    "confidence": "certain",
    "evidence": "file weak_tls10_11_12.conf inside the archive: ssl_protocols/ssl_ciphers: cipher list names AES128-SHA. nginx 1.24 (ssl_protocols default `TLSv1.2 TLSv1.3` since 1.23.4; ssl_ciphers default `HIGH:!aNULL:!MD5`; nginx docs)",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
    "usage": "config_enabled"
   }
  ],
  "group": "arch/firmware/router_squashfs",
+ "hiding": [],
  "input_id": "containers/firmware/router_squashfs.sqsh",
+ "layers": [
+  "L4-containers"
+ ],
  "libraries": [
   {
    "name": "libsodium",

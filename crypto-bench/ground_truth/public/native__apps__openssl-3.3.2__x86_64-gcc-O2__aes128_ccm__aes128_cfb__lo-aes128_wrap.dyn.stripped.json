@@ -1,0 +1,91 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 3.3.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "AES-128-CCM",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 43: EVP_aes_128_ccm()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_ccm()",
+    "file": "generated source",
+    "line": 43
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CFB",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 47: EVP_aes_128_cfb128()",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_cfb128()",
+    "file": "generated source",
+    "line": 47
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-KW",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 55: address of EVP_aes_128_wrap stored in a volatile sink, never called",
+   "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_128_wrap stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 55
+   },
+   "usage": "linked_only"
+  }
+ ],
+ "group": "app/openssl-3.3.2/aes128_ccm+aes128_cfb__lo-aes128_wrap",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
+ "input_id": "native/apps/openssl-3.3.2/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_wrap.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "3.3.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "ae5245f96e614355b0324bd06889235e8ff406b309e5fa542a3c1e5abf6b6d1e",
+ "split": "public",
+ "stripped": true,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "linked-only-variant",
+  "stripped"
+ ],
+ "type": "small-app"
+}

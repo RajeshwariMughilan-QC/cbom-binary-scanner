@@ -1,0 +1,125 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against mbed TLS 3.6.2 built by generators/native/libs.py (x86_64-gcc-O2). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "HKDF",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 36: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "family": "HKDF",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 36
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 36: mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_hkdf(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 36
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC-DRBG",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 41: mbedtls_hmac_drbg_seed(&d, mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+   "family": "DRBG",
+   "importance": "must_find",
+   "primitive": "drbg",
+   "source_location": {
+    "code": "mbedtls_hmac_drbg_seed(&d, mbedtls_md_info_from_type(MBEDTLS_MD_SHA256)",
+    "file": "generated source",
+    "line": 41
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+    "file": "generated source",
+    "line": 45
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-1",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 45: mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+   "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "mbedtls_md_info_from_type(MBEDTLS_MD_SHA1)",
+    "file": "generated source",
+    "line": 45
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/mbedtls-3.6.2/hkdf_sha256+hmac_drbg+hmac_sha1",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/mbedtls-3.6.2/x86_64-gcc-O2/hkdf_sha256+hmac_drbg+hmac_sha1.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "mbed TLS",
+   "version": "3.6.2"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "accda28dc180425a0a0296af43ce01ad60203568b6998df25d5e4494a250c056",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

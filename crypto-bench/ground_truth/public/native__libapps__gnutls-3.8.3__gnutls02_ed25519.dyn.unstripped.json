@@ -1,0 +1,57 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "Ed25519",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: GNUTLS_PK_EDDSA_ED25519",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "GNUTLS_PK_EDDSA_ED25519",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/gnutls/gnutls02_ed25519",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/gnutls-3.8.3/gnutls02_ed25519.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "GnuTLS",
+   "version": "3.8.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "e16181dc92d6a43118eb02996236c24d5fc15b86f9d99c1f4dc9db9b5c1bfd01",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

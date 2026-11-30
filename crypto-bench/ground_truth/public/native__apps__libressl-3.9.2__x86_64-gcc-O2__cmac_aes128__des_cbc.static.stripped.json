@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -116,10 +124,17 @@
    "algorithm": "CMAC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 83: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "evidence": "generated source line 44: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
    "family": "CMAC",
+   "importance": "must_find",
    "params": {
     "cipher": "AES-128"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "called"
   },
@@ -127,21 +142,44 @@
    "algorithm": "AES-128-CBC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 83: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+   "evidence": "generated source line 44: CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CMAC_Init(c, k, 16, EVP_aes_128_cbc()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "DES-CBC",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 87: EVP_des_cbc()",
+   "evidence": "generated source line 48: EVP_des_cbc()",
    "family": "DES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_des_cbc()",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/cmac_aes128+des_cbc",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/cmac_aes128+des_cbc.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

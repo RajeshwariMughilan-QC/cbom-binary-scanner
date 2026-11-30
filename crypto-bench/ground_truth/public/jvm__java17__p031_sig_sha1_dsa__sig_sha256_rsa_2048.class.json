@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: Signature.getInstance(\"SHA1withDSA\")",
    "family": "DSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "Signature.getInstance(\"SHA1withDSA\")",
+    "file": "BenchApp.java",
+    "line": 10
    },
    "usage": "called"
   },
@@ -26,6 +33,13 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:10: Signature.getInstance(\"SHA1withDSA\")",
    "family": "SHA-1",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Signature.getInstance(\"SHA1withDSA\")",
+    "file": "BenchApp.java",
+    "line": 10
+   },
    "usage": "called"
   },
   {
@@ -34,9 +48,16 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:13: Signature.getInstance(\"SHA256withRSA\")",
    "family": "RSA",
+   "importance": "must_find",
    "params": {
     "key_bits": 2048,
     "padding": "PKCS1"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "Signature.getInstance(\"SHA256withRSA\")",
+    "file": "BenchApp.java",
+    "line": 13
    },
    "usage": "called"
   },
@@ -46,11 +67,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:13: Signature.getInstance(\"SHA256withRSA\")",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "Signature.getInstance(\"SHA256withRSA\")",
+    "file": "BenchApp.java",
+    "line": 13
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/p031_sig_sha1_dsa+sig_sha256_rsa_2048",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java17/p031_sig_sha1_dsa+sig_sha256_rsa_2048.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

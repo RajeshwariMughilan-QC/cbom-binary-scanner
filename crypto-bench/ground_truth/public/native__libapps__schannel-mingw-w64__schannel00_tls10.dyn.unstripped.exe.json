@@ -1,0 +1,56 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "x86_64-w64-mingw32-gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "TLS-1.0",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:10: SP_PROT_TLS1_0_CLIENT",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SP_PROT_TLS1_0_CLIENT",
+    "file": "main.c",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/schannel/schannel00_tls10",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/schannel-mingw-w64/schannel00_tls10.dyn.unstripped.exe",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "Windows Schannel",
+   "version": "mingw-w64"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "46b08d19b6589371e2563f662d787f7517b8cf81660d20843c021179df3e8960",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "mingw-w64",
+  "unstripped"
+ ],
+ "type": "native-pe"
+}

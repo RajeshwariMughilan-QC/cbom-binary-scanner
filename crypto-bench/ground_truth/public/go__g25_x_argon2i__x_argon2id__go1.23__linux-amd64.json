@@ -21,6 +21,13 @@
    "confidence": "certain",
    "evidence": "main.go:8: argon2.Key(",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "argon2.Key(",
+    "file": "main.go",
+    "line": 8
+   },
    "usage": "called"
   },
   {
@@ -29,11 +36,26 @@
    "confidence": "certain",
    "evidence": "main.go:9: argon2.IDKey(",
    "family": "Argon2",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "argon2.IDKey(",
+    "file": "main.go",
+    "line": 9
+   },
    "usage": "called"
   }
  ],
  "group": "go/g25_x_argon2i+x_argon2id",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "go/g25_x_argon2i+x_argon2id/go1.23/linux-amd64",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Go standard library",

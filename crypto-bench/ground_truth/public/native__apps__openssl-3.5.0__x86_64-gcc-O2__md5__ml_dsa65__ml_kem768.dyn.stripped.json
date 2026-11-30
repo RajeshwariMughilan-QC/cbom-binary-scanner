@@ -17,29 +17,58 @@
    "algorithm": "MD5",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_md5()",
+   "evidence": "generated source line 40: EVP_md5()",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md5()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "ML-DSA-65",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_PKEY_CTX_new_from_name(NULL, \"ML-DSA-65\"",
+   "evidence": "generated source line 44: EVP_PKEY_CTX_new_from_name(NULL, \"ML-DSA-65\"",
    "family": "ML-DSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_new_from_name(NULL, \"ML-DSA-65\"",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "ML-KEM-768",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 90: EVP_PKEY_CTX_new_from_name(NULL, \"ML-KEM-768\"",
+   "evidence": "generated source line 48: EVP_PKEY_CTX_new_from_name(NULL, \"ML-KEM-768\"",
    "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "EVP_PKEY_CTX_new_from_name(NULL, \"ML-KEM-768\"",
+    "file": "generated source",
+    "line": 48
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/md5+ml_dsa65+ml_kem768",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/md5+ml_dsa65+ml_kem768.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

@@ -17,10 +17,17 @@
    "algorithm": "ECDSA",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP512r1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_brainpoolP512r1)",
    "family": "ECDSA",
+   "importance": "must_find",
    "params": {
     "curve": "brainpoolP512r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP512r1)",
+    "file": "generated source",
+    "line": 35
    },
    "usage": "called"
   },
@@ -28,13 +35,28 @@
    "algorithm": "brainpoolP512r1",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: ossl_ec_sign(NID_brainpoolP512r1)",
+   "evidence": "generated source line 35: ossl_ec_sign(NID_brainpoolP512r1)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ossl_ec_sign(NID_brainpoolP512r1)",
+    "file": "generated source",
+    "line": 35
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/ecdsa_bp512",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O2/ecdsa_bp512.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",

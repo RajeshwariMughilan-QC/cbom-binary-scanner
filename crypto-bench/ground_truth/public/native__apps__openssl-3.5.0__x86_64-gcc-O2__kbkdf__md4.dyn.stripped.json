@@ -17,21 +17,43 @@
    "algorithm": "KBKDF",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_KDF_fetch(NULL, \"KBKDF\"",
+   "evidence": "generated source line 40: EVP_KDF_fetch(NULL, \"KBKDF\"",
    "family": "KBKDF",
+   "importance": "must_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "EVP_KDF_fetch(NULL, \"KBKDF\"",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "MD4",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_md4()",
+   "evidence": "generated source line 44: EVP_md4()",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_md4()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/kbkdf+md4",
+ "hiding": [
+  "T1-plain",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/kbkdf+md4.dyn.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

@@ -17,29 +17,57 @@
    "algorithm": "AES-128-CCM",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_128_ccm()",
+   "evidence": "generated source line 43: EVP_aes_128_ccm()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_ccm()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-CFB",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_128_cfb128()",
+   "evidence": "generated source line 47: EVP_aes_128_cfb128()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_128_cfb128()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-128-XTS",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_aes_128_xts stored in a volatile sink, never called",
+   "evidence": "generated source line 55: address of EVP_aes_128_xts stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_128_xts stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 55
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/aes128_ccm+aes128_cfb__lo-aes128_xts",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/aes128_ccm+aes128_cfb__lo-aes128_xts.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +76,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "326521764977fb19ef130258ba2179cb59cd9ce2ef7a65bcfdab5ed2d45c67f9",
+ "sha256": "c0768e150fb519bdb0b883aa3559d081cba055a8118bf7b23d0c17b771b8611f",
  "split": "public",
  "stripped": false,
  "tags": [

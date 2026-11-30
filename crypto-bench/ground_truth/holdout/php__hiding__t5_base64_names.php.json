@@ -1,0 +1,108 @@
+{
+ "categories": [
+  "php-api"
+ ],
+ "derivation": "Reference app (AES-256-GCM, RSA-2048 OAEP, ECDSA P-256/SHA-256, SHA-256, MD5) with every algorithm name base64-encoded; the same calls are expected.",
+ "findings": [
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:7: YWVzLTI1Ni1nY20=",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "YWVzLTI1Ni1nY20=",
+    "file": "app.php",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:8: 'private_key_bits' => 2048",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-1",
+    "key_bits": 2048,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "'private_key_bits' => 2048",
+    "file": "app.php",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:10: cHJpbWUyNTZ2MQ==",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "cHJpbWUyNTZ2MQ==",
+    "file": "app.php",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:12: hash($d('c2hhMjU2')",
+   "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "hash($d('c2hhMjU2')",
+    "file": "app.php",
+    "line": 12
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "MD5",
+   "category": "php-api",
+   "confidence": "certain",
+   "evidence": "app.php:12: bWQ1",
+   "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "bWQ1",
+    "file": "app.php",
+    "line": 12
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "php/hiding_ref",
+ "hiding": [
+  "T5-encrypted-strings"
+ ],
+ "input_id": "php/hiding/t5_base64_names.php",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "b911c2efb0044a99b20e02d755ff12fe6b2dfbd1e9ee70e6078b394b3abffab7",
+ "split": "holdout",
+ "tags": [
+  "encoded-strings"
+ ],
+ "type": "php"
+}

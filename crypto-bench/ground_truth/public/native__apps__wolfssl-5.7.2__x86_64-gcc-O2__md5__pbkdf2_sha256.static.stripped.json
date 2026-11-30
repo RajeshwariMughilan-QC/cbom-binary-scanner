@@ -71,6 +71,13 @@
    "confidence": "certain",
    "evidence": "generated source line 40: wc_Md5Hash(",
    "family": "MD5",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_Md5Hash(",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
@@ -79,8 +86,15 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_PBKDF2(OUT, (const byte *)\"pw\", 2, (const byte *)\"saltsalt\", 8, 10000, 32, WC_SHA256)",
    "family": "PBKDF2",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "kdf",
+   "source_location": {
+    "code": "wc_PBKDF2(OUT, (const byte *)\"pw\", 2, (const byte *)\"saltsalt\", 8, 10000, 32, WC_SHA256)",
+    "file": "generated source",
+    "line": 44
    },
    "usage": "called"
   },
@@ -90,11 +104,27 @@
    "confidence": "certain",
    "evidence": "generated source line 44: wc_PBKDF2(OUT, (const byte *)\"pw\", 2, (const byte *)\"saltsalt\", 8, 10000, 32, WC_SHA256)",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "wc_PBKDF2(OUT, (const byte *)\"pw\", 2, (const byte *)\"saltsalt\", 8, 10000, 32, WC_SHA256)",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   }
  ],
  "group": "app/wolfssl-5.7.2/md5+pbkdf2_sha256",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/wolfssl-5.7.2/x86_64-gcc-O2/md5+pbkdf2_sha256.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "wolfSSL",

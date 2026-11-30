@@ -1,0 +1,78 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "JavaScript compiled by tsc from the TypeScript source; same calls, evidence lines of the compiled file.",
+ "findings": [
+  {
+   "algorithm": "3DES",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: CryptoJS.TripleDES.encrypt(",
+   "family": "3DES",
+   "importance": "must_find",
+   "params": {
+    "mode": "CBC"
+   },
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CryptoJS.TripleDES.encrypt(",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:8: CryptoJS.AES.encrypt('m', CryptoJS.enc.Hex.parse('00'.repeat(16))",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "CryptoJS.AES.encrypt('m', CryptoJS.enc.Hex.parse('00'.repeat(16))",
+    "file": "app.js",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-ECB",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:9: mode: CryptoJS.mode.ECB",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "mode: CryptoJS.mode.ECB",
+    "file": "app.js",
+    "line": 9
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js03_cj_3des+cj_aes128cbc+cj_aes256ecb",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "javascript/tsc/js03_cj_3des+cj_aes128cbc+cj_aes256ecb.js",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "crypto-js",
+   "version": "4.2.0"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "1148612e91e630f5e1623ef34fae25c7aa36415b0a6a06beaed9b22db6833942",
+ "split": "public",
+ "tags": [
+  "compiled-from-typescript"
+ ],
+ "type": "javascript"
+}

@@ -1,0 +1,29 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Python script with no cryptography (algorithm names only in a comment and a string).",
+ "findings": [],
+ "group": "neg/pylib_strings_only",
+ "hiding": [],
+ "input_id": "negatives/python/strings_only.py",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "MD5",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "0edbe23ddc73fe6c0a3ad54168cea13b07e94db318b0cb3e4dd198e4d3767f3f",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "documentation-strings",
+  "source-script"
+ ],
+ "type": "negative"
+}

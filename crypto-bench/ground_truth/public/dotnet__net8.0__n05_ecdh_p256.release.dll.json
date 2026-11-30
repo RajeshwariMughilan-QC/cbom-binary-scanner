@@ -15,8 +15,15 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256)",
    "family": "ECDH",
+   "importance": "must_find",
    "params": {
     "curve": "secp256r1"
+   },
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256)",
+    "file": "Program.cs",
+    "line": 5
    },
    "usage": "called"
   },
@@ -26,11 +33,24 @@
    "confidence": "certain",
    "evidence": "Program.cs:5: ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256)",
    "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256)",
+    "file": "Program.cs",
+    "line": 5
+   },
    "usage": "called"
   }
  ],
  "group": "dotnet/n05_ecdh_p256",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "dotnet/net8.0/n05_ecdh_p256.release.dll",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [],
  "must_not_report": [],
  "negative": false,

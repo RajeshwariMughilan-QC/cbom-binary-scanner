@@ -10,11 +10,24 @@
    "confidence": "certain",
    "evidence": "app.py:4: MD4.new(",
    "family": "MD4",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "MD4.new(",
+    "file": "app.py",
+    "line": 4
+   },
    "usage": "called"
   }
  ],
  "group": "py/y26_pycrypto_md4",
+ "hiding": [
+  "T9-compiled-only"
+ ],
  "input_id": "python/pyc/y26_pycrypto_md4.pyc",
+ "layers": [
+  "L2-hiding"
+ ],
  "libraries": [
   {
    "name": "pycryptodome",

@@ -17,21 +17,42 @@
    "algorithm": "RC2-CBC",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_rc2_cbc()",
+   "evidence": "generated source line 43: EVP_rc2_cbc()",
    "family": "RC2",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_rc2_cbc()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "RC4",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_rc4()",
+   "evidence": "generated source line 47: EVP_rc4()",
    "family": "RC4",
+   "importance": "must_find",
+   "primitive": "stream-cipher",
+   "source_location": {
+    "code": "EVP_rc4()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/openssl-3.5.0/rc2_cbc+rc4",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-3.5.0/x86_64-gcc-O2/rc2_cbc+rc4.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",

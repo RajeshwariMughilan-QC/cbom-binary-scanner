@@ -17,29 +17,57 @@
    "algorithm": "SHA3-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_sha3_512()",
+   "evidence": "generated source line 40: EVP_sha3_512()",
    "family": "SHA-3",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha3_512()",
+    "file": "generated source",
+    "line": 40
+   },
    "usage": "called"
   },
   {
    "algorithm": "SHA-512",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_sha512()",
+   "evidence": "generated source line 44: EVP_sha512()",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "EVP_sha512()",
+    "file": "generated source",
+    "line": 44
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-KW",
    "category": "native-api",
    "confidence": "certain",
-   "evidence": "generated source line 94: address of EVP_aes_256_wrap stored in a volatile sink, never called",
+   "evidence": "generated source line 52: address of EVP_aes_256_wrap stored in a volatile sink, never called",
    "family": "AES",
+   "importance": "should_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "address of EVP_aes_256_wrap stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 52
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/openssl-1.1.1w/sha3_512+sha512__lo-aes256_wrap",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O2/sha3_512+sha512__lo-aes256_wrap.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "OpenSSL",
@@ -48,7 +76,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "99d3a1a6299bb1cac1f6e818e8c2c9fc45fbe20e141fb38e242bbeaedaa36d91",
+ "sha256": "1af7226ffbcce2b932256e42ec2028c3b724a2ca9871aa3506da4da070a2f3b4",
  "split": "public",
  "stripped": false,
  "tags": [

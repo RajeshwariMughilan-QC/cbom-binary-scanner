@@ -15,11 +15,24 @@
    "confidence": "certain",
    "evidence": "BenchApp.java:12: new SICBlockCipher(new AESEngine())",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "new SICBlockCipher(new AESEngine())",
+    "file": "BenchApp.java",
+    "line": 12
+   },
    "usage": "called"
   }
  ],
  "group": "jvm/bc068_bc_siv_aes",
+ "hiding": [
+  "T1-plain"
+ ],
  "input_id": "jvm/java11/bc068_bc_siv_aes.class",
+ "layers": [
+  "L1-libraries"
+ ],
  "libraries": [
   {
    "name": "Bouncy Castle (bcprov-jdk18on)",

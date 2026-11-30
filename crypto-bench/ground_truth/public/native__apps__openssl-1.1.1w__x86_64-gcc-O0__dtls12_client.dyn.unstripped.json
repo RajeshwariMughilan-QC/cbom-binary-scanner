@@ -1,0 +1,59 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "arch": "x86_64",
+  "compiler": "gcc",
+  "hw_crypto": true,
+  "link": "dyn",
+  "lto": false,
+  "opt": "O0"
+ },
+ "categories": [
+  "native-api"
+ ],
+ "derivation": "Program source and ground truth are generated together from snippet templates in generators/native/snip_*.py; each finding is the algorithm named by the API call at the evidence line of the generated source. Linked against OpenSSL 1.1.1w built by generators/native/libs.py (x86_64-gcc-O0). Static programs list the library's own algorithm listing as also_present (not scored).",
+ "findings": [
+  {
+   "algorithm": "DTLS-1.2",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "generated source line 31: SSL_CTX_set_min_proto_version(c, DTLS1_2_VERSION)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "source_location": {
+    "code": "SSL_CTX_set_min_proto_version(c, DTLS1_2_VERSION)",
+    "file": "generated source",
+    "line": 31
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "app/openssl-1.1.1w/dtls12_client",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/apps/openssl-1.1.1w/x86_64-gcc-O0/dtls12_client.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "OpenSSL",
+   "version": "1.1.1w"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "0758b7c9252e72e0ebfb01223237d8f72a2f9b08a245f24a9cc6720f005de023",
+ "split": "public",
+ "stripped": false,
+ "tags": [
+  "O0",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

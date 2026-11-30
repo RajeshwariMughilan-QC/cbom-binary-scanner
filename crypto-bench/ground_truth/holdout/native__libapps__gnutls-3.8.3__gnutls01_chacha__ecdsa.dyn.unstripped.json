@@ -1,0 +1,75 @@
+{
+ "arch": "x86_64",
+ "build": {
+  "compiler": "gcc",
+  "link": "dynamic",
+  "opt": "O2"
+ },
+ "categories": [
+  "native-api",
+  "native-symbols"
+ ],
+ "derivation": "Program generated from snippet templates and built against the pinned library; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:9: GNUTLS_CIPHER_CHACHA20_POLY1305",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "source_location": {
+    "code": "GNUTLS_CIPHER_CHACHA20_POLY1305",
+    "file": "main.c",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "ECDSA",
+   "category": "native-api",
+   "confidence": "certain",
+   "evidence": "main.c:10: GNUTLS_ECC_CURVE_SECP256R1",
+   "family": "ECDSA",
+   "importance": "must_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "source_location": {
+    "code": "GNUTLS_ECC_CURVE_SECP256R1",
+    "file": "main.c",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "natlib/gnutls/gnutls01_chacha+ecdsa",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "native/libapps/gnutls-3.8.3/gnutls01_chacha+ecdsa.dyn.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
+ "libraries": [
+  {
+   "name": "GnuTLS",
+   "version": "3.8.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "825e14ea3f63852e3ff189b770378d32f0cbdc667445e4f3a961fd08a39d8659",
+ "split": "holdout",
+ "stripped": false,
+ "tags": [
+  "O2",
+  "dynamic-link",
+  "gcc",
+  "unstripped"
+ ],
+ "type": "small-app"
+}

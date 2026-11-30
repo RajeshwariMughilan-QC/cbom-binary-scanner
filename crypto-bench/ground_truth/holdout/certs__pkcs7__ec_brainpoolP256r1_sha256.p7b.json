@@ -1,0 +1,57 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "Artefact created by `openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256 ; openssl crl2pkcs7 -nocrl` (OpenSSL 3.5.0 8 Apr 2025 (Library: OpenSSL 3.5.0 8 Apr 2025)); expected findings are the key type/size/curve, signature hash and protection algorithms named on that command line.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "generating command: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "params": {
+    "curve": "brainpoolP256r1"
+   },
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "brainpoolP256r1",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "generating command: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256",
+   "family": "EC-curve",
+   "importance": "should_find",
+   "primitive": "curve",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "signature hash set by `-sha256` in: openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:brainpoolP256r1 -nodes -subj /CN=ec_brainpoolP256r1_sha256.bench.example -days 3650 -sha256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "cert/ec_brainpoolP256r1_sha256",
+ "hiding": [],
+ "input_id": "certs/pkcs7/ec_brainpoolP256r1_sha256.p7b",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "970608080d6ca9f4145a56bdd87816a654a932aa1112af89645467f495567a48",
+ "split": "holdout",
+ "tags": [
+  "pkcs7",
+  "strong"
+ ],
+ "type": "cert"
+}

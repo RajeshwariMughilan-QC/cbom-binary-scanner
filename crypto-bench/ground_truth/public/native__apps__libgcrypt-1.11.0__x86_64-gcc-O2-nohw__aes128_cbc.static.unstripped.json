@@ -78,13 +78,28 @@
    "algorithm": "AES-128-CBC",
    "category": "native-symbols",
    "confidence": "certain",
-   "evidence": "generated source line 23: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_CBC",
+   "evidence": "generated source line 17: GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_CBC",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "GCRY_CIPHER_AES128, GCRY_CIPHER_MODE_CBC",
+    "file": "generated source",
+    "line": 17
+   },
    "usage": "called"
   }
  ],
  "group": "app/libgcrypt-1.11.0/aes128_cbc",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libgcrypt-1.11.0/x86_64-gcc-O2-nohw/aes128_cbc.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libgcrypt",

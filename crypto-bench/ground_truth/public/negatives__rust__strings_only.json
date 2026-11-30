@@ -1,0 +1,33 @@
+{
+ "arch": "x86_64",
+ "categories": [
+  "native-api",
+  "native-constants",
+  "native-symbols"
+ ],
+ "derivation": "Rust program with no cryptography (rustc 1.86.0 (05f9846f8 2025-03-31)); its only crypto-looking content is strings.",
+ "findings": [],
+ "group": "neg/rslib_neg_strings_only",
+ "hiding": [],
+ "input_id": "negatives/rust/strings_only",
+ "layers": [
+  "L6-negatives"
+ ],
+ "libraries": [],
+ "must_not_report": [
+  "AES",
+  "RSA",
+  "SHA-256"
+ ],
+ "negative": true,
+ "sha256": "468d1ca8045861a6be5a8b92d1e1ca22871eaee3afe23955fd5756982f43a2ab",
+ "split": "public",
+ "tags": [
+  "decoy",
+  "documentation-strings",
+  "release",
+  "static-link",
+  "unstripped"
+ ],
+ "type": "negative"
+}

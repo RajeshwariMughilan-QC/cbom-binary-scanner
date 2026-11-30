@@ -1,0 +1,140 @@
+{
+ "categories": [
+  "config-ssh"
+ ],
+ "derivation": "Rendered by generators/configs/gen_configs.py from a structural description (OpenSSH client algorithm lists); expectations are the settings the text states plus the documented defaults cited in each evidence field.",
+ "findings": [
+  {
+   "algorithm": "ChaCha20-Poly1305",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: Ciphers lists chacha20-poly1305@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "ChaCha",
+   "importance": "must_find",
+   "primitive": "ae",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: Ciphers lists aes256-gcm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "AES-256-CTR",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: Ciphers lists aes256-ctr. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: MACs lists hmac-sha2-512-etm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "HMAC",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: MACs lists hmac-sha2-256-etm@openssh.com. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "HMAC",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "X25519",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: KexAlgorithms lists curve25519-sha256. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "DH",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: KexAlgorithms lists diffie-hellman-group16-sha512. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "DH",
+   "importance": "must_find",
+   "params": {
+    "group": "modp4096"
+   },
+   "primitive": "key-agree",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "Ed25519",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: HostKeyAlgorithms lists ssh-ed25519. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "EdDSA",
+   "importance": "must_find",
+   "primitive": "signature",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "sshd_config: HostKeyAlgorithms lists rsa-sha2-512. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "RSA",
+   "importance": "must_find",
+   "primitive": "pke",
+   "usage": "config_enabled"
+  },
+  {
+   "algorithm": "SSH-2",
+   "category": "config-ssh",
+   "confidence": "certain",
+   "evidence": "the file sets `Protocol 2`. OpenSSH 9.6 sshd_config(5)/ssh_config(5)",
+   "family": "Protocol",
+   "importance": "must_find",
+   "primitive": "protocol",
+   "usage": "config_enabled"
+  }
+ ],
+ "group": "cfg/ssh_config/strong",
+ "hiding": [],
+ "input_id": "configs/ssh/ssh_config.strong",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "protocols": [
+  {
+   "name": "SSH",
+   "status": "enabled",
+   "version": "2"
+  }
+ ],
+ "sha256": "2a89b8dba5ca36e6e86a7c1408019b6e1fcd5d04c7e0421cae6207a9acbd49f7",
+ "split": "public",
+ "tags": [
+  "ssh_config",
+  "strong"
+ ],
+ "type": "config"
+}

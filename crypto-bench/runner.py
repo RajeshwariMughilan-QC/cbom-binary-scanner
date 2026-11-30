@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Benchmark orchestrator: build | verify | run | score | report | status | all   (see Makefile).
+"""Benchmark orchestrator: build | verify | run | score | report | status | all (see Makefile).
 
-run    executes adapters on inputs and stores raw output + timing/memory under results/<run_id>/<tool>/
-score  re-normalises the stored raw output and matches it against ground truth (never re-runs a tool)
-report writes report/summary.md and report/index.html from the scores
+- run: execute adapters; store raw output and timing/memory under results/<run_id>/<tool>/.
+- score: re-normalise stored output and match it to ground truth (never re-runs tools).
+- report: write report/summary.md and report/index.html.
 """
 import argparse
 import concurrent.futures as cf
@@ -169,9 +169,12 @@ def cmd_run(args):
             "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "host": "Windows 11 + WSL2 Ubuntu 24.04"}
     old = rd / "meta.json"
     if old.exists():
+        # adding tools to an existing run: keep its metadata (label, start, wall, build, ...) and record the amendment
         prev = json.loads(old.read_text())
         known = {t["name"] for t in meta["tools"]}
-        meta["tools"] += [t for t in prev.get("tools", []) if t["name"] not in known]
+        tools = meta["tools"] + [t for t in prev.get("tools", []) if t["name"] not in known]
+        amend = {"at": meta["started"], "tools": sorted(known), "command": " ".join(sys.argv)}
+        meta = {**prev, "tools": tools, "amendments": prev.get("amendments", []) + [amend]}
     old.write_text(json.dumps(meta, indent=1))
     (ROOT / "results" / "LATEST").write_text(run_id)
 
@@ -275,12 +278,16 @@ def main():
     bm = sub.add_parser("benchmark", help="unattended: preflight, incremental build, resumable run of all tools, score, report")
     bm.add_argument("--tools", default="all"); bm.add_argument("--categories", default=""); bm.add_argument("--splits", default="all", choices=["public", "holdout", "all"])
     bm.add_argument("--sample", type=int, default=0, help="stratified deterministic smoke subset of N inputs"); bm.add_argument("--jobs", type=int, default=4); bm.add_argument("--timeout", type=int, default=0)
+    bm.add_argument("--types", default="", help="only these input types (native-elf,go,negative,...)"); bm.add_argument("--per-type", type=int, default=0, help="deterministic N inputs from each input type")
     bm.add_argument("--rebuild", action="store_true"); bm.add_argument("--no-build", action="store_true"); bm.add_argument("--fresh", action="store_true", help="ignore and clear cached tool results")
-    bm.add_argument("--cbom-scan-path", default=""); bm.add_argument("--scanner-ref", default="", help="git ref of the scanner repo to test (checked out as a worktree)")
     bm.add_argument("--label", default=""); bm.add_argument("--det-sample", type=int, default=40, help="inputs per tool run twice for the determinism check")
-    bm.add_argument("--no-caps", action="store_true", help="do not cap slow tools (capa) to a stratified subset"); bm.add_argument("--non-security", default="include", choices=["include", "exclude"])
+    bm.add_argument("--no-caps", action="store_true", help="do not cap slow tools to a stratified subset"); bm.add_argument("--non-security", default="include", choices=["include", "exclude"])
+    bm.add_argument("--containers", type=int, default=3, help="bin-analyzer containers scanning in parallel (default 3)")
+    bm.add_argument("--ghidra", default="on", choices=["on", "off"], help="Ghidra deep mode = call-site parameters for native and Go binaries (default on)")
+    bm.add_argument("--layers", default="", help="only inputs of these layers, e.g. L1,L7")
     rs = sub.add_parser("rescore", help="re-score a stored run (re-normalises raw output; no tool is re-run) and rewrite its report"); rs.add_argument("run", nargs="?", default="latest"); rs.add_argument("--non-security", default="include", choices=["include", "exclude"])
-    cp = sub.add_parser("compare", help="delta table between two runs"); cp.add_argument("run_a"); cp.add_argument("run_b"); cp.add_argument("--tool", default="cbom-scan"); cp.add_argument("--limit", type=int, default=25)
+    cv = sub.add_parser("csv", help="per-input CSVs (one per scanner), summary.csv and side_by_side.csv into results/<run>/csv/"); cv.add_argument("run", nargs="?", default="latest")
+    cp = sub.add_parser("compare", help="delta table between two runs"); cp.add_argument("run_a"); cp.add_argument("run_b"); cp.add_argument("--tool", default="bin-analyzer"); cp.add_argument("--limit", type=int, default=25)
     a = sub.add_parser("all"); a.add_argument("--tools", default="all")
     args = ap.parse_args()
     if args.cmd == "build": cmd_build(args)
@@ -290,6 +297,8 @@ def main():
     elif args.cmd == "report": cmd_report(args)
     elif args.cmd == "status": cmd_status(args)
     elif args.cmd == "benchmark":
+        os.environ["BIN_ANALYZER_CONTAINERS"] = str(args.containers)
+        os.environ["BENCH_GHIDRA"] = "1" if args.ghidra == "on" else "0"
         import benchmark
         rd = benchmark.run_benchmark(args)
         benchmark.score_and_report(rd, args.non_security)
@@ -297,6 +306,10 @@ def main():
         import benchmark
         rdp = latest_run() if args.run == "latest" else (Path(args.run) if Path(args.run).exists() else ROOT / "results" / args.run)
         benchmark.score_and_report(rdp, args.non_security)
+    elif args.cmd == "csv":
+        from scorer.csv_export import export_run
+        rdp = latest_run() if args.run == "latest" else (Path(args.run) if Path(args.run).exists() else ROOT / "results" / args.run)
+        print(f"wrote {export_run(rdp)}")
     elif args.cmd == "compare":
         from scorer.compare import compare
         def resolve(x):

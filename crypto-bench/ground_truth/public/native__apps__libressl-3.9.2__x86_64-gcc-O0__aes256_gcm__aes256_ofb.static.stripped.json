@@ -49,8 +49,10 @@
   "DES-CFB",
   "DES-ECB",
   "DES-OFB",
+  "DESX",
   "DSA",
   "ECDSA",
+  "FRP256v1",
   "IDEA",
   "IDEA-CBC",
   "IDEA-CFB",
@@ -87,10 +89,16 @@
   "SM4-OFB",
   "SSLv3",
   "Whirlpool",
+  "brainpoolP160r1",
+  "brainpoolP192r1",
+  "brainpoolP224r1",
   "brainpoolP256r1",
+  "brainpoolP320r1",
   "brainpoolP384r1",
   "brainpoolP512r1",
+  "secp192k1",
   "secp192r1",
+  "secp224k1",
   "secp224r1",
   "secp256k1",
   "secp256r1",
@@ -116,21 +124,44 @@
    "algorithm": "AES-256-GCM",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 82: EVP_aes_256_gcm()",
+   "evidence": "generated source line 43: EVP_aes_256_gcm()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_gcm()",
+    "file": "generated source",
+    "line": 43
+   },
    "usage": "called"
   },
   {
    "algorithm": "AES-256-OFB",
    "category": "native-constants",
    "confidence": "certain",
-   "evidence": "generated source line 86: EVP_aes_256_ofb()",
+   "evidence": "generated source line 47: EVP_aes_256_ofb()",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "EVP_aes_256_ofb()",
+    "file": "generated source",
+    "line": 47
+   },
    "usage": "called"
   }
  ],
  "group": "app/libressl-3.9.2/aes256_gcm+aes256_ofb",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libressl-3.9.2/x86_64-gcc-O0/aes256_gcm+aes256_ofb.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "LibreSSL",
@@ -139,7 +170,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "0eb235f014fb1316a0fd2d4fea6dc57daf83447ddb9dc9d3205e51498d034119",
+ "sha256": "907a191ca6d59aefa373f0c8314ed6b98429b647bd92f1d3e6a2d90119d2b435",
  "split": "public",
  "stripped": true,
  "tags": [

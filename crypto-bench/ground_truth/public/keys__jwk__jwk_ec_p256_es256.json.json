@@ -1,0 +1,47 @@
+{
+ "categories": [
+  "certs"
+ ],
+ "derivation": "JSON Web Key written by jwcrypto with the parameters in the evidence.",
+ "findings": [
+  {
+   "algorithm": "ECDSA",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "kty=EC crv=P-256 alg=ES256",
+   "family": "ECDSA",
+   "importance": "should_find",
+   "params": {
+    "curve": "secp256r1"
+   },
+   "primitive": "signature",
+   "usage": "present"
+  },
+  {
+   "algorithm": "SHA-256",
+   "category": "certs",
+   "confidence": "certain",
+   "evidence": "alg=ES256",
+   "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "usage": "present"
+  }
+ ],
+ "group": "keysx/jwk_ec_p256_es256",
+ "hiding": [],
+ "input_id": "keys/jwk/jwk_ec_p256_es256.json",
+ "layers": [
+  "L5-certs-keys-configs"
+ ],
+ "libraries": [],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "613d7ab738f6893e2f53a6e7ca3856cd09fb422b9edc4afeeb8b9bd7330b575f",
+ "split": "public",
+ "tags": [
+  "json",
+  "jwk"
+ ],
+ "type": "key"
+}

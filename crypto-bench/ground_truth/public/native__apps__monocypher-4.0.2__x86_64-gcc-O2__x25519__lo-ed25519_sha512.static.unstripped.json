@@ -34,6 +34,13 @@
    "confidence": "certain",
    "evidence": "generated source line 9: crypto_x25519_public_key(",
    "family": "XDH",
+   "importance": "must_find",
+   "primitive": "key-agree",
+   "source_location": {
+    "code": "crypto_x25519_public_key(",
+    "file": "generated source",
+    "line": 9
+   },
    "usage": "called"
   },
   {
@@ -42,6 +49,13 @@
    "confidence": "certain",
    "evidence": "generated source line 16: address of crypto_ed25519_sign stored in a volatile sink, never called",
    "family": "EdDSA",
+   "importance": "should_find",
+   "primitive": "signature",
+   "source_location": {
+    "code": "address of crypto_ed25519_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 16
+   },
    "usage": "linked_only"
   },
   {
@@ -50,11 +64,26 @@
    "confidence": "certain",
    "evidence": "generated source line 16: address of crypto_ed25519_sign stored in a volatile sink, never called",
    "family": "SHA-2",
+   "importance": "should_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "address of crypto_ed25519_sign stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 16
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/monocypher-4.0.2/x25519__lo-ed25519_sha512",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/monocypher-4.0.2/x86_64-gcc-O2/x25519__lo-ed25519_sha512.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "Monocypher",
@@ -63,7 +92,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "9028119acb545fb6e2230911d32a53a8ef5c39167242097049a6b62f56772c0f",
+ "sha256": "a8614faf7b1e48a5066adc2862b296c1334c38319b6145929079edea55fff5ca",
  "split": "public",
  "stripped": false,
  "tags": [

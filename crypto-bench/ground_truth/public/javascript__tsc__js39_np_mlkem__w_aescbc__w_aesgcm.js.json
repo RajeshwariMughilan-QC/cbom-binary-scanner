@@ -1,0 +1,75 @@
+{
+ "categories": [
+  "javascript-api"
+ ],
+ "derivation": "JavaScript compiled by tsc from the TypeScript source; same calls, evidence lines of the compiled file.",
+ "findings": [
+  {
+   "algorithm": "ML-KEM-768",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:7: ml_kem768.keygen()",
+   "family": "ML-KEM",
+   "importance": "must_find",
+   "primitive": "kem",
+   "source_location": {
+    "code": "ml_kem768.keygen()",
+    "file": "app.js",
+    "line": 7
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-128-CBC",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:9: name: 'AES-CBC', length: 128",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "name: 'AES-CBC', length: 128",
+    "file": "app.js",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "javascript-api",
+   "confidence": "certain",
+   "evidence": "app.js:10: name: 'AES-GCM', length: 256",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "name: 'AES-GCM', length: 256",
+    "file": "app.js",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "js/js39_np_mlkem+w_aescbc+w_aesgcm",
+ "hiding": [
+  "T9-compiled-only"
+ ],
+ "input_id": "javascript/tsc/js39_np_mlkem+w_aescbc+w_aesgcm.js",
+ "layers": [
+  "L2-hiding"
+ ],
+ "libraries": [
+  {
+   "name": "@noble/post-quantum",
+   "version": "0.2.1"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "63859c3da805f091aa20dd7ea172549989dae7f2b8d58829dde55794eadaf800",
+ "split": "public",
+ "tags": [
+  "compiled-from-typescript"
+ ],
+ "type": "javascript"
+}

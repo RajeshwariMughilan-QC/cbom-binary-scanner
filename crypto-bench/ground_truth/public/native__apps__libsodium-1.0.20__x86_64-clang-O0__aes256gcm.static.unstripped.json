@@ -1,5 +1,7 @@
 {
  "also_present": [
+  "AEGIS-128L",
+  "AEGIS-256",
   "AES-256-GCM",
   "Argon2i",
   "Argon2id",
@@ -10,6 +12,7 @@
   "HKDF",
   "HMAC",
   "Poly1305",
+  "Ristretto255",
   "SHA-256",
   "SHA-512",
   "Salsa20",
@@ -43,11 +46,26 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_aead_aes256gcm_encrypt(",
    "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "crypto_aead_aes256gcm_encrypt(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   }
  ],
  "group": "app/libsodium-1.0.20/aes256gcm",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-clang-O0/aes256gcm.static.unstripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",

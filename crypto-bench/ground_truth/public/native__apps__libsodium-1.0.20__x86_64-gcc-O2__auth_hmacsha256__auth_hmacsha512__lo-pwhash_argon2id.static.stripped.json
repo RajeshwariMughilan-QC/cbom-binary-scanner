@@ -1,5 +1,7 @@
 {
  "also_present": [
+  "AEGIS-128L",
+  "AEGIS-256",
   "AES-256-GCM",
   "Argon2i",
   "Argon2id",
@@ -10,6 +12,7 @@
   "HKDF",
   "HMAC",
   "Poly1305",
+  "Ristretto255",
   "SHA-256",
   "SHA-512",
   "Salsa20",
@@ -41,8 +44,15 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_auth_hmacsha256(",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-256"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_auth_hmacsha256(",
+    "file": "generated source",
+    "line": 7
    },
    "usage": "called"
   },
@@ -52,6 +62,13 @@
    "confidence": "certain",
    "evidence": "generated source line 7: crypto_auth_hmacsha256(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_auth_hmacsha256(",
+    "file": "generated source",
+    "line": 7
+   },
    "usage": "called"
   },
   {
@@ -60,8 +77,15 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_auth_hmacsha512(",
    "family": "HMAC",
+   "importance": "must_find",
    "params": {
     "hash": "SHA-512"
+   },
+   "primitive": "mac",
+   "source_location": {
+    "code": "crypto_auth_hmacsha512(",
+    "file": "generated source",
+    "line": 11
    },
    "usage": "called"
   },
@@ -71,6 +95,13 @@
    "confidence": "certain",
    "evidence": "generated source line 11: crypto_auth_hmacsha512(",
    "family": "SHA-2",
+   "importance": "must_find",
+   "primitive": "hash",
+   "source_location": {
+    "code": "crypto_auth_hmacsha512(",
+    "file": "generated source",
+    "line": 11
+   },
    "usage": "called"
   },
   {
@@ -79,11 +110,27 @@
    "confidence": "certain",
    "evidence": "generated source line 19: address of crypto_pwhash stored in a volatile sink, never called",
    "family": "Argon2",
+   "importance": "should_find",
+   "primitive": "kdf",
+   "source_location": {
+    "code": "address of crypto_pwhash stored in a volatile sink, never called",
+    "file": "generated source",
+    "line": 19
+   },
    "usage": "linked_only"
   }
  ],
  "group": "app/libsodium-1.0.20/auth_hmacsha256+auth_hmacsha512__lo-pwhash_argon2id",
+ "hiding": [
+  "T1-plain",
+  "T11-static-link",
+  "T6-names-stripped"
+ ],
  "input_id": "native/apps/libsodium-1.0.20/x86_64-gcc-O2/auth_hmacsha256+auth_hmacsha512__lo-pwhash_argon2id.static.stripped",
+ "layers": [
+  "L1-libraries",
+  "L3-native-builds"
+ ],
  "libraries": [
   {
    "name": "libsodium",
@@ -92,7 +139,7 @@
  ],
  "must_not_report": [],
  "negative": false,
- "sha256": "dff3cf163f6a903e4057bdaf77bd9b65a2de5ab871a58702351ca30dda299c4c",
+ "sha256": "678a8aaaaad6f31930ee2236bf6c1f327b9453a8779c5cdf1c717b66c0ead80a",
  "split": "public",
  "stripped": true,
  "tags": [

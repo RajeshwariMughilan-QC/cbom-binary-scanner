@@ -1,0 +1,99 @@
+{
+ "categories": [
+  "python-api"
+ ],
+ "derivation": "Script generated from snippet templates and run against the pinned packages; each finding is the call at the evidence line.",
+ "findings": [
+  {
+   "algorithm": "AES-256",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:8: symmetric='AES256'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "symmetric='AES256'",
+    "file": "app.py",
+    "line": 8
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "secp384r1",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:9: kty='EC', crv='P-384'",
+   "family": "EC-curve",
+   "importance": "must_find",
+   "primitive": "curve",
+   "source_location": {
+    "code": "kty='EC', crv='P-384'",
+    "file": "app.py",
+    "line": 9
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "RSA",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:10: 'alg': 'RSA-OAEP-256'",
+   "family": "RSA",
+   "importance": "must_find",
+   "params": {
+    "hash": "SHA-256",
+    "key_bits": 3072,
+    "padding": "OAEP"
+   },
+   "primitive": "pke",
+   "source_location": {
+    "code": "'alg': 'RSA-OAEP-256'",
+    "file": "app.py",
+    "line": 10
+   },
+   "usage": "called"
+  },
+  {
+   "algorithm": "AES-256-GCM",
+   "category": "python-api",
+   "confidence": "certain",
+   "evidence": "app.py:10: 'alg': 'RSA-OAEP-256'",
+   "family": "AES",
+   "importance": "must_find",
+   "primitive": "block-cipher",
+   "source_location": {
+    "code": "'alg': 'RSA-OAEP-256'",
+    "file": "app.py",
+    "line": 10
+   },
+   "usage": "called"
+  }
+ ],
+ "group": "pylib/pl03_gpg_symmetric+jc_ec+jc_jwe",
+ "hiding": [
+  "T1-plain"
+ ],
+ "input_id": "python/libs/pl03_gpg_symmetric+jc_ec+jc_jwe.py",
+ "layers": [
+  "L1-libraries"
+ ],
+ "libraries": [
+  {
+   "name": "jwcrypto",
+   "version": "1.5.6"
+  },
+  {
+   "name": "python-gnupg",
+   "version": "0.5.3"
+  }
+ ],
+ "must_not_report": [],
+ "negative": false,
+ "sha256": "376171dd0f599ad97827e3356930d27490e2e6bc07e40ad9c3c5193983cea049",
+ "split": "holdout",
+ "tags": [
+  "source-script"
+ ],
+ "type": "python"
+}
