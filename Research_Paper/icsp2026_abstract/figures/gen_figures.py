@@ -204,58 +204,106 @@ def code(lines: list[str]) -> str:
 
 
 def params() -> Path:
-    """Figure 2: one call followed from machine code to a CBOM field, then other shapes."""
+    """Figure 2: the deep scan's six steps, each with the worked RSA example's content."""
     d = Diagram()
-    y, h = 18, 100
-    cols = [(0, 140, "Stripped binary (amd64)"), (176, 164, "Arguments at the call"),
-            (372, 124, "Rule (from PQCA)"), (524, 76, "CBOM")]  # fmt: skip
-    for x, w, t in cols:
-        d.text(x, 0, w + 10, 16, f"<b>{t}</b>", size=10, color=MUTED)
-    asm = code(["MOVQ rand.Reader,AX", "MOVQ rand.Reader+8,BX", "MOVL <b>$0xC00</b>,CX",
-                "CALL rsa.GenerateKey"])  # fmt: skip
-    rule = code(["rsa.generate_key", "arg&nbsp;&nbsp; = 2", "field = key_size",
-                 "unit&nbsp; = bits"])  # fmt: skip
-    a = d.box(cols[0][0], y, cols[0][1], h, asm, fill=CODE, mono=True, size=9)
-    # registers at the CALL, as Ghidra types them under Go's register ABI: an interface
-    # takes two registers (itab, data), so AX and BX together are argument 1
-    fx, fw = cols[1][0], cols[1][1]
-    f = d.box(fx, y, fw, h, "", fill="#ffffff", dashed=True)
-    d.text(fx + 4, y + 2, fw - 8, 14, f'<font color="{MUTED}">GenerateKey(random, bits)</font>',
-           size=9, mono=True)  # fmt: skip
-    rx, rw, vx, vw = fx + 8, 30, fx + 44, fw - 52
-    for j, reg in enumerate(("AX", "BX")):
-        d.box(rx, y + 20 + j * 22, rw, 20, f"<b>{reg}</b>", fill=INPUT, mono=True, size=10, arc=0)
-    d.box(vx, y + 20, vw, 42, "arg 1 &nbsp;<b>random</b><br>rand.Reader<br>"
-          f'<font color="{MUTED}" style="font-size:8px">interface: itab + data</font>',
-          fill=CODE, size=9, arc=0)  # fmt: skip
-    d.box(rx, y + 70, rw, 22, "<b>CX</b>", fill=INPUT, mono=True, size=10, arc=0)
-    d.box(vx, y + 70, vw, 22, "arg 2 &nbsp;<b>bits</b> = <b>3072</b>", fill=CODE, size=9, arc=0)
-    r = d.box(cols[2][0], y, cols[2][1], h, rule, fill=KNOW, mono=True, size=9, color="#4a3f25")
-    c = d.box(cols[3][0], y, cols[3][1], h,
-              "<b>RSA</b><br><br>key size<br><b>3072 bits</b><br><br>usage<br><b>called</b>",
-              fill=OUT, size=10)  # fmt: skip
-    d.edge(a, f, label="Ghidra", lift=8, exit="exitX=1;exitY=0.5;", entry="entryX=0;entryY=0.5;",
-           dashed=True)  # fmt: skip
-    d.edge(f, r, label="match", lift=8, exit="exitX=1;exitY=0.5;", entry="entryX=0;entryY=0.5;")
-    d.edge(r, c, label="emit", lift=8, exit="exitX=1;exitY=0.5;", entry="entryX=0;entryY=0.5;")
+    cw, gx, hh = 190, 15, 18  # card width, gap, header height
+    row1, rh1 = 0, 140
+    row2, rh2 = rh1 + 28, 150
+    xs = [i * (cw + gx) for i in range(3)]
 
-    y2 = y + h + 14
-    d.text(0, y2, 600, 16, '<b>Other argument shapes</b> &nbsp;<font color="#5f6b7a">'
-           "several possible values are kept as candidates, never guessed</font>",
-           size=10)  # fmt: skip
-    shapes = [
-        ("Slice length", "aes.NewCipher(k)<br>len(k) = <b>32</b>", "AES-256"),
-        ("Inlined constructor", "only the itab:<br>*sha256.Digest", "{SHA-224, SHA-256}"),
-        ("Struct stores", "tls.Config{Curve-<br>Preferences: [<b>4588</b>]}", "X25519MLKEM768"),
-        ("Key linking", "DecryptOAEP(k), k from<br>GenerateKey(r, <b>4096</b>)",
-         "4096 bits, linked"),
-    ]  # fmt: skip
-    sw, sg = 144, 8
-    for i, (name, src, out) in enumerate(shapes):
-        x = i * (sw + sg)
-        d.box(x, y2 + 20, sw, 18, f"<b>{name}</b>", fill=INPUT, size=10, arc=0)
-        d.box(x, y2 + 38, sw, 36, src, fill=CODE, mono=True, size=9, arc=0)
-        d.box(x, y2 + 74, sw, 20, out, fill="#ffffff", size=10, arc=0, bold=True)
+    def card(x, y, h, title, purpose, *, deep=True):
+        outer = d.box(x, y, cw, h, "", fill="#ffffff", dashed=deep)
+        d.box(x, y, cw, hh, f"<b>{title}</b>", fill=INPUT, size=10, arc=0, align="left",
+              stroke="none")  # fmt: skip
+        d.text(x + 2, y + hh + 2, cw - 4, 30, purpose, size=9, color=MUTED, valign="top")
+        return outer
+
+    def body_y(y):
+        return y + hh + 34
+
+    # 1 Selection
+    c1 = card(xs[0], row1, rh1, "1&nbsp; Selection",
+              "only functions that call a crypto API are decompiled")
+    d.box(xs[0] + 8, body_y(row1), cw - 16, 70,
+          code(["main.main", "&nbsp; calls crypto/rsa.GenerateKey", "main.decrypt",
+                "&nbsp; calls crypto/rsa.DecryptOAEP",
+                '<font color="#5f6b7a">all other functions: skipped</font>']),
+          fill=CODE, mono=True, size=8, arc=0)  # fmt: skip
+
+    # 2 Lifting
+    c2 = card(xs[1], row1, rh1, "2&nbsp; Lifting",
+              "Ghidra lifts each function to P-code; one fact per call")
+    d.box(xs[1] + 8, body_y(row1), cw - 16, 70,
+          code(["MOVQ rand.Reader,AX", "MOVQ rand.Reader+8,BX", "MOVL <b>$0xC00</b>,CX",
+                "CALL rsa.GenerateKey",
+                '<font color="#5f6b7a">fact: callee, caller, address</font>']),
+          fill=CODE, mono=True, size=8, arc=0)  # fmt: skip
+
+    # 3 Argument mapping
+    c3 = card(xs[2], row1, rh1, "3&nbsp; Argument mapping",
+              "arguments travel in registers; one value can span several")
+    bx, by = xs[2] + 8, body_y(row1)
+    d.text(bx, by - 2, cw - 16, 12, '<font color="#5f6b7a">GenerateKey(random, bits)</font>',
+           size=8, mono=True)  # fmt: skip
+    for j, reg in enumerate(("AX", "BX")):
+        d.box(bx, by + 12 + j * 18, 26, 17, f"<b>{reg}</b>", fill=INPUT, mono=True, size=9,
+              arc=0)  # fmt: skip
+    d.box(bx + 30, by + 12, cw - 46, 35,
+          'arg 1 <b>random</b> = rand.Reader<br><font color="#5f6b7a">interface: type + data'
+          "</font>", fill=CODE, size=8, arc=0)  # fmt: skip
+    d.box(bx, by + 51, 26, 17, "<b>CX</b>", fill=INPUT, mono=True, size=9, arc=0)
+    d.box(bx + 30, by + 51, cw - 46, 17, "arg 2 <b>bits</b> = 0xC00", fill=CODE, size=8, arc=0)
+
+    # 4 Value resolution
+    c4 = card(xs[0], row2, rh2, "4&nbsp; Value resolution",
+              "each argument becomes a typed value, whatever its shape")
+    rows = [("constant", "0xC00", "3072"), ("slice length", "len(k) = 32", "AES-256"),
+            ("inlined constructor", "itab *sha256.Digest", "SHA-224 or SHA-256"),
+            ("struct store", "CurvePreferences 4588", "X25519MLKEM768")]  # fmt: skip
+    ty = body_y(row2)
+    for k, (shape, seen, value) in enumerate(rows):
+        yy = ty + k * 21
+        d.box(xs[0] + 8, yy, 64, 20, shape, fill=INPUT, size=8, arc=0)
+        d.box(xs[0] + 72, yy, 110, 20,
+              f'<font face="Courier New">{seen}</font><br><b>{value}</b>', fill=CODE, size=7,
+              arc=0)  # fmt: skip
+
+    # 5 Rules
+    c5 = card(xs[1], row2, rh2, "5&nbsp; Rules",
+              "a rule says which argument sets which field, in which unit")
+    d.box(xs[1] + 8, body_y(row2), cw - 16, 56,
+          code(["rsa.generate_key", "arg&nbsp;&nbsp; = 2", "field = key_size",
+                "unit&nbsp; = bits"]), fill=KNOW, mono=True, size=8, arc=0,
+          color="#4a3f25")  # fmt: skip
+    d.text(xs[1] + 8, body_y(row2) + 58, cw - 16, 26,
+           "120 rules: 98 from PQCA, 22 ours;<br>checked against Go's API listings", size=8,
+           color=MUTED)  # fmt: skip
+
+    # 6 Linking and ambiguity
+    c6 = card(xs[2], row2, rh2, "6&nbsp; Linking and ambiguity",
+              "keys inherit their maker's size; unsure values stay sets")
+    d.box(xs[2] + 8, body_y(row2), cw - 16, 46,
+          code(["k = GenerateKey(r, 4096)", "DecryptOAEP(h, k, ...)",
+                "<b>key_size 4096, linked</b>"]), fill=CODE, mono=True, size=8,
+          arc=0)  # fmt: skip
+    d.box(xs[2] + 8, body_y(row2) + 50, cw - 16, 34,
+          "OAEP hash: <b>{SHA-224, SHA-256}</b><br>kept as candidates, never guessed",
+          fill=CODE, size=8, arc=0)  # fmt: skip
+
+    # flow between steps: 1-2-3 across, 3 down to 4, 4-5-6 across, 6 to the CBOM entry
+    d.edge(c1, c2, exit="exitX=1;exitY=0.5;", entry="entryX=0;entryY=0.5;")
+    d.edge(c2, c3, exit="exitX=1;exitY=0.5;", entry="entryX=0;entryY=0.5;")
+    d.edge(c3, c4, exit="exitX=0.5;exitY=1;", entry="entryX=0.5;entryY=0;",
+           points=((xs[2] + cw / 2, row1 + rh1 + 14), (xs[0] + cw / 2, row1 + rh1 + 14)))
+    d.edge(c4, c5, exit="exitX=1;exitY=0.5;", entry="entryX=0;entryY=0.5;")
+    d.edge(c5, c6, exit="exitX=1;exitY=0.5;", entry="entryX=0;entryY=0.5;")
+
+    oy = row2 + rh2 + 16
+    out = d.box(0, oy, 3 * cw + 2 * gx, 24,
+                "<b>CBOM entry</b>&nbsp;&nbsp; RSA &nbsp;&middot;&nbsp; key size 3072 bits "
+                "&nbsp;&middot;&nbsp; usage: called &nbsp;&middot;&nbsp; call site main.main",
+                fill=OUT, size=10)  # fmt: skip
+    d.edge(c6, out, exit="exitX=0.5;exitY=1;", entry="entryX=0.83;entryY=0;")
     return d.save("fig_params")
 
 

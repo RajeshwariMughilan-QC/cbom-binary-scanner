@@ -5,7 +5,7 @@
 % deliberate choice to give the method room; restore the defaults if the venue enforces them.
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
-\usepackage[a4paper,textwidth=16.2cm,textheight=25.4cm,centering]{geometry}
+\usepackage[a4paper,textwidth=16.2cm,textheight=25.8cm,centering]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{float}
@@ -106,20 +106,20 @@ binary) or \emph{called} (a call site was found by the deep scan). Everything th
 be analysed, such as unreadable names or parameters not recovered, is recorded as a coverage
 flag, so that the absence of a finding is never confused with the absence of analysis.
 
-\begin{figure}[t]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.7\textwidth]{figures/fig_lanes.pdf}
+\includegraphics[width=0.62\textwidth]{figures/fig_lanes.pdf}
 \caption{Scanner architecture. Each lane reads one part of the file with its own knowledge
 (sand strip); the dashed lane is the deep scan. What survives \code{-s -w} and \code{garble}
 was measured, except call sites under \code{garble}, which follows from symbol-keyed rules.}
 \label{fig:lanes}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.74\textwidth]{figures/fig_params.pdf}
-\caption{Deep scan of one call, from machine code to a CBOM field (top), and other argument
-shapes resolved from the same facts (bottom).}
+\caption{The six steps of the deep scan, followed for one \code{rsa.GenerateKey} call down to
+its CBOM entry; steps 4 and 6 also show the other value shapes and the key linking.}
 \label{fig:params}
 \end{figure}
 
@@ -134,12 +134,10 @@ P-code; a Java extractor records every call with its callee, caller and address.
 (3)~\emph{Argument mapping.} Go passes arguments in registers (\code{AX}, \code{BX},
 \code{CX}, \dots), and multi-word values occupy several: an interface takes two (type, data), a
 slice three (pointer, length, capacity). The extractor reassembles them into one value per
-source-level argument; in Fig.~\ref{fig:params}, \code{AX} and \code{BX} form the random source
-and \code{CX} is the key size.
-(4)~\emph{Value resolution.} A value may be a constant, a string, a slice length (a 32-byte AES
-key), a global symbol, a function value, the type table of an inlined constructor
-(\code{sha256.New()} survives only as \code{*sha256.Digest}), or a field stored into a fresh
-structure (\code{tls.Config.CurvePreferences}).
+source-level argument.
+(4)~\emph{Value resolution.} A value may be a constant, a string, a slice length, a global
+symbol, a function value, the type table of an inlined constructor, or a field stored into a
+fresh structure such as \code{tls.Config}.
 (5)~\emph{Rules.} A declarative rule names an API, an argument position, the field it sets, its
 unit and a decoder. 98 rules are generated from PQCA's sonar-cryptography~\cite{sonarcrypto} at
 a pinned commit and 22 cover gaps we measured (TLS \code{CurvePreferences}, signature hashes,
